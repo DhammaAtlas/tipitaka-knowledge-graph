@@ -18,7 +18,7 @@ test('missing or invalid receipts and duplicate IDs fail closed',()=>{
  assert.throws(()=>verifiedGraph({nodes,edges:[sample('a','unknown')]}));
 });
 
-import {preferredPath,viewGraph} from './logic.mjs';
+import {preferredPath,viewGraph,hubLabels,mainCluster} from './logic.mjs';
 test('semantic route beats shorter non-semantic route, preserving exact edge receipts',()=>{
  const nodes=['a','b','c','d','dhp1'].map(id=>({id,type:id==='dhp1'?'Verse':'Concept'}));
  const semantic=(a,b)=>({...sample(a,b),relation_type:'leads_to'});
@@ -31,3 +31,13 @@ test('semantic route beats shorter non-semantic route, preserving exact edge rec
 });
 
 test('analytic names without a Pāli label use English',()=>{assert.equal(label({id:'id',name_pali:'—',name_en:'Analytic node'},'pali'),'Analytic node');});
+
+test('filters semantic isolates visually without removing them from search data',()=>{
+ const nodes=[{id:'a',type:'Concept'},{id:'b',type:'Concept'},{id:'c',type:'Concept'},{id:'dhp1',type:'Verse'}];
+ const g=verifiedGraph({nodes,edges:[{...sample('a','b'),relation_type:'causes'},{...sample('c','dhp1'),relation_type:'mentions'}]});
+ assert.deepEqual([...viewGraph(g,'concept').nodes.keys()],['a','b']);
+ assert.equal(viewGraph(g,'full').nodes.size,4);
+ assert.equal(g.nodes.size,4);
+ assert.deepEqual([...hubLabels(viewGraph(g,'concept'))],['a','b']);
+ assert.deepEqual([...mainCluster(viewGraph(g,'concept'))],['a','b']);
+});

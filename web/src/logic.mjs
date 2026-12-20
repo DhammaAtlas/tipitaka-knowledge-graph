@@ -1,18 +1,22 @@
 export const key = x => String(x ?? '').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
 const usable = x => typeof x==='string' && !!x.trim() && !/^[-–—]+$/.test(x.trim());
 export const label = (n,lang) => [n?.['name_'+lang],n?.name_en,n?.name_sinhala,n?.id].find(usable) || '';
-export function verifiedGraph(raw) {
+export function verifiedGraph(raw,{linked=false}={}) {
   if (!Array.isArray(raw?.nodes) || !Array.isArray(raw?.edges)) throw Error('The generated graph has the wrong format.');
   const nodes = new Map();
   for(const n of raw.nodes) {
     if(typeof n?.id!=='string' || nodes.has(n.id)) throw Error('Invalid or duplicate node ID.');
     nodes.set(n.id,n);
   }
+  const anchors=new Map(linked?Object.entries(raw.anchors??{}):[]);
+  if(linked) for(const [verse,anchor] of anchors) {
+    if(!/^dhp[1-9]\d{0,2}$/.test(verse)||+verse.slice(3)>423||!/^kn-dhp\/(0|[1-9]\d?)-(0|[1-9]\d?)$/.test(anchor)) throw Error('Invalid BJT citation anchor.');
+  }
   const edges = [];
   const links = new Map();
   for(const [i,e] of raw.edges.entries()) {
     if(e.status!=='verified') continue;
-    if(!nodes.has(e.source_id) || !nodes.has(e.target_id) || !/^dhp[1-9]\d*$/.test(e.sutta_ref) || !e.evidence_quote_pali?.trim() || !e.evidence_quote_sinhala?.trim())
+    if(!nodes.has(e.source_id) || !nodes.has(e.target_id) || !/^dhp[1-9]\d*$/.test(e.sutta_ref) || (linked ? !anchors.has(e.sutta_ref) : !e.evidence_quote_pali?.trim() || !e.evidence_quote_sinhala?.trim()))
       throw Error('A verified edge has no valid bilingual receipt or endpoint.');
     const edge={...e,id:i};
     edges.push(edge);
@@ -21,7 +25,7 @@ export function verifiedGraph(raw) {
       links.get(id).push(edge);
     }
   }
-  return {nodes,edges,links};
+  return {nodes,edges,links,anchors};
 }
 export function shortest(graph,start,end) {
   if(!graph.nodes.has(start) || !graph.nodes.has(end)) return null;
@@ -52,10 +56,23 @@ export function isSemantic(e, graph) {
 }
 
 export function viewGraph(graph,mode) {
-  if(mode!=='concept') return graph;
-  const nodes=new Map([...graph.nodes].filter(([,node])=>ENTITY.has(node.type)));
-  const edges=graph.edges.filter(e=>isSemantic(e,graph));
+  const edges=mode==='concept'?graph.edges.filter(e=>isSemantic(e,graph)):graph.edges;
+  const endpoints=new Set(edges.flatMap(e=>[e.source_id,e.target_id]));
+  const nodes=new Map([...graph.nodes].filter(([id])=>endpoints.has(id)));
   return {...graph,nodes,edges};
+}
+
+// Persist a few useful labels before hover. Selection can add one more,
+// independently of this ranked list. Structural shards do not dominate rank.
+export function hubLabels(graph) {
+  const degrees=new Map();
+  for(const e of graph.edges) for(const id of [e.source_id,e.target_id]) {
+    degrees.set(id,(degrees.get(id)??0)+1);
+  }
+  const choose=(types,n)=>[...graph.nodes.values()].filter(node=>types.includes(node.type))
+    .sort((a,b)=>(degrees.get(b.id)??0)-(degrees.get(a.id)??0)||a.id.localeCompare(b.id))
+    .slice(0,n).map(node=>node.id);
+  return new Set([...choose(['Concept','Person'],8),...choose(['Vagga'],5)]);
 }
 
 export function preferredPath(graph,start,end) {
@@ -82,4 +99,24 @@ export function preferredPath(graph,start,end) {
     }
   }
   return null;
+}
+
+
+// Compute from the active view's links, not the unfiltered receipt index.
+export function mainCluster(graph) {
+  const neighbors=new Map([...graph.nodes.keys()].map(id=>[id,[]]));
+  for(const e of graph.edges){
+    neighbors.get(e.source_id)?.push(e.target_id);
+    neighbors.get(e.target_id)?.push(e.source_id);
+  }
+  const seen=new Set();let largest=[];
+  for(const seed of neighbors.keys()){
+    if(seen.has(seed))continue;
+    const queue=[seed];seen.add(seed);
+    for(let i=0;i<queue.length;i++)for(const next of neighbors.get(queue[i])??[]){
+      if(!seen.has(next)){seen.add(next);queue.push(next);}
+    }
+    if(queue.length>largest.length)largest=queue;
+  }
+  return new Set(largest);
 }

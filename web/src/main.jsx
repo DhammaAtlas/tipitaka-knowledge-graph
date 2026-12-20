@@ -1,21 +1,29 @@
 import React,{useState,useEffect,useMemo,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import {key,label,verifiedGraph,preferredPath,viewGraph,isSemantic} from './logic.mjs';
+import {key,label,verifiedGraph,preferredPath,viewGraph,isSemantic,hubLabels,mainCluster} from './logic.mjs';
 import '@fontsource/noto-sans-sinhala/sinhala-400.css';
 import './style.css';
+import {loadInlineReceipt} from './inline-source.mjs';
+
+const HOSTED=import.meta.env.VITE_HOSTED_RECEIPTS==='1';
 
 const colors={Vagga:'#f0b85d',Verse:'#7eafff',Sutta:'#7eafff',Concept:'#71dcba',Person:'#ff91ad',Place:'#c1a5ff',Event:'#ffe19d'};
 const edgeName=x=>x?.replaceAll('_',' ');
 const normType=t=>t==='Sutta'?'Verse':t;
-function Cosmos({data,pick,path,selected,language}) {
- const host=useRef(null), graph=useRef(null), props=useRef({}),[failed,fail]=useState(false);
+function Cosmos({data,pick,path,selected,language,mode}) {
+ const host=useRef(null), graph=useRef(null), props=useRef({}), updateLabels=useRef(()=>{}),fitView=useRef(()=>{}),[failed,fail]=useState(false);
  props.current={pick,path,selected,language};
  useEffect(()=>{
-  let active=true, observer, instance;
+  let active=true, observer, instance, timer, settled=false, height=400;
+  const groups=new Map(), sprites=new Map(), hubs=hubLabels(data);
+  const cluster=mode==='full'?mainCluster(data):null;
+  const dispose=id=>{const item=sprites.get(id);if(!item)return;item.sprite.removeFromParent();item.sprite.material.map?.dispose();item.sprite.material.dispose();sprites.delete(id);};
+  const fit=(duration=420,all=false)=>{const el=host.current;if(!el||!instance)return;const pad=Math.max(16,Math.min(43,Math.round(Math.min(el.clientWidth,el.clientHeight)*.072)));instance.zoomToFit(duration,pad,!all&&cluster?.size?(n=>cluster.has(n.id)):undefined);};
+  fitView.current=fit;
   fail(false);
   (async()=>{
    try {
-    const {default:ForceGraph3D}=await import('3d-force-graph');
+    const [{default:ForceGraph3D},THREE]=await Promise.all([import('3d-force-graph'),import('three')]);
     if(!active) return;
     instance=new ForceGraph3D(host.current,{controlType:'orbit'});
     graph.current=instance;
@@ -30,12 +38,50 @@ function Cosmos({data,pick,path,selected,language}) {
         return el;
      })
      .linkLabel(e=>safe(edgeName(e.relation_type)+' · '+e.sutta_ref))
+     .nodeThreeObject(n=>{const g=new THREE.Group();groups.set(n.id,g);queueMicrotask(()=>active&&updateLabels.current());return g;})
+     .nodeThreeObjectExtend(true)
      .nodeVal(n=>n.type==='Vagga'?8:n.type==='Verse'?1.2:3)
      .onNodeClick(n=>props.current.pick('node',n.id))
      .onLinkClick(e=>props.current.pick('edge',e.id))
-     .cooldownTicks(160).onEngineStop(()=>instance.zoomToFit(450,38));
-    observer=new ResizeObserver(([entry])=>{ const {width,height}=entry.contentRect;if(width&&height)instance.width(width).height(height);});
+     .cooldownTicks(160).onEngineStop(()=>{settled=true;fit();});
+    updateLabels.current=()=>{
+      const {selected,language}=props.current;
+      const wanted=new Set(hubs);
+      if(selected?.kind==='node'&&data.nodes.has(selected.id))wanted.add(selected.id);
+      for(const id of sprites.keys()) if(!wanted.has(id))dispose(id);
+      for(const id of wanted){
+        const group=groups.get(id), node=data.nodes.get(id);
+        if(!group||!node)continue;
+        const emphasized=selected?.kind==='node'&&selected.id===id;
+        const caption=label(node,language);
+        const current=sprites.get(id);
+        if(current && current.caption===caption && current.emphasized===emphasized && current.group===group){
+          const h=(emphasized?21:17)*.932/height;
+          current.sprite.scale.set(h*current.ratio,h,1);continue;
+        }
+        dispose(id);
+        const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+        const font='400 36px "Noto Sans Sinhala", system-ui, sans-serif';
+        ctx.font=font;const short=caption.length>36?caption.slice(0,35)+'…':caption;
+        canvas.width=Math.ceil(ctx.measureText(short).width+24);canvas.height=62;
+        ctx.font=font;ctx.textBaseline='middle';ctx.textAlign='center';
+        ctx.fillStyle=emphasized?'#5a4627':'#13213a';
+        ctx.beginPath();ctx.roundRect(0,0,canvas.width,canvas.height,12);ctx.fill();
+        ctx.fillStyle=emphasized?'#ffe6aa':'#f3f7ff';ctx.fillText(short,canvas.width/2,canvas.height/2+1);
+        const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+        const mat=new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false,sizeAttenuation:false});
+        mat.toneMapped=false;
+        const sprite=new THREE.Sprite(mat), ratio=canvas.width/canvas.height, h=(emphasized?21:17)*.932/height;
+        sprite.position.y=node.type==='Vagga'?9:6;sprite.scale.set(h*ratio,h,1);
+        group.add(sprite);sprites.set(id,{sprite,caption,emphasized,group,ratio});
+      }
+    };
+    if(document.fonts)document.fonts.load('400 36px "Noto Sans Sinhala"','සිංහල').then(()=>{if(active){for(const id of [...sprites.keys()])dispose(id);updateLabels.current();}}).catch(()=>{});
+
+    observer=new ResizeObserver(([entry])=>{ const {width,height}=entry.contentRect;if(width&&height){instance.width(width).height(height); sizeLabels(height); if(settled){clearTimeout(timer);timer=setTimeout(()=>active&&fit(250),100);}}});
+    function sizeLabels(value){height=value;updateLabels.current();}
     observer.observe(host.current);
+    updateLabels.current();
     style();
    } catch { if(active)fail(true); }
   })();
@@ -46,20 +92,42 @@ function Cosmos({data,pick,path,selected,language}) {
     .linkWidth(e=>props.current.path?.edges.includes(e.id)|| (props.current.selected?.kind==='edge'&&props.current.selected.id===e.id)?2:0.2)
     .linkOpacity(0.82);
   }
-  return()=>{active=false;observer?.disconnect();instance?._destructor?.();graph.current=null;};
- },[data]);
+  return()=>{active=false;clearTimeout(timer);observer?.disconnect();for(const id of [...sprites.keys()])dispose(id);updateLabels.current=()=>{};fitView.current=()=>{};instance?._destructor?.();graph.current=null;};
+ },[data,mode]);
  useEffect(()=>{
    const g=graph.current;if(!g)return;
    g.nodeColor(n=>selected?.kind==='node'&&selected.id===n.id?'#fff4b9':path?.nodes.includes(n.id)?'#f8c577':colors[n.type]||'#b7c7db')
     .linkColor(e=>path?.edges.includes(e.id)||(selected?.kind==='edge'&&selected.id===e.id)?'#ffd485':'#536886')
     .linkWidth(e=>path?.edges.includes(e.id)||(selected?.kind==='edge'&&selected.id===e.id)?2:0.2);
- },[path,selected]);
- return <div className="canvas" aria-label="3D network of verified relationships"><div className="scene" ref={host}/>{failed?<p className="canvas-note">3D rendering is unavailable on this device. Search, receipts, and Sutta Path still work.</p>:<div className="canvas-note"><span>Drag to orbit · Scroll or pinch to zoom</span><button onClick={()=>graph.current?.zoomToFit(500,36)}>Fit graph</button></div>}</div>;
+   updateLabels.current();
+ },[path,selected,language]);
+ return <div className="canvas" aria-label="3D network of verified relationships"><div className="scene" ref={host}/>{failed?<p className="canvas-note">3D rendering is unavailable on this device. Search, receipts, and Sutta Path still work.</p>:<div className="canvas-note"><span>Drag to orbit · Scroll or pinch to zoom</span><div className="fit-controls">{mode==='full'&&<button onClick={()=>fitView.current(450)}>Focus main cluster</button>}<button onClick={()=>fitView.current(450,true)}>Fit graph</button></div></div>}</div>;
 }
-function ReceiptBody({edge}) {return <>
-   <h4>Pāli · <span lang="pi-Sinh">පාළි</span></h4><blockquote lang="pi-Sinh">{edge.evidence_quote_pali}</blockquote>
-   <h4>Sinhala · <span lang="si">සිංහල</span></h4><blockquote lang="si">{edge.evidence_quote_sinhala}</blockquote>
-</>;}
+function ReceiptBody({edge,anchor}) {
+ const [fetched,setFetched]=useState(null),[attempt,retry]=useState(0);
+ const ref=edge.sutta_ref;
+ const local=!HOSTED ? {pali:edge.evidence_quote_pali,sinhala:edge.evidence_quote_sinhala} : null;
+ useEffect(()=>{
+  if(!HOSTED||!anchor)return;
+  let active=true;
+  loadInlineReceipt({sutta_ref:ref,bjt_anchor:anchor})
+   .then(pair=>{if(active)setFetched({ref,anchor,attempt,pair});})
+   .catch(error=>{if(active)setFetched({ref,anchor,attempt,error:error.message});});
+  return()=>{active=false;};
+ },[ref,anchor,attempt]);
+ const current=fetched?.ref===ref&&fetched?.anchor===anchor&&fetched?.attempt===attempt?fetched:null;
+ const shown=local||current?.pair;
+ return <>
+  {shown?<div className="bilingual-verse">
+   <div><h4>Pāli · <span lang="pi-Sinh">පාළි</span></h4><blockquote lang="pi-Sinh">{shown.pali}</blockquote></div>
+   <div><h4>Sinhala · <span lang="si">සිංහල</span></h4><blockquote lang="si">{shown.sinhala}</blockquote></div>
+  </div>:current?.error?<div className="source-state" role="status"><p>{current.error}</p><button type="button" onClick={()=>retry(n=>n+1)}>Retry inline verse</button></div>:<p className="source-state" role="status">Loading the verified verse from Path Nirvana…</p>}
+  {HOSTED&&anchor&&<div className="source-links" aria-label="Open original verse">
+   <a target="_blank" rel="noopener noreferrer" href={'https://tipitaka.lk/'+anchor+'/pali'}>Read Pāli at Tipitaka.lk</a>
+   <a target="_blank" rel="noopener noreferrer" href={'https://tipitaka.lk/'+anchor+'/sinh'}>Read Sinhala at Tipitaka.lk</a>
+  </div>}
+ </>;
+}
 function App() {
  const [mode,setMode]=useState('concept');
  const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,retry]=useState(0),[language,lang]=useState('en'),[query,search]=useState(''),[selected,select]=useState(null),[receipt,receiptId]=useState(''),[a,setA]=useState(''),[b,setB]=useState(''),[computed,setComputed]=useState(null);
@@ -67,9 +135,9 @@ function App() {
  useEffect(()=>{
   let active=true;const c=new AbortController();
   setError('');
-  fetch('/graph/verified_graph.json',{signal:c.signal})
-   .then(r=>{if(!r.ok)throw Error('Generate the local graph with the commands in the repository README, then retry.');return r.json();})
-   .then(verifiedGraph).then(x=>{if(active)setData(x);}).catch(e=>{if(active)setError(e.message);});
+  fetch(new URL('graph/verified_graph.json',document.baseURI),{signal:c.signal})
+   .then(r=>{if(!r.ok)throw Error('The verified graph is unavailable. If running locally, generate it using the repository README, then retry.');return r.json();})
+   .then(raw=>verifiedGraph(raw,{linked:HOSTED})).then(x=>{if(active)setData(x);}).catch(e=>{if(active)setError(e.message);});
   return()=>{active=false;c.abort();};
  },[attempt]);
  const visible=useMemo(()=>data?viewGraph(data,mode):null,[data,mode]);
@@ -92,7 +160,7 @@ function App() {
  <section aria-label="Graph explorer">
   <div className="modes" aria-label="Graph view"><button aria-pressed={mode==='concept'} onClick={()=>setMode('concept')}>Concept Graph</button><button aria-pressed={mode==='full'} onClick={()=>setMode('full')}>Full Cosmos</button><div className="stats" aria-label="Graph totals"><span>Total Verses <strong>{totalVerses}</strong></span><span>Verified Edges <strong>{data.edges.length}</strong></span><span>Entities (connected) <strong>{entities}</strong></span></div></div>
   <nav className="legend" aria-label="Node colours">{Object.entries(colors).filter(([t])=>[...visible.nodes.values()].some(n=>n.type===t)).map(([t,c])=><span key={t}><i style={{background:c}}/>{normType(t)}</span>)}<span className="counts">{visible.nodes.size} visible nodes · {visible.edges.length} links</span></nav>
-  <Cosmos data={visible} pick={pick} path={path} selected={selected} language={language}/>
+  {visible.nodes.size?<Cosmos data={visible} pick={pick} path={path} selected={selected} language={language} mode={mode}/>:<p className="notice">No connected nodes in this view. Switch to Full Cosmos or use search.</p>}
  </section>
  <aside>
  <section>
@@ -103,7 +171,7 @@ function App() {
   <h2>Sutta Path</h2><p className="subtle">Semantic relations first. If none connect the concepts, minimise non-semantic hops, then total hops. Browsing either way does not reverse a link’s meaning.</p>
   <div className="pair">{[[a,setA,'From'],[b,setB,'To']].map(([v,set,t])=><label key={t}>{t}<select value={v} onChange={e=>{set(e.target.value);setComputed(null);}}><option value="">Choose a concept</option>{options.map(n=><option value={n.id} key={n.id}>{label(n,language)}</option>)}</select></label>)}</div>
   <button className="primary" disabled={!a||!b} onClick={showPath}>Find shortest path</button>{computed&&<button onClick={()=>setComputed(null)}>Clear</button>}
-  <div aria-live="polite">{computed&&(path?<><p>{path.edges.length} verified hops · {path.semanticOnly?'Semantic route':'Route includes verse or chapter links'}</p><ol className="path">{path.edges.map((id,index)=>{const e=data.edges.find(x=>x.id===id);return <li key={id}><details open><summary>{label(data.nodes.get(path.nodes[index]),language)} → {label(data.nodes.get(path.nodes[index+1]),language)}</summary><p className="subtle">{edgeName(e.relation_type)} · {e.sutta_ref}{isSemantic(e,data)?' · semantic':''}</p><button className="link" onClick={()=>pick('edge',id)}>Open receipt drawer</button><ReceiptBody edge={e}/></details></li>;})}</ol></>:<p>No verified path connects those concepts.</p>)}</div>
+  <div aria-live="polite">{computed&&(path?<><p>{path.edges.length} verified hops · {path.semanticOnly?'Semantic route':'Route includes verse or chapter links'}</p><ol className="path">{path.edges.map((id,index)=>{const e=data.edges.find(x=>x.id===id);return <li key={id}><details open><summary>{label(data.nodes.get(path.nodes[index]),language)} → {label(data.nodes.get(path.nodes[index+1]),language)}</summary><p className="subtle">{edgeName(e.relation_type)} · {e.sutta_ref}{isSemantic(e,data)?' · semantic':''}</p><button className="link" onClick={()=>pick('edge',id)}>Open receipt drawer</button><ReceiptBody edge={e} anchor={data.anchors.get(e.sutta_ref)}/></details></li>;})}</ol></>:<p>No verified path connects those concepts.</p>)}</div>
  </section>
  <section aria-live="polite" className="receipt receipt-drawer" tabIndex={0} aria-label="Scrollable citation receipt drawer">
   <h2>Citation receipt</h2>
@@ -112,7 +180,7 @@ function App() {
   {!shown?<p className="subtle">{selected?'No receipt on this node.':'Select a node or link in the graph, search results, or Sutta Path.'}</p>:<>
    {citations.length>1&&<label>Verified verse<select value={shown.sutta_ref} onChange={e=>receiptId(e.target.value)}>{citations.map(x=><option value={x.sutta_ref} key={x.sutta_ref}>{x.sutta_ref}</option>)}</select></label>}
    <span className="tag">{shown.sutta_ref} · VERIFIED</span>
-   <ReceiptBody edge={shown}/>
+   <ReceiptBody edge={shown} anchor={data.anchors.get(shown.sutta_ref)}/>
   </>}
  </section>
  </aside>

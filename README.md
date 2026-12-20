@@ -6,7 +6,7 @@ A citation-first Dhammapada explorer inspired by Viśvarūpa / KumoKG. The graph
 
 [Open Dhammapada Cosmos on ChatGPT Sites](https://dhammapada-cosmos.laceypigeon64.chatgpt.site)
 
-The hosted explorer is public; no sign-in is required. It includes Concept Graph and Full Cosmos views, Sinhala/Pāli/English search, and Sutta Path with links to the original Tipitaka.lk verse at each hop. For inline bilingual quotations, [run the explorer locally](#run-the-explorer-locally).
+The hosted explorer is public; no sign-in is required. It includes Concept Graph and Full Cosmos views, Sinhala/Pāli/English search, and Sutta Path with exact bilingual receipts. On the hosted Site the browser reads the pinned Path Nirvana source directly when a receipt is opened, verifies its SHA-256 and verse locator, and displays the selected pair in memory. The public bundle contains no verbatim verse text. Each receipt retains both Tipitaka.lk source links.
 
 ## Generate the verified graph
 
@@ -41,7 +41,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer build, run `npm test` and `npm run build`, then `npm run preview` to serve it locally (default port 4173). In both modes the graph is read from the local checkout, not bundled into `web/dist/`. Search in Sinhala, Pāli or English regardless of the current label language. Select any node or link for its original aligned verse receipt. Use **Concept Graph** for a semantic overview or **Full Cosmos** to include chapters and verses. The Sutta Path semantic-first option prefers routes with fewer non-semantic links, then fewer total hops. Each local hop shows its verse and verbatim bilingual evidence; the hosted Site links to the original verse instead. A path is for exploring related citations, not a logical proof or necessarily a chain of causes.
+Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer build, run `npm test` and `npm run build`, then `npm run preview` to serve it locally (default port 4173). In both modes the graph is read from the local checkout, not bundled into `web/dist/`. Search in Sinhala, Pāli or English regardless of the current label language. Select any node or link for its original aligned verse receipt. Use **Concept Graph** for a semantic overview or **Full Cosmos** to include chapters and verses. The Sutta Path semantic-first option prefers routes with fewer non-semantic links, then fewer total hops. Each local hop shows its verse and verbatim bilingual evidence; the hosted Site reads and verifies the pinned upstream text in the browser and keeps links to Tipitaka.lk. A path is for exploring related citations, not a logical proof or necessarily a chain of causes.
 
 ## What “verified” means
 
