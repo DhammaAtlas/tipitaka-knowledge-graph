@@ -239,10 +239,15 @@ if __name__=='__main__':
         documented_crosswalk_rows=para['documented_crosswalk_rows'],
         rejected_crosswalk_rows=para['rejected_crosswalk_rows'])
     thag=index['theragatha_one']
-    by_book['thag'].update(scope='Theragāthā Ekakanipāta only; no later nipātas are indexed.',
+    by_book['thag'].update(scope='Theragāthā Ekakanipāta only; later nipātas have their own shards.',
         suttas=len(thag['suttas']),segments=len(thag['segments']),book_groups=len(thag['chapters']),
         numbered_gatha_rows=thag['gatha_rows'],prose_rows=thag['prose_rows'],range_receipts=thag['range_receipts'],
         documented_crosswalk_starts=thag['documented_crosswalk_rows'],native_verse_fallbacks=thag['native_fallbacks'])
+    two=index['theragatha_two']
+    by_book['thag-2'].update(scope='Theragāthā Dukanipāta only; shared physical source with Ekakanipāta.',
+        suttas=len(two['suttas']),segments=len(two['segments']),book_groups=len(two['chapters']),
+        numbered_gatha_rows=two['gatha_rows'],prose_rows=two['prose_rows'],range_receipts=two['range_receipts'],
+        documented_crosswalk_starts=two['documented_crosswalk_starts'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

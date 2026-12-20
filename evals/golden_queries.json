@@ -46,6 +46,9 @@
     {"id":"receipt-thag-1-1-alternative","tool":"get_verse_receipt","args":{"ref":"thag1.1#s01"},"expect":{"kind":"receipt","ref":"thag1.1#s01","anchor":"kn-thag/0-10"}},
     {"id":"receipt-thag-1-120-verse","tool":"get_verse_receipt","args":{"ref":"thag1.120#s01","collection":"thag"},"expect":{"kind":"receipt","ref":"thag1.120#s01","anchor":"kn-thag/24-13"}},
     {"id":"path-thag-sensual-pleasures-contrast","tool":"find_sutta_path","args":{"from_concept":"dukkha","to_concept":"sukha","directed":true,"collection":"thag"},"expect":{"kind":"path","first":["dukkha","contrasts_with","sukha","thag1.93#s01"],"direction":"forward"}},
+    {"id":"receipt-thag-two-121","tool":"get_verse_receipt","args":{"ref":"thag2.1#s01"},"expect":{"kind":"receipt","ref":"thag2.1#s01","anchor":"kn-thag/25-3"}},
+    {"id":"receipt-thag-two-sabbamitta-149-150","tool":"get_verse_receipt","args":{"ref":"thag2.15#s01","collection":"thag-2"},"expect":{"kind":"receipt","ref":"thag2.15#s01","anchor":"kn-thag/29-1"}},
+    {"id":"path-thag-two-formations-not-everlasting","tool":"find_sutta_path","args":{"from_concept":"sankhara","to_concept":"anicca","directed":true,"collection":"thag-2"},"expect":{"kind":"path","first":["sankhara","described_as","anicca","thag2.1#s01"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

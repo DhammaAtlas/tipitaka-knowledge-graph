@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / 'packs'
 ENTITY_TYPES = {'Concept', 'Person', 'Place', 'Event'}
-ADAPTERS = {'dhp': ('verses','verse'), 'ud': ('segments','segment'), 'iti': ('segments','segment'), 'snp': ('segments','segment'), 'snp-2': ('segments','segment'), 'snp-3': ('segments','segment'), 'snp-4': ('segments','segment'), 'snp-5': ('segments','segment'), 'khp': ('segments','segment'), 'thag': ('segments','segment')}
+ADAPTERS = {'dhp': ('verses','verse'), 'ud': ('segments','segment'), 'iti': ('segments','segment'), 'snp': ('segments','segment'), 'snp-2': ('segments','segment'), 'snp-3': ('segments','segment'), 'snp-4': ('segments','segment'), 'snp-5': ('segments','segment'), 'khp': ('segments','segment'), 'thag': ('segments','segment'), 'thag-2': ('segments','segment')}
 
 def read_manifest(path):
     return json.loads(path.read_text(encoding='utf-8'))
@@ -49,7 +49,7 @@ def load_packs(directory=DIRECTORY):
         if path.name in {'source.json','editorial_conditions.json','ontology_tiers.json','guided_journeys.json'}:
             continue
         item=read_manifest(path)
-        if (item.get('id') != path.stem or item.get('filename') != f'kn-{path.stem}'
+        if (item.get('id') != path.stem or (item.get('filename') != f'kn-{path.stem}' and not (item.get('canonical_book')=='thag' and item.get('filename')=='kn-thag' and re.fullmatch(r'thag-[2-9][0-9]*',path.stem)))
             or not re.fullmatch('[a-z][a-z0-9-]*',path.stem) or not item.get('label')
             or not isinstance(item.get('order'),int) or item.get('order') < 0
             or ADAPTERS.get(item.get('adapter')) != (item.get('record_key'),item.get('record_kind'))
@@ -77,7 +77,10 @@ SOURCE=read_manifest(DIRECTORY/'source.json')
 PIN=SOURCE['pin']
 if not re.fullmatch('[a-f0-9]{40}',PIN):
     raise ValueError('Invalid upstream source pin')
-INPUTS={f'{p.filename}.json':p.source for p in PACKS}
+INPUTS={}
+for p in PACKS:
+    if INPUTS.setdefault(f'{p.filename}.json',p.source)!=p.source:
+        raise ValueError(f'Conflicting source pins for {p.filename}')
 INPUTS['anchors.tsv']=read_source(SOURCE['anchors'],'dev/cst-map/anchors.tsv')
 COLLECTIONS={p.id:dict(label=p.label,filename=p.filename, **({'ref_prefix':p.ref_prefix} if p.ref_prefix else {}),
                        **({'canonical_book':p.canonical_book} if p.canonical_book else {})) for p in PACKS}

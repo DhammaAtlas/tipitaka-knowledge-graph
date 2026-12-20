@@ -1,6 +1,6 @@
 # Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, all five chapters of Sutta Nipāta, Khuddakapāṭha, and the Theragāthā One-Verse Chapter**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
+A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, all five chapters of Sutta Nipāta, Khuddakapāṭha, and the first two Theragāthā chapters**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
 
 ## Hosted explorer
 
@@ -22,9 +22,10 @@ The hosted explorer opens in English with a clean canonical constellation and th
 | Sutta Nipāta · Pārāyanavagga (Sn 5) | 16 dialogues plus 3 framing units | 171 | 268 | 1 |
 | Khuddakapāṭha | 9 texts | 96 | 123 | 1 |
 | Theragāthā · Ekakanipāta (One-Verse Chapter only) | 120 poems | 240 | 410 | 1 |
-| **Total** | | **3,499** | **5,494** | **140** |
+| Theragāthā · Dukanipāta (Two-Verse Chapter only) | 49 poems | 146 | 224 | 1 |
+| **Total** | | **3,645** | **5,718** | **141** |
 
-Udāna, Itivuttaka and Sutta Nipāta receipt counts are aligned records, not verse counts. Sn 1 preserves 223 numbered verse pairs and 39 prose pairs. Sn 2 preserves all 183 numbered Pāli verses in 180 aligned gāthā receipts plus 25 prose receipts. Three Sinhala translations each cover two consecutive Pāli verses (301–302, 306–307, 316–317); each is kept once. Sn 3 preserves 363 numbered verse pairs and 96 prose pairs; both unnumbered end summaries are excluded. Sn 4 preserves 210 numbered verse pairs; 15 Sinhala-only speaker labels and one unnumbered summary are not separate receipts. Sn 5 preserves all 175 numbered Pāli verses in 170 verse receipts plus one prose receipt. Four Sinhala paragraphs each cover a printed range (1010–1012, 1141–1142, 1143–1144, 1145–1146) and are never split or duplicated. Khuddakapāṭha preserves all 67 numbered Pāli verses in 65 bilingual verse receipts, plus 31 prose pairs. Tirokuḍḍa 3–5 shares one Sinhala paragraph; two Sinhala-only speaker labels are not separate receipts. Parallels such as the Blessings discourse have their own native citations, not independent attestations of the same composition. Semantic links are a subset of verified links. The first Theragāthā nipāta indexes 120 numbered poems and 120 paired attributions; Subhūti’s verse includes two distinct printed Sinhala renderings in the same receipt. Later Theragāthā nipātas are not yet indexed. The report covers **47** cross-text hubs and **8** across all six indexed canonical texts (Sn 1–5 are shards of the same book). The original three collections share 13:
+Udāna, Itivuttaka and Sutta Nipāta receipt counts are aligned records, not verse counts. Sn 1 preserves 223 numbered verse pairs and 39 prose pairs. Sn 2 preserves all 183 numbered Pāli verses in 180 aligned gāthā receipts plus 25 prose receipts. Three Sinhala translations each cover two consecutive Pāli verses (301–302, 306–307, 316–317); each is kept once. Sn 3 preserves 363 numbered verse pairs and 96 prose pairs; both unnumbered end summaries are excluded. Sn 4 preserves 210 numbered verse pairs; 15 Sinhala-only speaker labels and one unnumbered summary are not separate receipts. Sn 5 preserves all 175 numbered Pāli verses in 170 verse receipts plus one prose receipt. Four Sinhala paragraphs each cover a printed range (1010–1012, 1141–1142, 1143–1144, 1145–1146) and are never split or duplicated. Khuddakapāṭha preserves all 67 numbered Pāli verses in 65 bilingual verse receipts, plus 31 prose pairs. Tirokuḍḍa 3–5 shares one Sinhala paragraph; two Sinhala-only speaker labels are not separate receipts. Parallels such as the Blessings discourse have their own native citations, not independent attestations of the same composition. Semantic links are a subset of verified links. The first Theragāthā nipāta indexes 120 numbered poems and 120 paired attributions; Subhūti’s verse includes two distinct printed Sinhala renderings in the same receipt. The second nipāta indexes 98 numbered verses in 97 bilingual verse receipts, plus 49 attributions; its printed Sinhala translation of Sabbamitta’s verses 149–150 remains a single paragraph. Later Theragāthā nipātas are not yet indexed. The report covers **47** cross-text hubs and **8** across all six indexed canonical texts (Sn 1–5 are shards of the same book). The original three collections share 13:
 
 Appamāda (`appamada`), Citta (`citta`), Dukkha (`dukkha`), Jarā (`jara`), Kamma (`kamma`), Maraṇa (`marana`), Mettā (`metta`), Nibbāna (`nibbana`), Paññā (`panna`), Sati (`sati`), Sīla (`sila`), Sukha (`sukha`), Taṇhā (`tanha`).
 
@@ -73,7 +74,7 @@ Regenerate and commit `graph/verification_report.json` with every change to sour
 
 ## Grounding checks
 
-[The 46-case MCP suite](evals/) checks multilingual search, scope refusals, exact source receipts and directed paths through the official MCP client: `python scripts/run_evals.py` after installing MCP dependencies and generating the graph. CI regenerates the pinned report, tests the pipeline, runs the MCP and grounding checks, and builds the web app.
+[The 49-case MCP suite](evals/) checks multilingual search, scope refusals, exact source receipts and directed paths through the official MCP client: `python scripts/run_evals.py` after installing MCP dependencies and generating the graph. CI regenerates the pinned report, tests the pipeline, runs the MCP and grounding checks, and builds the web app.
 
 ## Run the explorer locally
 
