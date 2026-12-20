@@ -43,11 +43,13 @@ export function createGraphAssetReader(manifest,{origin='',fetchImpl=fetch}={}){
      const object=await env.GRAPH_ASSETS.get(info.sha256+'/'+route.slice(1));
      if(!object||object.size!==info.size)throw Error('Graph asset unavailable.');
      response=new Response(object.body);
-   }else if(env?.ASSETS){
-     response=await env.ASSETS.fetch(new Request('https://graph-assets.invalid'+route));
    }else if(remote){
+     // A runtime may always supply an empty platform ASSETS binding.
+     // Never let it shadow the build-pinned, explicit external release.
      const url=new URL(route.slice(1),remote);
      response=await fetchImpl(url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{accept:'application/json'}});
+   }else if(env?.ASSETS){
+     response=await env.ASSETS.fetch(new Request('https://graph-assets.invalid'+route));
    }else throw Error('No graph asset binding or origin.');
    if(!response.ok)throw Error('Graph asset unavailable ('+response.status+').');
    const body=await readExact(response,info.size);

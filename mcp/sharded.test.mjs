@@ -68,7 +68,7 @@ test('external bytes validated and coincident requests deduplicate; tampering is
  }});
  assert.deepEqual(await Promise.all([good.json(route),good.json(route)]),[{ok:true},{ok:true}]);assert.equal(calls,1);
  assert.throws(()=>createGraphAssetReader({'/etc/private':{size:1,sha256}}),/Invalid/);
- const bad=createGraphAssetReader({[route]:{size:content.length,sha256}},{fetchImpl:()=>{throw Error('unsafe fallback');},origin:'https://assets.example/release/'});
+ const bad=createGraphAssetReader({[route]:{size:content.length,sha256}},{fetchImpl:()=>{throw Error('unsafe fallback');}});
  const fs={fetch:async()=>{calls++;return new Response('{"ok":null}');}};
  await assert.rejects(bad.json(route,{ASSETS:fs}),/integrity/);
  await assert.rejects(bad.json(route,{ASSETS:fs}),/integrity/);
@@ -82,4 +82,15 @@ test('cold actual corpus responses preserve full-index evidence and ordering',as
  for(const [from,to,options] of [['tanha','dukkha',{}],['nibbana','dukkha',{}],['metta','citta',{}],['tanha','citta',{collection:'dhp'}],['becoming','jati',{directed:true}]]){
   assert.deepEqual(await graph.path(from,to,options),full.path(from,to,options));
  }
+});
+
+test('an implicit platform ASSETS binding cannot shadow the pinned release URL',async()=>{
+ const route='/data/core_graph.json',content=Buffer.from('{"id":"pinned-release"}');
+ const sha256=createHash('sha256').update(content).digest('hex');
+ const reader=createGraphAssetReader({[route]:{size:content.length,sha256}},{
+   origin:'https://assets.example/release/',
+   fetchImpl:async url=>{assert.equal(url.href,'https://assets.example/release/data/core_graph.json');return new Response(content);},
+ });
+ const env={ASSETS:{fetch:()=>{throw Error('Default platform assets must not be used.');}}};
+ assert.deepEqual(await reader.json(route,env),{id:'pinned-release'});
 });

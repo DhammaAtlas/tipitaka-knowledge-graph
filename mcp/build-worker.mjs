@@ -54,11 +54,12 @@ if(!assetsOnly){
 import {createRemoteMcpHandler} from './remote.mjs';
 import {createGraphAssetReader} from './graph-assets.mjs';
 const assets=${JSON.stringify(packed)};
-const graph=createGraphAssetReader(${JSON.stringify(manifest)},{origin:${JSON.stringify(origin)}});
+const externalOrigin=${JSON.stringify(origin)};
+const graph=createGraphAssetReader(${JSON.stringify(manifest)},{origin:externalOrigin});
 const instances=new WeakMap();
 const externalOnly=createRemoteMcpHandler(null,{loadAsset:route=>graph.json(route)});
 function mcp(env){
- if(!env||(!env.GRAPH_ASSETS&&!env.ASSETS))return externalOnly;
+ if(!env||(!env.GRAPH_ASSETS&&(externalOrigin||!env.ASSETS)))return externalOnly;
  if(!instances.has(env))instances.set(env,createRemoteMcpHandler(null,{loadAsset:route=>graph.json(route,env)}));
  return instances.get(env);
 }
@@ -76,7 +77,7 @@ export default { async fetch(request,env) {
    'cache-control':route.startsWith('/assets/')?'public, max-age=31536000, immutable':'public, max-age=0, must-revalidate'};
  if(!asset){
   try{return new Response(request.method==='HEAD'?null:await graph.bytes(route,env),{headers});}
-  catch{return new Response('Graph asset temporarily unavailable.',{status:502,headers:{'cache-control':'no-store'}});}
+  catch(error){console.error('Graph asset load failed',route,error?.message);return new Response('Graph asset temporarily unavailable.',{status:502,headers:{'cache-control':'no-store'}});}
  }
  headers.vary='Accept-Encoding';
  const gzip=(request.headers.get('accept-encoding')??'').split(',').some(value=>{
