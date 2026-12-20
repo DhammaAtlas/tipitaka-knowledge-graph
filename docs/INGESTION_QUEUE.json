@@ -56,7 +56,7 @@
         {
           "id": "kn-snp",
           "title": "Sutta Nipāta",
-          "status": "pending",
+          "status": "done",
           "source_files": [
             "kn-snp.json",
             "kn-snp-2.json",
@@ -175,13 +175,37 @@
             {
               "id": "kn-snp-5",
               "title": "Pārāyanavagga",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-snp-5.json"
-              ]
+              ],
+              "completed_at": "2026-12-20T12:37:53.898Z",
+              "source_sha256": "bdc7e71069a50ba3db73129b4b4fb596e9591890f6414f3aedcc1af7d107343d",
+              "sutta_count": 16,
+              "framing_unit_count": 3,
+              "receipt_count": 171,
+              "range_receipt_count": 4,
+              "verified_edge_count": 268,
+              "semantic_receipt_count": 1,
+              "code_commit": "bc72b68e9e2b1ce4ccfddd8f5b4e3e2e8320cd2a",
+              "asset_commit": "234d034f9f154cac5f79218161350e1002a2dae3",
+              "ci_run_id": 50625914835,
+              "unit_tests_passed": 149,
+              "grounding": {
+                "local_passed": 40,
+                "live_passed": 40,
+                "total": 40,
+                "receipt_occurrences_checked": 143
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_03657d38d9fc8191b852055b98150211",
+              "site_deployment": "appgdep_6b27cbfec2308191820ea5579238b14e"
             }
           ],
-          "continuation_note": "Sn 1–4 are published as distinct pinned physical shards of the same canonical Sutta Nipāta. Next: Pārāyanavagga (Sn 5). Preserve native verse ranges where multiple Pāli verses share a Sinhala paragraph; prove alignment and headings from the pinned source before release."
+          "continuation_note": "All five pinned BJT Sutta Nipāta vaggas are live under one canonical book. Seven published receipts preserve printed Sinhala ranges without splitting or duplication.",
+          "completed_at": "2026-12-20T12:37:53.898Z",
+          "receipt_count": 1307,
+          "verified_edge_count": 1716,
+          "range_receipt_count": 7
         },
         {
           "id": "kn-kp",
@@ -583,14 +607,14 @@
     }
   ],
   "latest_release": {
-    "collection": "snp-4",
-    "unit": "kn-snp-4",
-    "verified_edges": 4693,
+    "collection": "snp-5",
+    "unit": "kn-snp-5",
+    "verified_edges": 4961,
     "cross_text_hubs": 47,
     "hubs_in_all_released_canonical_books": 10,
-    "hubs_in_all_released_physical_shards": 8,
-    "exact_receipts": 2992,
+    "hubs_in_all_released_physical_shards": 7,
+    "exact_receipts": 3163,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T12:06:57.287Z"
+    "completed_at": "2026-12-20T12:37:53.898Z"
   }
 }
