@@ -56,3 +56,13 @@ test('network and oversized responses fail closed before any receipt is exposed'
   const oversize=createInlineReceiptLoader({digest,fetchSource:async()=>new Response('x',{headers:{'Content-Length':'1000001'}})});
   await assert.rejects(oversize(valid),/size check/);
 });
+
+import {buildUdLocatorMap} from './inline-source.mjs';
+test('Udāna native anchors are deterministic and exclude headings and summaries',()=>{
+ const p=(type,level,text)=>({type,level,text});
+ const a=[p('heading',2,'chapter'),p('centered',1,'1.1.'),p('heading',1,'title'),p('gatha',1,'exact Pali'),p('unindented',0,'end'),p('gatha',1,'summary')];
+ const b=a.map(x=>x.type==='gatha'?p('paragraph',1,'exact Sinhala'):x);
+ const m=buildUdLocatorMap({pages:[{pali:{entries:a},sinh:{entries:b}}]});
+ assert.equal(m.size,1);
+ assert.deepEqual(m.get('ud1.1#s01'),{sutta_ref:'ud1.1#s01',bjt_anchor:'kn-ud/0-3',pali:'exact Pali',sinhala:'exact Sinhala'});
+});

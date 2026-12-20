@@ -1,6 +1,13 @@
 export const key = x => String(x ?? '').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
 const usable = x => typeof x==='string' && !!x.trim() && !/^[-–—]+$/.test(x.trim());
 export const label = (n,lang) => [n?.['name_'+lang],n?.name_en,n?.name_sinhala,n?.id].find(usable) || '';
+export const BOOKS={dhp:{label:'Dhammapada',filename:'kn-dhp',color:'#f0b85d'},ud:{label:'Udāna',filename:'kn-ud',color:'#82b0ff'}};
+export function bookOf(ref){
+ if (typeof ref!=='string') return null;
+ if (/^dhp[1-9][0-9]{0,2}$/.test(ref)&&+ref.slice(3)<=423)return 'dhp';
+ if (/^ud[1-8][.](?:[1-9]|10)#s(?:0[1-9]|[1-9][0-9]{1,2})$/.test(ref))return 'ud';
+ return null;
+}
 export function verifiedGraph(raw,{linked=false}={}) {
   if (!Array.isArray(raw?.nodes) || !Array.isArray(raw?.edges)) throw Error('The generated graph has the wrong format.');
   const nodes = new Map();
@@ -8,24 +15,56 @@ export function verifiedGraph(raw,{linked=false}={}) {
     if(typeof n?.id!=='string' || nodes.has(n.id)) throw Error('Invalid or duplicate node ID.');
     nodes.set(n.id,n);
   }
-  const anchors=new Map(linked?Object.entries(raw.anchors??{}):[]);
-  if(linked) for(const [verse,anchor] of anchors) {
-    if(!/^dhp[1-9]\d{0,2}$/.test(verse)||+verse.slice(3)>423||!/^kn-dhp\/(0|[1-9]\d?)-(0|[1-9]\d?)$/.test(anchor)) throw Error('Invalid BJT citation anchor.');
+  const anchors=new Map(Object.entries(raw.anchors??{}));
+  const records=new Map(Object.entries(raw.record_metadata??{}));
+  for(const [ref,anchor] of anchors){
+    const b=bookOf(ref);
+    if(!b||typeof anchor!=='string'||!anchor.startsWith(BOOKS[b].filename+'/')||!/^kn-(?:dhp|ud)\/[0-9]{1,3}-[0-9]{1,3}$/.test(anchor))throw Error('Invalid BJT citation anchor.');
   }
   const edges = [];
   const links = new Map();
   for(const [i,e] of raw.edges.entries()) {
     if(e.status!=='verified') continue;
-    if(!nodes.has(e.source_id) || !nodes.has(e.target_id) || !/^dhp[1-9]\d*$/.test(e.sutta_ref) || (linked ? !anchors.has(e.sutta_ref) : !e.evidence_quote_pali?.trim() || !e.evidence_quote_sinhala?.trim()))
+    if(!nodes.has(e.source_id) || !nodes.has(e.target_id) || !bookOf(e.sutta_ref) || (linked ? !anchors.has(e.sutta_ref) : !e.evidence_quote_pali?.trim() || !e.evidence_quote_sinhala?.trim()))
       throw Error('A verified edge has no valid bilingual receipt or endpoint.');
-    const edge={...e,id:i};
+    const edge={...e,id:i,book:bookOf(e.sutta_ref)};
     edges.push(edge);
     for(const id of new Set([e.source_id,e.target_id])) {
       if(!links.has(id)) links.set(id,[]);
       links.get(id).push(edge);
     }
   }
-  return {nodes,edges,links,anchors};
+  const memberships=new Map();
+  for(const e of edges)for(const id of [e.source_id,e.target_id]){
+    if(!memberships.has(id))memberships.set(id,new Set());
+    memberships.get(id).add(e.book);
+  }
+  return {nodes,edges,links,anchors,records,memberships,collection:'all'};
+}
+export function scopeGraph(graph,collection){
+ if(collection==='all')return graph;
+ const edges=graph.edges.filter(e=>e.book===collection),links=new Map();
+ for(const e of edges)for(const id of new Set([e.source_id,e.target_id])){
+   if(!links.has(id))links.set(id,[]);
+   links.get(id).push(e);
+ }
+ return {...graph,edges,links,collection,nodes:new Map([...graph.nodes].filter(([id])=>links.has(id)))};
+}
+export function galaxyColor(n,g){
+ const b=g.memberships.get(n.id);
+ return b?.size===2?'#72dfb7':BOOKS[b?.values().next().value]?.color??'#b7c7db';
+}
+export function galaxyForce(memberships,mode){
+ let nodes=[];
+ function force(alpha){
+   const span=mode==='full'?170:100;
+   for(const n of nodes){const b=memberships.get(n.id);if(!b?.size)continue;
+     const x=b.size>1?0:b.has('dhp')?-span:span;
+     n.vx+=(x-n.x)*alpha*(b.size>1?.075:.044);n.vy-=n.y*alpha*.008;n.vz-=n.z*alpha*.011;
+   }
+ }
+ force.initialize=v=>{nodes=v;};
+ return force;
 }
 export function shortest(graph,start,end) {
   if(!graph.nodes.has(start) || !graph.nodes.has(end)) return null;

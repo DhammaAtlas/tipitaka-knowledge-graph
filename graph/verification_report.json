@@ -2,6 +2,7 @@
   "source_commit": "0e53332d94648a5a9a57c2cf54fa3dfd22556486",
   "source_sha256": {
     "kn-dhp.json": "15e297bf4fc14a4cba32cb330acd55caaa2844b1f6520162a9a352cc34ff97b2",
+    "kn-ud.json": "1e08bfc811ad49575241c1b65e3b5a3638b7149f0666281c8c427a22d972edd6",
     "anchors.tsv": "7bdd0bcb5d5b265f32173a39fb93b1af57a0015637760acc62fc3a40d8ab7048"
   },
   "total_verses_indexed": 423,
@@ -23,49 +24,51 @@
     "dhp332",
     "dhp333"
   ],
-  "total_nodes_extracted": 564,
-  "total_edges_extracted": 2007,
-  "verified_edges": 954,
-  "needs_review_edges": 1053,
+  "total_nodes_extracted": 1296,
+  "total_edges_extracted": 2893,
+  "verified_edges": 1843,
+  "needs_review_edges": 1050,
   "verified_by_relation": {
-    "part_of": 423,
-    "mentions": 456,
+    "part_of": 1121,
+    "mentions": 620,
     "causes": 18,
-    "leads_to": 22,
-    "quells": 3,
+    "leads_to": 23,
+    "quells": 9,
     "contrasts_with": 7,
-    "described_as": 7,
+    "described_as": 12,
     "approaches": 2,
     "straightens": 1,
-    "guards": 1,
+    "guards": 2,
     "releases_from": 2,
     "hinders": 1,
     "counters": 1,
     "likened_to": 4,
     "restrains": 1,
     "enjoins": 2,
-    "quelled_by": 3
+    "quelled_by": 3,
+    "conditions": 13,
+    "allows": 1
   },
   "review_reasons": {
-    "bilingual_mention_not_matched": 1052,
+    "bilingual_mention_not_matched": 1049,
     "bilingual_semantic_rule_not_matched": 1
   },
   "total_vaggas": 26,
-  "curated_entity_nodes": 115,
-  "verified_connected_nodes": 558,
+  "curated_entity_nodes": 141,
+  "verified_connected_nodes": 1291,
   "fallback_anchor_count": 14,
   "fallback_anchor_source": "native BJT chapter heading and verse coordinates, not CST",
   "original_mention_cohort": {
     "originally_flagged": 151,
-    "now_verified": 23,
-    "still_flagged": 128,
+    "now_verified": 25,
+    "still_flagged": 126,
     "originally_verified": 89,
     "now_quarantined": 12
   },
   "v2_mention_diagnostics": {
     "baseline_v2_flagged_mentions": 1040,
-    "now_verified": 63,
-    "still_in_review": 977,
+    "now_verified": 66,
+    "still_in_review": 974,
     "top_15_baseline_entities": [
       {
         "entity": "sacca",
@@ -100,8 +103,8 @@
         "baseline_pali_only": 2,
         "baseline_sinhala_only": 58,
         "baseline_neither": 0,
-        "now_verified": 0,
-        "still_in_review": 60
+        "now_verified": 1,
+        "still_in_review": 59
       },
       {
         "entity": "nibbana",
@@ -109,8 +112,8 @@
         "baseline_pali_only": 1,
         "baseline_sinhala_only": 47,
         "baseline_neither": 2,
-        "now_verified": 3,
-        "still_in_review": 47
+        "now_verified": 5,
+        "still_in_review": 45
       },
       {
         "entity": "elephant",
@@ -205,25 +208,113 @@
     ]
   },
   "semantic_summary": {
-    "edges_with_receipts": 75,
-    "distinct_directed_triples": 73,
-    "distinct_supporting_verses": 63,
+    "edges_with_receipts": 102,
+    "distinct_directed_triples": 100,
+    "distinct_supporting_verses": 73,
     "relations": {
       "causes": 18,
-      "leads_to": 22,
-      "quells": 3,
+      "leads_to": 23,
+      "quells": 9,
       "contrasts_with": 7,
-      "described_as": 7,
+      "described_as": 12,
       "approaches": 2,
       "straightens": 1,
-      "guards": 1,
+      "guards": 2,
       "releases_from": 2,
       "hinders": 1,
       "counters": 1,
       "likened_to": 4,
       "restrains": 1,
       "enjoins": 2,
-      "quelled_by": 3
+      "quelled_by": 3,
+      "conditions": 13,
+      "allows": 1
     }
-  }
+  },
+  "collections": {
+    "dhp": {
+      "verified_edges": 957,
+      "needs_review_edges": 1050,
+      "receipt_count": 423,
+      "lexical_mentions": 459,
+      "semantic": {
+        "edges_with_receipts": 75,
+        "distinct_directed_triples": 73,
+        "distinct_supporting_verses": 63,
+        "relations": {
+          "causes": 18,
+          "leads_to": 22,
+          "quells": 3,
+          "contrasts_with": 7,
+          "described_as": 7,
+          "approaches": 2,
+          "straightens": 1,
+          "guards": 1,
+          "releases_from": 2,
+          "hinders": 1,
+          "counters": 1,
+          "likened_to": 4,
+          "restrains": 1,
+          "enjoins": 2,
+          "quelled_by": 3
+        }
+      },
+      "verses": 423,
+      "vaggas": 26,
+      "native_heading_fallbacks": 14
+    },
+    "ud": {
+      "verified_edges": 886,
+      "needs_review_edges": 0,
+      "receipt_count": 618,
+      "lexical_mentions": 161,
+      "semantic": {
+        "edges_with_receipts": 27,
+        "distinct_directed_triples": 27,
+        "distinct_supporting_verses": 10,
+        "relations": {
+          "conditions": 13,
+          "quells": 6,
+          "described_as": 5,
+          "leads_to": 1,
+          "guards": 1,
+          "allows": 1
+        }
+      },
+      "suttas": 80,
+      "segments": 618,
+      "vaggas": 8,
+      "cst_mapped_sutta_starts": 78,
+      "native_heading_fallbacks": [
+        "ud6.5",
+        "ud6.6"
+      ],
+      "unnumbered_summary_rows_excluded": 11,
+      "sinhala_only_placeholders_excluded": [
+        [
+          34,
+          1
+        ],
+        [
+          65,
+          6
+        ]
+      ]
+    }
+  },
+  "total_exact_receipts": 1041,
+  "contextual_epithets_verified": [
+    {
+      "sutta_ref": "dhp21",
+      "target_id": "nibbana"
+    },
+    {
+      "sutta_ref": "dhp114",
+      "target_id": "nibbana"
+    },
+    {
+      "sutta_ref": "dhp126",
+      "target_id": "arahant"
+    }
+  ]
 }

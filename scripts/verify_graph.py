@@ -1,7 +1,8 @@
 """Rebuild trusted source index and quarantine any unverified relationship."""
 import json
 from collections import Counter
-from ingest_bjt import INDEX, INPUTS, PIN, build_index, dump, read_raw
+from ingest_bjt import INDEX, INPUTS, PIN, COLLECTIONS, build_corpus, dump, receipt_index, record_metadata
+from udana_graph import SEMANTIC_UD, contextual_epithet, structure_valid, udana_mention
 from reviewed_lexicon import diagnostics, sides
 from reviewed_semantics import V3, fingerprint, summary
 from extract_graph import GRAPH, BASELINE_LEX, LEX, SEMANTIC, TYPE_SET, extract
@@ -18,7 +19,7 @@ def verify(index,nodes,candidates):
         known[n['id']]=n
     if set(known)!=set(expected_by_id):
         raise ValueError('Missing expected pilot nodes')
-    verses={v['id']:v for v in index['verses']}
+    verses=receipt_index(index)
     verified, review, reasons = [],[],Counter()
     seen=set()
     for e in candidates:
@@ -36,11 +37,16 @@ def verify(index,nodes,candidates):
         elif (qp,qs)!=(row['pali'],row['sinhala']):
             reason='bilingual_verbatim_receipt_mismatch'
         elif r=='part_of':
-            if s!=ref or t!=row['chapter_id'] or known[s]['type']!='Verse' or known[t]['type']!='Vagga':
+            if not structure_valid(row,s,t,known):
                 reason='chapter_membership_mismatch'
         elif r=='mentions' and s==ref and t in LEX:
-            if not all(sides(row,t,LEX)):
+            accepted=(udana_mention(row,t) if ref.startswith('ud') else
+                      all(sides(row,t,LEX)) or contextual_epithet(row,t))
+            if not accepted:
                 reason='bilingual_mention_not_matched'
+        elif key in SEMANTIC_UD:
+            if fingerprint(row)!=SEMANTIC_UD[key][1]:
+                reason='reviewed_bilingual_context_mismatch'
         elif key in V3:
             if fingerprint(row)!=V3[key][1]:
                 reason='reviewed_bilingual_context_mismatch'
@@ -59,7 +65,7 @@ def verify(index,nodes,candidates):
     return verified,review,reasons
 
 def trusted_index():
-    raw_index=build_index(*(read_raw(name) for name in INPUTS))
+    raw_index=build_corpus()
     index=json.loads(INDEX.read_text(encoding='utf-8'))
     if index!=raw_index:
         raise ValueError('Processed index differs from reconstruction of the pinned bilingual source')
@@ -79,7 +85,12 @@ if __name__=='__main__':
     dump(GRAPH/'edges.json',ok)
     dump(GRAPH/'needs_review.json',review)
     connected={e[k] for e in ok for k in ('source_id','target_id')}
-    dump(GRAPH/'verified_graph.json',dict(nodes=[n for n in nodes if n['id'] in connected],edges=ok))
+    metadata=record_metadata(index)
+    approved_refs={e['sutta_ref'] for e in ok}
+    approved_metadata={r:m for r,m in metadata.items() if r in approved_refs}
+    dump(GRAPH/'verified_graph.json',dict(nodes=[n for n in nodes if n['id'] in connected],edges=ok,
+        anchors={r:m['bjt_anchor'] for r,m in approved_metadata.items()},
+        record_metadata=approved_metadata,collections=COLLECTIONS))
     cohort=set()
     old_verified=set()
     for row in index['verses']:
@@ -94,6 +105,24 @@ if __name__=='__main__':
     report=dict(source_commit=PIN,source_sha256={name:digest for name,(_,digest) in INPUTS.items()},total_verses_indexed=len(index['verses']),unnumbered_summary_rows_excluded=index['unnumbered_summary_rows_excluded'],verses_with_upstream_range=sum(v['upstream_range'] is not None for v in index['verses']),missing_upstream_range=[v['id'] for v in index['verses'] if v['upstream_range'] is None],total_nodes_extracted=len(nodes),total_edges_extracted=len(edges),verified_edges=len(ok),needs_review_edges=len(review),verified_by_relation=dict(Counter(e['relation_type'] for e in ok)),review_reasons=dict(reasons),total_vaggas=len(index['chapters']),curated_entity_nodes=sum(n['type'] in {'Concept','Person'} for n in nodes),verified_connected_nodes=len(connected),fallback_anchor_count=sum(v['anchor_origin']=='bjt_heading_fallback' for v in index['verses']),fallback_anchor_source='native BJT chapter heading and verse coordinates, not CST',original_mention_cohort=dict(originally_flagged=len(cohort),now_verified=len(cohort & now),still_flagged=len(cohort - now),originally_verified=len(old_verified),now_quarantined=len(old_verified-now)))
     report['v2_mention_diagnostics']=diagnostics(ok,review)
     report['semantic_summary']=summary(ok)
+    ud=index['udana']
+    by_book=dict()
+    for book in COLLECTIONS:
+        selected=[e for e in ok if metadata[e['sutta_ref']]['collection']==book]
+        book_review=[e for e in review if metadata[e['sutta_ref']]['collection']==book]
+        by_book[book]=dict(verified_edges=len(selected),needs_review_edges=len(book_review),
+            receipt_count=len({e['sutta_ref'] for e in selected}),
+            lexical_mentions=sum(e['relation_type']=='mentions' for e in selected),semantic=summary(selected))
+    by_book['dhp'].update(verses=len(index['verses']),vaggas=len(index['chapters']),native_heading_fallbacks=14)
+    by_book['ud'].update(suttas=len(ud['suttas']),segments=len(ud['segments']),vaggas=len(ud['chapters']),
+        cst_mapped_sutta_starts=78,native_heading_fallbacks=['ud6.5','ud6.6'],
+        unnumbered_summary_rows_excluded=ud['unnumbered_summary_rows_excluded'],
+        sinhala_only_placeholders_excluded=ud['sinhala_only_placeholders_excluded'])
+    report['collections']=by_book
+    report['total_exact_receipts']=len(approved_metadata)
+    all_receipts=receipt_index(index)
+    report['contextual_epithets_verified']=[{k:e[k] for k in ('sutta_ref','target_id')}
+       for e in ok if e['relation_type']=='mentions' and contextual_epithet(all_receipts[e['sutta_ref']],e['target_id'])]
     dump(GRAPH/'verification_report.json',report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
 

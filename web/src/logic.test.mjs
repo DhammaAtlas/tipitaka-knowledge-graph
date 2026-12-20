@@ -41,3 +41,14 @@ test('filters semantic isolates visually without removing them from search data'
  assert.deepEqual([...hubLabels(viewGraph(g,'concept'))],['a','b']);
  assert.deepEqual([...mainCluster(viewGraph(g,'concept'))],['a','b']);
 });
+
+import {scopeGraph,galaxyColor} from './logic.mjs';
+test('collection scope keeps shared nodes and rejects out-of-scope traversal',()=>{
+  const nodes=['a','shared','b'].map(id=>({id,type:'Concept'}));
+  const g=verifiedGraph({nodes,edges:[{...sample('a','shared'),sutta_ref:'dhp1'},{...sample('shared','b'),sutta_ref:'ud1.1#s01'}]});
+  assert.equal(g.memberships.get('shared').size,2);
+  assert.equal(galaxyColor(g.nodes.get('shared'),g),'#72dfb7');
+  assert.equal(preferredPath(scopeGraph(g,'dhp'),'a','b'),null);
+  assert.equal(preferredPath(scopeGraph(g,'all'),'a','b').edges.length,2);
+  assert.equal(preferredPath(scopeGraph(g,'ud'),'shared','b').edges.length,1);
+});

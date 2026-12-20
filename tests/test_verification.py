@@ -31,7 +31,7 @@ class PilotEvidenceTests(unittest.TestCase):
     def test_chapter_membership_and_fallback(self):
         self.assertEqual(len(self.index['chapters']),26)
         ok,no,_=verify(self.index,self.nodes,self.candidates)
-        chapter=[e for e in ok if e['relation_type']=='part_of']
+        chapter=[e for e in ok if e['relation_type']=='part_of' and e['sutta_ref'].startswith('dhp')]
         self.assertEqual(len(chapter),423)
         edge=next(e for e in chapter if e['sutta_ref']=='dhp320')
         self.assertEqual(edge['target_id'],'dhp-vagga-23')

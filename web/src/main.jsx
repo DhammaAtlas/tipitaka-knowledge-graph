@@ -1,6 +1,6 @@
 import React,{useState,useEffect,useMemo,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import {key,label,verifiedGraph,preferredPath,viewGraph,isSemantic,hubLabels,mainCluster} from './logic.mjs';
+import {key,label,verifiedGraph,preferredPath,viewGraph,isSemantic,hubLabels,mainCluster,scopeGraph,BOOKS,galaxyForce,galaxyColor} from './logic.mjs';
 import '@fontsource/noto-sans-sinhala/sinhala-400.css';
 import './style.css';
 import {loadInlineReceipt} from './inline-source.mjs';
@@ -9,14 +9,14 @@ const HOSTED=import.meta.env.VITE_HOSTED_RECEIPTS==='1';
 
 const colors={Vagga:'#f0b85d',Verse:'#7eafff',Sutta:'#7eafff',Concept:'#71dcba',Person:'#ff91ad',Place:'#c1a5ff',Event:'#ffe19d'};
 const edgeName=x=>x?.replaceAll('_',' ');
-const normType=t=>t==='Sutta'?'Verse':t;
+const normType=t=>t==='Segment'?'Sutta segment':t;
 function Cosmos({data,pick,path,selected,language,mode}) {
  const host=useRef(null), graph=useRef(null), props=useRef({}), updateLabels=useRef(()=>{}),fitView=useRef(()=>{}),[failed,fail]=useState(false);
  props.current={pick,path,selected,language};
  useEffect(()=>{
-  let active=true, observer, instance, timer, settled=false, height=400;
+  let active=true, observer, instance, timer, settled=false, height=400,ticks=0;
   const groups=new Map(), sprites=new Map(), hubs=hubLabels(data);
-  const cluster=mode==='full'?mainCluster(data):null;
+  const cluster=mode==='full'&&data.collection!=='all'?mainCluster(data):null;
   const dispose=id=>{const item=sprites.get(id);if(!item)return;item.sprite.removeFromParent();item.sprite.material.map?.dispose();item.sprite.material.dispose();sprites.delete(id);};
   const fit=(duration=420,all=false)=>{const el=host.current;if(!el||!instance)return;const pad=Math.max(16,Math.min(43,Math.round(Math.min(el.clientWidth,el.clientHeight)*.072)));instance.zoomToFit(duration,pad,!all&&cluster?.size?(n=>cluster.has(n.id)):undefined);};
   fitView.current=fit;
@@ -40,10 +40,11 @@ function Cosmos({data,pick,path,selected,language,mode}) {
      .linkLabel(e=>safe(edgeName(e.relation_type)+' · '+e.sutta_ref))
      .nodeThreeObject(n=>{const g=new THREE.Group();groups.set(n.id,g);queueMicrotask(()=>active&&updateLabels.current());return g;})
      .nodeThreeObjectExtend(true)
-     .nodeVal(n=>n.type==='Vagga'?8:n.type==='Verse'?1.2:3)
+     .nodeVal(n=>n.type==='Vagga'?8:['Verse','Segment'].includes(n.type)?1.2:3)
      .onNodeClick(n=>props.current.pick('node',n.id))
      .onLinkClick(e=>props.current.pick('edge',e.id))
-     .cooldownTicks(160).onEngineStop(()=>{settled=true;fit();});
+     .cooldownTicks(160).onEngineTick(()=>{if(++ticks===25||ticks===75)fit(250);}).onEngineStop(()=>{settled=true;fit();});
+    if(data.collection==='all'&&data.edges.some(e=>e.book==='dhp')&&data.edges.some(e=>e.book==='ud'))instance.d3Force('book-galaxies',galaxyForce(data.memberships,mode));
     updateLabels.current=()=>{
       const {selected,language}=props.current;
       const wanted=new Set(hubs);
@@ -87,8 +88,8 @@ function Cosmos({data,pick,path,selected,language,mode}) {
   })();
   function style(){
    const g=graph.current;if(!g)return;
-   g.nodeColor(n=>props.current.selected?.kind==='node'&&props.current.selected.id===n.id?'#fff4b9':props.current.path?.nodes.includes(n.id)?'#f8c577':colors[n.type]||'#b7c7db')
-    .linkColor(e=>props.current.path?.edges.includes(e.id)|| (props.current.selected?.kind==='edge'&&props.current.selected.id===e.id)?'#ffd485':'#536886')
+   g.nodeColor(n=>props.current.selected?.kind==='node'&&props.current.selected.id===n.id?'#fff4b9':props.current.path?.nodes.includes(n.id)?'#f8c577':galaxyColor(n,data))
+    .linkColor(e=>props.current.path?.edges.includes(e.id)|| (props.current.selected?.kind==='edge'&&props.current.selected.id===e.id)?'#ffd485':(BOOKS[e.book]?.color??'#536886'))
     .linkWidth(e=>props.current.path?.edges.includes(e.id)|| (props.current.selected?.kind==='edge'&&props.current.selected.id===e.id)?2:0.2)
     .linkOpacity(0.82);
   }
@@ -96,12 +97,12 @@ function Cosmos({data,pick,path,selected,language,mode}) {
  },[data,mode]);
  useEffect(()=>{
    const g=graph.current;if(!g)return;
-   g.nodeColor(n=>selected?.kind==='node'&&selected.id===n.id?'#fff4b9':path?.nodes.includes(n.id)?'#f8c577':colors[n.type]||'#b7c7db')
-    .linkColor(e=>path?.edges.includes(e.id)||(selected?.kind==='edge'&&selected.id===e.id)?'#ffd485':'#536886')
+   g.nodeColor(n=>selected?.kind==='node'&&selected.id===n.id?'#fff4b9':path?.nodes.includes(n.id)?'#f8c577':galaxyColor(n,data))
+    .linkColor(e=>path?.edges.includes(e.id)||(selected?.kind==='edge'&&selected.id===e.id)?'#ffd485':(BOOKS[e.book]?.color??'#536886'))
     .linkWidth(e=>path?.edges.includes(e.id)||(selected?.kind==='edge'&&selected.id===e.id)?2:0.2);
    updateLabels.current();
  },[path,selected,language]);
- return <div className="canvas" aria-label="3D network of verified relationships"><div className="scene" ref={host}/>{failed?<p className="canvas-note">3D rendering is unavailable on this device. Search, receipts, and Sutta Path still work.</p>:<div className="canvas-note"><span>Drag to orbit · Scroll or pinch to zoom</span><div className="fit-controls">{mode==='full'&&<button onClick={()=>fitView.current(450)}>Focus main cluster</button>}<button onClick={()=>fitView.current(450,true)}>Fit graph</button></div></div>}</div>;
+ return <div className="canvas" aria-label="3D network of verified relationships"><div className="scene" ref={host}/>{failed?<p className="canvas-note">3D rendering is unavailable on this device. Search, receipts, and Sutta Path still work.</p>:<div className="canvas-note"><span>Drag to orbit · Scroll or pinch to zoom</span><div className="fit-controls">{mode==='full'&&data.collection!=='all'&&<button onClick={()=>fitView.current(450)}>Focus main cluster</button>}<button onClick={()=>fitView.current(450,true)}>Fit graph</button></div></div>}</div>;
 }
 function ReceiptBody({edge,anchor}) {
  const [fetched,setFetched]=useState(null),[attempt,retry]=useState(0);
@@ -129,7 +130,7 @@ function ReceiptBody({edge,anchor}) {
  </>;
 }
 function App() {
- const [mode,setMode]=useState('concept');
+ const [mode,setMode]=useState('full'),[collection,setCollection]=useState('all');
  const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,retry]=useState(0),[language,lang]=useState('en'),[query,search]=useState(''),[selected,select]=useState(null),[receipt,receiptId]=useState(''),[a,setA]=useState(''),[b,setB]=useState(''),[computed,setComputed]=useState(null);
  const pick=(kind,id)=>{if(kind==='node' && data && !visible?.nodes.has(id))setMode('full');select({kind,id});receiptId('');};
  useEffect(()=>{
@@ -140,46 +141,51 @@ function App() {
    .then(raw=>verifiedGraph(raw,{linked:HOSTED})).then(x=>{if(active)setData(x);}).catch(e=>{if(active)setError(e.message);});
   return()=>{active=false;c.abort();};
  },[attempt]);
- const visible=useMemo(()=>data?viewGraph(data,mode):null,[data,mode]);
- const nodes=useMemo(()=>data?[...data.nodes.values()]:[],[data]);
+ const scoped=useMemo(()=>data?scopeGraph(data,collection):null,[data,collection]);
+ const visible=useMemo(()=>scoped?viewGraph(scoped,mode):null,[scoped,mode]);
+ const nodes=useMemo(()=>scoped?[...scoped.nodes.values()]:[],[scoped]);
  const options=useMemo(()=>nodes.filter(n=>n.type==='Concept').sort((a,b)=>label(a,language).localeCompare(label(b,language))),[nodes,language]);
  const matches=useMemo(()=>{const q=key(query);return q?nodes.filter(n=>[n.id,n.name_en,n.name_pali,n.name_sinhala,...(Array.isArray(n.aliases)?n.aliases:[])].some(x=>key(x).includes(q))):[];},[query,nodes]);
- const node=selected?.kind==='node'&&data?.nodes.get(selected.id);
- const edge=selected?.kind==='edge'&&data?.edges.find(e=>e.id===selected.id);
- const citations=node?[...new Map((data.links.get(node.id)||[]).map(e=>[e.sutta_ref,e])).values()].sort((a,b)=>+a.sutta_ref.slice(3)-+b.sutta_ref.slice(3)):edge?[edge]:[];
+ const node=selected?.kind==='node'&&scoped?.nodes.get(selected.id);
+ const edge=selected?.kind==='edge'&&scoped?.edges.find(e=>e.id===selected.id);
+ const citations=node?[...new Map((scoped.links.get(node.id)||[]).map(e=>[e.sutta_ref,e])).values()].sort((a,b)=>a.sutta_ref.localeCompare(b.sutta_ref,'en',{numeric:true})):edge?[edge]:[];
  const shown=citations.find(e=>e.sutta_ref===receipt)||citations[0];
  const path=computed?.path;
- const showPath=()=>{const result=preferredPath(data,a,b);if(result&&!result.semanticOnly)setMode('full');setComputed({path:result});};
- const totalVerses=nodes.filter(n=>normType(n.type)==='Verse').length;
+ const showPath=()=>{const result=preferredPath(scoped,a,b);if(result&&!result.semanticOnly)setMode('full');setComputed({path:result});};
+ const refs=new Set(scoped?.edges.map(e=>e.sutta_ref)??[]);
+ const verseCount=[...refs].filter(ref=>ref.startsWith('dhp')).length;
+ const udRefs=[...refs].filter(ref=>ref.startsWith('ud'));
+ const discourseCount=new Set(udRefs.map(ref=>ref.split('#')[0])).size;
+ const setScope=value=>{setCollection(value);select(null);receiptId('');setComputed(null);setA('');setB('');};
  const entities=nodes.filter(n=>n.type==='Concept'||n.type==='Person').length;
  return <div data-label-language={language}>
- <header><div><span className="eyebrow">TIPIṬAKA KNOWLEDGE GRAPH / DHAMMAPADA</span><h1>Dhammapada Cosmos</h1><p>Explore verses and verified connections in three languages.</p></div>
+ <header><div><span className="eyebrow">TIPIṬAKA KNOWLEDGE GRAPH / KHUDDAKA NIKĀYA</span><h1>Tipiṭaka Cosmos</h1><p>Explore the Dhammapada and Udāna, connected through shared concepts.</p></div>
  <label>Node labels<select value={language} onChange={e=>lang(e.target.value)}><option value="en">English</option><option value="pali">Pāli</option><option value="sinhala">සිංහල</option></select>{language==='pali'&&<small className="subtle">English shown for analytic labels without Pāli names.</small>}</label></header>
  {error?<main className="notice" role="alert"><strong>Could not load the verified graph.</strong><p>{error}</p><button onClick={()=>retry(n=>n+1)}>Retry</button></main>:!data?<main className="notice" role="status">Loading verified graph…</main>:
  <main className="layout">
  <section aria-label="Graph explorer">
-  <div className="modes" aria-label="Graph view"><button aria-pressed={mode==='concept'} onClick={()=>setMode('concept')}>Concept Graph</button><button aria-pressed={mode==='full'} onClick={()=>setMode('full')}>Full Cosmos</button><div className="stats" aria-label="Graph totals"><span>Total Verses <strong>{totalVerses}</strong></span><span>Verified Edges <strong>{data.edges.length}</strong></span><span>Entities (connected) <strong>{entities}</strong></span></div></div>
-  <nav className="legend" aria-label="Node colours">{Object.entries(colors).filter(([t])=>[...visible.nodes.values()].some(n=>n.type===t)).map(([t,c])=><span key={t}><i style={{background:c}}/>{normType(t)}</span>)}<span className="counts">{visible.nodes.size} visible nodes · {visible.edges.length} links</span></nav>
+  <div className="modes" aria-label="Graph view"><label className="collection-filter">Collection<select value={collection} onChange={e=>setScope(e.target.value)}><option value="all">All Collections</option><option value="dhp">Dhammapada</option><option value="ud">Udāna</option></select></label><button aria-pressed={mode==='concept'} onClick={()=>setMode('concept')}>Concept Graph</button><button aria-pressed={mode==='full'} onClick={()=>setMode('full')}>Full Cosmos</button><div className="stats" aria-label="Graph totals">{collection!=='ud'&&<span>Dhammapada verses <strong>{verseCount}</strong></span>}{collection!=='dhp'&&<span>Udāna suttas <strong>{discourseCount}</strong> · segments <strong>{udRefs.length}</strong></span>}<span>Verified Edges <strong>{scoped.edges.length}</strong></span><span>Entities (connected) <strong>{entities}</strong></span></div></div>
+  <nav className="legend" aria-label="Node colours">{Object.entries(BOOKS).filter(([book])=>collection==='all'||collection===book).map(([book,info])=><span key={book}><i style={{background:info.color}}/>{info.label}</span>)}<span><i style={{background:'#72dfb7'}}/>Shared concepts</span><span className="counts">{visible.nodes.size} visible nodes · {visible.edges.length} links</span></nav>
   {visible.nodes.size?<Cosmos data={visible} pick={pick} path={path} selected={selected} language={language} mode={mode}/>:<p className="notice">No connected nodes in this view. Switch to Full Cosmos or use search.</p>}
  </section>
  <aside>
  <section>
-  <h2>Find a node</h2><label>Search Sinhala, Pāli or English<input type="search" value={query} onChange={e=>search(e.target.value)} placeholder="e.g. Dukkha or dhp278"/></label>
-  {query.trim()&&<><p role="status" className="subtle">{matches.length} results{matches.length>30?' · showing 30':''}</p><ul className="results">{matches.slice(0,30).map(n=><li key={n.id}><button onClick={()=>pick('node',n.id)}><i style={{background:colors[n.type]}}/>{label(n,language)} <span className="subtle">{normType(n.type)}</span></button></li>)}</ul></>}
+  <h2>Find a node</h2><label>Search Sinhala, Pāli or English<input type="search" value={query} onChange={e=>search(e.target.value)} placeholder="e.g. Dukkha, dhp278 or ud1.1"/></label>
+  {query.trim()&&<><p role="status" className="subtle">{matches.length} results{matches.length>30?' · showing 30':''}</p><ul className="results">{matches.slice(0,30).map(n=><li key={n.id}><button onClick={()=>pick('node',n.id)}><i style={{background:galaxyColor(n,data)}}/>{label(n,language)} <span className="subtle">{normType(n.type)}</span></button></li>)}</ul></>}
  </section>
  <section>
-  <h2>Sutta Path</h2><p className="subtle">Semantic relations first. If none connect the concepts, minimise non-semantic hops, then total hops. Browsing either way does not reverse a link’s meaning.</p>
+  <h2>Sutta Path</h2><p className="subtle">Within the selected collection. Semantic relations first. If none connect the concepts, minimise non-semantic hops, then total hops. Browsing either way does not reverse a link’s meaning.</p>
   <div className="pair">{[[a,setA,'From'],[b,setB,'To']].map(([v,set,t])=><label key={t}>{t}<select value={v} onChange={e=>{set(e.target.value);setComputed(null);}}><option value="">Choose a concept</option>{options.map(n=><option value={n.id} key={n.id}>{label(n,language)}</option>)}</select></label>)}</div>
   <button className="primary" disabled={!a||!b} onClick={showPath}>Find shortest path</button>{computed&&<button onClick={()=>setComputed(null)}>Clear</button>}
-  <div aria-live="polite">{computed&&(path?<><p>{path.edges.length} verified hops · {path.semanticOnly?'Semantic route':'Route includes verse or chapter links'}</p><ol className="path">{path.edges.map((id,index)=>{const e=data.edges.find(x=>x.id===id);return <li key={id}><details open><summary>{label(data.nodes.get(path.nodes[index]),language)} → {label(data.nodes.get(path.nodes[index+1]),language)}</summary><p className="subtle">{edgeName(e.relation_type)} · {e.sutta_ref}{isSemantic(e,data)?' · semantic':''}</p><button className="link" onClick={()=>pick('edge',id)}>Open receipt drawer</button><ReceiptBody edge={e} anchor={data.anchors.get(e.sutta_ref)}/></details></li>;})}</ol></>:<p>No verified path connects those concepts.</p>)}</div>
+  <div aria-live="polite">{computed&&(path?<><p>{path.edges.length} verified hops · {path.semanticOnly?'Semantic route':'Route includes verse or chapter links'}</p><ol className="path">{path.edges.map((id,index)=>{const e=scoped.edges.find(x=>x.id===id);return <li key={id}><details open><summary>{label(data.nodes.get(path.nodes[index]),language)} → {label(data.nodes.get(path.nodes[index+1]),language)}</summary><p className="subtle">{edgeName(e.relation_type)} · {e.sutta_ref}{isSemantic(e,data)?' · semantic':''}</p><button className="link" onClick={()=>pick('edge',id)}>Open receipt drawer</button><ReceiptBody edge={e} anchor={data.anchors.get(e.sutta_ref)}/></details></li>;})}</ol></>:<p>No verified path connects those concepts.</p>)}</div>
  </section>
  <section aria-live="polite" className="receipt receipt-drawer" tabIndex={0} aria-label="Scrollable citation receipt drawer">
   <h2>Citation receipt</h2>
   {node&&<><h3>{label(node,language)}</h3>{node.description&&<p className="subtle">{node.description}</p>}</>}
   {edge&&<h3>{label(data.nodes.get(edge.source_id),language)} → {edgeName(edge.relation_type)} → {label(data.nodes.get(edge.target_id),language)}</h3>}
   {!shown?<p className="subtle">{selected?'No receipt on this node.':'Select a node or link in the graph, search results, or Sutta Path.'}</p>:<>
-   {citations.length>1&&<label>Verified verse<select value={shown.sutta_ref} onChange={e=>receiptId(e.target.value)}>{citations.map(x=><option value={x.sutta_ref} key={x.sutta_ref}>{x.sutta_ref}</option>)}</select></label>}
-   <span className="tag">{shown.sutta_ref} · VERIFIED</span>
+   {citations.length>1&&<label>Verified source passage<select value={shown.sutta_ref} onChange={e=>receiptId(e.target.value)}>{citations.map(x=><option value={x.sutta_ref} key={x.sutta_ref}>{x.sutta_ref}</option>)}</select></label>}
+   <span className="tag">{BOOKS[shown.book]?.label} · {shown.sutta_ref} · VERIFIED</span>
    <ReceiptBody edge={shown} anchor={data.anchors.get(shown.sutta_ref)}/>
   </>}
  </section>

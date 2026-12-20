@@ -5,6 +5,7 @@ import re
 import csv
 from pathlib import Path
 from urllib.request import urlopen
+from ingest_udana import build_udana
 
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/'data/raw'
@@ -12,6 +13,7 @@ INDEX=ROOT/'data/processed/verses.json'
 PIN='0e53332d94648a5a9a57c2cf54fa3dfd22556486'
 INPUTS={
  'kn-dhp.json':('public/static/text/kn-dhp.json','15e297bf4fc14a4cba32cb330acd55caaa2844b1f6520162a9a352cc34ff97b2'),
+ 'kn-ud.json':('public/static/text/kn-ud.json','1e08bfc811ad49575241c1b65e3b5a3638b7149f0666281c8c427a22d972edd6'),
  'anchors.tsv':('dev/cst-map/anchors.tsv','7bdd0bcb5d5b265f32173a39fb93b1af57a0015637760acc62fc3a40d8ab7048'),
 }
 def dump(path, obj):
@@ -99,13 +101,32 @@ def build_index(raw, tsv):
         verse['fallback_range']='Dhp 320-333'
     return dict(chapters=chapters,source_commit=PIN, unnumbered_summary_rows_excluded=summaries, verses=list(verses.values()))
 
+COLLECTIONS={'dhp':{'label':'Dhammapada','filename':'kn-dhp'},'ud':{'label':'Udāna','filename':'kn-ud'}}
+
+def build_corpus(fetch=False):
+    tsv=read_raw('anchors.tsv',fetch)
+    dhp=build_index(read_raw('kn-dhp.json',fetch),tsv)
+    return dict(**dhp,udana=build_udana(read_raw('kn-ud.json',fetch),tsv))
+
+def receipt_index(index):
+    return {r['id']:r for r in (*index['verses'],*index['udana']['segments'])}
+
+def record_metadata(index):
+    d={r['id']:dict(collection='dhp',kind='verse',sutta_id=r['id'],bjt_anchor=r['bjt_anchor'])
+       for r in index['verses']}
+    d.update({r['id']:dict(collection='ud',kind='segment',sutta_id=r['sutta_id'],bjt_anchor=r['bjt_anchor'])
+              for r in index['udana']['segments']})
+    return d
+
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--fetch',action='store_true',help='Download missing pinned source files')
     args=p.parse_args()
-    obj=build_index(*(read_raw(x,args.fetch) for x in INPUTS))
+    obj=build_corpus(args.fetch)
     dump(INDEX,obj)
     print('14 local BJT heading fallbacks: Dhp 320–333 (Nāgavagga); no fabricated CST IDs')
+    print('2 Udāna native heading fallbacks: Ud 6.5 and 6.6; no fabricated CST IDs')
+    print(f"Indexed {len(obj['udana']['suttas'])} Udāna suttas with {len(obj['udana']['segments'])} exact paired segments")
     print(f"Indexed {len(obj['verses'])} canonical verses")
 

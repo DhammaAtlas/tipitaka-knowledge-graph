@@ -3,10 +3,5 @@
 [data-label-language=sinhala] select,[data-label-language=sinhala] .results button,[data-label-language=pali] select,[data-label-language=pali] .results button{font-family:"Noto Sans Sinhala",system-ui,sans-serif}
 .layout{width:100%;grid-template-columns:minmax(0,1fr) minmax(330px,clamp(350px,29vw,430px));align-items:start}.layout>section{min-width:0}.modes{column-gap:12px}.modes .stats{min-width:0}.legend{gap:10px}.canvas{height:clamp(460px,calc(100dvh - 214px),900px);overflow:hidden;isolation:isolate}.scene{max-width:100%;max-height:100%}.scene canvas{display:block}.canvas .scene canvas:focus-visible{outline-offset:-3px}.layout aside{max-height:calc(100dvh - 135px);min-height:0}.canvas-note{z-index:1}.receipt-drawer{overscroll-behavior:contain}.modes button{white-space:nowrap}@media(max-width:930px){.layout{grid-template-columns:minmax(0,1fr) 310px}.stats{margin-left:0}}@media(max-width:760px){.layout{display:block}.layout aside{max-height:none;border-left:0}.canvas{height:clamp(300px,48dvh,480px)}.modes{padding:8px 12px;gap:6px}.legend{padding:8px 12px}.modes .stats{margin-left:0;flex-basis:100%}.receipt-drawer{max-height:50dvh}}
 .fit-controls{display:flex;gap:5px;flex-wrap:wrap;justify-content:end}.fit-controls button{white-space:nowrap}
-.bilingual-verse { min-width:0; }
-.bilingual-verse>div { min-width:0; }
-.bilingual-verse blockquote { white-space:pre-wrap; overflow-wrap:anywhere; }
-.source-state { margin:.75rem 0; color:#adc2db; }
-.source-links { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0; min-width:0; }
-.source-links a { display:inline-block; max-width:100%; padding:.38rem .58rem; border:1px solid #405776; border-radius:.5rem; color:#bcd7fa; overflow-wrap:anywhere; text-decoration:none; }
-.source-links a:hover { color:white; background:#203454; }
+.collection-filter{display:flex;align-items:center;gap:7px}.collection-filter select{width:auto;margin:0}.modes .stats{font-variant-numeric:tabular-nums}@media(max-width:760px){.collection-filter{flex-basis:100%}}
+@media(min-width:761px){.canvas{height:clamp(385px,calc(100dvh - 290px),900px)}}
