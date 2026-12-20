@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "pinned_source": {
+    "repository": "pathnirvana/tipitaka.lk",
+    "commit": "0e53332d94648a5a9a57c2cf54fa3dfd22556486",
+    "directory": "public/static/text",
+    "scope": "All pinned JSON files whose names begin kn-, dn-, mn-, sn- or an-",
+    "source_file_count": 128
+  },
+  "selection_policy": "Visit phases and items in array order; for the earliest pending item with units, visit its first pending unit only. The parent stays pending until every unit is done. Split any other multi-file item by validated native boundaries if needed; a filename boundary alone is not evidence of a textual boundary.",
+  "completion_policy": "A unit is done only after bilingual provenance, tests, Worker budgets, CI and live grounding/deployment checks. Record completed_at (UTC), receipt_count, and verified_edge_count for each new unit. Do not mark partially completed units done.",
+  "source_aliases": {
+    "kn-kp": "kn-khp",
+    "kn-ja": "kn-jat"
+  },
+  "already_released": [
+    {
+      "id": "dhp",
+      "title": "Dhammapada",
+      "status": "done",
+      "source_files": [
+        "kn-dhp.json"
+      ],
+      "receipt_count": 423,
+      "verified_edge_count": 957,
+      "verified_in": "7f1b0f49bfe61b2c5a3dc776f3908565fb4766a4"
+    },
+    {
+      "id": "ud",
+      "title": "Udāna",
+      "status": "done",
+      "source_files": [
+        "kn-ud.json"
+      ],
+      "receipt_count": 618,
+      "verified_edge_count": 886,
+      "verified_in": "7f1b0f49bfe61b2c5a3dc776f3908565fb4766a4"
+    },
+    {
+      "id": "iti",
+      "title": "Itivuttaka",
+      "status": "done",
+      "source_files": [
+        "kn-iti.json"
+      ],
+      "receipt_count": 815,
+      "verified_edge_count": 1402,
+      "verified_in": "7f1b0f49bfe61b2c5a3dc776f3908565fb4766a4"
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "title": "Khuddaka Nikāya (Core Sutta Books)",
+      "items": [
+        {
+          "id": "kn-snp",
+          "title": "Sutta Nipāta",
+          "status": "pending",
+          "source_files": [
+            "kn-snp.json",
+            "kn-snp-2.json",
+            "kn-snp-3.json",
+            "kn-snp-4.json",
+            "kn-snp-5.json"
+          ],
+          "units": [
+            {
+              "id": "kn-snp-1",
+              "title": "Uragavagga",
+              "status": "pending",
+              "source_files": [
+                "kn-snp.json"
+              ]
+            },
+            {
+              "id": "kn-snp-2",
+              "title": "Cūḷavagga",
+              "status": "pending",
+              "source_files": [
+                "kn-snp-2.json"
+              ]
+            },
+            {
+              "id": "kn-snp-3",
+              "title": "Mahāvagga",
+              "status": "pending",
+              "source_files": [
+                "kn-snp-3.json"
+              ]
+            },
+            {
+              "id": "kn-snp-4",
+              "title": "Aṭṭhakavagga",
+              "status": "pending",
+              "source_files": [
+                "kn-snp-4.json"
+              ]
+            },
+            {
+              "id": "kn-snp-5",
+              "title": "Pārāyanavagga",
+              "status": "pending",
+              "source_files": [
+                "kn-snp-5.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kn-kp",
+          "title": "Khuddakapāṭha",
+          "status": "pending",
+          "source_files": [
+            "kn-khp.json"
+          ]
+        },
+        {
+          "id": "kn-thag",
+          "title": "Theragāthā",
+          "status": "pending",
+          "source_files": [
+            "kn-thag.json",
+            "kn-thag-11.json"
+          ]
+        },
+        {
+          "id": "kn-thig",
+          "title": "Therīgāthā",
+          "status": "pending",
+          "source_files": [
+            "kn-thig.json"
+          ]
+        },
+        {
+          "id": "kn-vv",
+          "title": "Vimānavatthu",
+          "status": "pending",
+          "source_files": [
+            "kn-vv.json"
+          ]
+        },
+        {
+          "id": "kn-pv",
+          "title": "Petavatthu",
+          "status": "pending",
+          "source_files": [
+            "kn-pv.json"
+          ]
+        },
+        {
+          "id": "kn-bv",
+          "title": "Buddhavaṃsa",
+          "status": "pending",
+          "source_files": [
+            "kn-bv.json"
+          ]
+        },
+        {
+          "id": "kn-cp",
+          "title": "Cariyāpiṭaka",
+          "status": "pending",
+          "source_files": [
+            "kn-cp.json"
+          ]
+        },
+        {
+          "id": "kn-ja",
+          "title": "Jātaka",
+          "status": "pending",
+          "source_files": [
+            "kn-jat.json",
+            "kn-jat-5.json",
+            "kn-jat-11.json",
+            "kn-jat-15.json",
+            "kn-jat-18.json",
+            "kn-jat-22-6.json",
+            "kn-jat-22-10.json",
+            "kn-jat-22.json"
+          ]
+        },
+        {
+          "id": "kn-mn",
+          "title": "Mahāniddesa",
+          "status": "pending",
+          "source_files": [
+            "kn-mn.json",
+            "kn-mn-6.json",
+            "kn-mn-14.json"
+          ]
+        },
+        {
+          "id": "kn-nc",
+          "title": "Cūḷaniddesa",
+          "status": "pending",
+          "source_files": [
+            "kn-nc.json",
+            "kn-nc-5.json",
+            "kn-nc-18.json"
+          ]
+        },
+        {
+          "id": "kn-ps",
+          "title": "Paṭisambhidāmagga",
+          "status": "pending",
+          "source_files": [
+            "kn-ps.json",
+            "kn-ps-1-1-17.json",
+            "kn-ps-1-2.json",
+            "kn-ps-1-3.json",
+            "kn-ps-1-4.json",
+            "kn-ps-1-5.json",
+            "kn-ps-1-6.json",
+            "kn-ps-2.json",
+            "kn-ps-3.json"
+          ]
+        },
+        {
+          "id": "kn-ap",
+          "title": "Apadāna",
+          "status": "pending",
+          "source_files": [
+            "kn-ap.json",
+            "kn-ap-1-5.json",
+            "kn-ap-1-19.json",
+            "kn-ap-1-33.json",
+            "kn-ap-1-41.json",
+            "kn-ap-1-45.json",
+            "kn-ap-1-53.json",
+            "kn-ap-2.json"
+          ]
+        },
+        {
+          "id": "kn-nett",
+          "title": "Nettippakaraṇa",
+          "status": "pending",
+          "source_files": [
+            "kn-nett.json",
+            "kn-nett-3-3.json"
+          ]
+        },
+        {
+          "id": "kn-petk",
+          "title": "Peṭakopadesa",
+          "status": "pending",
+          "source_files": [
+            "kn-petk.json",
+            "kn-petk-6.json"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "title": "Dīgha Nikāya",
+      "items": [
+        {
+          "id": "dn-1",
+          "title": "Sīlakkhandhavagga",
+          "status": "pending",
+          "source_files": [
+            "dn-1.json",
+            "dn-1-3.json",
+            "dn-1-6.json",
+            "dn-1-11.json"
+          ]
+        },
+        {
+          "id": "dn-2",
+          "title": "Mahāvagga",
+          "status": "pending",
+          "source_files": [
+            "dn-2.json",
+            "dn-2-3.json",
+            "dn-2-4.json",
+            "dn-2-7.json"
+          ]
+        },
+        {
+          "id": "dn-3",
+          "title": "Pāthikavagga",
+          "status": "pending",
+          "source_files": [
+            "dn-3.json",
+            "dn-3-5.json",
+            "dn-3-10.json"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "title": "Majjhima Nikāya",
+      "items": [
+        {
+          "id": "mn-1",
+          "title": "Mūlapaṇṇāsa",
+          "status": "pending",
+          "source_files": [
+            "mn-1.json",
+            "mn-1-2.json",
+            "mn-1-3.json",
+            "mn-1-4.json",
+            "mn-1-5.json"
+          ]
+        },
+        {
+          "id": "mn-2",
+          "title": "Majjhimapaṇṇāsa",
+          "status": "pending",
+          "source_files": [
+            "mn-2.json",
+            "mn-2-2.json",
+            "mn-2-3.json",
+            "mn-2-4.json",
+            "mn-2-5.json"
+          ]
+        },
+        {
+          "id": "mn-3",
+          "title": "Uparipaṇṇāsa",
+          "status": "pending",
+          "source_files": [
+            "mn-3.json",
+            "mn-3-2.json",
+            "mn-3-3.json",
+            "mn-3-4.json",
+            "mn-3-5.json"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "title": "Saṃyutta Nikāya",
+      "items": [
+        {
+          "id": "sn-1",
+          "title": "Sagāthāvagga",
+          "status": "pending",
+          "source_files": [
+            "sn-1.json",
+            "sn-1-3.json",
+            "sn-1-7.json"
+          ]
+        },
+        {
+          "id": "sn-2",
+          "title": "Nidānavagga",
+          "status": "pending",
+          "source_files": [
+            "sn-2.json",
+            "sn-2-1-5.json",
+            "sn-2-2.json",
+            "sn-2-5.json"
+          ]
+        },
+        {
+          "id": "sn-3",
+          "title": "Khandhavagga",
+          "status": "pending",
+          "source_files": [
+            "sn-3.json",
+            "sn-3-1-2.json",
+            "sn-3-1-3.json",
+            "sn-3-2.json",
+            "sn-3-7.json"
+          ]
+        },
+        {
+          "id": "sn-4",
+          "title": "Saḷāyatanavagga",
+          "status": "pending",
+          "source_files": [
+            "sn-4.json",
+            "sn-4-1-12.json",
+            "sn-4-2.json",
+            "sn-4-8.json"
+          ]
+        },
+        {
+          "id": "sn-5",
+          "title": "Mahāvagga",
+          "status": "pending",
+          "source_files": [
+            "sn-5.json",
+            "sn-5-2.json",
+            "sn-5-3.json",
+            "sn-5-4.json",
+            "sn-5-7.json",
+            "sn-5-11.json",
+            "sn-5-12.json"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "title": "Aṅguttara Nikāya",
+      "items": [
+        {
+          "id": "an-1",
+          "title": "Ekakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-1.json"
+          ]
+        },
+        {
+          "id": "an-2",
+          "title": "Dukanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-2.json"
+          ]
+        },
+        {
+          "id": "an-3",
+          "title": "Tikanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-3.json",
+            "an-3-2.json",
+            "an-3-3.json"
+          ]
+        },
+        {
+          "id": "an-4",
+          "title": "Catukkanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-4.json",
+            "an-4-2.json",
+            "an-4-3.json",
+            "an-4-4.json",
+            "an-4-5.json"
+          ]
+        },
+        {
+          "id": "an-5",
+          "title": "Pañcakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-5.json",
+            "an-5-2.json",
+            "an-5-3.json",
+            "an-5-4.json",
+            "an-5-5.json"
+          ]
+        },
+        {
+          "id": "an-6",
+          "title": "Chakkanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-6.json",
+            "an-6-2.json"
+          ]
+        },
+        {
+          "id": "an-7",
+          "title": "Sattakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-7.json",
+            "an-7-2.json"
+          ]
+        },
+        {
+          "id": "an-8",
+          "title": "Aṭṭhakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-8.json",
+            "an-8-2.json"
+          ]
+        },
+        {
+          "id": "an-9",
+          "title": "Navakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-9.json"
+          ]
+        },
+        {
+          "id": "an-10",
+          "title": "Dasakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-10.json",
+            "an-10-2.json",
+            "an-10-3.json",
+            "an-10-4.json",
+            "an-10-5.json"
+          ]
+        },
+        {
+          "id": "an-11",
+          "title": "Ekādasakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-11.json"
+          ]
+        }
+      ]
+    }
+  ]
+}
