@@ -26,7 +26,7 @@ V3=_rules()
 BY_VERSE={}
 for key in V3:
     BY_VERSE.setdefault(key[0],[]).append(key)
-LABELS_V3=dict(line.split('\t') for line in lines('semantic_labels_v3.tsv'))
+LABELS_V3={k:(si,pa) for k,si,pa in (line.split('\t') for line in lines('semantic_labels_v3.tsv'))}
 def summary(edges):
     semantic=[e for e in edges if e['relation_type'] not in {'mentions','part_of'}]
     return dict(edges_with_receipts=len(semantic),

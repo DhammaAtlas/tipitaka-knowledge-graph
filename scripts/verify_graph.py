@@ -16,7 +16,7 @@ def verify(index,nodes,candidates):
     expected_by_id={n['id']:n for n in expected}
     known={}
     for n in nodes:
-        if set(n)!=NODE_KEYS or not all(isinstance(v,str) and v for v in n.values()) or n['type'] not in TYPE_SET or n['id'] in known or n!=expected_by_id.get(n['id']):
+        if set(n)!=NODE_KEYS or not all(isinstance(v,str) and v for v in n.values()) or not n['id'].isascii() or n['name_pali'].strip() in {'', '—'} or n['type'] not in TYPE_SET or n['id'] in known or n!=expected_by_id.get(n['id']):
             raise ValueError('Invalid, compromised or duplicate node')
         known[n['id']]=n
     if set(known)!=set(expected_by_id):

@@ -75,7 +75,7 @@ def edge(row,s,t,r):
 def extract(index):
     nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
     nodes.extend(node(c['id'],'Vagga',c['pali'],c['sinhala'],VAGGA_EN[c['number']-1],f"Dhammapada chapter {c['number']}") for c in index['chapters'])
-    nodes.extend(node(k,'Concept','—',si,k.replace('_',' ').title(),'Verse-scoped analytic label; no standard Pāli headword asserted') for k,si in LABELS_V3.items())
+    nodes.extend(node(k,'Concept',pa,si,k.replace('_',' ').title(),'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote') for k,(si,pa) in LABELS_V3.items())
     prior=baseline_pairs()
     candidates=[]
     for row in index['verses']:

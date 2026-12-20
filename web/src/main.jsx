@@ -1,3 +1,4 @@
+import McpDialog from './mcp-dialog.jsx';
 import React,{useState,useEffect,useMemo,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {key,label,verifiedGraph,preferredPath,viewGraph,isSemantic,hubLabels,mainCluster,scopeGraph,BOOKS,galaxyForce,galaxyColor} from './logic.mjs';
@@ -162,7 +163,7 @@ function App() {
  const entities=nodes.filter(n=>n.type==='Concept'||n.type==='Person').length;
  return <div data-label-language={language}>
  <header><div><span className="eyebrow">TIPIṬAKA KNOWLEDGE GRAPH / KHUDDAKA NIKĀYA</span><h1>Tipiṭaka Cosmos</h1><p>Explore the Dhammapada, Udāna and Itivuttaka, connected through shared concepts.</p></div>
- <label>Node labels<select value={language} onChange={e=>lang(e.target.value)}><option value="en">English</option><option value="pali">Pāli</option><option value="sinhala">සිංහල</option></select>{language==='pali'&&<small className="subtle">English shown for analytic labels without Pāli names.</small>}</label></header>
+ <div className="header-controls"><McpDialog/><label>Node labels<select value={language} onChange={e=>lang(e.target.value)}><option value="en">English</option><option value="pali">Pāli</option><option value="sinhala">සිංහල</option></select>{language==='pali'&&<small className="subtle">Analytic labels are editorial; see receipts for source wording.</small>}</label></div></header>
  {error?<main className="notice" role="alert"><strong>Could not load the verified graph.</strong><p>{error}</p><button onClick={()=>retry(n=>n+1)}>Retry</button></main>:!data?<main className="notice" role="status">Loading verified graph…</main>:
  <main className="layout">
  <section aria-label="Graph explorer">

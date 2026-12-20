@@ -18,7 +18,7 @@ def _rules():
     return compiled
 
 SEMANTIC_UD=_rules()
-UD_LABELS_V5=dict(line.split('\t') for line in lines('udana_semantic_labels.tsv'))
+UD_LABELS_V5={k:(si,pa) for k,si,pa in (line.split('\t') for line in lines('udana_semantic_labels.tsv'))}
 EPITHETS={
  ('dhp21','nibbana'):(('අමතපදං',),('නිර්‍වාණාධිගම',)),
  ('dhp114','nibbana'):(('අමතං පදං',),('මරණරහිත පදය','මහානිර්‍වාණය')),
@@ -51,9 +51,9 @@ def contextual_epithet(row,key):
 
 def add_udana(index,node,edge,nodes,candidates):
     ud=index['udana']
-    nodes.extend(node(k,'Concept','—',si,k.replace('_',' ').title(),
-                      'Verse-scoped analytic label; no standard Pāli headword asserted')
-                 for k,si in UD_LABELS_V5.items())
+    nodes.extend(node(k,'Concept',pa,si,k.replace('_',' ').title(),
+                      'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote')
+                 for k,(si,pa) in UD_LABELS_V5.items())
     nodes.extend(node(c['id'],'Vagga',c['pali'],c['sinhala'],c['english'],f"Udāna chapter {c['number']}")
                  for c in ud['chapters'])
     rows={r['id']:r for r in ud['segments']}
@@ -62,7 +62,7 @@ def add_udana(index,node,edge,nodes,candidates):
         candidates.append(edge(rows[s['first_segment_ref']],s['id'],s['chapter_id'],'part_of'))
     for row in ud['segments']:
         ref=row['id']
-        nodes.append(node(ref,'Segment','—','උදාන කොටස',f"Udāna {ref[2:].replace('#s',' / segment ')}",
+        nodes.append(node(ref,'Segment','උදාන පාඨභාගො','උදාන කොටස',f"Udāna {ref[2:].replace('#s',' / segment ')}",
                           'One verbatim aligned BJT source row; not a whole discourse'))
         candidates.append(edge(row,ref,row['sutta_id'],'part_of'))
         for key in UD_MENTIONS:

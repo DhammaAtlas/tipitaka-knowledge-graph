@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def table(name):
     return (ROOT/'graph'/name).read_text(encoding='utf-8').splitlines()
 
-ITI_LABELS=dict(row.split('\t') for row in table('itivuttaka_semantic_labels.tsv'))
+ITI_LABELS={k:(si,pa) for k,si,pa in (row.split('\t') for row in table('itivuttaka_semantic_labels.tsv'))}
 SEMANTIC_ITI={}
 for record in table('itivuttaka_semantic_rules.tsv'):
     ref,s,t,rel,scope,digest=record.split('\t')
@@ -63,9 +63,9 @@ def iti_mention(row,key):
 
 def add_itivuttaka(index,node,edge,nodes,candidates):
     iti=index['itivuttaka']
-    nodes.extend(node(k,'Concept','—',si,k.replace('_',' ').title(),
-                      'Verse-scoped analytic label; no standard Pāli headword asserted')
-                 for k,si in ITI_LABELS.items())
+    nodes.extend(node(k,'Concept',pa,si,k.replace('_',' ').title(),
+                      'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote')
+                 for k,(si,pa) in ITI_LABELS.items())
     nodes.extend(node(c['id'],'Vagga',c['pali'],c['sinhala'],f"Itivuttaka {c['nipata']}.{c['number']}",
                       'Native Itivuttaka text group')
                  for c in iti['chapters'])
@@ -76,7 +76,7 @@ def add_itivuttaka(index,node,edge,nodes,candidates):
         candidates.append(edge(rows[s['first_segment_ref']],s['id'],s['chapter_id'],'part_of'))
     for row in iti['segments']:
         ref=row['id']
-        nodes.append(node(ref,'Segment','—','ඉතිවුත්තක කොටස',f"Itivuttaka {ref[3:].replace('#s',' / segment ')}",
+        nodes.append(node(ref,'Segment','ඉතිවුත්තක පාඨභාගො','ඉතිවුත්තක කොටස',f"Itivuttaka {ref[3:].replace('#s',' / segment ')}",
                           'One verbatim aligned BJT source row; not a whole discourse'))
         candidates.append(edge(row,ref,row['sutta_id'],'part_of'))
         for key in ITI_MENTIONS:
