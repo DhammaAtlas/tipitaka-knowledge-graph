@@ -55,6 +55,9 @@
     {"id":"receipt-thag-four-rahula-range-295-296","tool":"get_verse_receipt","args":{"ref":"thag4.8#s01","collection":"thag-4"},"expect":{"kind":"receipt","ref":"thag4.8#s01","anchor":"kn-thag/48-8"}},
     {"id":"receipt-thag-four-final-verse","tool":"get_verse_receipt","args":{"ref":"thag4.12#s04","collection":"thag-4"},"expect":{"kind":"receipt","ref":"thag4.12#s04","anchor":"kn-thag/50-4"}},
     {"id":"path-thag-four-wrongful-conduct-to-hell","tool":"find_sutta_path","args":{"from_concept":"akusala","to_concept":"niraya","directed":true,"collection":"thag-4"},"expect":{"kind":"path","first":["akusala","leads_to","niraya","thag4.10#s02"],"direction":"forward"}},
+    {"id":"receipt-thag-five-girim\u0101nanda-native-start","tool":"get_verse_receipt","args":{"ref":"thag5.3#s01","collection":"thag-5"},"expect":{"kind":"receipt","ref":"thag5.3#s01","anchor":"kn-thag/52-1"}},
+    {"id":"receipt-thag-five-kosiya-last-verse","tool":"get_verse_receipt","args":{"ref":"thag5.12#s05","collection":"thag-5"},"expect":{"kind":"receipt","ref":"thag5.12#s05","anchor":"kn-thag/57-1"}},
+    {"id":"path-thag-five-mindfulness-restrains-mind","tool":"find_sutta_path","args":{"from_concept":"sati","to_concept":"citta","directed":true,"collection":"thag-5"},"expect":{"kind":"path","first":["sati","restrains","citta","thag5.9#s05"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

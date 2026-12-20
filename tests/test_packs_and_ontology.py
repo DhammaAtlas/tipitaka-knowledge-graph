@@ -25,14 +25,14 @@ class PacksAndOntologyTest(unittest.TestCase):
         return json.loads((ROOT/'graph'/name).read_text(encoding='utf-8'))
 
     def test_manifest_dispatch_and_record_map(self):
-        self.assertEqual([p.id for p in PACKS],['dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4'])
-        self.assertEqual([len(p.rows(self.index)) for p in PACKS],[423,618,815,262,205,459,210,171,96,240,146,64,59])
+        self.assertEqual([p.id for p in PACKS],['dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5'])
+        self.assertEqual([len(p.rows(self.index)) for p in PACKS],[423,618,815,262,205,459,210,171,96,240,146,64,59,72])
         self.assertEqual(set(receipt_index(self.index)),set(self.graph['anchors']))
 
     def test_candidate_telemetry_closes_for_every_pack(self):
         self.assertEqual(sum(self.report['collections'][k]['verified_edges'] for k in ('dhp','ud','iti')),3245)
-        self.assertEqual(self.report['semantic_summary']['edges_with_receipts'],144)
-        self.assertEqual(self.report['total_exact_receipts'],3768)
+        self.assertEqual(self.report['semantic_summary']['edges_with_receipts'],145)
+        self.assertEqual(self.report['total_exact_receipts'],3840)
         self.assertEqual(sum(p['candidate_edges'] for p in self.report['collections'].values()),self.report['total_edges_extracted'])
         for pack in PACKS:
             book=self.report['collections'][pack.id]
