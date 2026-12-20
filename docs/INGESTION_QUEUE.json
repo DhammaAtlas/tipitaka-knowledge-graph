@@ -526,29 +526,92 @@
             {
               "id": "kn-thag-11",
               "title": "Ekādasanipāta",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-thag-11.json"
               ],
-              "source_heading": "kn-thag-11/0-0"
+              "source_heading": "kn-thag-11/0-0",
+              "release_group": "kn-thag-11-13",
+              "completed_at": "2026-12-20T20:04:34.258Z",
+              "source_sha256": "bce7c2295a022823eab825c9cdfee757ba4511b50eb489737736d9192f2aa9ef",
+              "sutta_count": 1,
+              "receipt_count": 12,
+              "range_receipt_count": 0,
+              "verified_edge_count": 23,
+              "verified_mention_count": 8,
+              "semantic_receipt_count": 2,
+              "code_commit": "c31df954db49a2548de1bd1de2dbe26a686a6acb",
+              "asset_commit": "c68905ebd11e59bdf0efe821d48eec6a9ee3b52a",
+              "ci_run_id": 50673266786,
+              "unit_tests_passed": 205,
+              "grounding": {
+                "local_passed": 84,
+                "live_passed": 84,
+                "total": 84,
+                "receipt_occurrences_checked": 242
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_da0264ac236c81918952ec62b3f87038",
+              "site_deployment": "appgdep_6b2834c72d5481919e045d00fbff51c2"
             },
             {
               "id": "kn-thag-12",
               "title": "Dvādasakanipāta",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-thag-11.json"
               ],
-              "source_heading": "kn-thag-11/1-0"
+              "source_heading": "kn-thag-11/1-0",
+              "release_group": "kn-thag-11-13",
+              "completed_at": "2026-12-20T20:04:34.258Z",
+              "source_sha256": "bce7c2295a022823eab825c9cdfee757ba4511b50eb489737736d9192f2aa9ef",
+              "sutta_count": 2,
+              "receipt_count": 24,
+              "range_receipt_count": 1,
+              "verified_edge_count": 47,
+              "verified_mention_count": 17,
+              "semantic_receipt_count": 4,
+              "code_commit": "c31df954db49a2548de1bd1de2dbe26a686a6acb",
+              "asset_commit": "c68905ebd11e59bdf0efe821d48eec6a9ee3b52a",
+              "ci_run_id": 50673266786,
+              "unit_tests_passed": 205,
+              "grounding": {
+                "local_passed": 84,
+                "live_passed": 84,
+                "total": 84,
+                "receipt_occurrences_checked": 242
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_da0264ac236c81918952ec62b3f87038",
+              "site_deployment": "appgdep_6b2834c72d5481919e045d00fbff51c2"
             },
             {
               "id": "kn-thag-13",
               "title": "Terasanipāta",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-thag-11.json"
               ],
-              "source_heading": "kn-thag-11/3-0"
+              "source_heading": "kn-thag-11/3-0",
+              "release_group": "kn-thag-11-13",
+              "completed_at": "2026-12-20T20:04:34.258Z",
+              "source_sha256": "bce7c2295a022823eab825c9cdfee757ba4511b50eb489737736d9192f2aa9ef",
+              "sutta_count": 1,
+              "receipt_count": 14,
+              "range_receipt_count": 0,
+              "verified_edge_count": 36,
+              "verified_mention_count": 17,
+              "semantic_receipt_count": 4,
+              "code_commit": "c31df954db49a2548de1bd1de2dbe26a686a6acb",
+              "asset_commit": "c68905ebd11e59bdf0efe821d48eec6a9ee3b52a",
+              "ci_run_id": 50673266786,
+              "unit_tests_passed": 205,
+              "grounding": {
+                "local_passed": 84,
+                "live_passed": 84,
+                "total": 84,
+                "receipt_occurrences_checked": 242
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_da0264ac236c81918952ec62b3f87038",
+              "site_deployment": "appgdep_6b2834c72d5481919e045d00fbff51c2"
             },
             {
               "id": "kn-thag-14",
@@ -1007,15 +1070,20 @@
     }
   ],
   "latest_release": {
-    "collection": "thag-10",
-    "unit": "kn-thag-10",
-    "verified_edges": 8251,
+    "collection": "thag-11-13",
+    "unit": "kn-thag-11-13",
+    "verified_edges": 8357,
     "cross_text_hubs": 67,
     "hubs_in_all_released_canonical_books": 20,
-    "hubs_in_all_released_physical_shards": 1,
-    "exact_receipts": 4092,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 4142,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T18:51:20.003Z"
+    "completed_at": "2026-12-20T20:04:34.258Z",
+    "units": [
+      "kn-thag-11",
+      "kn-thag-12",
+      "kn-thag-13"
+    ]
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
