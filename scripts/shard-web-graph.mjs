@@ -1,0 +1,172 @@
+// Generate disposable viewer assets. Public bundles deliberately carry no BJT
+// passages: Path Nirvana does not grant redistribution of the Sinhala text.
+import {mkdir,readFile,writeFile,readdir,rm} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {romanizePali} from './romanize-pali.mjs';
+import {resolve,relative,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {gzipSync} from 'node:zlib';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const structure=new Set(['mentions','part_of']);
+const nodeKeys=['id','type','name_pali','name_sinhala','name_en','description','node_tier'];
+const edgeKeys=['source_id','target_id','relation_type','sutta_ref','status','editorial_scope','editorial_conditions'];
+const recordKeys=['collection','kind','sutta_id','bjt_anchor','source_commit','anchor_origin','source_entries','bjt_anchor_end'];
+const pick=(object,fields)=>Object.fromEntries(fields.filter(key=>Object.hasOwn(object,key)).map(key=>[key,object[key]]));
+export const schemaVersion=2;
+const packDir=resolve(root,'packs');
+const readPack=name=>JSON.parse(readFileSync(resolve(packDir,name),'utf8'));
+
+export function makeManifest(graph,{allowFixtures=false}={}){
+  const {pin}=readPack('source.json');
+  if(!/^[a-f0-9]{40}$/.test(pin))throw Error('Invalid release source pin.');
+  const ids=Object.keys(graph.collections);
+  const entries=ids.map(id=>{
+    if(!/^[a-z][a-z0-9_-]*$/.test(id))throw Error('Invalid manifest collection slug.');
+    let pack;
+    try{pack=readPack(id+'.json');}catch(err){
+      if(!allowFixtures||err?.code!=='ENOENT')throw err;
+      return [id,{...graph.collections[id],id,title:{si:id,pi:id,en:id},color:'#aaaaaa'}];
+    }
+    const {title,color,source,page_count,max_source_bytes,source_reader,filename,record_kind,ref_prefix,canonical_book}=pack;
+    if(pack.id!==id||typeof title?.si!=='string'||typeof title.pi!=='string'||typeof title.en!=='string'||
+        !/^#[a-f0-9]{6}$/i.test(color)||!/^public\/static\/text\/[a-z0-9-]+\.json$/.test(source?.path)||
+        !/^[a-f0-9]{64}$/.test(source.sha256)||!Number.isSafeInteger(page_count)||page_count<1||!Number.isSafeInteger(max_source_bytes))
+      throw Error('Invalid collection metadata for '+id);
+    return [id,{id,title,filename,color,record_kind,...(ref_prefix?{ref_prefix}:{}),...(canonical_book?{canonical_book}:{}),
+      source:{url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+pin+'/'+source.path,
+        sha256:source.sha256,page_count,reader:source_reader,max_bytes:max_source_bytes}}];
+  });
+  const journeys=readPack('guided_journeys.json').filter(j=>
+    j.steps.every(step=>Object.hasOwn(graph.record_metadata,step.sutta_ref)));
+  return {collections:Object.fromEntries(entries),journeys,source_commit:pin};
+}
+
+const byteStats=json=>({bytes:Buffer.byteLength(json),gzip_bytes:gzipSync(json,{level:9}).byteLength});
+
+export function publicGraph(ordinary) {
+  if (!Array.isArray(ordinary?.nodes) || !Array.isArray(ordinary?.edges) ||
+      !ordinary.anchors || !ordinary.record_metadata || !ordinary.collections)
+    throw Error('Generate the verified multi-text graph before packaging.');
+  const graph={
+    nodes:ordinary.nodes.map(node=>{
+      const fields=pick(node,nodeKeys);
+      if(!node.node_tier)return fields;
+      const roman=romanizePali(node.name_pali);
+      return roman?{...fields,aliases:[roman]}:fields;
+    }),
+    edges:ordinary.edges.map(edge=>{
+      if (edge.status!=='verified' || !ordinary.anchors[edge.sutta_ref] ||
+          !edge.evidence_quote_pali?.trim() || !edge.evidence_quote_sinhala?.trim())
+        throw Error('Expected only verified edges with exact bilingual receipts.');
+      return pick(edge,edgeKeys);
+    }),
+    anchors:ordinary.anchors,
+    record_metadata:Object.fromEntries(Object.entries(ordinary.record_metadata).map(([ref,row])=>[ref,pick(row,recordKeys)])),
+    collections:ordinary.collections,
+  };
+  if (/evidence_quote_(?:pali|sinhala)/.test(JSON.stringify(graph))) throw Error('Public graph contains quote fields.');
+  return graph;
+}
+
+export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}) {
+  const old=publicGraph(ordinary);
+  const {nodes,edges,anchors,record_metadata:records,collections}=old;
+  const web_shards=Object.fromEntries(Object.keys(collections).map(book=>{
+    if(!/^[a-z][a-z0-9_-]*$/.test(book)) throw Error('Invalid collection slug: '+book);
+    return [book,'data/collections/'+book+'.json'];
+  }));
+  const manifest=makeManifest(old,{allowFixtures});
+  const manifestBytes=JSON.stringify({schemaVersion,manifest,old,includeQuotes});
+  const build_id=createHash('sha256').update(manifestBytes).digest('hex');
+  const bucket=collection=>({collection,schema_version:schemaVersion,build_id,nodes:[],edges:[],anchors:{},record_metadata:{},receipts:{}});
+  const shards=new Map(Object.keys(web_shards).map(book=>[book,bucket(book)]));
+  const core={...bucket('all'),collections,manifest,web_shards,entity_attestations:{},collection_counts:{},
+    graph_counts:{nodes:nodes.length,edges:edges.length,receipts:Object.keys(anchors).length}};
+  const endpoints=new Map(nodes.map(n=>[n.id,n]));
+  const attested=new Map();
+  for(const n of nodes){
+    if(['Verse','Segment'].includes(n.type)){
+      const target=shards.get(records[n.id]?.collection);
+      if(!target) throw Error('Missing collection for receipt node '+n.id);
+      target.nodes.push(n);
+    } else core.nodes.push(n);
+  }
+  for(const [ref,anchor] of Object.entries(anchors)){
+    const r=records[ref], target=shards.get(r?.collection);
+    if(!target) throw Error('Missing collection for receipt '+ref);
+    target.anchors[ref]=anchor; target.record_metadata[ref]=r;
+  }
+  for(const [edge_index,e] of edges.entries()){
+    const ref=e.sutta_ref, record=records[ref], book=record?.collection;
+    const shard=shards.get(book);
+    if(!shard) throw Error('Missing collection for edge '+ref);
+    const edge={...e,edge_index};
+    const target=structure.has(e.relation_type)?shard:core;
+    const ends=[endpoints.get(e.source_id),endpoints.get(e.target_id)];
+    if(ends.some(n=>!n)) throw Error('Broken edge '+edge_index);
+    if(target===core){
+      if(ends.some(n=>['Verse','Segment'].includes(n.type))) throw Error('Semantic edge refers to a shard-only node: '+ref);
+      core.anchors[ref]=anchors[ref]; core.record_metadata[ref]=record;
+    }
+    for(const n of ends){
+      if(['Verse','Segment'].includes(n.type)&&records[n.id]?.collection!==book)
+        throw Error('Cross-shard structural endpoint: '+n.id+' at '+ref);
+      if(n.node_tier){
+        if(!attested.has(n.id)) attested.set(n.id,new Map());
+        const byBook=attested.get(n.id);
+        if(!byBook.has(book)) byBook.set(book,new Set());
+        byBook.get(book).add(ref);
+      }
+    }
+    target.edges.push(edge);
+    if(includeQuotes){
+      const {evidence_quote_pali:pali,evidence_quote_sinhala:sinhala}=ordinary.edges[edge_index];
+      const pair=shard.receipts[ref];
+      if(pair&&(pair.pali!==pali||pair.sinhala!==sinhala)) throw Error('Conflicting local receipt text: '+ref);
+      shard.receipts[ref]={pali,sinhala};
+    }
+  }
+  for(const [book,shard] of shards){
+    const refs=Object.keys(shard.anchors);
+    const edges=core.edges.filter(e=>records[e.sutta_ref].collection===book).concat(shard.edges);
+    core.collection_counts[book]={
+      nodes:new Set(edges.flatMap(e=>[e.source_id,e.target_id])).size,edges:edges.length,
+      receipts:refs.length,suttas:new Set(refs.map(ref=>records[ref].sutta_id)).size,
+    };
+  }
+  for(const [id,books] of attested)
+    core.entity_attestations[id]=Object.fromEntries([...books].map(([book,refs])=>[book,refs.size]));
+  return {old,core,shards};
+}
+export async function writeWebShards(ordinary,dest,{includeQuotes=false}={}){
+  const {old,core,shards}=shardGraph(ordinary,{includeQuotes});
+  await mkdir(resolve(dest,'collections'),{recursive:true});
+  // Remove stale first-party JSON shards only; never retain withdrawn coverage.
+  for(const entry of await readdir(resolve(dest,'collections'),{withFileTypes:true})){
+    if(entry.isFile()&&/^[a-z][a-z0-9_-]*\.json$/.test(entry.name)&&!shards.has(entry.name.slice(0,-5)))
+      await rm(resolve(dest,'collections',entry.name));
+  }
+  const data=JSON.stringify(core);
+  await writeFile(resolve(dest,'core_graph.json'),data);
+  const sizes={before:byteStats(JSON.stringify(old)),initial:byteStats(data),collections:{}};
+  for(const [name,shard] of shards){
+    const text=JSON.stringify(shard);
+    await writeFile(resolve(dest,'collections',name+'.json'),text);
+    sizes.collections[name]=byteStats(text);
+  }
+  return sizes;
+}
+if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  const args=process.argv.slice(2), includeQuotes=args.includes('--local-quotes');
+  const paths=args.filter(arg=>arg!=='--local-quotes');
+  const [input=resolve(root,'graph/verified_graph.json'),output=resolve(root,'web/public/data')]=paths;
+  // Even a locally built public site must never inherit a quote-bearing build.
+  if(includeQuotes && (!paths[1] || ['web','deployment'].some(dir=>{
+    const path=relative(resolve(root,dir),resolve(output));
+    return !path || (path!=='..' && !path.startsWith('..'+sep));
+  }))) throw Error('Use an explicit private output outside web/ and deployment/ for --local-quotes.');
+  const graph=JSON.parse(await readFile(input,'utf8'));
+  const sizes=await writeWebShards(graph,output,{includeQuotes});
+  console.log(JSON.stringify(sizes,null,2));
+}

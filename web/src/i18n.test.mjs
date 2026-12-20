@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import {collectionLabel,chromeLanguage,localizedJourney,relationLabel,t} from './i18n.mjs';
+import {JOURNEYS} from './journeys.mjs';
+
+test('Sinhala is default, Pāli labels keep Sinhala chrome, English is complete',()=>{
+  assert.equal(chromeLanguage('pali'),'si');
+  assert.equal(chromeLanguage('pi'),'si');
+  assert.equal(chromeLanguage('en'),'en');
+  assert.equal(t(undefined,'receiptTitle'),'මූලාශ්‍ර සටහන');
+  assert.equal(t('en','receiptTitle'),'Citation receipt');
+  assert.equal(t('pi','mcpCopied',{client:'Codex CLI'}),'Codex CLI විධානය පිටපත් කළා.');
+  assert.equal(t('si','verifiedLinks',{count:35}),'තහවුරු කළ සබඳතා 35');
+  assert.equal(t('en','verifiedLinks'),'Verified links');
+});
+test('literal UI lookups in the app and panels are all defined in both languages',()=>{
+  const files=['main.jsx','mcp-dialog.jsx','cross-text.jsx','reading.jsx','sacred-scene.jsx'];
+  for(const file of files){
+    let js;
+    try {js=readFileSync(new URL(file,import.meta.url),'utf8');}
+    catch(err){if(err.code==='ENOENT')continue;throw err;}
+    for(const m of js.matchAll(/(?:\b(?:tx|l|tr)\(\s*|\bt\(\s*language\s*,\s*)['"]([A-Za-z][A-Za-z0-9]*)['"]/g)){
+      const key=m[1];
+      assert.notEqual(t('si',key),key,file+' missing Sinhala '+key);
+      assert.notEqual(t('en',key),key,file+' missing English '+key);
+    }
+  }
+});
+test('relation and collection labels match requested Sinhala and never affect source refs',()=>{
+  const expected={causes:'හේතු වේ',leads_to:'මඟ පාදයි',conditions:'ප්‍රත්‍ය වේ',quells:'දුරු කරයි',contrasts_with:'ප්‍රතිවිරුද්ධයි',described_as:'විස්තර කෙරේ',guards:'රකී'};
+  for(const [id,si] of Object.entries(expected))assert.equal(relationLabel(id,'si'),si);
+  assert.deepEqual(['dhp','ud','iti'].map(x=>collectionLabel(x,'si')),['ධම්මපදය','උදානය','ඉතිවුත්තකය']);
+  assert.deepEqual(['dhp','ud','iti'].map(x=>collectionLabel(x,'en')),['Dhammapada','Udāna','Itivuttaka']);
+  const path=process.env.TIPITAKA_TEST_GRAPH;
+  if(!path)return;
+  const graph=JSON.parse(readFileSync(path,'utf8'));
+  for(const edge of graph.edges)assert.notEqual(relationLabel(edge.relation_type,'si'),edge.relation_type);
+});
+test('all 25 journey titles in Sinhala and exact graph fields preserved',()=>{
+  let count=0;
+  for(const j of JOURNEYS){
+    const verified={...j,steps:j.steps.map(step=>({...step,edge:{same:true},receipt:{pali:'මුල් පාඨය',sinhala:'මුල් සිංහල'}}))};
+    const si=localizedJourney(verified,'si');
+    assert.notEqual(si.title,j.title);
+    assert.notEqual(si.description,j.description);
+    assert.deepEqual(si,localizedJourney(verified,'pi'));
+    assert.equal(localizedJourney(verified,'en'),verified);
+    si.steps.forEach((s,i)=>{
+      assert.match(s.title,/\p{Script=Sinhala}/u);
+      assert.notEqual(s.title,j.steps[i].title);
+      for(const key of ['source_id','target_id','sutta_ref','relation_type','edge','receipt'])assert.equal(s[key],verified.steps[i][key],key);
+      count++;
+    });
+  }
+  assert.equal(count,25);
+});

@@ -1,0 +1,38 @@
+import {readFile} from 'node:fs/promises';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {editorialDisplay,readingOrder,receiptLinks} from './reading-model.mjs';
+
+test('Sinhala reader orders the exact Sinhala passage above Pāli',()=>{
+ for(const language of ['si','sinhala',undefined]) assert.deepEqual(readingOrder(language),['sinhala','pali']);
+ for(const language of ['pi','pali','en']) assert.deepEqual(readingOrder(language),['pali','sinhala']);
+});
+test('reading links require a matching native BJT book anchor',()=>{
+ assert.deepEqual(receiptLinks('ud1.1#s02','kn-ud/0-9'),{
+   pali:'https://tipitaka.lk/kn-ud/0-9/pali',sinhala:'https://tipitaka.lk/kn-ud/0-9/sinh'});
+ for(const anchor of ['kn-iti/0-9','kn-ud/0-9/other','https://example.test/kn-ud/0-9','kn-ud/0-9?lang=x',undefined])
+  assert.equal(receiptLinks('ud1.1#s02',anchor),null);
+ assert.equal(receiptLinks('mn10','kn-ud/0-9'),null);
+});
+test('untranslated editorial prose is separate and there is no fallback inside verified quotes',()=>{
+ const edge={editorial_scope:'An English interpretive note.',
+   editorial_conditions:['The underlying tendency to craving remains uncut.','Untranslated condition.'],
+   evidence_quote_sinhala:'සිංහල පාඨය',evidence_quote_pali:'පාළි පාඨය'};
+ const local=editorialDisplay(edge,'si');
+ assert.equal(local.visibleScope,'');
+ assert.match(local.visibleConditions[0],/තණ්හාව/);
+ assert.deepEqual(local.originalConditions,['Untranslated condition.']);
+ assert.equal(local.originalScope,edge.editorial_scope);
+ assert.equal(editorialDisplay(edge,'en').visibleScope,edge.editorial_scope);
+ assert.equal(edge.evidence_quote_sinhala,'සිංහල පාඨය');
+});
+test('all reviewed conditions in the ontology have a Sinhala rendering',async t=>{
+ let rules;
+ try{rules=JSON.parse(await readFile(new URL('../../packs/editorial_conditions.json',import.meta.url),'utf8'));}
+ catch(e){if(e.code==='ENOENT')return t.skip('Run from the repository web folder.');throw e;}
+ for(const x of rules){
+  const view=editorialDisplay({editorial_conditions:x.conditions},'si');
+  assert.equal(view.visibleConditions.length,x.conditions.length,x.ref);
+  assert.equal(view.originalConditions.length,0,x.ref);
+ }
+});

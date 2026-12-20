@@ -1,0 +1,1020 @@
+{
+  "schema_version": 1,
+  "pinned_source": {
+    "repository": "pathnirvana/tipitaka.lk",
+    "commit": "0e53332d94648a5a9a57c2cf54fa3dfd22556486",
+    "directory": "public/static/text",
+    "scope": "All pinned JSON files whose names begin kn-, dn-, mn-, sn- or an-",
+    "source_file_count": 128
+  },
+  "selection_policy": "Visit phases and items in array order; for the earliest pending item with units, visit its first pending unit only. The parent stays pending until every unit is done. Split any other multi-file item by validated native boundaries if needed; a filename boundary alone is not evidence of a textual boundary.",
+  "completion_policy": "A unit is done only after bilingual provenance, tests, Worker budgets, CI and live grounding/deployment checks. Record completed_at (UTC), receipt_count, and verified_edge_count for each new unit. Do not mark partially completed units done.",
+  "source_aliases": {
+    "kn-kp": "kn-khp",
+    "kn-ja": "kn-jat"
+  },
+  "already_released": [
+    {
+      "id": "dhp",
+      "title": "Dhammapada",
+      "status": "done",
+      "source_files": [
+        "kn-dhp.json"
+      ],
+      "receipt_count": 423,
+      "verified_edge_count": 957,
+      "verified_in": "7f1b0f49bfe61b2c5a3dc776f3908565fb4766a4"
+    },
+    {
+      "id": "ud",
+      "title": "Udāna",
+      "status": "done",
+      "source_files": [
+        "kn-ud.json"
+      ],
+      "receipt_count": 618,
+      "verified_edge_count": 886,
+      "verified_in": "7f1b0f49bfe61b2c5a3dc776f3908565fb4766a4"
+    },
+    {
+      "id": "iti",
+      "title": "Itivuttaka",
+      "status": "done",
+      "source_files": [
+        "kn-iti.json"
+      ],
+      "receipt_count": 815,
+      "verified_edge_count": 1402,
+      "verified_in": "7f1b0f49bfe61b2c5a3dc776f3908565fb4766a4"
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "title": "Khuddaka Nikāya (Core Sutta Books)",
+      "items": [
+        {
+          "id": "kn-snp",
+          "title": "Sutta Nipāta",
+          "status": "done",
+          "source_files": [
+            "kn-snp.json",
+            "kn-snp-2.json",
+            "kn-snp-3.json",
+            "kn-snp-4.json",
+            "kn-snp-5.json"
+          ],
+          "units": [
+            {
+              "id": "kn-snp-1",
+              "title": "Uragavagga",
+              "status": "done",
+              "source_files": [
+                "kn-snp.json"
+              ],
+              "completed_at": "2026-12-20T10:54:17.235Z",
+              "source_sha256": "29e8ad5afe66696a46cd281bd1f20840e0890d72439701745bb76f3b06c21d77",
+              "sutta_count": 12,
+              "receipt_count": 262,
+              "verified_edge_count": 338,
+              "semantic_receipt_count": 1,
+              "code_commit": "91974c8d092c7184c0568df958af93b52cc12392",
+              "asset_commit": "17a71e29fcd5077ec9156564112e28a7c6d8a2f2",
+              "ci_run_id": 50615603664,
+              "unit_tests_passed": 132,
+              "grounding": {
+                "local_passed": 28,
+                "live_passed": 28,
+                "total": 28,
+                "receipt_occurrences_checked": 81
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_a67cf10349f08191ab1fe81afb3d9285",
+              "site_deployment": "appgdep_6b27b39d27cc8191a62959654fbcd196"
+            },
+            {
+              "id": "kn-snp-2",
+              "title": "Cūḷavagga",
+              "status": "done",
+              "source_files": [
+                "kn-snp-2.json"
+              ],
+              "completed_at": "2026-12-20T11:08:13.479Z",
+              "source_sha256": "66ca80e4f2fedc6126b11b7a099946ab37fb81ba26c45e36ed6019699883049f",
+              "sutta_count": 14,
+              "receipt_count": 205,
+              "range_receipt_count": 3,
+              "verified_edge_count": 263,
+              "semantic_receipt_count": 1,
+              "code_commit": "d28ed8792f380a1051ee8d0a4e39e90b983f9b21",
+              "asset_commit": "b1860eef70c1b9647573736eb40db4de639206ba",
+              "ci_run_id": 50617073165,
+              "unit_tests_passed": 137,
+              "grounding": {
+                "local_passed": 31,
+                "live_passed": 31,
+                "total": 31,
+                "receipt_occurrences_checked": 91
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8d92323cece0819197a449b05f049075",
+              "site_deployment": "appgdep_6b27b6f6d50481918d056b9cd0b3a162"
+            },
+            {
+              "id": "kn-snp-3",
+              "title": "Mahāvagga",
+              "status": "done",
+              "source_files": [
+                "kn-snp-3.json"
+              ],
+              "completed_at": "2026-12-20T11:37:37.343Z",
+              "source_sha256": "e69163f02c61805625282b9fd3efb9a7c83aed70ae93eee787f2c7ba5e64618c",
+              "sutta_count": 12,
+              "receipt_count": 459,
+              "range_receipt_count": 0,
+              "verified_edge_count": 569,
+              "semantic_receipt_count": 1,
+              "code_commit": "86dc3828fb353a472500c26357b8fea519bae423",
+              "asset_commit": "33085e0da02603ee2936299dd1713eb0ef40e83d",
+              "ci_run_id": 50619860920,
+              "unit_tests_passed": 141,
+              "grounding": {
+                "local_passed": 34,
+                "live_passed": 34,
+                "total": 34,
+                "receipt_occurrences_checked": 108
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_c73c97fa307881918a3dcddf9fcdde86",
+              "site_deployment": "appgdep_6b27bdd432fc8191af15cb1d6ea472a8"
+            },
+            {
+              "id": "kn-snp-4",
+              "title": "Aṭṭhakavagga",
+              "status": "done",
+              "source_files": [
+                "kn-snp-4.json"
+              ],
+              "completed_at": "2026-12-20T12:06:57.287Z",
+              "source_sha256": "2dedb7ed00ee5969ac436a45df124475f7a33a7b221de5c7c8e5793761617f7e",
+              "sutta_count": 16,
+              "receipt_count": 210,
+              "range_receipt_count": 0,
+              "verified_edge_count": 278,
+              "semantic_receipt_count": 1,
+              "code_commit": "acdd3a269520d3198a5186ca238c826aa4a58174",
+              "asset_commit": "ede7e581a404b73a3f48382b4bfafba4593a3de6",
+              "ci_run_id": 50622717085,
+              "unit_tests_passed": 145,
+              "grounding": {
+                "local_passed": 37,
+                "live_passed": 37,
+                "total": 37,
+                "receipt_occurrences_checked": 121
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_9295aafff5e481918583d1c2eae4d351",
+              "site_deployment": "appgdep_6b27c4a3539c81918a2b3ca7d4a385a1"
+            },
+            {
+              "id": "kn-snp-5",
+              "title": "Pārāyanavagga",
+              "status": "done",
+              "source_files": [
+                "kn-snp-5.json"
+              ],
+              "completed_at": "2026-12-20T12:37:53.898Z",
+              "source_sha256": "bdc7e71069a50ba3db73129b4b4fb596e9591890f6414f3aedcc1af7d107343d",
+              "sutta_count": 16,
+              "framing_unit_count": 3,
+              "receipt_count": 171,
+              "range_receipt_count": 4,
+              "verified_edge_count": 268,
+              "semantic_receipt_count": 1,
+              "code_commit": "bc72b68e9e2b1ce4ccfddd8f5b4e3e2e8320cd2a",
+              "asset_commit": "234d034f9f154cac5f79218161350e1002a2dae3",
+              "ci_run_id": 50625914835,
+              "unit_tests_passed": 149,
+              "grounding": {
+                "local_passed": 40,
+                "live_passed": 40,
+                "total": 40,
+                "receipt_occurrences_checked": 143
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_03657d38d9fc8191b852055b98150211",
+              "site_deployment": "appgdep_6b27cbfec2308191820ea5579238b14e"
+            }
+          ],
+          "continuation_note": "All five pinned BJT Sutta Nipāta vaggas are live under one canonical book. Seven published receipts preserve printed Sinhala ranges without splitting or duplication.",
+          "completed_at": "2026-12-20T12:37:53.898Z",
+          "receipt_count": 1307,
+          "verified_edge_count": 1716,
+          "range_receipt_count": 7
+        },
+        {
+          "id": "kn-kp",
+          "title": "Khuddakapāṭha",
+          "status": "done",
+          "source_files": [
+            "kn-khp.json"
+          ],
+          "completed_at": "2026-12-20T13:07:58.892Z",
+          "source_sha256": "cd714974c8c0ed007d2a56e52deb574e9cb76fbf63996f883442189a08f70096",
+          "sutta_count": 9,
+          "receipt_count": 96,
+          "range_receipt_count": 1,
+          "verified_edge_count": 123,
+          "semantic_receipt_count": 1,
+          "code_commit": "9566ec2b7f0a8b989dd89f3044dc92193044f85e",
+          "asset_commit": "915cb26e2c88ece718854850f1c8a9cdf74454b1",
+          "ci_run_id": 50628913547,
+          "unit_tests_passed": 153,
+          "grounding": {
+            "local_passed": 43,
+            "live_passed": 43,
+            "total": 43,
+            "receipt_occurrences_checked": 151
+          },
+          "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_3e60bf7ef75881919a781f9d5cad1b18",
+          "site_deployment": "appgdep_6b27d30b255081919b402cedba7e3846"
+        },
+        {
+          "id": "kn-thag",
+          "title": "Theragāthā",
+          "status": "pending",
+          "source_files": [
+            "kn-thag.json",
+            "kn-thag-11.json"
+          ],
+          "units": [
+            {
+              "id": "kn-thag-1",
+              "title": "Ekakanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/0-7",
+              "completed_at": "2026-12-20T13:36:48.590Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 120,
+              "receipt_count": 240,
+              "range_receipt_count": 1,
+              "verified_edge_count": 410,
+              "semantic_receipt_count": 1,
+              "code_commit": "38ba1d4f68d7461ad6e05d9cd41456c4f05c0801",
+              "asset_commit": "7b99866ada3340d94c18f88fcffc7fd3382a4992",
+              "ci_run_id": 50631828288,
+              "unit_tests_passed": 158,
+              "grounding": {
+                "local_passed": 46,
+                "live_passed": 46,
+                "total": 46,
+                "receipt_occurrences_checked": 163
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_c2b0848a52588191b6b20cec23d12f67",
+              "site_deployment": "appgdep_6b27d98d37348191ada0083754feca0e"
+            },
+            {
+              "id": "kn-thag-2",
+              "title": "Dukanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/25-0",
+              "completed_at": "2026-12-20T14:06:47.122Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 49,
+              "receipt_count": 146,
+              "range_receipt_count": 1,
+              "verified_edge_count": 224,
+              "semantic_receipt_count": 1,
+              "code_commit": "6382076114fd8366abc87195344d86fe2d40fb27",
+              "asset_commit": "6dc4a1d4d48a73f2bcd053b47d905bbc82ce145b",
+              "ci_run_id": 50634988902,
+              "unit_tests_passed": 162,
+              "grounding": {
+                "local_passed": 49,
+                "live_passed": 49,
+                "total": 49,
+                "receipt_occurrences_checked": 174
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_33bbcc036c448191ae8ac12d69f72a5d",
+              "site_deployment": "appgdep_6b27e0d35e3481918c996966ea5d012c"
+            },
+            {
+              "id": "kn-thag-3",
+              "title": "Tikanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/40-0",
+              "completed_at": "2026-12-20T14:35:13.312Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 16,
+              "receipt_count": 64,
+              "range_receipt_count": 0,
+              "verified_edge_count": 93,
+              "semantic_receipt_count": 2,
+              "code_commit": "9c9233fe9def19f63da0bc0e4ca8303134430513",
+              "asset_commit": "dea01772ddbdaeb3f14b603dffe8bbcd189b2490",
+              "ci_run_id": 50638029357,
+              "unit_tests_passed": 166,
+              "grounding": {
+                "local_passed": 52,
+                "live_passed": 52,
+                "total": 52,
+                "receipt_occurrences_checked": 183
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_0f5fa093041081918d1a4effcbc4bc76",
+              "site_deployment": "appgdep_6b27e77f617c819198ad36c2149b123f"
+            },
+            {
+              "id": "kn-thag-4",
+              "title": "Catukkanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/46-0",
+              "completed_at": "2026-12-20T15:07:26.168Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 12,
+              "receipt_count": 59,
+              "range_receipt_count": 1,
+              "verified_edge_count": 80,
+              "semantic_receipt_count": 1,
+              "code_commit": "3d1849eb0d8111d51f8025d88389761c38b21ec5",
+              "asset_commit": "74894c5d4180c896afd5eb47bf0d76abc59a8da4",
+              "ci_run_id": 50641306981,
+              "unit_tests_passed": 170,
+              "grounding": {
+                "local_passed": 55,
+                "live_passed": 55,
+                "total": 55,
+                "receipt_occurrences_checked": 188
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_9912c61dce1c8191a8d93f8fb66d00a1",
+              "site_deployment": "appgdep_6b27ef0314108191a045d43214f32f9b"
+            },
+            {
+              "id": "kn-thag-5",
+              "title": "Pañcakanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/51-0",
+              "completed_at": "2026-12-20T15:38:06.890Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 12,
+              "receipt_count": 72,
+              "range_receipt_count": 0,
+              "verified_edge_count": 94,
+              "semantic_receipt_count": 1,
+              "code_commit": "019632ae7c461b1404f7dcb52bec8d281d69eb79",
+              "asset_commit": "554c64f130bf4d09c5a9d922a00c84d24927f355",
+              "ci_run_id": 50644737775,
+              "unit_tests_passed": 174,
+              "grounding": {
+                "local_passed": 58,
+                "live_passed": 58,
+                "total": 58,
+                "receipt_occurrences_checked": 194
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_6919f88e68788191943cb358cfa5cca6",
+              "site_deployment": "appgdep_6b27f6373b988191bec5e77c3d266ee1"
+            },
+            {
+              "id": "kn-thag-6",
+              "title": "Chakkanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/58-0",
+              "completed_at": "2026-12-20T16:06:33.370Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 14,
+              "receipt_count": 98,
+              "range_receipt_count": 0,
+              "verified_edge_count": 136,
+              "semantic_receipt_count": 2,
+              "code_commit": "17359152ec7288d3a7872d0e9a88b3ef5b1df0bd",
+              "asset_commit": "c1cd93834920551e8c1716d785ede8a23bed3f89",
+              "ci_run_id": 50647766092,
+              "unit_tests_passed": 178,
+              "grounding": {
+                "local_passed": 61,
+                "live_passed": 61,
+                "total": 61,
+                "receipt_occurrences_checked": 202
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_11a80818d4bc81919b06e049cc9ed353",
+              "site_deployment": "appgdep_6b27fcdf60f48191aeca8c759ab68689"
+            },
+            {
+              "id": "kn-thag-7",
+              "title": "Sattakanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/66-0",
+              "completed_at": "2026-12-20T16:37:19.809Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 5,
+              "receipt_count": 40,
+              "range_receipt_count": 0,
+              "verified_edge_count": 50,
+              "semantic_receipt_count": 1,
+              "code_commit": "1e742193ed3ea9ac4ddbc52d9d7e272b777ab611",
+              "asset_commit": "949ebaa78d0f7ef7651e8e126234bc24d5476bd9",
+              "ci_run_id": 50651077257,
+              "unit_tests_passed": 182,
+              "grounding": {
+                "local_passed": 64,
+                "live_passed": 64,
+                "total": 64,
+                "receipt_occurrences_checked": 207
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_4bfe22e4c8c88191b9558af9d2eab6fa",
+              "site_deployment": "appgdep_6b28040c6428819199fd653ccd0b604d"
+            },
+            {
+              "id": "kn-thag-8",
+              "title": "Aṭṭhakanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/70-0",
+              "completed_at": "2026-12-20T17:07:21.932Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 3,
+              "receipt_count": 27,
+              "range_receipt_count": 0,
+              "verified_edge_count": 39,
+              "semantic_receipt_count": 1,
+              "code_commit": "69e40825b19a44346f32507494e66cb959d4f950",
+              "asset_commit": "2d038bd5261cfe21022dd8bbe293dd04c5dfbb6a",
+              "ci_run_id": 50654274020,
+              "unit_tests_passed": 186,
+              "grounding": {
+                "local_passed": 67,
+                "live_passed": 67,
+                "total": 67,
+                "receipt_occurrences_checked": 211
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_3f329b5771588191a37217b8fbb9db49",
+              "site_deployment": "appgdep_6b280b2638e88191b56eb1622a7de854"
+            },
+            {
+              "id": "kn-thag-9",
+              "title": "Navakanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/73-0",
+              "completed_at": "2026-12-20T17:37:08.723Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 1,
+              "receipt_count": 10,
+              "range_receipt_count": 0,
+              "verified_edge_count": 19,
+              "semantic_receipt_count": 1,
+              "code_commit": "9e07d05ff95a4ef02c91d2153a529c5107efb1b2",
+              "asset_commit": "4be6661b0f6b91cfe35ce3b6856ee3bdd03b4d92",
+              "ci_run_id": 50657508261,
+              "unit_tests_passed": 190,
+              "grounding": {
+                "local_passed": 70,
+                "live_passed": 70,
+                "total": 70,
+                "receipt_occurrences_checked": 217
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_ebe5b44b28d48191bea05aefabdf3fcc",
+              "site_deployment": "appgdep_6b281226353c8191b53d2bc862d1693a"
+            },
+            {
+              "id": "kn-thag-10",
+              "title": "Dasakanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thag.json"
+              ],
+              "source_heading": "kn-thag/75-0",
+              "completed_at": "2026-12-20T18:07:48.534Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 7,
+              "receipt_count": 77,
+              "range_receipt_count": 0,
+              "verified_edge_count": 99,
+              "semantic_receipt_count": 1,
+              "code_commit": "958969adb6ee00b0eecadbfb40fee2174b2a2b9a",
+              "asset_commit": "05793be0e7cd837a390b14393a400c0776216b1c",
+              "ci_run_id": 50660754231,
+              "unit_tests_passed": 194,
+              "grounding": {
+                "local_passed": 73,
+                "live_passed": 73,
+                "total": 73,
+                "receipt_occurrences_checked": 223
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_47f7b632dec881918ccbcfb35ee8b515",
+              "site_deployment": "appgdep_6b28195897148191bd59c2316776dbb7"
+            },
+            {
+              "id": "kn-thag-11",
+              "title": "Ekādasanipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/0-0"
+            },
+            {
+              "id": "kn-thag-12",
+              "title": "Dvādasakanipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/1-0"
+            },
+            {
+              "id": "kn-thag-13",
+              "title": "Terasanipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/3-0"
+            },
+            {
+              "id": "kn-thag-14",
+              "title": "Cuddasanipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/5-0"
+            },
+            {
+              "id": "kn-thag-16",
+              "title": "Soḷasanipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/8-0"
+            },
+            {
+              "id": "kn-thag-20",
+              "title": "Vīsatinipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/11-0"
+            },
+            {
+              "id": "kn-thag-30",
+              "title": "Tiṃsanipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/30-0"
+            },
+            {
+              "id": "kn-thag-40",
+              "title": "Cattālīsanipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/39-0"
+            },
+            {
+              "id": "kn-thag-50",
+              "title": "Paññāsanipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/43-0"
+            },
+            {
+              "id": "kn-thag-60",
+              "title": "Saṭṭhinipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/49-0"
+            },
+            {
+              "id": "kn-thag-70",
+              "title": "Mahānipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thag-11.json"
+              ],
+              "source_heading": "kn-thag-11/55-0"
+            }
+          ]
+        },
+        {
+          "id": "kn-thig",
+          "title": "Therīgāthā",
+          "status": "pending",
+          "source_files": [
+            "kn-thig.json"
+          ]
+        },
+        {
+          "id": "kn-vv",
+          "title": "Vimānavatthu",
+          "status": "pending",
+          "source_files": [
+            "kn-vv.json"
+          ]
+        },
+        {
+          "id": "kn-pv",
+          "title": "Petavatthu",
+          "status": "pending",
+          "source_files": [
+            "kn-pv.json"
+          ]
+        },
+        {
+          "id": "kn-bv",
+          "title": "Buddhavaṃsa",
+          "status": "pending",
+          "source_files": [
+            "kn-bv.json"
+          ]
+        },
+        {
+          "id": "kn-cp",
+          "title": "Cariyāpiṭaka",
+          "status": "pending",
+          "source_files": [
+            "kn-cp.json"
+          ]
+        },
+        {
+          "id": "kn-ja",
+          "title": "Jātaka",
+          "status": "pending",
+          "source_files": [
+            "kn-jat.json",
+            "kn-jat-5.json",
+            "kn-jat-11.json",
+            "kn-jat-15.json",
+            "kn-jat-18.json",
+            "kn-jat-22-6.json",
+            "kn-jat-22-10.json",
+            "kn-jat-22.json"
+          ]
+        },
+        {
+          "id": "kn-mn",
+          "title": "Mahāniddesa",
+          "status": "pending",
+          "source_files": [
+            "kn-mn.json",
+            "kn-mn-6.json",
+            "kn-mn-14.json"
+          ]
+        },
+        {
+          "id": "kn-nc",
+          "title": "Cūḷaniddesa",
+          "status": "pending",
+          "source_files": [
+            "kn-nc.json",
+            "kn-nc-5.json",
+            "kn-nc-18.json"
+          ]
+        },
+        {
+          "id": "kn-ps",
+          "title": "Paṭisambhidāmagga",
+          "status": "pending",
+          "source_files": [
+            "kn-ps.json",
+            "kn-ps-1-1-17.json",
+            "kn-ps-1-2.json",
+            "kn-ps-1-3.json",
+            "kn-ps-1-4.json",
+            "kn-ps-1-5.json",
+            "kn-ps-1-6.json",
+            "kn-ps-2.json",
+            "kn-ps-3.json"
+          ]
+        },
+        {
+          "id": "kn-ap",
+          "title": "Apadāna",
+          "status": "pending",
+          "source_files": [
+            "kn-ap.json",
+            "kn-ap-1-5.json",
+            "kn-ap-1-19.json",
+            "kn-ap-1-33.json",
+            "kn-ap-1-41.json",
+            "kn-ap-1-45.json",
+            "kn-ap-1-53.json",
+            "kn-ap-2.json"
+          ]
+        },
+        {
+          "id": "kn-nett",
+          "title": "Nettippakaraṇa",
+          "status": "pending",
+          "source_files": [
+            "kn-nett.json",
+            "kn-nett-3-3.json"
+          ]
+        },
+        {
+          "id": "kn-petk",
+          "title": "Peṭakopadesa",
+          "status": "pending",
+          "source_files": [
+            "kn-petk.json",
+            "kn-petk-6.json"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "title": "Dīgha Nikāya",
+      "items": [
+        {
+          "id": "dn-1",
+          "title": "Sīlakkhandhavagga",
+          "status": "pending",
+          "source_files": [
+            "dn-1.json",
+            "dn-1-3.json",
+            "dn-1-6.json",
+            "dn-1-11.json"
+          ]
+        },
+        {
+          "id": "dn-2",
+          "title": "Mahāvagga",
+          "status": "pending",
+          "source_files": [
+            "dn-2.json",
+            "dn-2-3.json",
+            "dn-2-4.json",
+            "dn-2-7.json"
+          ]
+        },
+        {
+          "id": "dn-3",
+          "title": "Pāthikavagga",
+          "status": "pending",
+          "source_files": [
+            "dn-3.json",
+            "dn-3-5.json",
+            "dn-3-10.json"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "title": "Majjhima Nikāya",
+      "items": [
+        {
+          "id": "mn-1",
+          "title": "Mūlapaṇṇāsa",
+          "status": "pending",
+          "source_files": [
+            "mn-1.json",
+            "mn-1-2.json",
+            "mn-1-3.json",
+            "mn-1-4.json",
+            "mn-1-5.json"
+          ]
+        },
+        {
+          "id": "mn-2",
+          "title": "Majjhimapaṇṇāsa",
+          "status": "pending",
+          "source_files": [
+            "mn-2.json",
+            "mn-2-2.json",
+            "mn-2-3.json",
+            "mn-2-4.json",
+            "mn-2-5.json"
+          ]
+        },
+        {
+          "id": "mn-3",
+          "title": "Uparipaṇṇāsa",
+          "status": "pending",
+          "source_files": [
+            "mn-3.json",
+            "mn-3-2.json",
+            "mn-3-3.json",
+            "mn-3-4.json",
+            "mn-3-5.json"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "title": "Saṃyutta Nikāya",
+      "items": [
+        {
+          "id": "sn-1",
+          "title": "Sagāthāvagga",
+          "status": "pending",
+          "source_files": [
+            "sn-1.json",
+            "sn-1-3.json",
+            "sn-1-7.json"
+          ]
+        },
+        {
+          "id": "sn-2",
+          "title": "Nidānavagga",
+          "status": "pending",
+          "source_files": [
+            "sn-2.json",
+            "sn-2-1-5.json",
+            "sn-2-2.json",
+            "sn-2-5.json"
+          ]
+        },
+        {
+          "id": "sn-3",
+          "title": "Khandhavagga",
+          "status": "pending",
+          "source_files": [
+            "sn-3.json",
+            "sn-3-1-2.json",
+            "sn-3-1-3.json",
+            "sn-3-2.json",
+            "sn-3-7.json"
+          ]
+        },
+        {
+          "id": "sn-4",
+          "title": "Saḷāyatanavagga",
+          "status": "pending",
+          "source_files": [
+            "sn-4.json",
+            "sn-4-1-12.json",
+            "sn-4-2.json",
+            "sn-4-8.json"
+          ]
+        },
+        {
+          "id": "sn-5",
+          "title": "Mahāvagga",
+          "status": "pending",
+          "source_files": [
+            "sn-5.json",
+            "sn-5-2.json",
+            "sn-5-3.json",
+            "sn-5-4.json",
+            "sn-5-7.json",
+            "sn-5-11.json",
+            "sn-5-12.json"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "title": "Aṅguttara Nikāya",
+      "items": [
+        {
+          "id": "an-1",
+          "title": "Ekakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-1.json"
+          ]
+        },
+        {
+          "id": "an-2",
+          "title": "Dukanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-2.json"
+          ]
+        },
+        {
+          "id": "an-3",
+          "title": "Tikanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-3.json",
+            "an-3-2.json",
+            "an-3-3.json"
+          ]
+        },
+        {
+          "id": "an-4",
+          "title": "Catukkanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-4.json",
+            "an-4-2.json",
+            "an-4-3.json",
+            "an-4-4.json",
+            "an-4-5.json"
+          ]
+        },
+        {
+          "id": "an-5",
+          "title": "Pañcakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-5.json",
+            "an-5-2.json",
+            "an-5-3.json",
+            "an-5-4.json",
+            "an-5-5.json"
+          ]
+        },
+        {
+          "id": "an-6",
+          "title": "Chakkanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-6.json",
+            "an-6-2.json"
+          ]
+        },
+        {
+          "id": "an-7",
+          "title": "Sattakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-7.json",
+            "an-7-2.json"
+          ]
+        },
+        {
+          "id": "an-8",
+          "title": "Aṭṭhakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-8.json",
+            "an-8-2.json"
+          ]
+        },
+        {
+          "id": "an-9",
+          "title": "Navakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-9.json"
+          ]
+        },
+        {
+          "id": "an-10",
+          "title": "Dasakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-10.json",
+            "an-10-2.json",
+            "an-10-3.json",
+            "an-10-4.json",
+            "an-10-5.json"
+          ]
+        },
+        {
+          "id": "an-11",
+          "title": "Ekādasakanipāta",
+          "status": "pending",
+          "source_files": [
+            "an-11.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "latest_release": {
+    "collection": "thag-10",
+    "unit": "kn-thag-10",
+    "verified_edges": 6328,
+    "cross_text_hubs": 49,
+    "hubs_in_all_released_canonical_books": 8,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 4092,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "completed_at": "2026-12-20T18:07:48.534Z"
+  }
+}

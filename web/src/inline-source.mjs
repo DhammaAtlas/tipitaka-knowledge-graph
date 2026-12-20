@@ -1,0 +1,225 @@
+import {buildSattaLocatorMap} from './satta-source.mjs';
+import {buildThagEightLocatorMap} from './thag-eight-source.mjs';
+import {buildThagNineLocatorMap} from './thag-nine-source.mjs';
+import {buildThagTenLocatorMap} from './thag-ten-source.mjs';
+import {buildChakkaLocatorMap} from './chakka-source.mjs';
+import {buildPancaLocatorMap} from './panca-source.mjs';
+import {buildCatuLocatorMap} from './catu-source.mjs';
+import {buildTikaLocatorMap} from './tika-source.mjs';
+import {buildDukaLocatorMap} from './duka-source.mjs';
+import {buildThagLocatorMap} from './thag-source.mjs';
+import {buildKhpLocatorMap} from './khp-source.mjs';
+import {buildParaLocatorMap} from './para-source.mjs';
+import {buildAtthaLocatorMap} from './attha-source.mjs';
+import {buildMahaLocatorMap} from './maha-source.mjs';
+import {buildCulaLocatorMap} from './cula-source.mjs';
+import {buildSnpLocatorMap} from './snp-source.mjs';
+import {inferPack,nativeAnchor} from './manifest.mjs';
+import {indexedSourceCache} from './source-cache.mjs';
+// Load one exact bilingual receipt from Path Nirvana's pinned, public source.
+// No receipt text is bundled in this module or saved in persistent storage.
+export const BJT_SOURCE_COMMIT = '0e53332d94648a5a9a57c2cf54fa3dfd22556486';
+export const BJT_SOURCE_URL = 'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+BJT_SOURCE_COMMIT+'/public/static/text/kn-dhp.json';
+export const BJT_SOURCE_SHA256 = '15e297bf4fc14a4cba32cb330acd55caaa2844b1f6520162a9a352cc34ff97b2';
+export const UD_SOURCE_URL='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+BJT_SOURCE_COMMIT+'/public/static/text/kn-ud.json';
+export const UD_SOURCE_SHA256='1e08bfc811ad49575241c1b65e3b5a3638b7149f0666281c8c427a22d972edd6';
+export const ITI_SOURCE_URL='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+BJT_SOURCE_COMMIT+'/public/static/text/kn-iti.json';
+export const ITI_SOURCE_SHA256='cc9859a0074f2b6c5ec7e8308eb8e24bdaf269091a8c02eb3876bbbd6448a8b6';
+const LEGACY = {
+  'kn-dhp':{url:BJT_SOURCE_URL,hash:BJT_SOURCE_SHA256,reader:'dhp',file:'kn-dhp',pages:52,max:1_000_000},
+  'kn-ud':{url:UD_SOURCE_URL,hash:UD_SOURCE_SHA256,reader:'ud',file:'kn-ud',pages:94,max:1_300_000},
+  'kn-iti':{url:ITI_SOURCE_URL,hash:ITI_SOURCE_SHA256,reader:'iti',file:'kn-iti',pages:84,max:1_100_000},
+};
+
+function parseLegacyLocator(locator) {
+  const {sutta_ref, bjt_anchor} = locator ?? {};
+  const ref = typeof sutta_ref === 'string' && /^dhp([1-9]\d{0,2})$/.exec(sutta_ref);
+  const ud = typeof sutta_ref === 'string' && /^ud[1-8]\.(?:[1-9]|10)#s(?:0[1-9]|[1-9]\d{1,2})$/.test(sutta_ref);
+  const iti = typeof sutta_ref==='string' && /^iti(?:[1-9]|[1-9][0-9]|10[0-9]|11[0-2])#s(?:0[1-9]|[1-9][0-9]{1,2})$/.test(sutta_ref);
+  const anchor = typeof bjt_anchor === 'string' && /^(kn-dhp|kn-ud|kn-iti)\/(0|[1-9]\d?)-(0|[1-9]\d{0,2})$/.exec(bjt_anchor);
+  if (!anchor || +anchor[2]>=LEGACY[anchor[1]].pages ||
+      !((ref&&+ref[1]<=423&&anchor[1]==='kn-dhp')||(ud&&anchor[1]==='kn-ud')||(iti&&anchor[1]==='kn-iti'))) {
+    throw new Error('Invalid citation receipt locator.');
+  }
+  return {sutta_ref, bjt_anchor, file:anchor[1],n:ref?+ref[1]:null,page:+anchor[2],entry:+anchor[3],meta:LEGACY[anchor[1]],record:locator.record};
+}
+
+export function buildUdLocatorMap(source){
+  const out=new Map();let sutta=null,segment=0;
+  for(const [page,row] of source.pages.entries()){
+    const pa=row?.pali?.entries,si=row?.sinh?.entries;
+    if(!Array.isArray(pa)||!Array.isArray(si)||pa.length!==si.length)throw new Error('Unexpected Udāna source alignment.');
+    for(const [entry,p] of pa.entries()){
+      const q=si[entry];
+      if((p.type==='heading'&&p.level===2)||p.type==='unindented'){sutta=null;continue;}
+      const m=p.type==='centered'&&p.level===1&&/^\s*(\d+)\.\s*(\d+)\.\s*$/.exec(p.text);
+      if(m){
+        const same=/^\s*(\d+)\.\s*(\d+)\.\s*$/.exec(q?.text);
+        if(!same||same[1]!==m[1]||same[2]!==m[2])throw Error('Udāna source headings disagree.');
+        sutta='ud'+m[1]+'.'+m[2];segment=0;continue;
+      }
+      if(!sutta||!['paragraph','gatha'].includes(p.type))continue;
+      if(!p.text?.trim() && ((page===34&&entry===1)||(page===65&&entry===6))) continue;
+      if(q?.type!=='paragraph'||!p.text?.trim()||!q.text?.trim())throw Error('Udāna source row is not bilingual.');
+      const ref=sutta+'#s'+String(++segment).padStart(2,'0');
+      if(out.has(ref))throw Error('Duplicate Udāna source ID.');
+      out.set(ref,{sutta_ref:ref,bjt_anchor:'kn-ud/'+page+'-'+entry,pali:p.text,sinhala:q.text});
+    }
+  }
+  return out;
+}
+// Check the triple native section markers in both Pāli and Sinhala and
+// assign the canonical, global sutta ordinal in source order. A locator from
+// the topology cannot redirect to a different row within the same sutta.
+export function buildItiLocatorMap(source){
+  const out=new Map(), missing=new Set(['12-14','12-16','13-13','14-9','15-14','16-6','16-15']);
+  const marker=/^\s*[0-9]+\.\s*[0-9]+\.\s*[0-9]+\.\s*$/;
+  let sutta=0,active=false,segment=0;
+  for(const [page,row] of source.pages.entries()){
+    const pa=row?.pali?.entries,si=row?.sinh?.entries;
+    if(!Array.isArray(pa)||!Array.isArray(si)||pa.length!==si.length)throw Error('Unexpected Itivuttaka source alignment.');
+    for(const [entry,a] of pa.entries()){
+      const b=si[entry];
+      if(a.type==='unindented'||(a.type==='heading'&&a.level>=2)){active=false;continue;}
+      if(a.type==='centered'&&a.level===1&&marker.test(a.text)){
+        if(b?.type!=='centered'||b.level!==1||b.text!==a.text)throw Error('Itivuttaka source headings disagree.');
+        sutta++;active=true;segment=0;continue;
+      }
+      if(!active||!['paragraph','gatha'].includes(a.type))continue;
+      if(missing.has(page+'-'+entry)&&!b?.text?.trim()&&a.text?.trim())continue;
+      if(b?.type!=='paragraph'||!a.text?.trim()||!b.text?.trim())throw Error('Itivuttaka source row is not bilingual.');
+      const sutta_ref='iti'+sutta+'#s'+String(++segment).padStart(2,'0');
+      out.set(sutta_ref,{sutta_ref,bjt_anchor:'kn-iti/'+page+'-'+entry,pali:a.text,sinhala:b.text});
+    }
+  }
+  return out;
+}
+function getPair(book, locator) {
+  const {n,page,entry,sutta_ref,bjt_anchor} = locator;
+  const source = book.pages[page];
+  const pa = source?.pali?.entries;
+  const si = source?.sinh?.entries;
+  if (!Array.isArray(pa) || !Array.isArray(si) || pa.length!==si.length) {
+    throw new Error('Aligned source page is not available.');
+  }
+  const pe=pa[entry], se=si[entry];
+  const pali=pe?.text, sinhala=se?.text;
+  const pn=typeof pali==='string' && /^\s*\d+\s*\.\s*\((\d+)\)/.exec(pali);
+  const sn=typeof sinhala==='string' && /^\s*(\d+)\s*\.\s*(?:\((\d+)\))?/.exec(sinhala);
+  if (pe?.type!=='gatha' || !pn || +pn[1]!==n || !sn ||
+      +(sn[2] ?? sn[1])!==n || (!sn[2] && n>20)) {
+    throw new Error('The source row does not match this verse in both languages.');
+  }
+  return Object.freeze({sutta_ref,bjt_anchor,pali,sinhala});
+}
+
+function lowerHex(buffer) {
+  return Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function parseLocator(locator){
+  if(!locator?.manifest)return parseLegacyLocator(locator);
+  const books=locator.manifest.collections,book=inferPack(locator.sutta_ref,books);
+  const loc=nativeAnchor(locator.bjt_anchor,books,book);
+  if(!loc||(locator.record?.collection&&locator.record.collection!==book))throw Error('Invalid citation receipt locator.');
+  const meta=books[book].source;
+  let n=null;
+  if(meta.reader==='dhp'){
+    const verse=/^dhp([1-9]\d{0,2})$/.exec(locator.sutta_ref);
+    if(!verse||+verse[1]>423)throw Error('Invalid Dhammapada citation.');
+    n=+verse[1];
+  }else if(meta.reader==='ud'&&!/^ud[1-8]\.(?:[1-9]|10)#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)||
+          meta.reader==='iti'&&!/^iti(?:[1-9]|[1-9][0-9]|10[0-9]|11[0-2])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)){
+    throw Error('Invalid collection citation.');
+  }
+  if(meta.reader==='snp'&&(book!=='snp'||meta.file!=='kn-snp'||!/^snp1\.(?:[1-9]|1[012])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)))
+    throw Error('Invalid Uragavagga citation.');
+  if(meta.reader==='snp-2'&&!/^snp2\.(?:[1-9]|1[0-4])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref))throw Error('Invalid Cūḷavagga citation.');
+  if(meta.reader==='snp-3'&&(!/^snp3\.(?:[1-9]|1[0-2])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)||locator.record?.source_entries!==undefined||locator.record?.bjt_anchor_end!==undefined))throw Error('Invalid Mahāvagga citation.');
+  if(meta.reader==='snp-4'&&(!/^snp4\.(?:[1-9]|1[0-6])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)||locator.record?.source_entries!==undefined||locator.record?.bjt_anchor_end!==undefined))throw Error('Invalid Aṭṭhakavagga citation.');
+  return {...loc,n,book,books,meta,sutta_ref:locator.sutta_ref,bjt_anchor:locator.bjt_anchor,record:locator.record};
+}
+export function resolveRangeReceipt(source,locator){
+  const {record,bjt_anchor,sutta_ref,meta}=locator, entries=record?.source_entries;
+  if(!entries||!['pali','sinhala'].every(lang=>Array.isArray(entries[lang])&&entries[lang].length>0&&entries[lang].length<=512))
+    throw Error('Missing precise bilingual receipt range.');
+  if(record.bjt_anchor&&record.bjt_anchor!==bjt_anchor)throw Error('The receipt range does not start at its verified anchor.');
+  const readRows=(coords,lang)=>{
+    let previous=null;
+    return coords.map(({page_idx:page,entry_idx:entry}={})=>{
+      if(!Number.isSafeInteger(page)||page<0||page>=source.pages.length||!Number.isSafeInteger(entry)||entry<0||
+        (previous&&(page<previous.page||(page===previous.page&&entry<=previous.entry))))throw Error('Invalid or repeated receipt coordinates.');
+      previous={page,entry};
+      const row=source.pages[page]?.[lang]?.entries?.[entry];
+      if(!row||typeof row.text!=='string'||!row.text.trim())throw Error('Receipt range includes an empty or missing source row.');
+      return row.text;
+    }).join('\n');
+  };
+  const coordinateAnchor=({page_idx,entry_idx}={})=>meta.file+'/'+page_idx+'-'+entry_idx;
+  const pali=readRows(entries.pali,'pali'),sinhala=readRows(entries.sinhala,'sinh');
+  const ends=[...entries.pali,...entries.sinhala].sort((a,b)=>a.page_idx-b.page_idx||a.entry_idx-b.entry_idx);
+  if(coordinateAnchor(ends[0])!==bjt_anchor||typeof record.bjt_anchor_end!=='string'||
+    coordinateAnchor(ends.at(-1))!==record.bjt_anchor_end)throw Error('Receipt endpoint disagrees with its source coordinates.');
+  return Object.freeze({sutta_ref,bjt_anchor,bjt_anchor_end:record.bjt_anchor_end,pali,sinhala});
+
+}
+
+// Download only on an explicit receipt open. Keep verified bytes in IndexedDB
+// under the configured SHA-256, and rehash before each persistent-cache use.
+export function createInlineReceiptLoader({
+  fetchSource=(url,options)=>globalThis.fetch(url,options),
+  digest=bytes=>globalThis.crypto?.subtle?.digest('SHA-256',bytes),
+  timeoutMs=12000,
+  storage=null,
+}={}) {
+  const pending=new Map();
+  const check=async(bytes,meta)=>{
+    if(!(bytes instanceof ArrayBuffer)||bytes.byteLength>meta.max||bytes.byteLength===0)throw Error('Source size check failed. No quotation shown.');
+    const sum=await digest(bytes);
+    if(!sum||lowerHex(sum)!==meta.hash)throw Error('Source integrity check failed. No quotation shown.');
+    const book=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    if(book?.filename!==meta.file||!Array.isArray(book.pages)||book.pages.length!==meta.pages)throw Error('Unexpected source structure. No quotation shown.');
+    return book;
+  };
+  async function getVerifiedSource(meta) {
+    let cached;
+    try{cached=await storage?.get(meta.hash);}catch{}
+    if(cached)try{return await check(cached,meta);}catch{try{await storage?.delete(meta.hash);}catch{}}
+    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeoutMs);
+    try{
+      let response;
+      try{response=await fetchSource(meta.url,{method:'GET',mode:'cors',credentials:'omit',redirect:'error',
+        cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal});}
+      catch{throw Error(ctrl.signal.aborted?'Source request timed out. Try again or open the original verse link.':'Source request was blocked or unavailable. Open the original verse link.');}
+      if(!response.ok)throw Error('Source server is unavailable. Open the original verse link.');
+      if(Number(response.headers?.get('content-length'))>meta.max)throw Error('Source size check failed. No quotation shown.');
+      const bytes=await response.arrayBuffer(),book=await check(bytes,meta);
+      try{await storage?.put(meta.hash,bytes);}catch{}
+      return book;
+    }finally{clearTimeout(timer);}
+  }
+  return async function loadInlineReceipt(locator) {
+    const target=parseLocator(locator),meta=target.meta,key=[meta.hash,meta.reader,meta.file].join(':');
+    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):meta.reader==='snp'?buildSnpLocatorMap(book):meta.reader==='snp-2'?buildCulaLocatorMap(book):meta.reader==='snp-3'?buildMahaLocatorMap(book):meta.reader==='snp-4'?buildAtthaLocatorMap(book):meta.reader==='snp-5'?buildParaLocatorMap(book):meta.reader==='khp'?buildKhpLocatorMap(book):meta.reader==='thag'?buildThagLocatorMap(book):meta.reader==='thag-2'?buildDukaLocatorMap(book):meta.reader==='thag-10'?buildThagTenLocatorMap(book):meta.reader==='thag-9'?buildThagNineLocatorMap(book):meta.reader==='thag-8'?buildThagEightLocatorMap(book):meta.reader==='thag-7'?buildSattaLocatorMap(book):meta.reader==='thag-6'?buildChakkaLocatorMap(book):meta.reader==='thag-5'?buildPancaLocatorMap(book):meta.reader==='thag-4'?buildCatuLocatorMap(book):meta.reader==='thag-3'?buildTikaLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
+    const {book,map}=await pending.get(key);
+    if(['snp-2','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10'].includes(meta.reader)){
+      const pair=map.get(target.sutta_ref), actual=target.record?.source_entries;
+      const same=(a,b)=>['pali','sinhala'].every(l=>Array.isArray(a?.[l])&&a[l].length===b[l].length&&
+        a[l].every((coord,i)=>coord?.page_idx===b[l][i].page_idx&&coord?.entry_idx===b[l][i].entry_idx));
+      if(!pair||pair.bjt_anchor!==target.bjt_anchor||pair.bjt_anchor_end!==target.record?.bjt_anchor_end||
+        (pair.source_entries?!same(actual,pair.source_entries):actual!==undefined))
+        throw Error('The source row does not match this pinned passage.');
+      const {source_entries,...result}=pair;return Object.freeze(result);
+    }
+    if(target.record?.source_entries||['range','nikaya'].includes(meta.reader)){
+      const firstPali=target.record?.source_entries?.pali?.[0];
+      const paliAnchor=firstPali?meta.file+'/'+firstPali.page_idx+'-'+firstPali.entry_idx:target.bjt_anchor;
+      if(map&&map.get(target.sutta_ref)?.bjt_anchor!==paliAnchor)throw Error('The source row does not match this sutta passage.');
+      if(meta.reader==='dhp')getPair(book,{...target,page:firstPali?.page_idx??target.page,entry:firstPali?.entry_idx??target.entry});
+      return resolveRangeReceipt(book,target);
+    }
+    if(map){const pair=map.get(target.sutta_ref);if(pair?.bjt_anchor!==target.bjt_anchor)throw Error('The source row does not match this sutta passage.');return Object.freeze(pair);}
+    return getPair(book,target);
+  };
+}
+
+export const loadInlineReceipt=createInlineReceiptLoader({storage:indexedSourceCache()});

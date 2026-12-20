@@ -1,0 +1,83 @@
+"""Pack ingestion and the common quote-preserving acceptance/telemetry contract."""
+import json
+from pathlib import Path
+import sys
+import unittest
+from collections import Counter
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from packs import PACKS, ENTITY_TYPES
+from ingest_bjt import receipt_index
+from verify_graph import verify, trusted_index, EDGE_KEYS
+
+class PacksAndOntologyTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index=trusted_index()
+        cls.nodes=cls.load('nodes.json')
+        cls.report=cls.load('verification_report.json')
+        cls.graph=cls.load('verified_graph.json')
+        cls.queue=cls.load('needs_review.json')
+
+    @staticmethod
+    def load(name):
+        return json.loads((ROOT/'graph'/name).read_text(encoding='utf-8'))
+
+    def test_manifest_dispatch_and_record_map(self):
+        self.assertEqual([p.id for p in PACKS],['dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10'])
+        self.assertEqual([len(p.rows(self.index)) for p in PACKS],[423,618,815,262,205,459,210,171,96,240,146,64,59,72,98,40,27,10,77])
+        self.assertEqual(set(receipt_index(self.index)),set(self.graph['anchors']))
+
+    def test_candidate_telemetry_closes_for_every_pack(self):
+        self.assertEqual(sum(self.report['collections'][k]['verified_edges'] for k in ('dhp','ud','iti')),3245)
+        self.assertEqual(self.report['semantic_summary']['edges_with_receipts'],151)
+        self.assertEqual(self.report['total_exact_receipts'],4092)
+        self.assertEqual(sum(p['candidate_edges'] for p in self.report['collections'].values()),self.report['total_edges_extracted'])
+        for pack in PACKS:
+            book=self.report['collections'][pack.id]
+            tm=book['mention_telemetry']
+            self.assertGreater(tm['common_quarantined'],0)
+            self.assertEqual(tm['eligible_record_target_pairs'],tm['eligible_records']*tm['enabled_lexical_targets'])
+            self.assertEqual(tm['common_candidates'],tm['common_verified']+tm['common_quarantined'])
+            self.assertEqual(tm['common_verified'],book['lexical_mentions'])
+            self.assertEqual(tm['common_quarantined']+tm['by_stage']['legacy_only']['quarantined']
+                             +int(pack.id=='dhp'),book['needs_review_edges'])
+            self.assertEqual(sum(book['review_reasons'].values()),book['needs_review_edges'])
+            item=next(e for e in self.queue if e['relation_type']=='mentions' and
+                      self.graph['record_metadata'][e['sutta_ref']]['collection']==pack.id)
+            self.assertEqual(item['review_reason'],'bilingual_mention_not_matched')
+            self.assertEqual(verify(self.index,self.nodes,[dict(item,status='verified')])[0],[])
+
+    def test_shared_diagnostic_probe_uses_one_inventory(self):
+        probe=self.report['matched_target_probe']
+        self.assertEqual(probe['matcher'],'identical_reviewed_lexicon_sides')
+        self.assertEqual(len(probe['target_ids']),10)
+        for pack in PACKS:
+            book=probe['books'][pack.id]
+            self.assertEqual(book['eligible_record_target_pairs'],len(pack.rows(self.index))*len(probe['target_ids']))
+            self.assertEqual(book['eligible_record_target_pairs'],
+                sum(book[stage] for stage in ('bilingual','pali_only','sinhala_only','neither')))
+
+    def test_curated_promotions_without_lexical_expansion(self):
+        from extract_graph import LABELS
+        expected={'becoming':'භව','contact':'ඵස්ස','feeling':'වෙදනා','ignorance':'අවිජ්ජා','lust':'රාග'}
+        actual={n['id']:n['name_pali'] for n in self.nodes if n.get('node_tier')=='canonical' and n['id'] not in LABELS}
+        self.assertEqual(actual,expected)
+        hubs=self.report['research_context']['cross_text_hubs']
+        for item,pali in expected.items():
+            self.assertEqual((hubs[item]['node_tier'],hubs[item]['name_pali']),('canonical',pali))
+        self.assertEqual(sum(self.report['collections'][k]['needs_review_edges'] for k in ('dhp','ud','iti')),2238)
+
+    def test_ontology_layers_and_metadata_integrity(self):
+        counts=Counter(n['node_tier'] for n in self.nodes if n['type'] in ENTITY_TYPES)
+        self.assertEqual(counts,{'canonical':64,'contextual_phrase':93})
+        self.assertTrue(all('node_tier' not in n for n in self.nodes if n['type'] not in ENTITY_TYPES))
+        self.assertTrue(all(x['node_tier'] in counts for x in self.report['research_context']['cross_text_hubs'].values()))
+        semantic=[e for e in self.graph['edges'] if e['relation_type'] not in {'mentions','part_of'}]
+        self.assertTrue(all(e['editorial_scope'] for e in semantic))
+        condition=next(e for e in semantic if 'editorial_conditions' in e)
+        result,_,_=verify(self.index,self.nodes,[dict(condition,editorial_conditions=['fabricated'],editorial_scope='fabricated')])
+        self.assertEqual(result,[condition])
+        self.assertEqual(set(condition)&EDGE_KEYS,EDGE_KEYS)
+        self.assertEqual(self.report['semantic_edges_with_editorial_conditions'],sum('editorial_conditions' in e for e in semantic))

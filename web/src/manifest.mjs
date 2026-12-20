@@ -1,0 +1,73 @@
+const idPattern=/^[a-z]{2,12}[a-z0-9_-]{0,12}$/;
+const releasePattern=/^[A-Za-z0-9_.-]{1,125}$/;
+const rawSource=/^https:\/\/raw\.githubusercontent\.com\/pathnirvana\/tipitaka\.lk\/[a-f0-9]{40}\/public\/static\/text\/(kn-[a-z0-9-]+|[a-z0-9-]+)\.json$/;
+const readers=new Set(['dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10','nikaya','range']);
+export const validPackId=x=>typeof x==='string'&&idPattern.test(x);
+export const manifestRelease=x=>{const r=x?.build_id??x?.manifest_version??x?.manifest?.version??x?.manifest?.release??x?.version;return typeof r==='string'&&releasePattern.test(r)?r:null;};
+export class ManifestMismatch extends Error{constructor(){super('The graph data and this release do not match. Reload and try again.');this.name='ManifestMismatch';}}
+function normalizeSource(input,book){
+ const s=input?.source??{};
+ const match=typeof s.url==='string'&&rawSource.exec(s.url);
+ const file=s.filename??input.filename??match?.[1];
+ const pages=s.page_count??input.page_count,reader=s.reader??input.source_reader??s.source_reader;
+ if(!match||match[1]!==file||typeof s.sha256!=='string'||!/^[a-f0-9]{64}$/.test(s.sha256)||!Number.isInteger(pages)||pages<1||pages>5000||!readers.has(reader))throw Error('Invalid pinned source for '+book+'.');
+ if(reader==='snp'&&(book!=='snp'||file!=='kn-snp'||pages!==33))throw Error('The Sn reader supports only the pinned BJT Uragavagga file.');
+ if(reader==='snp-2'&&(book!=='snp-2'||file!=='kn-snp-2'||pages!==27||input.ref_prefix!=='snp2.'))throw Error('The Cūḷavagga reader supports only the pinned BJT Cūḷavagga file.');
+ if(reader==='snp-3'&&(book!=='snp-3'||file!=='kn-snp-3'||pages!==60||input.ref_prefix!=='snp3.'))throw Error('The Mahāvagga reader supports only the pinned BJT Sutta Nipāta Mahāvagga file.');
+ if(reader==='snp-4'&&(book!=='snp-4'||file!=='kn-snp-4'||pages!==32||input.ref_prefix!=='snp4.'))throw Error('The Aṭṭhakavagga reader supports only the pinned BJT Sutta Nipāta Aṭṭhakavagga file.');
+ if(reader==='snp-5'&&(book!=='snp-5'||file!=='kn-snp-5'||pages!==24||input.ref_prefix!=='snp5.'))throw Error('The Pārāyanavagga reader supports only the pinned BJT Sutta Nipāta Pārāyanavagga file.');
+ if(reader==='khp'&&(book!=='khp'||file!=='kn-khp'||pages!==11||input.ref_prefix))throw Error('The Khuddakapāṭha reader supports only its pinned BJT file.');
+ if(reader==='thag'&&(book!=='thag'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag1.'))throw Error('Invalid pinned Theragāthā One-Verse source.');
+ if(reader==='thag-2'&&(book!=='thag-2'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag2.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Two-Verse source.');
+ if(reader==='thag-3'&&(book!=='thag-3'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag3.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Three-Verse source.');
+ if(reader==='thag-4'&&(book!=='thag-4'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag4.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Four-Verse source.');
+ if(reader==='thag-5'&&(book!=='thag-5'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag5.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Five-Verse source.');
+ if(reader==='thag-6'&&(book!=='thag-6'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag6.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Six-Verse source.');
+ if(reader==='thag-7'&&(book!=='thag-7'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag7.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Seven-Verse source.');
+ if(reader==='thag-8'&&(book!=='thag-8'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag8.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Eight-Verse source.');
+ if(reader==='thag-9'&&(book!=='thag-9'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag9.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Nine-Verse source.');
+ if(reader==='thag-10'&&(book!=='thag-10'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag10.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Ten-Verse source.');
+ const max=s.max_bytes??s.max_source_bytes??input.max_source_bytes??32*1024*1024;
+ if(!Number.isSafeInteger(max)||max<1||max>64*1024*1024)throw Error('Invalid source size limit.');
+ return Object.freeze({url:s.url,hash:s.sha256,pages,reader,file,max});
+}
+export function normalizeManifest(raw){
+ if(!raw?.manifest){if(raw?.schema_version!==undefined||raw?.build_id!==undefined)throw new ManifestMismatch();return null;}
+ const release=manifestRelease(raw);
+ if(!release||raw.schema_version!==2)throw new ManifestMismatch();
+ const {collections,journeys=[]}=raw.manifest;
+ if(!collections||typeof collections!=='object'||Array.isArray(collections)||!Object.keys(collections).length||Object.keys(collections).length>36||!Array.isArray(journeys))throw Error('Invalid graph manifest.');
+ const entries=Object.entries(collections).map(([id,pack])=>{
+   const titles=pack.titles??pack.title;
+   if(!validPackId(id)||!titles||['si','pi','en'].some(lang=>typeof titles[lang]!=='string'||!titles[lang].trim()||titles[lang].length>160)||typeof pack.color!=='string'||!/^#[0-9a-f]{6}$/i.test(pack.color))throw Error('Invalid collection metadata.');
+   const source=normalizeSource(pack,id);
+   const {ref_prefix,canonical_book}=pack;
+   if((ref_prefix!==undefined&&!/^[a-z]{2,12}[1-9]\d*\.$/.test(ref_prefix))||(canonical_book!==undefined&&!Object.hasOwn(collections,canonical_book)))throw Error('Invalid native route or canonical book.');
+   return [id,Object.freeze({id,titles,source,filename:source.file,label:titles.en,color:pack.color,ref_prefix,canonical_book})];
+ });
+ const prefixes=entries.map(([,x])=>x.ref_prefix).filter(Boolean);
+ if(new Set(prefixes).size!==prefixes.length)throw Error('Ambiguous native receipt route.');
+ const ids=new Set();for(const j of journeys){
+   if(!j||typeof j.id!=='string'||!/^[a-z0-9-]{1,76}$/.test(j.id)||ids.has(j.id)||!Array.isArray(j.steps)||typeof j.title!=='string')throw Error('Invalid guided journey metadata.');
+   ids.add(j.id);
+ }
+ return Object.freeze({release,collections:Object.freeze(Object.fromEntries(entries)),journeys:Object.freeze(journeys)});
+}
+export function inferPack(ref,books){
+ if(typeof ref!=='string'||!books||ref.length>150)return null;
+ const route=Object.entries(books).find(([,pack])=>pack.ref_prefix&&ref.startsWith(pack.ref_prefix)&&/^[1-9]\d*(?:#s(?:0[1-9]|[1-9]\d+))?$/.test(ref.slice(pack.ref_prefix.length)));
+ if(route)return route[0];
+ const ids=Object.keys(books).sort((a,b)=>b.length-a.length||a.localeCompare(b));
+ for(const id of ids){
+   if(!validPackId(id)||!ref.startsWith(id))continue;
+   const tail=ref.slice(id.length);
+   if(/^[1-9]\d*(?:\.[1-9]\d*)?(?:#s(?:0[1-9]|[1-9]\d+))?$/.test(tail)||/^-vagga-\d+$/.test(tail))return id;
+ }
+ return null;
+}
+export function nativeAnchor(anchor,books,book){
+ if(typeof anchor!=='string'||!book||!books?.[book])return null;
+ const m=/^([a-z][a-z0-9-]{1,34})\/(0|[1-9][0-9]{0,4})-(0|[1-9][0-9]{0,4})$/.exec(anchor);
+ const meta=books[book];
+ return m&&m[1]===meta.filename&&+m[2]<(meta.source?.pages??100000)?{file:m[1],page:+m[2],entry:+m[3]}:null;
+}

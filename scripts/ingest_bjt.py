@@ -1,0 +1,162 @@
+"""Pilot ingestion; preserve verbatim source strings, including verse numbering."""
+import hashlib
+import json
+import re
+import csv
+from pathlib import Path
+from urllib.request import urlopen
+from ingest_udana import build_udana
+from ingest_itivuttaka import build_itivuttaka
+from ingest_suttanipata import build_suttanipata
+from ingest_culavagga import build_culavagga
+from ingest_mahavagga import build_mahavagga
+from ingest_atthakavagga import build_atthakavagga
+from ingest_parayanavagga import build_parayanavagga
+from ingest_khuddakapatha import build_khuddakapatha
+from ingest_theragatha import build_theragatha_one
+from ingest_theragatha_two import build_theragatha_two
+from ingest_theragatha_three import build_theragatha_three
+from ingest_theragatha_four import build_theragatha_four
+from ingest_theragatha_five import build_theragatha_five
+from ingest_theragatha_six import build_theragatha_six
+from ingest_theragatha_seven import build_theragatha_seven
+from ingest_theragatha_eight import build_theragatha_eight
+from ingest_theragatha_nine import build_theragatha_nine
+from ingest_theragatha_ten import build_theragatha_ten
+from packs import PACKS, PIN, INPUTS, COLLECTIONS
+from source_ranges import OPTIONAL_FIELDS, verify_source_ranges
+
+ROOT=Path(__file__).resolve().parents[1]
+RAW=ROOT/'data/raw'
+INDEX=ROOT/'data/processed/verses.json'
+def dump(path, obj):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+def read_raw(name, fetch=False):
+    path,digest=INPUTS[name]
+    f=RAW/name
+    if fetch and not f.exists():
+        with urlopen(f'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/{PIN}/{path}',timeout=60) as response:
+            raw=response.read()
+    else:
+        raw=f.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=digest:
+        raise ValueError(f'Pinned SHA-256 mismatch: {name}')
+    if fetch and not f.exists():
+        RAW.mkdir(parents=True,exist_ok=True)
+        f.write_bytes(raw)
+    return raw
+
+def build_index(raw, tsv):
+    book=json.loads(raw)
+    if book['filename']!='kn-dhp':
+        raise ValueError('Not the Dhammapada source file')
+    verses={}
+    locations={}
+    summaries=0
+    chapters=[]
+    for p,page in enumerate(book['pages']):
+        pali=page['pali']['entries']
+        sinh=page['sinh']['entries']
+        if len(pali)!=len(sinh):
+            raise ValueError(f'Language row count mismatch at page {p}')
+        for e,(a,b) in enumerate(zip(pali,sinh)):
+            heading=re.fullmatch(r'(\d+)\.\s*(.+වග්ගො\.?)',a['text'].strip()) if a['type']=='heading' else None
+            if heading:
+                num=int(heading[1])
+                sn=re.fullmatch(r'(\d+)\.\s*(.+)',b['text'].strip())
+                if num!=len(chapters)+1 or not sn or int(sn[1])!=num:
+                    raise ValueError(f'Invalid chapter heading alignment at {p}:{e}')
+                chapters.append(dict(id=f'dhp-vagga-{num:02d}',number=num,pali=heading[2].rstrip('.'),sinhala=sn[2].rstrip('.'),source_page=p,source_entry=e))
+            if a['type']!='gatha':
+                continue
+            match=re.match(r'\s*\d+\s*\.\s*\((\d+)\)',a['text'])
+            if not match:
+                if page['pageNum']!=128:
+                    raise ValueError(f'Unnumbered gatha outside the summary: {p}:{e}')
+                summaries+=1
+                continue
+            n=int(match[1])
+            k=f'dhp{n}'
+            if k in verses:
+                raise ValueError(f'Duplicate verse ID: {k}')
+            sm=re.match(r'\s*(\d+)\s*\.\s*(?:\((\d+)\))?',b['text'])
+            if not sm or (int(sm[2]) if sm[2] else int(sm[1]))!=n or (not sm[2] and n>20):
+                raise ValueError(f'Sinhala numbering mismatch: {k}')
+            if not chapters:
+                raise ValueError('Verse without a source chapter')
+            verses[k]=dict(chapter_id=chapters[-1]['id'],anchor_origin='upstream_range',id=k,pali=a['text'],sinhala=b['text'],source_page=p,source_entry=e,printed_page=page['pageNum'],bjt_anchor=f'kn-dhp/{p}-{e}',upstream_range=None)
+            locations[p,e]=n
+    if list(verses)!=[f'dhp{n}' for n in range(1,424)] or summaries!=10:
+        raise ValueError('Unexpected canonical coverage or summary count')
+    for row in csv.DictReader(tsv.decode('utf-8-sig').splitlines(),delimiter='\t'):
+        if row['file']!='kn-dhp':
+            continue
+        m=re.fullmatch(r'Dhp (\d+)-(\d+)',row['unit'])
+        if not m:
+            raise ValueError(f'Unsupported anchor: {row}')
+        lo,hi=map(int,m.groups())
+        if not 1<=lo<=hi<=423 or locations[int(row['page']),int(row['entry'])]!=lo:
+            raise ValueError(f'Invalid anchor: {row}')
+        for n in range(lo,hi+1):
+            verse=verses[f'dhp{n}']
+            if verse['upstream_range'] is not None:
+                raise ValueError(f'Overlapping range for verse {n}')
+            verse['upstream_range']=row['unit']
+    if len(chapters)!=26:
+        raise ValueError('Expected exactly 26 source chapter headings')
+    missing=[v for v in verses.values() if v['upstream_range'] is None]
+    if [v['id'] for v in missing]!=[f'dhp{n}' for n in range(320,334)] or any(v['chapter_id']!='dhp-vagga-23' for v in missing):
+        raise ValueError('Unexpected upstream gaps or fallback chapter')
+    for verse in missing:
+        verse['anchor_origin']='bjt_heading_fallback'
+        verse['fallback_range']='Dhp 320-333'
+    return dict(chapters=chapters,source_commit=PIN, unnumbered_summary_rows_excluded=summaries, verses=list(verses.values()))
+
+def build_corpus(fetch=False):
+    tsv=read_raw('anchors.tsv',fetch)
+    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka,'snp':build_suttanipata,'snp-2':build_culavagga,'snp-3':build_mahavagga,'snp-4':build_atthakavagga,'snp-5':build_parayanavagga,'khp':build_khuddakapatha,'thag':build_theragatha_one,'thag-2':build_theragatha_two,'thag-3':build_theragatha_three,'thag-4':build_theragatha_four,'thag-5':build_theragatha_five,'thag-6':build_theragatha_six,'thag-7':build_theragatha_seven,'thag-8':build_theragatha_eight,'thag-9':build_theragatha_nine,'thag-10':build_theragatha_ten}
+    corpus={}
+    for pack in PACKS:
+        raw=read_raw(f'{pack.filename}.json',fetch)
+        source=json.loads(raw)
+        if len(source['pages'])!=pack.page_count or len(raw)>pack.max_source_bytes:
+            raise ValueError(f'Pinned source page/byte coverage mismatch: {pack.id}')
+        section=parsers[pack.adapter](raw,tsv)
+        verify_source_ranges(source,section[pack.record_key])
+        if pack.index_key is None:
+            corpus.update(section)
+        else:
+            corpus[pack.index_key]=section
+    return corpus
+
+def receipt_index(index):
+    result={}
+    for pack in PACKS:
+        for row in pack.rows(index):
+            if row['id'] in result:
+                raise ValueError(f'Duplicate receipt ID across packs: {row["id"]}')
+            result[row['id']]=row
+    return result
+
+def record_metadata(index):
+    return {row['id']:dict(collection=pack.id,kind=pack.record_kind,
+            sutta_id=row.get('sutta_id',row['id']),bjt_anchor=row['bjt_anchor'],
+            **{k:row[k] for k in sorted((OPTIONAL_FIELDS|{'native_verse_number','native_verse_end'}) & row.keys())})
+            for pack in PACKS for row in pack.rows(index)}
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--fetch',action='store_true',help='Download missing pinned source files')
+    args=p.parse_args()
+    obj=build_corpus(args.fetch)
+    dump(INDEX,obj)
+    print('14 local BJT heading fallbacks: Dhp 320–333 (Nāgavagga); no fabricated CST IDs')
+    print('2 Udāna native heading fallbacks: Ud 6.5 and 6.6; no fabricated CST IDs')
+    print(f"Indexed {len(obj['udana']['suttas'])} Udāna suttas with {len(obj['udana']['segments'])} exact paired segments")
+    print(f"Indexed {len(obj['verses'])} canonical verses")
+    print(f"Indexed {len(obj['itivuttaka']['suttas'])} Itivuttaka suttas with {len(obj['itivuttaka']['segments'])} exact paired segments")
+    print('9 Itivuttaka native heading fallbacks; no fabricated CST IDs')
+

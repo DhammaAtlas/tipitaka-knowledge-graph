@@ -1,0 +1,113 @@
+"""Validated collection manifests: source pins, selectors and explicit code adapters."""
+from dataclasses import dataclass
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DIRECTORY = ROOT / 'packs'
+ENTITY_TYPES = {'Concept', 'Person', 'Place', 'Event'}
+ADAPTERS = {'dhp': ('verses','verse'), 'ud': ('segments','segment'), 'iti': ('segments','segment'), 'snp': ('segments','segment'), 'snp-2': ('segments','segment'), 'snp-3': ('segments','segment'), 'snp-4': ('segments','segment'), 'snp-5': ('segments','segment'), 'khp': ('segments','segment'), 'thag': ('segments','segment'), 'thag-2': ('segments','segment'), 'thag-3': ('segments','segment'), 'thag-4': ('segments','segment'), 'thag-5': ('segments','segment'), 'thag-6': ('segments','segment'), 'thag-7': ('segments','segment'), 'thag-8': ('segments','segment'), 'thag-9': ('segments','segment'), 'thag-10': ('segments','segment')}
+
+def read_manifest(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+def read_source(obj, expected_path):
+    if (set(obj) != {'path','sha256'} or obj['path'] != expected_path
+        or not re.fullmatch('[a-f0-9]{64}',obj['sha256'])):
+        raise ValueError(f'Invalid pin for {expected_path}')
+    return obj['path'],obj['sha256']
+
+@dataclass(frozen=True)
+class Pack:
+    id: str
+    order: int
+    label: str
+    filename: str
+    source: tuple
+    index_key: str | None
+    record_key: str
+    record_kind: str
+    adapter: str
+    title: dict
+    color: str
+    page_count: int
+    source_reader: str
+    max_source_bytes: int
+    ref_prefix: str | None = None
+    canonical_book: str | None = None
+
+    def section(self,index):
+        return index if self.index_key is None else index[self.index_key]
+
+    def rows(self,index):
+        return self.section(index)[self.record_key]
+
+def load_packs(directory=DIRECTORY):
+    packs=[]
+    for path in sorted(directory.glob('*.json')):
+        if path.name in {'source.json','editorial_conditions.json','ontology_tiers.json','guided_journeys.json'}:
+            continue
+        item=read_manifest(path)
+        if (item.get('id') != path.stem or (item.get('filename') != f'kn-{path.stem}' and not (item.get('canonical_book')=='thag' and item.get('filename')=='kn-thag' and re.fullmatch(r'thag-(?:[2-9]|10)',path.stem)))
+            or not re.fullmatch('[a-z][a-z0-9-]*',path.stem) or not item.get('label')
+            or not isinstance(item.get('order'),int) or item.get('order') < 0
+            or ADAPTERS.get(item.get('adapter')) != (item.get('record_key'),item.get('record_kind'))
+            or (item.get('index_key') is None) != (item.get('record_kind') == 'verse')):
+            raise ValueError(f'Invalid collection manifest: {path.name}')
+        title=item.get('title',{})
+        if (not isinstance(title,dict) or set(title)!={'si','pi','en'}
+            or any(not isinstance(x,str) or not x.strip() for x in title.values())
+            or title['en']!=item['label'] or not re.fullmatch(r'#[a-fA-F0-9]{6}',item.get('color',''))
+            or type(item.get('page_count')) is not int or item['page_count']<1
+            or type(item.get('max_source_bytes')) is not int or item['max_source_bytes']<1
+            or not re.fullmatch(r'[a-z][a-z0-9_-]*',item.get('source_reader',''))
+            or ('ref_prefix' in item and not re.fullmatch(r'[a-z]{2,12}[1-9][0-9]*\.',item['ref_prefix']))
+            or ('canonical_book' in item and not re.fullmatch(r'[a-z]{2,12}',item['canonical_book']))):
+            raise ValueError(f'Invalid public source description: {path.name}')
+        item['source']=read_source(item['source'],f'public/static/text/{item["filename"]}.json')
+        packs.append(Pack(**item))
+    if (len(packs) == 0 or len({p.order for p in packs}) != len(packs)
+        or len({p.index_key for p in packs}) != len(packs) or sum(p.index_key is None for p in packs) != 1):
+        raise ValueError('Duplicate or missing pack order/index root')
+    return tuple(sorted(packs,key=lambda p:p.order))
+
+PACKS=load_packs()
+SOURCE=read_manifest(DIRECTORY/'source.json')
+PIN=SOURCE['pin']
+if not re.fullmatch('[a-f0-9]{40}',PIN):
+    raise ValueError('Invalid upstream source pin')
+INPUTS={}
+for p in PACKS:
+    if INPUTS.setdefault(f'{p.filename}.json',p.source)!=p.source:
+        raise ValueError(f'Conflicting source pins for {p.filename}')
+INPUTS['anchors.tsv']=read_source(SOURCE['anchors'],'dev/cst-map/anchors.tsv')
+COLLECTIONS={p.id:dict(label=p.label,filename=p.filename, **({'ref_prefix':p.ref_prefix} if p.ref_prefix else {}),
+                       **({'canonical_book':p.canonical_book} if p.canonical_book else {})) for p in PACKS}
+if (len({p.ref_prefix for p in PACKS if p.ref_prefix})!=sum(p.ref_prefix is not None for p in PACKS)
+    or any(p.canonical_book not in COLLECTIONS for p in PACKS if p.canonical_book)):
+    raise ValueError('Duplicate receipt route or missing canonical book')
+
+def conditions_config():
+    seen={}
+    for obj in read_manifest(DIRECTORY/'editorial_conditions.json'):
+        ref=tuple(obj[k] for k in ('ref','source_id','target_id','relation_type'))
+        values=obj['conditions']
+        if (ref in seen or not isinstance(values,list) or not values
+            or any(not isinstance(x,str) or not x.strip() for x in values)):
+            raise ValueError(f'Invalid editorial condition: {ref}')
+        seen[ref]=values
+    return seen
+
+EDITORIAL_CONDITIONS=conditions_config()
+
+def load_canonical_promotions():
+    registry=read_manifest(DIRECTORY/'ontology_tiers.json')
+    promotions=registry.get('canonical_promotions')
+    if (set(registry)!={'canonical_promotions'} or not isinstance(promotions,dict)
+        or any(not re.fullmatch('[a-z][a-z0-9_]*',key) or not isinstance(pali,str)
+               or not re.search(r'[඀-෿]',pali) for key,pali in promotions.items())):
+        raise ValueError('Invalid curated canonical ontology registry')
+    return promotions
+
+CANONICAL_PROMOTIONS=load_canonical_promotions()

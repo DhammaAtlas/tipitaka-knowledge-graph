@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {indexGraph} from './graph.mjs';
+const entity=(id,name_en,name_sinhala,node_tier)=>({id,name_en,name_sinhala,type:'Concept',node_tier});
+const edge=(source_id,target_id,sutta_ref,relation_type='conditions')=>({source_id,target_id,sutta_ref,relation_type,status:'verified',evidence_quote_pali:'පාළි',evidence_quote_sinhala:'සිංහල'});
+const fixture={nodes:[entity('nibbana','Nibbāna','නිවන්','canonical'),entity('dukkha','Suffering','දුක'),entity('jāti','Birth','ජාති'),entity('metta','Mettā','මෛත්‍රිය'),entity('near','Nibbana-like','x','contextual_phrase')],edges:[
+ {...edge('nibbana','dukkha','dhp1'),editorial_scope:'verse-specific',editorial_conditions:['fixture qualifier']},
+ edge('dukkha','jāti','ud1.1#s01'),edge('metta','jāti','iti1#s01','mentions'),edge('metta','near','iti1#s01','mentions'),
+ ...Array.from({length:53},(_,i)=>edge('nibbana','dukkha','ud1.1#s'+String(i+2).padStart(2,'0'))),
+],anchors:{dhp1:'kn-dhp/0-1','ud1.1#s01':'kn-ud/0-1','iti1#s01':'kn-iti/0-1'}};
+for (let i=2;i<=54;i++) fixture.anchors['ud1.1#s'+String(i).padStart(2,'0')]='kn-ud/0-'+i;
+test('ranked typo/diacritic aliases and scoped, compact absence',()=>{
+ const g=indexGraph(fixture);
+ for(const q of ['Nibbanna','Nirvana','නිවන','නිවන්'])assert.equal(g.search(q)[0].id,'nibbana');
+ assert.equal(g.search('Unsatisfactoriness')[0].id,'dukkha');
+ assert.equal(g.search('loving kindness')[0].id,'metta');
+ assert.equal(g.search('nibbana',{collection:'Udāna',limit:1}).length,1);
+ for(const q of ['Dīgha Nikāya','Satipaṭṭhāna Sutta']){
+  const result=g.search(q);
+  assert.deepEqual(result.results,[]);
+  assert.deepEqual(result.indexed_collections,['dhp','iti','ud']);
+  assert.match(result.coverage_note,/does not establish absence/);
+ }
+ const out=g.receipt('dhp1',{collection:'Iti'});
+ assert.equal(out.reason,'outside_collection');
+ assert.equal(g.receipt('AN1.1').reason,'not_indexed');
+ assert.equal(g.compare('not-a-concept').reason,'unknown_concept');
+ assert.deepEqual(Object.keys(g.compare('NIBBANA',{collection:'Dhammapada',limit:1}).texts),['dhp']);
+ assert.equal(g.receipt('UD1.1').segments.length,10);
+ assert.equal(g.receipt('UD1.1',{limit:50}).segments.length,50);
+ assert.equal(g.receipt('UD1.1',{limit:50}).total_segments,54);
+});
+test('path limits, reverse labels, no lifted conditions, and no structural directed paths',()=>{
+ const g=indexGraph(fixture);
+ const r=g.path('nibbana','jati',{directed:true,limit:1});
+ assert.equal(r.distance,2);
+ assert.equal(r.hops.length,1);
+ assert.ok(r.truncated);
+ assert.equal(r.hops[0].receipt.ref,'dhp1');
+ assert.deepEqual(r.hops[0].editorial_conditions,['fixture qualifier']);
+ assert.equal(g.path('dukkha','nibbana').hops[0].direction,'reverse');
+ assert.equal(g.path('dukkha','nibbana').hops[0].source_id,'nibbana');
+ assert.equal(g.path('dukkha','nibbana',{directed:true}).reason,'no_path');
+ assert.equal(g.path('metta','jati',{directed:true}).reason,'no_path');
+ assert.equal(g.path('nibbana','jati',{collection:'dhp'}).reason,'outside_collection');
+});
+test('reference corpus golden directed receipts and unindexed query names',async t=>{
+ if(!process.env.TIPITAKA_TEST_GRAPH)return t.skip('set TIPITAKA_TEST_GRAPH');
+ const g=indexGraph(JSON.parse(await readFile(process.env.TIPITAKA_TEST_GRAPH,'utf8')));
+ for(const [from,to,collection,ref] of [['tanha','dukkha','dhp','dhp338'],['metta','dosa','iti','iti93#s08'],['becoming','jati','ud','ud1.1#s02']]){
+  const r=g.path(from,to,{collection,directed:true});
+  assert.equal(r.hops[0]?.receipt.ref,ref);
+ }
+ for(const q of ['Dīgha Nikāya','Satipaṭṭhāna Sutta'])assert.deepEqual(g.search(q).results,[]);
+ for(const [q,id] of [['Nibbanna','nibbana'],['නිවන්','nibbana'],['loving kindness','metta'],['unsatisfactoriness','dukkha']]) assert.equal(g.search(q)[0]?.id,id);
+});
+
+test('receipt routing can accept a future manifest without a hard-coded collection',()=>{
+  const ref='example1.1#s01';
+  const raw={
+    collections:{example:{label:'Example fixture',filename:'kn-example'}},
+    nodes:[
+      {id:'first',type:'Concept',name_en:'First'},
+      {id:'second',type:'Concept',name_en:'Second'},
+    ],
+    anchors:{[ref]:'kn-example/4-12'},
+    record_metadata:{[ref]:{collection:'example',kind:'segment',sutta_id:'example1.1'}},
+    edges:[{source_id:'first',target_id:'second',relation_type:'causes',sutta_ref:ref,status:'verified'}],
+  };
+  const graph=indexGraph(raw,{sourceFree:true});
+  assert.equal(graph.receipt(ref,{collection:'Example fixture'}).source_pali,'https://tipitaka.lk/kn-example/4-12/pali');
+  assert.deepEqual(graph.receipt('example9.9#s01').indexed_collections,['example']);
+  assert.throws(()=>indexGraph({...raw,anchors:{[ref]:'kn-elsewhere/4-12'}},{sourceFree:true}),/invalid receipt/);
+});

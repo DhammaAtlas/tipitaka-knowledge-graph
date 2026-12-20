@@ -1,0 +1,346 @@
+"""Rebuild trusted source index and quarantine any unverified relationship."""
+import json
+from collections import Counter
+from ingest_bjt import INDEX, INPUTS, PIN, COLLECTIONS, build_corpus, dump, receipt_index, record_metadata
+from udana_graph import contextual_epithet
+from packs import PACKS, ENTITY_TYPES, EDITORIAL_CONDITIONS
+from reviewed_lexicon import diagnostics, sides
+from reviewed_semantics import fingerprint, summary
+from report_context import build_context
+from integrity_audit import audit_verified_graph
+from extract_graph import GRAPH, BASELINE_LEX, LEX, SEMANTIC, TYPE_SET, extract_nodes, mention_sides, TERMS, FINGERPRINT_RULES
+
+NODE_KEYS={'id','type','name_pali','name_sinhala','name_en','description'}
+EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_pali','evidence_quote_sinhala','status'}
+EXPLICIT_SCOPES={
+ ('dhp21','appamada','pamada','contrasts_with'):'Heedfulness and heedlessness are contrasted through their outcomes.',
+ ('dhp35','mind_tamed','sukha','leads_to'):'The verse associates a tamed mind with happiness.',
+ ('dhp282','training','panna','leads_to'):'Meditative application is associated with the arising of wisdom.',
+ ('dhp338','tanha','dukkha','causes'):'Suffering recurs as long as the underlying tendency to craving is not removed.',
+ ('dhp354','tanha_ending','dukkha','quells'):'The verse associates the ending of craving with overcoming suffering.',
+ ('dhp277','sankhara','anicca','described_as'):'The verse describes formations as impermanent.',
+ ('dhp278','sankhara','dukkha','described_as'):'The verse describes formations as suffering.',
+ ('dhp5','avera','vera','quells'):'Non-hostility, rather than hostility, ends hostility.',
+ ('dhp279','dhamma','anatta','described_as'):'The Pāli and BJT Sinhala render the scope differently; verify the bilingual gate before using this reading.',
+}
+
+def structural_match(row,s,t,nodes,record_kind):
+    st,tt=nodes[s]['type'],nodes[t]['type']
+    if record_kind=='verse':
+        return st=='Verse' and tt=='Vagga' and s==row['id'] and t==row['chapter_id']
+    if st=='Segment':
+        return s==row['id'] and t==row['sutta_id'] and tt=='Sutta'
+    return st=='Sutta' and tt=='Vagga' and s==row['sutta_id'] and row['id']==f'{s}#s01' and t==row['chapter_id']
+
+def semantic_metadata(adapter,key):
+    rule=FINGERPRINT_RULES[adapter].get(key)
+    result=dict(editorial_scope=rule[0] if rule else EXPLICIT_SCOPES[key],
+                evidence_gate='reviewed_bilingual_fingerprint' if rule else 'explicit_bilingual_rule')
+    if key in EDITORIAL_CONDITIONS:
+        result['editorial_conditions']=EDITORIAL_CONDITIONS[key]
+    return result
+
+def mention_telemetry(index,accepted,quarantined):
+    """Common one- or two-sided candidate accounting; legacy Dhp extras stay separate."""
+    meta=record_metadata(index)
+    indexed=receipt_index(index)
+    report={}
+    for pack in PACKS:
+        counter=Counter()
+        for result,edges in (('verified',accepted),('quarantined',quarantined)):
+            for e in edges:
+                ref=e['sutta_ref']
+                if (e['relation_type']!='mentions' or ref not in meta or meta[ref]['collection']!=pack.id):
+                    continue
+                left,right=mention_sides(pack.adapter,indexed[ref],e['target_id'])
+                stage='bilingual' if left and right else 'pali_only' if left else 'sinhala_only' if right else 'legacy_only'
+                counter[stage,result]+=1
+        common=('bilingual','pali_only','sinhala_only')
+        by_stage={stage:{out:counter[stage,out] for out in ('verified','quarantined')}
+                  for stage in (*common,'legacy_only')}
+        checked=len(pack.rows(index))
+        approved=sum(counter[stage,'verified'] for stage in common)
+        held=sum(counter[stage,'quarantined'] for stage in common)
+        report[pack.id]=dict(eligible_records=checked,enabled_lexical_targets=len(TERMS[pack.adapter]),
+            eligible_record_target_pairs=checked*len(TERMS[pack.adapter]),
+            common_candidates=approved+held,common_verified=approved,common_quarantined=held,by_stage=by_stage)
+    return report
+
+def common_probe_telemetry(index):
+    """One identical normalized matcher and target inventory; diagnostic only."""
+    target_ids=sorted(set.intersection(*(set(TERMS[p.adapter]) for p in PACKS)))
+    output={}
+    for pack in PACKS:
+        rows=pack.rows(index)
+        counts=dict.fromkeys(('bilingual','pali_only','sinhala_only','neither'),0)
+        for row in rows:
+            for key in target_ids:
+                a,b=sides(row,key,LEX)
+                stage='bilingual' if a and b else 'pali_only' if a else 'sinhala_only' if b else 'neither'
+                counts[stage]+=1
+        output[pack.id]=dict(eligible_records=len(rows),eligible_record_target_pairs=len(rows)*len(target_ids),
+                             **counts)
+    return dict(target_ids=target_ids,matcher='identical_reviewed_lexicon_sides',books=output,
+                scope='Diagnostic only: does not create or verify an edge. Dhammapada uses complete numbered verses; Udana and Itivuttaka use individual aligned BJT segments.')
+
+def verify(index,nodes,candidates):
+    expected=extract_nodes(index)
+    expected_by_id={n['id']:n for n in expected}
+    known={}
+    for n in nodes:
+        if set(n)!=(NODE_KEYS|({'node_tier'} if n.get('type') in ENTITY_TYPES else set())) or not all(isinstance(v,str) and v for v in n.values()) or not n['id'].isascii() or n['name_pali'].strip() in {'', '—'} or n['type'] not in TYPE_SET or n['id'] in known or n!=expected_by_id.get(n['id']):
+            raise ValueError('Invalid, compromised or duplicate node')
+        known[n['id']]=n
+    if set(known)!=set(expected_by_id):
+        raise ValueError('Missing expected pilot nodes')
+    verses=receipt_index(index)
+    by_ref={row['id']:pack for pack in PACKS for row in pack.rows(index)}
+    verified, review, reasons = [],[],Counter()
+    seen=set()
+    for e in candidates:
+        supplied_meta={'editorial_scope','editorial_conditions','evidence_gate','review_reason'}
+        if set(e)-supplied_meta!=EDGE_KEYS or not all(isinstance(e[k],str) for k in EDGE_KEYS) or e['status'] not in {'verified','needs_review'}:
+            raise ValueError('Malformed edge')
+        # Derive presentation fields again rather than trusting caller-supplied metadata.
+        e={k:v for k,v in e.items() if k in EDGE_KEYS}
+        row=verses.get(e['sutta_ref'])
+        s,t,r,ref=(e[k] for k in ('source_id','target_id','relation_type','sutta_ref'))
+        qp,qs=e['evidence_quote_pali'],e['evidence_quote_sinhala']
+        key=(ref,s,t,r)
+        reason=None
+        editorial={}
+        pack=by_ref.get(ref)
+        if key in seen:
+            reason='duplicate_edge'
+        elif s not in known or t not in known or not row:
+            reason='unknown_node_or_reference'
+        elif (qp,qs)!=(row['pali'],row['sinhala']):
+            reason='bilingual_verbatim_receipt_mismatch'
+        elif r=='part_of':
+            if not structural_match(row,s,t,known,pack.record_kind):
+                reason='chapter_membership_mismatch'
+        elif r=='mentions' and s==ref and t in TERMS[pack.adapter]:
+            if not all(mention_sides(pack.adapter,row,t)):
+                reason='bilingual_mention_not_matched'
+        elif key in FINGERPRINT_RULES[pack.adapter]:
+            if fingerprint(row)!=FINGERPRINT_RULES[pack.adapter][key][1]:
+                reason='reviewed_bilingual_context_mismatch'
+            else:
+                editorial=semantic_metadata(pack.adapter,key)
+        elif pack.adapter=='dhp' and key in SEMANTIC:
+            pa,si=SEMANTIC[key]
+            if not (all(x in qp for x in pa) and all(x in qs for x in si)):
+                reason='bilingual_semantic_rule_not_matched'
+            else:
+                editorial=semantic_metadata(pack.adapter,key)
+        else:
+            reason='unsupported_relation_or_endpoints'
+        seen.add(key)
+        if reason:
+            reasons[reason]+=1
+            review.append({**e,'status':'needs_review','review_reason':reason})
+        else:
+            verified.append({**e,**editorial,'status':'verified'})
+    return verified,review,reasons
+
+def trusted_index():
+    raw_index=build_corpus()
+    index=json.loads(INDEX.read_text(encoding='utf-8'))
+    if index!=raw_index:
+        raise ValueError('Processed index differs from reconstruction of the pinned bilingual source')
+    return raw_index
+
+if __name__=='__main__':
+    # Fail closed for the default CLI: invalidate past outputs before revalidating.
+    for name in ('nodes.json','edges.json','needs_review.json','verified_graph.json','verification_report.json'):
+        (GRAPH/name).unlink(missing_ok=True)
+    index=trusted_index()
+    nodes=json.loads((GRAPH/'candidate_nodes.json').read_text(encoding='utf-8'))
+    edges=json.loads((GRAPH/'candidate_edges.json').read_text(encoding='utf-8'))
+    ok, review, reasons=verify(index,nodes,edges)
+    if not ok:
+        raise ValueError('Pilot requires at least one verified edge')
+    connected={e[k] for e in ok for k in ('source_id','target_id')}
+    metadata=record_metadata(index)
+    approved_refs={e['sutta_ref'] for e in ok}
+    approved_metadata={r:m for r,m in metadata.items() if r in approved_refs}
+    verified_graph=dict(nodes=[n for n in nodes if n['id'] in connected],edges=ok,
+        anchors={r:m['bjt_anchor'] for r,m in approved_metadata.items()},
+        record_metadata=approved_metadata,collections=COLLECTIONS)
+    cohort=set()
+    old_verified=set()
+    for row in index['verses']:
+        for term,(pa,si) in BASELINE_LEX.items():
+            left=any(x in row['pali'] for x in pa)
+            right=any(x in row['sinhala'] for x in si)
+            if left!=right:
+                cohort.add((row['id'],term))
+            elif left and right:
+                old_verified.add((row['id'],term))
+    now={(e['sutta_ref'],e['target_id']) for e in ok if e['relation_type']=='mentions'}
+    report=dict(source_commit=PIN,source_sha256={name:digest for name,(_,digest) in INPUTS.items()},total_verses_indexed=len(index['verses']),unnumbered_summary_rows_excluded=index['unnumbered_summary_rows_excluded'],verses_with_upstream_range=sum(v['upstream_range'] is not None for v in index['verses']),missing_upstream_range=[v['id'] for v in index['verses'] if v['upstream_range'] is None],total_nodes_extracted=len(nodes),total_edges_extracted=len(edges),verified_edges=len(ok),needs_review_edges=len(review),verified_by_relation=dict(Counter(e['relation_type'] for e in ok)),review_reasons=dict(reasons),total_vaggas=len(index['chapters']),curated_entity_nodes=sum(n['type'] in {'Concept','Person'} for n in nodes),verified_connected_nodes=len(connected),fallback_anchor_count=sum(v['anchor_origin']=='bjt_heading_fallback' for v in index['verses']),fallback_anchor_source='native BJT chapter heading and verse coordinates, not CST',original_mention_cohort=dict(originally_flagged=len(cohort),now_verified=len(cohort & now),still_flagged=len(cohort - now),originally_verified=len(old_verified),now_quarantined=len(old_verified-now)))
+    report['v2_mention_diagnostics']=diagnostics(ok,review)
+    report['semantic_summary']=summary(ok)
+    ud=index['udana']
+    telemetry=mention_telemetry(index,ok,review)
+    by_book=dict()
+    for book in COLLECTIONS:
+        selected=[e for e in ok if metadata[e['sutta_ref']]['collection']==book]
+        book_review=[e for e in review if metadata.get(e['sutta_ref'],{}).get('collection')==book]
+        by_book[book]=dict(verified_edges=len(selected),needs_review_edges=len(book_review),
+            receipt_count=len({e['sutta_ref'] for e in selected}),
+            lexical_mentions=sum(e['relation_type']=='mentions' for e in selected),semantic=summary(selected),
+            candidate_edges=len(selected)+len(book_review),
+            review_reasons=dict(sorted(Counter(e['review_reason'] for e in book_review).items())),
+            mention_telemetry=telemetry[book])
+    by_book['dhp'].update(verses=len(index['verses']),vaggas=len(index['chapters']),native_heading_fallbacks=14)
+    by_book['ud'].update(suttas=len(ud['suttas']),segments=len(ud['segments']),vaggas=len(ud['chapters']),
+        cst_mapped_sutta_starts=78,native_heading_fallbacks=['ud6.5','ud6.6'],
+        unnumbered_summary_rows_excluded=ud['unnumbered_summary_rows_excluded'],
+        sinhala_only_placeholders_excluded=ud['sinhala_only_placeholders_excluded'])
+    iti=index['itivuttaka']
+    by_book['iti'].update(suttas=len(iti['suttas']),segments=len(iti['segments']),
+        vaggas=len(iti['chapters']),nipatas=len(iti['nipatas']),
+        first_pair_cst_crosswalks=iti['cst_crosswalk_first_pair'],
+        second_pair_cst_crosswalks=iti['cst_crosswalk_second_pair'],
+        native_heading_fallbacks=iti['native_heading_fallbacks'],
+        pali_only_placeholders_excluded=iti['pali_only_excluded'],
+        summary_rows_excluded=len(iti['summary_rows_excluded']),
+        book_synopsis_excluded=len(iti['book_synopsis_excluded']))
+    snp=index['suttanipata']
+    by_book['snp'].update(scope='Sn 1 Uragavagga only; not the complete Sutta Nipāta.',
+        suttas=len(snp['suttas']),segments=len(snp['segments']),vaggas=len(snp['chapters']),
+        numbered_gatha_rows=snp['gatha_rows'],prose_rows=snp['prose_rows'],
+        summary_rows_excluded=snp['summary_rows_excluded'],
+        documented_crosswalk_rows=snp['documented_crosswalk_rows'],
+        rejected_crosswalk_rows=snp['rejected_crosswalk_rows'])
+    cula=index['culavagga']
+    by_book['snp-2'].update(scope='Sn 2 Cūḷavagga only, physical shard of Sutta Nipāta; other chapters are accounted for separately.',
+        canonical_book='snp',suttas=len(cula['suttas']),segments=len(cula['segments']),vaggas=len(cula['chapters']),
+        numbered_gatha_rows=cula['gatha_rows'],prose_rows=cula['prose_rows'],range_receipts=cula['range_receipts'],
+        summary_rows_excluded=cula['summary_rows_excluded'],
+        documented_crosswalk_rows=cula['documented_crosswalk_rows'],rejected_crosswalk_rows=cula['rejected_crosswalk_rows'])
+    maha=index['mahavagga_snp']
+    by_book['snp-3'].update(scope='Sn 3 Mahāvagga only; a physical shard of Sutta Nipāta. Other chapters are accounted for separately.',
+        canonical_book='snp',suttas=len(maha['suttas']),segments=len(maha['segments']),vaggas=len(maha['chapters']),
+        numbered_gatha_rows=maha['gatha_rows'],prose_rows=maha['prose_rows'],range_receipts=maha['range_receipts'],
+        summary_rows_excluded=maha['summary_rows_excluded'], documented_crosswalk_rows=maha['documented_crosswalk_rows'],
+        rejected_crosswalk_rows=maha['rejected_crosswalk_rows'])
+    attha=index['atthakavagga_snp']
+    by_book['snp-4'].update(scope='Sn 4 Aṭṭhakavagga only; a physical shard of Sutta Nipāta.',
+        canonical_book='snp',suttas=len(attha['suttas']),segments=len(attha['segments']),vaggas=len(attha['chapters']),
+        numbered_gatha_rows=attha['gatha_rows'],prose_rows=attha['prose_rows'],range_receipts=attha['range_receipts'],
+        summary_rows_excluded=attha['summary_rows_excluded'], documented_crosswalk_rows=attha['documented_crosswalk_rows'],
+        editorial_labels_excluded=attha['editorial_labels_excluded'], rejected_crosswalk_rows=attha['rejected_crosswalk_rows'])
+    para=index['parayanavagga_snp']
+    by_book['snp-5'].update(scope='Sn 5 Pārāyanavagga only; a physical shard of Sutta Nipāta.',
+        canonical_book='snp',suttas=len(para['suttas']),segments=len(para['segments']),vaggas=len(para['chapters']),
+        numbered_gatha_rows=para['gatha_rows'],prose_rows=para['prose_rows'],range_receipts=para['range_receipts'],
+        documented_crosswalk_rows=para['documented_crosswalk_rows'],
+        rejected_crosswalk_rows=para['rejected_crosswalk_rows'])
+    thag=index['theragatha_one']
+    by_book['thag'].update(scope='Theragāthā Ekakanipāta only; later nipātas have their own shards.',
+        suttas=len(thag['suttas']),segments=len(thag['segments']),book_groups=len(thag['chapters']),
+        numbered_gatha_rows=thag['gatha_rows'],prose_rows=thag['prose_rows'],range_receipts=thag['range_receipts'],
+        documented_crosswalk_starts=thag['documented_crosswalk_rows'],native_verse_fallbacks=thag['native_fallbacks'])
+    two=index['theragatha_two']
+    by_book['thag-2'].update(scope='Theragāthā Dukanipāta only; shared physical source with Ekakanipāta.',
+        suttas=len(two['suttas']),segments=len(two['segments']),book_groups=len(two['chapters']),
+        numbered_gatha_rows=two['gatha_rows'],prose_rows=two['prose_rows'],range_receipts=two['range_receipts'],
+        documented_crosswalk_starts=two['documented_crosswalk_starts'])
+    three=index['theragatha_three']
+    by_book['thag-3'].update(scope='Theragāthā Tikanipāta only; shared physical source with Ekakanipāta and Dukanipāta.',
+        suttas=len(three['suttas']),segments=len(three['segments']),book_groups=len(three['chapters']),
+        numbered_gatha_rows=three['gatha_rows'],prose_rows=three['prose_rows'],range_receipts=three['range_receipts'],
+        documented_crosswalk_starts=three['documented_crosswalk_starts'])
+    four=index['theragatha_four']
+    by_book['thag-4'].update(scope='Theragāthā Catukkanipāta only; shared physical source with earlier nipātas.',
+        suttas=len(four['suttas']),segments=len(four['segments']),book_groups=len(four['chapters']),
+        numbered_gatha_rows=four['gatha_rows'],prose_rows=four['prose_rows'],range_receipts=four['range_receipts'],
+        documented_crosswalk_starts=four['documented_crosswalk_starts'])
+    five=index['theragatha_five']
+    by_book['thag-5'].update(scope='Theragāthā Pañcakanipāta only; shared physical source with earlier nipātas.',
+        suttas=len(five['suttas']),segments=len(five['segments']),book_groups=len(five['chapters']),
+        numbered_gatha_rows=five['gatha_rows'],prose_rows=five['prose_rows'],range_receipts=five['range_receipts'],
+        documented_crosswalk_starts=five['documented_crosswalk_starts'],native_verse_fallbacks=five['native_fallbacks'])
+    six=index['theragatha_six']
+    by_book['thag-6'].update(scope='Theragāthā Chakkanipāta only; shared physical source with earlier nipātas.',
+        suttas=len(six['suttas']),segments=len(six['segments']),book_groups=len(six['chapters']),
+        numbered_gatha_rows=six['gatha_rows'],prose_rows=six['prose_rows'],range_receipts=six['range_receipts'],
+        documented_crosswalk_starts=six['documented_crosswalk_starts'])
+    seven=index['theragatha_seven']
+    by_book['thag-7'].update(scope='Theragāthā Sattakanipāta only; shared physical source with earlier nipātas.',
+        suttas=len(seven['suttas']),segments=len(seven['segments']),book_groups=len(seven['chapters']),
+        numbered_gatha_rows=seven['gatha_rows'],prose_rows=seven['prose_rows'],range_receipts=seven['range_receipts'],
+        documented_crosswalk_starts=seven['documented_crosswalk_starts'])
+    eight=index['theragatha_eight']
+    by_book['thag-8'].update(scope='Theragāthā Aṭṭhakanipāta only; shared physical source with earlier nipātas.',
+        suttas=len(eight['suttas']),segments=len(eight['segments']),book_groups=len(eight['chapters']),
+        numbered_gatha_rows=eight['gatha_rows'],prose_rows=eight['prose_rows'],range_receipts=eight['range_receipts'],
+        documented_crosswalk_starts=eight['documented_crosswalk_starts'])
+    nine=index['theragatha_nine']
+    by_book['thag-9'].update(scope='Theragāthā Navakanipāta only; shared physical source with earlier nipātas.',
+        suttas=len(nine['suttas']),segments=len(nine['segments']),book_groups=len(nine['chapters']),
+        numbered_gatha_rows=nine['gatha_rows'],prose_rows=nine['prose_rows'],range_receipts=nine['range_receipts'],
+        documented_crosswalk_starts=nine['documented_crosswalk_starts'])
+    ten=index['theragatha_ten']
+    by_book['thag-10'].update(scope='Theragāthā Dasakanipāta only; shared physical source with earlier nipātas.',
+        suttas=len(ten['suttas']),segments=len(ten['segments']),book_groups=len(ten['chapters']),
+        numbered_gatha_rows=ten['gatha_rows'],prose_rows=ten['prose_rows'],range_receipts=ten['range_receipts'],
+        documented_crosswalk_starts=ten['documented_crosswalk_starts'])
+    khp=index['khuddakapatha']
+    by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
+        suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),
+        numbered_gatha_rows=khp['gatha_rows'],prose_rows=khp['prose_rows'],range_receipts=khp['range_receipts'],
+        editorial_labels_excluded=khp['editorial_labels_excluded'],
+        documented_crosswalk_rows=khp['documented_crosswalk_rows'],native_heading_fallbacks=khp['native_heading_fallbacks'])
+    concepts={n['id'] for n in nodes if n['type'] in {'Concept','Person','Place','Event'}}
+    memberships={k:set() for k in concepts}
+    for e in ok:
+        for key in ('source_id','target_id'):
+            if e[key] in memberships:
+                memberships[e[key]].add(metadata[e['sutta_ref']]['collection'])
+    base={'dhp','ud','iti'}
+    report['three_collection_bridge_ids']=sorted(k for k,m in memberships.items() if base<=m)
+    report['three_collection_bridge_count']=len(report['three_collection_bridge_ids'])
+    report['all_collection_bridge_ids']=sorted(k for k,m in memberships.items() if m==set(COLLECTIONS))
+    report['all_collection_bridge_count']=len(report['all_collection_bridge_ids'])
+    books={k:v.get('canonical_book',k) for k,v in COLLECTIONS.items()}
+    book_memberships={k:{books[x] for x in m} for k,m in memberships.items()}
+    report['canonical_text_count']=len(set(books.values()))
+    report['cross_text_bridge_count']=sum(len(m)>1 for m in book_memberships.values())
+    report['all_canonical_text_bridge_count']=sum(m==set(books.values()) for m in book_memberships.values())
+    report['collections']=by_book
+    report['matched_target_probe']=common_probe_telemetry(index)
+    report['telemetry_notes']={
+        'common_candidate':'A vetted Pāli or Sinhala side match under the same discovery rule. A verified mention requires both, with exact pinned receipts.',
+        'legacy_only':'Historical Dhammapada discovery hints are retained separately and do not enter the common-candidate totals.',
+        'denominator':'Eligible paired records × enabled lexical targets; target inventories and verse/segment granularity differ by collection.',
+        'matched_target_probe':'This separate probe uses identical lexical targets and matcher across books; its sample units differ and its hits do not authorize graph links.',
+        'interpretation':'Verification yield is not measured precision or recall: there is no exhaustively labelled benchmark.',
+    }
+    report['node_tiers']=dict(sorted(Counter(n['node_tier'] for n in nodes if 'node_tier' in n).items()))
+    canonical=report['node_tiers'].get('canonical',0)
+    contextual=report['node_tiers'].get('contextual_phrase',0)
+    report['ontology_balance']=dict(canonical=canonical,contextual_phrase=contextual,
+        canonical_to_contextual_ratio=round(canonical/contextual,6) if contextual else None,
+        warning='Contextual phrases outnumber canonical entities; review label scope without changing evidence to meet a quota.' if contextual>canonical else None)
+    report['semantic_edges_with_editorial_conditions']=sum('editorial_conditions' in e for e in ok)
+    approved_claims={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']) for e in ok}
+    if not EDITORIAL_CONDITIONS.keys() <= approved_claims:
+        raise ValueError('Orphaned editorial conditions: every condition must attach to a verified claim')
+    report['total_exact_receipts']=len(approved_metadata)
+    all_receipts=receipt_index(index)
+    report['contextual_epithets_verified']=[{k:e[k] for k in ('sutta_ref','target_id')}
+       for e in ok if e['relation_type']=='mentions' and contextual_epithet(all_receipts[e['sutta_ref']],e['target_id'])]
+    report['research_context']=build_context(ok,review,nodes,metadata,COLLECTIONS,PIN,INPUTS)
+    report['integrity_audit']=audit_verified_graph(verified_graph,report['research_context'],nodes)
+    if report['integrity_audit']['status']!='passed':
+        raise ValueError(f"Verified export integrity audit failed: {report['integrity_audit']}")
+    dump(GRAPH/'nodes.json',nodes)
+    dump(GRAPH/'edges.json',ok)
+    dump(GRAPH/'needs_review.json',review)
+    dump(GRAPH/'verified_graph.json',verified_graph)
+    dump(GRAPH/'verification_report.json',report)
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+

@@ -1,0 +1,16 @@
+import {key} from './logic.mjs';
+const compact=x=>key(x).replace(/[\s_-]+/g,'');
+const romanAliases=Object.freeze({
+  nibbana:['nirvana'],dosa:['dvesa','dvesha','patigha'],panna:['prajna','prajna wisdom'],
+  samadhi:['samadhi'],tanha:['trsna','trishna'],kamma:['karma'],dukkha:['duhkha'],
+  sati:['smrti'], sankhara:['samskara'], name_form:['namarupa','nama rupa'],
+  sense_bases:['salayatana','sadayatana'],
+});
+export const searchKeys=node=>[node.id,node.name_en,node.name_pali,node.name_sinhala,...(Array.isArray(node.aliases)?node.aliases:[]),...(romanAliases[node.id]??[])].flatMap(value=>[key(value),compact(value)]);
+export const searchTerms=query=>[key(query),compact(query)].filter(Boolean);
+export const searchJourney=(query,journeys)=>{
+ const q=compact(query);
+ if(!q)return null;
+ const configured=journeys.find(j=>[j.id,j.title,...(Array.isArray(j.aliases)?j.aliases:[])].some(alias=>compact(alias)===q));
+ return configured??((q==='paticcasamuppada'||q==='pratityasamutpada')?journeys.find(j=>j.id==='dependent-origination')??null:null);
+};

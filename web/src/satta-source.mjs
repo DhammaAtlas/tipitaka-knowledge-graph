@@ -1,0 +1,33 @@
+const file='kn-thag';
+const anchor=([p,e])=>file+'/'+p+'-'+e;
+export function buildSattaLocatorMap(book){
+ if(book?.filename!==file||book.pages?.length!==81)throw Error('Unexpected shared Theragāthā source.');
+ for(const [p,n] of [[66,7],[70,8]])for(const lane of ['pali','sinh']){
+  const h=book.pages[p]?.[lane]?.entries?.[0];
+  if(h?.type!=='heading'||h.level!==3||!h.text.startsWith(n+'. '))throw Error('Unexpected Sattakanipāta boundary.');
+ }
+ const rows=book.pages.slice(66,70).flatMap(({pali,sinh},i)=>{
+  if(!Array.isArray(pali?.entries)||!Array.isArray(sinh?.entries)||pali.entries.length!==sinh.entries.length)
+   throw Error('Unaligned Sattakanipāta lanes.');
+  return pali.entries.map((a,e)=>[[66+i,e],a,sinh.entries[e]]);
+ });
+ const map=new Map();let n=0;
+ for(const [i,[,a,b]] of rows.entries()){
+  const m=/^7\. 1\. ([1-9]\d*)\.$/.exec(a.text);if(!m)continue;
+  if(+m[1]!==++n||a.type!=='centered'||b.type!=='centered'||a.level!==1||b.level!==1||a.text!==b.text)
+   throw Error('Unexpected Sattakanipāta ordinal.');
+  const passages=rows.slice(i+1,i+9),head=rows[i+9];
+  if(!head?.slice(1).every(h=>h.type==='heading'&&h.level===1&&h.text.trim()))
+   throw Error('Unexpected Sattakanipāta title.');
+  for(const [j,[pos,p,s]] of passages.entries()){
+   const v=459+(n-1)*7+j;
+   if(j<7?(p.type!=='gatha'||s.type!=='paragraph'||![p,s].every(row=>row.text.startsWith(v+'. '))):
+    (p.type!=='paragraph'||s.type!=='paragraph'||!p.text.startsWith('ඉත්ථං සුදං')||!s.text.trim()))
+    throw Error('Unexpected Sattakanipāta receipt.');
+   const sutta_ref='thag7.'+n+'#s0'+(j+1);
+   map.set(sutta_ref,{sutta_ref,bjt_anchor:anchor(pos),pali:p.text,sinhala:s.text});
+  }
+ }
+ if(n!==5||map.size!==40)throw Error('Incomplete Sattakanipāta coverage.');
+ return map;
+}
