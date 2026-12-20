@@ -102,3 +102,26 @@ class TheragathaMiddleTest(unittest.TestCase):
         p=report['collections']['thag-30']
         self.assertEqual(p['semantic']['edges_with_receipts'],10)
         self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+
+    def test_forty_keeps_transposed_witnesses_in_one_exact_range(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        b=json.loads(raw)
+        work=build_theragatha_middle(raw,tsv,40)
+        self.assertEqual(len(work['segments']),40)
+        self.assertEqual(work['gatha_rows'],40)
+        self.assertEqual(work['range_receipts'],1)
+        window=work['segments'][16]
+        self.assertEqual((window['native_verse_number'],window['native_verse_end']),(1072,1073))
+        self.assertEqual((window['bjt_anchor'],window['bjt_anchor_end']),('kn-thag-11/40-5','kn-thag-11/40-6'))
+        self.assertLess(window['sinhala'].index('උමාකුසුම්'),window['sinhala'].index('යෝග'))
+        verify_source_ranges(b,work['segments'])
+        entries=b['pages'][40]['sinh']['entries']
+        entries[5]['text'],entries[6]['text']=entries[6]['text'],entries[5]['text']
+        with self.assertRaises(ValueError):
+            build_theragatha_middle(json.dumps(b).encode(),tsv,40)
+
+    def test_forty_verified_canonical_review(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        p=report['collections']['thag-40']
+        self.assertEqual(p['semantic']['edges_with_receipts'],9)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)

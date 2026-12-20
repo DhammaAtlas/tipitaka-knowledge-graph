@@ -122,5 +122,14 @@ export const backfillConditionsSi=Object.freeze({
   "The source uses vyāpāda (ill will) here, a specific aversive hindrance rather than every sense of dosa.": "මෙහි මූලාශ්‍රයේ ව්‍යාපාදය යෙදේ. එය ද්වේෂයේ සෑම අර්ථයක්ම නොව විශේෂිත නීවරණයකි.",
   "This does not deny the death of the final body; birth and death occur as a pair in the verse.": "මෙයින් අවසන් සිරුරේ මරණය ප්‍රතික්ෂේප නොවේ. ජාතිය හා මරණය ගාථාවේ එකට දක්වයි.",
   "The claim is about teachings being established and standing on the path, not about merely hearing them or already attaining the goal.": "මෙය දහම් පිහිටීම හා මඟෙහි සිටීම ගැනයි. ඇසීම පමණක් හෝ දැනටමත් ඵලයට පැමිණීම ගැන නොවේ.",
-  "The receipt specifies bodily action during his attendance; it does not characterize all action as loving-kindness.": "මෙහි දැක්වෙන්නේ උවටැන් කළ කාලයේ කායකර්මයයි. සියලු කර්ම මෛත්‍රී සහගත බව නොකියයි."
+  "The receipt specifies bodily action during his attendance; it does not characterize all action as loving-kindness.": "මෙහි දැක්වෙන්නේ උවටැන් කළ කාලයේ කායකර්මයයි. සියලු කර්ම මෛත්‍රී සහගත බව නොකියයි.",
+  "This describes Mahākassapa’s meditation, not a claim about a required absorption level.": "මෙය මහාකාශ්‍යප තෙරුන්ගේ ධ්‍යානය ගැන විස්තරයකි. අවශ්‍ය ධ්‍යාන මට්ටමක් මෙහි නියම නොකරයි.",
+  "The contrast is between conceited self-assessment and the judgment of the discerning.": "මෙහි සසඳන්නේ මානයෙන් තමා මැනීම සහ විඥයන්ගේ විනිශ්චයයි.",
+  "Virtue is one quality of the person praised, alongside wisdom, steadiness and mental calm.": "ශීලය ප්‍රශංසාවට ලක්වන ගුණ අතරින් එකකි. එය නුවණ, නොසැලීම හා චිත්තසමථය සමඟ දැක්වේ.",
+  "Mature holy living and the two moral qualities form the stated profile; none is isolated as a sufficient cause.": "වැඩුණු බඹසර හා හිරි ඔතප් දෙක එකට දක්වයි. එකක් තනිව ප්‍රමාණවත් හේතුවක් ලෙස නොදක්වයි.",
+  "The simile applies to the restless monk in this verse, not to all mendicants.": "මේ උපමාව ගාථාවේ උඩඟු චපල මහණාට අදාළයි. සියලු මහණුන්ට නොවේ.",
+  "This is a simile for non-attachment to requisites, not a literal description.": "මෙය සිවුරු, සෙනසුන් හා අහර කෙරෙහි නොඇලීම පිළිබඳ උපමාවකි. වචනාර්ථ විස්තරයක් නොවේ.",
+  "Mindfulness establishments, not bare attention alone, are the neck in this image.": "මේ රූපකයේ ගෙල ලෙස දක්වන්නේ සතිපට්ඨානයයි. අවධානය පමණක් නොවේ.",
+  "The image places confidence at the hands; it is not a claim that faith alone suffices.": "රූපකයේ අත් ලෙස දක්වන්නේ ශ්‍රද්ධාවයි. ශ්‍රද්ධාව පමණක් ප්‍රමාණවත් බව නොකියයි.",
+  "This is the head in an extended image that also names faith and mindfulness.": "මෙහි හිස නුවණයි. ශ්‍රද්ධාව හා සතිපට්ඨානයද එම රූපකයේ සඳහන් වේ."
 });

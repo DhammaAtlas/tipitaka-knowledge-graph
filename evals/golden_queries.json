@@ -96,6 +96,9 @@
     {"id":"receipt-thag30-opening","tool":"get_verse_receipt","args":{"ref":"thag30.1#s01","collection":"thag-30"},"expect":{"kind":"receipt","ref":"thag30.1#s01","anchor":"kn-thag-11/30-2"}},
     {"id":"receipt-thag30-ananda-attribution","tool":"get_verse_receipt","args":{"ref":"thag30.3#s40","collection":"thag-30"},"expect":{"kind":"receipt","ref":"thag30.3#s40","anchor":"kn-thag-11/38-2"}},
     {"id":"path-thag30-magga-nibbana","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thag-30"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thag30.2#s10"],"direction":"forward"}},
+    {"id":"receipt-thag40-opening","tool":"get_verse_receipt","args":{"ref":"thag40.1#s01","collection":"thag-40"},"expect":{"kind":"receipt","ref":"thag40.1#s01","anchor":"kn-thag-11/39-2"}},
+    {"id":"receipt-thag40-transposed-pair","tool":"get_verse_receipt","args":{"ref":"thag40.1#s17","collection":"thag-40"},"expect":{"kind":"receipt","ref":"thag40.1#s17","anchor":"kn-thag-11/40-5"}},
+    {"id":"path-thag40-gotama-lotus","tool":"find_sutta_path","args":{"from_concept":"buddha","to_concept":"lotus","directed":true,"collection":"thag-40"},"expect":{"kind":"path","first":["buddha","likened_to","lotus","thag40.1#s38"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }
