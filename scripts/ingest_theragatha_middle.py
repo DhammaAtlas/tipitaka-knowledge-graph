@@ -13,14 +13,15 @@ PLAN={11:(0,1,597,1,'Ekādasanipāta · Eleven-Verse Chapter'),
       16:(8,11,673,2,'Soḷasanipāta · Sixteen-Verse Chapter'),
       20:(11,30,705,10,'Vīsatinipāta · Twenty-Verse Chapter'),
       30:(30,39,949,3,'Tiṃsanipāta · Thirty-Verse Chapter'),
-      40:(39,43,1056,1,'Cattālīsanipāta · Forty-Verse Chapter')}
+      40:(39,43,1056,1,'Cattālīsanipāta · Forty-Verse Chapter'),
+      50:(43,49,1096,1,'Paññāsanipāta · Fifty-Verse Chapter')}
 
 def build_theragatha_middle(raw,tsv,n):
     book=json.loads(raw); pages=book['pages']
     if book['filename']!=FILE or len(pages)!=62:
         raise ValueError('Unexpected second Theragāthā source')
     start,stop,first,count,title=PLAN[n]
-    for p,k in ((start,n),(stop,{14:16,16:20,20:30,30:40,40:50}.get(n,n+1))):
+    for p,k in ((start,n),(stop,{14:16,16:20,20:30,30:40,40:50,50:60}.get(n,n+1))):
         for l in ('pali','sinh'):
             h=pages[p][l]['entries'][0]
             if h.get('type')!='heading' or h.get('level')!=3 or not h['text'].startswith(f'{k}. '):
@@ -51,7 +52,7 @@ def build_theragatha_middle(raw,tsv,n):
     for r in csv.DictReader(tsv.decode('utf-8-sig').splitlines(),delimiter='\t'):
         # CST numbering at these exact coordinates is 15.x, not BJT 16.x.
         # Do not attribute any CST identifiers to this native BJT chapter.
-        if n not in (16,20,30,40) and r['file']==FILE and (m:=re.fullmatch(rf'Thag {n}\.([1-9]\d*)',r['unit'])):
+        if n not in (16,20,30,40,50) and r['file']==FILE and (m:=re.fullmatch(rf'Thag {n}\.([1-9]\d*)',r['unit'])):
             i=int(m[1])
             if i in cst:raise ValueError('Duplicate middle Theragāthā crosswalk')
             cst[i]=(int(r['page']),int(r['entry']))
@@ -63,14 +64,14 @@ def build_theragatha_middle(raw,tsv,n):
         k=len(suttas)+1
         if int(m[1])!=k or any(x.get('type')!='centered' or x.get('level')!=1 or x['text']!=a['text'] for x in (a,b)):
             raise ValueError('Middle Theragāthā poem marker mismatch')
-        size=lengths[k-1] if n in (20,30) else n
+        size=lengths[k-1] if n in (20,30) else 55 if n==50 else n
         verse_start=first+(sum(lengths[:k-1]) if n in (20,30) else (k-1)*n)
         values=table[i+1:i+size+2]
         end=table[i+size+2]
         # Godatta has no Thag 14.2 entry in this pinned CST crosswalk.
         # Use the exact paired native marker and first source row, not a guessed CST ID.
-        fallback=(n,k)==(14,2) or n in (16,20,30,40)
-        native=starts[k-1] if n in (20,30) else (39,2) if n==40 else native_primary.get(k) if n==16 else (6,4)
+        fallback=(n,k)==(14,2) or n in (16,20,30,40,50)
+        native=starts[k-1] if n in (20,30) else (43,2) if n==50 else (39,2) if n==40 else native_primary.get(k) if n==16 else (6,4)
         if fallback and (k in cst or values[0][0]!=native):
             raise ValueError('Unreviewed native BJT anchor')
         if len(values)!=size+1 or (not fallback and values[0][0]!=cst.get(k)) or any(h.get('type')!='heading' or h.get('level')!=1 for h in end[1:]):
@@ -80,7 +81,7 @@ def build_theragatha_middle(raw,tsv,n):
             # Sunīta 627–629 are numbered in both lanes but shifted by a
             # translation marker and carry-over. Validate the contiguous range,
             # never treat its printed row numbers as one-to-one alignments.
-            if p['type']!='gatha' or s['type']!='paragraph' or not p['text'].startswith(f'{v}. ') or not s['text'].startswith('661.මිනිස්සු ' if n==14 and v==661 else f'{v}. '):
+            if p['type']!='gatha' or s['type']!='paragraph' or not p['text'].startswith(f'{v}. ') or not s['text'].startswith('661.මිනිස්සු ' if n==14 and v==661 else '1111 කවරදා' if n==50 and v==1111 and pos==(44,5) else f'{v}. '):
                 raise ValueError(f'Middle Theragāthā numbered passage mismatch at {pos}')
         _,p,s=values[-1]
         if p['type']!=('gatha' if n==11 else 'paragraph') or s['type']!='paragraph' or not p['text'].startswith('ඉත්ථං සුදං') or not s['text'].strip():
@@ -120,6 +121,12 @@ def build_theragatha_middle(raw,tsv,n):
         tail=table[-3:]
         if [x[0] for x in tail]!=[(29,10),(29,11),(29,12)] or [x[1]['type'] for x in tail]!=['unindented','gatha','centered'] or not tail[1][1]['text'].startswith('අධිමුත්තො පාරාසරිය'):
             raise ValueError('Unreviewed Twenty-Verse chapter summary')
+    if n==50:
+        tail=table[-3:]
+        if ([(pos,p['type'],s['type']) for pos,p,s in tail]!=[
+                ((48,8),'unindented','unindented'),((48,9),'gatha','paragraph'),((48,10),'centered','centered')]
+                or not tail[1][1]['text'].startswith('පඤ්ඤාසම්හි නිපාතම්හි එකො තාලපුටො')):
+            raise ValueError('Unreviewed Fifty-Verse chapter summary')
     if n==40:
         tail=table[-3:]
         if ([(pos,p['type'],s['type']) for pos,p,s in tail]!=[
@@ -142,9 +149,9 @@ def build_theragatha_middle(raw,tsv,n):
         tail=table[-3:]
         if [x[0] for x in tail]!=[(7,6),(7,7),(7,8)] or [x[1]['type'] for x in tail]!=['unindented','gatha','centered'] or not tail[1][1]['text'].startswith('රෙවතො චෙව ගොදත්තො'):
             raise ValueError('Unreviewed Fourteen-Verse chapter summary')
-    verses=sum(lengths) if n in (20,30) else n*count-(2 if n==12 else 0)
+    verses=sum(lengths) if n in (20,30) else 55 if n==50 else n*count-(2 if n==12 else 0)
     expected=verses+count-int(n==40)
-    if len(suttas)!=count or len(segments)!=expected or set(cst)!=(set() if n in (16,20,30,40) else {1} if n==14 else set(range(1,count+1))) or any(
+    if len(suttas)!=count or len(segments)!=expected or set(cst)!=(set() if n in (16,20,30,40,50) else {1} if n==14 else set(range(1,count+1))) or any(
         (p['type']=='paragraph' or p['type']=='gatha' and (re.match(r'\d+\. ',p['text']) or p['text'].startswith('ඉත්ථං සුදං')))
         and pos not in checked for pos,p,_ in table
     ):raise ValueError('Incomplete middle Theragāthā coverage')

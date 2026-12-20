@@ -290,7 +290,7 @@ if __name__=='__main__':
         suttas=len(ten['suttas']),segments=len(ten['segments']),book_groups=len(ten['chapters']),
         numbered_gatha_rows=ten['gatha_rows'],prose_rows=ten['prose_rows'],range_receipts=ten['range_receipts'],
         documented_crosswalk_starts=ten['documented_crosswalk_starts'])
-    for n in (11,12,13,40):
+    for n in (11,12,13,40,50):
         part=index[f'theragatha_nipata_{n}']
         by_book[f'thag-{n}'].update(scope=f'Theragāthā chapter {n} only; shared second physical source.',
             suttas=len(part['suttas']),segments=len(part['segments']),book_groups=len(part['chapters']),

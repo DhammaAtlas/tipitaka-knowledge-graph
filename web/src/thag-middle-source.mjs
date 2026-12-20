@@ -1,10 +1,10 @@
 const file='kn-thag-11';
-const plans={11:[0,1,597,1],12:[1,3,608,2],13:[3,5,632,1],14:[5,8,645,2],16:[8,11,673,2],20:[11,30,705,10],30:[30,39,949,3],40:[39,43,1056,1]};
+const plans={11:[0,1,597,1],12:[1,3,608,2],13:[3,5,632,1],14:[5,8,645,2],16:[8,11,673,2],20:[11,30,705,10],30:[30,39,949,3],40:[39,43,1056,1],50:[43,49,1096,1]};
 const anchor=([p,e])=>file+'/'+p+'-'+e;
 export function buildThagMiddleLocatorMap(book,n){
  if(book?.filename!==file||book.pages?.length!==62||!Object.hasOwn(plans,n))throw Error('Unexpected second Theragāthā source.');
  const [begin,end,first,count]=plans[n];
- for(const [p,k] of [[begin,n],[end,n===40?50:n===30?40:n===20?30:n===16?20:n===14?16:n+1]])for(const lang of ['pali','sinh']){
+ for(const [p,k] of [[begin,n],[end,n===50?60:n===40?50:n===30?40:n===20?30:n===16?20:n===14?16:n+1]])for(const lang of ['pali','sinh']){
   const h=book.pages[p]?.[lang]?.entries?.[0];
   if(h?.type!=='heading'||h.level!==3||!h.text.startsWith(k+'. '))throw Error('Unexpected middle Theragāthā boundary.');
  }
@@ -26,14 +26,15 @@ export function buildThagMiddleLocatorMap(book,n){
   if(!marker)continue;
   if(+marker[1]!==++k||[p,s].some(r=>r.type!=='centered'||r.level!==1||r.text!==p.text))throw Error('Unexpected poem marker.');
   const variable=n===20||n===30;
-  const size=variable?lengths[k-1]:n, start=first+(variable?lengths.slice(0,k-1).reduce((a,b)=>a+b,0):(k-1)*n);
+  const size=variable?lengths[k-1]:n===50?55:n, start=first+(variable?lengths.slice(0,k-1).reduce((a,b)=>a+b,0):(k-1)*n);
   const passages=rows.slice(i+1,i+size+2),head=rows[i+size+2];
   if(n===30&&anchor(passages[0][0])!==['kn-thag-11/30-2','kn-thag-11/32-7','kn-thag-11/35-5'][k-1])throw Error('Unexpected native poem anchor.');
   if(n===40&&anchor(passages[0][0])!=='kn-thag-11/39-2')throw Error('Unexpected native poem anchor.');
+  if(n===50&&anchor(passages[0][0])!=='kn-thag-11/43-2')throw Error('Unexpected native poem anchor.');
   if(passages.length!==size+1||!head?.slice(1).every(h=>h.type==='heading'&&h.level===1&&h.text.trim()))throw Error('Unexpected poem boundary.');
-  for(const [j,[,a,b]] of passages.entries()){
+  for(const [j,[pos,a,b]] of passages.entries()){
    const v=start+j;
-   if(j<size?(a.type!=='gatha'||b.type!=='paragraph'||!a.text.startsWith(v+'. ')||!b.text.startsWith(n===14&&v===661?'661.මිනිස්සු ':v+'. ')):
+   if(j<size?(a.type!=='gatha'||b.type!=='paragraph'||!a.text.startsWith(v+'. ')||!b.text.startsWith(n===14&&v===661?'661.මිනිස්සු ':n===50&&v===1111&&anchor(pos)==='kn-thag-11/44-5'?'1111 කවරදා':v+'. ')):
      (a.type!==(n===11?'gatha':'paragraph')||b.type!=='paragraph'||!a.text.startsWith('ඉත්ථං සුදං')||!b.text.trim()))throw Error('Unexpected Theragāthā receipt.');
   }
   const groups=passages.map(r=>[r]);
@@ -55,6 +56,6 @@ export function buildThagMiddleLocatorMap(book,n){
    map.set(sutta_ref,rec);
   }
  }
- if(k!==count||map.size!==(n===40?40:n===30?110:n===20?254:n*count+count-(n===12?2:0)))throw Error('Incomplete middle Theragāthā coverage.');
+ if(k!==count||map.size!==(n===50?56:n===40?40:n===30?110:n===20?254:n*count+count-(n===12?2:0)))throw Error('Incomplete middle Theragāthā coverage.');
  return map;
 }

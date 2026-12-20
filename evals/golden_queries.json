@@ -99,6 +99,9 @@
     {"id":"receipt-thag40-opening","tool":"get_verse_receipt","args":{"ref":"thag40.1#s01","collection":"thag-40"},"expect":{"kind":"receipt","ref":"thag40.1#s01","anchor":"kn-thag-11/39-2"}},
     {"id":"receipt-thag40-transposed-pair","tool":"get_verse_receipt","args":{"ref":"thag40.1#s17","collection":"thag-40"},"expect":{"kind":"receipt","ref":"thag40.1#s17","anchor":"kn-thag-11/40-5"}},
     {"id":"path-thag40-gotama-lotus","tool":"find_sutta_path","args":{"from_concept":"buddha","to_concept":"lotus","directed":true,"collection":"thag-40"},"expect":{"kind":"path","first":["buddha","likened_to","lotus","thag40.1#s38"],"direction":"forward"}},
+    {"id":"receipt-thag50-opening","tool":"get_verse_receipt","args":{"ref":"thag50.1#s01","collection":"thag-50"},"expect":{"kind":"receipt","ref":"thag50.1#s01","anchor":"kn-thag-11/43-2"}},
+    {"id":"receipt-thag50-1111-native-punctuation","tool":"get_verse_receipt","args":{"ref":"thag50.1#s16","collection":"thag-50"},"expect":{"kind":"receipt","ref":"thag50.1#s16","anchor":"kn-thag-11/44-5"}},
+    {"id":"path-thag50-mindfulness-guards-mind","tool":"find_sutta_path","args":{"from_concept":"sati","to_concept":"citta","directed":true,"collection":"thag-50"},"expect":{"kind":"path","first":["sati","guards","citta","thag50.1#s51"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

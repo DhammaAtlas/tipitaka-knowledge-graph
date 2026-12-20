@@ -131,5 +131,17 @@ export const backfillConditionsSi=Object.freeze({
   "This is a simile for non-attachment to requisites, not a literal description.": "මෙය සිවුරු, සෙනසුන් හා අහර කෙරෙහි නොඇලීම පිළිබඳ උපමාවකි. වචනාර්ථ විස්තරයක් නොවේ.",
   "Mindfulness establishments, not bare attention alone, are the neck in this image.": "මේ රූපකයේ ගෙල ලෙස දක්වන්නේ සතිපට්ඨානයයි. අවධානය පමණක් නොවේ.",
   "The image places confidence at the hands; it is not a claim that faith alone suffices.": "රූපකයේ අත් ලෙස දක්වන්නේ ශ්‍රද්ධාවයි. ශ්‍රද්ධාව පමණක් ප්‍රමාණවත් බව නොකියයි.",
-  "This is the head in an extended image that also names faith and mindfulness.": "මෙහි හිස නුවණයි. ශ්‍රද්ධාව හා සතිපට්ඨානයද එම රූපකයේ සඳහන් වේ."
+  "This is the head in an extended image that also names faith and mindfulness.": "මෙහි හිස නුවණයි. ශ්‍රද්ධාව හා සතිපට්ඨානයද එම රූපකයේ සඳහන් වේ.",
+  "This is an aspiration to insight, not a claim that he has already attained it.": "මෙය විදර්ශනාව පිළිබඳ අභිලාෂයකි. එය දැනටමත් ඉටු වූ බවක් නොකියයි.",
+  "The verse attributes suffering to craving in this image; it does not enumerate all kinds or conditions of suffering.": "උපමාවෙන් තණ්හාව දුක් එළවන බව දක්වයි. දුකෙහි සියලු වර්ග හෝ ප්‍රත්‍ය ලැයිස්තුගත නොකරයි.",
+  "The sword is figurative. BJT Sinhala specifies path-knowledge as the wisdom in the image.": "අසිපත රූපකයකි. බුද්ධ ජයන්ති සිංහලය එහි ප්‍රඥාව මාර්ගඥානය ලෙස දක්වයි.",
+  "This is a figurative aspiration about wisdom in practice, not a report of a physical encounter.": "මෙය ප්‍රඥාවෙන් මෙහෙයවන පිළිවෙත පිළිබඳ රූපකාත්මක අභිලාෂයකි. භෞතික හමුවීමක් වාර්තා නොකරයි.",
+  "Wisdom is accompanied by concentration and mindfulness; the verse refers to the four truths.": "ප්‍රඥාව සමඟ සමාධිය හා සිහිය ද සඳහන් වේ. මෙහි අදහස් කරන්නේ චතුරාර්ය සත්‍යයයි.",
+  "This is about sensual desire within the practice described, not a guarantee about jhāna alone or about every kind of lust.": "මෙහි සඳහන් පිළිවෙතේ කාමගුණ පිළිබඳ ඡන්දය අදහස් වේ. ධ්‍යානය පමණක් හෝ සියලු රාග පිළිබඳ සහතිකයක් නොවේ.",
+  "The simile concerns the unstable mind and the stated difficulty of restraining it.": "උපමාව චපල සිත හා එය වළක්වා ගැනීමේ දුෂ්කරතාව ගැනයි.",
+  "The stated route is the eightfold path cultivated in practice; BJT Sinhala identifies the Deathless here as Nibbāna.": "මෙහි මඟ වැඩිය යුතු අෂ්ටාංගික මාර්ගයයි. සිංහල පරිවර්තනය මෙහි අමෘතපදය නිවන ලෙස දක්වයි.",
+  "This is a first-person account about following an undisciplined mind, not a doctrine that all mind produces suffering.": "මෙය නොදැමුණු සිත අනුව ගිය අයුරු පිළිබඳ ස්වයං විස්තරයකි. සියලු සිත් දුක ඇති කරන බව නොකියයි.",
+  "The elephant illustrates the roaming mind as it is brought under restraint.": "මතැතා මෙහි උපමා වන්නේ සැරිසැරූ සිත දමනය කරන ආකාරයටයි.",
+  "A trained horse is the comparison; the verse claims ability to undertake the path, not automatic attainment.": "දැමුණු අශ්වයා උපමාවයි. මඟට පිවිසීමේ හැකියාව දක්වයි. ඵලය ඉබේ ලැබෙන බව නොකියයි.",
+  "The verse includes cultivation and a stable meditation object alongside mindfulness.": "සිහිය සමඟ භාවනාවෙන් වැඩීම හා භාවනා අරමුණෙහි සිත පිහිටුවීම ද සඳහන් වේ."
 });

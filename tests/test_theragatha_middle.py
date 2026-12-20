@@ -125,3 +125,23 @@ class TheragathaMiddleTest(unittest.TestCase):
         p=report['collections']['thag-40']
         self.assertEqual(p['semantic']['edges_with_receipts'],9)
         self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+
+    def test_fifty_keeps_all_55_stanzas_and_the_native_punctuation(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        b=json.loads(raw)
+        work=build_theragatha_middle(raw,tsv,50)
+        self.assertEqual(len(work['segments']),56)
+        self.assertEqual([r['native_verse_number'] for r in work['segments'] if r['type']=='gatha'],list(range(1096,1151)))
+        self.assertEqual(work['range_receipts'],0)
+        self.assertEqual(work['segments'][15]['bjt_anchor'],'kn-thag-11/44-5')
+        self.assertTrue(work['segments'][15]['sinhala'].startswith('1111 කවරදා'))
+        self.assertEqual(work['segments'][-1]['bjt_anchor'],'kn-thag-11/48-6')
+        b['pages'][44]['sinh']['entries'][5]['text']=b['pages'][44]['sinh']['entries'][5]['text'].replace('1111','1112',1)
+        with self.assertRaisesRegex(ValueError,'numbered passage mismatch'):
+            build_theragatha_middle(json.dumps(b).encode(),tsv,50)
+
+    def test_fifty_verified_canonical_review(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        p=report['collections']['thag-50']
+        self.assertEqual(p['semantic']['edges_with_receipts'],12)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
