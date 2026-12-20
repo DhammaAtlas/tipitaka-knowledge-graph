@@ -11,6 +11,7 @@ class AtthakanipataTest(unittest.TestCase):
         s=build_theragatha_eight(read_raw('kn-thag.json'),read_raw('anchors.tsv'))
         self.assertEqual([x['id'] for x in s['suttas']],[f'thag8.{i}' for i in range(1,4)])
         self.assertEqual([r['native_verse_number'] for r in s['segments'] if r['type']=='gatha'],list(range(494,518)))
+        self.assertEqual([x['english'] for x in s['suttas']],[f'Theragāthā 8.{i}' for i in range(1,4)])
         self.assertEqual(s['segments'][-1]['bjt_anchor'],'kn-thag/72-9')
         self.assertEqual(s['documented_crosswalk_starts'],3)
     def test_wrong_sinhala_number_is_rejected(self):

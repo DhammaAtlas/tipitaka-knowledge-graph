@@ -41,7 +41,7 @@ def build_theragatha_eight(raw,tsv):
         if any(h['type']!='heading' or h.get('level')!=1 or not h['text'].strip() for h in end[1:]):
             raise ValueError('Aṭṭhakanipāta title mismatch')
         sid=f'thag8.{n}'
-        suttas.append(dict(id=sid,chapter_id=chapter['id'],english=f'Theragāthā 7.{n}',pali=end[1]['text'],sinhala=end[2]['text'],
+        suttas.append(dict(id=sid,chapter_id=chapter['id'],english=f'Theragāthā 8.{n}',pali=end[1]['text'],sinhala=end[2]['text'],
                            heading_anchor=native_anchor(FILE,end[0]),first_segment_ref=sid+'#s01',bjt_anchor=native_anchor(FILE,p1[0]),
                            anchor_origin='upstream_verified_start',segment_count=9))
         for j,(pos,p,s) in enumerate((p1,p2,p3,p4,p5,p6,p7,p8,attr),1):
