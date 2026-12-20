@@ -143,5 +143,14 @@ export const backfillConditionsSi=Object.freeze({
   "This is a first-person account about following an undisciplined mind, not a doctrine that all mind produces suffering.": "මෙය නොදැමුණු සිත අනුව ගිය අයුරු පිළිබඳ ස්වයං විස්තරයකි. සියලු සිත් දුක ඇති කරන බව නොකියයි.",
   "The elephant illustrates the roaming mind as it is brought under restraint.": "මතැතා මෙහි උපමා වන්නේ සැරිසැරූ සිත දමනය කරන ආකාරයටයි.",
   "A trained horse is the comparison; the verse claims ability to undertake the path, not automatic attainment.": "දැමුණු අශ්වයා උපමාවයි. මඟට පිවිසීමේ හැකියාව දක්වයි. ඵලය ඉබේ ලැබෙන බව නොකියයි.",
-  "The verse includes cultivation and a stable meditation object alongside mindfulness.": "සිහිය සමඟ භාවනාවෙන් වැඩීම හා භාවනා අරමුණෙහි සිත පිහිටුවීම ද සඳහන් වේ."
+  "The verse includes cultivation and a stable meditation object alongside mindfulness.": "සිහිය සමඟ භාවනාවෙන් වැඩීම හා භාවනා අරමුණෙහි සිත පිහිටුවීම ද සඳහන් වේ.",
+  "The verse also names forest dwelling, alms practice and contentment. Breaking an army is figurative.": "වනවාසය, පිණ්ඩපාතය හා ලද දෙයින් සතුටු වීම ද සඳහන් වේ. සේනාව බිඳීම රූපකයකි.",
+  "This concerns susceptibility to the outward adornment described in the verse.": "මෙහි දැක්වෙන බාහිර සැරසිල්ලට මුළා වීම ගැන පමණක් මෙහි කියයි.",
+  "The verse does not say that Nibbāna is a conditioned formation.": "නිවන සංඛාරයක් බව මේ ගාථාව නොකියයි.",
+  "The claim is about the way the verse asks the reader to see conditioned formations.": "මෙය සංඛාර දෙස බැලිය යුතු ආකාරය ගැන ගාථාවේ කරන විස්තරයකි.",
+  "Specifically sensual lust. This is a practical injunction, not a claim that mindfulness alone necessarily eradicates it.": "විශේෂයෙන් කාමරාගය ගැනයි. මෙය පිළිවෙත් උපදෙසකි. සිහිය පමණක් එය නියතයෙන් මුලිනුපුටන බව නොකියයි.",
+  "The relation records a necessary quality of practice, not that effort alone guarantees attainment.": "මෙහි දක්වන්නේ පිළිවෙතකට අවශ්‍ය ගුණයකි. වීර්යය පමණින් ඵලය නියත බව නොවේ.",
+  "This simile refers to Mahāmoggallāna in the adjoining sequence, not to the lotus as a method of attainment.": "මේ උපමාව මහමුගලන් තෙරුන් සම්බන්ධයෙනි. නෙළුම ඵලය ලැබීමේ ක්‍රමයක් ලෙස නොදක්වයි.",
+  "First-person account of carrying out the teaching, not a claim that hearing or knowing it alone uproots craving.": "මෙය දහම පිළිපැදීම පිළිබඳ ස්වයං විස්තරයකි. ඇසීම හෝ දැනීම පමණින් තණ්හාව නැසෙන බව නොකියයි.",
+  "The agent is Dussī Māra in this episode; the predicate refers to the specific act, not other people’s kamma.": "මෙහි කර්තෘ දුස්සී මාරයායි. සම්බන්ධය එම ක්‍රියාවට පමණි. අනුන්ගේ කර්මය ගැන නොවේ."
 });

@@ -145,3 +145,21 @@ class TheragathaMiddleTest(unittest.TestCase):
         p=report['collections']['thag-50']
         self.assertEqual(p['semantic']['edges_with_receipts'],12)
         self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+
+    def test_sixty_indexes_printed_sequence_not_summary_count(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        work=build_theragatha_middle(raw,tsv,60)
+        self.assertEqual(len(work['segments']),70)
+        self.assertEqual([r['native_verse_number'] for r in work['segments'] if r['type']=='gatha'],list(range(1151,1220)))
+        self.assertEqual(work['segments'][-1]['bjt_anchor'],'kn-thag-11/54-6')
+        self.assertEqual(work['range_receipts'],0)
+        b=json.loads(raw)
+        b['pages'][54]['sinh']['entries'][5]['text']=b['pages'][54]['sinh']['entries'][5]['text'].replace('1219','1220',1)
+        with self.assertRaisesRegex(ValueError,'numbered passage mismatch'):
+            build_theragatha_middle(json.dumps(b).encode(),tsv,60)
+
+    def test_sixty_uses_full_canonical_lexicon_and_distinct_claims(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        p=report['collections']['thag-60']
+        self.assertEqual(p['semantic']['distinct_directed_triples'],9)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
