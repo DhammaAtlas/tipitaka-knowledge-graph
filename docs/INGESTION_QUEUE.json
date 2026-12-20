@@ -210,10 +210,29 @@
         {
           "id": "kn-kp",
           "title": "Khuddakapāṭha",
-          "status": "pending",
+          "status": "done",
           "source_files": [
             "kn-khp.json"
-          ]
+          ],
+          "completed_at": "2026-12-20T13:07:58.892Z",
+          "source_sha256": "cd714974c8c0ed007d2a56e52deb574e9cb76fbf63996f883442189a08f70096",
+          "sutta_count": 9,
+          "receipt_count": 96,
+          "range_receipt_count": 1,
+          "verified_edge_count": 123,
+          "semantic_receipt_count": 1,
+          "code_commit": "9566ec2b7f0a8b989dd89f3044dc92193044f85e",
+          "asset_commit": "915cb26e2c88ece718854850f1c8a9cdf74454b1",
+          "ci_run_id": 50628913547,
+          "unit_tests_passed": 153,
+          "grounding": {
+            "local_passed": 43,
+            "live_passed": 43,
+            "total": 43,
+            "receipt_occurrences_checked": 151
+          },
+          "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_3e60bf7ef75881919a781f9d5cad1b18",
+          "site_deployment": "appgdep_6b27d30b255081919b402cedba7e3846"
         },
         {
           "id": "kn-thag",
@@ -607,14 +626,14 @@
     }
   ],
   "latest_release": {
-    "collection": "snp-5",
-    "unit": "kn-snp-5",
-    "verified_edges": 4961,
+    "collection": "khp",
+    "unit": "kn-kp",
+    "verified_edges": 5084,
     "cross_text_hubs": 47,
-    "hubs_in_all_released_canonical_books": 10,
-    "hubs_in_all_released_physical_shards": 7,
-    "exact_receipts": 3163,
+    "hubs_in_all_released_canonical_books": 8,
+    "hubs_in_all_released_physical_shards": 5,
+    "exact_receipts": 3259,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T12:37:53.898Z"
+    "completed_at": "2026-12-20T13:07:58.892Z"
   }
 }
