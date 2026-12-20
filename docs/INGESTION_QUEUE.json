@@ -94,10 +94,29 @@
             {
               "id": "kn-snp-2",
               "title": "Cūḷavagga",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-snp-2.json"
-              ]
+              ],
+              "completed_at": "2026-12-20T11:08:13.479Z",
+              "source_sha256": "66ca80e4f2fedc6126b11b7a099946ab37fb81ba26c45e36ed6019699883049f",
+              "sutta_count": 14,
+              "receipt_count": 205,
+              "range_receipt_count": 3,
+              "verified_edge_count": 263,
+              "semantic_receipt_count": 1,
+              "code_commit": "d28ed8792f380a1051ee8d0a4e39e90b983f9b21",
+              "asset_commit": "b1860eef70c1b9647573736eb40db4de639206ba",
+              "ci_run_id": 50617073165,
+              "unit_tests_passed": 137,
+              "grounding": {
+                "local_passed": 31,
+                "live_passed": 31,
+                "total": 31,
+                "receipt_occurrences_checked": 91
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8d92323cece0819197a449b05f049075",
+              "site_deployment": "appgdep_6b27b6f6d50481918d056b9cd0b3a162"
             },
             {
               "id": "kn-snp-3",
@@ -124,7 +143,7 @@
               ]
             }
           ],
-          "continuation_note": "Uragavagga alone is published under collection id snp and stable ref form snp1.N#sNN. For the next vagga, retain those IDs and the verified Sn 1 source, add separately pinned input(s), and keep range receipts explicit where translation granularity differs. If storage is partitioned, document ref-to-shard routing rather than overloading inferred ID prefixes."
+          "continuation_note": "Sn 1 (snp) and Sn 2 (snp-2) are published as separate pinned physical shards of the same canonical Sutta Nipāta. Keep their IDs, locators, audited ranges and counts stable. Sn 3 needs a separate pinned file, title map, alignment audit and explicit ref-to-shard routing. Do not infer missing headings from upstream crosswalks or split a Sinhala range."
         },
         {
           "id": "kn-kp",
@@ -526,13 +545,14 @@
     }
   ],
   "latest_release": {
-    "collection": "snp",
-    "unit": "kn-snp-1",
-    "verified_edges": 3583,
-    "cross_text_hubs": 45,
-    "hubs_in_all_released_collections": 10,
-    "exact_receipts": 2118,
+    "collection": "snp-2",
+    "unit": "kn-snp-2",
+    "verified_edges": 3846,
+    "cross_text_hubs": 47,
+    "hubs_in_all_released_canonical_books": 10,
+    "hubs_in_all_released_physical_shards": 9,
+    "exact_receipts": 2323,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T10:54:17.235Z"
+    "completed_at": "2026-12-20T11:08:13.479Z"
   }
 }
