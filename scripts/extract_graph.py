@@ -3,7 +3,7 @@ import json
 from lexicon import entries, match
 from reviewed_lexicon import sides, baseline_pairs
 from reviewed_semantics import V3, LABELS_V3
-from packs import PACKS, ENTITY_TYPES
+from packs import PACKS, ENTITY_TYPES, CANONICAL_PROMOTIONS
 from itivuttaka_graph import ITI_LABELS, SEMANTIC_ITI, ITI_MENTIONS, iti_mention_sides
 from udana_graph import UD_LABELS_V5, SEMANTIC_UD, contextual_epithet, UD_MENTIONS, udana_mention_sides
 from ingest_bjt import INDEX, ROOT, dump
@@ -70,7 +70,7 @@ VAGGA_EN=('Pairs','Heedfulness','Mind','Flowers','Fools','The Wise','Arahants','
 def node(id,type,pali,si,en,description):
     obj=dict(id=id,type=type,name_pali=pali,name_sinhala=si,name_en=en,description=description)
     if type in ENTITY_TYPES:
-        obj['node_tier']='canonical' if id in LABELS else 'contextual_phrase'
+        obj['node_tier']='canonical' if id in LABELS or id in CANONICAL_PROMOTIONS else 'contextual_phrase'
     return obj
 
 def mention_sides(adapter,row,key):
@@ -94,6 +94,12 @@ def edge(row,s,t,r):
 
 TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS}
 PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS}
+# Promotions change metadata only; existing corpus labels and rules remain authoritative.
+for _promoted_id,_expected_pali in CANONICAL_PROMOTIONS.items():
+    _phrase_forms=[pa for labels in PHRASE_LABELS.values() for key,(_,pa) in labels.items() if key==_promoted_id]
+    if _promoted_id in LABELS or _phrase_forms!=[_expected_pali]:
+        raise ValueError(f'Canonical promotion must match one existing contextual label: {_promoted_id}')
+
 FINGERPRINT_RULES={'dhp':V3,'ud':SEMANTIC_UD,'iti':SEMANTIC_ITI}
 SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස')}
 

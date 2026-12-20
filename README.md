@@ -6,7 +6,7 @@ A citation-first **Dhammapada, Udāna and Itivuttaka** explorer inspired by Viś
 
 [Open Tipiṭaka Cosmos on ChatGPT Sites](https://dhammapada-cosmos.laceypigeon64.chatgpt.site)
 
-The hosted explorer is public; no sign-in is required. It includes Concept Graph and Full Cosmos views, an All / Dhammapada / Udāna / Itivuttaka collection filter, Sinhala/Pāli/English search, and Sutta Path with exact bilingual receipts. On the hosted Site the browser reads the pinned Path Nirvana source directly when a receipt is opened, verifies its SHA-256 and verse locator, and displays the selected pair in memory. The public bundle contains no verbatim verse text. Each receipt retains both Tipitaka.lk source links.
+The hosted explorer is public; no sign-in is required. It opens in a focused Canonical Graph view, with options to reveal contextual phrases or explore Full Cosmos. It also offers guided journeys, cross-text comparison tabs, Sinhala/Pāli/English search, and Sutta Path with exact bilingual receipts. On the hosted Site the browser reads the pinned Path Nirvana source directly when a receipt is opened, verifies its SHA-256 and verse locator, and displays the selected pair in memory. The public bundle contains no verbatim verse text. Each receipt retains both Tipitaka.lk source links.
 
 ## v1.0 scope: three collections
 
@@ -29,7 +29,7 @@ Use ASCII entity IDs in links and MCP calls (for example, `jati` for jāti, birt
 
 Each manifest in [`packs/`](packs/) declares the collection's source pin and parser layout. The shared pipeline reconstructs receipt IDs and replays the bilingual verifier before exporting any edge. Layout adapters normalize the differences between numbered verses and prose segments; they do not define a weaker evidence gate for any book.
 
-The verification report distinguishes **59 canonical concepts and figures** from **98 contextual phrase nodes**. The Concept Graph starts with canonical hubs; enable contextual phrases to see narrower analytic nodes. Full Cosmos, search and cited paths retain contextual evidence. Editorial scope and conditions are metadata, not verbatim passage text or new evidence.
+The verification report distinguishes **64 canonical concepts and figures** from **93 contextual phrase nodes**. The Canonical Graph starts with canonical hubs; enable contextual phrases to see narrower analytic nodes. Full Cosmos, search and cited paths retain contextual evidence. Editorial scope and conditions are metadata, not verbatim passage text or new evidence.
 
 Candidate counts are reported by collection, with the number of receipt–entity pairs searched and the same bilingual, Pāli-only and Sinhala-only candidate classifications. Quarantine counts include uncertainty, not errors in the BJT. A fixed ten-target probe also runs the same normalized forms and rules across all three collections for comparison. Candidate yield is not recall or precision; measuring those would require a separately labelled reference set.
 
@@ -76,7 +76,14 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer build, run `npm test` and `npm run build`, then `npm run preview` to serve it locally (default port 4173). In both modes the graph is read from the local checkout, not bundled into `web/dist/`. Graph labels default to Sinhala. Use the Node labels menu to switch to Pāli or English. Search works in all three languages regardless of the label setting. Select any node or link for its original aligned verse receipt. Use **Concept Graph** for a semantic overview or **Full Cosmos** to include chapter, verse and sutta structure. Use the collection filter to focus on one book or compare shared hubs across the three collections. The Sutta Path semantic-first option prefers routes with fewer non-semantic links, then fewer total hops. Each local hop shows its verse and verbatim bilingual evidence; the hosted Site reads and verifies the pinned upstream text in the browser and keeps links to Tipitaka.lk. A path is for exploring related citations, not a logical proof or necessarily a chain of causes.
+Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer build, run `npm test` and `npm run build`, then `npm run preview` to serve it locally (default port 4173). In both modes the graph is read from the local checkout, not bundled into `web/dist/`. Graph labels default to Sinhala. Use the Node labels menu to switch to Pāli or English. Search works in all three languages regardless of the label setting. Select any node or link for its original aligned verse receipt. Start with **Canonical Graph** for a readable semantic constellation and the 13 three-collection hubs. Choose **+ Contextual Phrases** to expand the semantic view or **Full Cosmos** to include chapters, verses, and segments. Use the collection filter to focus on one book or compare shared hubs across the three collections. The Sutta Path semantic-first option prefers routes with fewer non-semantic links, then fewer total hops. Each local hop shows its verse and verbatim bilingual evidence; the hosted Site reads and verifies the pinned upstream text in the browser and keeps links to Tipitaka.lk. A path is for exploring related citations, not a logical proof or necessarily a chain of causes.
+
+## Explore and share
+
+- Select a hub to focus the camera. On a cross-text hub, compare the three collection tabs and follow the original BJT Pāli and Sinhala links. Conditions and reading notes are editorial metadata, not additional source text.
+- Try one of the five **Guided Journeys**. Dependent Origination follows verified assertions in Udāna 1.1. The thematic journeys group separate receipts; their sequence is not a new causal claim.
+- Share the address bar to preserve a selected node, Sutta Path, view, collection and language. For example: [Nibbāna](https://dhammapada-cosmos.laceypigeon64.chatgpt.site/?node=nibbana) or [the craving–suffering path](https://dhammapada-cosmos.laceypigeon64.chatgpt.site/?from=tanha&to=dukkha).
+- Use **Reset Camera** after exploring, **/** to focus search and **Esc** to clear the graph selection.
 
 ## Connect the read-only MCP server
 

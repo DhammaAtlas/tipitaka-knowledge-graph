@@ -39,7 +39,7 @@ class Pack:
 def load_packs(directory=DIRECTORY):
     packs=[]
     for path in sorted(directory.glob('*.json')):
-        if path.name in {'source.json','editorial_conditions.json'}:
+        if path.name in {'source.json','editorial_conditions.json','ontology_tiers.json'}:
             continue
         item=read_manifest(path)
         if (item.get('id') != path.stem or item.get('filename') != f'kn-{path.stem}'
@@ -76,3 +76,14 @@ def conditions_config():
     return seen
 
 EDITORIAL_CONDITIONS=conditions_config()
+
+def load_canonical_promotions():
+    registry=read_manifest(DIRECTORY/'ontology_tiers.json')
+    promotions=registry.get('canonical_promotions')
+    if (set(registry)!={'canonical_promotions'} or not isinstance(promotions,dict)
+        or any(not re.fullmatch('[a-z][a-z0-9_]*',key) or not isinstance(pali,str)
+               or not re.search(r'[඀-෿]',pali) for key,pali in promotions.items())):
+        raise ValueError('Invalid curated canonical ontology registry')
+    return promotions
+
+CANONICAL_PROMOTIONS=load_canonical_promotions()

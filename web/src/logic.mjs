@@ -114,6 +114,15 @@ export function viewGraph(graph,mode,includeContext=false) {
   return {...graph,nodes,edges};
 }
 
+// Keep attested bridges discoverable even without a canonical semantic edge.
+export function constellation(graph,mode) {
+  const visible=viewGraph(graph,mode==='full'?'full':'concept',mode==='contextual');
+  if(mode!=='canonical'||graph.collection!=='all')return visible;
+  for(const [id,node] of graph.nodes)if(node.type==='Concept'&&!isContextual(node)&&graph.memberships.get(id)?.size===3)
+    visible.nodes.set(id,node);
+  return visible;
+}
+
 // Persist a few useful labels before hover. Selection can add one more,
 // independently of this ranked list. Structural shards do not dominate rank.
 export function hubLabels(graph) {

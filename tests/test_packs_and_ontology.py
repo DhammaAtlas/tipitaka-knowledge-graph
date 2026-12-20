@@ -59,9 +59,19 @@ class PacksAndOntologyTest(unittest.TestCase):
             self.assertEqual(book['eligible_record_target_pairs'],
                 sum(book[stage] for stage in ('bilingual','pali_only','sinhala_only','neither')))
 
+    def test_curated_promotions_without_lexical_expansion(self):
+        from extract_graph import LABELS
+        expected={'becoming':'භව','contact':'ඵස්ස','feeling':'වෙදනා','ignorance':'අවිජ්ජා','lust':'රාග'}
+        actual={n['id']:n['name_pali'] for n in self.nodes if n.get('node_tier')=='canonical' and n['id'] not in LABELS}
+        self.assertEqual(actual,expected)
+        hubs=self.report['research_context']['cross_text_hubs']
+        for item,pali in expected.items():
+            self.assertEqual((hubs[item]['node_tier'],hubs[item]['name_pali']),('canonical',pali))
+        self.assertEqual(self.report['needs_review_edges'],2238)
+
     def test_ontology_layers_and_metadata_integrity(self):
         counts=Counter(n['node_tier'] for n in self.nodes if n['type'] in ENTITY_TYPES)
-        self.assertEqual(counts,{'canonical':59,'contextual_phrase':98})
+        self.assertEqual(counts,{'canonical':64,'contextual_phrase':93})
         self.assertTrue(all('node_tier' not in n for n in self.nodes if n['type'] not in ENTITY_TYPES))
         self.assertTrue(all(x['node_tier'] in counts for x in self.report['research_context']['cross_text_hubs'].values()))
         semantic=[e for e in self.graph['edges'] if e['relation_type'] not in {'mentions','part_of'}]

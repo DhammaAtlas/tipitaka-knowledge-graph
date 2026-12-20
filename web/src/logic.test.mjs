@@ -78,3 +78,13 @@ test('contextual phrases remain verifiable and navigable but cannot become canon
  assert.equal(g.edges[path.edges[0]].evidence_quote_pali,'P');
  assert.equal(g.edges[path.edges[0]].editorial_scope,'passage_only');
 });
+
+import {constellation} from './logic.mjs';
+test('canonical constellation retains cross-collection attestation hubs without fabricating relations',()=>{
+ const nodes=[{id:'hub',type:'Concept',node_tier:'canonical'},...['dhp1','ud1.1#s01','iti1#s01'].map(id=>({id,type:'Verse'}))];
+ const graph=verifiedGraph({nodes,edges:nodes.slice(1).map(n=>({...sample(n.id,'hub'),relation_type:'mentions',sutta_ref:n.id}))});
+ assert.deepEqual([...constellation(graph,'canonical').nodes.keys()],['hub']);
+ assert.equal(constellation(graph,'canonical').edges.length,0);
+ assert.equal(constellation(scopeGraph(graph,'dhp'),'canonical').nodes.size,0);
+ assert.equal(constellation(graph,'full').nodes.size,4);
+});
