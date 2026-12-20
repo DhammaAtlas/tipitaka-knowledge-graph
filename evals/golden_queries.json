@@ -52,6 +52,9 @@
     {"id":"receipt-thag-three-opening","tool":"get_verse_receipt","args":{"ref":"thag3.1#s01"},"expect":{"kind":"receipt","ref":"thag3.1#s01","anchor":"kn-thag/40-2"}},
     {"id":"receipt-thag-three-final-verse","tool":"get_verse_receipt","args":{"ref":"thag3.16#s03"},"expect":{"kind":"receipt","ref":"thag3.16#s03","anchor":"kn-thag/45-3"}},
     {"id":"path-thag-three-repeated-birth-described-as-suffering","tool":"find_sutta_path","args":{"from_concept":"jati","to_concept":"dukkha","directed":true,"collection":"thag-3"},"expect":{"kind":"path","first":["jati","described_as","dukkha","thag3.13#s01"],"direction":"forward"}},
+    {"id":"receipt-thag-four-rahula-range-295-296","tool":"get_verse_receipt","args":{"ref":"thag4.8#s01","collection":"thag-4"},"expect":{"kind":"receipt","ref":"thag4.8#s01","anchor":"kn-thag/48-8"}},
+    {"id":"receipt-thag-four-final-verse","tool":"get_verse_receipt","args":{"ref":"thag4.12#s04","collection":"thag-4"},"expect":{"kind":"receipt","ref":"thag4.12#s04","anchor":"kn-thag/50-4"}},
+    {"id":"path-thag-four-wrongful-conduct-to-hell","tool":"find_sutta_path","args":{"from_concept":"akusala","to_concept":"niraya","directed":true,"collection":"thag-4"},"expect":{"kind":"path","first":["akusala","leads_to","niraya","thag4.10#s02"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }
