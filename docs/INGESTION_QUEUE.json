@@ -761,11 +761,31 @@
             {
               "id": "kn-thag-50",
               "title": "Paññāsanipāta",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-thag-11.json"
               ],
-              "source_heading": "kn-thag-11/43-0"
+              "source_heading": "kn-thag-11/43-0",
+              "completed_at": "2026-12-20T23:07:19.157Z",
+              "source_sha256": "bce7c2295a022823eab825c9cdfee757ba4511b50eb489737736d9192f2aa9ef",
+              "sutta_count": 1,
+              "receipt_count": 56,
+              "range_receipt_count": 0,
+              "verified_edge_count": 137,
+              "verified_mention_count": 68,
+              "semantic_receipt_count": 12,
+              "code_commit": "95d01f5dcf59137620baab0f08466ce954cf3947",
+              "asset_commit": "c0fd19dd83111dd3fb3cc50015f3370d6a9eb0db",
+              "ci_run_id": 50692432027,
+              "unit_tests_passed": 217,
+              "grounding": {
+                "local_passed": 102,
+                "live_passed": 102,
+                "total": 102,
+                "receipt_occurrences_checked": 310
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_3115907dfb008191a1b836c2fd52ae7f",
+              "site_deployment": "appgdep_6b285f9c67648191baa3f361d99cc3fc"
             },
             {
               "id": "kn-thag-60",
@@ -1170,15 +1190,15 @@
     }
   ],
   "latest_release": {
-    "collection": "thag-40",
-    "unit": "kn-thag-40",
-    "verified_edges": 9302,
+    "collection": "thag-50",
+    "unit": "kn-thag-50",
+    "verified_edges": 9439,
     "cross_text_hubs": 69,
     "hubs_in_all_released_canonical_books": 20,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 4610,
+    "exact_receipts": 4666,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T22:39:04.033Z"
+    "completed_at": "2026-12-20T23:07:19.157Z"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
