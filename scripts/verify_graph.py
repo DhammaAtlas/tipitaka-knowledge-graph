@@ -7,6 +7,7 @@ from packs import PACKS, ENTITY_TYPES, EDITORIAL_CONDITIONS
 from reviewed_lexicon import diagnostics, sides
 from reviewed_semantics import fingerprint, summary
 from report_context import build_context
+from integrity_audit import audit_verified_graph
 from extract_graph import GRAPH, BASELINE_LEX, LEX, SEMANTIC, TYPE_SET, extract_nodes, mention_sides, TERMS, FINGERPRINT_RULES
 
 NODE_KEYS={'id','type','name_pali','name_sinhala','name_en','description'}
@@ -159,16 +160,13 @@ if __name__=='__main__':
     ok, review, reasons=verify(index,nodes,edges)
     if not ok:
         raise ValueError('Pilot requires at least one verified edge')
-    dump(GRAPH/'nodes.json',nodes)
-    dump(GRAPH/'edges.json',ok)
-    dump(GRAPH/'needs_review.json',review)
     connected={e[k] for e in ok for k in ('source_id','target_id')}
     metadata=record_metadata(index)
     approved_refs={e['sutta_ref'] for e in ok}
     approved_metadata={r:m for r,m in metadata.items() if r in approved_refs}
-    dump(GRAPH/'verified_graph.json',dict(nodes=[n for n in nodes if n['id'] in connected],edges=ok,
+    verified_graph=dict(nodes=[n for n in nodes if n['id'] in connected],edges=ok,
         anchors={r:m['bjt_anchor'] for r,m in approved_metadata.items()},
-        record_metadata=approved_metadata,collections=COLLECTIONS))
+        record_metadata=approved_metadata,collections=COLLECTIONS)
     cohort=set()
     old_verified=set()
     for row in index['verses']:
@@ -236,6 +234,13 @@ if __name__=='__main__':
     report['contextual_epithets_verified']=[{k:e[k] for k in ('sutta_ref','target_id')}
        for e in ok if e['relation_type']=='mentions' and contextual_epithet(all_receipts[e['sutta_ref']],e['target_id'])]
     report['research_context']=build_context(ok,review,nodes,metadata,COLLECTIONS,PIN,INPUTS)
+    report['integrity_audit']=audit_verified_graph(verified_graph,report['research_context'],nodes)
+    if report['integrity_audit']['status']!='passed':
+        raise ValueError(f"Verified export integrity audit failed: {report['integrity_audit']}")
+    dump(GRAPH/'nodes.json',nodes)
+    dump(GRAPH/'edges.json',ok)
+    dump(GRAPH/'needs_review.json',review)
+    dump(GRAPH/'verified_graph.json',verified_graph)
     dump(GRAPH/'verification_report.json',report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
 

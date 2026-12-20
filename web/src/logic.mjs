@@ -9,7 +9,7 @@ export function bookOf(ref){
  if (/^iti(?:[1-9]|[1-9][0-9]|10[0-9]|11[0-2])#s(?:0[1-9]|[1-9][0-9]{1,2})$/.test(ref))return 'iti';
  return null;
 }
-export function verifiedGraph(raw,{linked=false}={}) {
+export function verifiedGraph(raw,{linked=false,stableIds=false}={}) {
   if (!Array.isArray(raw?.nodes) || !Array.isArray(raw?.edges)) throw Error('The generated graph has the wrong format.');
   const nodes = new Map();
   for(const n of raw.nodes) {
@@ -28,7 +28,7 @@ export function verifiedGraph(raw,{linked=false}={}) {
     if(e.status!=='verified') continue;
     if(!nodes.has(e.source_id) || !nodes.has(e.target_id) || !bookOf(e.sutta_ref) || (linked ? !anchors.has(e.sutta_ref) : !e.evidence_quote_pali?.trim() || !e.evidence_quote_sinhala?.trim()))
       throw Error('A verified edge has no valid bilingual receipt or endpoint.');
-    const edge={...e,id:i,book:bookOf(e.sutta_ref)};
+    const edge={...e,id:stableIds?JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref]):i,book:bookOf(e.sutta_ref)};
     edges.push(edge);
     for(const id of new Set([e.source_id,e.target_id])) {
       if(!links.has(id)) links.set(id,[]);
@@ -49,7 +49,7 @@ export function scopeGraph(graph,collection){
    if(!links.has(id))links.set(id,[]);
    links.get(id).push(e);
  }
- return {...graph,edges,links,collection,nodes:new Map([...graph.nodes].filter(([id])=>links.has(id)))};
+ return {...graph,edges,links,collection,nodes:new Map([...graph.nodes].filter(([id])=>links.has(id)||graph.memberships.get(id)?.has(collection)))};
 }
 export const isContextual = n => n?.node_tier==='contextual_phrase';
 export function galaxyColor(n,g){
@@ -137,13 +137,31 @@ export function hubLabels(graph) {
   return new Set([...shared,...choose(['Concept','Person'],graph.nodes.size).filter(id=>!shared.includes(id)).slice(0,8-shared.length),...choose(['Vagga'],5)]);
 }
 
+function priorityQueue(){
+ const items=[];let order=0;
+ const before=(a,b)=>a[0]<b[0]||(a[0]===b[0]&&a[2]<b[2]);
+ return {
+   get size(){return items.length;},
+   push(cost,id){
+     const item=[cost,id,order++];let i=items.length;items.push(item);
+     while(i>0){const p=(i-1)>>1;if(!before(item,items[p]))break;items[i]=items[p];i=p;}
+     items[i]=item;
+   },
+   pop(){
+     const head=items[0],tail=items.pop();if(!items.length)return head;
+     let i=0;
+     while(i*2+1<items.length){let c=i*2+1;if(c+1<items.length&&before(items[c+1],items[c]))c++;if(!before(items[c],tail))break;items[i]=items[c];i=c;}
+     items[i]=tail;return head;
+   },
+ };
+}
 export function preferredPath(graph,start,end) {
   if(!graph.nodes.has(start)||!graph.nodes.has(end)) return null;
   // Lexicographic ordering: fewer non-semantic hops, then fewer total hops.
   // A direct semantic route always beats a route through verse/Vagga nodes.
-  const best=new Map([[start,0]]),previous=new Map(),pending=[[0,start]];
-  while(pending.length){
-    pending.sort((a,b)=>b[0]-a[0]);const [cost,id]=pending.pop();
+  const best=new Map([[start,0]]),previous=new Map(),pending=priorityQueue();pending.push(0,start);
+  while(pending.size){
+    const [cost,id]=pending.pop();
     if(best.get(id)!==cost) continue;
     if(id===end){
       const nodes=[id],edges=[];
@@ -156,7 +174,7 @@ export function preferredPath(graph,start,end) {
       const next=e.source_id===id?e.target_id:e.source_id;
       const score=cost+1+(isSemantic(e,graph)?0:graph.nodes.size+1);
       if(score<(best.get(next)??Infinity)){
-        best.set(next,score);previous.set(next,[id,e.id]);pending.push([score,next]);
+        best.set(next,score);previous.set(next,[id,e.id]);pending.push(score,next);
       }
     }
   }

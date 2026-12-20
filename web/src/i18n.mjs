@@ -1,5 +1,10 @@
 /** UI text only. Do not pass source excerpts or editorial metadata to t(). */
 const copy={
+ openPassageRef:['{ref} පාඨය විවෘත කරන්න','Open passage {ref}'],
+ loadingCollection:['තෝරාගත් ග්‍රන්ථයේ අමතර දත්ත පූරණය වෙමින් පවතී…','Loading the selected collection…'],
+ collectionLoadError:['තෝරාගත් ග්‍රන්ථය පූරණය කළ නොහැකි විය.','Could not load the selected collection.'],
+ renderLimit:['සිතියමේ කොටසක් පමණක් පෙන්වයි. සෙවීමෙන් හෝ ග්‍රන්ථයක් තෝරා වැඩි විස්තර බලන්න.','The scene shows a subset. Search or select a collection to explore the rest.'],
+ loadPassages:['{book} පාඨ පෙන්වන්න','Load {book} passages'],
  siteTitle:['ත්‍රිපිටක ධර්ම සිතියම','Tipiṭaka Cosmos'],
  siteKicker:['ඛුද්දක නිකාය · ධර්ම සම්බන්ධතා','Khuddaka Nikāya · Knowledge graph'],
  siteDescription:['ධම්මපදය, උදානය සහ ඉතිවුත්තකය අතර පොදු ධර්ම කරුණු සොයන්න.','Explore the Dhammapada, Udāna and Itivuttaka through shared concepts.'],

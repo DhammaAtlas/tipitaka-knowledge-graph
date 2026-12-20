@@ -33,21 +33,24 @@ export function EditorialNote({edge,language='sinhala'}){
   </div>;
 }
 
-export function ReceiptBody({edge,anchor,language='sinhala'}){
+export function ReceiptBody({edge,anchor,language='sinhala',loader}){
   const [remote,setRemote]=useState(null),[attempt,retry]=useState(0);
   const ref=edge?.sutta_ref;
-  const links=receiptLinks(ref,anchor);
-  const local=!HOSTED&&edge?.evidence_quote_pali&&edge?.evidence_quote_sinhala
+  const sourceAnchor=remote?.ref===ref&&remote?.attempt===attempt?remote.anchor??anchor:anchor;
+  const links=receiptLinks(ref,sourceAnchor);
+  const local=!loader&&!HOSTED&&edge?.evidence_quote_pali&&edge?.evidence_quote_sinhala
     ?{pali:edge.evidence_quote_pali,sinhala:edge.evidence_quote_sinhala}:null;
   useEffect(()=>{
-    if(!HOSTED||!links)return;
+    if(!ref||(!loader&&(!HOSTED||!links)))return;
     let active=true;
-    loadInlineReceipt({sutta_ref:ref,bjt_anchor:anchor})
-      .then(pair=>{if(active)setRemote({ref,anchor,attempt,pair});})
-      .catch(()=>{if(active)setRemote({ref,anchor,attempt,failed:true});});
+    const prepare=loader?loader.loadReceipt(ref,anchor):Promise.resolve({anchor});
+    prepare.then(async source=>{
+      const pair=source.pali&&source.sinhala?{pali:source.pali,sinhala:source.sinhala}:await loadInlineReceipt({sutta_ref:ref,bjt_anchor:source.anchor});
+      if(active)setRemote({ref,expected:anchor,attempt,pair,anchor:source.anchor});
+    }).catch(()=>{if(active)setRemote({ref,expected:anchor,attempt,failed:true});});
     return()=>{active=false;};
-  },[ref,anchor,attempt]);
-  const current=remote?.ref===ref&&remote?.anchor===anchor&&remote?.attempt===attempt?remote:null;
+  },[ref,anchor,attempt,loader]);
+  const current=remote?.ref===ref&&remote?.expected===anchor&&remote?.attempt===attempt?remote:null;
   const pair=local??current?.pair;
   const order=readingOrder(language);
   if(!edge)return null;
@@ -60,9 +63,9 @@ export function ReceiptBody({edge,anchor,language='sinhala'}){
     </div>:current?.failed?<div className="reader-source-state" role="status">
       <p>{t(language,'sourceError')}</p>
       <button type="button" onClick={()=>retry(attempt+1)}>{t(language,'sourceRetry')}</button>
-    </div>:links?<p className="reader-source-state" role="status">{t(language,'sourceLoading')}</p>:
+    </div>:(links||loader)?<p className="reader-source-state" role="status">{t(language,'sourceLoading')}</p>:
       <p className="reader-source-state" role="status">{t(language,'readingMissing')}</p>}
-    <SourceLinks {...{anchor,language,ordered:order}} passageRef={ref}/>
+    <SourceLinks anchor={sourceAnchor} language={language} ordered={order} passageRef={ref}/>
   </div>;
 }
 

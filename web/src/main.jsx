@@ -2,9 +2,9 @@ import CrossTextComparison from './cross-text.jsx';
 import {parseUrlState,serializeUrlState} from './url-state.mjs';
 import {JOURNEYS,resolveJourney} from './journeys.mjs';
 import McpDialog from './mcp-dialog.jsx';
-import React,{useState,useEffect,useMemo,useRef} from 'react';
+import React,{useState,useEffect,useMemo,useRef,useCallback} from 'react';
 import {createRoot} from 'react-dom/client';
-import {key,label,verifiedGraph,preferredPath,viewGraph,scopeGraph,BOOKS,isContextual,constellation} from './logic.mjs';
+import {key,label,preferredPath,viewGraph,scopeGraph,BOOKS,isContextual,constellation} from './logic.mjs';
 import '@fontsource/noto-sans-sinhala/sinhala-400.css';
 import './style.css';
 import Cosmos,{sacredColor} from './sacred-scene.jsx';
@@ -13,7 +13,8 @@ import {ReceiptBody,EditorialNote,ReadingTimeline} from './reading.jsx';
 import ConnectedConcepts from './connections.jsx';
 import {expandCanonicalFocus} from './connection-model.mjs';
 
-const HOSTED=import.meta.env.VITE_HOSTED_RECEIPTS==='1';
+import {bookForReference,booksInScope,createGraphLoader} from './graph-loader.mjs';
+import {renderBudget} from './render-budget.mjs';
 
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LANG={si:'sinhala',pi:'pali',en:'en'}, LANG_CODE={sinhala:'si',pali:'pi',en:'en'};
@@ -22,6 +23,21 @@ function App() {
  const [mode,setMode]=useState(initial.mode),[collection,setCollection]=useState(initial.collection);
  const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,retry]=useState(0),[language,lang]=useState(LANG[initial.language]??'sinhala'),[query,search]=useState(''),[selected,select]=useState(initial.node?{kind:'node',id:initial.node}:null),[receipt,receiptId]=useState(''),[receiptOverride,setReceiptOverride]=useState(null),[a,setA]=useState(initial.from),[b,setB]=useState(initial.to),[computed,setComputed]=useState(null);
  const [journeyId,chooseJourney]=useState(initial.journey??''),[shareStatus,setShareStatus]=useState('');
+ const loader=useMemo(()=>createGraphLoader(),[attempt]);
+ const [loadingParts,setLoadingParts]=useState(0),[partError,setPartError]=useState(null);
+ const requestEpoch=useRef(0);
+ const fetchPart=useCallback(async(selection,byCollection=true)=>{
+   setLoadingParts(n=>n+1);
+   setPartError(null);
+   try{
+     const graph=await(byCollection?loader.loadShard(selection):loader.loadScope(selection));
+     // Include all shards that finished concurrently, not a stale request snapshot.
+     const latest=loader.snapshot()??graph;
+     setData(latest);return latest;
+   }catch{
+     setPartError({selection,byCollection});return null;
+   }finally{setLoadingParts(n=>Math.max(0,n-1));}
+ },[loader]);
  const [journeyStep,setJourneyStep]=useState(-1);
  const [showAllLabels,setShowAllLabels]=useState(false);
  const [inspecting,setInspecting]=useState(Boolean(initial.node||initial.journey||initial.from&&initial.to));
@@ -42,8 +58,11 @@ function App() {
  const searchInput=useRef(null), drawer=useRef(null), initialApplied=useRef(false), shareInput=useRef(null);
  const clearSelection=()=>{select(null);receiptId('');setReceiptOverride(null);setJourneyStep(-1);};
  const pick=(kind,id)=>{
+   requestEpoch.current++;
    chooseJourney('');setJourneyStep(-1);
    if(kind==='node'){
+     const structuralBook=bookForReference(id);
+     if(collection==='all'&&structuralBook&&!visible?.nodes.has(id))setCollection(structuralBook);
      setComputed(null);setA('');setB('');
      if(data&&!visible?.nodes.has(id))setMode(isContextual(data.nodes.get(id))&&viewGraph(scoped,'concept',true).nodes.has(id)?'contextual':'full');
    }
@@ -57,7 +76,7 @@ function App() {
      if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();setInspecting(true);requestAnimationFrame(()=>searchInput.current?.focus());}
      if(e.key==='Escape'){
        if(e.target===searchInput.current&&searchInput.current.value){search('');return;}
-       closeInspector();clearSelection();chooseJourney('');setComputed(null);setA('');setB('');
+       requestEpoch.current++;closeInspector();clearSelection();chooseJourney('');setComputed(null);setA('');setB('');
      }
    };
    window.addEventListener('keydown',listener);
@@ -74,24 +93,34 @@ function App() {
    catch{setShareStatus('Copy this link');requestAnimationFrame(()=>{shareInput.current?.focus();shareInput.current?.select();});}
  };
  useEffect(()=>{
-  let active=true;const c=new AbortController();
-  setError('');
-  fetch(new URL('graph/verified_graph.json',document.baseURI),{signal:c.signal})
-   .then(r=>{if(!r.ok)throw Error('The verified graph is unavailable. If running locally, generate it using the repository README, then retry.');return r.json();})
-   .then(raw=>verifiedGraph(raw,{linked:HOSTED})).then(x=>{if(active)setData(x);}).catch(e=>{if(active)setError(e.message);});
-  return()=>{active=false;c.abort();};
- },[attempt]);
+   let active=true;
+   setError('');
+   loader.loadCore().then(graph=>{if(active)setData(graph);}).catch(error=>{if(active)setError(error.message);});
+   return()=>{active=false;};
+ },[loader]);
+ useEffect(()=>{
+   if(!data||mode!=='full'||booksInScope(collection).every(book=>data.loadedBooks.has(book)))return;
+   fetchPart(collection,false);
+ },[Boolean(data),mode,collection,fetchPart]);
  const scoped=useMemo(()=>data?scopeGraph(data,collection):null,[data,collection]);
  const baseVisible=useMemo(()=>scoped?constellation(scoped,mode):null,[scoped,mode]);
  const nodes=useMemo(()=>scoped?[...scoped.nodes.values()]:[],[scoped]);
  const options=useMemo(()=>nodes.filter(n=>n.type==='Concept').sort((a,b)=>label(a,language).localeCompare(label(b,language))),[nodes,language]);
  const matches=useMemo(()=>{
-   const q=key(query);if(!q)return [];
+   const q=key(query).replace(/^(dhp|ud|iti)\s+(?=\d)/,'$1');if(!q)return [];
    return nodes.map(n=>{
      const labels=[n.id,n.name_en,n.name_pali,n.name_sinhala,...(Array.isArray(n.aliases)?n.aliases:[])].map(key);
      return {n,rank:labels.includes(q)?0:labels.some(x=>x.startsWith(q))?1:labels.some(x=>x.includes(q))?2:3};
    }).filter(x=>x.rank<3).sort((a,b)=>a.rank-b.rank||Number(isContextual(a.n))-Number(isContextual(b.n))||a.n.id.localeCompare(b.n.id)).map(x=>x.n);
  },[query,nodes]);
+ const queryRef=key(query).replace(/^(dhp|ud|iti)\s+(?=\d)/,'$1');
+ const requestedBook=bookForReference(queryRef);
+ const openReference=requestedBook&&(collection==='all'||collection===requestedBook)&&!scoped?.nodes.has(queryRef)?async()=>{
+   const generation=++requestEpoch.current;
+   const graph=await fetchPart(requestedBook);
+   if(generation!==requestEpoch.current||!graph?.nodes.has(queryRef))return;
+   setCollection(requestedBook);setMode('full');select({kind:'node',id:queryRef});receiptId('');setReceiptOverride(null);showReceipt();
+ }:null;
  const node=selected?.kind==='node'&&scoped?.nodes.get(selected.id);
  const edge=selected?.kind==='edge'&&scoped?.edges.find(e=>e.id===selected.id);
  const citations=node?[...new Map((scoped.links.get(node.id)||[]).map(e=>[e.sutta_ref,e])).values()].sort((a,b)=>a.sutta_ref.localeCompare(b.sutta_ref,'en',{numeric:true})):edge?[edge]:[];
@@ -105,7 +134,9 @@ function App() {
  };
  const path=computed?.path;
  const visible=useMemo(()=>{
-   if(mode!=='canonical'||!baseVisible||!scoped)return baseVisible;
+   if(!baseVisible||!scoped)return baseVisible;
+   if(mode==='full')return renderBudget(baseVisible,{keep:[...(path?.nodes??[]),...(selected?.kind==='node'?[selected.id]:[])],keepEdges:[...(path?.edges??[]),...(selected?.kind==='edge'?[selected.id]:[])]});
+   if(mode!=='canonical')return baseVisible;
    const focusIds=path?.nodes?[...path.nodes]:[];
    if(selected?.kind==='node')focusIds.push(selected.id);
    if(selected?.kind==='edge'&&edge)focusIds.push(edge.source_id,edge.target_id);
@@ -115,6 +146,7 @@ function App() {
    return expandCanonicalFocus(baseVisible,scoped,{showAll:showAllLabels,focusIds});
  },[mode,baseVisible,scoped,selected,edge,path,journeyId,journey,showAllLabels]);
  const selectMode=next=>{
+   requestEpoch.current++;
    if(path&&(next!=='full'&&!path.semanticOnly || next==='canonical'&&path.nodes.some(id=>isContextual(scoped.nodes.get(id))))){setComputed(null);setA('');setB('');}
    setMode(next);
  };
@@ -125,17 +157,46 @@ function App() {
    }
    setComputed({path:result});
  };
- const showPath=()=>{chooseJourney('');setJourneyStep(-1);activateRoute(preferredPath(scoped,a,b));openInspector();requestAnimationFrame(()=>pathFocus.current?.scrollIntoView({behavior:reduceMotion()?'instant':'smooth',block:'nearest'}));};
+ const routeFor=async(from,to,scope,graph)=>{
+   const request=++requestEpoch.current;
+   const current=scopeGraph(graph,scope);
+   const semantic=preferredPath(current,from,to);
+   if(semantic?.semanticOnly||booksInScope(scope).every(book=>graph.loadedBooks.has(book))){
+     activateRoute(semantic);return;
+   }
+   setMode('full');
+   const filled=await fetchPart(scope,false);
+   if(filled&&request===requestEpoch.current)activateRoute(preferredPath(scopeGraph(filled,scope),from,to));
+ };
+ const showPath=()=>{
+   chooseJourney('');setJourneyStep(-1);openInspector();
+   routeFor(a,b,collection,data);
+   requestAnimationFrame(()=>pathFocus.current?.scrollIntoView({behavior:reduceMotion()?'instant':'smooth',block:'nearest'}));
+ };
  useEffect(()=>{
    if(!scoped||initialApplied.current)return;
    initialApplied.current=true;
-   if(initial.node&&!scoped.nodes.has(initial.node))select(null);
-   else if(initial.node&&!visible.nodes.has(initial.node))setMode(isContextual(scoped.nodes.get(initial.node))&&viewGraph(scoped,'concept',true).nodes.has(initial.node)?'contextual':'full');
-   if(initial.from&&initial.to&&scoped.nodes.get(initial.from)?.type==='Concept'&&scoped.nodes.get(initial.to)?.type==='Concept')activateRoute(preferredPath(scoped,initial.from,initial.to));
+   if(initial.node){
+     const refBook=bookForReference(initial.node);
+     const alignReference=Boolean(refBook&&(initial.collection==='all'||initial.collection===refBook));
+     const findInitial=graph=>{
+       if(!graph?.nodes.has(initial.node)){select(null);return;}
+       const chosen=graph.nodes.get(initial.node);
+       if(alignReference){
+         setCollection(refBook);setMode('full');
+       }else if(!visible.nodes.has(initial.node)&&isContextual(chosen))setMode('contextual');
+     };
+     if(alignReference&&!scoped.nodes.has(initial.node)){
+       setCollection(refBook);setMode('full');
+     }else findInitial(scoped);
+   }
+   if(initial.from&&initial.to&&scoped.nodes.get(initial.from)?.type==='Concept'&&scoped.nodes.get(initial.to)?.type==='Concept')
+     routeFor(initial.from,initial.to,initial.collection,data);
    else {if(!scoped.nodes.has(initial.from))setA('');if(!scoped.nodes.has(initial.to))setB('');}
  },[scoped]);
  const openJourneyStep=(step,index,scroll=true)=>{
    if(!step.available||!step.edge)return;
+   requestEpoch.current++;
    const e=step.edge;
    if(collection!=='all'&&collection!==e.book)setCollection('all');
    if(mode==='canonical'&&[e.source_id,e.target_id].some(id=>isContextual(data.nodes.get(id))))setMode('contextual');
@@ -150,16 +211,17 @@ function App() {
    if(first>=0)openJourneyStep(chosen.steps[first],first);
  };
  useEffect(()=>{
-   if(!journey||!initial.journey||journeyId!==initial.journey||initial.node||(initial.from&&initial.to))return;
+   if(!journey||journeyStep>=0||!initial.journey||journeyId!==initial.journey||initial.node||(initial.from&&initial.to))return;
    const first=journey.steps.findIndex(step=>step.available);
    if(first>=0)openJourneyStep(journey.steps[first],first,false);
  },[data]);
- const refs=new Set(scoped?.edges.map(e=>e.sutta_ref)??[]);
  const summary=Object.keys(BOOKS).filter(book=>collection==='all'||book===collection).map(book=>{
-   const records=[...refs].filter(ref=>ref.startsWith(book));
-   return {book,count:new Set(records.map(ref=>ref.split('#')[0])).size,rows:records.length,on:collection==='all'||collection===book};
+   const counts=data?.collectionCounts?.[book];
+   return {book,count:book==='dhp'?counts?.receipts??null:counts?.suttas??null,rows:counts?.receipts??null};
  });
- const setScope=value=>{setCollection(value);clearSelection();setComputed(null);setA('');setB('');};
+ const setScope=value=>{requestEpoch.current++;setCollection(value);clearSelection();setComputed(null);setA('');setB('');};
+ const totalEdges=collection==='all'?data?.corpusCounts?.edges:data?.collectionCounts?.[collection]?.edges;
+ const unloadedFocusBooks=node?[...data.entityAttestations.get(node.id)?.keys()??[]].filter(book=>!data.loadedBooks.has(book)&&(collection==='all'||collection===book)):[];
  const entities=nodes.filter(n=>(n.type==='Concept'||n.type==='Person')&&!isContextual(n)).length;
  const phraseCount=nodes.filter(isContextual).length;
  const displayJourney=journey?localizedJourney(journey,language):null;
@@ -194,11 +256,13 @@ function App() {
    </div>
   </header>
   {data&&<>
+   {(loadingParts>0||partError)&&<div className="scene-state glass" role={partError?'alert':'status'} style={{zIndex:4}}>{partError?<><p>{l('collectionLoadError')}</p><button type="button" onClick={()=>fetchPart(partError.selection,partError.byCollection)}>{l('retry')}</button></>:l('loadingCollection')}</div>}
    <section className="legend glass" aria-label={l('worldStats')}>
     <div className="legend-keys">{legend.map(([clr,name])=><span key={name}><i style={{background:clr}}/>{l(name)}</span>)}</div>
     <details className="inventory"><summary>{l('visibleCounts',{nodes:visible.nodes.size,links:visible.edges.length})}</summary>
-     <div className="stats" aria-label={l('worldStats')}>{summary.map(({book,count,rows})=><span key={book}>{collectionLabel(book,language)} · {l(book==='dhp'?'verse':'sutta')} <strong>{count}</strong>{book!=='dhp'&&<> · {l('segments')} <strong>{rows}</strong></>}</span>)}<span>{l('verifiedLinks',{count:scoped.edges.length})}</span><span>{l('canonical')} <strong>{entities}</strong></span><span>{l('contextual')} <strong>{phraseCount}</strong></span></div>
+     <div className="stats" aria-label={l('worldStats')}>{summary.map(({book,count,rows})=><span key={book}>{collectionLabel(book,language)} · {l(book==='dhp'?'verse':'sutta')} <strong>{count??'—'}</strong>{book!=='dhp'&&<> · {l('segments')} <strong>{rows??'—'}</strong></>}</span>)}<span>{l('verifiedLinks',{count:totalEdges??scoped.edges.length})}</span><span>{l('canonical')} <strong>{entities}</strong></span><span>{l('contextual')} <strong>{phraseCount}</strong></span></div>
     </details>
+    {visible.renderLimited&&<p className="subtle">{l('renderLimit')}</p>}
    </section>
    <nav className="journey-bar glass" aria-label={l('journeys')}>
     <span>{l('journeys')}</span>
@@ -211,8 +275,8 @@ function App() {
    <div className="inspector-scroll" ref={inspectorScroll}>
     <section className="inspector-search">
      <h3>{l('searchHeading')} <kbd>/</kbd></h3>
-     <label className="sr-only" htmlFor="node-search">{l('searchLabel')}</label><input id="node-search" ref={searchInput} type="search" value={query} onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&matches.length){e.preventDefault();pick('node',matches[0].id);}}} placeholder={l('searchPlaceholder')}/>
-     {query.trim()&&<><p role="status" className="subtle">{l('searchResults')} · {matches.length}{matches.length>30?' · '+l('moreSearchResults',{count:30}):''}</p><ul className="results">{matches.slice(0,30).map(n=><li key={n.id}><button type="button" onClick={()=>pick('node',n.id)}><i style={{background:sacredColor(n,data)}}/>{label(n,language)} <span className="subtle">{l(isContextual(n)?'contextualBadge':'node'+n.type)}</span></button></li>)}</ul></>}
+     <label className="sr-only" htmlFor="node-search">{l('searchLabel')}</label><input id="node-search" ref={searchInput} type="search" value={query} onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&(matches.length||openReference)){e.preventDefault();if(openReference)openReference();else pick('node',matches[0].id);}}} placeholder={l('searchPlaceholder')}/>
+     {query.trim()&&<>{openReference&&<button type="button" onClick={openReference}>{l('openPassageRef',{ref:queryRef})}</button>}<p role="status" className="subtle">{l('searchResults')} · {matches.length}{matches.length>30?' · '+l('moreSearchResults',{count:30}):''}</p><ul className="results">{matches.slice(0,30).map(n=><li key={n.id}><button type="button" onClick={()=>pick('node',n.id)}><i style={{background:sacredColor(n,data)}}/>{label(n,language)} <span className="subtle">{l(isContextual(n)?'contextualBadge':'node'+n.type)}</span></button></li>)}</ul></>}
      {language==='pali'&&<p className="subtle">{l('paliLabelsNote')}</p>}
     </section>
     <section ref={drawer} aria-live="polite" className="receipt receipt-drawer" tabIndex={0} aria-label={l('citationReceipt')}>
@@ -222,15 +286,16 @@ function App() {
      {!shown?<p className="subtle">{l(selected?'noReceipt':'selectReceipt')}</p>:<>
       {citations.length>1&&<label>{l('verifiedSource')}<select value={shown.sutta_ref} onChange={e=>{setReceiptOverride(null);receiptId(e.target.value);}}>{receiptOverride&&!citations.some(e=>e.sutta_ref===shown.sutta_ref)&&<option value={shown.sutta_ref}>{shown.sutta_ref} · {l('sourceCrossText')}</option>}{citations.map(x=><option value={x.sutta_ref} key={x.sutta_ref}>{x.sutta_ref}</option>)}</select></label>}
       <span className="tag">{collectionLabel(shown.book,language)} · {shown.sutta_ref} · {l('verified')}</span>
-      <EditorialNote edge={shown} language={language}/><ReceiptBody edge={shown} anchor={data.anchors.get(shown.sutta_ref)} language={language}/>
+      <EditorialNote edge={shown} language={language}/><ReceiptBody edge={shown} anchor={data.anchors.get(shown.sutta_ref)} language={language} loader={loader}/>
      </>}
+     {unloadedFocusBooks.length>0&&<div className="reader-originals">{unloadedFocusBooks.map(book=><button type="button" key={book} onClick={()=>fetchPart(book)}>{l('loadPassages',{book:collectionLabel(book,language)})}</button>)}</div>}
     </section>
     {displayJourney&&<section className="journey-panel">
      <ReadingTimeline title={displayJourney.title} description={displayJourney.description} steps={journeySteps} activeIndex={journeyStep} onStep={index=>openJourneyStep(journey.steps[index],index,false)} language={language}/>
      <div className="journey-actions">{journey.steps.some((step,i)=>i>journeyStep&&step.available)&&<button type="button" onClick={()=>{const next=journey.steps.findIndex((step,i)=>i>journeyStep&&step.available);openJourneyStep(journey.steps[next],next,false);}}>{l('nextStep')}</button>}<button type="button" onClick={()=>{chooseJourney('');clearSelection();}}>{l('closeJourney')}</button></div>
     </section>}
     {node&&<ConnectedConcepts graph={scoped} focus={node.id} language={language} openConnection={followConnection}/>}
-    {node&&(data.memberships.get(node.id)?.size??0)>=2&&<section className="comparison-panel"><CrossTextComparison key={node.id} focus={node} data={data} language={language} onSelectReceipt={(ref,e)=>{receiptId(ref);setReceiptOverride(e&&e.sutta_ref===ref?e:null);showReceipt();}}/></section>}
+    {node&&(data.memberships.get(node.id)?.size??0)>=2&&<section className="comparison-panel"><CrossTextComparison key={node.id} focus={node} data={data} language={language} onRequestBook={fetchPart} onSelectReceipt={(ref,e)=>{receiptId(ref);setReceiptOverride(e&&e.sutta_ref===ref?e:null);showReceipt();}}/></section>}
 
     <section ref={pathFocus}>
      <h3>{l('suttaPathHeading')}</h3><p className="subtle">{l('suttaPathDescription')}</p>

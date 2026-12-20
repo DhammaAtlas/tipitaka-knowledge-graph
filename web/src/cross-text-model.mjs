@@ -37,10 +37,12 @@ export function compareAcrossTexts(graph, focus) {
     book.items.sort((a,b)=>Number(isSemanticComparison(b.edge))-Number(isSemanticComparison(a.edge))||
       Number(Boolean(b.edge.editorial_conditions?.length))-Number(Boolean(a.edge.editorial_conditions?.length))||
       a.ref.localeCompare(b.ref,'en',{numeric:true})||a.edge.relation_type.localeCompare(b.edge.relation_type));
-    book.receiptCount=new Set(book.items.map(item=>item.ref)).size;
+    const loadedCount=new Set(book.items.map(item=>item.ref)).size;
+    book.receiptCount=Math.max(loadedCount,graph.entityAttestations?.get(id)?.get(book.id)??0);
+    book.needsLoad=book.receiptCount>loadedCount&&Boolean(graph.loadedBooks&&!graph.loadedBooks.has(book.id));
     book.semanticCount=book.items.filter(item=>isSemanticComparison(item.edge)).length;
     delete book.known;
   }
-  const bookCount=sections.filter(b=>b.items.length).length;
+  const bookCount=sections.filter(b=>b.receiptCount>0).length;
   return bookCount>=2?{id,node,bookCount,sections}:null;
 }

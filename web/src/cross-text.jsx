@@ -8,16 +8,16 @@ import './cross-text.css';
 const pageSize=4;
 const lookup=(data,id)=>data.nodes instanceof Map?data.nodes.get(id):data.nodes.find(n=>n.id===id);
 
-export default function CrossTextComparison({focus,data,language='sinhala',onSelectReceipt}){
+export default function CrossTextComparison({focus,data,language='sinhala',onSelectReceipt,onRequestBook}){
   const comparison=useMemo(()=>compareAcrossTexts(data,focus),[data,focus]);
-  return comparison?<ComparisonTabs key={comparison.id} {...{comparison,data,language,onSelectReceipt}}/>:null;
+  return comparison?<ComparisonTabs key={comparison.id} {...{comparison,data,language,onSelectReceipt,onRequestBook}}/>:null;
 }
 
-function ComparisonTabs({comparison,data,language,onSelectReceipt}){
+function ComparisonTabs({comparison,data,language,onSelectReceipt,onRequestBook}){
   const base=useId(), tabs=useRef([]);
   const tx=(key,vars)=>t(language,key,vars);
   const bookList=comparison.sections;
-  const [active,change]=useState(()=>Math.max(0,bookList.findIndex(b=>b.items.length)));
+  const [active,change]=useState(()=>Math.max(0,bookList.findIndex(b=>b.receiptCount)));
   const [shown,setShown]=useState({});
   const b=bookList[active];
   const visible=shown[b.id]??pageSize;
@@ -51,8 +51,9 @@ function ComparisonTabs({comparison,data,language,onSelectReceipt}){
     </div>
     {bookList.map((book,i)=><div key={book.id} className="cross-text-panel" role="tabpanel"
       id={base+'-panel-'+book.id} aria-labelledby={base+'-tab-'+book.id} tabIndex={0} hidden={i!==active}>
+      {i===active&&book.needsLoad&&onRequestBook&&<button className="cross-text-more" type="button" onClick={()=>onRequestBook(book.id)}>{tx('loadPassages',{book:collectionLabel(book.id,language)})}</button>}
       {i===active&&(!book.items.length?
-      <p className="cross-text-note">{tx('compareNoMatch')}</p>:
+      book.receiptCount>0?<p className="cross-text-count">{tx('compareCitedCounts',{receipts:book.receiptCount,semantic:book.semanticCount})}</p>:<p className="cross-text-note">{tx('compareNoMatch')}</p>:
       <>
         <p className="cross-text-count">{tx('compareCitedCounts',{receipts:book.receiptCount,semantic:book.semanticCount})}</p>
         <ol className="cross-text-list">

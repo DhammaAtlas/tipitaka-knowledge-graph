@@ -38,8 +38,12 @@ jobs:
       - name: Test and build the web app
         run: |
           npm --prefix web ci
-          npm --prefix web test
           npm --prefix web run build
+          npm --prefix web test
+      - name: Verify sharded web assets and public worker
+        run: |
+          node --test tests/web-shards.test.mjs
+          node mcp/build-worker.mjs web/dist out/worker.mjs graph/verified_graph.json
       - name: Upload quote-free eval summary
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

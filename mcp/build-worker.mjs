@@ -4,35 +4,15 @@ import {resolve,dirname,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {build} from 'esbuild';
+import {shardGraph} from '../scripts/shard-web-graph.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url));
 const staticDir=resolve(process.argv[2] ?? resolve(here,'../web/dist'));
 const output=resolve(process.argv[3] ?? resolve(here,'../deployment/server/index.js'));
 const localGraph=resolve(process.argv[4] ?? resolve(here,'../graph/verified_graph.json'));
 const ordinary=JSON.parse(await readFile(localGraph,'utf8'));
-if (!Array.isArray(ordinary.nodes) || !Array.isArray(ordinary.edges) ||
-    !ordinary.anchors || !ordinary.record_metadata || !ordinary.collections) {
-  throw Error('Generate the verified multi-text graph before packaging.');
-}
-const used=['source_id','target_id','relation_type','sutta_ref','status','editorial_scope','editorial_conditions'];
-const publicGraph={
-  nodes:ordinary.nodes.map(({id,type,name_pali,name_sinhala,name_en,description,node_tier})=>({id,type,name_pali,name_sinhala,name_en,description,node_tier})),
-  edges:ordinary.edges.map(edge=>{
-    if (edge.status!=='verified' || !ordinary.anchors[edge.sutta_ref] ||
-        typeof edge.evidence_quote_pali!=='string' || !edge.evidence_quote_pali.trim() ||
-        typeof edge.evidence_quote_sinhala!=='string' || !edge.evidence_quote_sinhala.trim())
-      throw Error('Expected only verified local edges with bilingual receipts.');
-    return Object.fromEntries(used.map(k=>[k,edge[k]]));
-  }),
-  anchors:ordinary.anchors,
-  record_metadata:Object.fromEntries(Object.entries(ordinary.record_metadata).map(([ref,m])=>{
-    const {collection,kind,sutta_id,bjt_anchor,source_commit,anchor_origin}=m;
-    return [ref,{collection,kind,sutta_id,bjt_anchor,source_commit,anchor_origin}];
-  })),
-  collections:ordinary.collections,
-};
+const {old:publicGraph,core,shards}=shardGraph(ordinary);
 const graphJson=JSON.stringify(publicGraph);
-if (/evidence_quote_(?:pali|sinhala)/.test(graphJson)) throw Error('Public graph contains verbatim quote fields.');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'};
 const packed={};
 const add=(route,contentType,bytes)=>{packed[route]={type:contentType,gz:gzipSync(bytes,{level:9}).toString('base64')};};
@@ -45,7 +25,17 @@ for (const base of ['assets','licenses']) {
     add('/'+base+'/'+e.name,type,await readFile(resolve(staticDir,base,e.name)));
   }
 }
-add('/graph/verified_graph.json','application/json; charset=utf-8',Buffer.from(graphJson,'utf8'));
+const jsonType='application/json; charset=utf-8';
+async function verifiedAsset(route,data){
+  const bytes=Buffer.from(JSON.stringify(data),'utf8');
+  const built=await readFile(resolve(staticDir,'.'+route));
+  if(!built.equals(bytes))throw Error('Public asset differs from verified source: '+route);
+  add(route,jsonType,bytes);
+}
+await verifiedAsset('/data/core_graph.json',core);
+for(const [book,shard] of shards)await verifiedAsset('/data/collections/'+book+'.json',shard);
+// Retain the original full-graph URL for existing integrations, not for the viewer.
+add('/graph/verified_graph.json',jsonType,Buffer.from(graphJson,'utf8'));
 
 const entry=`
 import { createRemoteMcpHandler } from './remote.mjs';
@@ -67,7 +57,14 @@ export default { async fetch(request) {
   if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{allow:'GET, HEAD'}});
   const headers={'content-type':asset.type,'x-content-type-options':'nosniff','referrer-policy':'no-referrer',
      'cache-control':route.startsWith('/assets/')?'public, max-age=31536000, immutable':'public, max-age=0, must-revalidate'};
-  return new Response(request.method==='HEAD'?null:content(asset),{headers});
+  headers.vary='Accept-Encoding';
+  const gzip=(request.headers.get('accept-encoding')??'').split(',').some(value=>{
+    const [coding,...parameters]=value.trim().toLowerCase().split(';');
+    return coding.trim()==='gzip'&&!parameters.some(p=>/^\\s*q\\s*=\\s*0(?:\\.0*)?\\s*$/.test(p));
+  });
+  if(gzip)headers['content-encoding']='gzip';
+  const response=request.method==='HEAD'?null:gzip?bytes(asset):content(asset);
+  return new Response(response,{headers,...(gzip?{encodeBody:'manual'}:{})});
 }};
 `;
 await mkdir(dirname(output),{recursive:true});

@@ -7,7 +7,10 @@
     "test": "node --test",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare:data": "node ../scripts/shard-web-graph.mjs",
+    "predev": "npm run prepare:data",
+    "prebuild": "npm run prepare:data"
   },
   "keywords": [],
   "author": "",
