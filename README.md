@@ -8,6 +8,10 @@ A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, all five chapters
 
 The hosted explorer opens in English with a clean canonical constellation and the inspector closed. Filter by topic or collection, and search in English, Sinhala, Sinhala-script Pāli or Romanized Pāli. Toggle contextual phrases when you need them. Search and receipts load only the collection they need; **Show verses in 3D** is limited to the selected concept and collection. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
 
+## Verified release files
+
+[`release-assets/`](release-assets/) mirrors the latest verified public graph and MCP indexes on `main`. This snapshot contains generated assets only, not raw BJT files or verbatim Sinhala receipts. The live site uses an immutable commit on `cosmos-release-assets` so published versions can still be verified and rolled back. Follow the [ingestion queue](docs/INGESTION_QUEUE.json) for the exact deployed asset commit.
+
 ## Released scope: six canonical books (Theragāthā partial)
 
 | Collection | Indexed texts | Exact bilingual receipts | Verified links | Semantic claim receipts |
