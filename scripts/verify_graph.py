@@ -214,6 +214,12 @@ if __name__=='__main__':
         summary_rows_excluded=snp['summary_rows_excluded'],
         documented_crosswalk_rows=snp['documented_crosswalk_rows'],
         rejected_crosswalk_rows=snp['rejected_crosswalk_rows'])
+    cula=index['culavagga']
+    by_book['snp-2'].update(scope='Sn 2 Cūḷavagga only, physical shard of Sutta Nipāta; Sn 3–5 are not indexed.',
+        canonical_book='snp',suttas=len(cula['suttas']),segments=len(cula['segments']),vaggas=len(cula['chapters']),
+        numbered_gatha_rows=cula['gatha_rows'],prose_rows=cula['prose_rows'],range_receipts=cula['range_receipts'],
+        summary_rows_excluded=cula['summary_rows_excluded'],
+        documented_crosswalk_rows=cula['documented_crosswalk_rows'],rejected_crosswalk_rows=cula['rejected_crosswalk_rows'])
     concepts={n['id'] for n in nodes if n['type'] in {'Concept','Person','Place','Event'}}
     memberships={k:set() for k in concepts}
     for e in ok:
@@ -225,6 +231,11 @@ if __name__=='__main__':
     report['three_collection_bridge_count']=len(report['three_collection_bridge_ids'])
     report['all_collection_bridge_ids']=sorted(k for k,m in memberships.items() if m==set(COLLECTIONS))
     report['all_collection_bridge_count']=len(report['all_collection_bridge_ids'])
+    books={k:v.get('canonical_book',k) for k,v in COLLECTIONS.items()}
+    book_memberships={k:{books[x] for x in m} for k,m in memberships.items()}
+    report['canonical_text_count']=len(set(books.values()))
+    report['cross_text_bridge_count']=sum(len(m)>1 for m in book_memberships.values())
+    report['all_canonical_text_bridge_count']=sum(m==set(books.values()) for m in book_memberships.values())
     report['collections']=by_book
     report['matched_target_probe']=common_probe_telemetry(index)
     report['telemetry_notes']={

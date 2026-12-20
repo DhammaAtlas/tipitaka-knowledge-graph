@@ -121,11 +121,13 @@ export function viewGraph(graph,mode,includeContext=false) {
   return {...graph,nodes,edges};
 }
 
+// Multiple source shards of the same canonical text are not multiple attestations.
+export const canonicalAttestationCount=(graph,id)=>new Set([...(graph.memberships.get(id)??[])].map(book=>graph.books?.[book]?.canonical_book??book)).size;
 // Keep attested bridges discoverable even without a canonical semantic edge.
 export function constellation(graph,mode) {
   const visible=viewGraph(graph,mode==='full'?'full':'concept',mode==='contextual');
   if(mode!=='canonical'||graph.collection!=='all')return visible;
-  for(const [id,node] of graph.nodes)if(node.type==='Concept'&&!isContextual(node)&&graph.memberships.get(id)?.size>=3)
+  for(const [id,node] of graph.nodes)if(node.type==='Concept'&&!isContextual(node)&&canonicalAttestationCount(graph,id)>=3)
     visible.nodes.set(id,node);
   return visible;
 }
@@ -140,7 +142,7 @@ export function hubLabels(graph) {
   const choose=(types,n)=>[...graph.nodes.values()].filter(node=>types.includes(node.type)&&!isContextual(node))
     .sort((a,b)=>(degrees.get(b.id)??0)-(degrees.get(a.id)??0)||a.id.localeCompare(b.id))
     .slice(0,n).map(node=>node.id);
-  const shared=choose(['Concept','Person'],graph.nodes.size).filter(id=>graph.memberships.get(id)?.size>=3).slice(0,5);
+  const shared=choose(['Concept','Person'],graph.nodes.size).filter(id=>canonicalAttestationCount(graph,id)>=3).slice(0,5);
   return new Set([...shared,...choose(['Concept','Person'],graph.nodes.size).filter(id=>!shared.includes(id)).slice(0,8-shared.length),...choose(['Vagga'],5)]);
 }
 

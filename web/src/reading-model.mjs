@@ -27,10 +27,12 @@ const conditionsSi=Object.freeze({
   'The person would have to die in that state, as framed in the passage.':'පාඨයේ දක්වන පරිදි, එම පුද්ගලයා මිය යන්නේ එම මානසික තත්ත්වයේ සිටියදීය යන කොන්දේසිය යෙදේ.',
   'Heedfulness is practised repeatedly in wholesome qualities.':'කුසල ධර්මයන්හි අප්‍රමාදය නැවත නැවත පුරුදු කරයි.',
   'This is an instruction on how to see pleasant feeling; it does not deny that it is experienced as pleasant.':'මෙය සැප වේදනාව දැකිය යුතු අයුරු පිළිබඳ උපදෙසකි. එය සැපක් ලෙස දැනෙන බව මෙයින් ප්‍රතික්ෂේප නොකරයි.',
+  'This contrast concerns who one keeps company with in the Maṅgala Sutta.':'මෙම වෙනස මංගල සූත්‍රයේ ඇසුරු කළ යුත්තේ කවුරුන්ද යන්න පිළිබඳවයි.',
   'This characterization applies to the boundless loving-kindness mind cultivated across all directions in this stanza.':'මෙම විස්තරය අදාළ වන්නේ මේ ගාථාවේ සියලු දිශාවන්ට වඩන අප්‍රමාණ මෙත් සිතටයි.',
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+ 'This blessing contrasts the conduct of not keeping company with fools and keeping company with the wise; it does not imply that either label is permanent.':'මේ මංගල කරුණ බාලයන් ඇසුරු නොකිරීමත් පණ්ඩිතයන් ඇසුරු කිරීමත් අතර වෙනස දක්වයි. මේ හැඳින්වීම් ස්ථිර බව ඉන් නොකියවේ.',
  'In this stanza, the boundless mind of loving-kindness is characterized as non-hostile; this describes the cultivated mind, not an identity between concepts.':'මේ ගාථාවෙහි අප්‍රමාණ මෙත් සිත අවෛරී ලෙස විස්තර කරයි. මෙය වැඩූ සිතෙහි ගුණයක් පිළිබඳ විස්තරයකි; ධර්ම සංකල්ප දෙක එකක් යැයි කීමක් නොවේ.',
 });
 export function editorialDisplay(edge,language='sinhala'){

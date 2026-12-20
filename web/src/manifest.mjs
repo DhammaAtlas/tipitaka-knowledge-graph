@@ -1,7 +1,7 @@
 const idPattern=/^[a-z]{2,12}[a-z0-9_-]{0,12}$/;
 const releasePattern=/^[A-Za-z0-9_.-]{1,125}$/;
 const rawSource=/^https:\/\/raw\.githubusercontent\.com\/pathnirvana\/tipitaka\.lk\/[a-f0-9]{40}\/public\/static\/text\/(kn-[a-z0-9-]+|[a-z0-9-]+)\.json$/;
-const readers=new Set(['dhp','ud','iti','snp','nikaya','range']);
+const readers=new Set(['dhp','ud','iti','snp','snp-2','nikaya','range']);
 export const validPackId=x=>typeof x==='string'&&idPattern.test(x);
 export const manifestRelease=x=>{const r=x?.build_id??x?.manifest_version??x?.manifest?.version??x?.manifest?.release??x?.version;return typeof r==='string'&&releasePattern.test(r)?r:null;};
 export class ManifestMismatch extends Error{constructor(){super('The graph data and this release do not match. Reload and try again.');this.name='ManifestMismatch';}}
@@ -12,6 +12,7 @@ function normalizeSource(input,book){
  const pages=s.page_count??input.page_count,reader=s.reader??input.source_reader??s.source_reader;
  if(!match||match[1]!==file||typeof s.sha256!=='string'||!/^[a-f0-9]{64}$/.test(s.sha256)||!Number.isInteger(pages)||pages<1||pages>5000||!readers.has(reader))throw Error('Invalid pinned source for '+book+'.');
  if(reader==='snp'&&(book!=='snp'||file!=='kn-snp'||pages!==33))throw Error('The Sn reader supports only the pinned BJT Uragavagga file.');
+ if(reader==='snp-2'&&(book!=='snp-2'||file!=='kn-snp-2'||pages!==27||input.ref_prefix!=='snp2.'))throw Error('The Cūḷavagga reader supports only the pinned BJT Cūḷavagga file.');
  const max=s.max_bytes??s.max_source_bytes??input.max_source_bytes??32*1024*1024;
  if(!Number.isSafeInteger(max)||max<1||max>64*1024*1024)throw Error('Invalid source size limit.');
  return Object.freeze({url:s.url,hash:s.sha256,pages,reader,file,max});
@@ -26,8 +27,12 @@ export function normalizeManifest(raw){
    const titles=pack.titles??pack.title;
    if(!validPackId(id)||!titles||['si','pi','en'].some(lang=>typeof titles[lang]!=='string'||!titles[lang].trim()||titles[lang].length>160)||typeof pack.color!=='string'||!/^#[0-9a-f]{6}$/i.test(pack.color))throw Error('Invalid collection metadata.');
    const source=normalizeSource(pack,id);
-   return [id,Object.freeze({id,titles,source,filename:source.file,label:titles.en,color:pack.color})];
+   const {ref_prefix,canonical_book}=pack;
+   if((ref_prefix!==undefined&&!/^[a-z]{2,12}[1-9]\d*\.$/.test(ref_prefix))||(canonical_book!==undefined&&!Object.hasOwn(collections,canonical_book)))throw Error('Invalid native route or canonical book.');
+   return [id,Object.freeze({id,titles,source,filename:source.file,label:titles.en,color:pack.color,ref_prefix,canonical_book})];
  });
+ const prefixes=entries.map(([,x])=>x.ref_prefix).filter(Boolean);
+ if(new Set(prefixes).size!==prefixes.length)throw Error('Ambiguous native receipt route.');
  const ids=new Set();for(const j of journeys){
    if(!j||typeof j.id!=='string'||!/^[a-z0-9-]{1,76}$/.test(j.id)||ids.has(j.id)||!Array.isArray(j.steps)||typeof j.title!=='string')throw Error('Invalid guided journey metadata.');
    ids.add(j.id);
@@ -36,6 +41,8 @@ export function normalizeManifest(raw){
 }
 export function inferPack(ref,books){
  if(typeof ref!=='string'||!books||ref.length>150)return null;
+ const route=Object.entries(books).find(([,pack])=>pack.ref_prefix&&ref.startsWith(pack.ref_prefix)&&/^[1-9]\d*(?:#s(?:0[1-9]|[1-9]\d+))?$/.test(ref.slice(pack.ref_prefix.length)));
+ if(route)return route[0];
  const ids=Object.keys(books).sort((a,b)=>b.length-a.length||a.localeCompare(b));
  for(const id of ids){
    if(!validPackId(id)||!ref.startsWith(id))continue;

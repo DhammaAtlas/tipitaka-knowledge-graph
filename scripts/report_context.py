@@ -30,9 +30,11 @@ def build_context(verified, quarantine, nodes, metadata, collections, source_com
         for node in {src, dst} & entities.keys():
             by_entity[node][metadata[ref]['collection']].append(e)
 
+    canonical_books={key:value.get('canonical_book',key) for key,value in collections.items()}
     hubs = {}
     for node, texts in sorted(by_entity.items()):
-        if len(texts) < 2:
+        canonical_texts={canonical_books[t] for t in texts}
+        if len(canonical_texts) < 2:
             continue
         n = entities[node]
         per_book = {}
@@ -46,7 +48,8 @@ def build_context(verified, quarantine, nodes, metadata, collections, source_com
                                   relation_counts=dict(sorted(Counter(e['relation_type'] for e in edges).items())),
                                   sample_receipts=[citation(ref) for ref in example_refs])
         hubs[node] = dict(name_pali=n['name_pali'], name_sinhala=n['name_sinhala'], name_en=n['name_en'],node_tier=n['node_tier'],
-                          appears_in_all_collections=set(texts) == set(collections), by_collection=per_book)
+                          appears_in_all_collections=set(texts) == set(collections),
+                          appears_in_all_canonical_texts=canonical_texts==set(canonical_books.values()), by_collection=per_book)
 
     review_counts = Counter(metadata.get(e['sutta_ref'], {}).get('collection','unmapped') for e in quarantine)
     return dict(

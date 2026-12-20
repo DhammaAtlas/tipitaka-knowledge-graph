@@ -1,12 +1,12 @@
 import React,{useState,useEffect,useRef} from 'react';
-import {label,isSemantic,hubLabels,mainCluster,galaxyForce,isContextual} from './logic.mjs';
+import {label,isSemantic,hubLabels,mainCluster,galaxyForce,isContextual,canonicalAttestationCount} from './logic.mjs';
 import {t,relationLabel} from './i18n.mjs';
 import {sceneFocus} from './scene-focus.mjs';
 import {layoutLabels} from './label-layout.mjs';
 import './scene-labels.css';
 
 const GOLD='#E5B567',TEAL='#5EEAD4',AMBER='#F59E0B',LAVENDER='#A78BFA';
-const bridge=(n,data)=>n.type==='Concept'&&!isContextual(n)&&data.memberships.get(n.id)?.size>=3;
+const bridge=(n,data)=>n.type==='Concept'&&!isContextual(n)&&canonicalAttestationCount(data,n.id)>=3;
 export const sacredColor=(n,data)=>{
  if(bridge(n,data))return GOLD;
  if(['Collection','Vagga','Sutta'].includes(n.type))return AMBER;

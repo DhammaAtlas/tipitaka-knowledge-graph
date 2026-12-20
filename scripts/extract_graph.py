@@ -74,7 +74,7 @@ def node(id,type,pali,si,en,description):
     return obj
 
 def mention_sides(adapter,row,key):
-    if adapter=='snp':
+    if adapter in {'snp','snp-2'}:
         return sides(row,key,LEX) if key in SNP_TERMS else (False,False)
     if adapter=='dhp':
         return (True,True) if contextual_epithet(row,key) else sides(row,key,LEX) if key in LEX else (False,False)
@@ -95,8 +95,8 @@ def edge(row,s,t,r):
     return dict(source_id=s,target_id=t,relation_type=r,sutta_ref=row['id'],evidence_quote_pali=row['pali'],evidence_quote_sinhala=row['sinhala'],status='needs_review')
 
 SNP_TERMS={k:LEX[k] for k in UD_MENTIONS}
-TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS,'snp':SNP_TERMS}
-PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{}}
+TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS,'snp':SNP_TERMS,'snp-2':SNP_TERMS}
+PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{},'snp-2':{}}
 # Promotions change metadata only; existing corpus labels and rules remain authoritative.
 for _promoted_id,_expected_pali in CANONICAL_PROMOTIONS.items():
     _phrase_forms=[pa for labels in PHRASE_LABELS.values() for key,(_,pa) in labels.items() if key==_promoted_id]
@@ -110,8 +110,9 @@ for _raw_rule in (GRAPH/'suttanipata_semantic_rules.tsv').read_text(encoding='ut
     if _rule in SEMANTIC_SNP or _source==_target or not _scope or len(_digest)!=64:
         raise ValueError(f'Invalid Sutta Nipāta semantic rule: {_rule}')
     SEMANTIC_SNP[_rule]=(_scope,_digest)
-FINGERPRINT_RULES={'dhp':V3,'ud':SEMANTIC_UD,'iti':SEMANTIC_ITI,'snp':SEMANTIC_SNP}
-SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස')}
+FINGERPRINT_RULES={'dhp':V3,'ud':SEMANTIC_UD,'iti':SEMANTIC_ITI,'snp':SEMANTIC_SNP,'snp-2':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp2.')}}
+FINGERPRINT_RULES['snp']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp1.')}
+SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-2':('සුත්තනිපාත','සූත්‍රනිපාත කොටස')}
 
 def extract_nodes(index):
     nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
@@ -133,11 +134,11 @@ def extract_nodes(index):
             nodes.append(node(c['id'],'Vagga',c['pali'],c['sinhala'],title,desc))
         for discourse in section.get('suttas',()):
             ref=discourse['id']
-            title=f'{pack.label} {ref[len(pack.id):]}'
+            title=discourse.get('english') or f'{pack.label} {ref if pack.ref_prefix else ref[len(pack.id):]}'
             nodes.append(node(ref,'Sutta',discourse['pali'],discourse['sinhala'],title,f'Canonical {pack.label} discourse'))
         for row in pack.rows(index):
             ref=row['id']
-            ref_number=ref[len(pack.id):]
+            ref_number=ref if pack.ref_prefix else ref[len(pack.id):]
             if pack.record_kind=='verse':
                 nodes.append(node(ref,'Verse',f'ධම්මපද {ref_number}',f'ධම්මපද ගාථා {ref_number}',
                                   f'{pack.label} {ref_number}',f'Canonical {pack.label} verse'))
@@ -145,7 +146,8 @@ def extract_nodes(index):
                 pali,si=SEGMENT_TEXT[pack.adapter]
                 title=f"{pack.label} {ref_number.replace('#s',' / segment ')}"
                 nodes.append(node(ref,'Segment',f'{pali} පාඨභාගො',si,title,
-                                  'One verbatim aligned BJT source row; not a whole discourse'))
+                                  ('One exact aligned BJT passage; multiple source rows may share one translation'
+                                   if pack.ref_prefix else 'One verbatim aligned BJT source row; not a whole discourse')))
     return nodes
 
 def extract(index):

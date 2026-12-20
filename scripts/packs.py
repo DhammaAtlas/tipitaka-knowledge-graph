@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / 'packs'
 ENTITY_TYPES = {'Concept', 'Person', 'Place', 'Event'}
-ADAPTERS = {'dhp': ('verses','verse'), 'ud': ('segments','segment'), 'iti': ('segments','segment'), 'snp': ('segments','segment')}
+ADAPTERS = {'dhp': ('verses','verse'), 'ud': ('segments','segment'), 'iti': ('segments','segment'), 'snp': ('segments','segment'), 'snp-2': ('segments','segment')}
 
 def read_manifest(path):
     return json.loads(path.read_text(encoding='utf-8'))
@@ -34,6 +34,8 @@ class Pack:
     page_count: int
     source_reader: str
     max_source_bytes: int
+    ref_prefix: str | None = None
+    canonical_book: str | None = None
 
     def section(self,index):
         return index if self.index_key is None else index[self.index_key]
@@ -59,7 +61,9 @@ def load_packs(directory=DIRECTORY):
             or title['en']!=item['label'] or not re.fullmatch(r'#[a-fA-F0-9]{6}',item.get('color',''))
             or type(item.get('page_count')) is not int or item['page_count']<1
             or type(item.get('max_source_bytes')) is not int or item['max_source_bytes']<1
-            or not re.fullmatch(r'[a-z][a-z0-9_-]*',item.get('source_reader',''))):
+            or not re.fullmatch(r'[a-z][a-z0-9_-]*',item.get('source_reader',''))
+            or ('ref_prefix' in item and not re.fullmatch(r'[a-z]{2,12}[1-9][0-9]*\.',item['ref_prefix']))
+            or ('canonical_book' in item and not re.fullmatch(r'[a-z]{2,12}',item['canonical_book']))):
             raise ValueError(f'Invalid public source description: {path.name}')
         item['source']=read_source(item['source'],f'public/static/text/{item["filename"]}.json')
         packs.append(Pack(**item))
@@ -75,7 +79,11 @@ if not re.fullmatch('[a-f0-9]{40}',PIN):
     raise ValueError('Invalid upstream source pin')
 INPUTS={f'{p.filename}.json':p.source for p in PACKS}
 INPUTS['anchors.tsv']=read_source(SOURCE['anchors'],'dev/cst-map/anchors.tsv')
-COLLECTIONS={p.id:dict(label=p.label,filename=p.filename) for p in PACKS}
+COLLECTIONS={p.id:dict(label=p.label,filename=p.filename, **({'ref_prefix':p.ref_prefix} if p.ref_prefix else {}),
+                       **({'canonical_book':p.canonical_book} if p.canonical_book else {})) for p in PACKS}
+if (len({p.ref_prefix for p in PACKS if p.ref_prefix})!=sum(p.ref_prefix is not None for p in PACKS)
+    or any(p.canonical_book not in COLLECTIONS for p in PACKS if p.canonical_book)):
+    raise ValueError('Duplicate receipt route or missing canonical book')
 
 def conditions_config():
     seen={}

@@ -1,3 +1,4 @@
+import {buildCulaLocatorMap} from './cula-source.mjs';
 import {buildSnpLocatorMap} from './snp-source.mjs';
 import {inferPack,nativeAnchor} from './manifest.mjs';
 import {indexedSourceCache} from './source-cache.mjs';
@@ -118,6 +119,7 @@ function parseLocator(locator){
   }
   if(meta.reader==='snp'&&(book!=='snp'||meta.file!=='kn-snp'||!/^snp1\.(?:[1-9]|1[012])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)))
     throw Error('Invalid Uragavagga citation.');
+  if(meta.reader==='snp-2'&&!/^snp2\.(?:[1-9]|1[0-4])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref))throw Error('Invalid Cūḷavagga citation.');
   return {...loc,n,book,books,meta,sutta_ref:locator.sutta_ref,bjt_anchor:locator.bjt_anchor,record:locator.record};
 }
 export function resolveRangeReceipt(source,locator){
@@ -181,8 +183,17 @@ export function createInlineReceiptLoader({
   }
   return async function loadInlineReceipt(locator) {
     const target=parseLocator(locator),meta=target.meta,key=[meta.hash,meta.reader,meta.file].join(':');
-    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):meta.reader==='snp'?buildSnpLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
+    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):meta.reader==='snp'?buildSnpLocatorMap(book):meta.reader==='snp-2'?buildCulaLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
     const {book,map}=await pending.get(key);
+    if(meta.reader==='snp-2'){
+      const pair=map.get(target.sutta_ref), actual=target.record?.source_entries;
+      const same=(a,b)=>['pali','sinhala'].every(l=>Array.isArray(a?.[l])&&a[l].length===b[l].length&&
+        a[l].every((coord,i)=>coord?.page_idx===b[l][i].page_idx&&coord?.entry_idx===b[l][i].entry_idx));
+      if(!pair||pair.bjt_anchor!==target.bjt_anchor||pair.bjt_anchor_end!==target.record?.bjt_anchor_end||
+        (pair.source_entries?!same(actual,pair.source_entries):actual!==undefined))
+        throw Error('The source row does not match this Cūḷavagga passage.');
+      const {source_entries,...result}=pair;return Object.freeze(result);
+    }
     if(target.record?.source_entries||['range','nikaya'].includes(meta.reader)){
       const firstPali=target.record?.source_entries?.pali?.[0];
       const paliAnchor=firstPali?meta.file+'/'+firstPali.page_idx+'-'+firstPali.entry_idx:target.bjt_anchor;

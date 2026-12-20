@@ -28,12 +28,12 @@ export function makeManifest(graph,{allowFixtures=false}={}){
       if(!allowFixtures||err?.code!=='ENOENT')throw err;
       return [id,{...graph.collections[id],id,title:{si:id,pi:id,en:id},color:'#aaaaaa'}];
     }
-    const {title,color,source,page_count,max_source_bytes,source_reader,filename,record_kind}=pack;
+    const {title,color,source,page_count,max_source_bytes,source_reader,filename,record_kind,ref_prefix,canonical_book}=pack;
     if(pack.id!==id||typeof title?.si!=='string'||typeof title.pi!=='string'||typeof title.en!=='string'||
         !/^#[a-f0-9]{6}$/i.test(color)||!/^public\/static\/text\/[a-z0-9-]+\.json$/.test(source?.path)||
         !/^[a-f0-9]{64}$/.test(source.sha256)||!Number.isSafeInteger(page_count)||page_count<1||!Number.isSafeInteger(max_source_bytes))
       throw Error('Invalid collection metadata for '+id);
-    return [id,{id,title,filename,color,record_kind,
+    return [id,{id,title,filename,color,record_kind,...(ref_prefix?{ref_prefix}:{}),...(canonical_book?{canonical_book}:{}),
       source:{url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+pin+'/'+source.path,
         sha256:source.sha256,page_count,reader:source_reader,max_bytes:max_source_bytes}}];
   });

@@ -8,7 +8,10 @@ export function lookupCollection(raw,ref,metadata={}){
   const candidates=Object.keys(raw.collections??legacyCollections)
     .filter(id=>/^[a-z][a-z0-9_-]*$/.test(id)&&ref.startsWith(id)&&/[1-9]/.test(ref[id.length]??''))
     .sort((a,b)=>b.length-a.length);
-  const collection=candidates[0];
+  const routed=Object.entries(raw.collections??{}).find(([,pack])=>typeof pack?.ref_prefix==='string'&&
+    /^[a-z]{2,12}[1-9][0-9]*\.$/.test(pack.ref_prefix)&&ref.startsWith(pack.ref_prefix)&&
+    /^[1-9][0-9]*(?:#s[0-9]+)?$/.test(ref.slice(pack.ref_prefix.length)));
+  const collection=routed?.[0]??candidates[0];
   if (!collection || (metadata.collection&&metadata.collection!==collection)) return null;
   const filename=raw.collections?.[collection]?.filename??legacyCollections[collection];
   if(!filename||!/^[a-z][a-z0-9-]*$/.test(filename))return null;
@@ -39,7 +42,12 @@ export function indexGraph(raw,{sourceFree=false}={}){
     const pack=typeof ref==='string'&&refPattern.test(ref)&&lookupCollection(raw,ref,metadata);
     const book=typeof anchor==='string'&&anchor.match(anchorPattern)?.[1];
     if(!pack||!pack.allowed.has(book)||!nodes.has(e.source_id)||!nodes.has(e.target_id)||(!sourceFree&&(!e.evidence_quote_pali?.trim()||!e.evidence_quote_sinhala?.trim()))) throw Error('A verified edge has invalid receipt data or anchor.');
-    const receipt={ref,collection:pack.collection,sutta_id:metadata.sutta_id??ref.split('#')[0],kind:metadata.kind??(ref.includes('#s')?'segment':'verse'),...(!sourceFree?{pali:e.evidence_quote_pali,sinhala:e.evidence_quote_sinhala}:{}),source_pali:origin+anchor+'/pali',source_sinhala:origin+anchor+'/sinh',...receiptRange(metadata,pack.allowed)};
+    const range=receiptRange(metadata,pack.allowed);
+    const laneAnchor=lang=>{
+      const first=range.source_entries?.[lang]?.[0];
+      return first?book+'/'+first.page_idx+'-'+first.entry_idx:anchor;
+    };
+    const receipt={ref,collection:pack.collection,sutta_id:metadata.sutta_id??ref.split('#')[0],kind:metadata.kind??(ref.includes('#s')?'segment':'verse'),...(!sourceFree?{pali:e.evidence_quote_pali,sinhala:e.evidence_quote_sinhala}:{}),source_pali:origin+laneAnchor('pali')+'/pali',source_sinhala:origin+laneAnchor('sinhala')+'/sinh',...range};
     if(receipts.has(ref)&&JSON.stringify(receipts.get(ref))!==JSON.stringify(receipt)) throw Error('Conflicting exact receipts for '+ref);
     receipts.set(ref,receipt);
     for(const id of new Set([e.source_id,e.target_id])){

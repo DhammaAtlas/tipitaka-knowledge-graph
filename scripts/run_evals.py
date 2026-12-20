@@ -13,6 +13,7 @@ import sys
 from urllib.parse import urlsplit
 
 from ingest_bjt import build_corpus, receipt_index, record_metadata
+from source_ranges import OPTIONAL_FIELDS, source_anchors
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = {'search_concepts', 'get_verse_receipt', 'find_sutta_path', 'compare_concept_across_texts'}
@@ -63,8 +64,11 @@ class GroundingOracle:
         check(result.get('sutta_id', meta['sutta_id']) == meta['sutta_id'], 'Receipt points at the wrong sutta')
         anchor = meta['bjt_anchor']
         check(self.graph['anchors'][ref] == anchor, 'Graph anchor does not match the pinned source')
-        check(result.get('source_pali') == 'https://tipitaka.lk/' + anchor + '/pali', 'Wrong exact Pāli source URL')
-        check(result.get('source_sinhala') == 'https://tipitaka.lk/' + anchor + '/sinh', 'Wrong exact Sinhala source URL')
+        language_anchors=source_anchors(meta)
+        check(result.get('source_pali') == 'https://tipitaka.lk/' + language_anchors['pali'] + '/pali', 'Wrong exact Pāli source URL')
+        check(result.get('source_sinhala') == 'https://tipitaka.lk/' + language_anchors['sinhala'] + '/sinh', 'Wrong exact Sinhala source URL')
+        check(all((k in result)==(k in meta) and result.get(k)==meta.get(k) for k in OPTIONAL_FIELDS),
+              'Missing or altered multirow receipt metadata')
         if self.remote:
             check('pali' not in result and 'sinhala' not in result, 'Remote reply exposed local-only source text')
         elif require_pair or 'pali' in result or 'sinhala' in result:
@@ -170,7 +174,7 @@ def main():
             p.error('--endpoint must be an HTTPS URL without credentials')
     config = ROOT/'evals'/'golden_queries.json'
     cases = load(config)['cases']
-    check(len(cases) == len({c['id'] for c in cases}) == 28, 'Expected exactly 28 uniquely named golden queries')
+    check(len(cases) == len({c['id'] for c in cases}) == 31, 'Expected exactly 31 uniquely named golden queries')
     graph = args.graph.resolve()
     oracle = GroundingOracle(load(graph), bool(args.endpoint))
     argv = ['node', str(ROOT/'mcp'/'eval-client.mjs'), str(config), str(graph)]

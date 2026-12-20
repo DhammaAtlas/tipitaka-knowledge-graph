@@ -46,6 +46,6 @@ export function compareAcrossTexts(graph, focus) {
     book.semanticCount=book.items.filter(item=>isSemanticComparison(item.edge)).length;
     delete book.known;
   }
-  const bookCount=sections.filter(b=>b.receiptCount>0).length;
+  const bookCount=new Set(sections.filter(b=>b.receiptCount>0).map(b=>configured?.[b.id]?.canonical_book??b.id)).size;
   return bookCount>=2?{id,node,bookCount,sections}:null;
 }

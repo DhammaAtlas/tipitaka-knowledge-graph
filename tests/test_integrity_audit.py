@@ -25,7 +25,7 @@ class IntegrityAuditTest(TestCase):
         self.assertEqual(audit['catalog_entities_checked'],157)
         self.assertEqual(audit['catalog_entities_with_complete_labels'],157)
         self.assertEqual(audit['public_source_link_pairs_checked'],audit['valid_public_source_link_pairs'])
-        self.assertEqual(audit['receipt_anchors_checked'],2118)
+        self.assertEqual(audit['receipt_anchors_checked'],2323)
 
     def test_missing_labels_orphans_and_duplicates_fail(self):
         broken=deepcopy(self.graph)
