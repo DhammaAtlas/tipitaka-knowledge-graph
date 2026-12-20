@@ -1,5 +1,44 @@
 /** UI text only. Do not pass source excerpts or editorial metadata to t(). */
 const copy={
+ mcpLaunch:['AI සම්බන්ධ කරන්න (MCP)','Connect AI (MCP)'],
+ collectionCount:['ග්‍රන්ථ {count}','{count} collections'],
+ commandSearch:['ත්‍රිපිටකය සොයන්න','Search the Tipiṭaka'],
+ commandTitle:['ත්‍රිපිටක සෙවුම','Search the Tipiṭaka'],
+ commandClose:['සෙවුම් කවුළුව වසන්න','Close search'],
+ commandPlaceholder:['ධර්ම කරුණක්, සූත්‍රයක් හෝ පාඨයක් සොයන්න','Search concepts, suttas, verses…'],
+ commandConcepts:['ධර්ම කරුණු','Concepts'],
+ commandSuttas:['සූත්‍ර','Suttas'],
+ commandVerses:['ගාථා හා පාඨ','Verses & passages'],
+ commandGuides:['මඟපෙන්වූ කියවීම්','Guided readings'],
+ commandHint:['ධර්ම කරුණක් හෝ ධම්මපද 33 වැනි හැඳුනුමක් ඇතුළත් කරන්න.','Try a concept or a reference like Dhp 33.'],
+ commandNoResults:['ප්‍රතිඵල හමු නොවීය.','No matching results.'],
+ commandMissing:['{ref} පාඨය සුචියේ හමු නොවීය.','No indexed passage for {ref}.'],
+ topicFilters:['මාතෘකා පෙරහන්','Topic filters'],
+ topicAll:['සියල්ල','All'],
+ topicDependent:['පටිච්චසමුප්පාදය','Dependent Origination'],
+ topicMind:['සිත හා භාවනාව','Mind & Meditation'],
+ topicEthics:['සීලය හා කර්මය','Ethics & Kamma'],
+ topicLiberation:['විමුක්තිය','Liberation'],
+ showContextual:['සන්දර්භගත යෙදුම් පෙන්වන්න','Show contextual phrases'],
+ pathChooseCollection:['පාඨ ඔස්සේ මඟ සෙවීමට එක් ග්‍රන්ථයක් තෝරන්න.','Choose one collection to look for a path through passages.'],
+ nodeDetails:['කරුණේ විස්තර','Node details'],
+ inspectorReceipts:['මූලාශ්‍ර පාඨ','Receipts'],
+ inspectorConnections:['සබඳතා','Connections'],
+ inspectorPath:['සූත්‍ර මඟ','Sutta Path'],
+ receiptPage:['පාඨ {total} න් {current}','Receipt {current} of {total}'],
+ receiptList:['තහවුරු කළ පාඨ','Verified passages'],
+ previousReceipt:['පෙර පාඨය','Previous receipt'],
+ nextReceipt:['ඊළඟ පාඨය','Next receipt'],
+ verseLens:['පාඨ ත්‍රිමාණව පෙන්වන්න','Show verses in 3D'],
+ hideVerseLens:['ත්‍රිමාණ පාඨ සඟවන්න','Hide 3D verses'],
+ verseLensDescription:['මෙම ධර්ම කරුණට සම්බන්ධ තහවුරු කළ පාඨ පෙන්වන්න.','Show verified passages linked to this concept.'],
+ verseLensCollection:['පාඨ ග්‍රන්ථය','Verse collection'],
+ verseLensUnavailable:['මෙම තේරීම සඳහා පාඨ ග්‍රන්ථයක් නොමැත.','No verse collection is available for this selection.'],
+ verseLensLoading:['පාඨ පූරණය වෙමින් පවතී…','Loading passages…'],
+ sourceVersion:['මූලාශ්‍ර සංස්කරණය','Source version'],
+ activeLanguage:['භාෂාව','Language'],
+ exploration:['ගවේෂණය','Explore'],
+ selectCollection:['ග්‍රන්ථයක් තෝරන්න','Choose a collection'],
  crossTextBridge:['ග්‍රන්ථ කිහිපයකට පොදුයි','Cross-text bridge'],
  dataMismatch:['සිතියම යාවත්කාලීන වී ඇත. පිටුව යළි පූරණය කරන්න.','The graph has been updated. Reload the page to get a matching build.'],
  reloadData:['පිටුව යළි පූරණය කරන්න','Reload page'],
@@ -146,10 +185,20 @@ const collections={
 };
 export const chromeLanguage=lang=>lang==='en'||lang==='english'?'en':'si';
 const at=(options,lang)=>options?.[chromeLanguage(lang)==='en'?1:0];
+const paliChrome={
+ siteTitle:'තිපිටක ධම්මචිත්තං', mcpLaunch:'AI (MCP)', collectionCount:'ගන්ථා {count}',
+ commandSearch:'තිපිටකං විචිනථ', commandTitle:'තිපිටකවිචයො',
+ commandPlaceholder:'ධම්මං, සුත්තං වා ගාථං විචිනථ…',
+ commandConcepts:'ධම්මා',commandSuttas:'සුත්තානි',commandVerses:'ගාථායො',commandGuides:'අනුපුබ්බපාඨා',
+ topicAll:'සබ්බං',topicDependent:'පටිච්චසමුප්පාදො',topicMind:'චිත්තං භාවනා ච',
+ topicEthics:'සීලං කම්මඤ්ච',topicLiberation:'විමුත්ති',
+ inspector:'විත්ථාරො',nodeDetails:'විත්ථාරො',connectedConcepts:'සම්බන්ධා ධම්මා',
+ citationReceipt:'මූලපාඨො',receiptList:'මූලපාඨා',inspectorPath:'සුත්තමග්ගො',suttaPathHeading:'සුත්තමග්ගො',
+};
 export function t(lang,key,vars={}){
  const countCopy=key==='verifiedLinks'?['තහවුරු කළ සබඳතා {count}','{count} verified links']:
   key==='searchResults'?['සෙවුම් ප්‍රතිඵල {count}','{count} search results']:null;
- const value=(countCopy&&Object.hasOwn(vars,'count')?at(countCopy,lang):at(Object.hasOwn(copy,key)?copy[key]:null,lang))??key;
+ const value=((lang==='pali'||lang==='pi')&&Object.hasOwn(paliChrome,key)?paliChrome[key]:null)??(countCopy&&Object.hasOwn(vars,'count')?at(countCopy,lang):at(Object.hasOwn(copy,key)?copy[key]:null,lang))??key;
  return value.replace(/\{(\w+)\}/g,(token,name)=>Object.hasOwn(vars,name)?String(vars[name]):token);
 }
 // Concise Pāli interface glosses (Sinhala script), not verbatim source quotes.

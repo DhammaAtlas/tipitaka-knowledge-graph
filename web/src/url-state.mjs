@@ -2,7 +2,7 @@ import {validPackId} from './manifest.mjs';
 import {JOURNEYS} from './journeys.mjs';
 
 export const DEFAULT_URL_STATE=Object.freeze({
- node:'',from:'',to:'',mode:'canonical',collection:'all',language:'si',journey:'',
+ node:'',from:'',to:'',mode:'canonical',collection:'all',language:'en',journey:'',
 });
 const allowed={
  mode:new Set(['canonical','contextual','full']),
@@ -31,13 +31,13 @@ function normalize(state,{manifest=null,defer=false}={}){
 export function parseUrlState(search='',options){
  const query=search instanceof URLSearchParams?search:new URLSearchParams(typeof search==='string'&&search.length<=4096?search:'');
  const fields=Object.keys(DEFAULT_URL_STATE);
- return normalize(Object.fromEntries(fields.map(field=>[field,query.get(field)??(field==='language'?query.get('lang'):null)])),options);
+ return normalize(Object.fromEntries(fields.map(field=>[field,field==='language'?(allowed.language.has(query.get('lang')?.toLowerCase())?query.get('lang'):query.get('language')):query.get(field)])),options);
 }
 /** Canonical query string without its leading '?' (omits default fields). */
 export function serializeUrlState(state={},options){
  const query=new URLSearchParams();
  for(const [name,value] of Object.entries(normalize(state??{},options))){
-   if(value!==DEFAULT_URL_STATE[name])query.set(name,value);
+   if(value!==DEFAULT_URL_STATE[name]||(name==='language'&&options?.includeLanguage))query.set(name==='language'?'lang':name,value);
  }
  return query.toString();
 }

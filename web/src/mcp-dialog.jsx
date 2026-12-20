@@ -24,7 +24,7 @@ export default function McpDialog({language='sinhala'}={}){
   }
  }
  return <>
-  <button type="button" ref={launch} className="mcp-launch" onClick={open}>{tx('mcpTitle')}</button>
+  <button type="button" ref={launch} className="mcp-launch" onClick={open} aria-label={tx('mcpTitle')} title={tx('mcpTitle')}><span className="mcp-label-wide">{tx('mcpLaunch')}</span><span className="mcp-label-compact" aria-hidden="true">MCP</span></button>
   <dialog className="mcp-dialog" ref={dialog} aria-labelledby={titleId} aria-describedby={helpId} onClose={closed}>
    <div className="mcp-dialog-inner">
     <div className="mcp-heading"><div><div className="eyebrow">{tx('mcpKicker')}</div><h2 id={titleId}>{tx('mcpTitle')}</h2></div>

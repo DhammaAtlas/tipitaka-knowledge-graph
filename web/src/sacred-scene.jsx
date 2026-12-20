@@ -1,18 +1,17 @@
 import React,{useState,useEffect,useRef} from 'react';
-import {label,isSemantic,hubLabels,mainCluster,BOOKS,galaxyForce,galaxyColor,isContextual} from './logic.mjs';
+import {label,isSemantic,hubLabels,mainCluster,galaxyForce,isContextual} from './logic.mjs';
 import {t,relationLabel} from './i18n.mjs';
 import {sceneFocus} from './scene-focus.mjs';
 import {layoutLabels} from './label-layout.mjs';
 import './scene-labels.css';
 
-const GOLD='#E5B567',TEAL='#5EEAD4',PARCHMENT='#F4F1EA';
+const GOLD='#E5B567',TEAL='#5EEAD4',AMBER='#F59E0B',LAVENDER='#A78BFA';
 const bridge=(n,data)=>n.type==='Concept'&&!isContextual(n)&&data.memberships.get(n.id)?.size>=3;
 export const sacredColor=(n,data)=>{
  if(bridge(n,data))return GOLD;
- if(n.type==='Vagga')return '#F59E0B';
- if(isContextual(n))return '#AD9BBF';
- if(n.type==='Concept'||n.type==='Person')return TEAL;
- return galaxyColor(n,data);
+ if(['Collection','Vagga','Sutta'].includes(n.type))return AMBER;
+ if(isContextual(n))return LAVENDER;
+ return TEAL;
 };
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const during=ms=>reduceMotion()?0:ms;
@@ -108,20 +107,16 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
       const target=controls.target,offset=g.camera().position.clone().sub(target),old=offset.length();
       if(old){offset.setLength(Math.min(4600,Math.max(35,old*(delta<0?.74:1.35))));g.cameraPosition(target.clone().add(offset),target,during(240));mark();}
     };
-    g.graphData({nodes,links})
+    g.graphData({nodes,links}).showNavInfo(false)
       .nodeLabel(n=>{
         const lang=live.current.language,card=document.createElement('div');card.className='sacred-tooltip';
-        for(const [code,key] of [['si','sinhala'],['pi-Sinh','pali'],['en','en']]){
-          const row=document.createElement('div');row.className='tooltip-row';const badge=document.createElement('small');
-          badge.textContent=t(lang,{sinhala:'languageSinhala',pali:'languagePali',en:'languageEnglish'}[key]);
-          const word=document.createElement('strong');word.lang=code;word.textContent=n['name_'+key]?.trim()||'—';row.append(badge,word);card.append(row);
-        }
+        const word=document.createElement('strong');word.lang=lang==='pali'?'pi-Sinh':lang==='sinhala'?'si':'en';word.textContent=label(n,lang);card.append(word);
         const count=document.createElement('footer');count.textContent=t(lang,'verifiedLinks',{count:data.links.get(n.id)?.length??0});card.append(count);return card;
       })
       .linkLabel(e=>safe(relationLabel(e.relation_type,live.current.language)+' · '+e.sutta_ref))
       .nodeThreeObject(n=>{
         const group=new THREE.Group(),r=radius(n),focused=focusSet.nodeIds.has(n.id),dim=focusSet.active&&!focused;
-        const ball=new THREE.Mesh(mode==='full'&&!focused&&!bridge(n,data)?distantGeometry:geometry,material(focusSet.selectedNodes.has(n.id)?PARCHMENT:focusSet.routeNodes.has(n.id)&&!bridge(n,data)?GOLD:sacredColor(n,data),dim));
+        const ball=new THREE.Mesh(mode==='full'&&!focused&&!bridge(n,data)?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
         ball.scale.setScalar(r);group.add(ball);let ring,halo;
         if(bridge(n,data)){halo=new THREE.Sprite(haloMat);halo.scale.setScalar(r*4.3);group.add(halo);ring=new THREE.Mesh(ringGeometry,ringMat);ring.scale.setScalar(r*1.21);ring.rotation.set(.38,.45,.18);group.add(ring);ring.visible=halo.visible=!dim;}
         spheres.set(n.id,{ball,ring,halo,node:n});return group;
@@ -136,7 +131,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
     const style=()=>{
       focusSet=sceneFocus(links,live.current);
       cancelAnimationFrame(fade);
-      const start=performance.now(),old=dimOpacity,target=focusSet.active?.18:1;
+      const start=performance.now(),old=dimOpacity,target=focusSet.active?.14:1;
       const animate=now=>{
         const p=Math.min(1,(now-start)/220);
         dimOpacity=old+(target-old)*(1-Math.pow(1-p,3));
@@ -148,10 +143,10 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
       for(const [id,{ball,ring,halo,node}] of spheres){
         const focused=focusSet.nodeIds.has(id),dim=focusSet.active&&!focused;
         ball.geometry=mode==='full'&&!focused&&!bridge(node,data)?distantGeometry:geometry;
-        ball.material=material(focusSet.selectedNodes.has(id)?PARCHMENT:focusSet.routeNodes.has(id)&&!bridge(node,data)?GOLD:sacredColor(node,data),dim);
+        ball.material=material((focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim);
         if(ring){ring.visible=!dim;halo.visible=!dim;}
       }
-      g.linkColor(e=>focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(82,101,129,0.18)':(data.books??BOOKS)[e.book]?.color??'#536886')
+      g.linkColor(e=>focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(94,234,212,0.14)':e.relation_type==='part_of'?AMBER:'rgba(94,234,212,0.42)')
        .linkWidth(e=>focusSet.focusEdges.has(e.id)?1.45:focusSet.active?.07:.17)
        .linkDirectionalArrowLength(e=>isSemantic(e,data)&&(!focusSet.active||focusSet.focusEdges.has(e.id))?2.55:0)
        .linkDirectionalArrowRelPos(.68)
@@ -217,7 +212,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
         candidates.push({id:'edge:'+id,lang,font,...screen,...measure(relationLabel(e.relation_type,language),font),neighbor:true,local:true,radius:0,degree:-1,kind:'edge',emphasis:'edge'});
       }
       const sceneBox=host.current.getBoundingClientRect();
-      const overlays=['.masthead','.legend','.journey-bar','.camera-tools','.all-label-toggle','.reading-dock','.scene-label-hint:not([hidden])',...(inspecting?['.inspector']:[])];
+      const overlays=['.masthead','.explore-tools','.legend','.journey-bar','.camera-tools','.all-label-toggle','.reading-dock','.scene-label-hint:not([hidden])',...(inspecting?['.inspector']:[])];
       const obstacles=overlays.map(sel=>host.current.closest('.sacred')?.querySelector(sel)).filter(Boolean).map(el=>{
         const r=el.getBoundingClientRect();return {left:r.left-sceneBox.left-4,right:r.right-sceneBox.left+4,top:r.top-sceneBox.top-4,bottom:r.bottom-sceneBox.top+4};
       });

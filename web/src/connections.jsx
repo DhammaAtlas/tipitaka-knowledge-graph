@@ -14,11 +14,12 @@ export default function ConnectedConcepts({graph,focus,language='sinhala',openCo
       <p className="subtle">{t(language,'connectedDirection')}</p>
       {groups.map(group=><div className="connected-group" key={group.id}>
         <h4>
-          <span aria-hidden="true">{group.outgoing?'→':'←'}</span>{' '}
-          <span lang={lang}>{relationLabel(group.relation,language)}</span>
+          {!group.outgoing&&<span aria-hidden="true">←</span>}{' '}
+          <span>{relationLabel(group.relation,language)}</span>{' '}
+          {group.outgoing&&<span aria-hidden="true">→</span>}
           <span className="sr-only"> — {t(language,group.outgoing?'connectionOutgoing':'connectionIncoming')}</span>
         </h4>
-        <ul>{group.items.map(item=><li key={item.node.id}>
+        <ul className="connected-chips">{group.items.map(item=><li key={item.node.id}>
           <button className="connected-item" type="button" onClick={()=>openConnection(item.node.id,item.receipts[0])}>
             <strong lang={lang}>{label(item.node,language)}</strong>
             <small><bdi>{item.receipts[0].sutta_ref}</bdi></small>
