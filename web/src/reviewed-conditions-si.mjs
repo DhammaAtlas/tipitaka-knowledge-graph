@@ -112,5 +112,15 @@ export const backfillConditionsSi=Object.freeze({
   "The verse ties nearness to mindfulness and the reduction rather than accumulation of suffering; it does not claim that bare attention alone suffices.": "නිවන ළඟ බව සිහිය හා දුක් රැස් නොකර පහ කිරීම සමඟ දක්වයි. අවධානය පමණක් ප්‍රමාණවත් බව නොකියයි.",
   "Both witnesses support virtue and wisdom. The Pāli names mindfulness alongside wisdom where BJT Sinhala says concentration, so this edge does not equate the two.": "ශීලය හා ප්‍රඥාව දෙබසෙහිම ඇත. පාළියේ සිහිය කියන තැන සිංහලයේ සමාධිය ඇති බැවින් ඒ දෙක එකක් ලෙස නොගනී.",
   "The verse’s image does not promise the erasure of all past results; the poem also recounts encountering the results of past deeds.": "මේ උපමාව සියලු පෙර විපාක මැකෙන බවට පොරොන්දුවක් නොවේ. එම කාව්‍යය පෙර කර්මවිපාක විඳීම ද කියයි.",
-  "The object being guarded is heedfulness, not material treasure; treasure is the comparison.": "රකින දෙය අප්‍රමාදයයි. ධනය මෙහි උපමාවක් පමණි."
+  "The object being guarded is heedfulness, not material treasure; treasure is the comparison.": "රකින දෙය අප්‍රමාදයයි. ධනය මෙහි උපමාවක් පමණි.",
+  "This is an exhortation about the quality of mind, not a description of all minds.": "මෙය සිතෙහි ගුණය පිළිබඳ අනුශාසනයකි. සියලු සිත් ගැන පොදු විස්තරයක් නොවේ.",
+  "Danger and safety are the contrasting assessments in the verse; they do not replace the eightfold path.": "ගාථාව ප්‍රමාදය භය ලෙසත් අප්‍රමාදය ක්ෂේම ලෙසත් දක්වයි. ඒවා අෂ්ටාංගික මාර්ගය වෙනුවට නොයෙදේ.",
+  "BJT Sinhala specifies pleasant feeling as suffering through change; this is a way of seeing it, not an equation of sensory pleasure with pain.": "සිංහල පරිවර්තනය සුඛවේදනාව විපරිණාම දුක් ලෙස දක්වයි. මෙය එය දකින ආකාරයකි. සැප හා වේදනාව එකක් බව නොකියයි.",
+  "The Pāli calls it the path free of proliferation; BJT Sinhala renders it the noble path. Abandoning proliferation is part of the stated context.": "පාළියේ ප්‍රපඤ්ච රහිත මඟ ලෙසත් සිංහලයේ ආර්ය මාර්ගය ලෙසත් දක්වයි. ප්‍රපඤ්චය අත්හැරීම මෙහි පසුබිමයි.",
+  "The first-person account does not say that hearing alone guarantees liberation.": "මේ ස්වයං විස්තරයෙන් ඇසීම පමණක් විමුක්තිය සහතික කරන බව නොකියයි.",
+  "Virtue is one named factor alongside wisdom, calm and clarity; the verse does not present virtue alone as sufficient.": "ශීලය නුවණ, සන්සුන් බව හා පැහැදිලි බව සමඟ දැක්වූ එක් ගුණයකි. ශීලය පමණක් ප්‍රමාණවත් බව ගාථාව නොකියයි.",
+  "The source uses vyāpāda (ill will) here, a specific aversive hindrance rather than every sense of dosa.": "මෙහි මූලාශ්‍රයේ ව්‍යාපාදය යෙදේ. එය ද්වේෂයේ සෑම අර්ථයක්ම නොව විශේෂිත නීවරණයකි.",
+  "This does not deny the death of the final body; birth and death occur as a pair in the verse.": "මෙයින් අවසන් සිරුරේ මරණය ප්‍රතික්ෂේප නොවේ. ජාතිය හා මරණය ගාථාවේ එකට දක්වයි.",
+  "The claim is about teachings being established and standing on the path, not about merely hearing them or already attaining the goal.": "මෙය දහම් පිහිටීම හා මඟෙහි සිටීම ගැනයි. ඇසීම පමණක් හෝ දැනටමත් ඵලයට පැමිණීම ගැන නොවේ.",
+  "The receipt specifies bodily action during his attendance; it does not characterize all action as loving-kindness.": "මෙහි දැක්වෙන්නේ උවටැන් කළ කාලයේ කායකර්මයයි. සියලු කර්ම මෛත්‍රී සහගත බව නොකියයි."
 });

@@ -82,3 +82,23 @@ class TheragathaMiddleTest(unittest.TestCase):
         p=report['collections']['thag-20']
         self.assertEqual(p['semantic']['edges_with_receipts'],10)
         self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+
+    def test_thirty_poems_use_bjt_starts_even_with_sparse_alternate_crosswalk(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        work=build_theragatha_middle(raw,tsv,30)
+        self.assertEqual([s['segment_count'] for s in work['suttas']],[33,37,40])
+        self.assertEqual([r['native_verse_number'] for r in work['segments'] if r['type']=='gatha'],list(range(949,1056)))
+        self.assertEqual([s['bjt_anchor'] for s in work['suttas']],['kn-thag-11/30-2','kn-thag-11/32-7','kn-thag-11/35-5'])
+        self.assertEqual(work['documented_crosswalk_starts'],0)
+        self.assertEqual(work['segments'][-1]['bjt_anchor'],'kn-thag-11/38-2')
+        self.assertTrue(all(s['anchor_origin']=='bjt_heading_fallback' for s in work['suttas']))
+        b=json.loads(raw)
+        b['pages'][35]['sinh']['entries'][5]['text']=b['pages'][35]['sinh']['entries'][5]['text'].replace('1017.','1018.',1)
+        with self.assertRaisesRegex(ValueError,'numbered passage mismatch'):
+            build_theragatha_middle(json.dumps(b).encode(),tsv,30)
+
+    def test_thirty_curated_claims_and_full_inventory(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        p=report['collections']['thag-30']
+        self.assertEqual(p['semantic']['edges_with_receipts'],10)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)

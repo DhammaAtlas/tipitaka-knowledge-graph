@@ -93,6 +93,9 @@
     {"id":"receipt-thag20-705","tool":"get_verse_receipt","args":{"ref":"thag20.1#s01","collection":"thag-20"},"expect":{"kind":"receipt","ref":"thag20.1#s01","anchor":"kn-thag-11/11-2"}},
     {"id":"receipt-thag20-841","tool":"get_verse_receipt","args":{"ref":"thag20.6#s24","collection":"thag-20"},"expect":{"kind":"receipt","ref":"thag20.6#s24","anchor":"kn-thag-11/21-10"}},
     {"id":"path-thag20-contact-feeling","tool":"find_sutta_path","args":{"from_concept":"contact","to_concept":"feeling","directed":true,"collection":"thag-20"},"expect":{"kind":"path","first":["contact","conditions","feeling","thag20.5#s10"],"direction":"forward"}},
+    {"id":"receipt-thag30-opening","tool":"get_verse_receipt","args":{"ref":"thag30.1#s01","collection":"thag-30"},"expect":{"kind":"receipt","ref":"thag30.1#s01","anchor":"kn-thag-11/30-2"}},
+    {"id":"receipt-thag30-ananda-attribution","tool":"get_verse_receipt","args":{"ref":"thag30.3#s40","collection":"thag-30"},"expect":{"kind":"receipt","ref":"thag30.3#s40","anchor":"kn-thag-11/38-2"}},
+    {"id":"path-thag30-magga-nibbana","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thag-30"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thag30.2#s10"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }
