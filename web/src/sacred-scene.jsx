@@ -6,7 +6,7 @@ import {layoutLabels} from './label-layout.mjs';
 import './scene-labels.css';
 
 const GOLD='#E5B567',TEAL='#5EEAD4',PARCHMENT='#F4F1EA';
-const bridge=(n,data)=>n.type==='Concept'&&!isContextual(n)&&data.memberships.get(n.id)?.size===3;
+const bridge=(n,data)=>n.type==='Concept'&&!isContextual(n)&&data.memberships.get(n.id)?.size>=3;
 export const sacredColor=(n,data)=>{
  if(bridge(n,data))return GOLD;
  if(n.type==='Vagga')return '#F59E0B';
@@ -131,7 +131,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
       .onNodeClick(n=>live.current.pick('node',n.id))
       .onLinkClick(e=>live.current.pick('edge',e.id))
       .cooldownTicks(140).onEngineTick(()=>{mark();if(++ticks===22||ticks===64)focus(true);}).onEngineStop(()=>{settled=true;focus(true);mark();});
-    if(data.collection==='all'&&new Set(links.map(e=>e.book)).size>1)g.d3Force('book-galaxies',galaxyForce(data.memberships,mode));
+    if(data.collection==='all'&&new Set(links.map(e=>e.book)).size>1)g.d3Force('book-galaxies',galaxyForce(data.memberships,mode,data.books));
     const idleParticles=new Set(mode==='canonical'?links.filter(e=>isSemantic(e,data)).filter((_,i)=>i%5===0).slice(0,14).map(e=>e.id):[]);
     const style=()=>{
       focusSet=sceneFocus(links,live.current);
@@ -151,7 +151,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
         ball.material=material(focusSet.selectedNodes.has(id)?PARCHMENT:focusSet.routeNodes.has(id)&&!bridge(node,data)?GOLD:sacredColor(node,data),dim);
         if(ring){ring.visible=!dim;halo.visible=!dim;}
       }
-      g.linkColor(e=>focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(82,101,129,0.18)':BOOKS[e.book]?.color??'#536886')
+      g.linkColor(e=>focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(82,101,129,0.18)':(data.books??BOOKS)[e.book]?.color??'#536886')
        .linkWidth(e=>focusSet.focusEdges.has(e.id)?1.45:focusSet.active?.07:.17)
        .linkDirectionalArrowLength(e=>isSemantic(e,data)&&(!focusSet.active||focusSet.focusEdges.has(e.id))?2.55:0)
        .linkDirectionalArrowRelPos(.68)

@@ -128,3 +128,24 @@ The 26 Dhammapada chapters use BJT structure for membership. Dhp 320–333 are a
 The web app self-hosts Noto Sans Sinhala and Cormorant Garamond under the included [font licences](web/public/licenses/).
 
 Source: [Tipitaka.lk / Path Nirvana Foundation, Buddha Jayanthi Tripitaka](https://github.com/pathnirvana/tipitaka.lk/tree/0e53332d94648a5a9a57c2cf54fa3dfd22556486), pinned `public/static/text/kn-dhp.json`, `public/static/text/kn-ud.json`, `public/static/text/kn-iti.json` and `dev/cst-map/anchors.tsv`. The upstream [licence notice](https://github.com/pathnirvana/tipitaka.lk/blob/0e53332d94648a5a9a57c2cf54fa3dfd22556486/LICENSE.md) applies CC BY-ND to the BJT Pāli text, not the Sinhala translation. Raw files and generated quote-bearing files stay local, excluded from Git. Do not deploy or redistribute them without checking permission.
+
+## Publishing the split graph
+
+The viewer reads its versioned collection and journey configuration from the core manifest, not React constants. A matching `build_id` and `schema_version` are required before a shard can merge; a version mismatch offers a reload. Exact upstream BJT source bytes are stored in a bounded browser IndexedDB cache keyed by SHA-256 and rechecked before use. If storage is unavailable, the reader still loads the source normally. Romanized Pāli labels are a search aid, never expanded verification rules. Dependent Origination is discoverable as a guided topic rather than a fabricated entity.
+
+The public Worker handles the UI and request routing, and pins the exact bytes of its graph files by digest. The viewer topology and MCP indexes are uploaded as **quote-free** external assets. The public MCP serves search, comparison and directed paths from `mcp_core_index.json`; receipt lookup and browsing load collection shards on demand. The optional collection scope keeps a browsing query inside that collection. Unscoped browsing can cross books where the graph actually connects them. The old `/graph/verified_graph.json` HTTP route is retired; local stdio still reads its private verified graph.
+
+```sh
+npm --prefix web run build
+TIPITAKA_GRAPH_ASSET_DIR="$PWD/out/graph-assets" \
+  node mcp/build-worker.mjs web/dist out/worker.mjs graph/verified_graph.json --assets-only
+
+# Publish the staged files to an immutable version first. For GitHub, use the
+# full commit SHA of the quote-free asset branch, not a moving branch URL.
+TIPITAKA_GRAPH_ASSET_DIR="$PWD/out/graph-assets" \
+TIPITAKA_GRAPH_ASSET_BASE="https://raw.githubusercontent.com/OWNER/REPO/FULL_COMMIT_SHA/" \
+  node mcp/build-worker.mjs web/dist out/worker.mjs graph/verified_graph.json
+node scripts/check-worker-budget.mjs out/worker.mjs
+```
+
+CI enforces both raw and compressed Worker budgets. Asset bodies do not count toward those bundle budgets. A larger corpus still needs cold-fetch, memory, latency and availability measurements; per-book files can be split further if those measurements require it. Optional receipt-range fields and the 1:N alignment rules are in [the pack guide](packs/README.md). The verification report includes a non-blocking canonical/contextual balance warning.

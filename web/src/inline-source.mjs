@@ -1,3 +1,5 @@
+import {inferPack,nativeAnchor} from './manifest.mjs';
+import {indexedSourceCache} from './source-cache.mjs';
 // Load one exact bilingual receipt from Path Nirvana's pinned, public source.
 // No receipt text is bundled in this module or saved in persistent storage.
 export const BJT_SOURCE_COMMIT = '0e53332d94648a5a9a57c2cf54fa3dfd22556486';
@@ -7,23 +9,23 @@ export const UD_SOURCE_URL='https://raw.githubusercontent.com/pathnirvana/tipita
 export const UD_SOURCE_SHA256='1e08bfc811ad49575241c1b65e3b5a3638b7149f0666281c8c427a22d972edd6';
 export const ITI_SOURCE_URL='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+BJT_SOURCE_COMMIT+'/public/static/text/kn-iti.json';
 export const ITI_SOURCE_SHA256='cc9859a0074f2b6c5ec7e8308eb8e24bdaf269091a8c02eb3876bbbd6448a8b6';
-const BOOKS = {
-  'kn-dhp':{url:BJT_SOURCE_URL,hash:BJT_SOURCE_SHA256,pages:52,max:1_000_000},
-  'kn-ud':{url:UD_SOURCE_URL,hash:UD_SOURCE_SHA256,pages:94,max:1_300_000},
-  'kn-iti':{url:ITI_SOURCE_URL,hash:ITI_SOURCE_SHA256,pages:84,max:1_100_000},
+const LEGACY = {
+  'kn-dhp':{url:BJT_SOURCE_URL,hash:BJT_SOURCE_SHA256,reader:'dhp',file:'kn-dhp',pages:52,max:1_000_000},
+  'kn-ud':{url:UD_SOURCE_URL,hash:UD_SOURCE_SHA256,reader:'ud',file:'kn-ud',pages:94,max:1_300_000},
+  'kn-iti':{url:ITI_SOURCE_URL,hash:ITI_SOURCE_SHA256,reader:'iti',file:'kn-iti',pages:84,max:1_100_000},
 };
 
-function parseLocator(locator) {
+function parseLegacyLocator(locator) {
   const {sutta_ref, bjt_anchor} = locator ?? {};
   const ref = typeof sutta_ref === 'string' && /^dhp([1-9]\d{0,2})$/.exec(sutta_ref);
   const ud = typeof sutta_ref === 'string' && /^ud[1-8]\.(?:[1-9]|10)#s(?:0[1-9]|[1-9]\d{1,2})$/.test(sutta_ref);
   const iti = typeof sutta_ref==='string' && /^iti(?:[1-9]|[1-9][0-9]|10[0-9]|11[0-2])#s(?:0[1-9]|[1-9][0-9]{1,2})$/.test(sutta_ref);
   const anchor = typeof bjt_anchor === 'string' && /^(kn-dhp|kn-ud|kn-iti)\/(0|[1-9]\d?)-(0|[1-9]\d{0,2})$/.exec(bjt_anchor);
-  if (!anchor || +anchor[2]>=BOOKS[anchor[1]].pages ||
+  if (!anchor || +anchor[2]>=LEGACY[anchor[1]].pages ||
       !((ref&&+ref[1]<=423&&anchor[1]==='kn-dhp')||(ud&&anchor[1]==='kn-ud')||(iti&&anchor[1]==='kn-iti'))) {
     throw new Error('Invalid citation receipt locator.');
   }
-  return {sutta_ref, bjt_anchor, file:anchor[1],n:ref?+ref[1]:null,page:+anchor[2],entry:+anchor[3]};
+  return {sutta_ref, bjt_anchor, file:anchor[1],n:ref?+ref[1]:null,page:+anchor[2],entry:+anchor[3],meta:LEGACY[anchor[1]],record:locator.record};
 }
 
 export function buildUdLocatorMap(source){
@@ -98,61 +100,96 @@ function getPair(book, locator) {
 function lowerHex(buffer) {
   return Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
 }
+function parseLocator(locator){
+  if(!locator?.manifest)return parseLegacyLocator(locator);
+  const books=locator.manifest.collections,book=inferPack(locator.sutta_ref,books);
+  const loc=nativeAnchor(locator.bjt_anchor,books,book);
+  if(!loc||(locator.record?.collection&&locator.record.collection!==book))throw Error('Invalid citation receipt locator.');
+  const meta=books[book].source;
+  let n=null;
+  if(meta.reader==='dhp'){
+    const verse=/^dhp([1-9]\d{0,2})$/.exec(locator.sutta_ref);
+    if(!verse||+verse[1]>423)throw Error('Invalid Dhammapada citation.');
+    n=+verse[1];
+  }else if(meta.reader==='ud'&&!/^ud[1-8]\.(?:[1-9]|10)#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)||
+          meta.reader==='iti'&&!/^iti(?:[1-9]|[1-9][0-9]|10[0-9]|11[0-2])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)){
+    throw Error('Invalid collection citation.');
+  }
+  return {...loc,n,book,books,meta,sutta_ref:locator.sutta_ref,bjt_anchor:locator.bjt_anchor,record:locator.record};
+}
+export function resolveRangeReceipt(source,locator){
+  const {record,bjt_anchor,sutta_ref,meta}=locator, entries=record?.source_entries;
+  if(!entries||!['pali','sinhala'].every(lang=>Array.isArray(entries[lang])&&entries[lang].length>0&&entries[lang].length<=512))
+    throw Error('Missing precise bilingual receipt range.');
+  if(record.bjt_anchor&&record.bjt_anchor!==bjt_anchor)throw Error('The receipt range does not start at its verified anchor.');
+  const readRows=(coords,lang)=>{
+    let previous=null;
+    return coords.map(({page_idx:page,entry_idx:entry}={})=>{
+      if(!Number.isSafeInteger(page)||page<0||page>=source.pages.length||!Number.isSafeInteger(entry)||entry<0||
+        (previous&&(page<previous.page||(page===previous.page&&entry<=previous.entry))))throw Error('Invalid or repeated receipt coordinates.');
+      previous={page,entry};
+      const row=source.pages[page]?.[lang]?.entries?.[entry];
+      if(!row||typeof row.text!=='string'||!row.text.trim())throw Error('Receipt range includes an empty or missing source row.');
+      return row.text;
+    }).join('\n');
+  };
+  const coordinateAnchor=({page_idx,entry_idx}={})=>meta.file+'/'+page_idx+'-'+entry_idx;
+  const pali=readRows(entries.pali,'pali'),sinhala=readRows(entries.sinhala,'sinh');
+  const ends=[...entries.pali,...entries.sinhala].sort((a,b)=>a.page_idx-b.page_idx||a.entry_idx-b.entry_idx);
+  if(coordinateAnchor(ends[0])!==bjt_anchor||typeof record.bjt_anchor_end!=='string'||
+    coordinateAnchor(ends.at(-1))!==record.bjt_anchor_end)throw Error('Receipt endpoint disagrees with its source coordinates.');
+  return Object.freeze({sutta_ref,bjt_anchor,bjt_anchor_end:record.bjt_anchor_end,pali,sinhala});
 
-// Constructing the default loader does not make a request. Injectable fetch and
-// digest keep network and failure-path tests independent from browser services.
+}
+
+// Download only on an explicit receipt open. Keep verified bytes in IndexedDB
+// under the configured SHA-256, and rehash before each persistent-cache use.
 export function createInlineReceiptLoader({
   fetchSource=(url,options)=>globalThis.fetch(url,options),
   digest=bytes=>globalThis.crypto?.subtle?.digest('SHA-256',bytes),
   timeoutMs=12000,
+  storage=null,
 }={}) {
   const pending=new Map();
-  async function getVerifiedSource(file) {
-    const meta=BOOKS[file];
-    const ctrl = new AbortController();
-    const timer = setTimeout(()=>ctrl.abort(),timeoutMs);
-    try {
+  const check=async(bytes,meta)=>{
+    if(!(bytes instanceof ArrayBuffer)||bytes.byteLength>meta.max||bytes.byteLength===0)throw Error('Source size check failed. No quotation shown.');
+    const sum=await digest(bytes);
+    if(!sum||lowerHex(sum)!==meta.hash)throw Error('Source integrity check failed. No quotation shown.');
+    const book=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    if(book?.filename!==meta.file||!Array.isArray(book.pages)||book.pages.length!==meta.pages)throw Error('Unexpected source structure. No quotation shown.');
+    return book;
+  };
+  async function getVerifiedSource(meta) {
+    let cached;
+    try{cached=await storage?.get(meta.hash);}catch{}
+    if(cached)try{return await check(cached,meta);}catch{try{await storage?.delete(meta.hash);}catch{}}
+    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeoutMs);
+    try{
       let response;
-      try {
-        response=await fetchSource(meta.url,{
-          method:'GET',mode:'cors',credentials:'omit',redirect:'error',
-          cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal,
-        });
-      } catch {
-        throw new Error(ctrl.signal.aborted?
-          'Source request timed out. Try again or open the original verse link.' :
-          'Source request was blocked or unavailable. Open the original verse link.');
-      }
-      if (!response.ok) throw new Error('Source server is unavailable. Open the original verse link.');
-      if (Number(response.headers?.get('content-length'))>meta.max) {
-        throw new Error('Source size check failed. No quotation shown.');
-      }
-      const bytes=await response.arrayBuffer();
-      if (bytes.byteLength>meta.max) throw new Error('Source size check failed. No quotation shown.');
-      const checksum=await digest(bytes);
-      if (!checksum || lowerHex(checksum)!==meta.hash) {
-        throw new Error('Source integrity check failed. No quotation shown.');
-      }
-      const book=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
-      if (book?.filename!==file || !Array.isArray(book.pages) || book.pages.length!==meta.pages) {
-        throw new Error('Unexpected source structure. No quotation shown.');
-      }
-      return file==='kn-ud'?buildUdLocatorMap(book):file==='kn-iti'?buildItiLocatorMap(book):book;
-    } finally {
-      clearTimeout(timer);
-    }
+      try{response=await fetchSource(meta.url,{method:'GET',mode:'cors',credentials:'omit',redirect:'error',
+        cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal});}
+      catch{throw Error(ctrl.signal.aborted?'Source request timed out. Try again or open the original verse link.':'Source request was blocked or unavailable. Open the original verse link.');}
+      if(!response.ok)throw Error('Source server is unavailable. Open the original verse link.');
+      if(Number(response.headers?.get('content-length'))>meta.max)throw Error('Source size check failed. No quotation shown.');
+      const bytes=await response.arrayBuffer(),book=await check(bytes,meta);
+      try{await storage?.put(meta.hash,bytes);}catch{}
+      return book;
+    }finally{clearTimeout(timer);}
   }
   return async function loadInlineReceipt(locator) {
-    const target=parseLocator(locator);
-    if(!pending.has(target.file))pending.set(target.file,getVerifiedSource(target.file).catch(error=>{pending.delete(target.file);throw error;}));
-    const source=await pending.get(target.file);
-    if(target.file!=='kn-dhp'){
-      const pair=source.get(target.sutta_ref);
-      if(pair?.bjt_anchor!==target.bjt_anchor)throw Error('The source row does not match this sutta passage.');
-      return Object.freeze(pair);
+    const target=parseLocator(locator),meta=target.meta,key=[meta.hash,meta.reader,meta.file].join(':');
+    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
+    const {book,map}=await pending.get(key);
+    if(target.record?.source_entries||['range','nikaya'].includes(meta.reader)){
+      const firstPali=target.record?.source_entries?.pali?.[0];
+      const paliAnchor=firstPali?meta.file+'/'+firstPali.page_idx+'-'+firstPali.entry_idx:target.bjt_anchor;
+      if(map&&map.get(target.sutta_ref)?.bjt_anchor!==paliAnchor)throw Error('The source row does not match this sutta passage.');
+      if(meta.reader==='dhp')getPair(book,{...target,page:firstPali?.page_idx??target.page,entry:firstPali?.entry_idx??target.entry});
+      return resolveRangeReceipt(book,target);
     }
-    return getPair(source,target);
+    if(map){const pair=map.get(target.sutta_ref);if(pair?.bjt_anchor!==target.bjt_anchor)throw Error('The source row does not match this sutta passage.');return Object.freeze(pair);}
+    return getPair(book,target);
   };
 }
 
-export const loadInlineReceipt=createInlineReceiptLoader();
+export const loadInlineReceipt=createInlineReceiptLoader({storage:indexedSourceCache()});

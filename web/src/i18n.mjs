@@ -1,5 +1,9 @@
 /** UI text only. Do not pass source excerpts or editorial metadata to t(). */
 const copy={
+ crossTextBridge:['ග්‍රන්ථ කිහිපයකට පොදුයි','Cross-text bridge'],
+ dataMismatch:['සිතියම යාවත්කාලීන වී ඇත. පිටුව යළි පූරණය කරන්න.','The graph has been updated. Reload the page to get a matching build.'],
+ reloadData:['පිටුව යළි පූරණය කරන්න','Reload page'],
+ openJourneySearch:['කියවීම විවෘත කරන්න: {title}','Open guided reading: {title}'],
  openPassageRef:['{ref} පාඨය විවෘත කරන්න','Open passage {ref}'],
  loadingCollection:['තෝරාගත් ග්‍රන්ථයේ අමතර දත්ත පූරණය වෙමින් පවතී…','Loading the selected collection…'],
  collectionLoadError:['තෝරාගත් ග්‍රන්ථය පූරණය කළ නොහැකි විය.','Could not load the selected collection.'],
@@ -161,9 +165,10 @@ export function relationLabel(relation,lang){
  const pali=lang==='pali'||lang==='pi';
  return (pali&&Object.hasOwn(paliRelations,relation)?paliRelations[relation]:at(Object.hasOwn(relations,relation)?relations[relation]:null,lang))??String(relation??'');
 }
-export const collectionLabel=(book,lang)=>at(Object.hasOwn(collections,book)?collections[book]:null,lang)??String(book??'');
+export const collectionLabel=(book,lang,books)=>books?.[book]?.titles?.[({sinhala:'si',pali:'pi',si:'si',pi:'pi',en:'en'})[lang]??'si']
+ ??at(Object.hasOwn(collections,book)?collections[book]:null,lang)??String(book??'');
 
-const tours={
+export const JOURNEY_TRANSLATIONS={
  'dependent-origination':{
   title:'පටිච්චසමුප්පාදය · උදානය 1.1',
   description:'එකම පාඨයක ප්‍රත්‍ය අනුක්‍රමය කියවන්න. අවසානයේ ජාතියෙන් සබඳතා දෙකක් වෙන්ව පෙන්වයි. ජරාව මරණයට පෙර වෙනම ප්‍රත්‍යයක් ලෙස මෙහි දක්වා නැත.',
@@ -197,8 +202,11 @@ const tours={
 };
 /** Presentation copy only: leaves every step identity, edge, and receipt unchanged. */
 export function localizedJourney(journey,lang){
- if(!journey||chromeLanguage(lang)==='en'||!Object.hasOwn(tours,journey.id))return journey;
- const localized=tours[journey.id];
- return {...journey,title:localized.title,description:localized.description,
-  steps:journey.steps.map((step,index)=>({...step,title:localized.steps[index]??step.title}))};
+ if(!journey)return journey;
+ const code=({sinhala:'si',pali:'pi',si:'si',pi:'pi',en:'en'})[lang]??'si';
+ const localization=journey.localizations?.[code]??(code==='pi'?journey.localizations?.si:null);
+ if(!localization&&(code==='en'||!Object.hasOwn(JOURNEY_TRANSLATIONS,journey.id)))return journey;
+ const translated=localization??JOURNEY_TRANSLATIONS[journey.id];
+ return {...journey,title:translated.title??journey.title,description:translated.description??journey.description,
+  steps:journey.steps.map((step,index)=>({...step,title:typeof translated.steps?.[index]==='string'?translated.steps[index]:translated.steps?.[index]?.title??step.title}))};
 }

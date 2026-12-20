@@ -53,7 +53,7 @@ test('explicit passage coalesces matching shard fetch; merge preserves core sema
 });
 test('local private shard pairs retain original Unicode, while source anchor mismatch rejects',async()=>{
  const calls=[],loader=createGraphLoader({base,fetcher:fake(calls),linked:false});
- assert.deepEqual(await loader.loadReceipt('dhp1','kn-dhp/0-0'),{anchor:'kn-dhp/0-0',pali:'Pāli',sinhala:'සිංහල'});
+ assert.deepEqual(await loader.loadReceipt('dhp1','kn-dhp/0-0'),{anchor:'kn-dhp/0-0',pali:'Pāli',sinhala:'සිංහල',record:undefined,manifest:null});
  await assert.rejects(loader.loadReceipt('dhp1','kn-dhp/1-1'),/verified passage locator/);
 });
 test('shards with conflicting anchors are not published into an otherwise healthy graph',async()=>{

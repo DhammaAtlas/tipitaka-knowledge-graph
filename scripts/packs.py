@@ -29,6 +29,11 @@ class Pack:
     record_key: str
     record_kind: str
     adapter: str
+    title: dict
+    color: str
+    page_count: int
+    source_reader: str
+    max_source_bytes: int
 
     def section(self,index):
         return index if self.index_key is None else index[self.index_key]
@@ -39,7 +44,7 @@ class Pack:
 def load_packs(directory=DIRECTORY):
     packs=[]
     for path in sorted(directory.glob('*.json')):
-        if path.name in {'source.json','editorial_conditions.json','ontology_tiers.json'}:
+        if path.name in {'source.json','editorial_conditions.json','ontology_tiers.json','guided_journeys.json'}:
             continue
         item=read_manifest(path)
         if (item.get('id') != path.stem or item.get('filename') != f'kn-{path.stem}'
@@ -48,6 +53,14 @@ def load_packs(directory=DIRECTORY):
             or ADAPTERS.get(item.get('adapter')) != (item.get('record_key'),item.get('record_kind'))
             or (item.get('index_key') is None) != (item.get('record_kind') == 'verse')):
             raise ValueError(f'Invalid collection manifest: {path.name}')
+        title=item.get('title',{})
+        if (not isinstance(title,dict) or set(title)!={'si','pi','en'}
+            or any(not isinstance(x,str) or not x.strip() for x in title.values())
+            or title['en']!=item['label'] or not re.fullmatch(r'#[a-fA-F0-9]{6}',item.get('color',''))
+            or type(item.get('page_count')) is not int or item['page_count']<1
+            or type(item.get('max_source_bytes')) is not int or item['max_source_bytes']<1
+            or not re.fullmatch(r'[a-z][a-z0-9_-]*',item.get('source_reader',''))):
+            raise ValueError(f'Invalid public source description: {path.name}')
         item['source']=read_source(item['source'],f'public/static/text/{item["filename"]}.json')
         packs.append(Pack(**item))
     if (len(packs) == 0 or len({p.order for p in packs}) != len(packs)

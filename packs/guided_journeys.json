@@ -1,0 +1,289 @@
+[
+  {
+    "id": "dependent-origination",
+    "title": "Dependent Origination · Udāna 1.1",
+    "kind": "sequence",
+    "description": "Follow the forward conditional formula in one passage. Its closing steps branch from birth; ageing is not presented here as an intermediate link to death.",
+    "steps": [
+      {
+        "title": "Ignorance conditions formations",
+        "source_id": "ignorance",
+        "relation_type": "conditions",
+        "target_id": "sankhara",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Formations condition consciousness",
+        "source_id": "sankhara",
+        "relation_type": "conditions",
+        "target_id": "consciousness",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Consciousness conditions name-and-form",
+        "source_id": "consciousness",
+        "relation_type": "conditions",
+        "target_id": "name_form",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Name-and-form conditions the six sense bases",
+        "source_id": "name_form",
+        "relation_type": "conditions",
+        "target_id": "sense_bases",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "The six sense bases condition contact",
+        "source_id": "sense_bases",
+        "relation_type": "conditions",
+        "target_id": "contact",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Contact conditions feeling",
+        "source_id": "contact",
+        "relation_type": "conditions",
+        "target_id": "feeling",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Feeling conditions craving",
+        "source_id": "feeling",
+        "relation_type": "conditions",
+        "target_id": "tanha",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Craving conditions clinging",
+        "source_id": "tanha",
+        "relation_type": "conditions",
+        "target_id": "clinging",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Clinging conditions becoming",
+        "source_id": "clinging",
+        "relation_type": "conditions",
+        "target_id": "becoming",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Becoming conditions birth",
+        "source_id": "becoming",
+        "relation_type": "conditions",
+        "target_id": "jati",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Branch: birth conditions ageing",
+        "source_id": "jati",
+        "relation_type": "conditions",
+        "target_id": "jara",
+        "sutta_ref": "ud1.1#s02"
+      },
+      {
+        "title": "Branch: birth conditions death",
+        "source_id": "jati",
+        "relation_type": "conditions",
+        "target_id": "marana",
+        "sutta_ref": "ud1.1#s02"
+      }
+    ],
+    "localizations": {
+      "si": {
+        "title": "පටිච්චසමුප්පාදය · උදානය 1.1",
+        "description": "එකම පාඨයක ප්‍රත්‍ය අනුක්‍රමය කියවන්න. අවසානයේ ජාතියෙන් සබඳතා දෙකක් වෙන්ව පෙන්වයි. ජරාව මරණයට පෙර වෙනම ප්‍රත්‍යයක් ලෙස මෙහි දක්වා නැත.",
+        "steps": [
+          "අවිද්‍යාව සංස්කාරවලට ප්‍රත්‍ය වේ",
+          "සංස්කාර විඤ්ඤාණයට ප්‍රත්‍ය වේ",
+          "විඤ්ඤාණය නාමරූපයට ප්‍රත්‍ය වේ",
+          "නාමරූපය සළායතනයට ප්‍රත්‍ය වේ",
+          "සළායතනය ස්පර්ශයට ප්‍රත්‍ය වේ",
+          "ස්පර්ශය වේදනාවට ප්‍රත්‍ය වේ",
+          "වේදනාව තණ්හාවට ප්‍රත්‍ය වේ",
+          "තණ්හාව උපාදානයට ප්‍රත්‍ය වේ",
+          "උපාදානය භවයට ප්‍රත්‍ය වේ",
+          "භවය ජාතියට ප්‍රත්‍ය වේ",
+          "වෙනම ශාඛාවක්: ජාතිය ජරාවට ප්‍රත්‍ය වේ",
+          "වෙනම ශාඛාවක්: ජාතිය මරණයට ප්‍රත්‍ය වේ"
+        ]
+      }
+    },
+    "aliases": [
+      "paṭiccasamuppāda",
+      "paṭicca samuppāda",
+      "dependent origination",
+      "පටිච්චසමුප්පාද",
+      "පටිච්චසමුප්පාදය"
+    ]
+  },
+  {
+    "id": "craving-suffering-liberation",
+    "title": "Craving → Suffering → Liberation",
+    "kind": "exploration",
+    "description": "Three readings on suffering, the ending of craving, and the path. The arrows in the title mark topics in reading order, not a claim that suffering directly causes liberation.",
+    "steps": [
+      {
+        "title": "Suffering recurs while the underlying tendency to craving remains uncut",
+        "source_id": "tanha",
+        "relation_type": "causes",
+        "target_id": "dukkha",
+        "sutta_ref": "dhp338"
+      },
+      {
+        "title": "Ending craving overcomes suffering",
+        "source_id": "tanha_ending",
+        "relation_type": "quells",
+        "target_id": "dukkha",
+        "sutta_ref": "dhp354"
+      },
+      {
+        "title": "Cultivating the path of peace leads to Nibbāna",
+        "source_id": "practising_path",
+        "relation_type": "leads_to",
+        "target_id": "nibbana",
+        "sutta_ref": "dhp285"
+      }
+    ],
+    "localizations": {
+      "si": {
+        "title": "තණ්හාව → දුක → විමුක්තිය",
+        "description": "දුක, තණ්හාක්ෂය සහ මඟ ගැන පාඨ තුනක් කියවන්න. මාතෘකාවේ ඊතල දක්වන්නේ කියවීමේ අනුපිළිවෙළයි; දුක විමුක්තියට සෘජුව හේතු වන බවක් එයින් නොකියවේ.",
+        "steps": [
+          "තණ්හානුසය සිඳ නොදැමූ තාක් දුක යළි හටගනී",
+          "තණ්හාව ක්ෂය කිරීමෙන් දුක ජය ගනී",
+          "ශාන්තියට යන මඟ වඩීම නිවනට මඟ පාදයි"
+        ]
+      }
+    }
+  },
+  {
+    "id": "antidotes",
+    "title": "Antidotes: Anger, Lust, Delusion",
+    "kind": "exploration",
+    "description": "Compare practices prescribed against distinct unwholesome states. Aversion in Itivuttaka 93 and anger in Dhammapada 223 are shown as separate citations, not as interchangeable labels.",
+    "steps": [
+      {
+        "title": "Non-anger overcomes anger",
+        "source_id": "kodha",
+        "relation_type": "quelled_by",
+        "target_id": "akkodha",
+        "sutta_ref": "dhp223"
+      },
+      {
+        "title": "Loving-kindness extinguishes aversion",
+        "source_id": "metta",
+        "relation_type": "quells",
+        "target_id": "dosa",
+        "sutta_ref": "iti93#s08"
+      },
+      {
+        "title": "Continual contemplation of unattractiveness extinguishes lust",
+        "source_id": "unattractiveness_meditation",
+        "relation_type": "quells",
+        "target_id": "lust",
+        "sutta_ref": "iti93#s07"
+      },
+      {
+        "title": "Penetrative wisdom extinguishes delusion",
+        "source_id": "panna",
+        "relation_type": "quells",
+        "target_id": "moha",
+        "sutta_ref": "iti93#s08"
+      }
+    ],
+    "localizations": {
+      "si": {
+        "title": "ක්‍රෝධය, රාගය හා මෝහය දුරු කරන ක්‍රම",
+        "description": "වෙනස් අකුසල තත්ත්ව සඳහා දේශනා කළ ක්‍රම සසඳන්න. ඉතිවුත්තක 93 හි ද්වේෂය සහ ධම්මපද 223 හි ක්‍රෝධය වෙන වෙනම පාඨවලින් දක්වා ඇත.",
+        "steps": [
+          "අක්‍රෝධයෙන් ක්‍රෝධය ජය ගනී",
+          "මෛත්‍රියෙන් ද්වේෂය නිවයි",
+          "නිතර අසුභය මෙනෙහි කිරීමෙන් රාගය නිවයි",
+          "විනිවිද දකින ප්‍රඥාවෙන් මෝහය නිවයි"
+        ]
+      }
+    }
+  },
+  {
+    "id": "nibbana-across-texts",
+    "title": "Nibbāna across the Three Texts",
+    "kind": "exploration",
+    "description": "Read three distinct descriptions: supreme happiness, the unconditioned, and the distinction between the two Nibbāna elements. They are not successive stages.",
+    "steps": [
+      {
+        "title": "Dhammapada: Nibbāna is described as supreme happiness",
+        "source_id": "nibbana",
+        "relation_type": "described_as",
+        "target_id": "sukha",
+        "sutta_ref": "dhp204"
+      },
+      {
+        "title": "Udāna: the passage describes the unconditioned",
+        "source_id": "nibbana",
+        "relation_type": "described_as",
+        "target_id": "unconditioned",
+        "sutta_ref": "ud8.3#s03"
+      },
+      {
+        "title": "Itivuttaka: two Nibbāna elements are distinguished",
+        "source_id": "nibbana_with_residue",
+        "relation_type": "contrasts_with",
+        "target_id": "nibbana_without_residue",
+        "sutta_ref": "iti44#s02"
+      }
+    ],
+    "localizations": {
+      "si": {
+        "title": "ග්‍රන්ථ තුනෙහි නිවන",
+        "description": "පරම සුවය, අසංඛතය සහ නිබ්බාන ධාතු දෙක වෙන් කර දක්වන පාඨ කියවන්න. මේවා එකින් එක පැමිණෙන අවස්ථා නොවේ.",
+        "steps": [
+          "ධම්මපදය: නිවන පරම සුවය ලෙස දක්වයි",
+          "උදානය: මේ පාඨය අසංඛතය විස්තර කරයි",
+          "ඉතිවුත්තකය: නිබ්බාන ධාතු දෙක වෙන් කර දක්වයි"
+        ]
+      }
+    }
+  },
+  {
+    "id": "tamed-mind",
+    "title": "The Tamed Mind",
+    "kind": "exploration",
+    "description": "Compare taming, restraint and mindful effort in their own verses. Do not silently equate the practices or remove the stated conditions.",
+    "steps": [
+      {
+        "title": "A tamed mind brings happiness",
+        "source_id": "mind_tamed",
+        "relation_type": "leads_to",
+        "target_id": "sukha",
+        "sutta_ref": "dhp35"
+      },
+      {
+        "title": "Restraint of the mind releases one from Māra’s bonds",
+        "source_id": "mind_restraint",
+        "relation_type": "releases_from",
+        "target_id": "mara_bondage",
+        "sutta_ref": "dhp37"
+      },
+      {
+        "title": "The mindful and ardent attend to and restrain thoughts",
+        "source_id": "sati_with_effort",
+        "relation_type": "guards",
+        "target_id": "mental_thoughts",
+        "sutta_ref": "ud4.1#s19"
+      }
+    ],
+    "localizations": {
+      "si": {
+        "title": "දමනය කළ සිත",
+        "description": "සිත දමනය, සංවරය සහ සිහියෙන් යුතු වීර්යය ගැන පාඨ සසඳන්න. ඒ ක්‍රම සියල්ල එකම දෙය ලෙස නොසලකන්න; පාඨයේ කොන්දේසි ද බලන්න.",
+        "steps": [
+          "දමනය කළ සිත සුව ගෙන දෙයි",
+          "සිත සංවර කිරීමෙන් මාර බන්ධනයෙන් මිදෙයි",
+          "සිහියෙන් හා වීර්යයෙන් යුතුව සිතුවිලි හඳුනාගෙන සංවර කරයි"
+        ]
+      }
+    }
+  }
+]

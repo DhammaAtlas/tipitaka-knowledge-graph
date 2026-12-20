@@ -1,3 +1,4 @@
+import {inferPack,nativeAnchor} from './manifest.mjs';
 /** Curated tours of already verified graph edges; a tour is not a proof. */
 const step=(title,source_id,relation_type,target_id,sutta_ref)=>Object.freeze({title,source_id,relation_type,target_id,sutta_ref});
 const condition=(title,source,target)=>step(title,source,'conditions',target,'ud1.1#s02');
@@ -50,7 +51,7 @@ const validAnchor=/^kn-(dhp|ud|iti)\/[0-9]{1,3}-[0-9]{1,3}$/;
 const tipitaka='https://tipitaka.lk/';
 
 export function resolveJourney(graph,id){
-  const def=JOURNEYS.find(j=>j.id===id);
+  const def=(graph?.manifest?.journeys??JOURNEYS).find(j=>j.id===id);
   if(!def)return null;
   const steps=def.steps.map(step=>{
     const {source_id,target_id,relation_type,sutta_ref}=step;
@@ -59,8 +60,8 @@ export function resolveJourney(graph,id){
     const edge=candidates.length===1?candidates[0]:null;
     const anchor=get(graph?.anchors,sutta_ref);
     const matched=typeof anchor==='string'?validAnchor.exec(anchor):null;
-    const book=sutta_ref.match(/^[a-z]+/)?.[0];
-    const available=Boolean(edge&&matched&&matched[1]===book);
+    const book=graph?.manifest?inferPack(sutta_ref,graph.manifest.collections):sutta_ref.match(/^[a-z]+/)?.[0];
+    const available=Boolean(edge&&(graph?.manifest?nativeAnchor(anchor,graph.manifest.collections,book):matched&&matched[1]===book));
     const receipt=available?{
       ref:sutta_ref,anchor,book,pali:edge.evidence_quote_pali??null,sinhala:edge.evidence_quote_sinhala??null,
       source_pali:tipitaka+anchor+'/pali',source_sinhala:tipitaka+anchor+'/sinh',

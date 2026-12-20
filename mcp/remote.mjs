@@ -1,6 +1,7 @@
 import {WebStandardStreamableHTTPServerTransport} from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import {indexGraph} from './graph.mjs';
 import {makeServer} from './tools.mjs';
+import {indexShardedGraph} from './sharded.mjs';
 
 const maxBody=16*1024;
 const encoder=new TextEncoder();
@@ -30,11 +31,11 @@ async function body(request){
 }
 
 /** A Worker-safe Fetch handler. Pass only a verified, quote-free graph. */
-export function createRemoteMcpHandler(raw,{path='/api/mcp',allowedOrigins=[]}={}){
-  if(raw.edges?.some(e=>Object.hasOwn(e,'evidence_quote_pali')||Object.hasOwn(e,'evidence_quote_sinhala'))){
+export function createRemoteMcpHandler(raw,{path='/api/mcp',allowedOrigins=[],loadAsset}={}){
+  if(raw?.edges?.some(e=>Object.hasOwn(e,'evidence_quote_pali')||Object.hasOwn(e,'evidence_quote_sinhala'))){
     throw Error('Remote MCP requires the source-free graph export.');
   }
-  const graph=indexGraph(raw,{sourceFree:true});
+  const graph=loadAsset?indexShardedGraph(loadAsset):indexGraph(raw,{sourceFree:true});
   const allow=new Set(allowedOrigins);
   return async (request)=>{
     if(new URL(request.url).pathname!==path)return fail(404,'Not found');

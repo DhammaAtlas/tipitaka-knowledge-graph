@@ -7,8 +7,8 @@ import './reading.css';
 
 const HOSTED=import.meta.env.VITE_HOSTED_RECEIPTS==='1';
 
-function SourceLinks({passageRef,anchor,language='sinhala',ordered=readingOrder(language)}){
-  const links=receiptLinks(passageRef,anchor);
+function SourceLinks({passageRef,anchor,language='sinhala',ordered=readingOrder(language),manifest,record}){
+  const links=receiptLinks(passageRef,anchor,manifest,record);
   if(!links)return null;
   return <nav className="reader-originals" aria-label={t(language,'verifiedSource')}>
     {ordered.map(kind=><a key={kind} href={links[kind]} target="_blank" rel="noopener noreferrer">
@@ -33,11 +33,11 @@ export function EditorialNote({edge,language='sinhala'}){
   </div>;
 }
 
-export function ReceiptBody({edge,anchor,language='sinhala',loader}){
+export function ReceiptBody({edge,anchor,language='sinhala',loader,manifest,record}){
   const [remote,setRemote]=useState(null),[attempt,retry]=useState(0);
   const ref=edge?.sutta_ref;
-  const sourceAnchor=remote?.ref===ref&&remote?.attempt===attempt?remote.anchor??anchor:anchor;
-  const links=receiptLinks(ref,sourceAnchor);
+  const sourceAnchor=remote?.ref===ref&&remote?.expected===anchor&&remote?.attempt===attempt?remote.anchor??anchor:anchor;
+  const links=receiptLinks(ref,sourceAnchor,manifest,record);
   const local=!loader&&!HOSTED&&edge?.evidence_quote_pali&&edge?.evidence_quote_sinhala
     ?{pali:edge.evidence_quote_pali,sinhala:edge.evidence_quote_sinhala}:null;
   useEffect(()=>{
@@ -45,11 +45,11 @@ export function ReceiptBody({edge,anchor,language='sinhala',loader}){
     let active=true;
     const prepare=loader?loader.loadReceipt(ref,anchor):Promise.resolve({anchor});
     prepare.then(async source=>{
-      const pair=source.pali&&source.sinhala?{pali:source.pali,sinhala:source.sinhala}:await loadInlineReceipt({sutta_ref:ref,bjt_anchor:source.anchor});
-      if(active)setRemote({ref,expected:anchor,attempt,pair,anchor:source.anchor});
+      const pair=source.pali&&source.sinhala?{pali:source.pali,sinhala:source.sinhala}:await loadInlineReceipt({sutta_ref:ref,bjt_anchor:source.anchor,manifest:source.manifest??manifest,record:source.record??record});
+      if(active)setRemote({ref,expected:anchor,attempt,pair,anchor:source.anchor,manifest:source.manifest,record:source.record});
     }).catch(()=>{if(active)setRemote({ref,expected:anchor,attempt,failed:true});});
     return()=>{active=false;};
-  },[ref,anchor,attempt,loader]);
+  },[ref,anchor,attempt,loader,manifest,record]);
   const current=remote?.ref===ref&&remote?.expected===anchor&&remote?.attempt===attempt?remote:null;
   const pair=local??current?.pair;
   const order=readingOrder(language);
@@ -65,7 +65,7 @@ export function ReceiptBody({edge,anchor,language='sinhala',loader}){
       <button type="button" onClick={()=>retry(attempt+1)}>{t(language,'sourceRetry')}</button>
     </div>:(links||loader)?<p className="reader-source-state" role="status">{t(language,'sourceLoading')}</p>:
       <p className="reader-source-state" role="status">{t(language,'readingMissing')}</p>}
-    <SourceLinks anchor={sourceAnchor} language={language} ordered={order} passageRef={ref}/>
+    <SourceLinks anchor={sourceAnchor} language={language} ordered={order} passageRef={ref} manifest={current?.manifest??manifest} record={current?.record??record}/>
   </div>;
 }
 
@@ -94,7 +94,7 @@ export function ReadingTimeline({title,description,steps=[],activeIndex,onStep,l
               <span>{t(language,'reference')} <bdi>{ref}</bdi></span>
             </div>:<p className="reader-source-state">{t(language,'readingMissing')}</p>}
             {opened&&step.reverse&&<p className="reader-reverse">{t(language,'reverseTraversal')}</p>}
-            {opened&&<SourceLinks passageRef={ref} anchor={step.anchor} language={language}/>}
+            {opened&&<SourceLinks passageRef={ref} anchor={step.anchor} language={language} manifest={step.manifest} record={step.record}/>}
           </div>
         </li>;
       })}

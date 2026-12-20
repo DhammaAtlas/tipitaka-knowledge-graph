@@ -1,6 +1,7 @@
 """Deterministic, quote-free research metadata for humans and model clients."""
 from collections import Counter, defaultdict
 from packs import ENTITY_TYPES
+from source_ranges import source_anchors
 
 ORIGIN = 'https://tipitaka.lk/'
 
@@ -9,9 +10,10 @@ def build_context(verified, quarantine, nodes, metadata, collections, source_com
     """Never serialize verse text, raw candidate relationships, or node descriptions."""
     def citation(ref):
         m = metadata[ref]
-        base = ORIGIN + m['bjt_anchor']
+        anchors=source_anchors(m)
         return dict(ref=ref, collection=m['collection'], sutta_id=m['sutta_id'],
-                    unit=m['kind'], source_pali=base+'/pali', source_sinhala=base+'/sinh')
+                    unit=m['kind'], source_pali=ORIGIN+anchors['pali']+'/pali', source_sinhala=ORIGIN+anchors['sinhala']+'/sinh',
+                    **{k:m[k] for k in ('bjt_anchor_end','source_entries') if k in m})
 
     by_entity = defaultdict(lambda: defaultdict(list))
     semantics = []

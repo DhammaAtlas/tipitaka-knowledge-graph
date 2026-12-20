@@ -46,12 +46,12 @@ function ComparisonTabs({comparison,data,language,onSelectReceipt,onRequestBook}
         aria-controls={base+'-panel-'+book.id} aria-selected={i===active} id={base+'-tab-'+book.id}
         tabIndex={i===active?0:-1} ref={el=>{tabs.current[i]=el;}}
         onKeyDown={e=>switchByKey(e,i)} onClick={()=>change(i)}>
-        {collectionLabel(book.id,language)}
+        {collectionLabel(book.id,language,data.books)}
       </button>)}
     </div>
     {bookList.map((book,i)=><div key={book.id} className="cross-text-panel" role="tabpanel"
       id={base+'-panel-'+book.id} aria-labelledby={base+'-tab-'+book.id} tabIndex={0} hidden={i!==active}>
-      {i===active&&book.needsLoad&&onRequestBook&&<button className="cross-text-more" type="button" onClick={()=>onRequestBook(book.id)}>{tx('loadPassages',{book:collectionLabel(book.id,language)})}</button>}
+      {i===active&&book.needsLoad&&onRequestBook&&<button className="cross-text-more" type="button" onClick={()=>onRequestBook(book.id)}>{tx('loadPassages',{book:collectionLabel(book.id,language,data.books)})}</button>}
       {i===active&&(!book.items.length?
       book.receiptCount>0?<p className="cross-text-count">{tx('compareCitedCounts',{receipts:book.receiptCount,semantic:book.semanticCount})}</p>:<p className="cross-text-note">{tx('compareNoMatch')}</p>:
       <>

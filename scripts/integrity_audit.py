@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 import re
 
 from packs import ENTITY_TYPES
+from source_ranges import OPTIONAL_FIELDS, native_anchor, range_endpoints, source_anchors
 
 NON_SEMANTIC={'mentions','part_of'}
 SYMMETRIC={'contrasts_with'}
@@ -73,6 +74,16 @@ def audit_verified_graph(graph, context, catalog_nodes=None):
         filename=collection.get('filename')
         if (filename and isinstance(anchor,str) and anchor==metadata[ref].get('bjt_anchor')
             and re.fullmatch(rf'{re.escape(filename)}/(?:0|[1-9][0-9]*)-(?:0|[1-9][0-9]*)',anchor)):
+            record=metadata[ref]
+            fields=OPTIONAL_FIELDS & record.keys()
+            if fields:
+                try:
+                    begin,end,_=range_endpoints(record['source_entries'])
+                    if (begin==end or anchor!=native_anchor(filename,begin)
+                        or record.get('bjt_anchor_end')!=native_anchor(filename,end)):
+                        raise ValueError('range endpoints differ')
+                except (ValueError,KeyError):
+                    continue
             valid_anchor_refs.add(ref)
 
     def context_receipts(value):
@@ -94,8 +105,11 @@ def audit_verified_graph(graph, context, catalog_nodes=None):
     for receipt in link_pairs:
         ref=receipt.get('ref')
         if ref in valid_anchor_refs:
-            expected=ROUTE_BASE+anchors[ref]
-            if receipt.get('source_pali')==expected+'/pali' and receipt.get('source_sinhala')==expected+'/sinh':
+            m=metadata[ref]
+            expected=source_anchors(m)
+            if (receipt.get('source_pali')==ROUTE_BASE+expected['pali']+'/pali'
+                and receipt.get('source_sinhala')==ROUTE_BASE+expected['sinhala']+'/sinh'
+                and all((k in receipt)==(k in m) and receipt.get(k)==m.get(k) for k in OPTIONAL_FIELDS)):
                 valid_link_pairs+=1
 
     errors={

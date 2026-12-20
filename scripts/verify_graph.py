@@ -225,6 +225,11 @@ if __name__=='__main__':
         'interpretation':'Verification yield is not measured precision or recall: there is no exhaustively labelled benchmark.',
     }
     report['node_tiers']=dict(sorted(Counter(n['node_tier'] for n in nodes if 'node_tier' in n).items()))
+    canonical=report['node_tiers'].get('canonical',0)
+    contextual=report['node_tiers'].get('contextual_phrase',0)
+    report['ontology_balance']=dict(canonical=canonical,contextual_phrase=contextual,
+        canonical_to_contextual_ratio=round(canonical/contextual,6) if contextual else None,
+        warning='Contextual phrases outnumber canonical entities; review label scope without changing evidence to meet a quota.' if contextual>canonical else None)
     report['semantic_edges_with_editorial_conditions']=sum('editorial_conditions' in e for e in ok)
     approved_claims={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']) for e in ok}
     if not EDITORIAL_CONDITIONS.keys() <= approved_claims:

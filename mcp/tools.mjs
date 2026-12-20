@@ -13,7 +13,7 @@ export function makeServer(graph,{sourceFree=false}={}){
   const annotations={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
   function tool(name,description,inputSchema,query){
     server.registerTool(name,{description,inputSchema,annotations},async args=>{
-      try{return {content:[{type:'text',text:bounded(query(args))}]};}
+      try{return {content:[{type:'text',text:bounded(await query(args))}]};}
       catch(error){return {isError:true,content:[{type:'text',text:error.message}]};}
     });
   }

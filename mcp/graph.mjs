@@ -1,12 +1,12 @@
 import {key,searchIndex} from './search.mjs';
 const isEntity=n=>['Concept','Person'].includes(n?.type);
 const origin='https://tipitaka.lk/';
-const refPattern=/^[a-z][a-z-]*[1-9][0-9]*(?:\.[1-9][0-9]*)*(?:#s[0-9]+)?$/;
+const refPattern=/^[a-z][a-z0-9_-]*[1-9][0-9]*(?:\.[1-9][0-9]*)*(?:#s[0-9]+)?$/;
 const anchorPattern=/^([a-z][a-z0-9-]*)\/[0-9]+-[0-9]+$/;
 const legacyCollections={dhp:'kn-dhp',ud:'kn-ud',iti:'kn-iti'};
-function lookupCollection(raw,ref,metadata){
+export function lookupCollection(raw,ref,metadata={}){
   const candidates=Object.keys(raw.collections??legacyCollections)
-    .filter(id=>/^[a-z][a-z-]*$/.test(id)&&ref.startsWith(id)&&/[1-9]/.test(ref[id.length]??''))
+    .filter(id=>/^[a-z][a-z0-9_-]*$/.test(id)&&ref.startsWith(id)&&/[1-9]/.test(ref[id.length]??''))
     .sort((a,b)=>b.length-a.length);
   const collection=candidates[0];
   if (!collection || (metadata.collection&&metadata.collection!==collection)) return null;
@@ -15,9 +15,21 @@ function lookupCollection(raw,ref,metadata){
   const allowed=new Set([filename,...(collection==='iti'?['kn-it']:[])]);
   return {collection,allowed};
 }
+export function receiptRange(metadata,allowed){
+  const end=metadata.bjt_anchor_end;
+  const endBook=typeof end==='string'&&end.match(anchorPattern)?.[1];
+  const fields={};
+  if(endBook&&allowed?.has(endBook))fields.bjt_anchor_end=end;
+  const entries=metadata.source_entries;
+  if(entries&&['pali','sinhala'].every(lang=>Array.isArray(entries[lang])&&entries[lang].length&&entries[lang].length<=512&&
+    entries[lang].every(item=>Number.isSafeInteger(item?.page_idx)&&item.page_idx>=0&&Number.isSafeInteger(item?.entry_idx)&&item.entry_idx>=0))){
+    fields.source_entries=Object.fromEntries(['pali','sinhala'].map(lang=>[lang,entries[lang].map(({page_idx,entry_idx})=>({page_idx,entry_idx}))]));
+  }
+  return fields;
+}
 export function indexGraph(raw,{sourceFree=false}={}){
   if(!Array.isArray(raw.nodes)||!Array.isArray(raw.edges)) throw Error('Invalid verified graph.');
-  const publicNode=({id,type,name_en,name_pali,name_sinhala,node_tier})=>({id,type,name_en,name_pali,name_sinhala,node_tier});
+  const publicNode=({id,type,name_en,name_pali,name_sinhala,node_tier,aliases})=>({id,type,name_en,name_pali,name_sinhala,node_tier,aliases});
   const nodes=new Map(raw.nodes.map(n=>[n.id,sourceFree?publicNode(n):n])), receipts=new Map(), linked=new Map(), groups=new Map();
   if(nodes.size!==raw.nodes.length) throw Error('Duplicate graph IDs.');
   for(const e of raw.edges){
@@ -27,7 +39,7 @@ export function indexGraph(raw,{sourceFree=false}={}){
     const pack=typeof ref==='string'&&refPattern.test(ref)&&lookupCollection(raw,ref,metadata);
     const book=typeof anchor==='string'&&anchor.match(anchorPattern)?.[1];
     if(!pack||!pack.allowed.has(book)||!nodes.has(e.source_id)||!nodes.has(e.target_id)||(!sourceFree&&(!e.evidence_quote_pali?.trim()||!e.evidence_quote_sinhala?.trim()))) throw Error('A verified edge has invalid receipt data or anchor.');
-    const receipt={ref,collection:pack.collection,sutta_id:metadata.sutta_id??ref.split('#')[0],kind:metadata.kind??(ref.includes('#s')?'segment':'verse'),...(!sourceFree?{pali:e.evidence_quote_pali,sinhala:e.evidence_quote_sinhala}:{}),source_pali:origin+anchor+'/pali',source_sinhala:origin+anchor+'/sinh'};
+    const receipt={ref,collection:pack.collection,sutta_id:metadata.sutta_id??ref.split('#')[0],kind:metadata.kind??(ref.includes('#s')?'segment':'verse'),...(!sourceFree?{pali:e.evidence_quote_pali,sinhala:e.evidence_quote_sinhala}:{}),source_pali:origin+anchor+'/pali',source_sinhala:origin+anchor+'/sinh',...receiptRange(metadata,pack.allowed)};
     if(receipts.has(ref)&&JSON.stringify(receipts.get(ref))!==JSON.stringify(receipt)) throw Error('Conflicting exact receipts for '+ref);
     receipts.set(ref,receipt);
     for(const id of new Set([e.source_id,e.target_id])){
@@ -53,8 +65,11 @@ export function indexGraph(raw,{sourceFree=false}={}){
   }
   const settings=({limit=10,collection}={})=>({limit,selected:scope(collection)});
   const inScope=(e,selected)=>!selected||receipts.get(e.sutta_ref).collection===selected;
-  const entitySearch=searchIndex([...nodes.values()].filter(n=>isEntity(n)&&linked.has(n.id)));
-  const hasScope=(id,selected)=>(linked.get(id)??[]).some(e=>inScope(e,selected));
+  const summary=raw.compare_summary;
+  const entitySearch=searchIndex([...nodes.values()].filter(n=>isEntity(n)&&(linked.has(n.id)||Object.hasOwn(summary??{},n.id))));
+  const hasScope=(id,selected)=>Object.hasOwn(summary??{},id)?
+    Object.entries(summary[id]).some(([book,value])=>(!selected||selected===book)&&value.verified_edges>0):
+    (linked.get(id)??[]).some(e=>inScope(e,selected));
   const citeList=(refs)=>[...refs].sort(order);
   function search(query,options){
     const {limit,selected}=settings(options);
@@ -119,6 +134,15 @@ export function indexGraph(raw,{sourceFree=false}={}){
     id=resolveId(id);
     const concept=entity(id);
     if(!concept)return {concept_id:q,texts:{},reason:'unknown_concept',...coverage(selected)};
+    if(summary){
+      const texts=Object.fromEntries(collectionIds.filter(k=>!selected||k===selected).map(book=>{
+        const label=raw.collections?.[book]?.label??book;
+        const item=Object.hasOwn(summary,id)&&Object.hasOwn(summary[id],book)?summary[id][book]:null;
+        return [book,item?{label,...item,examples:item.examples.slice(0,limit).map(([ref,anchor,sutta_id=ref.split('#')[0]])=>({ref,sutta_id,source_pali:origin+anchor+'/pali',source_sinhala:origin+anchor+'/sinh'}))}:{label,verified_edges:0,distinct_receipts:0,relation_counts:{},examples:[]}];
+      }));
+      const empty=!Object.values(texts).some(b=>b.verified_edges>0);
+      return {concept,texts,...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'};
+    }
     const buckets=new Map(collectionIds.filter(k=>!selected||k===selected).map(k=>[k,[]]));
     for(const e of linked.get(id)??[]){
       const r=receipts.get(e.sutta_ref);
@@ -132,5 +156,5 @@ export function indexGraph(raw,{sourceFree=false}={}){
       return [collection,{label:raw.collections?.[collection]?.label??collection,verified_edges:edges.length,distinct_receipts:refs.length,relation_counts,examples:refs.slice(0,limit).map(({ref,sutta_id,source_pali,source_sinhala})=>({ref,sutta_id,source_pali,source_sinhala}))}];
     })),...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'};
   }
-  return {search,receipt,path,compare};
+  return {search,receipt,path,compare,scope,coverage,resolveId,hasScope,entity,linked,receipts};
 }

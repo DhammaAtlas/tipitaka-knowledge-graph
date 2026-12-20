@@ -1,13 +1,15 @@
+import {inferPack,manifestRelease,normalizeManifest,ManifestMismatch} from './manifest.mjs';
 import {BOOKS,bookOf,verifiedGraph} from './logic.mjs';
 
 export const collectionIds=Object.freeze(Object.keys(BOOKS));
-export const booksInScope=scope=>scope==='all'?collectionIds:[scope].filter(x=>Object.hasOwn(BOOKS,x));
+export const booksInScope=(scope,books=BOOKS)=>scope==='all'?Object.keys(books):[scope].filter(x=>Object.hasOwn(books,x));
 export const edgeIdentity=e=>JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref]);
 const own=(object,key)=>object&&Object.hasOwn(object,key);
 const nonempty=x=>typeof x==='string'&&Boolean(x.trim());
 const bookPrefix=s=>/^dhp(?:[0-9]|-)/i.test(s)?'dhp':/^ud(?:[0-9]|-)/i.test(s)?'ud':/^iti(?:[0-9]|-)/i.test(s)?'iti':null;
-export function bookForReference(input){
+export function bookForReference(input,books){
  const normalized=String(input??'').trim().toLowerCase().replace(/^\s*(dhp|ud|iti)\s+(?=\d)/,'$1');
+ if(books)return inferPack(normalized.replace(/^([a-z][a-z0-9_-]*)\s+(?=\d)/,'$1'),books);
  return /^(?:dhp|ud|iti)(?:\d[\d.#s-]*|-vagga-\d+)$/.test(normalized)?bookPrefix(normalized):null;
 }
 export function graphAsset(base,relative){
@@ -17,8 +19,8 @@ export function graphAsset(base,relative){
  if(url.origin!==folder.origin||!url.pathname.startsWith(new URL('data/',folder).pathname))throw Error('Invalid graph file path.');
  return url;
 }
-const read=async(fetcher,url,signal)=>{
- const response=await fetcher(url,{signal,credentials:'same-origin'});
+const read=async(fetcher,url,signal,cache='default')=>{
+ const response=await fetcher(url,{signal,cache,credentials:'same-origin',redirect:'error'});
  if(!response.ok)throw Error('The verified graph file is unavailable.');
  return response.json();
 };
@@ -27,14 +29,14 @@ function receiptEntries(receipts){
  if(Array.isArray(receipts))return receipts.map(r=>[r?.sutta_ref??r?.ref??r?.id,r]);
  return Object.entries(receipts??{});
 }
-function unpack(raw,{linked=false,collection=null}={}){
+function unpack(raw,{linked=false,collection=null,manifest=null}={}){
  if(!Array.isArray(raw?.nodes)||!Array.isArray(raw?.edges))throw Error('Invalid graph file.');
  if(collection&&raw.collection!==collection)throw Error('The collection file declared a different collection.');
  const anchors=attr(raw.anchors);
  const records=attr(raw.record_metadata);
  const receipts=new Map(receiptEntries(raw.receipts));
  for(const [id,value] of receipts){
-   const book=bookOf(id);
+   const book=bookOf(id,manifest?.collections);
    if(!book||(collection&&book!==collection)||!value||typeof value!=='object')throw Error('Invalid collection receipt.');
    const anchor=value.anchor??value.bjt_anchor;
    if(anchor!==undefined){
@@ -45,7 +47,7 @@ function unpack(raw,{linked=false,collection=null}={}){
  }
  const edges=raw.edges.map(e=>{
    if(e?.status!=='verified')throw Error('Unverified edge in published graph.');
-   const book=bookOf(e.sutta_ref);
+   const book=bookOf(e.sutta_ref,manifest?.collections);
    if(!book||(collection&&book!==collection))throw Error('Invalid edge collection.');
    if(linked)return e;
    const receipt=receipts.get(e.sutta_ref);
@@ -53,19 +55,19 @@ function unpack(raw,{linked=false,collection=null}={}){
  });
  return {nodes:raw.nodes,edges,anchors,record_metadata:records,receipts};
 }
-function verifyPublishedData(combined,core){
- const graph=verifiedGraph(combined,{linked:true,stableIds:true});
+function verifyPublishedData(combined,core,manifest){
+ const graph=verifiedGraph(combined,{linked:true,stableIds:true,manifest});
  const entityAttestations=new Map();
  for(const [id,counts] of Object.entries(core.entity_attestations??{})){
    if(!graph.nodes.has(id)||!counts||typeof counts!=='object')continue;
    const covered=graph.memberships.get(id)??new Set(),known=new Map();
-   for(const [book,count] of Object.entries(counts))if(Object.hasOwn(BOOKS,book)&&Number.isInteger(count)&&count>0){covered.add(book);known.set(book,count);}
+   for(const [book,count] of Object.entries(counts))if(Object.hasOwn(graph.books,book)&&Number.isInteger(count)&&count>0){covered.add(book);known.set(book,count);}
    graph.memberships.set(id,covered);entityAttestations.set(id,known);
  }
  return {...graph,entityAttestations,webShards:core.web_shards??{},corpusCounts:core.graph_counts??{},collectionCounts:core.collection_counts??{},sourceMetadata:core.source_metadata??null};
 }
 export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=globalThis.fetch,linked=true}={}){
- let core,coreUnpack,corePromise,lastGraph,revision=0,lastGraphRevision=-1;
+ let core,manifest,coreUnpack,corePromise,lastGraph,revision=0,lastGraphRevision=-1;
  const shards=new Map(),pending=new Map();
  const snapshot=()=>{
    if(!core)return null;
@@ -91,7 +93,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
        if(!records.has(id))records.set(id,metadata);
      }
    }
-   lastGraph=verifyPublishedData({nodes:[...nodes.values()],edges:[...edges.values()],anchors:Object.fromEntries(anchors),record_metadata:Object.fromEntries(records)},core,linked);
+   lastGraph=verifyPublishedData({nodes:[...nodes.values()],edges:[...edges.values()],anchors:Object.fromEntries(anchors),record_metadata:Object.fromEntries(records)},core,manifest);
    lastGraph.loadedBooks=new Set(shards.keys());
    lastGraphRevision=revision;
    return lastGraph;
@@ -100,23 +102,28 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    if(!corePromise)corePromise=read(fetcher,graphAsset(base,'data/core_graph.json'))
       .then(raw=>{
         const mapping=raw.web_shards;
-        if(!mapping||collectionIds.some(key=>!own(mapping,key)))throw Error('The collection manifest is incomplete.');
-        for(const key of collectionIds)graphAsset(base,mapping[key]);
-        const unpacked=unpack(raw,{linked});
+        manifest=normalizeManifest(raw);
+        const ids=Object.keys(manifest?.collections??BOOKS);
+        if(!mapping||ids.some(key=>!own(mapping,key))||Object.keys(mapping).length!==ids.length)throw Error('The collection manifest is incomplete.');
+        for(const key of ids)graphAsset(base,mapping[key]);
+        const unpacked=unpack(raw,{linked,manifest});
         if(unpacked.edges.some(e=>['mentions','part_of'].includes(e.relation_type)))throw Error('Structural edge in the core graph.');
-        const verified=verifyPublishedData(unpacked,raw,linked);
+        const verified=verifyPublishedData(unpacked,raw,manifest);
         core=raw;coreUnpack=unpacked;lastGraph={...verified,loadedBooks:new Set()};lastGraphRevision=revision;
         return lastGraph;
       }).catch(error=>{corePromise=null;throw error;});
    return corePromise;
  };
  const loadShard=async book=>{
-   if(!Object.hasOwn(BOOKS,book))throw Error('Unknown graph collection.');
    await loadCore();
+   if(!Object.hasOwn(manifest?.collections??BOOKS,book))throw Error('Unknown graph collection.');
    if(shards.has(book))return snapshot();
    if(pending.has(book))return pending.get(book);
-   const promise=read(fetcher,graphAsset(base,core.web_shards[book])).then(raw=>{
-     const part=unpack(raw,{linked,collection:book});
+   const url=graphAsset(base,core.web_shards[book]);
+   const mismatch=data=>manifest&&(data?.schema_version!==2||manifestRelease(data)!==manifest.release);
+   const promise=read(fetcher,url).then(data=>mismatch(data)?read(fetcher,url,undefined,'reload'):data).then(raw=>{
+     if(mismatch(raw))throw new ManifestMismatch();
+     const part=unpack(raw,{linked,collection:book,manifest});
      if(!linked)for(const ref of Object.keys(part.anchors)){
        const receipt=part.receipts.get(ref);
        if(!nonempty(receipt?.pali??receipt?.evidence_quote_pali)||!nonempty(receipt?.sinhala??receipt?.evidence_quote_sinhala))throw Error('A private collection receipt is not bilingual.');
@@ -128,13 +135,15 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    return promise;
  };
  const loadScope=async scope=>{
-   const books=booksInScope(scope);
+   await loadCore();
+   const books=booksInScope(scope,manifest?.collections);
    if(!books.length)throw Error('Unknown graph collection.');
    await Promise.all(books.map(loadShard));
    return snapshot();
  };
  const loadReceipt=async(ref,expectedAnchor)=>{
-   const book=bookOf(ref);
+   await loadCore();
+   const book=bookOf(ref,manifest?.collections);
    if(!book)throw Error('Invalid passage reference.');
    await loadShard(book);
    const part=shards.get(book),anchor=part.anchors[ref];
@@ -142,7 +151,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    const receipt=part.receipts.get(ref);
    const pali=receipt?.pali??receipt?.evidence_quote_pali,sinhala=receipt?.sinhala??receipt?.evidence_quote_sinhala;
    if(!linked&&(!nonempty(pali)||!nonempty(sinhala)))throw Error('A private collection receipt is not bilingual.');
-   return {anchor,pali:linked?undefined:pali,sinhala:linked?undefined:sinhala};
+   return {anchor,pali:linked?undefined:pali,sinhala:linked?undefined:sinhala,record:part.record_metadata[ref],manifest};
  };
  return {loadCore,loadShard,loadScope,loadReceipt,snapshot,hasBook:book=>shards.has(book)};
 }

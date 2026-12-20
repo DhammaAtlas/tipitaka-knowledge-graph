@@ -1,6 +1,9 @@
 // Generate disposable viewer assets. Public bundles deliberately carry no BJT
 // passages: Path Nirvana does not grant redistribution of the Sinhala text.
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile,readdir,rm} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {romanizePali} from './romanize-pali.mjs';
 import {resolve,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
@@ -8,8 +11,37 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const structure=new Set(['mentions','part_of']);
 const nodeKeys=['id','type','name_pali','name_sinhala','name_en','description','node_tier'];
 const edgeKeys=['source_id','target_id','relation_type','sutta_ref','status','editorial_scope','editorial_conditions'];
-const recordKeys=['collection','kind','sutta_id','bjt_anchor','source_commit','anchor_origin'];
+const recordKeys=['collection','kind','sutta_id','bjt_anchor','source_commit','anchor_origin','source_entries','bjt_anchor_end'];
 const pick=(object,fields)=>Object.fromEntries(fields.filter(key=>Object.hasOwn(object,key)).map(key=>[key,object[key]]));
+export const schemaVersion=2;
+const packDir=resolve(root,'packs');
+const readPack=name=>JSON.parse(readFileSync(resolve(packDir,name),'utf8'));
+
+export function makeManifest(graph,{allowFixtures=false}={}){
+  const {pin}=readPack('source.json');
+  if(!/^[a-f0-9]{40}$/.test(pin))throw Error('Invalid release source pin.');
+  const ids=Object.keys(graph.collections);
+  const entries=ids.map(id=>{
+    if(!/^[a-z][a-z0-9_-]*$/.test(id))throw Error('Invalid manifest collection slug.');
+    let pack;
+    try{pack=readPack(id+'.json');}catch(err){
+      if(!allowFixtures||err?.code!=='ENOENT')throw err;
+      return [id,{...graph.collections[id],id,title:{si:id,pi:id,en:id},color:'#aaaaaa'}];
+    }
+    const {title,color,source,page_count,max_source_bytes,source_reader,filename,record_kind}=pack;
+    if(pack.id!==id||typeof title?.si!=='string'||typeof title.pi!=='string'||typeof title.en!=='string'||
+        !/^#[a-f0-9]{6}$/i.test(color)||!/^public\/static\/text\/[a-z0-9-]+\.json$/.test(source?.path)||
+        !/^[a-f0-9]{64}$/.test(source.sha256)||!Number.isSafeInteger(page_count)||page_count<1||!Number.isSafeInteger(max_source_bytes))
+      throw Error('Invalid collection metadata for '+id);
+    return [id,{id,title,filename,color,record_kind,
+      source:{url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+pin+'/'+source.path,
+        sha256:source.sha256,page_count,reader:source_reader,max_bytes:max_source_bytes}}];
+  });
+  const journeys=readPack('guided_journeys.json').filter(j=>
+    j.steps.every(step=>Object.hasOwn(graph.record_metadata,step.sutta_ref)));
+  return {collections:Object.fromEntries(entries),journeys,source_commit:pin};
+}
+
 const byteStats=json=>({bytes:Buffer.byteLength(json),gzip_bytes:gzipSync(json,{level:9}).byteLength});
 
 export function publicGraph(ordinary) {
@@ -17,7 +49,12 @@ export function publicGraph(ordinary) {
       !ordinary.anchors || !ordinary.record_metadata || !ordinary.collections)
     throw Error('Generate the verified multi-text graph before packaging.');
   const graph={
-    nodes:ordinary.nodes.map(node=>pick(node,nodeKeys)),
+    nodes:ordinary.nodes.map(node=>{
+      const fields=pick(node,nodeKeys);
+      if(!node.node_tier)return fields;
+      const roman=romanizePali(node.name_pali);
+      return roman?{...fields,aliases:[roman]}:fields;
+    }),
     edges:ordinary.edges.map(edge=>{
       if (edge.status!=='verified' || !ordinary.anchors[edge.sutta_ref] ||
           !edge.evidence_quote_pali?.trim() || !edge.evidence_quote_sinhala?.trim())
@@ -32,16 +69,19 @@ export function publicGraph(ordinary) {
   return graph;
 }
 
-export function shardGraph(ordinary,{includeQuotes=false}={}) {
+export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}) {
   const old=publicGraph(ordinary);
   const {nodes,edges,anchors,record_metadata:records,collections}=old;
   const web_shards=Object.fromEntries(Object.keys(collections).map(book=>{
     if(!/^[a-z][a-z0-9_-]*$/.test(book)) throw Error('Invalid collection slug: '+book);
     return [book,'data/collections/'+book+'.json'];
   }));
-  const bucket=collection=>({collection,nodes:[],edges:[],anchors:{},record_metadata:{},receipts:{}});
+  const manifest=makeManifest(old,{allowFixtures});
+  const manifestBytes=JSON.stringify({schemaVersion,manifest,old,includeQuotes});
+  const build_id=createHash('sha256').update(manifestBytes).digest('hex');
+  const bucket=collection=>({collection,schema_version:schemaVersion,build_id,nodes:[],edges:[],anchors:{},record_metadata:{},receipts:{}});
   const shards=new Map(Object.keys(web_shards).map(book=>[book,bucket(book)]));
-  const core={...bucket('all'),collections,web_shards,entity_attestations:{},collection_counts:{},
+  const core={...bucket('all'),collections,manifest,web_shards,entity_attestations:{},collection_counts:{},
     graph_counts:{nodes:nodes.length,edges:edges.length,receipts:Object.keys(anchors).length}};
   const endpoints=new Map(nodes.map(n=>[n.id,n]));
   const attested=new Map();
@@ -102,6 +142,11 @@ export function shardGraph(ordinary,{includeQuotes=false}={}) {
 export async function writeWebShards(ordinary,dest,{includeQuotes=false}={}){
   const {old,core,shards}=shardGraph(ordinary,{includeQuotes});
   await mkdir(resolve(dest,'collections'),{recursive:true});
+  // Remove stale first-party JSON shards only; never retain withdrawn coverage.
+  for(const entry of await readdir(resolve(dest,'collections'),{withFileTypes:true})){
+    if(entry.isFile()&&/^[a-z][a-z0-9_-]*\.json$/.test(entry.name)&&!shards.has(entry.name.slice(0,-5)))
+      await rm(resolve(dest,'collections',entry.name));
+  }
   const data=JSON.stringify(core);
   await writeFile(resolve(dest,'core_graph.json'),data);
   const sizes={before:byteStats(JSON.stringify(old)),initial:byteStats(data),collections:{}};

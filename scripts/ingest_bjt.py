@@ -8,6 +8,7 @@ from urllib.request import urlopen
 from ingest_udana import build_udana
 from ingest_itivuttaka import build_itivuttaka
 from packs import PACKS, PIN, INPUTS, COLLECTIONS
+from source_ranges import OPTIONAL_FIELDS, verify_source_ranges
 
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/'data/raw'
@@ -102,7 +103,12 @@ def build_corpus(fetch=False):
     parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka}
     corpus={}
     for pack in PACKS:
-        section=parsers[pack.adapter](read_raw(f'{pack.filename}.json',fetch),tsv)
+        raw=read_raw(f'{pack.filename}.json',fetch)
+        source=json.loads(raw)
+        if len(source['pages'])!=pack.page_count or len(raw)>pack.max_source_bytes:
+            raise ValueError(f'Pinned source page/byte coverage mismatch: {pack.id}')
+        section=parsers[pack.adapter](raw,tsv)
+        verify_source_ranges(source,section[pack.record_key])
         if pack.index_key is None:
             corpus.update(section)
         else:
@@ -120,7 +126,8 @@ def receipt_index(index):
 
 def record_metadata(index):
     return {row['id']:dict(collection=pack.id,kind=pack.record_kind,
-            sutta_id=row.get('sutta_id',row['id']),bjt_anchor=row['bjt_anchor'])
+            sutta_id=row.get('sutta_id',row['id']),bjt_anchor=row['bjt_anchor'],
+            **{k:row[k] for k in sorted(OPTIONAL_FIELDS & row.keys())})
             for pack in PACKS for row in pack.rows(index)}
 
 if __name__=='__main__':

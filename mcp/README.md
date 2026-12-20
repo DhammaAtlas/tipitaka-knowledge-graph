@@ -75,20 +75,43 @@ dependencies, and build the hosted viewer (PowerShell uses
 npm --prefix web ci
 npm --prefix mcp ci
 VITE_HOSTED_RECEIPTS=1 npm --prefix web run build
-node mcp/build-worker.mjs web/dist deployment/server/index.js
+TIPITAKA_GRAPH_ASSET_DIR=deployment/graph-assets \
+  node mcp/build-worker.mjs web/dist deployment/server/index.js graph/verified_graph.json --assets-only
 ```
 
-Use `deployment/server/index.js` as the Cloudflare Worker ES module entry
-point. It serves the viewer and public graph on the same origin, and
-`POST /api/mcp` handles stateless Streamable HTTP. The packer uses the
-local verified graph as its input but embeds only the public node/edge map,
-source coordinates and collection metadata. No raw corpus or Pāli/Sinhala
-quote pairs are included in the distribution. The Web viewer independently
-loads source text from Path Nirvana for a selected citation.
+Publish the contents of `deployment/graph-assets/` to immutable storage. The
+package contains only verified labels, links, and coordinates: it never
+publishes copied verse text or the full graph monolith. Set an exact HTTPS
+asset prefix (with a trailing slash), and build the Worker using the same
+graph and viewer build:
 
-There is no persistent SSE stream, write scope, upstream fetch from the
-Worker, or account token. Native MCP HTTP clients are supported. Browser
-requests with an unexpected Origin are rejected.
+```sh
+TIPITAKA_GRAPH_ASSET_BASE=https://raw.githubusercontent.com/OWNER/REPO/FULL_COMMIT_SHA/ \
+  node mcp/build-worker.mjs web/dist deployment/server/index.js graph/verified_graph.json
+```
+
+Deploy `deployment/server/index.js` as the Worker ES module. The Worker keeps
+the static UI and a small path/size/digest manifest, but all graph JSON is
+external. It serves the same-origin viewer files and `POST /api/mcp`; the old
+monolithic graph route now returns HTTP 410. An alternative to the HTTPS
+prefix is a host-managed `ASSETS` binding (same paths), or a read-only R2
+`GRAPH_ASSETS` binding with object keys `<asset sha256>/<relative path>`.
+
+MCP handshake and tool listing read no graph assets. Search, concept
+comparison, and directed semantic paths read only `mcp_core_index.json`.
+An exact/sutta receipt reads the shard identified from its reference ID.
+A scoped structural path uses that collection only; an unscoped path loads
+the collection adjacency needed by the traversal. Concurrent reads are
+deduplicated; fetched bytes are size- and digest-checked and retained in a
+bounded isolate cache. Missing or inconsistent assets fail rather than
+returning an invented receipt.
+
+The viewer independently reads source text from Path Nirvana when a citation
+is opened. Public MCP fetches only its release-pinned quote-free graph assets.
+It is stateless, uses no account token or persistent SSE stream, and rejects
+an unexpected browser Origin. A range-aware receipt retains its start link
+plus validated `bjt_anchor_end` and aligned `source_entries` when supplied by
+the verified pipeline.
 
 ### Query scope and coverage
 

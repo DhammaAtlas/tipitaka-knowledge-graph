@@ -43,7 +43,8 @@ const script=s=>/\p{Script=Sinhala}/u.test(s)?'si':/^\p{Script=Latin}[\p{Script=
 export function searchIndex(nodes){
   const indexed=nodes.map(node=>({node,candidates:[
     ...[node.id,node.name_en,node.name_pali,node.name_sinhala].map(value=>[value,false]),
-    ...(aliases[node.id]??[]).map(value=>[value,true]),
+    ...(Object.hasOwn(aliases,node.id)?aliases[node.id]:[]).map(value=>[value,true]),
+    ...(Array.isArray(node.aliases)?node.aliases.filter(x=>typeof x==='string'&&x.length<=120).slice(0,32):[]).map(value=>[value,true]),
   ].map(([value,alias])=>({candidate:phrase(value),alias})).filter(x=>x.candidate).map(x=>({...x,script:script(x.candidate),chars:chars(x.candidate)}))}));
   return (query)=>{
     const q=phrase(query), qChars=chars(q), qs=script(q);

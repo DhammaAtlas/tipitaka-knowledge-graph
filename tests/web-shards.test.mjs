@@ -56,3 +56,30 @@ test('refuses mixed-book structural endpoints and unverified edges',()=>{
  wrong.edges[0].status='needs_review';
  assert.throws(()=>shardGraph(wrong),/Expected only verified edges/);
 });
+
+test('public export preserves asymmetric row locators but not source text, and rejects cross-release mixing by identity',()=>{
+ const source=graph(),ref='iti1#s1';
+ const source_entries={pali:[{page_idx:0,entry_idx:1},{page_idx:0,entry_idx:2}],sinhala:[{page_idx:0,entry_idx:1}]};
+ Object.assign(source.record_metadata[ref],{bjt_anchor:source.anchors[ref],bjt_anchor_end:'kn-iti/0-2',source_entries});
+ const first=shardGraph(source),iti=first.shards.get('iti');
+ assert.deepEqual(iti.record_metadata[ref].source_entries,source_entries);
+ assert.equal(iti.record_metadata[ref].bjt_anchor_end,'kn-iti/0-2');
+ assert.equal(iti.schema_version,first.core.schema_version);
+ assert.equal(iti.build_id,first.core.build_id);
+ assert.equal(shardGraph(source).core.build_id,first.core.build_id);
+ assert.notEqual(shardGraph(source,{includeQuotes:true}).core.build_id,first.core.build_id);
+ source.anchors[ref]='kn-iti/0-3';
+ assert.notEqual(shardGraph(source).core.build_id,first.core.build_id);
+ assert.doesNotMatch(JSON.stringify(iti),/evidence_quote_|private-/);
+});
+
+test('manifest projection carries all locales, pinned source metadata and Romanized aliases',()=>{
+ const source=graph();
+ source.nodes[0].name_pali='නිබ්බාණ';
+ const {core}=shardGraph(source);
+ assert.deepEqual(core.nodes.find(n=>n.id==='example').aliases,['nibbāṇa']);
+ assert.deepEqual(core.manifest.collections.iti.title,{si:'ඉතිවුත්තකය',pi:'ඉතිවුත්තක',en:'Itivuttaka'});
+ assert.equal(core.manifest.collections.iti.source.reader,'iti');
+ assert.match(core.manifest.collections.iti.source.url,/^https:\/\/raw\.githubusercontent\.com\/pathnirvana\/tipitaka\.lk\/[a-f\d]{40}\/public\/static\/text\/kn-iti\.json$/);
+ assert.match(core.manifest.collections.iti.source.sha256,/^[a-f\d]{64}$/);
+});

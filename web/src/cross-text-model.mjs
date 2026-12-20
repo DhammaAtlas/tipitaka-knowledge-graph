@@ -1,3 +1,4 @@
+import {receiptLinks} from './reading-model.mjs';
 // Compare verified attestations without promoting co-occurrence into a claim.
 const selectedBooks = [
   {id:'dhp',label:'Dhammapada',short:'Dhp',anchor:'kn-dhp'},
@@ -16,21 +17,23 @@ export function compareAcrossTexts(graph, focus) {
   const node=graph.nodes instanceof Map?graph.nodes.get(id):graph.nodes?.find(n=>n.id===id);
   if(!node||!entities.has(node.type))return null;
   const links=graph.links instanceof Map?(graph.links.get(id)??[]):graph.edges?.filter(e=>e.source_id===id||e.target_id===id)??[];
-  const sections=selectedBooks.map(book=>({...book,items:[],known:new Set()}));
+  const configured=graph.manifest?.collections;
+ const sections=(configured?Object.values(configured).map(book=>({id:book.id,label:book.label,anchor:book.filename})):selectedBooks).map(book=>({...book,items:[],known:new Set()}));
   for(const edge of links){
     if(edge.status!=='verified')continue;
     const ref=edge.sutta_ref;
     const metadata=get(graph.records??graph.record_metadata,ref);
     const book=sections.find(b=>b.id===(metadata?.collection??edge.book));
     const anchor=get(graph.anchors,ref);
-    if(!book||typeof anchor!=='string'||!anchor.startsWith(book.anchor+'/')||!/^kn-[a-z]+\/[0-9]+-[0-9]+$/.test(anchor))continue;
+    const source=receiptLinks(ref,anchor,graph.manifest,metadata);
+    if(!book||!source)continue;
     const identity=[ref,edge.source_id,edge.relation_type,edge.target_id].join('|');
     if(book.known.has(identity))continue;
     book.known.add(identity);
     book.items.push({
       edge,ref,kind:metadata?.kind??'verse',
-      sourcePali:'https://tipitaka.lk/'+anchor+'/pali',
-      sourceSinhala:'https://tipitaka.lk/'+anchor+'/sinh',
+      sourcePali:source.pali,
+      sourceSinhala:source.sinhala,
     });
   }
   for(const book of sections){

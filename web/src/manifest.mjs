@@ -1,0 +1,51 @@
+const idPattern=/^[a-z]{2,12}[a-z0-9_-]{0,12}$/;
+const releasePattern=/^[A-Za-z0-9_.-]{1,125}$/;
+const rawSource=/^https:\/\/raw\.githubusercontent\.com\/pathnirvana\/tipitaka\.lk\/[a-f0-9]{40}\/public\/static\/text\/(kn-[a-z0-9-]+|[a-z0-9-]+)\.json$/;
+const readers=new Set(['dhp','ud','iti','nikaya','range']);
+export const validPackId=x=>typeof x==='string'&&idPattern.test(x);
+export const manifestRelease=x=>{const r=x?.build_id??x?.manifest_version??x?.manifest?.version??x?.manifest?.release??x?.version;return typeof r==='string'&&releasePattern.test(r)?r:null;};
+export class ManifestMismatch extends Error{constructor(){super('The graph data and this release do not match. Reload and try again.');this.name='ManifestMismatch';}}
+function normalizeSource(input,book){
+ const s=input?.source??{};
+ const match=typeof s.url==='string'&&rawSource.exec(s.url);
+ const file=s.filename??input.filename??match?.[1];
+ const pages=s.page_count??input.page_count,reader=s.reader??input.source_reader??s.source_reader;
+ if(!match||match[1]!==file||typeof s.sha256!=='string'||!/^[a-f0-9]{64}$/.test(s.sha256)||!Number.isInteger(pages)||pages<1||pages>5000||!readers.has(reader))throw Error('Invalid pinned source for '+book+'.');
+ const max=s.max_bytes??s.max_source_bytes??input.max_source_bytes??32*1024*1024;
+ if(!Number.isSafeInteger(max)||max<1||max>64*1024*1024)throw Error('Invalid source size limit.');
+ return Object.freeze({url:s.url,hash:s.sha256,pages,reader,file,max});
+}
+export function normalizeManifest(raw){
+ if(!raw?.manifest){if(raw?.schema_version!==undefined||raw?.build_id!==undefined)throw new ManifestMismatch();return null;}
+ const release=manifestRelease(raw);
+ if(!release||raw.schema_version!==2)throw new ManifestMismatch();
+ const {collections,journeys=[]}=raw.manifest;
+ if(!collections||typeof collections!=='object'||Array.isArray(collections)||!Object.keys(collections).length||Object.keys(collections).length>36||!Array.isArray(journeys))throw Error('Invalid graph manifest.');
+ const entries=Object.entries(collections).map(([id,pack])=>{
+   const titles=pack.titles??pack.title;
+   if(!validPackId(id)||!titles||['si','pi','en'].some(lang=>typeof titles[lang]!=='string'||!titles[lang].trim()||titles[lang].length>160)||typeof pack.color!=='string'||!/^#[0-9a-f]{6}$/i.test(pack.color))throw Error('Invalid collection metadata.');
+   const source=normalizeSource(pack,id);
+   return [id,Object.freeze({id,titles,source,filename:source.file,label:titles.en,color:pack.color})];
+ });
+ const ids=new Set();for(const j of journeys){
+   if(!j||typeof j.id!=='string'||!/^[a-z0-9-]{1,76}$/.test(j.id)||ids.has(j.id)||!Array.isArray(j.steps)||typeof j.title!=='string')throw Error('Invalid guided journey metadata.');
+   ids.add(j.id);
+ }
+ return Object.freeze({release,collections:Object.freeze(Object.fromEntries(entries)),journeys:Object.freeze(journeys)});
+}
+export function inferPack(ref,books){
+ if(typeof ref!=='string'||!books||ref.length>150)return null;
+ const ids=Object.keys(books).sort((a,b)=>b.length-a.length||a.localeCompare(b));
+ for(const id of ids){
+   if(!validPackId(id)||!ref.startsWith(id))continue;
+   const tail=ref.slice(id.length);
+   if(/^[1-9]\d*(?:\.[1-9]\d*)?(?:#s(?:0[1-9]|[1-9]\d+))?$/.test(tail)||/^-vagga-\d+$/.test(tail))return id;
+ }
+ return null;
+}
+export function nativeAnchor(anchor,books,book){
+ if(typeof anchor!=='string'||!book||!books?.[book])return null;
+ const m=/^([a-z][a-z0-9-]{1,34})\/(0|[1-9][0-9]{0,4})-(0|[1-9][0-9]{0,4})$/.exec(anchor);
+ const meta=books[book];
+ return m&&m[1]===meta.filename&&+m[2]<(meta.source?.pages??100000)?{file:m[1],page:+m[2],entry:+m[3]}:null;
+}

@@ -1,15 +1,18 @@
+import {inferPack,nativeAnchor} from './manifest.mjs';
 export const key = x => String(x ?? '').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
 const usable = x => typeof x==='string' && !!x.trim() && !/^[-–—]+$/.test(x.trim());
 export const label = (n,lang) => [n?.['name_'+lang],n?.name_en,n?.name_sinhala,n?.id].find(usable) || '';
 export const BOOKS={dhp:{label:'Dhammapada',filename:'kn-dhp',color:'#f0b85d'},ud:{label:'Udāna',filename:'kn-ud',color:'#82b0ff'},iti:{label:'Itivuttaka',filename:'kn-iti',color:'#ef82c2'}};
-export function bookOf(ref){
+export function bookOf(ref,books){
+ if(books)return inferPack(ref,books);
  if (typeof ref!=='string') return null;
  if (/^dhp[1-9][0-9]{0,2}$/.test(ref)&&+ref.slice(3)<=423)return 'dhp';
  if (/^ud[1-8][.](?:[1-9]|10)#s(?:0[1-9]|[1-9][0-9]{1,2})$/.test(ref))return 'ud';
  if (/^iti(?:[1-9]|[1-9][0-9]|10[0-9]|11[0-2])#s(?:0[1-9]|[1-9][0-9]{1,2})$/.test(ref))return 'iti';
  return null;
 }
-export function verifiedGraph(raw,{linked=false,stableIds=false}={}) {
+export function verifiedGraph(raw,{linked=false,stableIds=false,manifest=null}={}) {
+  const books=manifest?.collections??null;
   if (!Array.isArray(raw?.nodes) || !Array.isArray(raw?.edges)) throw Error('The generated graph has the wrong format.');
   const nodes = new Map();
   for(const n of raw.nodes) {
@@ -19,16 +22,16 @@ export function verifiedGraph(raw,{linked=false,stableIds=false}={}) {
   const anchors=new Map(Object.entries(raw.anchors??{}));
   const records=new Map(Object.entries(raw.record_metadata??{}));
   for(const [ref,anchor] of anchors){
-    const b=bookOf(ref);
-    if(!b||typeof anchor!=='string'||!anchor.startsWith(BOOKS[b].filename+'/')||!/^kn-(?:dhp|ud|iti)\/[0-9]{1,3}-[0-9]{1,3}$/.test(anchor))throw Error('Invalid BJT citation anchor.');
+    const b=bookOf(ref,books);
+    if(!b||!nativeAnchor(anchor,books??BOOKS,b))throw Error('Invalid BJT citation anchor.');
   }
   const edges = [];
   const links = new Map();
   for(const [i,e] of raw.edges.entries()) {
     if(e.status!=='verified') continue;
-    if(!nodes.has(e.source_id) || !nodes.has(e.target_id) || !bookOf(e.sutta_ref) || (linked ? !anchors.has(e.sutta_ref) : !e.evidence_quote_pali?.trim() || !e.evidence_quote_sinhala?.trim()))
+    if(!nodes.has(e.source_id) || !nodes.has(e.target_id) || !bookOf(e.sutta_ref,books) || (linked ? !anchors.has(e.sutta_ref) : !e.evidence_quote_pali?.trim() || !e.evidence_quote_sinhala?.trim()))
       throw Error('A verified edge has no valid bilingual receipt or endpoint.');
-    const edge={...e,id:stableIds?JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref]):i,book:bookOf(e.sutta_ref)};
+    const edge={...e,id:stableIds?JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref]):i,book:bookOf(e.sutta_ref,books)};
     edges.push(edge);
     for(const id of new Set([e.source_id,e.target_id])) {
       if(!links.has(id)) links.set(id,[]);
@@ -40,7 +43,7 @@ export function verifiedGraph(raw,{linked=false,stableIds=false}={}) {
     if(!memberships.has(id))memberships.set(id,new Set());
     memberships.get(id).add(e.book);
   }
-  return {nodes,edges,links,anchors,records,memberships,collection:'all'};
+  return {nodes,edges,links,anchors,records,memberships,books:books??BOOKS,manifest,collection:'all'};
 }
 export function scopeGraph(graph,collection){
  if(collection==='all')return graph;
@@ -55,21 +58,25 @@ export const isContextual = n => n?.node_tier==='contextual_phrase';
 export function galaxyColor(n,g){
  if(isContextual(n))return '#ac9bbc';
  const b=g.memberships.get(n.id);
- return b?.size===3?'#c9ff72':b?.size===2?'#72dfb7':BOOKS[b?.values().next().value]?.color??'#b7c7db';
+ return b?.size>=3?'#c9ff72':b?.size===2?'#72dfb7':(g.books??BOOKS)[b?.values().next().value]?.color??'#b7c7db';
 }
-export function galaxyForce(memberships,mode){
+export function galaxyForce(memberships,mode,books=BOOKS){
  let nodes=[];
  const scale=mode==='full'?1:.62;
- const points={dhp:[-205,83],ud:[205,83],iti:[0,-210]};
+ const layoutKeys=Object.keys(books);
+ const points=layoutKeys.length===3&&layoutKeys.every(id=>Object.hasOwn(BOOKS,id))?{dhp:[-205,83],ud:[205,83],iti:[0,-210]}:Object.fromEntries(layoutKeys.map((id,index)=>{
+   const angle=index*Math.PI*2/layoutKeys.length-Math.PI/2;
+   return [id,[Math.cos(angle)*210,Math.sin(angle)*210]];
+ }));
  function force(alpha){
    for(const n of nodes){const b=memberships.get(n.id);if(!b?.size)continue;
      let x=0,y=0;
      if(b.size<3||isContextual(n)) {
-       for(const book of b){x+=points[book][0];y+=points[book][1];}
+       for(const book of b){x+=points[book]?.[0]??0;y+=points[book]?.[1]??0;}
        x=x*scale/b.size;y=y*scale/b.size;
      }
      if(isContextual(n)){const angle=[...n.id].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,0)%360*Math.PI/180; x+=Math.cos(angle)*92;y+=Math.sin(angle)*92;}
-     const strength=isContextual(n)?.045:b.size===3?.13:b.size===2?.073:.048;
+     const strength=isContextual(n)?.045:b.size>=3?.13:b.size===2?.073:.048;
      n.vx+=(x-n.x)*alpha*strength;
      n.vy+=(y-n.y)*alpha*strength;
      n.vz-=n.z*alpha*.02;
@@ -118,7 +125,7 @@ export function viewGraph(graph,mode,includeContext=false) {
 export function constellation(graph,mode) {
   const visible=viewGraph(graph,mode==='full'?'full':'concept',mode==='contextual');
   if(mode!=='canonical'||graph.collection!=='all')return visible;
-  for(const [id,node] of graph.nodes)if(node.type==='Concept'&&!isContextual(node)&&graph.memberships.get(id)?.size===3)
+  for(const [id,node] of graph.nodes)if(node.type==='Concept'&&!isContextual(node)&&graph.memberships.get(id)?.size>=3)
     visible.nodes.set(id,node);
   return visible;
 }
@@ -133,7 +140,7 @@ export function hubLabels(graph) {
   const choose=(types,n)=>[...graph.nodes.values()].filter(node=>types.includes(node.type)&&!isContextual(node))
     .sort((a,b)=>(degrees.get(b.id)??0)-(degrees.get(a.id)??0)||a.id.localeCompare(b.id))
     .slice(0,n).map(node=>node.id);
-  const shared=choose(['Concept','Person'],graph.nodes.size).filter(id=>graph.memberships.get(id)?.size===3).slice(0,5);
+  const shared=choose(['Concept','Person'],graph.nodes.size).filter(id=>graph.memberships.get(id)?.size>=3).slice(0,5);
   return new Set([...shared,...choose(['Concept','Person'],graph.nodes.size).filter(id=>!shared.includes(id)).slice(0,8-shared.length),...choose(['Vagga'],5)]);
 }
 
