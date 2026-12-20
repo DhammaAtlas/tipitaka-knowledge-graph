@@ -74,7 +74,7 @@ def node(id,type,pali,si,en,description):
     return obj
 
 def mention_sides(adapter,row,key):
-    if adapter in {'snp','snp-2','snp-3','snp-4','snp-5'}:
+    if adapter in {'snp','snp-2','snp-3','snp-4','snp-5','khp'}:
         return sides(row,key,LEX) if key in SNP_TERMS else (False,False)
     if adapter=='dhp':
         return (True,True) if contextual_epithet(row,key) else sides(row,key,LEX) if key in LEX else (False,False)
@@ -95,8 +95,8 @@ def edge(row,s,t,r):
     return dict(source_id=s,target_id=t,relation_type=r,sutta_ref=row['id'],evidence_quote_pali=row['pali'],evidence_quote_sinhala=row['sinhala'],status='needs_review')
 
 SNP_TERMS={k:LEX[k] for k in UD_MENTIONS}
-TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS,'snp':SNP_TERMS,'snp-2':SNP_TERMS,'snp-3':SNP_TERMS,'snp-4':SNP_TERMS,'snp-5':SNP_TERMS}
-PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{},'snp-2':{},'snp-3':{},'snp-4':{},'snp-5':{}}
+TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS,'snp':SNP_TERMS,'snp-2':SNP_TERMS,'snp-3':SNP_TERMS,'snp-4':SNP_TERMS,'snp-5':SNP_TERMS,'khp':SNP_TERMS}
+PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{},'snp-2':{},'snp-3':{},'snp-4':{},'snp-5':{},'khp':{}}
 # Promotions change metadata only; existing corpus labels and rules remain authoritative.
 for _promoted_id,_expected_pali in CANONICAL_PROMOTIONS.items():
     _phrase_forms=[pa for labels in PHRASE_LABELS.values() for key,(_,pa) in labels.items() if key==_promoted_id]
@@ -110,9 +110,9 @@ for _raw_rule in (GRAPH/'suttanipata_semantic_rules.tsv').read_text(encoding='ut
     if _rule in SEMANTIC_SNP or _source==_target or not _scope or len(_digest)!=64:
         raise ValueError(f'Invalid Sutta Nipāta semantic rule: {_rule}')
     SEMANTIC_SNP[_rule]=(_scope,_digest)
-FINGERPRINT_RULES={'dhp':V3,'ud':SEMANTIC_UD,'iti':SEMANTIC_ITI,'snp':SEMANTIC_SNP,'snp-2':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp2.')},'snp-3':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp3.')},'snp-4':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp4.')},'snp-5':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp5.')}}
+FINGERPRINT_RULES={'dhp':V3,'ud':SEMANTIC_UD,'iti':SEMANTIC_ITI,'snp':SEMANTIC_SNP,'snp-2':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp2.')},'snp-3':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp3.')},'snp-4':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp4.')},'snp-5':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp5.')},'khp':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('khp')}}
 FINGERPRINT_RULES['snp']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp1.')}
-SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-2':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-3':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-4':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-5':('සුත්තනිපාත','සූත්‍රනිපාත කොටස')}
+SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-2':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-3':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-4':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-5':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'khp':('ඛුද්දකපාඨ','ඛුද්දකපාඨ කොටස')}
 
 def extract_nodes(index):
     nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
@@ -130,7 +130,7 @@ def extract_nodes(index):
                 desc=f'Native {pack.label} text group'
             else:
                 title=c['english']
-                desc=f"{pack.label} chapter {c['number']}"
+                desc=f"{pack.label} book grouping" if c.get("group_kind")=="book" else f"{pack.label} chapter {c['number']}"
             nodes.append(node(c['id'],'Vagga',c['pali'],c['sinhala'],title,desc))
         for discourse in section.get('suttas',()):
             ref=discourse['id']
@@ -147,7 +147,7 @@ def extract_nodes(index):
                 title=f"{pack.label} {ref_number.replace('#s',' / segment ')}"
                 nodes.append(node(ref,'Segment',f'{pali} පාඨභාගො',si,title,
                                   ('One exact aligned BJT passage; multiple source rows may share one translation'
-                                   if pack.ref_prefix else 'One verbatim aligned BJT source row; not a whole discourse')))
+                                   if pack.ref_prefix or 'source_entries' in row else 'One verbatim aligned BJT source row; not a whole discourse')))
     return nodes
 
 def extract(index):

@@ -151,7 +151,7 @@ export function indexGraph(raw,{sourceFree=false}={}){
           const pack=lookupCollection(raw,ref,{collection:book}), range=receiptRange(extra??{},pack?.allowed);
           const lane=lang=>{const first=range.source_entries?.[lang]?.[0];return first?anchor.split('/')[0]+'/'+first.page_idx+'-'+first.entry_idx:anchor;};
           return {ref,sutta_id:unit??ref.split('#')[0],source_pali:origin+lane('pali')+'/pali',source_sinhala:origin+lane('sinhala')+'/sinh',...range};
-        })}:{label,verified_edges:0,distinct_receipts:0,relation_counts:{},examples:[]}];
+        })}:{label,verified_edges:0,distinct_receipts:0,relation_counts:Object.create(null),examples:[]}];
       }));
       const empty=!Object.values(texts).some(b=>b.verified_edges>0);
       return {concept,texts,...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'};

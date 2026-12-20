@@ -1,3 +1,4 @@
+import {buildKhpLocatorMap} from './khp-source.mjs';
 import {buildParaLocatorMap} from './para-source.mjs';
 import {buildAtthaLocatorMap} from './attha-source.mjs';
 import {buildMahaLocatorMap} from './maha-source.mjs';
@@ -188,15 +189,15 @@ export function createInlineReceiptLoader({
   }
   return async function loadInlineReceipt(locator) {
     const target=parseLocator(locator),meta=target.meta,key=[meta.hash,meta.reader,meta.file].join(':');
-    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):meta.reader==='snp'?buildSnpLocatorMap(book):meta.reader==='snp-2'?buildCulaLocatorMap(book):meta.reader==='snp-3'?buildMahaLocatorMap(book):meta.reader==='snp-4'?buildAtthaLocatorMap(book):meta.reader==='snp-5'?buildParaLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
+    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):meta.reader==='snp'?buildSnpLocatorMap(book):meta.reader==='snp-2'?buildCulaLocatorMap(book):meta.reader==='snp-3'?buildMahaLocatorMap(book):meta.reader==='snp-4'?buildAtthaLocatorMap(book):meta.reader==='snp-5'?buildParaLocatorMap(book):meta.reader==='khp'?buildKhpLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
     const {book,map}=await pending.get(key);
-    if(['snp-2','snp-5'].includes(meta.reader)){
+    if(['snp-2','snp-5','khp'].includes(meta.reader)){
       const pair=map.get(target.sutta_ref), actual=target.record?.source_entries;
       const same=(a,b)=>['pali','sinhala'].every(l=>Array.isArray(a?.[l])&&a[l].length===b[l].length&&
         a[l].every((coord,i)=>coord?.page_idx===b[l][i].page_idx&&coord?.entry_idx===b[l][i].entry_idx));
       if(!pair||pair.bjt_anchor!==target.bjt_anchor||pair.bjt_anchor_end!==target.record?.bjt_anchor_end||
         (pair.source_entries?!same(actual,pair.source_entries):actual!==undefined))
-        throw Error('The source row does not match this pinned Sutta Nipāta passage.');
+        throw Error('The source row does not match this pinned passage.');
       const {source_entries,...result}=pair;return Object.freeze(result);
     }
     if(target.record?.source_entries||['range','nikaya'].includes(meta.reader)){

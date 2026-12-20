@@ -1,7 +1,7 @@
 const idPattern=/^[a-z]{2,12}[a-z0-9_-]{0,12}$/;
 const releasePattern=/^[A-Za-z0-9_.-]{1,125}$/;
 const rawSource=/^https:\/\/raw\.githubusercontent\.com\/pathnirvana\/tipitaka\.lk\/[a-f0-9]{40}\/public\/static\/text\/(kn-[a-z0-9-]+|[a-z0-9-]+)\.json$/;
-const readers=new Set(['dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','nikaya','range']);
+const readers=new Set(['dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','nikaya','range']);
 export const validPackId=x=>typeof x==='string'&&idPattern.test(x);
 export const manifestRelease=x=>{const r=x?.build_id??x?.manifest_version??x?.manifest?.version??x?.manifest?.release??x?.version;return typeof r==='string'&&releasePattern.test(r)?r:null;};
 export class ManifestMismatch extends Error{constructor(){super('The graph data and this release do not match. Reload and try again.');this.name='ManifestMismatch';}}
@@ -16,6 +16,7 @@ function normalizeSource(input,book){
  if(reader==='snp-3'&&(book!=='snp-3'||file!=='kn-snp-3'||pages!==60||input.ref_prefix!=='snp3.'))throw Error('The Mahāvagga reader supports only the pinned BJT Sutta Nipāta Mahāvagga file.');
  if(reader==='snp-4'&&(book!=='snp-4'||file!=='kn-snp-4'||pages!==32||input.ref_prefix!=='snp4.'))throw Error('The Aṭṭhakavagga reader supports only the pinned BJT Sutta Nipāta Aṭṭhakavagga file.');
  if(reader==='snp-5'&&(book!=='snp-5'||file!=='kn-snp-5'||pages!==24||input.ref_prefix!=='snp5.'))throw Error('The Pārāyanavagga reader supports only the pinned BJT Sutta Nipāta Pārāyanavagga file.');
+ if(reader==='khp'&&(book!=='khp'||file!=='kn-khp'||pages!==11||input.ref_prefix))throw Error('The Khuddakapāṭha reader supports only its pinned BJT file.');
  const max=s.max_bytes??s.max_source_bytes??input.max_source_bytes??32*1024*1024;
  if(!Number.isSafeInteger(max)||max<1||max>64*1024*1024)throw Error('Invalid source size limit.');
  return Object.freeze({url:s.url,hash:s.sha256,pages,reader,file,max});

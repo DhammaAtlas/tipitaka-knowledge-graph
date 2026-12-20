@@ -40,6 +40,9 @@
     {"id":"receipt-para-prologue-1010-1012","tool":"get_verse_receipt","args":{"ref":"snp5.1#s31","collection":"snp-5"},"expect":{"kind":"receipt","ref":"snp5.1#s31","anchor":"kn-snp-5/2-8"}},
     {"id":"receipt-para-closing-range-1141-1142","tool":"get_verse_receipt","args":{"ref":"snp5.19#s06","collection":"snp-5"},"expect":{"kind":"receipt","ref":"snp5.19#s06","anchor":"kn-snp-5/22-0"}},
     {"id":"path-para-birth-conditions-suffering","tool":"find_sutta_path","args":{"from_concept":"jati","to_concept":"dukkha","directed":true,"collection":"snp-5"},"expect":{"kind":"path","first":["jati","conditions","dukkha","snp5.5#s03"],"direction":"forward"}},
+    {"id":"receipt-khp-going-for-refuge","tool":"get_verse_receipt","args":{"ref":"khp1#s01","collection":"khp"},"expect":{"kind":"receipt","ref":"khp1#s01","anchor":"kn-khp/0-6"}},
+    {"id":"receipt-khp-tirokudda-3-to-5","tool":"get_verse_receipt","args":{"ref":"khp7#s03","collection":"khp"},"expect":{"kind":"receipt","ref":"khp7#s03","anchor":"kn-khp/6-8"}},
+    {"id":"path-khp-blessings-fools-wise","tool":"find_sutta_path","args":{"from_concept":"bala","to_concept":"pandita","directed":true,"collection":"khp"},"expect":{"kind":"path","first":["bala","contrasts_with","pandita","khp5#s03"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

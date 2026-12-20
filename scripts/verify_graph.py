@@ -238,6 +238,12 @@ if __name__=='__main__':
         numbered_gatha_rows=para['gatha_rows'],prose_rows=para['prose_rows'],range_receipts=para['range_receipts'],
         documented_crosswalk_rows=para['documented_crosswalk_rows'],
         rejected_crosswalk_rows=para['rejected_crosswalk_rows'])
+    khp=index['khuddakapatha']
+    by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
+        suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),
+        numbered_gatha_rows=khp['gatha_rows'],prose_rows=khp['prose_rows'],range_receipts=khp['range_receipts'],
+        editorial_labels_excluded=khp['editorial_labels_excluded'],
+        documented_crosswalk_rows=khp['documented_crosswalk_rows'],native_heading_fallbacks=khp['native_heading_fallbacks'])
     concepts={n['id'] for n in nodes if n['type'] in {'Concept','Person','Place','Event'}}
     memberships={k:set() for k in concepts}
     for e in ok:
