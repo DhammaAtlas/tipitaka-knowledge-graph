@@ -74,7 +74,7 @@ def node(id,type,pali,si,en,description):
     return obj
 
 def mention_sides(adapter,row,key):
-    if adapter in {'snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6'}:
+    if adapter in {'snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7'}:
         return sides(row,key,LEX) if key in SNP_TERMS else (False,False)
     if adapter=='dhp':
         return (True,True) if contextual_epithet(row,key) else sides(row,key,LEX) if key in LEX else (False,False)
@@ -95,8 +95,8 @@ def edge(row,s,t,r):
     return dict(source_id=s,target_id=t,relation_type=r,sutta_ref=row['id'],evidence_quote_pali=row['pali'],evidence_quote_sinhala=row['sinhala'],status='needs_review')
 
 SNP_TERMS={k:LEX[k] for k in UD_MENTIONS}
-TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS,'snp':SNP_TERMS,'snp-2':SNP_TERMS,'snp-3':SNP_TERMS,'snp-4':SNP_TERMS,'snp-5':SNP_TERMS,'khp':SNP_TERMS,'thag':SNP_TERMS,'thag-2':SNP_TERMS,'thag-3':SNP_TERMS,'thag-4':SNP_TERMS,'thag-5':SNP_TERMS,'thag-6':SNP_TERMS}
-PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{},'snp-2':{},'snp-3':{},'snp-4':{},'snp-5':{},'khp':{},'thag':{},'thag-2':{},'thag-3':{},'thag-4':{},'thag-5':{},'thag-6':{}}
+TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS,'snp':SNP_TERMS,'snp-2':SNP_TERMS,'snp-3':SNP_TERMS,'snp-4':SNP_TERMS,'snp-5':SNP_TERMS,'khp':SNP_TERMS,'thag':SNP_TERMS,'thag-2':SNP_TERMS,'thag-3':SNP_TERMS,'thag-4':SNP_TERMS,'thag-5':SNP_TERMS,'thag-6':SNP_TERMS,'thag-7':SNP_TERMS}
+PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{},'snp-2':{},'snp-3':{},'snp-4':{},'snp-5':{},'khp':{},'thag':{},'thag-2':{},'thag-3':{},'thag-4':{},'thag-5':{},'thag-6':{},'thag-7':{}}
 # Promotions change metadata only; existing corpus labels and rules remain authoritative.
 for _promoted_id,_expected_pali in CANONICAL_PROMOTIONS.items():
     _phrase_forms=[pa for labels in PHRASE_LABELS.values() for key,(_,pa) in labels.items() if key==_promoted_id]
@@ -117,8 +117,9 @@ FINGERPRINT_RULES['thag-3']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startsw
 FINGERPRINT_RULES['thag-4']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag4.')}
 FINGERPRINT_RULES['thag-5']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag5.')}
 FINGERPRINT_RULES['thag-6']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag6.')}
+FINGERPRINT_RULES['thag-7']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag7.')}
 FINGERPRINT_RULES['snp']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp1.')}
-SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-2':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-3':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-4':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-5':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'khp':('ඛුද්දකපාඨ','ඛුද්දකපාඨ කොටස'),'thag':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-2':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-3':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-4':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-5':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-6':('ථෙරගාථා','ථේරගාථා කොටස')}
+SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-2':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-3':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-4':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-5':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'khp':('ඛුද්දකපාඨ','ඛුද්දකපාඨ කොටස'),'thag':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-2':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-3':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-4':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-5':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-6':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-7':('ථෙරගාථා','ථේරගාථා කොටස')}
 
 def extract_nodes(index):
     nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
