@@ -248,6 +248,11 @@ if __name__=='__main__':
         suttas=len(two['suttas']),segments=len(two['segments']),book_groups=len(two['chapters']),
         numbered_gatha_rows=two['gatha_rows'],prose_rows=two['prose_rows'],range_receipts=two['range_receipts'],
         documented_crosswalk_starts=two['documented_crosswalk_starts'])
+    three=index['theragatha_three']
+    by_book['thag-3'].update(scope='Theragāthā Tikanipāta only; shared physical source with Ekakanipāta and Dukanipāta.',
+        suttas=len(three['suttas']),segments=len(three['segments']),book_groups=len(three['chapters']),
+        numbered_gatha_rows=three['gatha_rows'],prose_rows=three['prose_rows'],range_receipts=three['range_receipts'],
+        documented_crosswalk_starts=three['documented_crosswalk_starts'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),
