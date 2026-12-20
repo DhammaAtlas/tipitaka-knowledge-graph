@@ -15,7 +15,7 @@ export function buildMcpShards(ordinary){
    .filter(n=>n.type==='Concept'||n.type==='Person')
    .map(n=>[n.id,Object.fromEntries(Object.entries(publicIndex.compare(n.id,{limit:50}).texts)
       .filter(([,book])=>book.verified_edges>0).map(([id,{label,...summary}])=>[id,{...summary,
-       examples:summary.examples.map(({ref,sutta_id})=>[ref,old.anchors[ref],...(sutta_id===ref.split('#')[0]?[]:[sutta_id])]),
+       examples:summary.examples.map(({ref,sutta_id,source_entries,bjt_anchor_end})=>source_entries?[ref,old.anchors[ref],sutta_id===ref.split('#')[0]?null:sutta_id,{source_entries,bjt_anchor_end}]:[ref,old.anchors[ref],...(sutta_id===ref.split('#')[0]?[]:[sutta_id])]),
       }]))])
    .filter(([,summary])=>Object.keys(summary).length));
  const collection_paths=Object.fromEntries(Array.from(shards.keys(),book=>[book,shardRoute(book)]));

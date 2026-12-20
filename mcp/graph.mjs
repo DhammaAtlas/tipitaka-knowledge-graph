@@ -30,6 +30,7 @@ export function receiptRange(metadata,allowed){
   }
   return fields;
 }
+const cite = ({ref,sutta_id,source_pali,source_sinhala,source_entries,bjt_anchor_end})=>({ref,sutta_id,source_pali,source_sinhala,...(source_entries?{source_entries,bjt_anchor_end}:{})});
 export function indexGraph(raw,{sourceFree=false}={}){
   if(!Array.isArray(raw.nodes)||!Array.isArray(raw.edges)) throw Error('Invalid verified graph.');
   const publicNode=({id,type,name_en,name_pali,name_sinhala,node_tier,aliases})=>({id,type,name_en,name_pali,name_sinhala,node_tier,aliases});
@@ -91,7 +92,7 @@ export function indexGraph(raw,{sourceFree=false}={}){
     if(exact&&(!selected||exact.collection===selected))return exact;
     const list=groups.get(q);
     const scoped=list?.filter(r=>!selected||r.collection===selected);
-    if(scoped?.length)return {sutta_id:q,total_segments:scoped.length,truncated:scoped.length>limit,segments:citeList(scoped).slice(0,limit).map(({ref,source_pali,source_sinhala})=>({ref,source_pali,source_sinhala})),note:sourceFree?'Call get_verse_receipt with a segment ref for its exact citation and source links.':'Call get_verse_receipt with a segment ref for the exact bilingual pair.'};
+    if(scoped?.length)return {sutta_id:q,total_segments:scoped.length,truncated:scoped.length>limit,segments:citeList(scoped).slice(0,limit).map(cite),note:sourceFree?'Call get_verse_receipt with a segment ref for its exact citation and source links.':'Call get_verse_receipt with a segment ref for the exact bilingual pair.'};
     return {ref:q,found:false,reason:exact||list?'outside_collection':'not_indexed',...coverage(selected)};
   }
   const idAliases=new Map();
@@ -146,7 +147,11 @@ export function indexGraph(raw,{sourceFree=false}={}){
       const texts=Object.fromEntries(collectionIds.filter(k=>!selected||k===selected).map(book=>{
         const label=raw.collections?.[book]?.label??book;
         const item=Object.hasOwn(summary,id)&&Object.hasOwn(summary[id],book)?summary[id][book]:null;
-        return [book,item?{label,...item,examples:item.examples.slice(0,limit).map(([ref,anchor,sutta_id=ref.split('#')[0]])=>({ref,sutta_id,source_pali:origin+anchor+'/pali',source_sinhala:origin+anchor+'/sinh'}))}:{label,verified_edges:0,distinct_receipts:0,relation_counts:{},examples:[]}];
+        return [book,item?{label,...item,examples:item.examples.slice(0,limit).map(([ref,anchor,unit,extra])=>{
+          const pack=lookupCollection(raw,ref,{collection:book}), range=receiptRange(extra??{},pack?.allowed);
+          const lane=lang=>{const first=range.source_entries?.[lang]?.[0];return first?anchor.split('/')[0]+'/'+first.page_idx+'-'+first.entry_idx:anchor;};
+          return {ref,sutta_id:unit??ref.split('#')[0],source_pali:origin+lane('pali')+'/pali',source_sinhala:origin+lane('sinhala')+'/sinh',...range};
+        })}:{label,verified_edges:0,distinct_receipts:0,relation_counts:{},examples:[]}];
       }));
       const empty=!Object.values(texts).some(b=>b.verified_edges>0);
       return {concept,texts,...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'};
@@ -161,7 +166,7 @@ export function indexGraph(raw,{sourceFree=false}={}){
       const refs=citeList([...new Set(edges.map(e=>receipts.get(e.sutta_ref)))]);
       const relation_counts=Object.create(null);
       for(const e of edges)relation_counts[e.relation_type]=(relation_counts[e.relation_type]??0)+1;
-      return [collection,{label:raw.collections?.[collection]?.label??collection,verified_edges:edges.length,distinct_receipts:refs.length,relation_counts,examples:refs.slice(0,limit).map(({ref,sutta_id,source_pali,source_sinhala})=>({ref,sutta_id,source_pali,source_sinhala}))}];
+      return [collection,{label:raw.collections?.[collection]?.label??collection,verified_edges:edges.length,distinct_receipts:refs.length,relation_counts,examples:refs.slice(0,limit).map(cite)}];
     })),...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'};
   }
   return {search,receipt,path,compare,scope,coverage,resolveId,hasScope,entity,linked,receipts};

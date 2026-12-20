@@ -227,11 +227,17 @@ if __name__=='__main__':
         summary_rows_excluded=maha['summary_rows_excluded'], documented_crosswalk_rows=maha['documented_crosswalk_rows'],
         rejected_crosswalk_rows=maha['rejected_crosswalk_rows'])
     attha=index['atthakavagga_snp']
-    by_book['snp-4'].update(scope='Sn 4 Aṭṭhakavagga only; a physical shard of Sutta Nipāta. Sn 5 is not indexed.',
+    by_book['snp-4'].update(scope='Sn 4 Aṭṭhakavagga only; a physical shard of Sutta Nipāta.',
         canonical_book='snp',suttas=len(attha['suttas']),segments=len(attha['segments']),vaggas=len(attha['chapters']),
         numbered_gatha_rows=attha['gatha_rows'],prose_rows=attha['prose_rows'],range_receipts=attha['range_receipts'],
         summary_rows_excluded=attha['summary_rows_excluded'], documented_crosswalk_rows=attha['documented_crosswalk_rows'],
         editorial_labels_excluded=attha['editorial_labels_excluded'], rejected_crosswalk_rows=attha['rejected_crosswalk_rows'])
+    para=index['parayanavagga_snp']
+    by_book['snp-5'].update(scope='Sn 5 Pārāyanavagga only; a physical shard of Sutta Nipāta.',
+        canonical_book='snp',suttas=len(para['suttas']),segments=len(para['segments']),vaggas=len(para['chapters']),
+        numbered_gatha_rows=para['gatha_rows'],prose_rows=para['prose_rows'],range_receipts=para['range_receipts'],
+        documented_crosswalk_rows=para['documented_crosswalk_rows'],
+        rejected_crosswalk_rows=para['rejected_crosswalk_rows'])
     concepts={n['id'] for n in nodes if n['type'] in {'Concept','Person','Place','Event'}}
     memberships={k:set() for k in concepts}
     for e in ok:

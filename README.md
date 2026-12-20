@@ -1,6 +1,6 @@
 # Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-A citation-first explorer of **Dhammapada, Udāna, Itivuttaka and Sutta Nipāta chapters Uragavagga, Cūḷavagga, Mahāvagga and Aṭṭhakavagga**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
+A citation-first explorer of **Dhammapada, Udāna, Itivuttaka and all five chapters of Sutta Nipāta**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
 
 ## Hosted explorer
 
@@ -8,7 +8,7 @@ A citation-first explorer of **Dhammapada, Udāna, Itivuttaka and Sutta Nipāta 
 
 The hosted explorer opens in English with a clean canonical constellation and the inspector closed. Filter by topic or collection, and search in English, Sinhala, Sinhala-script Pāli or Romanized Pāli. Toggle contextual phrases when you need them. Search and receipts load only the collection they need; **Show verses in 3D** is limited to the selected concept and collection. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
 
-## Released scope: three books and three Sutta Nipāta vaggas
+## Released scope: three books and the complete Sutta Nipāta
 
 | Collection | Indexed texts | Exact bilingual receipts | Verified links | Semantic claim receipts |
 |---|---|---:|---:|---:|
@@ -19,9 +19,10 @@ The hosted explorer opens in English with a clean canonical constellation and th
 | Sutta Nipāta · Cūḷavagga (Sn 2) | 14 suttas | 205 | 263 | 1 |
 | Sutta Nipāta · Mahāvagga (Sn 3) | 12 suttas | 459 | 569 | 1 |
 | Sutta Nipāta · Aṭṭhakavagga (Sn 4) | 16 suttas | 210 | 278 | 1 |
-| **Total** | | **2,992** | **4,693** | **137** |
+| Sutta Nipāta · Pārāyanavagga (Sn 5) | 16 dialogues plus 3 framing units | 171 | 268 | 1 |
+| **Total** | | **3,163** | **4,961** | **138** |
 
-Udāna, Itivuttaka and Sutta Nipāta receipt counts are aligned records, not verse counts. Sn 1 preserves 223 numbered verse pairs and 39 prose pairs. Sn 2 preserves all 183 numbered Pāli verses in 180 aligned gāthā receipts plus 25 prose receipts. Three Sinhala translations each cover two consecutive Pāli verses (301–302, 306–307, 316–317); each is kept once. Sn 3 preserves 363 numbered verse pairs and 96 prose pairs; both unnumbered end summaries are excluded. Sn 4–5 are not indexed. Semantic links are a subset of verified links. The report covers **47** cross-text hubs and **10** across all four canonical texts (Sn 1–3 are shards of the same book). The original three collections share 13:
+Udāna, Itivuttaka and Sutta Nipāta receipt counts are aligned records, not verse counts. Sn 1 preserves 223 numbered verse pairs and 39 prose pairs. Sn 2 preserves all 183 numbered Pāli verses in 180 aligned gāthā receipts plus 25 prose receipts. Three Sinhala translations each cover two consecutive Pāli verses (301–302, 306–307, 316–317); each is kept once. Sn 3 preserves 363 numbered verse pairs and 96 prose pairs; both unnumbered end summaries are excluded. Sn 4 preserves 210 numbered verse pairs; 15 Sinhala-only speaker labels and one unnumbered summary are not separate receipts. Sn 5 preserves all 175 numbered Pāli verses in 170 verse receipts plus one prose receipt. Four Sinhala paragraphs each cover a printed range (1010–1012, 1141–1142, 1143–1144, 1145–1146) and are never split or duplicated. Semantic links are a subset of verified links. The report covers **47** cross-text hubs and **10** across all four canonical texts (Sn 1–5 are shards of the same book). The original three collections share 13:
 
 Appamāda (`appamada`), Citta (`citta`), Dukkha (`dukkha`), Jarā (`jara`), Kamma (`kamma`), Maraṇa (`marana`), Mettā (`metta`), Nibbāna (`nibbana`), Paññā (`panna`), Sati (`sati`), Sīla (`sila`), Sukha (`sukha`), Taṇhā (`tanha`).
 

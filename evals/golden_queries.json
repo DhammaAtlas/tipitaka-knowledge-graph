@@ -37,6 +37,9 @@
     {"id":"receipt-attha-opening","tool":"get_verse_receipt","args":{"ref":"snp4.1#s01","collection":"snp-4"},"expect":{"kind":"receipt","ref":"snp4.1#s01","anchor":"kn-snp-4/0-3"}},
     {"id":"receipt-attha-final","tool":"get_verse_receipt","args":{"ref":"snp4.16#s21","collection":"snp-4"},"expect":{"kind":"receipt","ref":"snp4.16#s21","anchor":"kn-snp-4/31-6"}},
     {"id":"path-attha-contact-conditions-feeling","tool":"find_sutta_path","args":{"from_concept":"contact","to_concept":"feeling","directed":true,"collection":"snp-4"},"expect":{"kind":"path","first":["contact","conditions","feeling","snp4.11#s09"],"direction":"forward"}},
+    {"id":"receipt-para-prologue-1010-1012","tool":"get_verse_receipt","args":{"ref":"snp5.1#s31","collection":"snp-5"},"expect":{"kind":"receipt","ref":"snp5.1#s31","anchor":"kn-snp-5/2-8"}},
+    {"id":"receipt-para-closing-range-1141-1142","tool":"get_verse_receipt","args":{"ref":"snp5.19#s06","collection":"snp-5"},"expect":{"kind":"receipt","ref":"snp5.19#s06","anchor":"kn-snp-5/22-0"}},
+    {"id":"path-para-birth-conditions-suffering","tool":"find_sutta_path","args":{"from_concept":"jati","to_concept":"dukkha","directed":true,"collection":"snp-5"},"expect":{"kind":"path","first":["jati","conditions","dukkha","snp5.5#s03"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

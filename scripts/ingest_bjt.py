@@ -11,6 +11,7 @@ from ingest_suttanipata import build_suttanipata
 from ingest_culavagga import build_culavagga
 from ingest_mahavagga import build_mahavagga
 from ingest_atthakavagga import build_atthakavagga
+from ingest_parayanavagga import build_parayanavagga
 from packs import PACKS, PIN, INPUTS, COLLECTIONS
 from source_ranges import OPTIONAL_FIELDS, verify_source_ranges
 
@@ -104,7 +105,7 @@ def build_index(raw, tsv):
 
 def build_corpus(fetch=False):
     tsv=read_raw('anchors.tsv',fetch)
-    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka,'snp':build_suttanipata,'snp-2':build_culavagga,'snp-3':build_mahavagga,'snp-4':build_atthakavagga}
+    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka,'snp':build_suttanipata,'snp-2':build_culavagga,'snp-3':build_mahavagga,'snp-4':build_atthakavagga,'snp-5':build_parayanavagga}
     corpus={}
     for pack in PACKS:
         raw=read_raw(f'{pack.filename}.json',fetch)

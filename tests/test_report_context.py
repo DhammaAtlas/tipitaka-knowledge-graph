@@ -1,6 +1,7 @@
 """Check the generated public audit against the actual verified graph."""
 import json
 import unittest
+from source_ranges import OPTIONAL_FIELDS, source_anchors
 from collections import Counter
 from pathlib import Path
 
@@ -37,7 +38,10 @@ class ResearchContextTest(unittest.TestCase):
                 receipts.extend(entry['sample_receipts'])
         for receipt in receipts:
             metadata = graph['record_metadata'][receipt['ref']]
-            self.assertEqual(set(receipt), {'ref','collection','sutta_id','unit','source_pali','source_sinhala'})
-            self.assertEqual(receipt['source_pali'], 'https://tipitaka.lk/'+metadata['bjt_anchor']+'/pali')
-            self.assertEqual(receipt['source_sinhala'], 'https://tipitaka.lk/'+metadata['bjt_anchor']+'/sinh')
+            self.assertEqual(set(receipt), {'ref','collection','sutta_id','unit','source_pali','source_sinhala'} | (OPTIONAL_FIELDS & metadata.keys()))
+            for key in OPTIONAL_FIELDS:
+                self.assertEqual(receipt.get(key), metadata.get(key))
+            anchors=source_anchors(metadata)
+            self.assertEqual(receipt['source_pali'], 'https://tipitaka.lk/'+anchors['pali']+'/pali')
+            self.assertEqual(receipt['source_sinhala'], 'https://tipitaka.lk/'+anchors['sinhala']+'/sinh')
         self.assertNotIn('evidence_quote', json.dumps(context))

@@ -19,6 +19,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "This link reflects the final clause on birth as an origin of suffering, not a claim that birth is the only condition.":"දුකට ජාතිය මූලයක් බව දැක්වෙන අවසාන පදය මෙම සම්බන්ධයට අදාළයි. ජාතිය එකම ප්‍රත්‍යය බව මෙයින් නොකියයි.",
   "The answer identifies pleasant and unpleasant feeling as dependent on contact.":"මේ පිළිතුරේ සුඛ හා දුක්ඛ වේදනා ස්පර්ශය මත රඳා පවතින බව දැක්වේ.",
   "The stanza concerns grief that has not been let go while lamenting someone who has died.":"මියගිය කෙනෙකු ගැන වැලපෙමින්, ශෝකය අත් නොහළ අවස්ථාවක් මේ ගාථාවේ විස්තර කරයි.",
   'The underlying tendency to craving remains uncut.':'තණ්හාවට යටින් ඇති නැඹුරුව තවමත් මුලිනුපුටා දමා නැත.',
@@ -34,6 +35,7 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  "In Mettagū’s answer, the final clause presents birth as the origin of suffering.":"මෙත්තගූට දුන් පිළිතුරේ අවසාන පදය දුකට ජාතිය මූලයක් බව දක්වයි.",
   "In this answer on quarrels and disputes, contact conditions pleasant and unpleasant feeling.":"කලහවිවාද පිළිබඳ මේ පිළිතුරේ ස්පර්ශය සුඛ හා දුක්ඛ වේදනාවන්ට ප්‍රත්‍ය වේ.",
   "In this stanza, a person who does not let go of grief after a death experiences greater suffering; this is a verse-scoped reading, not a claim about every experience of bereavement.":"මේ ගාථාව අනුව මරණයකින් පසු ශෝකය අත් නොහරින කෙනෙක් වැඩි දුකකට පැමිණෙයි. මෙය ගාථාවට සීමා වූ කියවීමකි; සෑම වියෝ අත්දැකීමක් ගැනම කරන ප්‍රකාශයක් නොවේ.",
  'This blessing contrasts the conduct of not keeping company with fools and keeping company with the wise; it does not imply that either label is permanent.':'මේ මංගල කරුණ බාලයන් ඇසුරු නොකිරීමත් පණ්ඩිතයන් ඇසුරු කිරීමත් අතර වෙනස දක්වයි. මේ හැඳින්වීම් ස්ථිර බව ඉන් නොකියවේ.',
