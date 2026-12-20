@@ -238,6 +238,11 @@ if __name__=='__main__':
         numbered_gatha_rows=para['gatha_rows'],prose_rows=para['prose_rows'],range_receipts=para['range_receipts'],
         documented_crosswalk_rows=para['documented_crosswalk_rows'],
         rejected_crosswalk_rows=para['rejected_crosswalk_rows'])
+    thag=index['theragatha_one']
+    by_book['thag'].update(scope='Theragāthā Ekakanipāta only; no later nipātas are indexed.',
+        suttas=len(thag['suttas']),segments=len(thag['segments']),book_groups=len(thag['chapters']),
+        numbered_gatha_rows=thag['gatha_rows'],prose_rows=thag['prose_rows'],range_receipts=thag['range_receipts'],
+        documented_crosswalk_starts=thag['documented_crosswalk_rows'],native_verse_fallbacks=thag['native_fallbacks'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

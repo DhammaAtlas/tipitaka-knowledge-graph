@@ -43,6 +43,9 @@
     {"id":"receipt-khp-going-for-refuge","tool":"get_verse_receipt","args":{"ref":"khp1#s01","collection":"khp"},"expect":{"kind":"receipt","ref":"khp1#s01","anchor":"kn-khp/0-6"}},
     {"id":"receipt-khp-tirokudda-3-to-5","tool":"get_verse_receipt","args":{"ref":"khp7#s03","collection":"khp"},"expect":{"kind":"receipt","ref":"khp7#s03","anchor":"kn-khp/6-8"}},
     {"id":"path-khp-blessings-fools-wise","tool":"find_sutta_path","args":{"from_concept":"bala","to_concept":"pandita","directed":true,"collection":"khp"},"expect":{"kind":"path","first":["bala","contrasts_with","pandita","khp5#s03"],"direction":"forward"}},
+    {"id":"receipt-thag-1-1-alternative","tool":"get_verse_receipt","args":{"ref":"thag1.1#s01"},"expect":{"kind":"receipt","ref":"thag1.1#s01","anchor":"kn-thag/0-10"}},
+    {"id":"receipt-thag-1-120-verse","tool":"get_verse_receipt","args":{"ref":"thag1.120#s01","collection":"thag"},"expect":{"kind":"receipt","ref":"thag1.120#s01","anchor":"kn-thag/24-13"}},
+    {"id":"path-thag-sensual-pleasures-contrast","tool":"find_sutta_path","args":{"from_concept":"dukkha","to_concept":"sukha","directed":true,"collection":"thag"},"expect":{"kind":"path","first":["dukkha","contrasts_with","sukha","thag1.93#s01"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }
