@@ -1,6 +1,6 @@
 # Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-A citation-first explorer of **Dhammapada, Udāna, Itivuttaka and Sutta Nipāta chapters Uragavagga and Cūḷavagga**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
+A citation-first explorer of **Dhammapada, Udāna, Itivuttaka and Sutta Nipāta chapters Uragavagga, Cūḷavagga and Mahāvagga**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
 
 ## Hosted explorer
 
@@ -8,7 +8,7 @@ A citation-first explorer of **Dhammapada, Udāna, Itivuttaka and Sutta Nipāta 
 
 The hosted explorer opens in English with a clean canonical constellation and the inspector closed. Filter by topic or collection, and search in English, Sinhala, Sinhala-script Pāli or Romanized Pāli. Toggle contextual phrases when you need them. Search and receipts load only the collection they need; **Show verses in 3D** is limited to the selected concept and collection. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
 
-## Released scope: three books and two Sutta Nipāta vaggas
+## Released scope: three books and three Sutta Nipāta vaggas
 
 | Collection | Indexed texts | Exact bilingual receipts | Verified links | Semantic claim receipts |
 |---|---|---:|---:|---:|
@@ -17,9 +17,10 @@ The hosted explorer opens in English with a clean canonical constellation and th
 | Itivuttaka | 112 suttas | 815 | 1,402 | 31 |
 | Sutta Nipāta · Uragavagga (Sn 1 only) | 12 suttas | 262 | 338 | 1 |
 | Sutta Nipāta · Cūḷavagga (Sn 2) | 14 suttas | 205 | 263 | 1 |
-| **Total** | | **2,323** | **3,846** | **135** |
+| Sutta Nipāta · Mahāvagga (Sn 3) | 12 suttas | 459 | 569 | 1 |
+| **Total** | | **2,782** | **4,415** | **136** |
 
-Udāna, Itivuttaka and Sutta Nipāta receipt counts are aligned records, not verse counts. Sn 1 preserves 223 numbered verse pairs and 39 prose pairs. Sn 2 preserves all 183 numbered Pāli verses in 180 aligned gāthā receipts plus 25 prose receipts. Three Sinhala translations each cover two consecutive Pāli verses (301–302, 306–307, 316–317); each is kept once. Sn 3–5 are not indexed. Semantic links are a subset of verified links. The report covers **47** cross-text hubs and **10** across all four canonical texts (Sn 1 and Sn 2 are shards of the same book). The original three collections share 13:
+Udāna, Itivuttaka and Sutta Nipāta receipt counts are aligned records, not verse counts. Sn 1 preserves 223 numbered verse pairs and 39 prose pairs. Sn 2 preserves all 183 numbered Pāli verses in 180 aligned gāthā receipts plus 25 prose receipts. Three Sinhala translations each cover two consecutive Pāli verses (301–302, 306–307, 316–317); each is kept once. Sn 3 preserves 363 numbered verse pairs and 96 prose pairs; both unnumbered end summaries are excluded. Sn 4–5 are not indexed. Semantic links are a subset of verified links. The report covers **47** cross-text hubs and **10** across all four canonical texts (Sn 1–3 are shards of the same book). The original three collections share 13:
 
 Appamāda (`appamada`), Citta (`citta`), Dukkha (`dukkha`), Jarā (`jara`), Kamma (`kamma`), Maraṇa (`marana`), Mettā (`metta`), Nibbāna (`nibbana`), Paññā (`panna`), Sati (`sati`), Sīla (`sila`), Sukha (`sukha`), Taṇhā (`tanha`).
 
@@ -48,7 +49,7 @@ python scripts/verify_graph.py
 python -m unittest discover -s tests -v
 ```
 
-Alternatively, put the six pinned source files (`kn-dhp.json`, `kn-ud.json`, `kn-iti.json`, `kn-snp.json`, `kn-snp-2.json` and `anchors.tsv`) in `data/raw/` and omit `--fetch`. The verifier rebuilds the normalized index from the pinned, SHA-256-checked files before checking receipts.
+Alternatively, put the seven pinned source files (`kn-dhp.json`, `kn-ud.json`, `kn-iti.json`, `kn-snp.json`, `kn-snp-2.json`, `kn-snp-3.json` and `anchors.tsv`) in `data/raw/` and omit `--fetch`. The verifier rebuilds the normalized index from the pinned, SHA-256-checked files before checking receipts.
 
 | Path | Purpose |
 |---|---|
@@ -123,13 +124,13 @@ Use Streamable HTTP, not the legacy SSE transport. The endpoint is public and st
 
 Every accepted connection cites an exact Dhammapada verse or an explicitly indexed Udāna or Itivuttaka sutta segment and verbatim Pāli and Sinhala from the same pinned source row. Bilingual lexicon rules accommodate curated stems, inflections and equivalents without rewriting the receipt. A mention attests a term, not a doctrinal relationship. Only reviewed compound forms and context-checked Classical Sinhala equivalents can extend the matcher. Semantic relations are narrower and require verse-specific rules for the relationship itself. Ambiguity stays in the review file.
 
-The 26 Dhammapada chapters use BJT structure for membership. Dhp 320–333 are absent from the upstream crosswalk, so their chapter range uses a labelled local fallback based on the numbered BJT source rows; native BJT citation locations remain authentic. No upstream CST coordinate is invented. The report counts fallback use separately. Udāna 6.5 and 6.6 likewise use marked native BJT heading fallbacks. The Udāna receipt ID suffix (such as `ud1.1#s02`) identifies an aligned source segment, not a newly asserted canonical verse number. The same distinction applies to Itivuttaka segment IDs such as `iti1#s01` and Uragavagga IDs such as `snp1.8#s08` (printed BJT verse 150, not verse 8). Uragavagga receipts use the native bilingual headings and exact row anchors; four CST links that land in the preceding sutta are logged and not used to infer boundaries. Sn 2 likewise uses its native heading sequence, rejects four mismatched CST rows and declares an explicit reference prefix for its physical shard. See the [three-text audit](docs/pipeline-v6.md).
+The 26 Dhammapada chapters use BJT structure for membership. Dhp 320–333 are absent from the upstream crosswalk, so their chapter range uses a labelled local fallback based on the numbered BJT source rows; native BJT citation locations remain authentic. No upstream CST coordinate is invented. The report counts fallback use separately. Udāna 6.5 and 6.6 likewise use marked native BJT heading fallbacks. The Udāna receipt ID suffix (such as `ud1.1#s02`) identifies an aligned source segment, not a newly asserted canonical verse number. The same distinction applies to Itivuttaka segment IDs such as `iti1#s01` and Uragavagga IDs such as `snp1.8#s08` (printed BJT verse 150, not verse 8). Uragavagga receipts use the native bilingual headings and exact row anchors; four CST links that land in the preceding sutta are logged and not used to infer boundaries. Sn 2 likewise uses its native heading sequence, rejects four mismatched CST rows and declares an explicit reference prefix for its physical shard. Sn 3 uses its own native bilingual anchors and rejects three CST rows pointing outside their named suttas; the BJT Nālaka receipt `snp3.11#s05` is printed verse 686. See the [three-text audit](docs/pipeline-v6.md).
 
 ## Data attribution and redistribution
 
 The web app self-hosts Noto Sans Sinhala and Cormorant Garamond under the included [font licences](web/public/licenses/).
 
-Source: [Tipitaka.lk / Path Nirvana Foundation, Buddha Jayanthi Tripitaka](https://github.com/pathnirvana/tipitaka.lk/tree/0e53332d94648a5a9a57c2cf54fa3dfd22556486), pinned `public/static/text/kn-dhp.json`, `public/static/text/kn-ud.json`, `public/static/text/kn-iti.json`, `public/static/text/kn-snp.json`, `public/static/text/kn-snp-2.json` and `dev/cst-map/anchors.tsv`. The upstream [licence notice](https://github.com/pathnirvana/tipitaka.lk/blob/0e53332d94648a5a9a57c2cf54fa3dfd22556486/LICENSE.md) applies CC BY-ND to the BJT Pāli text, not the Sinhala translation. Raw files and generated quote-bearing files stay local, excluded from Git. Do not deploy or redistribute them without checking permission.
+Source: [Tipitaka.lk / Path Nirvana Foundation, Buddha Jayanthi Tripitaka](https://github.com/pathnirvana/tipitaka.lk/tree/0e53332d94648a5a9a57c2cf54fa3dfd22556486), pinned `public/static/text/kn-dhp.json`, `public/static/text/kn-ud.json`, `public/static/text/kn-iti.json`, `public/static/text/kn-snp.json`, `public/static/text/kn-snp-2.json`, `public/static/text/kn-snp-3.json` and `dev/cst-map/anchors.tsv`. The upstream [licence notice](https://github.com/pathnirvana/tipitaka.lk/blob/0e53332d94648a5a9a57c2cf54fa3dfd22556486/LICENSE.md) applies CC BY-ND to the BJT Pāli text, not the Sinhala translation. Raw files and generated quote-bearing files stay local, excluded from Git. Do not deploy or redistribute them without checking permission.
 
 ## Publishing the split graph
 

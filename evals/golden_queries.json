@@ -31,6 +31,9 @@
     {"id":"receipt-culla-ratana-opening","tool":"get_verse_receipt","args":{"ref":"snp2.1#s01","collection":"snp-2"},"expect":{"kind":"receipt","ref":"snp2.1#s01","anchor":"kn-snp-2/0-3"}},
     {"id":"receipt-culla-merged-301-302","tool":"get_verse_receipt","args":{"ref":"snp2.7#s23","collection":"snp-2"},"expect":{"kind":"receipt","ref":"snp2.7#s23","anchor":"kn-snp-2/11-8"}},
     {"id":"path-culla-contrasts-fool-wise","tool":"find_sutta_path","args":{"from_concept":"bala","to_concept":"pandita","directed":true,"collection":"snp-2"},"expect":{"kind":"path","first":["bala","contrasts_with","pandita","snp2.4#s03"],"direction":"forward"}},
+    {"id":"receipt-maha-pabbajja-opening","tool":"get_verse_receipt","args":{"ref":"snp3.1#s01","collection":"snp-3"},"expect":{"kind":"receipt","ref":"snp3.1#s01","anchor":"kn-snp-3/0-3"}},
+    {"id":"receipt-maha-nalaka-bjt-686","tool":"get_verse_receipt","args":{"ref":"snp3.11#s05","collection":"snp-3"},"expect":{"kind":"receipt","ref":"snp3.11#s05","anchor":"kn-snp-3/46-0"}},
+    {"id":"path-maha-grief-conditions-dukkha","tool":"find_sutta_path","args":{"from_concept":"grief","to_concept":"dukkha","directed":true,"collection":"snp-3"},"expect":{"kind":"path","first":["grief","conditions","dukkha","snp3.8#s13"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

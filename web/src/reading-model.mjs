@@ -19,6 +19,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "The stanza concerns grief that has not been let go while lamenting someone who has died.":"මියගිය කෙනෙකු ගැන වැලපෙමින්, ශෝකය අත් නොහළ අවස්ථාවක් මේ ගාථාවේ විස්තර කරයි.",
   'The underlying tendency to craving remains uncut.':'තණ්හාවට යටින් ඇති නැඹුරුව තවමත් මුලිනුපුටා දමා නැත.',
   'The verse contrasts non-hostility with answering hostility through hostility.':'මෙහි අවෛරය, වෛරයට වෛරයෙන් පිළිතුරු දීම සමඟ සසඳා දක්වයි.',
   'The mind is tamed; the reading does not assert that any mental state brings happiness.':'මෙහි කියවෙන්නේ දමනය කළ සිත ගැනයි. ඕනෑම මානසික තත්ත්වයක් සැපයට හේතු වන බව මෙයින් නොකියයි.',
@@ -32,6 +33,7 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  "In this stanza, a person who does not let go of grief after a death experiences greater suffering; this is a verse-scoped reading, not a claim about every experience of bereavement.":"මේ ගාථාව අනුව මරණයකින් පසු ශෝකය අත් නොහරින කෙනෙක් වැඩි දුකකට පැමිණෙයි. මෙය ගාථාවට සීමා වූ කියවීමකි; සෑම වියෝ අත්දැකීමක් ගැනම කරන ප්‍රකාශයක් නොවේ.",
  'This blessing contrasts the conduct of not keeping company with fools and keeping company with the wise; it does not imply that either label is permanent.':'මේ මංගල කරුණ බාලයන් ඇසුරු නොකිරීමත් පණ්ඩිතයන් ඇසුරු කිරීමත් අතර වෙනස දක්වයි. මේ හැඳින්වීම් ස්ථිර බව ඉන් නොකියවේ.',
  'In this stanza, the boundless mind of loving-kindness is characterized as non-hostile; this describes the cultivated mind, not an identity between concepts.':'මේ ගාථාවෙහි අප්‍රමාණ මෙත් සිත අවෛරී ලෙස විස්තර කරයි. මෙය වැඩූ සිතෙහි ගුණයක් පිළිබඳ විස්තරයකි; ධර්ම සංකල්ප දෙක එකක් යැයි කීමක් නොවේ.',
 });

@@ -74,7 +74,7 @@ def node(id,type,pali,si,en,description):
     return obj
 
 def mention_sides(adapter,row,key):
-    if adapter in {'snp','snp-2'}:
+    if adapter in {'snp','snp-2','snp-3'}:
         return sides(row,key,LEX) if key in SNP_TERMS else (False,False)
     if adapter=='dhp':
         return (True,True) if contextual_epithet(row,key) else sides(row,key,LEX) if key in LEX else (False,False)
@@ -95,8 +95,8 @@ def edge(row,s,t,r):
     return dict(source_id=s,target_id=t,relation_type=r,sutta_ref=row['id'],evidence_quote_pali=row['pali'],evidence_quote_sinhala=row['sinhala'],status='needs_review')
 
 SNP_TERMS={k:LEX[k] for k in UD_MENTIONS}
-TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS,'snp':SNP_TERMS,'snp-2':SNP_TERMS}
-PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{},'snp-2':{}}
+TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS,'snp':SNP_TERMS,'snp-2':SNP_TERMS,'snp-3':SNP_TERMS}
+PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{},'snp-2':{},'snp-3':{}}
 # Promotions change metadata only; existing corpus labels and rules remain authoritative.
 for _promoted_id,_expected_pali in CANONICAL_PROMOTIONS.items():
     _phrase_forms=[pa for labels in PHRASE_LABELS.values() for key,(_,pa) in labels.items() if key==_promoted_id]
@@ -110,9 +110,9 @@ for _raw_rule in (GRAPH/'suttanipata_semantic_rules.tsv').read_text(encoding='ut
     if _rule in SEMANTIC_SNP or _source==_target or not _scope or len(_digest)!=64:
         raise ValueError(f'Invalid Sutta Nipāta semantic rule: {_rule}')
     SEMANTIC_SNP[_rule]=(_scope,_digest)
-FINGERPRINT_RULES={'dhp':V3,'ud':SEMANTIC_UD,'iti':SEMANTIC_ITI,'snp':SEMANTIC_SNP,'snp-2':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp2.')}}
+FINGERPRINT_RULES={'dhp':V3,'ud':SEMANTIC_UD,'iti':SEMANTIC_ITI,'snp':SEMANTIC_SNP,'snp-2':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp2.')},'snp-3':{k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp3.')}}
 FINGERPRINT_RULES['snp']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp1.')}
-SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-2':('සුත්තනිපාත','සූත්‍රනිපාත කොටස')}
+SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-2':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-3':('සුත්තනිපාත','සූත්‍රනිපාත කොටස')}
 
 def extract_nodes(index):
     nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
