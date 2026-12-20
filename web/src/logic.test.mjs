@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {key,shortest,verifiedGraph} from './logic.mjs';
+import {key,label,shortest,verifiedGraph} from './logic.mjs';
 const sample=(s,t,status='verified')=>({source_id:s,target_id:t,status,sutta_ref:'dhp1',evidence_quote_pali:'P',evidence_quote_sinhala:'S'});
 const nodes=['a','b','c','d'].map(id=>({id}));
 test('case, Latin accents and joiners fold without erasing Sinhala vowel marks',()=>{
@@ -17,3 +17,17 @@ test('missing or invalid receipts and duplicate IDs fail closed',()=>{
  assert.throws(()=>verifiedGraph({nodes:[nodes[0],nodes[0]],edges:[]}));
  assert.throws(()=>verifiedGraph({nodes,edges:[sample('a','unknown')]}));
 });
+
+import {preferredPath,viewGraph} from './logic.mjs';
+test('semantic route beats shorter non-semantic route, preserving exact edge receipts',()=>{
+ const nodes=['a','b','c','d','dhp1'].map(id=>({id,type:id==='dhp1'?'Verse':'Concept'}));
+ const semantic=(a,b)=>({...sample(a,b),relation_type:'leads_to'});
+ const g=verifiedGraph({nodes,edges:[sample('a','d'),semantic('a','b'),semantic('b','c'),semantic('c','d'),sample('c','dhp1')]});
+ assert.deepEqual(preferredPath(g,'a','d'),{nodes:['a','b','c','d'],edges:[1,2,3],semanticOnly:true});
+ assert.equal(preferredPath(g,'a','dhp1').semanticOnly,false);
+ assert.equal(viewGraph(g,'concept').nodes.size,4);
+ assert.equal(viewGraph(g,'concept').edges.length,3);
+ assert.equal(viewGraph(g,'full').edges.length,5);
+});
+
+test('analytic names without a Pāli label use English',()=>{assert.equal(label({id:'id',name_pali:'—',name_en:'Analytic node'},'pali'),'Analytic node');});

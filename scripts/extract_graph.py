@@ -1,6 +1,8 @@
 """Extract explicit, bounded assertions plus bilingual concept mentions."""
 import json
 from lexicon import entries, match
+from reviewed_lexicon import sides, baseline_pairs
+from reviewed_semantics import BY_VERSE, LABELS_V3
 from ingest_bjt import INDEX, ROOT, dump
 
 GRAPH=ROOT/'graph'
@@ -71,6 +73,8 @@ def edge(row,s,t,r):
 def extract(index):
     nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
     nodes.extend(node(c['id'],'Vagga',c['pali'],c['sinhala'],VAGGA_EN[c['number']-1],f"Dhammapada chapter {c['number']}") for c in index['chapters'])
+    nodes.extend(node(k,'Concept','—',si,k.replace('_',' ').title(),'Verse-scoped analytic label; no standard Pāli headword asserted') for k,si in LABELS_V3.items())
+    prior=baseline_pairs()
     candidates=[]
     for row in index['verses']:
         r=row['id']
@@ -78,8 +82,10 @@ def extract(index):
         nodes.append(node(r,'Verse',f'ධම්මපද {n}',f'ධම්මපද ගාථා {n}',f'Dhammapada {n}','Canonical Dhammapada verse'))
         candidates.append(edge(row,r,row['chapter_id'],'part_of'))
         for k,(pa,si) in LEX.items():
-            if match(row['pali'],pa) or match(row['sinhala'],si) or (k in BASELINE_LEX and (any(x in row['pali'] for x in BASELINE_LEX[k][0]) or any(x in row['sinhala'] for x in BASELINE_LEX[k][1]))):
+            if (r,k) in prior or any(sides(row,k,LEX)) or match(row['pali'],pa) or match(row['sinhala'],si) or (k in BASELINE_LEX and (any(x in row['pali'] for x in BASELINE_LEX[k][0]) or any(x in row['sinhala'] for x in BASELINE_LEX[k][1]))):
                 candidates.append(edge(row,r,k,'mentions'))
+        for _,s,t,rel in BY_VERSE.get(r, ()):
+            candidates.append(edge(row,s,t,rel))
         for ref,s,t,rel in SEMANTIC:
             if r==ref:
                 candidates.append(edge(row,s,t,rel))

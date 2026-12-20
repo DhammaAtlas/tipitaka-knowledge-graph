@@ -6,7 +6,7 @@ A citation-first Dhammapada explorer inspired by Viśvarūpa / KumoKG. The graph
 
 [Open Dhammapada Cosmos on ChatGPT Sites](https://dhammapada-cosmos.laceypigeon64.chatgpt.site)
 
-The hosted explorer is currently private to the owner. It includes 3D browsing, Sinhala/Pāli/English search, Sutta Path, and links to the original Tipitaka.lk verses. For inline bilingual quotations, [run the explorer locally](#run-the-explorer-locally).
+The hosted explorer is currently private to the owner. It includes Concept Graph and Full Cosmos views, Sinhala/Pāli/English search, and Sutta Path with links to the original Tipitaka.lk verse at each hop. For inline bilingual quotations, [run the explorer locally](#run-the-explorer-locally).
 
 ## Generate the verified graph
 
@@ -41,11 +41,11 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer build, run `npm test` and `npm run build`, then `npm run preview` to serve it locally (default port 4173). In both modes the graph is read from the local checkout, not bundled into `web/dist/`. Search in Sinhala, Pāli or English regardless of the current label language. Select any node or link for its original aligned verse receipt. Use **Sutta Path** to highlight a shortest route through verified links. A path is a way to explore related citations, not a logical proof or necessarily a chain of causes.
+Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer build, run `npm test` and `npm run build`, then `npm run preview` to serve it locally (default port 4173). In both modes the graph is read from the local checkout, not bundled into `web/dist/`. Search in Sinhala, Pāli or English regardless of the current label language. Select any node or link for its original aligned verse receipt. Use **Concept Graph** for a semantic overview or **Full Cosmos** to include chapters and verses. The Sutta Path semantic-first option prefers routes with fewer non-semantic links, then fewer total hops. Each local hop shows its verse and verbatim bilingual evidence; the hosted Site links to the original verse instead. A path is for exploring related citations, not a logical proof or necessarily a chain of causes.
 
 ## What “verified” means
 
-Every accepted connection cites an exact canonical verse and verbatim Pāli and Sinhala text from the same pinned source row. Bilingual lexicon rules accommodate curated stems, inflections and equivalents without rewriting the receipt. A mention attests a term, not a doctrinal relationship. Semantic relations are narrower and require verse-specific rules for the relationship itself. Ambiguity stays in the review file.
+Every accepted connection cites an exact canonical verse and verbatim Pāli and Sinhala text from the same pinned source row. Bilingual lexicon rules accommodate curated stems, inflections and equivalents without rewriting the receipt. A mention attests a term, not a doctrinal relationship. Only reviewed compound forms and context-checked Classical Sinhala equivalents can extend the matcher. Semantic relations are narrower and require verse-specific rules for the relationship itself. Ambiguity stays in the review file.
 
 The 26 Dhammapada chapters use BJT structure for membership. Dhp 320–333 are absent from the upstream crosswalk, so their chapter range uses a labelled local fallback based on the numbered BJT source rows; native BJT citation locations remain authentic. No upstream CST coordinate is invented. The report counts fallback use separately.
 

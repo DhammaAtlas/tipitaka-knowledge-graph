@@ -1,5 +1,6 @@
 export const key = x => String(x ?? '').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
-export const label = (n,lang) => n?.['name_'+lang] || n?.name_en || n?.id || '';
+const usable = x => typeof x==='string' && !!x.trim() && !/^[-–—]+$/.test(x.trim());
+export const label = (n,lang) => [n?.['name_'+lang],n?.name_en,n?.name_sinhala,n?.id].find(usable) || '';
 export function verifiedGraph(raw) {
   if (!Array.isArray(raw?.nodes) || !Array.isArray(raw?.edges)) throw Error('The generated graph has the wrong format.');
   const nodes = new Map();
@@ -37,6 +38,47 @@ export function shortest(graph,start,end) {
     for(const e of graph.links.get(id) ?? []) {
       const next=e.source_id===id?e.target_id:e.source_id;
       if(!from.has(next)){from.set(next,[id,e.id]);queue.push(next);}
+    }
+  }
+  return null;
+}
+
+
+const ENTITY = new Set(['Concept','Person']);
+const STRUCTURAL = new Set(['mentions','part_of']);
+export function isSemantic(e, graph) {
+  return ENTITY.has(graph.nodes.get(e.source_id)?.type) &&
+    ENTITY.has(graph.nodes.get(e.target_id)?.type) && typeof e.relation_type==='string' && e.relation_type.length>0 && !STRUCTURAL.has(e.relation_type);
+}
+
+export function viewGraph(graph,mode) {
+  if(mode!=='concept') return graph;
+  const nodes=new Map([...graph.nodes].filter(([,node])=>ENTITY.has(node.type)));
+  const edges=graph.edges.filter(e=>isSemantic(e,graph));
+  return {...graph,nodes,edges};
+}
+
+export function preferredPath(graph,start,end) {
+  if(!graph.nodes.has(start)||!graph.nodes.has(end)) return null;
+  // Lexicographic ordering: fewer non-semantic hops, then fewer total hops.
+  // A direct semantic route always beats a route through verse/Vagga nodes.
+  const best=new Map([[start,0]]),previous=new Map(),pending=[[0,start]];
+  while(pending.length){
+    pending.sort((a,b)=>b[0]-a[0]);const [cost,id]=pending.pop();
+    if(best.get(id)!==cost) continue;
+    if(id===end){
+      const nodes=[id],edges=[];
+      for(let cur=id;previous.has(cur);){
+        const [prior,edge]=previous.get(cur);nodes.push(prior);edges.push(edge);cur=prior;
+      }
+      return {nodes:nodes.reverse(),edges:edges.reverse(),semanticOnly:cost<graph.nodes.size+1};
+    }
+    for(const e of graph.links.get(id)??[]){
+      const next=e.source_id===id?e.target_id:e.source_id;
+      const score=cost+1+(isSemantic(e,graph)?0:graph.nodes.size+1);
+      if(score<(best.get(next)??Infinity)){
+        best.set(next,score);previous.set(next,[id,e.id]);pending.push([score,next]);
+      }
     }
   }
   return null;

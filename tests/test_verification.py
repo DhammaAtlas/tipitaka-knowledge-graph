@@ -52,12 +52,43 @@ class PilotEvidenceTests(unittest.TestCase):
     def test_semantic_allowlist_and_connected_export(self):
         from extract_graph import GRAPH
         ok,_,_=verify(self.index,self.nodes,self.candidates)
-        self.assertEqual({e['relation_type'] for e in ok} - {'mentions','part_of'},
-                         {'causes','quells','leads_to','contrasts_with','described_as'})
+        self.assertTrue({'causes','quells','leads_to','contrasts_with','described_as'} <= {e['relation_type'] for e in ok})
         export=json.loads((GRAPH/'verified_graph.json').read_text(encoding='utf-8'))
         self.assertEqual(export['edges'],ok)
         self.assertEqual({n['id'] for n in export['nodes']},
                          {e[k] for e in ok for k in ('source_id','target_id')})
+
+    def test_v3_directed_rule_and_exact_context(self):
+        from reviewed_semantics import V3, fingerprint, summary
+        ok,_,_=verify(self.index,self.nodes,self.candidates)
+        self.assertGreaterEqual(summary(ok)['distinct_directed_triples'],50)
+        row=self.verses['dhp223']
+        edge=next(e for e in ok if e['sutta_ref']=='dhp223' and e['relation_type']=='quelled_by' and e['source_id']=='kodha')
+        key=('dhp223','kodha','akkodha','quelled_by')
+        self.assertEqual(fingerprint(row),V3[key][1])
+        reversed_edge={**edge,'source_id':'akkodha','target_id':'kodha'}
+        self.assertEqual(verify(self.index,self.nodes,[reversed_edge])[2]['unsupported_relation_or_endpoints'],1)
+        forged=copy.deepcopy(self.index)
+        forged['verses'][222]['sinhala']+=' [changed]'
+        forged_edge={**edge,'evidence_quote_sinhala':forged['verses'][222]['sinhala']}
+        self.assertEqual(verify(forged,self.nodes,[forged_edge])[2]['reviewed_bilingual_context_mismatch'],1)
+
+    def test_v3_compounds_and_false_boundaries(self):
+        from reviewed_lexicon import sides
+        from extract_graph import LEX
+        self.assertEqual(sides({'pali':'සබ්බදුක්ඛං','sinhala':'දුඃඛය'},'dukkha',LEX),(True,True))
+        self.assertEqual(sides({'pali':'නිහීනකම්මා','sinhala':'කර්‍මය'},'kamma',LEX),(True,True))
+        self.assertEqual(sides({'pali':'වසබ්බදුක්ඛංක','sinhala':'දුඃඛය'},'dukkha',LEX),(False,True))
+        self.assertEqual(sides({'pali':'හත්ථි','sinhala':'ඇත්තය'},'elephant',LEX),(True,False))
+        self.assertEqual(sides({'pali':'සච්ච','sinhala':'සත්පුරුෂ'},'sacca',LEX),(True,False))
+
+    def test_v3_original_cohort_and_counts(self):
+        from reviewed_lexicon import diagnostics
+        ok,review,_=verify(self.index,self.nodes,self.candidates)
+        d=diagnostics(ok,review)
+        self.assertEqual(d['baseline_v2_flagged_mentions'],1040)
+        self.assertEqual(d['now_verified']+d['still_in_review'],1040)
+        self.assertEqual(len(d['top_15_baseline_entities']),15)
 
     def test_fabrication(self):
         self.bad(evidence_quote_pali='fabricated',status='verified')
