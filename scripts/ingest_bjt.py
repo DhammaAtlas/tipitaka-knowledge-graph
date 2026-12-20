@@ -18,6 +18,7 @@ from ingest_theragatha_two import build_theragatha_two
 from ingest_theragatha_three import build_theragatha_three
 from ingest_theragatha_four import build_theragatha_four
 from ingest_theragatha_five import build_theragatha_five
+from ingest_theragatha_six import build_theragatha_six
 from packs import PACKS, PIN, INPUTS, COLLECTIONS
 from source_ranges import OPTIONAL_FIELDS, verify_source_ranges
 
@@ -111,7 +112,7 @@ def build_index(raw, tsv):
 
 def build_corpus(fetch=False):
     tsv=read_raw('anchors.tsv',fetch)
-    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka,'snp':build_suttanipata,'snp-2':build_culavagga,'snp-3':build_mahavagga,'snp-4':build_atthakavagga,'snp-5':build_parayanavagga,'khp':build_khuddakapatha,'thag':build_theragatha_one,'thag-2':build_theragatha_two,'thag-3':build_theragatha_three,'thag-4':build_theragatha_four,'thag-5':build_theragatha_five}
+    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka,'snp':build_suttanipata,'snp-2':build_culavagga,'snp-3':build_mahavagga,'snp-4':build_atthakavagga,'snp-5':build_parayanavagga,'khp':build_khuddakapatha,'thag':build_theragatha_one,'thag-2':build_theragatha_two,'thag-3':build_theragatha_three,'thag-4':build_theragatha_four,'thag-5':build_theragatha_five,'thag-6':build_theragatha_six}
     corpus={}
     for pack in PACKS:
         raw=read_raw(f'{pack.filename}.json',fetch)

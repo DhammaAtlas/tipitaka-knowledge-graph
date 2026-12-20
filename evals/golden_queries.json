@@ -58,6 +58,9 @@
     {"id":"receipt-thag-five-girim\u0101nanda-native-start","tool":"get_verse_receipt","args":{"ref":"thag5.3#s01","collection":"thag-5"},"expect":{"kind":"receipt","ref":"thag5.3#s01","anchor":"kn-thag/52-1"}},
     {"id":"receipt-thag-five-kosiya-last-verse","tool":"get_verse_receipt","args":{"ref":"thag5.12#s05","collection":"thag-5"},"expect":{"kind":"receipt","ref":"thag5.12#s05","anchor":"kn-thag/57-1"}},
     {"id":"path-thag-five-mindfulness-restrains-mind","tool":"find_sutta_path","args":{"from_concept":"sati","to_concept":"citta","directed":true,"collection":"thag-5"},"expect":{"kind":"path","first":["sati","restrains","citta","thag5.9#s05"],"direction":"forward"}},
+    {"id":"receipt-thag-six-opening","tool":"get_verse_receipt","args":{"ref":"thag6.1#s01","collection":"thag-6"},"expect":{"kind":"receipt","ref":"thag6.1#s01","anchor":"kn-thag/58-2"}},
+    {"id":"receipt-thag-six-final-verse","tool":"get_verse_receipt","args":{"ref":"thag6.14#s06","collection":"thag-6"},"expect":{"kind":"receipt","ref":"thag6.14#s06","anchor":"kn-thag/65-6"}},
+    {"id":"path-thag-six-craving-conditions-grief","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"grief","directed":true,"collection":"thag-6"},"expect":{"kind":"path","first":["tanha","conditions","grief","thag6.5#s02"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

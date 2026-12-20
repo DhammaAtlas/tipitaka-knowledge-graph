@@ -263,6 +263,11 @@ if __name__=='__main__':
         suttas=len(five['suttas']),segments=len(five['segments']),book_groups=len(five['chapters']),
         numbered_gatha_rows=five['gatha_rows'],prose_rows=five['prose_rows'],range_receipts=five['range_receipts'],
         documented_crosswalk_starts=five['documented_crosswalk_starts'],native_verse_fallbacks=five['native_fallbacks'])
+    six=index['theragatha_six']
+    by_book['thag-6'].update(scope='Theragāthā Chakkanipāta only; shared physical source with earlier nipātas.',
+        suttas=len(six['suttas']),segments=len(six['segments']),book_groups=len(six['chapters']),
+        numbered_gatha_rows=six['gatha_rows'],prose_rows=six['prose_rows'],range_receipts=six['range_receipts'],
+        documented_crosswalk_starts=six['documented_crosswalk_starts'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),
