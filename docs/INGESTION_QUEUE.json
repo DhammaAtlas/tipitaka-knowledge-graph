@@ -121,10 +121,29 @@
             {
               "id": "kn-snp-3",
               "title": "Mahāvagga",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-snp-3.json"
-              ]
+              ],
+              "completed_at": "2026-12-20T11:37:37.343Z",
+              "source_sha256": "e69163f02c61805625282b9fd3efb9a7c83aed70ae93eee787f2c7ba5e64618c",
+              "sutta_count": 12,
+              "receipt_count": 459,
+              "range_receipt_count": 0,
+              "verified_edge_count": 569,
+              "semantic_receipt_count": 1,
+              "code_commit": "86dc3828fb353a472500c26357b8fea519bae423",
+              "asset_commit": "33085e0da02603ee2936299dd1713eb0ef40e83d",
+              "ci_run_id": 50619860920,
+              "unit_tests_passed": 141,
+              "grounding": {
+                "local_passed": 34,
+                "live_passed": 34,
+                "total": 34,
+                "receipt_occurrences_checked": 108
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_c73c97fa307881918a3dcddf9fcdde86",
+              "site_deployment": "appgdep_6b27bdd432fc8191af15cb1d6ea472a8"
             },
             {
               "id": "kn-snp-4",
@@ -143,7 +162,7 @@
               ]
             }
           ],
-          "continuation_note": "Sn 1 (snp) and Sn 2 (snp-2) are published as separate pinned physical shards of the same canonical Sutta Nipāta. Keep their IDs, locators, audited ranges and counts stable. Sn 3 needs a separate pinned file, title map, alignment audit and explicit ref-to-shard routing. Do not infer missing headings from upstream crosswalks or split a Sinhala range."
+          "continuation_note": "Sn 1 (snp), Sn 2 (snp-2) and Sn 3 (snp-3) are published as distinct pinned physical shards of the same canonical Sutta Nipāta. Preserve stable refs, locators and audit counts. Aṭṭhakavagga needs its own source-backed alignment audit and explicit ref-to-shard routing. Do not reuse a layout without proving it; retain any Sinhala range without splitting or duplication."
         },
         {
           "id": "kn-kp",
@@ -545,14 +564,14 @@
     }
   ],
   "latest_release": {
-    "collection": "snp-2",
-    "unit": "kn-snp-2",
-    "verified_edges": 3846,
+    "collection": "snp-3",
+    "unit": "kn-snp-3",
+    "verified_edges": 4415,
     "cross_text_hubs": 47,
     "hubs_in_all_released_canonical_books": 10,
-    "hubs_in_all_released_physical_shards": 9,
-    "exact_receipts": 2323,
+    "hubs_in_all_released_physical_shards": 8,
+    "exact_receipts": 2782,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T11:08:13.479Z"
+    "completed_at": "2026-12-20T11:37:37.343Z"
   }
 }
