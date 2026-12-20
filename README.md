@@ -2,6 +2,12 @@
 
 A citation-first Dhammapada explorer inspired by Viśvarūpa / KumoKG. The graph connects verses, their chapters, and a curated set of concepts, figures and similes. This pilot covers **only the Dhammapada**.
 
+## Hosted explorer
+
+[Open Dhammapada Cosmos on ChatGPT Sites](https://dhammapada-cosmos.laceypigeon64.chatgpt.site)
+
+The hosted explorer is currently private to the owner. It includes 3D browsing, Sinhala/Pāli/English search, Sutta Path, and links to the original Tipitaka.lk verses. For inline bilingual quotations, [run the explorer locally](#run-the-explorer-locally).
+
 ## Generate the verified graph
 
 Use Python 3.10+ (no third-party Python packages). Run from the repository root:
