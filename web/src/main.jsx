@@ -132,7 +132,7 @@ function ReceiptBody({edge,anchor}) {
 }
 function App() {
  const [mode,setMode]=useState('full'),[collection,setCollection]=useState('all');
- const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,retry]=useState(0),[language,lang]=useState('en'),[query,search]=useState(''),[selected,select]=useState(null),[receipt,receiptId]=useState(''),[a,setA]=useState(''),[b,setB]=useState(''),[computed,setComputed]=useState(null);
+ const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,retry]=useState(0),[language,lang]=useState('sinhala'),[query,search]=useState(''),[selected,select]=useState(null),[receipt,receiptId]=useState(''),[a,setA]=useState(''),[b,setB]=useState(''),[computed,setComputed]=useState(null);
  const pick=(kind,id)=>{if(kind==='node' && data && !visible?.nodes.has(id))setMode('full');select({kind,id});receiptId('');};
  useEffect(()=>{
   let active=true;const c=new AbortController();
