@@ -49,3 +49,19 @@ class TheragathaMiddleTest(unittest.TestCase):
         pack=report['collections']['thag-14']
         self.assertGreaterEqual(pack['mention_telemetry']['canonical_targets_scanned'],64)
         self.assertEqual(pack['semantic']['edges_with_receipts'],8)
+
+    def test_sixteen_uses_native_identity_not_cst_chapter_numbers(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        work=build_theragatha_middle(raw,tsv,16)
+        self.assertEqual(len(work['segments']),34)
+        self.assertEqual([r['native_verse_number'] for r in work['segments'] if r['type']=='gatha'],list(range(673,705)))
+        self.assertEqual(work['documented_crosswalk_starts'],0)
+        self.assertEqual([(r['id'],r['anchor_origin'],r['bjt_anchor']) for r in work['suttas']],
+                         [('thag16.1','bjt_heading_fallback','kn-thag-11/8-2'),
+                          ('thag16.2','bjt_heading_fallback','kn-thag-11/9-6')])
+
+    def test_sixteen_semantic_conditions_and_full_match_inventory(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        p=report['collections']['thag-16']
+        self.assertEqual(p['semantic']['edges_with_receipts'],10)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)

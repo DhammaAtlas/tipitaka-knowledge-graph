@@ -92,5 +92,15 @@ export const backfillConditionsSi=Object.freeze({
   "The wise here are the non-clinging people described in the stanza.": "මෙහි ප්‍රාඥයෝ යනු ගාථාවේ දැක්වෙන නොඇලෙන අයයි.",
   "The contrast concerns whose assessment is preferable in this stanza.": "මෙහි සසඳන්නේ කාගේ ඇගයීම වඩා වටිනවාද යන්නයි.",
   "The qualifiers are essential: discomfort of seclusion and pleasure of sensuality, not all pain and all pleasure.": "මෙහි වෙනස විවේකයෙන් හටගත් දුක හා කාමයෙන් හටගත් සැප අතරයි. සියලු දුක හා සියලු සැප අතර නොවේ.",
-  "The training is the joint development of awakening factors, faculties and powers; the verse names the taint-free.": "මෙහි පුහුණුව බොජ්ඣංග, ඉන්ද්‍රිය හා බල එක්ව වැඩීමයි. ගාථාවේ ආසව නැති අය සඳහන් වේ."
+  "The training is the joint development of awakening factors, faculties and powers; the verse names the taint-free.": "මෙහි පුහුණුව බොජ්ඣංග, ඉන්ද්‍රිය හා බල එක්ව වැඩීමයි. ගාථාවේ ආසව නැති අය සඳහන් වේ.",
+  "The predicate applies here to formations, not to everything without distinction.": "මෙහි අනිත්‍ය ලෙස දැක්වෙන්නේ සංස්කාරයි. වෙනසක් නොතකා සියල්ල ගැන එසේ නොකියයි.",
+  "The stanza distinguishes formations as dukkha from the response of disenchantment.": "සංස්කාර දුක්ඛ බවත් එය දැක කළකිරීමත් ගාථාව වෙන් කර දක්වයි.",
+  "The Sinhala parenthesis narrows the scope to the three planes; the Pāli line does not spell out that qualification.": "සිංහල වරහනේ ත්‍රෛභූමක ධර්ම දක්වයි. ඒ සීමාව පාළි පේළියේ වෙනම සඳහන් නොවේ.",
+  "Wisdom is one named factor in a jointly described profile, not a sufficient condition on its own.": "නුවණ යනු එකට දැක්වූ ගුණ අතරින් එකකි. එය තනිවම ප්‍රමාණවත් බව නොකියයි.",
+  "The portrayal concerns collectedness; it does not specify the level of absorption here.": "මෙහි දැක්වෙන්නේ සමාහිත බවයි. නිශ්චිත ධ්‍යාන මට්ටමක් සඳහන් නොවේ.",
+  "The hind-leg image is figurative and pairs mindfulness with clear comprehension.": "පසු පාද පිළිබඳ උපමාවෙන් සිහිය සහ සම්පජඤ්ඤය එකට දක්වයි.",
+  "The relationship uses the elephant metaphor, not an anatomical assertion.": "මෙය හස්ති උපමාවේ සබඳතාවකි. ශරීර ව්‍යුහය පිළිබඳ ප්‍රකාශයක් නොවේ.",
+  "This is a description of the Buddha in the poem, not a schedule or a universal rule about meditation.": "මේ ගාථාවේ බුදුරදුන් ගැන විස්තරයකි. භාවනාව පිළිබඳ පොදු නියමයක් නොවේ.",
+  "The lotus comparison concerns unstained presence in the world.": "පියුම් උපමාව ලෝකයෙහි වෙසෙමින් එයින් නොතැවරීම ගැනයි.",
+  "The stanza concerns parinibbāna upon relinquishing the body, not the initial attainment of awakening.": "ගාථාව සිරුර අත්හැරීමේදී පිරිනිවීම ගැනයි. පළමු බුද්ධත්වය ලැබීම ගැන නොවේ."
 });

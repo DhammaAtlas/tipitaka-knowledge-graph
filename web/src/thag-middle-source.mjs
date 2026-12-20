@@ -1,10 +1,10 @@
 const file='kn-thag-11';
-const plans={11:[0,1,597,1],12:[1,3,608,2],13:[3,5,632,1],14:[5,8,645,2]};
+const plans={11:[0,1,597,1],12:[1,3,608,2],13:[3,5,632,1],14:[5,8,645,2],16:[8,11,673,2]};
 const anchor=([p,e])=>file+'/'+p+'-'+e;
 export function buildThagMiddleLocatorMap(book,n){
  if(book?.filename!==file||book.pages?.length!==62||!Object.hasOwn(plans,n))throw Error('Unexpected second Theragāthā source.');
  const [begin,end,first,count]=plans[n];
- for(const [p,k] of [[begin,n],[end,n===14?16:n+1]])for(const lang of ['pali','sinh']){
+ for(const [p,k] of [[begin,n],[end,n===16?20:n===14?16:n+1]])for(const lang of ['pali','sinh']){
   const h=book.pages[p]?.[lang]?.entries?.[0];
   if(h?.type!=='heading'||h.level!==3||!h.text.startsWith(k+'. '))throw Error('Unexpected middle Theragāthā boundary.');
  }

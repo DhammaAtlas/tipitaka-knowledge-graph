@@ -87,6 +87,9 @@
     {"id":"receipt-thag14-s01","tool":"get_verse_receipt","args":{"ref":"thag14.2#s01","collection":"thag-14"},"expect":{"kind":"receipt","ref":"thag14.2#s01","anchor":"kn-thag-11/6-4"}},
     {"id":"receipt-thag14-s03","tool":"get_verse_receipt","args":{"ref":"thag14.2#s03","collection":"thag-14"},"expect":{"kind":"receipt","ref":"thag14.2#s03","anchor":"kn-thag-11/6-6"}},
     {"id":"path-thag14-training","tool":"find_sutta_path","args":{"from_concept":"training","to_concept":"nibbana","directed":true,"collection":"thag-14"},"expect":{"kind":"path","first":["training","leads_to","nibbana","thag14.2#s14"],"direction":"forward"}},
+    {"id":"receipt-thag16-1","tool":"get_verse_receipt","args":{"ref":"thag16.1#s01","collection":"thag-16"},"expect":{"kind":"receipt","ref":"thag16.1#s01","anchor":"kn-thag-11/8-2"}},
+    {"id":"receipt-thag16-2","tool":"get_verse_receipt","args":{"ref":"thag16.2#s01","collection":"thag-16"},"expect":{"kind":"receipt","ref":"thag16.2#s01","anchor":"kn-thag-11/9-6"}},
+    {"id":"path-thag16-buddha-lotus","tool":"find_sutta_path","args":{"from_concept":"buddha","to_concept":"lotus","directed":true,"collection":"thag-16"},"expect":{"kind":"path","first":["buddha","likened_to","lotus","thag16.2#s13"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }
