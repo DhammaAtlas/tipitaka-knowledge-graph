@@ -1,0 +1,92 @@
+"""Pilot ingestion; preserve verbatim source strings, including verse numbering."""
+import hashlib
+import json
+import re
+import csv
+from pathlib import Path
+from urllib.request import urlopen
+
+ROOT=Path(__file__).resolve().parents[1]
+RAW=ROOT/'data/raw'
+INDEX=ROOT/'data/processed/verses.json'
+PIN='0e53332d94648a5a9a57c2cf54fa3dfd22556486'
+INPUTS={
+ 'kn-dhp.json':('public/static/text/kn-dhp.json','15e297bf4fc14a4cba32cb330acd55caaa2844b1f6520162a9a352cc34ff97b2'),
+ 'anchors.tsv':('dev/cst-map/anchors.tsv','7bdd0bcb5d5b265f32173a39fb93b1af57a0015637760acc62fc3a40d8ab7048'),
+}
+def dump(path, obj):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+def read_raw(name, fetch=False):
+    path,digest=INPUTS[name]
+    f=RAW/name
+    if fetch and not f.exists():
+        with urlopen(f'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/{PIN}/{path}',timeout=60) as response:
+            raw=response.read()
+    else:
+        raw=f.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=digest:
+        raise ValueError(f'Pinned SHA-256 mismatch: {name}')
+    if fetch and not f.exists():
+        RAW.mkdir(parents=True,exist_ok=True)
+        f.write_bytes(raw)
+    return raw
+
+def build_index(raw, tsv):
+    book=json.loads(raw)
+    if book['filename']!='kn-dhp':
+        raise ValueError('Not the Dhammapada source file')
+    verses={}
+    locations={}
+    summaries=0
+    for p,page in enumerate(book['pages']):
+        pali=page['pali']['entries']
+        sinh=page['sinh']['entries']
+        if len(pali)!=len(sinh):
+            raise ValueError(f'Language row count mismatch at page {p}')
+        for e,(a,b) in enumerate(zip(pali,sinh)):
+            if a['type']!='gatha':
+                continue
+            match=re.match(r'\s*\d+\s*\.\s*\((\d+)\)',a['text'])
+            if not match:
+                if page['pageNum']!=128:
+                    raise ValueError(f'Unnumbered gatha outside the summary: {p}:{e}')
+                summaries+=1
+                continue
+            n=int(match[1])
+            k=f'dhp{n}'
+            if k in verses:
+                raise ValueError(f'Duplicate verse ID: {k}')
+            sm=re.match(r'\s*(\d+)\s*\.\s*(?:\((\d+)\))?',b['text'])
+            if not sm or (int(sm[2]) if sm[2] else int(sm[1]))!=n or (not sm[2] and n>20):
+                raise ValueError(f'Sinhala numbering mismatch: {k}')
+            verses[k]=dict(id=k,pali=a['text'],sinhala=b['text'],source_page=p,source_entry=e,printed_page=page['pageNum'],bjt_anchor=f'kn-dhp/{p}-{e}',upstream_range=None)
+            locations[p,e]=n
+    if list(verses)!=[f'dhp{n}' for n in range(1,424)] or summaries!=10:
+        raise ValueError('Unexpected canonical coverage or summary count')
+    for row in csv.DictReader(tsv.decode('utf-8-sig').splitlines(),delimiter='\t'):
+        if row['file']!='kn-dhp':
+            continue
+        m=re.fullmatch(r'Dhp (\d+)-(\d+)',row['unit'])
+        if not m:
+            raise ValueError(f'Unsupported anchor: {row}')
+        lo,hi=map(int,m.groups())
+        if not 1<=lo<=hi<=423 or locations[int(row['page']),int(row['entry'])]!=lo:
+            raise ValueError(f'Invalid anchor: {row}')
+        for n in range(lo,hi+1):
+            verse=verses[f'dhp{n}']
+            if verse['upstream_range'] is not None:
+                raise ValueError(f'Overlapping range for verse {n}')
+            verse['upstream_range']=row['unit']
+    return dict(source_commit=PIN, unnumbered_summary_rows_excluded=summaries, verses=list(verses.values()))
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--fetch',action='store_true',help='Download missing pinned source files')
+    args=p.parse_args()
+    obj=build_index(*(read_raw(x,args.fetch) for x in INPUTS))
+    dump(INDEX,obj)
+    print(f"Indexed {len(obj['verses'])} canonical verses")
+

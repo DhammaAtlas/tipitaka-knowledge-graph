@@ -1,0 +1,78 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+import ingest_bjt as ingest
+from extract_graph import extract
+from verify_graph import verify, trusted_index
+
+class PilotEvidenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index=trusted_index()
+        cls.nodes,cls.candidates=extract(cls.index)
+        ok,_,_=verify(cls.index,cls.nodes,cls.candidates)
+        cls.good=next(e for e in ok if e['sutta_ref']=='dhp277' and e['relation_type']=='described_as')
+        cls.verses={v['id']:v for v in cls.index['verses']}
+
+    def test_complete_pilot_and_summary_exclusion(self):
+        self.assertEqual(len(self.index['verses']),423)
+        self.assertEqual(self.index['unnumbered_summary_rows_excluded'],10)
+        self.assertEqual([int(v['id'][3:]) for v in self.index['verses'] if v['upstream_range'] is None],list(range(320,334)))
+
+    def bad(self, **change):
+        ok,no,_=verify(self.index,self.nodes,[dict(self.good,**change)])
+        self.assertFalse(ok)
+        self.assertEqual(no[0]['status'],'needs_review')
+
+    def test_fabrication(self):
+        self.bad(evidence_quote_pali='fabricated',status='verified')
+
+    def test_cross_verse_splice(self):
+        self.bad(evidence_quote_sinhala=self.verses['dhp278']['sinhala'])
+
+    def test_unknown_reference(self):
+        self.bad(sutta_ref='dhp424')
+
+    def test_wrong_target_and_relation(self):
+        self.bad(target_id='nibbana')
+        self.bad(relation_type='proves')
+
+    def test_wrong_node_type(self):
+        fake=copy.deepcopy(self.nodes)
+        fake[0]['type']='Fake'
+        with self.assertRaises(ValueError):
+            verify(self.index,fake,[self.good])
+
+    def test_duplicate_candidate(self):
+        ok,no,reasons=verify(self.index,self.nodes,[self.good,self.good])
+        self.assertEqual((len(ok),len(no),reasons['duplicate_edge']),(1,1,1))
+
+    def test_duplicate_verse(self):
+        b=json.loads(ingest.read_raw('kn-dhp.json'))
+        pair=b['pages'][0]
+        for side in ('pali','sinh'):
+            pair[side]['entries'].append(pair[side]['entries'][6])
+        with self.assertRaisesRegex(ValueError,'Duplicate verse'):
+            ingest.build_index(json.dumps(b).encode(),ingest.read_raw('anchors.tsv'))
+
+    def test_tampered_raw(self):
+        with patch.object(Path,'read_bytes',return_value=b'altered'):
+            with self.assertRaisesRegex(ValueError,'SHA-256 mismatch'):
+                ingest.read_raw('kn-dhp.json')
+
+    def test_tampered_index(self):
+        fake=copy.deepcopy(self.index)
+        fake['verses'][0]['pali']='forged'
+        with patch.object(Path,'read_text',return_value=json.dumps(fake)):
+            with self.assertRaisesRegex(ValueError,'Processed index differs'):
+                trusted_index()
+
+    def test_scope_mismatch_is_quarantined(self):
+        ok,no,_=verify(self.index,self.nodes,self.candidates)
+        self.assertTrue(any(e['sutta_ref']=='dhp279' and e['relation_type']=='described_as' for e in no))
+        self.assertFalse(any(e['sutta_ref']=='dhp279' and e['relation_type']=='described_as' for e in ok))
+
