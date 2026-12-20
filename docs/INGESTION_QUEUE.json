@@ -645,11 +645,31 @@
             {
               "id": "kn-thag-16",
               "title": "Soḷasanipāta",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-thag-11.json"
               ],
-              "source_heading": "kn-thag-11/8-0"
+              "source_heading": "kn-thag-11/8-0",
+              "completed_at": "2026-12-20T21:07:53.790Z",
+              "source_sha256": "bce7c2295a022823eab825c9cdfee757ba4511b50eb489737736d9192f2aa9ef",
+              "sutta_count": 2,
+              "receipt_count": 34,
+              "range_receipt_count": 0,
+              "verified_edge_count": 86,
+              "verified_mention_count": 40,
+              "semantic_receipt_count": 10,
+              "code_commit": "6d53ae91c1a572e915232e571d68829f50210f33",
+              "asset_commit": "93c1ae66f624001e1e150d3624d537d3687fde84",
+              "ci_run_id": 50679929390,
+              "unit_tests_passed": 209,
+              "grounding": {
+                "local_passed": 90,
+                "live_passed": 90,
+                "total": 90,
+                "receipt_occurrences_checked": 263
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8fec45902fa88191bc76b553d788c595",
+              "site_deployment": "appgdep_6b28439efdac8191976cf311752ba870"
             },
             {
               "id": "kn-thag-20",
@@ -1090,15 +1110,15 @@
     }
   ],
   "latest_release": {
-    "collection": "thag-14",
-    "unit": "kn-thag-14",
-    "verified_edges": 8429,
-    "cross_text_hubs": 67,
+    "collection": "thag-16",
+    "unit": "kn-thag-16",
+    "verified_edges": 8515,
+    "cross_text_hubs": 69,
     "hubs_in_all_released_canonical_books": 20,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 4172,
+    "exact_receipts": 4206,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T20:41:04.126Z"
+    "completed_at": "2026-12-20T21:07:53.790Z"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
