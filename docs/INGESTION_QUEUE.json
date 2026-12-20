@@ -330,11 +330,30 @@
             {
               "id": "kn-thag-4",
               "title": "Catukkanipāta",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-thag.json"
               ],
-              "source_heading": "kn-thag/46-0"
+              "source_heading": "kn-thag/46-0",
+              "completed_at": "2026-12-20T15:07:26.168Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 12,
+              "receipt_count": 59,
+              "range_receipt_count": 1,
+              "verified_edge_count": 80,
+              "semantic_receipt_count": 1,
+              "code_commit": "3d1849eb0d8111d51f8025d88389761c38b21ec5",
+              "asset_commit": "74894c5d4180c896afd5eb47bf0d76abc59a8da4",
+              "ci_run_id": 50641306981,
+              "unit_tests_passed": 170,
+              "grounding": {
+                "local_passed": 55,
+                "live_passed": 55,
+                "total": 55,
+                "receipt_occurrences_checked": 188
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_9912c61dce1c8191a8d93f8fb66d00a1",
+              "site_deployment": "appgdep_6b27ef0314108191a045d43214f32f9b"
             },
             {
               "id": "kn-thag-5",
@@ -874,14 +893,14 @@
     }
   ],
   "latest_release": {
-    "collection": "thag-3",
-    "unit": "kn-thag-3",
-    "verified_edges": 5811,
-    "cross_text_hubs": 48,
+    "collection": "thag-4",
+    "unit": "kn-thag-4",
+    "verified_edges": 5891,
+    "cross_text_hubs": 49,
     "hubs_in_all_released_canonical_books": 8,
-    "hubs_in_all_released_physical_shards": 4,
-    "exact_receipts": 3709,
+    "hubs_in_all_released_physical_shards": 2,
+    "exact_receipts": 3768,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T14:35:13.312Z"
+    "completed_at": "2026-12-20T15:07:26.168Z"
   }
 }
