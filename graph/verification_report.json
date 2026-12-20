@@ -23,17 +23,33 @@
     "dhp332",
     "dhp333"
   ],
-  "total_nodes_extracted": 434,
-  "total_edges_extracted": 244,
-  "verified_edges": 92,
-  "needs_review_edges": 152,
+  "total_nodes_extracted": 508,
+  "total_edges_extracted": 1867,
+  "verified_edges": 826,
+  "needs_review_edges": 1041,
   "verified_by_relation": {
-    "mentions": 89,
-    "quells": 1,
-    "described_as": 2
+    "part_of": 423,
+    "mentions": 395,
+    "quells": 2,
+    "contrasts_with": 1,
+    "leads_to": 2,
+    "described_as": 2,
+    "causes": 1
   },
   "review_reasons": {
-    "bilingual_mention_not_matched": 151,
+    "bilingual_mention_not_matched": 1040,
     "bilingual_semantic_rule_not_matched": 1
+  },
+  "total_vaggas": 26,
+  "curated_entity_nodes": 59,
+  "verified_connected_nodes": 502,
+  "fallback_anchor_count": 14,
+  "fallback_anchor_source": "native BJT chapter heading and verse coordinates, not CST",
+  "original_mention_cohort": {
+    "originally_flagged": 151,
+    "now_verified": 20,
+    "still_flagged": 131,
+    "originally_verified": 89,
+    "now_quarantined": 18
   }
 }

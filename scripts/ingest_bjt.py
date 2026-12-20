@@ -40,12 +40,20 @@ def build_index(raw, tsv):
     verses={}
     locations={}
     summaries=0
+    chapters=[]
     for p,page in enumerate(book['pages']):
         pali=page['pali']['entries']
         sinh=page['sinh']['entries']
         if len(pali)!=len(sinh):
             raise ValueError(f'Language row count mismatch at page {p}')
         for e,(a,b) in enumerate(zip(pali,sinh)):
+            heading=re.fullmatch(r'(\d+)\.\s*(.+වග්ගො\.?)',a['text'].strip()) if a['type']=='heading' else None
+            if heading:
+                num=int(heading[1])
+                sn=re.fullmatch(r'(\d+)\.\s*(.+)',b['text'].strip())
+                if num!=len(chapters)+1 or not sn or int(sn[1])!=num:
+                    raise ValueError(f'Invalid chapter heading alignment at {p}:{e}')
+                chapters.append(dict(id=f'dhp-vagga-{num:02d}',number=num,pali=heading[2].rstrip('.'),sinhala=sn[2].rstrip('.'),source_page=p,source_entry=e))
             if a['type']!='gatha':
                 continue
             match=re.match(r'\s*\d+\s*\.\s*\((\d+)\)',a['text'])
@@ -61,7 +69,9 @@ def build_index(raw, tsv):
             sm=re.match(r'\s*(\d+)\s*\.\s*(?:\((\d+)\))?',b['text'])
             if not sm or (int(sm[2]) if sm[2] else int(sm[1]))!=n or (not sm[2] and n>20):
                 raise ValueError(f'Sinhala numbering mismatch: {k}')
-            verses[k]=dict(id=k,pali=a['text'],sinhala=b['text'],source_page=p,source_entry=e,printed_page=page['pageNum'],bjt_anchor=f'kn-dhp/{p}-{e}',upstream_range=None)
+            if not chapters:
+                raise ValueError('Verse without a source chapter')
+            verses[k]=dict(chapter_id=chapters[-1]['id'],anchor_origin='upstream_range',id=k,pali=a['text'],sinhala=b['text'],source_page=p,source_entry=e,printed_page=page['pageNum'],bjt_anchor=f'kn-dhp/{p}-{e}',upstream_range=None)
             locations[p,e]=n
     if list(verses)!=[f'dhp{n}' for n in range(1,424)] or summaries!=10:
         raise ValueError('Unexpected canonical coverage or summary count')
@@ -79,7 +89,15 @@ def build_index(raw, tsv):
             if verse['upstream_range'] is not None:
                 raise ValueError(f'Overlapping range for verse {n}')
             verse['upstream_range']=row['unit']
-    return dict(source_commit=PIN, unnumbered_summary_rows_excluded=summaries, verses=list(verses.values()))
+    if len(chapters)!=26:
+        raise ValueError('Expected exactly 26 source chapter headings')
+    missing=[v for v in verses.values() if v['upstream_range'] is None]
+    if [v['id'] for v in missing]!=[f'dhp{n}' for n in range(320,334)] or any(v['chapter_id']!='dhp-vagga-23' for v in missing):
+        raise ValueError('Unexpected upstream gaps or fallback chapter')
+    for verse in missing:
+        verse['anchor_origin']='bjt_heading_fallback'
+        verse['fallback_range']='Dhp 320-333'
+    return dict(chapters=chapters,source_commit=PIN, unnumbered_summary_rows_excluded=summaries, verses=list(verses.values()))
 
 if __name__=='__main__':
     import argparse
@@ -88,5 +106,6 @@ if __name__=='__main__':
     args=p.parse_args()
     obj=build_index(*(read_raw(x,args.fetch) for x in INPUTS))
     dump(INDEX,obj)
+    print('14 local BJT heading fallbacks: Dhp 320–333 (Nāgavagga); no fabricated CST IDs')
     print(f"Indexed {len(obj['verses'])} canonical verses")
 

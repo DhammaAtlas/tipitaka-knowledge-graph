@@ -1,10 +1,10 @@
-# Sinhala & Pāli Tipiṭaka Knowledge Graph
+# Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-**Pilot only: Dhammapada.** This repository follows a receipt-first architecture: source ingestion → candidate extraction → deterministic verification → separate verified graph and review queue. The design is inspired by Viśvarūpa / KumoKG, not a reproduction of those systems.
+A citation-first Dhammapada explorer inspired by Viśvarūpa / KumoKG. The graph connects verses, their chapters, and a curated set of concepts, figures and similes. This pilot covers **only the Dhammapada**.
 
-## Reproduce the pilot
+## Generate the verified graph
 
-Python 3.10+; no external dependencies. From the repository root:
+Use Python 3.10+ (no third-party Python packages). Run from the repository root:
 
 ```sh
 python scripts/ingest_bjt.py --fetch
@@ -13,25 +13,36 @@ python scripts/verify_graph.py
 python -m unittest discover -s tests -v
 ```
 
-If preferred, copy the pinned source files into `data/raw/` as `kn-dhp.json` and `anchors.tsv` and omit `--fetch`. Both files are checked against the recorded SHA-256; verification independently rebuilds the normalized index from those same pinned bytes and compares the materialized index before accepting any receipts.
+Alternatively, put the two pinned source files (`kn-dhp.json` and `anchors.tsv`) in `data/raw/` and omit `--fetch`. The verifier rebuilds the normalized index from the pinned, SHA-256-checked files before checking receipts.
 
-| Local path | Role |
+| Path | Purpose |
 |---|---|
-| `data/raw/` | Pinned original JSON and anchor TSV |
-| `data/processed/verses.json` | Canonical `dhp1` through `dhp423`, aligned Sinhala-script Pāli and Sinhala, BJT page/entry locator and optional upstream range |
-| `graph/candidate_*.json` | All edge candidates initially marked `needs_review` |
-| `graph/nodes.json`, `graph/edges.json` | Strict node objects and verified edges only |
-| `graph/needs_review.json` | Quarantined edge candidates; never imported as verified edges |
-| [`graph/verification_report.json`](graph/verification_report.json) | Source-free counts and verification outcomes |
-| `web/`, `mcp/` | Placeholders only; no UI or server |
+| `data/raw/` | Local pinned BJT source and upstream anchors |
+| `data/processed/verses.json` | Canonical verse IDs and aligned original text |
+| `graph/verified_graph.json` | Only verified edges, connected nodes and the data required for receipts |
+| `graph/needs_review.json` | Quarantine; not loaded by the viewer |
+| [`graph/verification_report.json`](graph/verification_report.json) | Tracked counts and provenance, with no verbatim verse text |
+| `web/` | Local Vite / React / 3d-force-graph explorer |
+| `mcp/` | Placeholder for future read-only access |
 
-Outputs containing verbatim BJT text are intentionally generated locally and ignored by Git. Do not publish the bilingual artifacts without checking redistribution permission. Source: [Path Nirvana Foundation / Buddha Jayanthi Tripitaka](https://github.com/pathnirvana/tipitaka.lk/tree/0e53332d94648a5a9a57c2cf54fa3dfd22556486), pinned `public/static/text/kn-dhp.json` and `dev/cst-map/anchors.tsv`. The upstream [license notice](https://github.com/pathnirvana/tipitaka.lk/blob/0e53332d94648a5a9a57c2cf54fa3dfd22556486/LICENSE.md) explicitly covers the BJT Pāli text under CC BY-ND and does not grant a Sinhala translation license.
+## Run the explorer locally
 
-## What the gate means
+Use Node.js 24+ and npm. Generate the graph first, then from the repository root:
 
-The verifier checks that every approved receipt is the exact unmodified Pāli **and** Sinhala text of the same canonical verse, validates the edge endpoints and relation, and reruns the narrow lexical or curated phrase tests. No language model is involved. `mentions` means the dictionary matches both languages, not that a teaching has been inferred. `described_as` and `quells` use a few curated verse-specific conditions. Dhp 279’s wider “all dhammas → not-self” candidate is held for review because the Sinhala gloss specifies the five aggregates. Exact quotation checks are not proof that every translation is equivalent, that text classification is exhaustive, or that an interpretation is historically or doctrinally correct.
+```sh
+cd web
+npm ci
+npm run dev
+```
 
-Each verse is a `Sutta`-type citation node for this pilot, not a claim that each verse is itself a standalone sutta. The model reserves Person, Place and Event for evidence-backed additions; this build does not invent them from commentarial stories. The 10 unnumbered summary rows are excluded; the upstream range crosswalk does not cover Dhp 320–333, but those verses retain their native BJT anchors. A native route is `https://tipitaka.lk/kn-dhp/<page>-<entry>/pali` or `/sinh`.
+Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer build, run `npm test` and `npm run build`, then `npm run preview` to serve it locally (default port 4173). In both modes the graph is read from the local checkout, not bundled into `web/dist/`. Search in Sinhala, Pāli or English regardless of the current label language. Select any node or link for its original aligned verse receipt. Use **Sutta Path** to highlight a shortest route through verified links. A path is a way to explore related citations, not a logical proof or necessarily a chain of causes.
 
-Review the report before adding other collections or building an explorer.
+## What “verified” means
 
+Every accepted connection cites an exact canonical verse and verbatim Pāli and Sinhala text from the same pinned source row. Bilingual lexicon rules accommodate curated stems, inflections and equivalents without rewriting the receipt. A mention attests a term, not a doctrinal relationship. Semantic relations are narrower and require verse-specific rules for the relationship itself. Ambiguity stays in the review file.
+
+The 26 Dhammapada chapters use BJT structure for membership. Dhp 320–333 are absent from the upstream crosswalk, so their chapter range uses a labelled local fallback based on the numbered BJT source rows; native BJT citation locations remain authentic. No upstream CST coordinate is invented. The report counts fallback use separately.
+
+## Data attribution and redistribution
+
+Source: [Tipitaka.lk / Path Nirvana Foundation, Buddha Jayanthi Tripitaka](https://github.com/pathnirvana/tipitaka.lk/tree/0e53332d94648a5a9a57c2cf54fa3dfd22556486), pinned `public/static/text/kn-dhp.json` and `dev/cst-map/anchors.tsv`. The upstream [licence notice](https://github.com/pathnirvana/tipitaka.lk/blob/0e53332d94648a5a9a57c2cf54fa3dfd22556486/LICENSE.md) applies CC BY-ND to the BJT Pāli text, not the Sinhala translation. Raw files and generated quote-bearing files stay local, excluded from Git. Do not deploy or redistribute them without checking permission.

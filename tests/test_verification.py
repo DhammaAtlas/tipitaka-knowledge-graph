@@ -28,6 +28,37 @@ class PilotEvidenceTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(no[0]['status'],'needs_review')
 
+    def test_chapter_membership_and_fallback(self):
+        self.assertEqual(len(self.index['chapters']),26)
+        ok,no,_=verify(self.index,self.nodes,self.candidates)
+        chapter=[e for e in ok if e['relation_type']=='part_of']
+        self.assertEqual(len(chapter),423)
+        edge=next(e for e in chapter if e['sutta_ref']=='dhp320')
+        self.assertEqual(edge['target_id'],'dhp-vagga-23')
+        self.assertIsNone(self.verses['dhp320']['upstream_range'])
+        self.assertEqual(self.verses['dhp320']['fallback_range'],'Dhp 320-333')
+        wrong={**edge,'target_id':'dhp-vagga-22'}
+        self.assertEqual(verify(self.index,self.nodes,[wrong])[2]['chapter_membership_mismatch'],1)
+
+    def test_tokenization_and_aliases(self):
+        from lexicon import match
+        self.assertTrue(match('නිවනට', ('නිවන','නිවන්')))
+        self.assertTrue(match('දුක්ඛා’ති', ('දුක්ඛ',)))
+        self.assertTrue(match('චිත්තස්ස', ('චිත්ත',)))
+        self.assertTrue(match('නිර්‍වාණාධිගම', ('නිර්වාණ',)))
+        self.assertFalse(match('අදුක්ඛමසුඛ', ('දුක්ඛ',)))
+        self.assertFalse(match('අප්පමාදො', ('පමාද',)))
+
+    def test_semantic_allowlist_and_connected_export(self):
+        from extract_graph import GRAPH
+        ok,_,_=verify(self.index,self.nodes,self.candidates)
+        self.assertEqual({e['relation_type'] for e in ok} - {'mentions','part_of'},
+                         {'causes','quells','leads_to','contrasts_with','described_as'})
+        export=json.loads((GRAPH/'verified_graph.json').read_text(encoding='utf-8'))
+        self.assertEqual(export['edges'],ok)
+        self.assertEqual({n['id'] for n in export['nodes']},
+                         {e[k] for e in ok for k in ('source_id','target_id')})
+
     def test_fabrication(self):
         self.bad(evidence_quote_pali='fabricated',status='verified')
 

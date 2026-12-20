@@ -1,9 +1,10 @@
 """Extract explicit, bounded assertions plus bilingual concept mentions."""
 import json
+from lexicon import entries, match
 from ingest_bjt import INDEX, ROOT, dump
 
 GRAPH=ROOT/'graph'
-TYPE_SET={'Person','Place','Concept','Sutta','Event'}
+TYPE_SET={'Person','Place','Concept','Sutta','Event','Vagga','Verse'}
 LABELS={
  'dukkha':('දුක්ඛ','දුක','Suffering'),
  'nibbana':('නිබ්බාණ','නිවන්','Nibbāna'),
@@ -31,11 +32,36 @@ LEX={
 }
 # Whitelisted bilingual phrase predicates for a deliberately small semantic pilot.
 SEMANTIC={
+ ('dhp21','appamada','pamada','contrasts_with'):(('අප්පමාදො අමතපදං','පමාදො මච්චුනො පදං'),('නොපමා බව','පමා බව','මරණයට කරුණු')),
+ ('dhp35','mind_tamed','sukha','leads_to'):(('චිත්තං දන්තං සුඛාවහං',),('සිත දැමුනේ','සුව','එළවන්නේ')),
+ ('dhp282','training','panna','leads_to'):(('යොගා වෙ ජායතී භූරි',),('යෙදීමෙන්','නුවණ ඒකාන්තයෙන් උපදී')),
+ ('dhp338','tanha','dukkha','causes'):(('තණ්හානුසයෙ අනූහතෙ','නිබ්බත්තති දුක්ඛමිදං'),('තෘෂ්ණාවගේ අනුශය සිඳ නොපියන','දුඃඛජාතය නැවත නැවතත් උපදී')),
+ ('dhp354','tanha_ending','dukkha','quells'):(('තණ්හක්ඛයො සබ්බදුක්ඛං ජිනාති',),('තෘෂ්ණාක්‍ෂයය','සියලු දුක් පරදවයි')),
  ('dhp277','sankhara','anicca','described_as'):(('සබ්බෙ සඞ්ඛාරා අනිච්චා',),('සියලු සංස්කාරයෝ අනිත්‍යයහ',)),
  ('dhp278','sankhara','dukkha','described_as'):(('සබ්බෙ සඞ්ඛාරා දුක්ඛා',),('සියලු සංස්කාරයෝ','දුක්හ')),
  ('dhp5','avera','vera','quells'):(('අවෙරෙන ච සම්මන්ති',),('අවෛරයෙන්','සංහිඳෙත්')),
  ('dhp279','dhamma','anatta','described_as'):(('සබ්බෙ ධම්මා අනත්තා',),('සියලු ධර්මයෝ',)),
 }
+BASELINE_LEX=LEX.copy()
+LEX={
+ **LEX,
+ 'dukkha':(('දුක්ඛ','දුක්ඛා'),('දුක','දුක්','දුක්ඛ','දුඃඛ','දුකෙ','දුකෙහි')),
+ 'nibbana':(('නිබ්බාණ','නිබ්බාන'),('නිවන','නිවන්','නිර්වාණ','නිර්‍වාණ')),
+ 'kamma':(('කම්ම',),('කර්ම','කර්‍ම','කම්ම','කම්','ක්‍රියා','ක්‍රියාකර්ම')),
+ 'sati':(('සතිමා','සතිමත','සතිං','සතී','සතො','සතා','සති'),('සිහි','සිහිය','ස්මෘති')),
+ 'sankhara':(('සඞ්ඛාර','සංඛාර'),('සංස්කාර','සඞ්ඛාර','සකස්')),
+ 'sukha':(('සුඛ','සුඛා'),('සුව','සැප','සුඛ')),
+}
+CONCEPT_TYPES={}
+for k,labels,pa,si,typ in entries():
+    if k in LABELS:
+        raise ValueError(f'Duplicate lexicon key: {k}')
+    LABELS[k]=labels
+    LEX[k]=(pa,si)
+    CONCEPT_TYPES[k]=typ
+
+VAGGA_EN=('Pairs','Heedfulness','Mind','Flowers','Fools','The Wise','Arahants','Thousands','Evil','Violence','Ageing','Self','The World','The Buddha','Happiness','The Dear','Anger','Impurities','The Just','The Path','Miscellaneous','Hell','The Elephant','Craving','The Monk','The Brahmin')
+
 def node(id,type,pali,si,en,description):
     return dict(id=id,type=type,name_pali=pali,name_sinhala=si,name_en=en,description=description)
 
@@ -43,14 +69,16 @@ def edge(row,s,t,r):
     return dict(source_id=s,target_id=t,relation_type=r,sutta_ref=row['id'],evidence_quote_pali=row['pali'],evidence_quote_sinhala=row['sinhala'],status='needs_review')
 
 def extract(index):
-    nodes=[node(k,'Concept',*labels,'BJT pilot concept') for k,labels in LABELS.items()]
+    nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
+    nodes.extend(node(c['id'],'Vagga',c['pali'],c['sinhala'],VAGGA_EN[c['number']-1],f"Dhammapada chapter {c['number']}") for c in index['chapters'])
     candidates=[]
     for row in index['verses']:
         r=row['id']
         n=r[3:]
-        nodes.append(node(r,'Sutta',f'ධම්මපද {n}',f'ධම්මපද ගාථා {n}',f'Dhammapada {n}','Canonical Dhammapada verse'))
+        nodes.append(node(r,'Verse',f'ධම්මපද {n}',f'ධම්මපද ගාථා {n}',f'Dhammapada {n}','Canonical Dhammapada verse'))
+        candidates.append(edge(row,r,row['chapter_id'],'part_of'))
         for k,(pa,si) in LEX.items():
-            if any(x in row['pali'] for x in pa) or any(x in row['sinhala'] for x in si):
+            if match(row['pali'],pa) or match(row['sinhala'],si) or (k in BASELINE_LEX and (any(x in row['pali'] for x in BASELINE_LEX[k][0]) or any(x in row['sinhala'] for x in BASELINE_LEX[k][1]))):
                 candidates.append(edge(row,r,k,'mentions'))
         for ref,s,t,rel in SEMANTIC:
             if r==ref:
