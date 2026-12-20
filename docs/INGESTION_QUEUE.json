@@ -68,10 +68,28 @@
             {
               "id": "kn-snp-1",
               "title": "Uragavagga",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-snp.json"
-              ]
+              ],
+              "completed_at": "2026-12-20T10:54:17.235Z",
+              "source_sha256": "29e8ad5afe66696a46cd281bd1f20840e0890d72439701745bb76f3b06c21d77",
+              "sutta_count": 12,
+              "receipt_count": 262,
+              "verified_edge_count": 338,
+              "semantic_receipt_count": 1,
+              "code_commit": "91974c8d092c7184c0568df958af93b52cc12392",
+              "asset_commit": "17a71e29fcd5077ec9156564112e28a7c6d8a2f2",
+              "ci_run_id": 50615603664,
+              "unit_tests_passed": 132,
+              "grounding": {
+                "local_passed": 28,
+                "live_passed": 28,
+                "total": 28,
+                "receipt_occurrences_checked": 81
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_a67cf10349f08191ab1fe81afb3d9285",
+              "site_deployment": "appgdep_6b27b39d27cc8191a62959654fbcd196"
             },
             {
               "id": "kn-snp-2",
@@ -105,7 +123,8 @@
                 "kn-snp-5.json"
               ]
             }
-          ]
+          ],
+          "continuation_note": "Uragavagga alone is published under collection id snp and stable ref form snp1.N#sNN. For the next vagga, retain those IDs and the verified Sn 1 source, add separately pinned input(s), and keep range receipts explicit where translation granularity differs. If storage is partitioned, document ref-to-shard routing rather than overloading inferred ID prefixes."
         },
         {
           "id": "kn-kp",
@@ -505,5 +524,15 @@
         }
       ]
     }
-  ]
+  ],
+  "latest_release": {
+    "collection": "snp",
+    "unit": "kn-snp-1",
+    "verified_edges": 3583,
+    "cross_text_hubs": 45,
+    "hubs_in_all_released_collections": 10,
+    "exact_receipts": 2118,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "completed_at": "2026-12-20T10:54:17.235Z"
+  }
 }
