@@ -1,7 +1,7 @@
 const idPattern=/^[a-z]{2,12}[a-z0-9_-]{0,12}$/;
 const releasePattern=/^[A-Za-z0-9_.-]{1,125}$/;
 const rawSource=/^https:\/\/raw\.githubusercontent\.com\/pathnirvana\/tipitaka\.lk\/[a-f0-9]{40}\/public\/static\/text\/(kn-[a-z0-9-]+|[a-z0-9-]+)\.json$/;
-const readers=new Set(['dhp','ud','iti','nikaya','range']);
+const readers=new Set(['dhp','ud','iti','snp','nikaya','range']);
 export const validPackId=x=>typeof x==='string'&&idPattern.test(x);
 export const manifestRelease=x=>{const r=x?.build_id??x?.manifest_version??x?.manifest?.version??x?.manifest?.release??x?.version;return typeof r==='string'&&releasePattern.test(r)?r:null;};
 export class ManifestMismatch extends Error{constructor(){super('The graph data and this release do not match. Reload and try again.');this.name='ManifestMismatch';}}
@@ -11,6 +11,7 @@ function normalizeSource(input,book){
  const file=s.filename??input.filename??match?.[1];
  const pages=s.page_count??input.page_count,reader=s.reader??input.source_reader??s.source_reader;
  if(!match||match[1]!==file||typeof s.sha256!=='string'||!/^[a-f0-9]{64}$/.test(s.sha256)||!Number.isInteger(pages)||pages<1||pages>5000||!readers.has(reader))throw Error('Invalid pinned source for '+book+'.');
+ if(reader==='snp'&&(book!=='snp'||file!=='kn-snp'||pages!==33))throw Error('The Sn reader supports only the pinned BJT Uragavagga file.');
  const max=s.max_bytes??s.max_source_bytes??input.max_source_bytes??32*1024*1024;
  if(!Number.isSafeInteger(max)||max<1||max>64*1024*1024)throw Error('Invalid source size limit.');
  return Object.freeze({url:s.url,hash:s.sha256,pages,reader,file,max});

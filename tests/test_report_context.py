@@ -21,7 +21,7 @@ class ResearchContextTest(unittest.TestCase):
         self.assertEqual(expected, {key(x['source_id'], x['target_id'], x['relation_type'], x['receipt']['ref'])
                                     for x in claims})
         self.assertEqual(Counter(x['relation_type'] for x in claims), report['semantic_summary']['relations'])
-        self.assertEqual(set(report['three_collection_bridge_ids']),
+        self.assertEqual(set(report['all_collection_bridge_ids']),
                          {k for k,v in context['cross_text_hubs'].items() if v['appears_in_all_collections']})
         self.assertEqual(sum(context['review_backlog']['by_collection'].values()), report['needs_review_edges'])
         self.assertEqual({k:v['sha256'] for k,v in context['scope']['source_files'].items()}, report['source_sha256'])

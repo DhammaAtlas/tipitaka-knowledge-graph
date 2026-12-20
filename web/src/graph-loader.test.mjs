@@ -98,5 +98,5 @@ test('generated public web assets are core-only on startup and merge to complete
  assert.equal(merged.nodes.size,core.corpusCounts.nodes);
  assert.equal(merged.anchors.size,core.corpusCounts.receipts);
  assert.equal(merged.edges[0].id,same);
- assert.equal(merged.loadedBooks.size,3);
+ assert.deepEqual([...merged.loadedBooks].sort(),Object.keys(core.books).sort());
 });

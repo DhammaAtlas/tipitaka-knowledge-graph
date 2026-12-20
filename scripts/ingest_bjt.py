@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.request import urlopen
 from ingest_udana import build_udana
 from ingest_itivuttaka import build_itivuttaka
+from ingest_suttanipata import build_suttanipata
 from packs import PACKS, PIN, INPUTS, COLLECTIONS
 from source_ranges import OPTIONAL_FIELDS, verify_source_ranges
 
@@ -100,7 +101,7 @@ def build_index(raw, tsv):
 
 def build_corpus(fetch=False):
     tsv=read_raw('anchors.tsv',fetch)
-    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka}
+    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka,'snp':build_suttanipata}
     corpus={}
     for pack in PACKS:
         raw=read_raw(f'{pack.filename}.json',fetch)
@@ -127,7 +128,7 @@ def receipt_index(index):
 def record_metadata(index):
     return {row['id']:dict(collection=pack.id,kind=pack.record_kind,
             sutta_id=row.get('sutta_id',row['id']),bjt_anchor=row['bjt_anchor'],
-            **{k:row[k] for k in sorted(OPTIONAL_FIELDS & row.keys())})
+            **{k:row[k] for k in sorted((OPTIONAL_FIELDS|{'native_verse_number'}) & row.keys())})
             for pack in PACKS for row in pack.rows(index)}
 
 if __name__=='__main__':

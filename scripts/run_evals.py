@@ -107,15 +107,21 @@ class GroundingOracle:
                 check(not scope or self.hubs[hit['id']].get(scope), 'Search leaked a concept outside the collection')
         elif kind == 'compare':
             check(data['concept']['id'] == opts['concept_id'], 'Comparison returned the wrong concept')
-            check(set(data['texts']) == set(expect['books']), 'Wrong comparison collection set')
+            expected_books = {scope} if scope else self.collections
+            check(set(data['texts']) == expected_books, 'Wrong comparison collection set')
+            required = set(expect.get('books', []))
+            check(required <= expected_books, 'Golden comparison named an unindexed collection')
             for book, entry in data['texts'].items():
                 graph_edges = self.hubs[opts['concept_id']][book]
-                check(entry['verified_edges'] == len(graph_edges) > 0, 'Wrong per-book edge total')
+                check(entry['verified_edges'] == len(graph_edges), 'Wrong per-book edge total')
+                check(book not in required or graph_edges, 'A required comparison book lost its attestation')
                 check(entry['distinct_receipts'] == len({e['sutta_ref'] for e in graph_edges}), 'Wrong distinct receipt total')
                 check(entry['relation_counts'] == dict(Counter(e['relation_type'] for e in graph_edges)), 'Wrong per-relation total')
-                check(0 < len(entry['examples']) <= limit, 'Comparison examples ignored limit or have no receipts')
-                for example in entry['examples']:
-                    check(example['ref'] in {e['sutta_ref'] for e in graph_edges}, 'Example receipt does not support the compared concept')
+                check((0 < len(entry['examples']) <= limit) if graph_edges else not entry['examples'],
+                      'Comparison examples ignored limit or invented receipts')
+                refs = {example['ref'] for example in entry['examples']}
+                check(refs <= {e['sutta_ref'] for e in graph_edges}, 'Example receipt does not support the compared concept')
+                check(set(expect.get('examples', {}).get(book, [])) <= refs, 'A pinned comparison collection citation is missing')
         elif kind == 'path':
             hops = data.get('hops', [])
             check(data['found'] and 0 < len(hops) <= limit, 'Path missing or over limit')
@@ -164,7 +170,7 @@ def main():
             p.error('--endpoint must be an HTTPS URL without credentials')
     config = ROOT/'evals'/'golden_queries.json'
     cases = load(config)['cases']
-    check(len(cases) == len({c['id'] for c in cases}) == 25, 'Expected exactly 25 uniquely named golden queries')
+    check(len(cases) == len({c['id'] for c in cases}) == 28, 'Expected exactly 28 uniquely named golden queries')
     graph = args.graph.resolve()
     oracle = GroundingOracle(load(graph), bool(args.endpoint))
     argv = ['node', str(ROOT/'mcp'/'eval-client.mjs'), str(config), str(graph)]

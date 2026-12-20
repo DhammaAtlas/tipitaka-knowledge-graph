@@ -33,7 +33,7 @@ jobs:
         run: |
           npm --prefix mcp ci
           TIPITAKA_TEST_GRAPH="$PWD/graph/verified_graph.json" npm --prefix mcp test
-      - name: Run all 25 MCP grounding evals
+      - name: Run all MCP grounding evals
         run: python scripts/run_evals.py --out out/eval-summary.json
       - name: Test and build the web app
         run: |
@@ -43,8 +43,9 @@ jobs:
       - name: Verify sharded web assets and public worker
         run: |
           node --test tests/web-shards.test.mjs
-          node mcp/build-worker.mjs web/dist out/worker.mjs graph/verified_graph.json
+          TIPITAKA_GRAPH_ASSET_DIR="$PWD/out/graph-assets" node mcp/build-worker.mjs web/dist out/worker.mjs graph/verified_graph.json
           node scripts/check-worker-budget.mjs out/worker.mjs
+          node scripts/check-graph-budget.mjs web/dist/data/core_graph.json out/graph-assets/data/mcp_core_index.json
       - name: Upload quote-free eval summary
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

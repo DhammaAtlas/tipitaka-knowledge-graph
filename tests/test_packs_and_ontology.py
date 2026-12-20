@@ -25,14 +25,14 @@ class PacksAndOntologyTest(unittest.TestCase):
         return json.loads((ROOT/'graph'/name).read_text(encoding='utf-8'))
 
     def test_manifest_dispatch_and_record_map(self):
-        self.assertEqual([p.id for p in PACKS],['dhp','ud','iti'])
-        self.assertEqual([len(p.rows(self.index)) for p in PACKS],[423,618,815])
+        self.assertEqual([p.id for p in PACKS],['dhp','ud','iti','snp'])
+        self.assertEqual([len(p.rows(self.index)) for p in PACKS],[423,618,815,262])
         self.assertEqual(set(receipt_index(self.index)),set(self.graph['anchors']))
 
     def test_candidate_telemetry_closes_for_every_pack(self):
-        self.assertEqual(self.report['verified_edges'],3245)
-        self.assertEqual(self.report['semantic_summary']['edges_with_receipts'],133)
-        self.assertEqual(self.report['total_exact_receipts'],1856)
+        self.assertEqual(sum(self.report['collections'][k]['verified_edges'] for k in ('dhp','ud','iti')),3245)
+        self.assertEqual(self.report['semantic_summary']['edges_with_receipts'],134)
+        self.assertEqual(self.report['total_exact_receipts'],2118)
         self.assertEqual(sum(p['candidate_edges'] for p in self.report['collections'].values()),self.report['total_edges_extracted'])
         for pack in PACKS:
             book=self.report['collections'][pack.id]
@@ -67,7 +67,7 @@ class PacksAndOntologyTest(unittest.TestCase):
         hubs=self.report['research_context']['cross_text_hubs']
         for item,pali in expected.items():
             self.assertEqual((hubs[item]['node_tier'],hubs[item]['name_pali']),('canonical',pali))
-        self.assertEqual(self.report['needs_review_edges'],2238)
+        self.assertEqual(sum(self.report['collections'][k]['needs_review_edges'] for k in ('dhp','ud','iti')),2238)
 
     def test_ontology_layers_and_metadata_integrity(self):
         counts=Counter(n['node_tier'] for n in self.nodes if n['type'] in ENTITY_TYPES)

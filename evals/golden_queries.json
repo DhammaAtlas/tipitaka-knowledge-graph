@@ -25,6 +25,9 @@
     {"id":"receipt-iti-opening","tool":"get_verse_receipt","args":{"ref":"iti1#s01","collection":"iti"},"expect":{"kind":"receipt","ref":"iti1#s01","anchor":"kn-iti/0-6"}},
     {"id":"receipt-sutta-segment-limit","tool":"get_verse_receipt","args":{"ref":"iti1","limit":1,"collection":"iti"},"expect":{"kind":"segments","sutta_id":"iti1","first":"iti1#s01"}},
     {"id":"receipt-wrong-collection","tool":"get_verse_receipt","args":{"ref":"dhp21","collection":"iti"},"expect":{"kind":"empty"}},
+    {"id":"receipt-snp-uraga-opening","tool":"get_verse_receipt","args":{"ref":"snp1.1#s01","collection":"snp"},"expect":{"kind":"receipt","ref":"snp1.1#s01","anchor":"kn-snp/0-6"}},
+    {"id":"receipt-snp-metta-verse-150","tool":"get_verse_receipt","args":{"ref":"snp1.8#s08","collection":"snp"},"expect":{"kind":"receipt","ref":"snp1.8#s08","anchor":"kn-snp/22-2"}},
+    {"id":"compare-snp-metta-only","tool":"compare_concept_across_texts","args":{"concept_id":"metta","collection":"snp","limit":50},"expect":{"kind":"compare","books":["snp"],"examples":{"snp":["snp1.8#s08"]}}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

@@ -1,3 +1,4 @@
+import {buildSnpLocatorMap} from './snp-source.mjs';
 import {inferPack,nativeAnchor} from './manifest.mjs';
 import {indexedSourceCache} from './source-cache.mjs';
 // Load one exact bilingual receipt from Path Nirvana's pinned, public source.
@@ -115,6 +116,8 @@ function parseLocator(locator){
           meta.reader==='iti'&&!/^iti(?:[1-9]|[1-9][0-9]|10[0-9]|11[0-2])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)){
     throw Error('Invalid collection citation.');
   }
+  if(meta.reader==='snp'&&(book!=='snp'||meta.file!=='kn-snp'||!/^snp1\.(?:[1-9]|1[012])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)))
+    throw Error('Invalid Uragavagga citation.');
   return {...loc,n,book,books,meta,sutta_ref:locator.sutta_ref,bjt_anchor:locator.bjt_anchor,record:locator.record};
 }
 export function resolveRangeReceipt(source,locator){
@@ -178,7 +181,7 @@ export function createInlineReceiptLoader({
   }
   return async function loadInlineReceipt(locator) {
     const target=parseLocator(locator),meta=target.meta,key=[meta.hash,meta.reader,meta.file].join(':');
-    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
+    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):meta.reader==='snp'?buildSnpLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
     const {book,map}=await pending.get(key);
     if(target.record?.source_entries||['range','nikaya'].includes(meta.reader)){
       const firstPali=target.record?.source_entries?.pali?.[0];

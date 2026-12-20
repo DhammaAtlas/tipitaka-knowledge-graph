@@ -34,8 +34,8 @@ class ItivuttakaPipelineTests(unittest.TestCase):
     def test_receipt_index_and_three_way_bridge(self):
         g=self.graph
         self.assertEqual(g['record_metadata'],self.meta)
-        self.assertEqual(len(g['anchors']),1856)
-        self.assertEqual(set(g['collections']),{'dhp','ud','iti'})
+        self.assertEqual(sum(m['collection'] in {'dhp','ud','iti'} for m in g['record_metadata'].values()),1856)
+        self.assertTrue({'dhp','ud','iti'} <= set(g['collections']))
         self.assertNotIn('iti1',g['anchors'])
         self.assertEqual(self.report['collections']['dhp']['verified_edges'],957)
         self.assertEqual(self.report['collections']['ud']['verified_edges'],886)
@@ -48,10 +48,10 @@ class ItivuttakaPipelineTests(unittest.TestCase):
             for k in ('source_id','target_id'):
                 if e[k] in concept_ids:
                     counts[e[k]].add(self.meta[e['sutta_ref']]['collection'])
-        self.assertEqual(counts['citta'],{'dhp','ud','iti'})
+        self.assertEqual(counts['citta'] & {'dhp','ud','iti'},{'dhp','ud','iti'})
         for key in ('dukkha','nibbana','tanha','metta'):
-            self.assertEqual(counts[key],{'dhp','ud','iti'})
-        self.assertEqual(len([k for k,v in counts.items() if len(v)==3]),13)
+            self.assertEqual(counts[key] & {'dhp','ud','iti'},{'dhp','ud','iti'})
+        self.assertEqual(len([k for k,v in counts.items() if {'dhp','ud','iti'} <= v]),13)
 
     def test_structural_receipt_and_semantic_gates(self):
         s=next(e for e in self.graph['edges'] if e['source_id']=='iti1#s01')

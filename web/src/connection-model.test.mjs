@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import {connectedConceptGroups} from './connection-model.mjs';
 import {scopeGraph,verifiedGraph} from './logic.mjs';
 import {relationLabel,t} from './i18n.mjs';
+import {normalizeManifest} from './manifest.mjs';
+const readGraphManifest=async()=>normalizeManifest(JSON.parse(await readFile(new URL('../public/data/core_graph.json',import.meta.url),'utf8')));
 
 const concept=id=>({id,type:'Concept'});
 const edge=(source_id,target_id,relation_type,sutta_ref,status='verified')=>({source_id,target_id,relation_type,sutta_ref,status});
@@ -17,7 +19,7 @@ test('grouping preserves input predicate directions, dedupes receipts, and omits
  assert.equal(groups[1].items[0].receipts[0].source_id,'c');
 });
 test('all released relation labels have distinct Pāli renderings and Sinhala/English parity',async tctx=>{
- let graph;try{graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));}
+ let graph,manifest;try{graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));manifest=await readGraphManifest();}
  catch(e){if(e.code==='ENOENT')return tctx.skip('Build the verified graph.');throw e;}
  for(const relation of new Set(graph.edges.map(e=>e.relation_type))){
    const en=relationLabel(relation,'en'),si=relationLabel(relation,'si'),pi=relationLabel(relation,'pi');
@@ -27,7 +29,7 @@ test('all released relation labels have distinct Pāli renderings and Sinhala/En
  assert.equal(relationLabel('straightens','si'),'සෘජු කරයි');
  assert.equal(relationLabel('straightens','pi'),'උජුං කරොති');
  assert.equal(t('si','connectedConcepts'),'සම්බන්ධ ධර්ම කරුණු');
- const verified=verifiedGraph(graph);const scope=scopeGraph(verified,'dhp');
+ const verified=verifiedGraph(graph,{manifest});const scope=scopeGraph(verified,'dhp');
  const pandita=connectedConceptGroups(scope,'pandita');
  for(const g of pandita)for(const item of g.items)for(const e of item.receipts)assert.equal(e.book,'dhp');
  assert.deepEqual(pandita.find(g=>g.relation==='straightens').items.map(x=>[x.node.id,x.receipts[0].sutta_ref]),[['citta','dhp33']]);
@@ -39,9 +41,9 @@ test('all released relation labels have distinct Pāli renderings and Sinhala/En
 test('canonical focus adds only existing one-hop semantic edges; show-all restores real canonical isolates',async tctx=>{
  const {constellation}=await import('./logic.mjs');
  const {expandCanonicalFocus}=await import('./connection-model.mjs');
- let graph;try{graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));}
+ let graph,manifest;try{graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));manifest=await readGraphManifest();}
  catch(e){if(e.code==='ENOENT')return tctx.skip('Build the verified graph.');throw e;}
- const dhp=scopeGraph(verifiedGraph(graph),'dhp'),base=constellation(dhp,'canonical');
+ const dhp=scopeGraph(verifiedGraph(graph,{manifest}),'dhp'),base=constellation(dhp,'canonical');
  assert.equal(expandCanonicalFocus(base,dhp),base);
  const expanded=expandCanonicalFocus(base,dhp,{focusIds:['pandita']});
  assert.ok(expanded.nodes.has('solid_rock'));

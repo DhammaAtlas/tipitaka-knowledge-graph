@@ -1,6 +1,6 @@
 # Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-A citation-first **Dhammapada, Udāna and Itivuttaka** explorer inspired by Viśvarūpa / KumoKG. Verses, suttas, chapters and canonical concept nodes form three text galaxies. A concept becomes a cross-text hub only when verified evidence connects it to more than one book; the viewer marks all-three hubs separately.
+A citation-first explorer of **Dhammapada, Udāna, Itivuttaka and the Uragavagga of Sutta Nipāta**. A cross-text hub links an entity to more than one collection through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
 
 ## Hosted explorer
 
@@ -8,16 +8,17 @@ A citation-first **Dhammapada, Udāna and Itivuttaka** explorer inspired by Viś
 
 The hosted explorer opens in English with a clean canonical constellation and the inspector closed. Filter by topic or collection, and search in English, Sinhala, Sinhala-script Pāli or Romanized Pāli. Toggle contextual phrases when you need them. Search and receipts load only the collection they need; **Show verses in 3D** is limited to the selected concept and collection. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
 
-## v1.0 scope: three collections
+## Released scope: three books and one Sutta Nipāta vagga
 
 | Collection | Indexed texts | Exact bilingual receipts | Verified links | Semantic claim receipts |
 |---|---|---:|---:|---:|
 | Dhammapada | 423 numbered verses | 423 | 957 | 75 |
 | Udāna | 80 suttas | 618 | 886 | 27 |
 | Itivuttaka | 112 suttas | 815 | 1,402 | 31 |
-| **Total** | | **1,856** | **3,245** | **133** |
+| Sutta Nipāta · Uragavagga (Sn 1 only) | 12 suttas | 262 | 338 | 1 |
+| **Total** | | **2,118** | **3,583** | **134** |
 
-Udāna and Itivuttaka receipts count aligned segments, not separately numbered canonical verses. Semantic links are a subset of verified links. The report also covers **44** multi-text hubs; **13** have verified connections in all three collections:
+Udāna, Itivuttaka and Uragavagga receipt counts are aligned records, not verse counts. Sn 1 preserves 223 numbered verse pairs and 39 prose pairs; the four later vaggas of Sutta Nipāta are not indexed yet. Semantic links are a subset of verified links. The report covers **45** cross-text hubs and **10** across all four collections. The original three collections share 13:
 
 Appamāda (`appamada`), Citta (`citta`), Dukkha (`dukkha`), Jarā (`jara`), Kamma (`kamma`), Maraṇa (`marana`), Mettā (`metta`), Nibbāna (`nibbana`), Paññā (`panna`), Sati (`sati`), Sīla (`sila`), Sukha (`sukha`), Taṇhā (`tanha`).
 
@@ -31,7 +32,7 @@ Each manifest in [`packs/`](packs/) declares the collection's source pin and par
 
 The verification report distinguishes **64 canonical concepts and figures** from **93 contextual phrase nodes**. The Canonical Graph starts with canonical hubs; enable contextual phrases to see narrower analytic nodes. Search and cited paths retain contextual evidence behind explicit interaction. Editorial scope and conditions are metadata, not verbatim passage text or new evidence.
 
-Candidate counts are reported by collection, with the number of receipt–entity pairs searched and the same bilingual, Pāli-only and Sinhala-only candidate classifications. Quarantine counts include uncertainty, not errors in the BJT. A fixed ten-target probe also runs the same normalized forms and rules across all three collections for comparison. Candidate yield is not recall or precision; measuring those would require a separately labelled reference set.
+Candidate counts are reported by collection, with the number of receipt–entity pairs searched and the same bilingual, Pāli-only and Sinhala-only candidate classifications. Quarantine counts include uncertainty, not errors in the BJT. The report records the common-matcher target list and per-collection probe counts for comparison. Candidate yield is not recall or precision; measuring those would require a separately labelled reference set.
 
 For the four-step contributor workflow, see [Adding a collection](docs/ADDING_A_COLLECTION.md).
 
@@ -46,7 +47,7 @@ python scripts/verify_graph.py
 python -m unittest discover -s tests -v
 ```
 
-Alternatively, put the four pinned source files (`kn-dhp.json`, `kn-ud.json`, `kn-iti.json` and `anchors.tsv`) in `data/raw/` and omit `--fetch`. The verifier rebuilds the normalized index from the pinned, SHA-256-checked files before checking receipts.
+Alternatively, put the five pinned source files (`kn-dhp.json`, `kn-ud.json`, `kn-iti.json`, `kn-snp.json` and `anchors.tsv`) in `data/raw/` and omit `--fetch`. The verifier rebuilds the normalized index from the pinned, SHA-256-checked files before checking receipts.
 
 | Path | Purpose |
 |---|---|
@@ -66,7 +67,7 @@ Regenerate and commit `graph/verification_report.json` with every change to sour
 
 ## Grounding checks
 
-[The 25-case MCP suite](evals/) checks multilingual search, scope refusals, exact source receipts and directed paths through the official MCP client: `python scripts/run_evals.py` after installing MCP dependencies and generating the graph. CI regenerates the pinned report, tests the pipeline, runs the MCP and grounding checks, and builds the web app.
+[The 28-case MCP suite](evals/) checks multilingual search, scope refusals, exact source receipts and directed paths through the official MCP client: `python scripts/run_evals.py` after installing MCP dependencies and generating the graph. CI regenerates the pinned report, tests the pipeline, runs the MCP and grounding checks, and builds the web app.
 
 ## Run the explorer locally
 
@@ -121,13 +122,13 @@ Use Streamable HTTP, not the legacy SSE transport. The endpoint is public and st
 
 Every accepted connection cites an exact Dhammapada verse or an explicitly indexed Udāna or Itivuttaka sutta segment and verbatim Pāli and Sinhala from the same pinned source row. Bilingual lexicon rules accommodate curated stems, inflections and equivalents without rewriting the receipt. A mention attests a term, not a doctrinal relationship. Only reviewed compound forms and context-checked Classical Sinhala equivalents can extend the matcher. Semantic relations are narrower and require verse-specific rules for the relationship itself. Ambiguity stays in the review file.
 
-The 26 Dhammapada chapters use BJT structure for membership. Dhp 320–333 are absent from the upstream crosswalk, so their chapter range uses a labelled local fallback based on the numbered BJT source rows; native BJT citation locations remain authentic. No upstream CST coordinate is invented. The report counts fallback use separately. Udāna 6.5 and 6.6 likewise use marked native BJT heading fallbacks. The Udāna receipt ID suffix (such as `ud1.1#s02`) identifies an aligned source segment, not a newly asserted canonical verse number. The same distinction applies to Itivuttaka segment IDs such as `iti1#s01`. See the [three-text audit](docs/pipeline-v6.md).
+The 26 Dhammapada chapters use BJT structure for membership. Dhp 320–333 are absent from the upstream crosswalk, so their chapter range uses a labelled local fallback based on the numbered BJT source rows; native BJT citation locations remain authentic. No upstream CST coordinate is invented. The report counts fallback use separately. Udāna 6.5 and 6.6 likewise use marked native BJT heading fallbacks. The Udāna receipt ID suffix (such as `ud1.1#s02`) identifies an aligned source segment, not a newly asserted canonical verse number. The same distinction applies to Itivuttaka segment IDs such as `iti1#s01` and Uragavagga IDs such as `snp1.8#s08` (printed BJT verse 150, not verse 8). Uragavagga receipts use the native bilingual headings and exact row anchors; four CST links that land in the preceding sutta are logged and not used to infer boundaries. See the [three-text audit](docs/pipeline-v6.md).
 
 ## Data attribution and redistribution
 
 The web app self-hosts Noto Sans Sinhala and Cormorant Garamond under the included [font licences](web/public/licenses/).
 
-Source: [Tipitaka.lk / Path Nirvana Foundation, Buddha Jayanthi Tripitaka](https://github.com/pathnirvana/tipitaka.lk/tree/0e53332d94648a5a9a57c2cf54fa3dfd22556486), pinned `public/static/text/kn-dhp.json`, `public/static/text/kn-ud.json`, `public/static/text/kn-iti.json` and `dev/cst-map/anchors.tsv`. The upstream [licence notice](https://github.com/pathnirvana/tipitaka.lk/blob/0e53332d94648a5a9a57c2cf54fa3dfd22556486/LICENSE.md) applies CC BY-ND to the BJT Pāli text, not the Sinhala translation. Raw files and generated quote-bearing files stay local, excluded from Git. Do not deploy or redistribute them without checking permission.
+Source: [Tipitaka.lk / Path Nirvana Foundation, Buddha Jayanthi Tripitaka](https://github.com/pathnirvana/tipitaka.lk/tree/0e53332d94648a5a9a57c2cf54fa3dfd22556486), pinned `public/static/text/kn-dhp.json`, `public/static/text/kn-ud.json`, `public/static/text/kn-iti.json`, `public/static/text/kn-snp.json` and `dev/cst-map/anchors.tsv`. The upstream [licence notice](https://github.com/pathnirvana/tipitaka.lk/blob/0e53332d94648a5a9a57c2cf54fa3dfd22556486/LICENSE.md) applies CC BY-ND to the BJT Pāli text, not the Sinhala translation. Raw files and generated quote-bearing files stay local, excluded from Git. Do not deploy or redistribute them without checking permission.
 
 ## Publishing the split graph
 
@@ -148,4 +149,4 @@ TIPITAKA_GRAPH_ASSET_BASE="https://raw.githubusercontent.com/OWNER/REPO/FULL_COM
 node scripts/check-worker-budget.mjs out/worker.mjs
 ```
 
-CI enforces both raw and compressed Worker budgets. Asset bodies do not count toward those bundle budgets. A larger corpus still needs cold-fetch, memory, latency and availability measurements; per-book files can be split further if those measurements require it. Optional receipt-range fields and the 1:N alignment rules are in [the pack guide](packs/README.md). The verification report includes a non-blocking canonical/contextual balance warning.
+CI enforces raw and compressed budgets for both core indexes and the Worker. Asset bodies do not count toward those bundle budgets. A larger corpus still needs cold-fetch, memory, latency and availability measurements; per-book files can be split further if those measurements require it. Optional receipt-range fields and the 1:N alignment rules are in [the pack guide](packs/README.md). The verification report includes a non-blocking canonical/contextual balance warning.

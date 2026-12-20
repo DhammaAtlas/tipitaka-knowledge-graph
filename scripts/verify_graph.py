@@ -207,14 +207,24 @@ if __name__=='__main__':
         pali_only_placeholders_excluded=iti['pali_only_excluded'],
         summary_rows_excluded=len(iti['summary_rows_excluded']),
         book_synopsis_excluded=len(iti['book_synopsis_excluded']))
+    snp=index['suttanipata']
+    by_book['snp'].update(scope='Sn 1 Uragavagga only; not the complete Sutta Nipāta.',
+        suttas=len(snp['suttas']),segments=len(snp['segments']),vaggas=len(snp['chapters']),
+        numbered_gatha_rows=snp['gatha_rows'],prose_rows=snp['prose_rows'],
+        summary_rows_excluded=snp['summary_rows_excluded'],
+        documented_crosswalk_rows=snp['documented_crosswalk_rows'],
+        rejected_crosswalk_rows=snp['rejected_crosswalk_rows'])
     concepts={n['id'] for n in nodes if n['type'] in {'Concept','Person','Place','Event'}}
     memberships={k:set() for k in concepts}
     for e in ok:
         for key in ('source_id','target_id'):
             if e[key] in memberships:
                 memberships[e[key]].add(metadata[e['sutta_ref']]['collection'])
-    report['three_collection_bridge_count']=sum(m==set(COLLECTIONS) for m in memberships.values())
-    report['three_collection_bridge_ids']=sorted(k for k,m in memberships.items() if m==set(COLLECTIONS))
+    base={'dhp','ud','iti'}
+    report['three_collection_bridge_ids']=sorted(k for k,m in memberships.items() if base<=m)
+    report['three_collection_bridge_count']=len(report['three_collection_bridge_ids'])
+    report['all_collection_bridge_ids']=sorted(k for k,m in memberships.items() if m==set(COLLECTIONS))
+    report['all_collection_bridge_count']=len(report['all_collection_bridge_ids'])
     report['collections']=by_book
     report['matched_target_probe']=common_probe_telemetry(index)
     report['telemetry_notes']={
