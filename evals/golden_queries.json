@@ -78,6 +78,12 @@
     {"id":"path-khp-no-reverse-guard","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"sati","directed":true,"collection":"khp"},"expect":{"kind":"empty"}},
     {"id":"path-snp3-ignorance-conditions-suffering","tool":"find_sutta_path","args":{"from_concept":"ignorance","to_concept":"dukkha","directed":true,"collection":"snp-3"},"expect":{"kind":"path","first":["ignorance","conditions","dukkha","snp3.12#s11"],"direction":"forward"}},
     {"id":"path-thag-ten-wisdom-happiness","tool":"find_sutta_path","args":{"from_concept":"panna","to_concept":"sukha","directed":true,"collection":"thag-10"},"expect":{"kind":"path","first":["panna","leads_to","sukha","thag10.3#s05"],"direction":"forward"}},
+    {"id":"receipt-thag-11-pinned","tool":"get_verse_receipt","args":{"ref":"thag11.1#s12","collection":"thag-11"},"expect":{"kind":"receipt","ref":"thag11.1#s12","anchor":"kn-thag-11/0-13"}},
+    {"id":"receipt-thag-12-pinned","tool":"get_verse_receipt","args":{"ref":"thag12.2#s08","collection":"thag-12"},"expect":{"kind":"receipt","ref":"thag12.2#s08","anchor":"kn-thag-11/2-8"}},
+    {"id":"receipt-thag-13-pinned","tool":"get_verse_receipt","args":{"ref":"thag13.1#s13","collection":"thag-13"},"expect":{"kind":"receipt","ref":"thag13.1#s13","anchor":"kn-thag-11/4-3"}},
+    {"id":"path-thag-11-scoped","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"becoming","directed":true,"collection":"thag-11"},"expect":{"kind":"path","first":["tanha","conditions","becoming","thag11.1#s08"],"direction":"forward"}},
+    {"id":"path-thag-12-scoped","tool":"find_sutta_path","args":{"from_concept":"sila","to_concept":"citta","directed":true,"collection":"thag-12"},"expect":{"kind":"path","first":["sila","guards","citta","thag12.1#s06"],"direction":"forward"}},
+    {"id":"path-thag-13-scoped","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thag-13"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thag13.1#s06"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

@@ -1,0 +1,35 @@
+"""Pinned middle Theragāthā chapter group and its non-1:1 alignment."""
+import json
+from pathlib import Path
+import sys
+import unittest
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from ingest_bjt import read_raw
+from ingest_theragatha_middle import build_theragatha_middle
+from source_ranges import verify_source_ranges
+
+class TheragathaMiddleTest(unittest.TestCase):
+    def test_each_source_boundary_and_distinct_alignments(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        a,b,c=(build_theragatha_middle(raw,tsv,n) for n in (11,12,13))
+        self.assertEqual([len(p['segments']) for p in (a,b,c)],[12,24,14])
+        self.assertEqual(a['segments'][-1]['type'],'paragraph')
+        window=next(r for r in b['segments'] if 'source_entries' in r)
+        self.assertEqual((window['id'],window['native_verse_number'],window['native_verse_end']),
+                         ('thag12.2#s08',627,629))
+        self.assertEqual((window['bjt_anchor'],window['bjt_anchor_end']),('kn-thag-11/2-8','kn-thag-11/2-10'))
+        self.assertIn('__check translation here__',window['sinhala'])
+        self.assertEqual(window['sinhala'].count('__check translation here__'),1)
+        verify_source_ranges(json.loads(raw),b['segments'])
+    def test_source_shift_does_not_silently_fall_back(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        b=json.loads(raw);b['pages'][2]['sinh']['entries'][8]['text']=b['pages'][2]['sinh']['entries'][8]['text'].replace('__check translation here__','')
+        with self.assertRaisesRegex(ValueError,'marker differs'):
+            build_theragatha_middle(json.dumps(b).encode(),tsv,12)
+    def test_group_threshold_and_canonical_matching(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        ids=('thag-11','thag-12','thag-13')
+        rows=[report['collections'][x] for x in ids]
+        self.assertTrue(all(r['mention_telemetry']['canonical_targets_scanned']>=64 for r in rows))
+        self.assertGreaterEqual(sum(r['semantic']['edges_with_receipts'] for r in rows),8)

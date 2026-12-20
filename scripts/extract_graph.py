@@ -147,8 +147,11 @@ FINGERPRINT_RULES['thag-7']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startsw
 FINGERPRINT_RULES['thag-8']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag8.')}
 FINGERPRINT_RULES['thag-9']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag9.')}
 FINGERPRINT_RULES['thag-10']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag10.')}
+FINGERPRINT_RULES['thag-11']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag11.')}
+FINGERPRINT_RULES['thag-12']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag12.')}
+FINGERPRINT_RULES['thag-13']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thag13.')}
 FINGERPRINT_RULES['snp']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp1.')}
-SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-2':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-3':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-4':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-5':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'khp':('ඛුද්දකපාඨ','ඛුද්දකපාඨ කොටස'),'thag':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-2':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-3':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-4':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-5':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-6':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-7':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-8':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-9':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-10':('ථෙරගාථා','ථේරගාථා කොටස')}
+SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස'),'snp':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-2':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-3':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-4':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'snp-5':('සුත්තනිපාත','සූත්‍රනිපාත කොටස'),'khp':('ඛුද්දකපාඨ','ඛුද්දකපාඨ කොටස'),'thag':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-2':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-3':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-4':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-5':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-6':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-7':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-8':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-9':('ථෙරගාථා','ථේරගාථා කොටස'),'thag-10':('ථෙරගාථා','ථේරගාථා කොටස'), 'thag-11':('ථෙරගාථා','ථේරගාථා කොටස'), 'thag-12':('ථෙරගාථා','ථේරගාථා කොටස'), 'thag-13':('ථෙරගාථා','ථේරගාථා කොටස')}
 
 def extract_nodes(index):
     nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
@@ -156,7 +159,7 @@ def extract_nodes(index):
         section=pack.section(index)
         nodes.extend(node(k,'Concept',pa,si,k.replace('_',' ').title(),
                           'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote')
-                     for k,(si,pa) in PHRASE_LABELS[pack.adapter].items())
+                     for k,(si,pa) in PHRASE_LABELS.get(pack.adapter,{}).items())
         for c in section['chapters']:
             if pack.record_kind=='verse':
                 title=VAGGA_EN[c['number']-1]

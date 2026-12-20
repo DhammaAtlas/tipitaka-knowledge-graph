@@ -290,6 +290,12 @@ if __name__=='__main__':
         suttas=len(ten['suttas']),segments=len(ten['segments']),book_groups=len(ten['chapters']),
         numbered_gatha_rows=ten['gatha_rows'],prose_rows=ten['prose_rows'],range_receipts=ten['range_receipts'],
         documented_crosswalk_starts=ten['documented_crosswalk_starts'])
+    for n in (11,12,13):
+        part=index[f'theragatha_nipata_{n}']
+        by_book[f'thag-{n}'].update(scope=f'Theragāthā chapter {n} only; shared second physical source.',
+            suttas=len(part['suttas']),segments=len(part['segments']),book_groups=len(part['chapters']),
+            numbered_gatha_rows=part['gatha_rows'],prose_rows=part['prose_rows'],range_receipts=part['range_receipts'],
+            documented_crosswalk_starts=part['documented_crosswalk_starts'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

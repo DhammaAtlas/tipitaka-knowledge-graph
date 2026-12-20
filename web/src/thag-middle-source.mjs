@@ -1,0 +1,44 @@
+const file='kn-thag-11';
+const plans={11:[0,1,597,1],12:[1,3,608,2],13:[3,5,632,1]};
+const anchor=([p,e])=>file+'/'+p+'-'+e;
+export function buildThagMiddleLocatorMap(book,n){
+ if(book?.filename!==file||book.pages?.length!==62||!Object.hasOwn(plans,n))throw Error('Unexpected second Theragāthā source.');
+ const [begin,end,first,count]=plans[n];
+ for(const [p,k] of [[begin,n],[end,n+1]])for(const lang of ['pali','sinh']){
+  const h=book.pages[p]?.[lang]?.entries?.[0];
+  if(h?.type!=='heading'||h.level!==3||!h.text.startsWith(k+'. '))throw Error('Unexpected middle Theragāthā boundary.');
+ }
+ const rows=book.pages.slice(begin,end).flatMap(({pali,sinh},i)=>{
+  if(!Array.isArray(pali?.entries)||!Array.isArray(sinh?.entries)||pali.entries.length!==sinh.entries.length)throw Error('Unaligned Theragāthā lanes.');
+  return pali.entries.map((a,e)=>[[begin+i,e],a,sinh.entries[e]]);
+ });
+ const map=new Map();let k=0;
+ for(const [i,[,p,s]] of rows.entries()){
+  const marker=new RegExp('^'+n+'\\. 1\\. ([1-9]\\d*)\\.$').exec(p.text);
+  if(!marker)continue;
+  if(+marker[1]!==++k||[p,s].some(r=>r.type!=='centered'||r.level!==1||r.text!==p.text))throw Error('Unexpected poem marker.');
+  const passages=rows.slice(i+1,i+n+2),head=rows[i+n+2];
+  if(passages.length!==n+1||!head?.slice(1).every(h=>h.type==='heading'&&h.level===1&&h.text.trim()))throw Error('Unexpected poem boundary.');
+  for(const [j,[,a,b]] of passages.entries()){
+   const v=first+(k-1)*n+j;
+   if(j<n?(a.type!=='gatha'||b.type!=='paragraph'||![a,b].every(r=>r.text.startsWith(v+'. '))):
+     (a.type!==(n===11?'gatha':'paragraph')||b.type!=='paragraph'||!a.text.startsWith('ඉත්ථං සුදං')||!b.text.trim()))throw Error('Unexpected Theragāthā receipt.');
+  }
+  const groups=passages.map(r=>[r]);
+  if(n===12&&k===2){
+   if(passages.slice(7,10).map(x=>anchor(x[0])).join()!=='kn-thag-11/2-8,kn-thag-11/2-9,kn-thag-11/2-10'||!passages[7][2].text.includes('__check translation here__'))throw Error('Sunīta range differs from reviewed alignment.');
+   groups.splice(7,3,passages.slice(7,10));
+  }
+  for(const [j,rows] of groups.entries()){
+   const sutta_ref='thag'+n+'.'+k+'#s'+String(j+1).padStart(2,'0');
+   const rec={sutta_ref,bjt_anchor:anchor(rows[0][0]),pali:rows.map(r=>r[1].text).join('\n'),sinhala:rows.map(r=>r[2].text).join('\n')};
+   if(rows.length>1){
+    const loc=rows.map(([[page_idx,entry_idx]])=>({page_idx,entry_idx}));
+    rec.bjt_anchor_end=anchor(rows.at(-1)[0]); rec.source_entries={pali:loc,sinhala:loc};
+   }
+   map.set(sutta_ref,rec);
+  }
+ }
+ if(k!==count||map.size!==n*count+count-(n===12?2:0))throw Error('Incomplete middle Theragāthā coverage.');
+ return map;
+}
