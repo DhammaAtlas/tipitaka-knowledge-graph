@@ -401,5 +401,5308 @@
       "sutta_ref": "dhp126",
       "target_id": "arahant"
     }
-  ]
+  ],
+  "research_context": {
+    "schema_version": 1,
+    "scope": {
+      "edition": "Buddha Jayanthi Tipitaka (BJT), digitized by Path Nirvana",
+      "collections": {
+        "dhp": "Dhammapada",
+        "ud": "Udāna",
+        "iti": "Itivuttaka"
+      },
+      "coverage": "Selected collections and curated relationships, not an exhaustive concordance of the Tipiṭaka.",
+      "source_commit": "0e53332d94648a5a9a57c2cf54fa3dfd22556486",
+      "source_files": {
+        "kn-dhp.json": {
+          "url": "https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-dhp.json",
+          "sha256": "15e297bf4fc14a4cba32cb330acd55caaa2844b1f6520162a9a352cc34ff97b2"
+        },
+        "kn-ud.json": {
+          "url": "https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-ud.json",
+          "sha256": "1e08bfc811ad49575241c1b65e3b5a3638b7149f0666281c8c427a22d972edd6"
+        },
+        "kn-iti.json": {
+          "url": "https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-iti.json",
+          "sha256": "cc9859a0074f2b6c5ec7e8308eb8e24bdaf269091a8c02eb3876bbbd6448a8b6"
+        },
+        "anchors.tsv": {
+          "url": "https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/dev/cst-map/anchors.tsv",
+          "sha256": "7bdd0bcb5d5b265f32173a39fb93b1af57a0015637760acc62fc3a40d8ab7048"
+        }
+      },
+      "freshness": "Regenerated deterministically by scripts/verify_graph.py from the pinned sources and current graph rules."
+    },
+    "evidence_guide": {
+      "part_of": "Verified structural membership, not a claim about doctrine.",
+      "mentions": "A bilingual lexical occurrence, not a definition or a semantic assertion.",
+      "semantic": "A directed, verse- or segment-scoped editorial reading checked against an exact BJT bilingual receipt; not independent proof of a broader claim.",
+      "graph_paths": "Links may be traversed in reverse for navigation; do not reverse predicates or infer transitivity.",
+      "no_result": "Missing data or a quarantined match does not establish absence in the source. Zero flagged candidates does not establish complete extraction.",
+      "citation": "Cite the exact ref and open both source links. Udāna and Itivuttaka #sNN IDs identify BJT-aligned segments, not canonically numbered verses.",
+      "translation": "The Sinhala source is the BJT translation; it is not a second independent textual witness."
+    },
+    "retrieval": {
+      "remote_mcp_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp",
+      "remote_returns_verbatim_text": false,
+      "local_returns_verbatim_text": true,
+      "tools": [
+        "search_concepts",
+        "compare_concept_across_texts",
+        "get_verse_receipt",
+        "find_sutta_path"
+      ]
+    },
+    "review_backlog": {
+      "by_collection": {
+        "dhp": 1050,
+        "iti": 0,
+        "ud": 0
+      },
+      "excluded_from_graph": true
+    },
+    "semantic_claim_index": [
+      {
+        "source_id": "corrupt_mind_deeds",
+        "target_id": "dukkha",
+        "relation_type": "causes",
+        "editorial_scope": "Suffering follows speaking or acting with a corrupted mind, not thought alone.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp1",
+          "collection": "dhp",
+          "sutta_id": "dhp1",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/0-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/0-6/sinh"
+        }
+      },
+      {
+        "source_id": "meaningful_words",
+        "target_id": "calm",
+        "relation_type": "leads_to",
+        "editorial_scope": "One meaningful expression that brings calm when heard is valued over many useless words.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp100",
+          "collection": "dhp",
+          "sutta_id": "dhp100",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/10-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/10-6/sinh"
+        }
+      },
+      {
+        "source_id": "self_mastery",
+        "target_id": "conquest_others",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "Conquering oneself is ranked higher than defeating numbers of other people.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp103",
+          "collection": "dhp",
+          "sutta_id": "dhp103",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/11-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/11-0/sinh"
+        }
+      },
+      {
+        "source_id": "virtuous_meditation",
+        "target_id": "unvirtuous_life",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "One day of virtue and meditation is preferred to a century of unvirtuous uncollected life.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp110",
+          "collection": "dhp",
+          "sutta_id": "dhp110",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/12-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/12-0/sinh"
+        }
+      },
+      {
+        "source_id": "wise_meditation",
+        "target_id": "unwise_life",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "One day of wisdom and meditation is preferred to a century without wisdom or composure.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp111",
+          "collection": "dhp",
+          "sutta_id": "dhp111",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/12-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/12-1/sinh"
+        }
+      },
+      {
+        "source_id": "energy",
+        "target_id": "laziness",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "One day of firmly raised energy is ranked above a long lazy life.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp112",
+          "collection": "dhp",
+          "sutta_id": "dhp112",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/12-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/12-2/sinh"
+        }
+      },
+      {
+        "source_id": "accumulating_evil",
+        "target_id": "dukkha",
+        "relation_type": "causes",
+        "editorial_scope": "The verse calls accumulating evil painful; Sinhala explicitly explains the causal relation.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp117",
+          "collection": "dhp",
+          "sutta_id": "dhp117",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/13-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/13-0/sinh"
+        }
+      },
+      {
+        "source_id": "accumulating_merit",
+        "target_id": "sukha",
+        "relation_type": "leads_to",
+        "editorial_scope": "The verse calls accumulating merit happy; the translation explains it as a condition for well-being.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp118",
+          "collection": "dhp",
+          "sutta_id": "dhp118",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/13-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/13-1/sinh"
+        }
+      },
+      {
+        "source_id": "akusala",
+        "target_id": "niraya",
+        "relation_type": "leads_to",
+        "editorial_scope": "Bad-doers are said to go to hell in the verse's account of destinations.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp126",
+          "collection": "dhp",
+          "sutta_id": "dhp126",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/14-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/14-3/sinh"
+        }
+      },
+      {
+        "source_id": "nonviolence",
+        "target_id": "sukha",
+        "relation_type": "leads_to",
+        "editorial_scope": "Those seeking happiness who do not hurt beings are said to gain it after death.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp132",
+          "collection": "dhp",
+          "sutta_id": "dhp132",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/15-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/15-4/sinh"
+        }
+      },
+      {
+        "source_id": "akusala",
+        "target_id": "grief",
+        "relation_type": "causes",
+        "editorial_scope": "The evildoer grieves on seeing their defiled deed.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp15",
+          "collection": "dhp",
+          "sutta_id": "dhp15",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/1-7/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/1-7/sinh"
+        }
+      },
+      {
+        "source_id": "jāti",
+        "target_id": "dukkha",
+        "relation_type": "described_as",
+        "editorial_scope": "Repeated birth is described as painful.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp153",
+          "collection": "dhp",
+          "sutta_id": "dhp153",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/18-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/18-5/sinh"
+        }
+      },
+      {
+        "source_id": "punna",
+        "target_id": "gladness",
+        "relation_type": "leads_to",
+        "editorial_scope": "The maker of merit rejoices on seeing their pure deed.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp16",
+          "collection": "dhp",
+          "sutta_id": "dhp16",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/1-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/1-8/sinh"
+        }
+      },
+      {
+        "source_id": "akusala",
+        "target_id": "remorse",
+        "relation_type": "causes",
+        "editorial_scope": "The evildoer is tormented by recollection of having done wrong.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp17",
+          "collection": "dhp",
+          "sutta_id": "dhp17",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/1-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/1-9/sinh"
+        }
+      },
+      {
+        "source_id": "punna",
+        "target_id": "good_destiny",
+        "relation_type": "leads_to",
+        "editorial_scope": "The merit-maker rejoices having reached a good destination; this is the verse's portrait, not a universal guarantee.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp18",
+          "collection": "dhp",
+          "sutta_id": "dhp18",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/1-10/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/1-10/sinh"
+        }
+      },
+      {
+        "source_id": "buddha_teaching",
+        "target_id": "kusala",
+        "relation_type": "enjoins",
+        "editorial_scope": "Developing wholesome qualities is specified as one part of the Buddhas' teaching.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp183",
+          "collection": "dhp",
+          "sutta_id": "dhp183",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/23-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/23-0/sinh"
+        }
+      },
+      {
+        "source_id": "buddha_teaching",
+        "target_id": "purify_mind",
+        "relation_type": "enjoins",
+        "editorial_scope": "Purifying one's mind is another expressly taught practice.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp183",
+          "collection": "dhp",
+          "sutta_id": "dhp183",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/23-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/23-0/sinh"
+        }
+      },
+      {
+        "source_id": "patience",
+        "target_id": "austerity",
+        "relation_type": "described_as",
+        "editorial_scope": "Forbearing patience is termed the highest austerity.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp184",
+          "collection": "dhp",
+          "sutta_id": "dhp184",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/23-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/23-1/sinh"
+        }
+      },
+      {
+        "source_id": "clear_mind_deeds",
+        "target_id": "sukha",
+        "relation_type": "leads_to",
+        "editorial_scope": "Happiness follows speaking or acting with a clear mind.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp2",
+          "collection": "dhp",
+          "sutta_id": "dhp2",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/0-7/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/0-7/sinh"
+        }
+      },
+      {
+        "source_id": "conquest_others",
+        "target_id": "vera",
+        "relation_type": "causes",
+        "editorial_scope": "Victory over others breeds hostility.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp201",
+          "collection": "dhp",
+          "sutta_id": "dhp201",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/25-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/25-3/sinh"
+        }
+      },
+      {
+        "source_id": "defeat",
+        "target_id": "dukkha",
+        "relation_type": "leads_to",
+        "editorial_scope": "The defeated person lies in suffering.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp201",
+          "collection": "dhp",
+          "sutta_id": "dhp201",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/25-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/25-3/sinh"
+        }
+      },
+      {
+        "source_id": "nibbana",
+        "target_id": "sukha",
+        "relation_type": "described_as",
+        "editorial_scope": "Nibbāna is described as supreme happiness.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp203",
+          "collection": "dhp",
+          "sutta_id": "dhp203",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/25-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/25-5/sinh"
+        }
+      },
+      {
+        "source_id": "nibbana",
+        "target_id": "sukha",
+        "relation_type": "described_as",
+        "editorial_scope": "Independent verse repeats the explicit comparison with supreme happiness.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp204",
+          "collection": "dhp",
+          "sutta_id": "dhp204",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/25-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/25-6/sinh"
+        }
+      },
+      {
+        "source_id": "appamada",
+        "target_id": "nibbana",
+        "relation_type": "leads_to",
+        "editorial_scope": "Heedfulness is the way to the Deathless, glossed in Sinhala as a condition for Nibbāna.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp21",
+          "collection": "dhp",
+          "sutta_id": "dhp21",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/2-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/2-4/sinh"
+        }
+      },
+      {
+        "source_id": "appamada",
+        "target_id": "pamada",
+        "relation_type": "contrasts_with",
+        "editorial_scope": null,
+        "evidence_gate": "explicit_bilingual_rule",
+        "receipt": {
+          "ref": "dhp21",
+          "collection": "dhp",
+          "sutta_id": "dhp21",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/2-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/2-4/sinh"
+        }
+      },
+      {
+        "source_id": "pamada",
+        "target_id": "marana",
+        "relation_type": "leads_to",
+        "editorial_scope": "The contrast presents heedlessness as the way of death, not a medical causal claim.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp21",
+          "collection": "dhp",
+          "sutta_id": "dhp21",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/2-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/2-4/sinh"
+        }
+      },
+      {
+        "source_id": "dearness",
+        "target_id": "fear",
+        "relation_type": "causes",
+        "editorial_scope": "Fear arises from what is dear.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp212",
+          "collection": "dhp",
+          "sutta_id": "dhp212",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/26-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/26-8/sinh"
+        }
+      },
+      {
+        "source_id": "dearness",
+        "target_id": "grief",
+        "relation_type": "causes",
+        "editorial_scope": "Grief arises from what is dear.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp212",
+          "collection": "dhp",
+          "sutta_id": "dhp212",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/26-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/26-8/sinh"
+        }
+      },
+      {
+        "source_id": "affection",
+        "target_id": "fear",
+        "relation_type": "causes",
+        "editorial_scope": "Fear originates from attachment or affection named here.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp213",
+          "collection": "dhp",
+          "sutta_id": "dhp213",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/26-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/26-9/sinh"
+        }
+      },
+      {
+        "source_id": "affection",
+        "target_id": "grief",
+        "relation_type": "causes",
+        "editorial_scope": "Grief originates from attachment or affection named here.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp213",
+          "collection": "dhp",
+          "sutta_id": "dhp213",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/26-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/26-9/sinh"
+        }
+      },
+      {
+        "source_id": "sensual_delight",
+        "target_id": "fear",
+        "relation_type": "causes",
+        "editorial_scope": "Fear arises from sensual delight.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp214",
+          "collection": "dhp",
+          "sutta_id": "dhp214",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/27-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/27-0/sinh"
+        }
+      },
+      {
+        "source_id": "sensual_delight",
+        "target_id": "grief",
+        "relation_type": "causes",
+        "editorial_scope": "Grief arises from sensual delight.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp214",
+          "collection": "dhp",
+          "sutta_id": "dhp214",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/27-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/27-0/sinh"
+        }
+      },
+      {
+        "source_id": "sensual_desire",
+        "target_id": "fear",
+        "relation_type": "causes",
+        "editorial_scope": "Fear arises from sensual desires.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp215",
+          "collection": "dhp",
+          "sutta_id": "dhp215",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/27-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/27-1/sinh"
+        }
+      },
+      {
+        "source_id": "sensual_desire",
+        "target_id": "grief",
+        "relation_type": "causes",
+        "editorial_scope": "Grief arises from sensual desires.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp215",
+          "collection": "dhp",
+          "sutta_id": "dhp215",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/27-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/27-1/sinh"
+        }
+      },
+      {
+        "source_id": "tanha",
+        "target_id": "fear",
+        "relation_type": "causes",
+        "editorial_scope": "Fear arises from craving.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp216",
+          "collection": "dhp",
+          "sutta_id": "dhp216",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/27-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/27-2/sinh"
+        }
+      },
+      {
+        "source_id": "tanha",
+        "target_id": "grief",
+        "relation_type": "causes",
+        "editorial_scope": "Grief arises from craving.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp216",
+          "collection": "dhp",
+          "sutta_id": "dhp216",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/27-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/27-2/sinh"
+        }
+      },
+      {
+        "source_id": "false_speech",
+        "target_id": "sacca",
+        "relation_type": "quelled_by",
+        "editorial_scope": "The instruction is to overcome a liar or false speech by truth.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp223",
+          "collection": "dhp",
+          "sutta_id": "dhp223",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/28-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/28-0/sinh"
+        }
+      },
+      {
+        "source_id": "kodha",
+        "target_id": "akkodha",
+        "relation_type": "quelled_by",
+        "editorial_scope": "The instruction is to conquer anger or an angry person by non-anger.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp223",
+          "collection": "dhp",
+          "sutta_id": "dhp223",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/28-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/28-0/sinh"
+        }
+      },
+      {
+        "source_id": "miserliness",
+        "target_id": "dana",
+        "relation_type": "quelled_by",
+        "editorial_scope": "The instruction is to overcome the miser or stinginess by giving.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp223",
+          "collection": "dhp",
+          "sutta_id": "dhp223",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/28-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/28-0/sinh"
+        }
+      },
+      {
+        "source_id": "persistent_meditation",
+        "target_id": "nibbana",
+        "relation_type": "leads_to",
+        "editorial_scope": "The diligent and persistent meditators touch Nibbāna; do not drop persistence.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp23",
+          "collection": "dhp",
+          "sutta_id": "dhp23",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/2-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/2-6/sinh"
+        }
+      },
+      {
+        "source_id": "bala",
+        "target_id": "pamada",
+        "relation_type": "described_as",
+        "editorial_scope": "The verse describes fools as giving themselves to heedlessness.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp26",
+          "collection": "dhp",
+          "sutta_id": "dhp26",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/3-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/3-0/sinh"
+        }
+      },
+      {
+        "source_id": "heedful_meditation",
+        "target_id": "sukha",
+        "relation_type": "leads_to",
+        "editorial_scope": "The heedful meditator reaches great happiness, specified in Sinhala as Nibbāna happiness.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp27",
+          "collection": "dhp",
+          "sutta_id": "dhp27",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/3-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/3-1/sinh"
+        }
+      },
+      {
+        "source_id": "practising_path",
+        "target_id": "ending_suffering",
+        "relation_type": "leads_to",
+        "editorial_scope": "Those practising the declared path make an end of suffering.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp275",
+          "collection": "dhp",
+          "sutta_id": "dhp275",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/33-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/33-8/sinh"
+        }
+      },
+      {
+        "source_id": "practising_meditation",
+        "target_id": "mara_bondage",
+        "relation_type": "releases_from",
+        "editorial_scope": "Meditators who practise escape Mara's bonds; the Buddhas point out the way.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp276",
+          "collection": "dhp",
+          "sutta_id": "dhp276",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/34-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/34-0/sinh"
+        }
+      },
+      {
+        "source_id": "sankhara",
+        "target_id": "anicca",
+        "relation_type": "described_as",
+        "editorial_scope": null,
+        "evidence_gate": "explicit_bilingual_rule",
+        "receipt": {
+          "ref": "dhp277",
+          "collection": "dhp",
+          "sutta_id": "dhp277",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/34-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/34-1/sinh"
+        }
+      },
+      {
+        "source_id": "sankhara",
+        "target_id": "dukkha",
+        "relation_type": "described_as",
+        "editorial_scope": null,
+        "evidence_gate": "explicit_bilingual_rule",
+        "receipt": {
+          "ref": "dhp278",
+          "collection": "dhp",
+          "sutta_id": "dhp278",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/34-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/34-2/sinh"
+        }
+      },
+      {
+        "source_id": "appamada",
+        "target_id": "pamada",
+        "relation_type": "quells",
+        "editorial_scope": "A wise person dispels heedlessness through heedfulness.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp28",
+          "collection": "dhp",
+          "sutta_id": "dhp28",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/3-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/3-2/sinh"
+        }
+      },
+      {
+        "source_id": "training",
+        "target_id": "panna",
+        "relation_type": "leads_to",
+        "editorial_scope": null,
+        "evidence_gate": "explicit_bilingual_rule",
+        "receipt": {
+          "ref": "dhp282",
+          "collection": "dhp",
+          "sutta_id": "dhp282",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/34-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/34-6/sinh"
+        }
+      },
+      {
+        "source_id": "practising_path",
+        "target_id": "nibbana",
+        "relation_type": "leads_to",
+        "editorial_scope": "Cultivate the path of peace to Nibbāna, with the Sinhala wording explicit.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp285",
+          "collection": "dhp",
+          "sutta_id": "dhp285",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/35-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/35-2/sinh"
+        }
+      },
+      {
+        "source_id": "appamada",
+        "target_id": "nibbana",
+        "relation_type": "approaches",
+        "editorial_scope": "For the monk delighting in heedfulness and seeing danger in heedlessness, Nibbāna is near.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp32",
+          "collection": "dhp",
+          "sutta_id": "dhp32",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/3-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/3-6/sinh"
+        }
+      },
+      {
+        "source_id": "pandita",
+        "target_id": "citta",
+        "relation_type": "straightens",
+        "editorial_scope": "The wise straighten a wavering mind like an arrow maker.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp33",
+          "collection": "dhp",
+          "sutta_id": "dhp33",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/4-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/4-1/sinh"
+        }
+      },
+      {
+        "source_id": "tanha",
+        "target_id": "dukkha",
+        "relation_type": "causes",
+        "editorial_scope": null,
+        "evidence_gate": "explicit_bilingual_rule",
+        "receipt": {
+          "ref": "dhp338",
+          "collection": "dhp",
+          "sutta_id": "dhp338",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/41-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/41-8/sinh"
+        }
+      },
+      {
+        "source_id": "mind_tamed",
+        "target_id": "sukha",
+        "relation_type": "leads_to",
+        "editorial_scope": null,
+        "evidence_gate": "explicit_bilingual_rule",
+        "receipt": {
+          "ref": "dhp35",
+          "collection": "dhp",
+          "sutta_id": "dhp35",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/4-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/4-3/sinh"
+        }
+      },
+      {
+        "source_id": "tanha_ending",
+        "target_id": "dukkha",
+        "relation_type": "quells",
+        "editorial_scope": null,
+        "evidence_gate": "explicit_bilingual_rule",
+        "receipt": {
+          "ref": "dhp354",
+          "collection": "dhp",
+          "sutta_id": "dhp354",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/43-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/43-4/sinh"
+        }
+      },
+      {
+        "source_id": "mind_guarded",
+        "target_id": "sukha",
+        "relation_type": "leads_to",
+        "editorial_scope": "A guarded mind brings happiness.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp36",
+          "collection": "dhp",
+          "sutta_id": "dhp36",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/4-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/4-4/sinh"
+        }
+      },
+      {
+        "source_id": "pandita",
+        "target_id": "citta",
+        "relation_type": "guards",
+        "editorial_scope": "The wise protect the subtle mind; the verse does not identify the guard as sati.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp36",
+          "collection": "dhp",
+          "sutta_id": "dhp36",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/4-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/4-4/sinh"
+        }
+      },
+      {
+        "source_id": "all_door_restraint",
+        "target_id": "ending_suffering",
+        "relation_type": "leads_to",
+        "editorial_scope": "The monk restrained in all doors is freed from all suffering.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp361",
+          "collection": "dhp",
+          "sutta_id": "dhp361",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/44-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/44-5/sinh"
+        }
+      },
+      {
+        "source_id": "metta_and_confidence",
+        "target_id": "nibbana",
+        "relation_type": "leads_to",
+        "editorial_scope": "A monk abiding in loving-kindness with confidence in the teaching reaches the peaceful state.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp368",
+          "collection": "dhp",
+          "sutta_id": "dhp368",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/45-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/45-1/sinh"
+        }
+      },
+      {
+        "source_id": "cutting_lust_aversion",
+        "target_id": "nibbana",
+        "relation_type": "leads_to",
+        "editorial_scope": "After cutting off lust and aversion the monk reaches Nibbāna.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp369",
+          "collection": "dhp",
+          "sutta_id": "dhp369",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/45-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/45-2/sinh"
+        }
+      },
+      {
+        "source_id": "mind_restraint",
+        "target_id": "mara_bondage",
+        "relation_type": "releases_from",
+        "editorial_scope": "Those who restrain the mind escape Mara's bonds.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp37",
+          "collection": "dhp",
+          "sutta_id": "dhp37",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/4-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/4-5/sinh"
+        }
+      },
+      {
+        "source_id": "meditation_and_wisdom",
+        "target_id": "nibbana",
+        "relation_type": "approaches",
+        "editorial_scope": "Those in whom both absorption and wisdom occur are near Nibbāna.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp372",
+          "collection": "dhp",
+          "sutta_id": "dhp372",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/45-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/45-5/sinh"
+        }
+      },
+      {
+        "source_id": "unstable_mind",
+        "target_id": "panna",
+        "relation_type": "hinders",
+        "editorial_scope": "Wisdom does not mature in the unstable-minded one who lacks understanding and settled confidence.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp38",
+          "collection": "dhp",
+          "sutta_id": "dhp38",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/4-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/4-6/sinh"
+        }
+      },
+      {
+        "source_id": "panna",
+        "target_id": "mara",
+        "relation_type": "counters",
+        "editorial_scope": "Wisdom is the weapon for confronting Mara; Sinhala specifies the defilement interpretation.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp40",
+          "collection": "dhp",
+          "sutta_id": "dhp40",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/4-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/4-8/sinh"
+        }
+      },
+      {
+        "source_id": "avera",
+        "target_id": "vera",
+        "relation_type": "quells",
+        "editorial_scope": null,
+        "evidence_gate": "explicit_bilingual_rule",
+        "receipt": {
+          "ref": "dhp5",
+          "collection": "dhp",
+          "sutta_id": "dhp5",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/0-10/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/0-10/sinh"
+        }
+      },
+      {
+        "source_id": "good_speech_without_practice",
+        "target_id": "scentless_flower",
+        "relation_type": "likened_to",
+        "editorial_scope": "Beautiful words without practice are compared to a colorful flower without fragrance.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp51",
+          "collection": "dhp",
+          "sutta_id": "dhp51",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/5-10/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/5-10/sinh"
+        }
+      },
+      {
+        "source_id": "good_speech_with_practice",
+        "target_id": "fragrant_flower",
+        "relation_type": "likened_to",
+        "editorial_scope": "Beautiful words practiced are compared to a colorful flower with fragrance.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp52",
+          "collection": "dhp",
+          "sutta_id": "dhp52",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/5-11/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/5-11/sinh"
+        }
+      },
+      {
+        "source_id": "bala",
+        "target_id": "pandita",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "Recognizing one's foolishness is contrasted with merely supposing oneself wise.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp63",
+          "collection": "dhp",
+          "sutta_id": "dhp63",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/6-12/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/6-12/sinh"
+        }
+      },
+      {
+        "source_id": "akusala",
+        "target_id": "dukkha",
+        "relation_type": "causes",
+        "editorial_scope": "The fools' bad deed has bitter results, explicitly suffering in Sinhala.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp66",
+          "collection": "dhp",
+          "sutta_id": "dhp66",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/7-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/7-0/sinh"
+        }
+      },
+      {
+        "source_id": "akusala",
+        "target_id": "dukkha",
+        "relation_type": "causes",
+        "editorial_scope": "The fool meets suffering when bad action ripens.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp69",
+          "collection": "dhp",
+          "sutta_id": "dhp69",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/7-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/7-3/sinh"
+        }
+      },
+      {
+        "source_id": "seeking_wise_correction",
+        "target_id": "welfare",
+        "relation_type": "leads_to",
+        "editorial_scope": "Keeping company with a wise person who points out faults is said to improve rather than harm.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp76",
+          "collection": "dhp",
+          "sutta_id": "dhp76",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/7-12/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/7-12/sinh"
+        }
+      },
+      {
+        "source_id": "wise_admonition",
+        "target_id": "akusala",
+        "relation_type": "restrains",
+        "editorial_scope": "Admonition and instruction restrain one from what is unwholesome.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp77",
+          "collection": "dhp",
+          "sutta_id": "dhp77",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/8-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/8-0/sinh"
+        }
+      },
+      {
+        "source_id": "pandita",
+        "target_id": "solid_rock",
+        "relation_type": "likened_to",
+        "editorial_scope": "The wise remain unmoved by praise and blame like solid rock in wind.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp81",
+          "collection": "dhp",
+          "sutta_id": "dhp81",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/8-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/8-4/sinh"
+        }
+      },
+      {
+        "source_id": "pandita",
+        "target_id": "clear_water",
+        "relation_type": "likened_to",
+        "editorial_scope": "The wise become serene on hearing teachings, like clear undisturbed deep water.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp82",
+          "collection": "dhp",
+          "sutta_id": "dhp82",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/8-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/8-5/sinh"
+        }
+      },
+      {
+        "source_id": "sukha",
+        "target_id": "dukkha",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "Pleasant and painful contact are paired as circumstances in which the wise show neither rise nor fall.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp83",
+          "collection": "dhp",
+          "sutta_id": "dhp83",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/8-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/8-6/sinh"
+        }
+      },
+      {
+        "source_id": "practising_dhamma",
+        "target_id": "nibbana",
+        "relation_type": "leads_to",
+        "editorial_scope": "Those practising the well-taught Dhamma cross to the far shore, glossed as Nibbāna.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "dhp86",
+          "collection": "dhp",
+          "sutta_id": "dhp86",
+          "unit": "verse",
+          "source_pali": "https://tipitaka.lk/kn-dhp/8-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-dhp/8-9/sinh"
+        }
+      },
+      {
+        "source_id": "abandon_greed",
+        "target_id": "non_returning",
+        "relation_type": "leads_to",
+        "editorial_scope": "The discourse promises non-returning on abandonment of the specified quality, greed.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti1#s02",
+          "collection": "iti",
+          "sutta_id": "iti1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/0-7/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/0-7/sinh"
+        }
+      },
+      {
+        "source_id": "lobha",
+        "target_id": "bad_destiny",
+        "relation_type": "leads_to",
+        "editorial_scope": "The verse says beings swept up by greed go to a bad destination.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti1#s04",
+          "collection": "iti",
+          "sutta_id": "iti1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "ignorance",
+        "target_id": "samsara",
+        "relation_type": "conditions",
+        "editorial_scope": "Ignorance as obstruction sustains long wandering in rebirth.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti14#s02",
+          "collection": "iti",
+          "sutta_id": "iti14",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/6-10/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/6-10/sinh"
+        }
+      },
+      {
+        "source_id": "tanha",
+        "target_id": "samsara",
+        "relation_type": "conditions",
+        "editorial_scope": "Craving as fetter keeps beings wandering for a long time.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti15#s02",
+          "collection": "iti",
+          "sutta_id": "iti15",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/7-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/7-3/sinh"
+        }
+      },
+      {
+        "source_id": "abandon_aversion",
+        "target_id": "non_returning",
+        "relation_type": "leads_to",
+        "editorial_scope": "The discourse promises non-returning on abandonment of the specified quality, aversion.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti2#s02",
+          "collection": "iti",
+          "sutta_id": "iti2",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/0-14/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/0-14/sinh"
+        }
+      },
+      {
+        "source_id": "dosa",
+        "target_id": "bad_destiny",
+        "relation_type": "leads_to",
+        "editorial_scope": "The verse says beings corrupted by aversion go to a bad destination.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti2#s04",
+          "collection": "iti",
+          "sutta_id": "iti2",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/0-16/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/0-16/sinh"
+        }
+      },
+      {
+        "source_id": "corrupted_mind",
+        "target_id": "bad_destiny",
+        "relation_type": "conditions",
+        "editorial_scope": "The Buddha describes a conditional bad destination were this person to die in that state.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti20#s02",
+          "collection": "iti",
+          "sutta_id": "iti20",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/9-10/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/9-10/sinh"
+        }
+      },
+      {
+        "source_id": "clear_mind",
+        "target_id": "good_destiny",
+        "relation_type": "conditions",
+        "editorial_scope": "The Buddha describes a conditional good destination were this person to die in that state.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti21#s02",
+          "collection": "iti",
+          "sutta_id": "iti21",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/10-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/10-9/sinh"
+        }
+      },
+      {
+        "source_id": "punna",
+        "target_id": "sukha",
+        "relation_type": "described_as",
+        "editorial_scope": "Merit is a designation for welcome happiness.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti22#s02",
+          "collection": "iti",
+          "sutta_id": "iti22",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/11-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/11-3/sinh"
+        }
+      },
+      {
+        "source_id": "appamada",
+        "target_id": "welfare",
+        "relation_type": "leads_to",
+        "editorial_scope": "Heedfulness in wholesome qualities, developed and repeated, secures welfare here and hereafter.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti23#s02",
+          "collection": "iti",
+          "sutta_id": "iti23",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/12-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/12-3/sinh"
+        }
+      },
+      {
+        "source_id": "metta_liberation",
+        "target_id": "worldly_merit",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "Liberation of heart by loving-kindness is said to outshine worldly grounds of merit.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti27#s02",
+          "collection": "iti",
+          "sutta_id": "iti27",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/14-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/14-3/sinh"
+        }
+      },
+      {
+        "source_id": "moha",
+        "target_id": "bad_destiny",
+        "relation_type": "leads_to",
+        "editorial_scope": "The verse says beings deluded by delusion go to a bad destination.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti3#s05",
+          "collection": "iti",
+          "sutta_id": "iti3",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/1-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/1-6/sinh"
+        }
+      },
+      {
+        "source_id": "abandon_anger",
+        "target_id": "non_returning",
+        "relation_type": "leads_to",
+        "editorial_scope": "The discourse promises non-returning on abandonment of the specified quality, anger.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti4#s02",
+          "collection": "iti",
+          "sutta_id": "iti4",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/1-10/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/1-10/sinh"
+        }
+      },
+      {
+        "source_id": "kodha",
+        "target_id": "bad_destiny",
+        "relation_type": "leads_to",
+        "editorial_scope": "The verse says beings angered by anger go to a bad destination.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti4#s04",
+          "collection": "iti",
+          "sutta_id": "iti4",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/1-12/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/1-12/sinh"
+        }
+      },
+      {
+        "source_id": "nibbana_with_residue",
+        "target_id": "nibbana_without_residue",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "Two Nibbāna elements are expressly distinguished.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti44#s02",
+          "collection": "iti",
+          "sutta_id": "iti44",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/25-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/25-3/sinh"
+        }
+      },
+      {
+        "source_id": "dosa",
+        "target_id": "akusala",
+        "relation_type": "conditions",
+        "editorial_scope": "Aversion is named a root of what is unwholesome.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti50#s02",
+          "collection": "iti",
+          "sutta_id": "iti50",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/30-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/30-5/sinh"
+        }
+      },
+      {
+        "source_id": "lobha",
+        "target_id": "akusala",
+        "relation_type": "conditions",
+        "editorial_scope": "Greed is named a root of what is unwholesome.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti50#s02",
+          "collection": "iti",
+          "sutta_id": "iti50",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/30-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/30-5/sinh"
+        }
+      },
+      {
+        "source_id": "moha",
+        "target_id": "akusala",
+        "relation_type": "conditions",
+        "editorial_scope": "Delusion is named a root of what is unwholesome.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti50#s02",
+          "collection": "iti",
+          "sutta_id": "iti50",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/30-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/30-5/sinh"
+        }
+      },
+      {
+        "source_id": "dosa",
+        "target_id": "harm",
+        "relation_type": "causes",
+        "editorial_scope": "Aversion is among the three internally arisen things that harm the evil-minded person.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti50#s04",
+          "collection": "iti",
+          "sutta_id": "iti50",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/30-7/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/30-7/sinh"
+        }
+      },
+      {
+        "source_id": "lobha",
+        "target_id": "harm",
+        "relation_type": "causes",
+        "editorial_scope": "Greed is among the three internally arisen things that harm the evil-minded person.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti50#s04",
+          "collection": "iti",
+          "sutta_id": "iti50",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/30-7/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/30-7/sinh"
+        }
+      },
+      {
+        "source_id": "moha",
+        "target_id": "harm",
+        "relation_type": "causes",
+        "editorial_scope": "Delusion is among the three internally arisen things that harm the evil-minded person.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti50#s04",
+          "collection": "iti",
+          "sutta_id": "iti50",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/30-7/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/30-7/sinh"
+        }
+      },
+      {
+        "source_id": "neutral_feeling",
+        "target_id": "anicca",
+        "relation_type": "described_as",
+        "editorial_scope": "Right seeing understands neutral feeling as impermanent.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti53#s05",
+          "collection": "iti",
+          "sutta_id": "iti53",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/31-14/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/31-14/sinh"
+        }
+      },
+      {
+        "source_id": "pleasant_feeling",
+        "target_id": "dukkha",
+        "relation_type": "described_as",
+        "editorial_scope": "Right seeing understands pleasant feeling as suffering; a perception instruction, not a denial of conventional feeling.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti53#s05",
+          "collection": "iti",
+          "sutta_id": "iti53",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/31-14/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/31-14/sinh"
+        }
+      },
+      {
+        "source_id": "dana",
+        "target_id": "punna",
+        "relation_type": "described_as",
+        "editorial_scope": "Giving is an expressly named ground for merit-making, not an exhaustive definition of merit.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti60#s02",
+          "collection": "iti",
+          "sutta_id": "iti60",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/35-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/35-4/sinh"
+        }
+      },
+      {
+        "source_id": "practising_meditation",
+        "target_id": "punna",
+        "relation_type": "described_as",
+        "editorial_scope": "Meditative development is an expressly named ground for merit-making.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti60#s02",
+          "collection": "iti",
+          "sutta_id": "iti60",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/35-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/35-4/sinh"
+        }
+      },
+      {
+        "source_id": "sila",
+        "target_id": "punna",
+        "relation_type": "described_as",
+        "editorial_scope": "Ethical conduct is an expressly named ground for merit-making.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti60#s02",
+          "collection": "iti",
+          "sutta_id": "iti60",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/35-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/35-4/sinh"
+        }
+      },
+      {
+        "source_id": "unabandoned_lust_aversion_delusion",
+        "target_id": "mara_bondage",
+        "relation_type": "conditions",
+        "editorial_scope": "Unabandoned lust, aversion and delusion are given jointly as the condition of being bound by Māra.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti68#s02",
+          "collection": "iti",
+          "sutta_id": "iti68",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/38-17/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/38-17/sinh"
+        }
+      },
+      {
+        "source_id": "unattractiveness_meditation",
+        "target_id": "lust",
+        "relation_type": "quells",
+        "editorial_scope": "Continual perception of unattractiveness is used to extinguish the fire of lust.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti93#s07",
+          "collection": "iti",
+          "sutta_id": "iti93",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/63-13/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/63-13/sinh"
+        }
+      },
+      {
+        "source_id": "metta",
+        "target_id": "dosa",
+        "relation_type": "quells",
+        "editorial_scope": "Loving-kindness extinguishes the fire of aversion.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti93#s08",
+          "collection": "iti",
+          "sutta_id": "iti93",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/64-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/64-0/sinh"
+        }
+      },
+      {
+        "source_id": "panna",
+        "target_id": "moha",
+        "relation_type": "quells",
+        "editorial_scope": "Penetrative wisdom extinguishes the fire of delusion.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti93#s08",
+          "collection": "iti",
+          "sutta_id": "iti93",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/64-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/64-0/sinh"
+        }
+      },
+      {
+        "source_id": "sensual_and_becoming_bonds",
+        "target_id": "samsara",
+        "relation_type": "conditions",
+        "editorial_scope": "Beings yoked by both sensuality and becoming continue through birth and death.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "iti96#s06",
+          "collection": "iti",
+          "sutta_id": "iti96",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-iti/65-13/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-iti/65-13/sinh"
+        }
+      },
+      {
+        "source_id": "becoming",
+        "target_id": "jāti",
+        "relation_type": "conditions",
+        "editorial_scope": "Becoming conditions birth in the dependent-arising formula.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "clinging",
+        "target_id": "becoming",
+        "relation_type": "conditions",
+        "editorial_scope": "Clinging conditions becoming.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "consciousness",
+        "target_id": "name_form",
+        "relation_type": "conditions",
+        "editorial_scope": "Consciousness conditions name-and-form.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "contact",
+        "target_id": "feeling",
+        "relation_type": "conditions",
+        "editorial_scope": "Contact conditions feeling.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "feeling",
+        "target_id": "tanha",
+        "relation_type": "conditions",
+        "editorial_scope": "Feeling conditions craving in this sequence.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "ignorance",
+        "target_id": "sankhara",
+        "relation_type": "conditions",
+        "editorial_scope": "The first step in the forward dependent-arising formula.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "jāti",
+        "target_id": "jara",
+        "relation_type": "conditions",
+        "editorial_scope": "Birth conditions ageing and associated distress.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "jāti",
+        "target_id": "marana",
+        "relation_type": "conditions",
+        "editorial_scope": "Birth conditions death.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "name_form",
+        "target_id": "sense_bases",
+        "relation_type": "conditions",
+        "editorial_scope": "Name-and-form conditions the six sense bases.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "sankhara",
+        "target_id": "consciousness",
+        "relation_type": "conditions",
+        "editorial_scope": "Formations condition consciousness in the forward formula.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "sense_bases",
+        "target_id": "contact",
+        "relation_type": "conditions",
+        "editorial_scope": "The six sense bases condition contact.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "tanha",
+        "target_id": "clinging",
+        "relation_type": "conditions",
+        "editorial_scope": "Craving conditions clinging.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s02",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+        }
+      },
+      {
+        "source_id": "knowing_conditionality",
+        "target_id": "doubt",
+        "relation_type": "quells",
+        "editorial_scope": "The stanza relates disappearance of doubts to knowing phenomena with their causes.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.1#s04",
+          "collection": "ud",
+          "sutta_id": "ud1.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/0-11/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/0-11/sinh"
+        }
+      },
+      {
+        "source_id": "knowing_cessation",
+        "target_id": "doubt",
+        "relation_type": "quells",
+        "editorial_scope": "The stanza relates disappearance of doubts to realizing cessation of conditions.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud1.2#s04",
+          "collection": "ud",
+          "sutta_id": "ud1.2",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/1-5/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/1-5/sinh"
+        }
+      },
+      {
+        "source_id": "nonviolence",
+        "target_id": "sukha",
+        "relation_type": "described_as",
+        "editorial_scope": "Restraint toward living beings is praised as happiness.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud2.1#s05",
+          "collection": "ud",
+          "sutta_id": "ud2.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/9-7/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/9-7/sinh"
+        }
+      },
+      {
+        "source_id": "abandon_i_am_conceit",
+        "target_id": "sukha",
+        "relation_type": "described_as",
+        "editorial_scope": "The removal of I-am conceit is called supreme happiness.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud2.1#s06",
+          "collection": "ud",
+          "sutta_id": "ud2.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/9-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/9-8/sinh"
+        }
+      },
+      {
+        "source_id": "renunciation_of_sensuality",
+        "target_id": "sukha",
+        "relation_type": "described_as",
+        "editorial_scope": "Dispassion is specified as overcoming sensual desires.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud2.1#s06",
+          "collection": "ud",
+          "sutta_id": "ud2.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/9-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/9-8/sinh"
+        }
+      },
+      {
+        "source_id": "tanha_ending",
+        "target_id": "sukha",
+        "relation_type": "described_as",
+        "editorial_scope": "Pleasures worldly or heavenly are contrasted with happiness associated with the ending of craving.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud2.2#s08",
+          "collection": "ud",
+          "sutta_id": "ud2.2",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/10-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/10-3/sinh"
+        }
+      },
+      {
+        "source_id": "acquisitions",
+        "target_id": "dukkha",
+        "relation_type": "conditions",
+        "editorial_scope": "Suffering arises dependent on acquisitions or basis, rendered upadhi in the translation.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud3.10#s08",
+          "collection": "ud",
+          "sutta_id": "ud3.10",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/32-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/32-2/sinh"
+        }
+      },
+      {
+        "source_id": "cessation_of_clinging",
+        "target_id": "ending_suffering",
+        "relation_type": "leads_to",
+        "editorial_scope": "With all clinging ended, suffering does not originate.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud3.10#s08",
+          "collection": "ud",
+          "sutta_id": "ud3.10",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/32-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/32-2/sinh"
+        }
+      },
+      {
+        "source_id": "metta",
+        "target_id": "ill_will",
+        "relation_type": "quells",
+        "editorial_scope": "The discourse explicitly prescribes loving-kindness to abandon ill will.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud4.1#s16",
+          "collection": "ud",
+          "sutta_id": "ud4.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/35-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/35-3/sinh"
+        }
+      },
+      {
+        "source_id": "mindfulness_of_breath",
+        "target_id": "thoughts",
+        "relation_type": "quells",
+        "editorial_scope": "The discourse prescribes mindfulness of breathing to cut off thoughts.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud4.1#s16",
+          "collection": "ud",
+          "sutta_id": "ud4.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/35-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/35-3/sinh"
+        }
+      },
+      {
+        "source_id": "perception_of_impermanence",
+        "target_id": "i_am_conceit",
+        "relation_type": "quells",
+        "editorial_scope": "The discourse prescribes perception of impermanence to uproot I-am conceit.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud4.1#s16",
+          "collection": "ud",
+          "sutta_id": "ud4.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/35-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/35-3/sinh"
+        }
+      },
+      {
+        "source_id": "unattractiveness_meditation",
+        "target_id": "lust",
+        "relation_type": "quells",
+        "editorial_scope": "The discourse explicitly prescribes cultivating unattractiveness to abandon lust.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud4.1#s16",
+          "collection": "ud",
+          "sutta_id": "ud4.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/35-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/35-3/sinh"
+        }
+      },
+      {
+        "source_id": "sati_with_effort",
+        "target_id": "mental_thoughts",
+        "relation_type": "guards",
+        "editorial_scope": "The mindful and ardent one understands and restrains mental thoughts; both qualifiers matter.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud4.1#s19",
+          "collection": "ud",
+          "sutta_id": "ud4.1",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/35-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/35-6/sinh"
+        }
+      },
+      {
+        "source_id": "nibbana",
+        "target_id": "unconditioned",
+        "relation_type": "described_as",
+        "editorial_scope": "The Sinhala identifies the unborn and unconditioned as Nibbāna; Pāli here uses the description rather than the name.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud8.3#s03",
+          "collection": "ud",
+          "sutta_id": "ud8.3",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/81-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/81-4/sinh"
+        }
+      },
+      {
+        "source_id": "unconditioned",
+        "target_id": "conditioned_escape",
+        "relation_type": "allows",
+        "editorial_scope": "The text says escape from the born/made/conditioned is discerned because the unborn/unmade/unconditioned exists.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "ud8.3#s03",
+          "collection": "ud",
+          "sutta_id": "ud8.3",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-ud/81-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-ud/81-4/sinh"
+        }
+      }
+    ],
+    "cross_text_hubs": {
+      "akusala": {
+        "name_pali": "අකුසල",
+        "name_sinhala": "අකුසල",
+        "name_en": "Unwholesome conduct",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 33,
+            "distinct_receipts": 29,
+            "relation_counts": {
+              "causes": 4,
+              "leads_to": 1,
+              "mentions": 27,
+              "restrains": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp126",
+                "collection": "dhp",
+                "sutta_id": "dhp126",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/14-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/14-3/sinh"
+              },
+              {
+                "ref": "dhp15",
+                "collection": "dhp",
+                "sutta_id": "dhp15",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/1-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/1-7/sinh"
+              },
+              {
+                "ref": "dhp17",
+                "collection": "dhp",
+                "sutta_id": "dhp17",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/1-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/1-9/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 27,
+            "distinct_receipts": 24,
+            "relation_counts": {
+              "conditions": 3,
+              "mentions": 24
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti50#s02",
+                "collection": "iti",
+                "sutta_id": "iti50",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-5/sinh"
+              },
+              {
+                "ref": "iti16#s02",
+                "collection": "iti",
+                "sutta_id": "iti16",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/7-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/7-11/sinh"
+              },
+              {
+                "ref": "iti17#s02",
+                "collection": "iti",
+                "sutta_id": "iti17",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/8-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/8-3/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "anicca": {
+        "name_pali": "අනිච්ච",
+        "name_sinhala": "අනිත්‍ය",
+        "name_en": "Impermanence",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp277",
+                "collection": "dhp",
+                "sutta_id": "dhp277",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/34-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/34-1/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti53#s05",
+                "collection": "iti",
+                "sutta_id": "iti53",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/31-14/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/31-14/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "appamada": {
+        "name_pali": "අප්පමාද",
+        "name_sinhala": "අප්‍රමාද",
+        "name_en": "Heedfulness",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 14,
+            "distinct_receipts": 10,
+            "relation_counts": {
+              "approaches": 1,
+              "contrasts_with": 1,
+              "leads_to": 1,
+              "mentions": 10,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp21",
+                "collection": "dhp",
+                "sutta_id": "dhp21",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/2-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/2-4/sinh"
+              },
+              {
+                "ref": "dhp28",
+                "collection": "dhp",
+                "sutta_id": "dhp28",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/3-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/3-2/sinh"
+              },
+              {
+                "ref": "dhp32",
+                "collection": "dhp",
+                "sutta_id": "dhp32",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/3-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/3-6/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 4,
+            "distinct_receipts": 4,
+            "relation_counts": {
+              "leads_to": 1,
+              "mentions": 3
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti23#s02",
+                "collection": "iti",
+                "sutta_id": "iti23",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/12-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/12-3/sinh"
+              },
+              {
+                "ref": "iti45#s05",
+                "collection": "iti",
+                "sutta_id": "iti45",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/26-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/26-6/sinh"
+              },
+              {
+                "ref": "iti81#s06",
+                "collection": "iti",
+                "sutta_id": "iti81",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/50-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/50-3/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud3.3#s09",
+                "collection": "ud",
+                "sutta_id": "ud3.3",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/24-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/24-4/sinh"
+              },
+              {
+                "ref": "ud8.6#s12",
+                "collection": "ud",
+                "sutta_id": "ud8.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/87-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/87-5/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "arahant": {
+        "name_pali": "අරහන්ත",
+        "name_sinhala": "අරහත්",
+        "name_en": "Arahant",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp126",
+                "collection": "dhp",
+                "sutta_id": "dhp126",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/14-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/14-3/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 9,
+            "distinct_receipts": 9,
+            "relation_counts": {
+              "mentions": 9
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti109#s04",
+                "collection": "iti",
+                "sutta_id": "iti109",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/78-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/78-1/sinh"
+              },
+              {
+                "ref": "iti38#s02",
+                "collection": "iti",
+                "sutta_id": "iti38",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/21-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/21-4/sinh"
+              },
+              {
+                "ref": "iti39#s02",
+                "collection": "iti",
+                "sutta_id": "iti39",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/22-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/22-3/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "becoming": {
+        "name_pali": "—",
+        "name_sinhala": "භවය",
+        "name_en": "Becoming",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "iti": {
+            "verified_edges": 23,
+            "distinct_receipts": 23,
+            "relation_counts": {
+              "mentions": 23
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti100#s08",
+                "collection": "iti",
+                "sutta_id": "iti100",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/70-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/70-10/sinh"
+              },
+              {
+                "ref": "iti44#s08",
+                "collection": "iti",
+                "sutta_id": "iti44",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/25-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/25-9/sinh"
+              },
+              {
+                "ref": "iti44#s09",
+                "collection": "iti",
+                "sutta_id": "iti44",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/25-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/25-10/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "buddha": {
+        "name_pali": "බුද්ධ",
+        "name_sinhala": "බුද්ධ",
+        "name_en": "Buddha",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 13,
+            "distinct_receipts": 13,
+            "relation_counts": {
+              "mentions": 13
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp179",
+                "collection": "dhp",
+                "sutta_id": "dhp179",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/22-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/22-4/sinh"
+              },
+              {
+                "ref": "dhp181",
+                "collection": "dhp",
+                "sutta_id": "dhp181",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/22-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/22-6/sinh"
+              },
+              {
+                "ref": "dhp183",
+                "collection": "dhp",
+                "sutta_id": "dhp183",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/23-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/23-0/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 33,
+            "distinct_receipts": 33,
+            "relation_counts": {
+              "mentions": 33
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti100#s08",
+                "collection": "iti",
+                "sutta_id": "iti100",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/70-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/70-10/sinh"
+              },
+              {
+                "ref": "iti108#s05",
+                "collection": "iti",
+                "sutta_id": "iti108",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/77-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/77-6/sinh"
+              },
+              {
+                "ref": "iti108#s06",
+                "collection": "iti",
+                "sutta_id": "iti108",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/77-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/77-7/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "citta": {
+        "name_pali": "චිත්ත",
+        "name_sinhala": "සිත",
+        "name_en": "Mind",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 34,
+            "distinct_receipts": 32,
+            "relation_counts": {
+              "guards": 1,
+              "mentions": 32,
+              "straightens": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp33",
+                "collection": "dhp",
+                "sutta_id": "dhp33",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/4-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/4-1/sinh"
+              },
+              {
+                "ref": "dhp36",
+                "collection": "dhp",
+                "sutta_id": "dhp36",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/4-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/4-4/sinh"
+              },
+              {
+                "ref": "dhp1",
+                "collection": "dhp",
+                "sutta_id": "dhp1",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/0-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/0-6/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 34,
+            "distinct_receipts": 34,
+            "relation_counts": {
+              "mentions": 34
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti10#s02",
+                "collection": "iti",
+                "sutta_id": "iti10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/4-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/4-5/sinh"
+              },
+              {
+                "ref": "iti101#s07",
+                "collection": "iti",
+                "sutta_id": "iti101",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/71-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/71-8/sinh"
+              },
+              {
+                "ref": "iti11#s02",
+                "collection": "iti",
+                "sutta_id": "iti11",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/5-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/5-4/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 41,
+            "distinct_receipts": 41,
+            "relation_counts": {
+              "mentions": 41
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.10#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/6-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/6-3/sinh"
+              },
+              {
+                "ref": "ud1.10#s03",
+                "collection": "ud",
+                "sutta_id": "ud1.10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/6-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/6-4/sinh"
+              },
+              {
+                "ref": "ud1.10#s12",
+                "collection": "ud",
+                "sutta_id": "ud1.10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/7-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/7-6/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "contact": {
+        "name_pali": "—",
+        "name_sinhala": "ස්පර්ශය",
+        "name_en": "Contact",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "iti": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti109#s06",
+                "collection": "iti",
+                "sutta_id": "iti109",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/78-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/78-3/sinh"
+              },
+              {
+                "ref": "iti51#s05",
+                "collection": "iti",
+                "sutta_id": "iti51",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-15/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-15/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "dana": {
+        "name_pali": "දාන",
+        "name_sinhala": "දාන",
+        "name_en": "Giving",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 4,
+            "distinct_receipts": 3,
+            "relation_counts": {
+              "mentions": 3,
+              "quelled_by": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp223",
+                "collection": "dhp",
+                "sutta_id": "dhp223",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/28-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/28-0/sinh"
+              },
+              {
+                "ref": "dhp177",
+                "collection": "dhp",
+                "sutta_id": "dhp177",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/22-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/22-0/sinh"
+              },
+              {
+                "ref": "dhp354",
+                "collection": "dhp",
+                "sutta_id": "dhp354",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/43-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/43-4/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 11,
+            "distinct_receipts": 10,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 10
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti60#s02",
+                "collection": "iti",
+                "sutta_id": "iti60",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/35-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/35-4/sinh"
+              },
+              {
+                "ref": "iti100#s03",
+                "collection": "iti",
+                "sutta_id": "iti100",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/70-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/70-5/sinh"
+              },
+              {
+                "ref": "iti22#s02",
+                "collection": "iti",
+                "sutta_id": "iti22",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/11-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/11-3/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "dosa": {
+        "name_pali": "දොස",
+        "name_sinhala": "ද්වේෂ",
+        "name_en": "Aversion",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 7,
+            "distinct_receipts": 7,
+            "relation_counts": {
+              "mentions": 7
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp20",
+                "collection": "dhp",
+                "sutta_id": "dhp20",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/2-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/2-1/sinh"
+              },
+              {
+                "ref": "dhp202",
+                "collection": "dhp",
+                "sutta_id": "dhp202",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/25-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/25-4/sinh"
+              },
+              {
+                "ref": "dhp251",
+                "collection": "dhp",
+                "sutta_id": "dhp251",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/30-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/30-8/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 24,
+            "distinct_receipts": 20,
+            "relation_counts": {
+              "causes": 1,
+              "conditions": 1,
+              "leads_to": 1,
+              "mentions": 20,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti2#s04",
+                "collection": "iti",
+                "sutta_id": "iti2",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/0-16/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/0-16/sinh"
+              },
+              {
+                "ref": "iti50#s02",
+                "collection": "iti",
+                "sutta_id": "iti50",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-5/sinh"
+              },
+              {
+                "ref": "iti50#s04",
+                "collection": "iti",
+                "sutta_id": "iti50",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-7/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "dukkha": {
+        "name_pali": "දුක්ඛ",
+        "name_sinhala": "දුක",
+        "name_en": "Suffering",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 44,
+            "distinct_receipts": 35,
+            "relation_counts": {
+              "causes": 5,
+              "contrasts_with": 1,
+              "described_as": 2,
+              "leads_to": 1,
+              "mentions": 34,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp1",
+                "collection": "dhp",
+                "sutta_id": "dhp1",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/0-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/0-6/sinh"
+              },
+              {
+                "ref": "dhp117",
+                "collection": "dhp",
+                "sutta_id": "dhp117",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/13-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/13-0/sinh"
+              },
+              {
+                "ref": "dhp153",
+                "collection": "dhp",
+                "sutta_id": "dhp153",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/18-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/18-5/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 38,
+            "distinct_receipts": 37,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 37
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti53#s05",
+                "collection": "iti",
+                "sutta_id": "iti53",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/31-14/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/31-14/sinh"
+              },
+              {
+                "ref": "iti10#s02",
+                "collection": "iti",
+                "sutta_id": "iti10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/4-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/4-5/sinh"
+              },
+              {
+                "ref": "iti102#s03",
+                "collection": "iti",
+                "sutta_id": "iti102",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/72-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/72-0/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 43,
+            "distinct_receipts": 42,
+            "relation_counts": {
+              "conditions": 1,
+              "mentions": 42
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud3.10#s08",
+                "collection": "ud",
+                "sutta_id": "ud3.10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/32-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/32-2/sinh"
+              },
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              },
+              {
+                "ref": "ud1.10#s11",
+                "collection": "ud",
+                "sutta_id": "ud1.10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/7-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/7-5/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "ending_suffering": {
+        "name_pali": "—",
+        "name_sinhala": "දුක කෙළවර කිරීම",
+        "name_en": "Ending Suffering",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "leads_to": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp275",
+                "collection": "dhp",
+                "sutta_id": "dhp275",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/33-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/33-8/sinh"
+              },
+              {
+                "ref": "dhp361",
+                "collection": "dhp",
+                "sutta_id": "dhp361",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/44-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/44-5/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "leads_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud3.10#s08",
+                "collection": "ud",
+                "sutta_id": "ud3.10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/32-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/32-2/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "fear": {
+        "name_pali": "—",
+        "name_sinhala": "බිය",
+        "name_en": "Fear",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 5,
+            "distinct_receipts": 5,
+            "relation_counts": {
+              "causes": 5
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp212",
+                "collection": "dhp",
+                "sutta_id": "dhp212",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/26-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/26-8/sinh"
+              },
+              {
+                "ref": "dhp213",
+                "collection": "dhp",
+                "sutta_id": "dhp213",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/26-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/26-9/sinh"
+              },
+              {
+                "ref": "dhp214",
+                "collection": "dhp",
+                "sutta_id": "dhp214",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/27-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/27-0/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 11,
+            "distinct_receipts": 11,
+            "relation_counts": {
+              "mentions": 11
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti111#s02",
+                "collection": "iti",
+                "sutta_id": "iti111",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/80-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/80-8/sinh"
+              },
+              {
+                "ref": "iti111#s03",
+                "collection": "iti",
+                "sutta_id": "iti111",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/80-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/80-9/sinh"
+              },
+              {
+                "ref": "iti45#s05",
+                "collection": "iti",
+                "sutta_id": "iti45",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/26-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/26-6/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "feeling": {
+        "name_pali": "—",
+        "name_sinhala": "වේදනාව",
+        "name_en": "Feeling",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "iti": {
+            "verified_edges": 5,
+            "distinct_receipts": 5,
+            "relation_counts": {
+              "mentions": 5
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti52#s02",
+                "collection": "iti",
+                "sutta_id": "iti52",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/31-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/31-3/sinh"
+              },
+              {
+                "ref": "iti52#s04",
+                "collection": "iti",
+                "sutta_id": "iti52",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/31-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/31-5/sinh"
+              },
+              {
+                "ref": "iti52#s05",
+                "collection": "iti",
+                "sutta_id": "iti52",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/31-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/31-6/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "good_destiny": {
+        "name_pali": "—",
+        "name_sinhala": "සුගතිය",
+        "name_en": "Good Destiny",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "leads_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp18",
+                "collection": "dhp",
+                "sutta_id": "dhp18",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/1-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/1-10/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti21#s02",
+                "collection": "iti",
+                "sutta_id": "iti21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/10-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/10-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "grief": {
+        "name_pali": "—",
+        "name_sinhala": "ශෝකය",
+        "name_en": "Grief",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 6,
+            "distinct_receipts": 6,
+            "relation_counts": {
+              "causes": 6
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp15",
+                "collection": "dhp",
+                "sutta_id": "dhp15",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/1-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/1-7/sinh"
+              },
+              {
+                "ref": "dhp212",
+                "collection": "dhp",
+                "sutta_id": "dhp212",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/26-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/26-8/sinh"
+              },
+              {
+                "ref": "dhp213",
+                "collection": "dhp",
+                "sutta_id": "dhp213",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/26-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/26-9/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti38#s07",
+                "collection": "iti",
+                "sutta_id": "iti38",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/21-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/21-9/sinh"
+              },
+              {
+                "ref": "iti91#s02",
+                "collection": "iti",
+                "sutta_id": "iti91",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/61-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/61-7/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "ignorance": {
+        "name_pali": "—",
+        "name_sinhala": "අවිද්‍යාව",
+        "name_en": "Ignorance",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "iti": {
+            "verified_edges": 10,
+            "distinct_receipts": 9,
+            "relation_counts": {
+              "conditions": 1,
+              "mentions": 9
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti14#s02",
+                "collection": "iti",
+                "sutta_id": "iti14",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/6-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/6-10/sinh"
+              },
+              {
+                "ref": "iti40#s02",
+                "collection": "iti",
+                "sutta_id": "iti40",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/22-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/22-11/sinh"
+              },
+              {
+                "ref": "iti40#s04",
+                "collection": "iti",
+                "sutta_id": "iti40",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/22-13/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/22-13/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "jara": {
+        "name_pali": "ජරා",
+        "name_sinhala": "ජරා",
+        "name_en": "Ageing",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 4,
+            "distinct_receipts": 4,
+            "relation_counts": {
+              "mentions": 4
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp135",
+                "collection": "dhp",
+                "sutta_id": "dhp135",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/15-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/15-7/sinh"
+              },
+              {
+                "ref": "dhp150",
+                "collection": "dhp",
+                "sutta_id": "dhp150",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/18-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/18-2/sinh"
+              },
+              {
+                "ref": "dhp155",
+                "collection": "dhp",
+                "sutta_id": "dhp155",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/19-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/19-1/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 4,
+            "distinct_receipts": 4,
+            "relation_counts": {
+              "mentions": 4
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti38#s06",
+                "collection": "iti",
+                "sutta_id": "iti38",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/21-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/21-8/sinh"
+              },
+              {
+                "ref": "iti43#s04",
+                "collection": "iti",
+                "sutta_id": "iti43",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/24-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/24-9/sinh"
+              },
+              {
+                "ref": "iti46#s04",
+                "collection": "iti",
+                "sutta_id": "iti46",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/26-13/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/26-13/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "jāti": {
+        "name_pali": "ජාති",
+        "name_sinhala": "ජාති",
+        "name_en": "Birth",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 5,
+            "distinct_receipts": 4,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 4
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp153",
+                "collection": "dhp",
+                "sutta_id": "dhp153",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/18-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/18-5/sinh"
+              },
+              {
+                "ref": "dhp341",
+                "collection": "dhp",
+                "sutta_id": "dhp341",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/42-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/42-0/sinh"
+              },
+              {
+                "ref": "dhp348",
+                "collection": "dhp",
+                "sutta_id": "dhp348",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/42-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/42-7/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 3,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 3
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "kamma": {
+        "name_pali": "කම්ම",
+        "name_sinhala": "කර්ම",
+        "name_en": "Kamma",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 8,
+            "distinct_receipts": 8,
+            "relation_counts": {
+              "mentions": 8
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp136",
+                "collection": "dhp",
+                "sutta_id": "dhp136",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/15-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/15-8/sinh"
+              },
+              {
+                "ref": "dhp15",
+                "collection": "dhp",
+                "sutta_id": "dhp15",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/1-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/1-7/sinh"
+              },
+              {
+                "ref": "dhp281",
+                "collection": "dhp",
+                "sutta_id": "dhp281",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/34-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/34-5/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 4,
+            "distinct_receipts": 4,
+            "relation_counts": {
+              "mentions": 4
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti22#s02",
+                "collection": "iti",
+                "sutta_id": "iti22",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/11-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/11-3/sinh"
+              },
+              {
+                "ref": "iti79#s02",
+                "collection": "iti",
+                "sutta_id": "iti79",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/48-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/48-3/sinh"
+              },
+              {
+                "ref": "iti79#s03",
+                "collection": "iti",
+                "sutta_id": "iti79",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/48-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/48-4/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud5.3#s11",
+                "collection": "ud",
+                "sutta_id": "ud5.3",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/48-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/48-4/sinh"
+              },
+              {
+                "ref": "ud8.5#s18",
+                "collection": "ud",
+                "sutta_id": "ud8.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/85-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/85-4/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "kodha": {
+        "name_pali": "කොධ",
+        "name_sinhala": "ක්‍රෝධ",
+        "name_en": "Anger",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 4,
+            "distinct_receipts": 3,
+            "relation_counts": {
+              "mentions": 3,
+              "quelled_by": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp223",
+                "collection": "dhp",
+                "sutta_id": "dhp223",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/28-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/28-0/sinh"
+              },
+              {
+                "ref": "dhp221",
+                "collection": "dhp",
+                "sutta_id": "dhp221",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/27-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/27-9/sinh"
+              },
+              {
+                "ref": "dhp222",
+                "collection": "dhp",
+                "sutta_id": "dhp222",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/27-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/27-10/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 6,
+            "distinct_receipts": 5,
+            "relation_counts": {
+              "leads_to": 1,
+              "mentions": 5
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti4#s04",
+                "collection": "iti",
+                "sutta_id": "iti4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/1-12/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/1-12/sinh"
+              },
+              {
+                "ref": "iti109#s04",
+                "collection": "iti",
+                "sutta_id": "iti109",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/78-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/78-1/sinh"
+              },
+              {
+                "ref": "iti12#s02",
+                "collection": "iti",
+                "sutta_id": "iti12",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/5-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/5-11/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "kusala": {
+        "name_pali": "කුසල",
+        "name_sinhala": "කුසල",
+        "name_en": "Wholesome conduct",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 4,
+            "distinct_receipts": 3,
+            "relation_counts": {
+              "enjoins": 1,
+              "mentions": 3
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp183",
+                "collection": "dhp",
+                "sutta_id": "dhp183",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/23-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/23-0/sinh"
+              },
+              {
+                "ref": "dhp173",
+                "collection": "dhp",
+                "sutta_id": "dhp173",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/21-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/21-4/sinh"
+              },
+              {
+                "ref": "dhp53",
+                "collection": "dhp",
+                "sutta_id": "dhp53",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/6-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/6-0/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 12,
+            "distinct_receipts": 12,
+            "relation_counts": {
+              "mentions": 12
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti16#s02",
+                "collection": "iti",
+                "sutta_id": "iti16",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/7-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/7-11/sinh"
+              },
+              {
+                "ref": "iti17#s02",
+                "collection": "iti",
+                "sutta_id": "iti17",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/8-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/8-3/sinh"
+              },
+              {
+                "ref": "iti23#s02",
+                "collection": "iti",
+                "sutta_id": "iti23",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/12-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/12-3/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "lobha": {
+        "name_pali": "ලොභ",
+        "name_sinhala": "ලෝභ",
+        "name_en": "Greed",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp248",
+                "collection": "dhp",
+                "sutta_id": "dhp248",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/30-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/30-5/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 14,
+            "distinct_receipts": 11,
+            "relation_counts": {
+              "causes": 1,
+              "conditions": 1,
+              "leads_to": 1,
+              "mentions": 11
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti1#s04",
+                "collection": "iti",
+                "sutta_id": "iti1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/0-9/sinh"
+              },
+              {
+                "ref": "iti50#s02",
+                "collection": "iti",
+                "sutta_id": "iti50",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-5/sinh"
+              },
+              {
+                "ref": "iti50#s04",
+                "collection": "iti",
+                "sutta_id": "iti50",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-7/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "lust": {
+        "name_pali": "—",
+        "name_sinhala": "රාගය",
+        "name_en": "Lust",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "iti": {
+            "verified_edges": 11,
+            "distinct_receipts": 10,
+            "relation_counts": {
+              "mentions": 10,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti93#s07",
+                "collection": "iti",
+                "sutta_id": "iti93",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/63-13/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/63-13/sinh"
+              },
+              {
+                "ref": "iti44#s04",
+                "collection": "iti",
+                "sutta_id": "iti44",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/25-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/25-5/sinh"
+              },
+              {
+                "ref": "iti68#s02",
+                "collection": "iti",
+                "sutta_id": "iti68",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/38-17/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/38-17/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud4.1#s16",
+                "collection": "ud",
+                "sutta_id": "ud4.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/35-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/35-3/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "magga": {
+        "name_pali": "මග්ග",
+        "name_sinhala": "මාර්ග",
+        "name_en": "Path",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 12,
+            "distinct_receipts": 12,
+            "relation_counts": {
+              "mentions": 12
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp123",
+                "collection": "dhp",
+                "sutta_id": "dhp123",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/14-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/14-0/sinh"
+              },
+              {
+                "ref": "dhp191",
+                "collection": "dhp",
+                "sutta_id": "dhp191",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/24-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/24-1/sinh"
+              },
+              {
+                "ref": "dhp273",
+                "collection": "dhp",
+                "sutta_id": "dhp273",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/33-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/33-6/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 9,
+            "distinct_receipts": 9,
+            "relation_counts": {
+              "mentions": 9
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti103#s05",
+                "collection": "iti",
+                "sutta_id": "iti103",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/73-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/73-1/sinh"
+              },
+              {
+                "ref": "iti103#s07",
+                "collection": "iti",
+                "sutta_id": "iti103",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/73-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/73-3/sinh"
+              },
+              {
+                "ref": "iti107#s07",
+                "collection": "iti",
+                "sutta_id": "iti107",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/76-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/76-11/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "mara": {
+        "name_pali": "මාර",
+        "name_sinhala": "මාර",
+        "name_en": "Māra",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 9,
+            "distinct_receipts": 9,
+            "relation_counts": {
+              "counters": 1,
+              "mentions": 8
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp40",
+                "collection": "dhp",
+                "sutta_id": "dhp40",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/4-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/4-8/sinh"
+              },
+              {
+                "ref": "dhp274",
+                "collection": "dhp",
+                "sutta_id": "dhp274",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/33-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/33-7/sinh"
+              },
+              {
+                "ref": "dhp276",
+                "collection": "dhp",
+                "sutta_id": "dhp276",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/34-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/34-0/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 11,
+            "distinct_receipts": 11,
+            "relation_counts": {
+              "mentions": 11
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti38#s06",
+                "collection": "iti",
+                "sutta_id": "iti38",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/21-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/21-8/sinh"
+              },
+              {
+                "ref": "iti46#s05",
+                "collection": "iti",
+                "sutta_id": "iti46",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/26-14/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/26-14/sinh"
+              },
+              {
+                "ref": "iti57#s04",
+                "collection": "iti",
+                "sutta_id": "iti57",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/33-13/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/33-13/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "mara_bondage": {
+        "name_pali": "—",
+        "name_sinhala": "මාර බන්ධනය",
+        "name_en": "Mara Bondage",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "releases_from": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp276",
+                "collection": "dhp",
+                "sutta_id": "dhp276",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/34-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/34-0/sinh"
+              },
+              {
+                "ref": "dhp37",
+                "collection": "dhp",
+                "sutta_id": "dhp37",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/4-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/4-5/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti68#s02",
+                "collection": "iti",
+                "sutta_id": "iti68",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/38-17/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/38-17/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "marana": {
+        "name_pali": "මරණ",
+        "name_sinhala": "මරණ",
+        "name_en": "Death",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 9,
+            "distinct_receipts": 8,
+            "relation_counts": {
+              "leads_to": 1,
+              "mentions": 8
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp21",
+                "collection": "dhp",
+                "sutta_id": "dhp21",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/2-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/2-4/sinh"
+              },
+              {
+                "ref": "dhp128",
+                "collection": "dhp",
+                "sutta_id": "dhp128",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/14-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/14-5/sinh"
+              },
+              {
+                "ref": "dhp129",
+                "collection": "dhp",
+                "sutta_id": "dhp129",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/15-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/15-1/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 6,
+            "distinct_receipts": 6,
+            "relation_counts": {
+              "mentions": 6
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti109#s02",
+                "collection": "iti",
+                "sutta_id": "iti109",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/77-12/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/77-12/sinh"
+              },
+              {
+                "ref": "iti51#s04",
+                "collection": "iti",
+                "sutta_id": "iti51",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-14/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-14/sinh"
+              },
+              {
+                "ref": "iti63#s04",
+                "collection": "iti",
+                "sutta_id": "iti63",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/36-14/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/36-14/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "metta": {
+        "name_pali": "මෙත්ත",
+        "name_sinhala": "මෛත්‍රි",
+        "name_en": "Loving-kindness",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp368",
+                "collection": "dhp",
+                "sutta_id": "dhp368",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/45-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/45-1/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 10,
+            "distinct_receipts": 9,
+            "relation_counts": {
+              "mentions": 9,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti93#s08",
+                "collection": "iti",
+                "sutta_id": "iti93",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/64-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/64-0/sinh"
+              },
+              {
+                "ref": "iti22#s02",
+                "collection": "iti",
+                "sutta_id": "iti22",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/11-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/11-3/sinh"
+              },
+              {
+                "ref": "iti22#s04",
+                "collection": "iti",
+                "sutta_id": "iti22",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/11-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/11-5/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud4.1#s16",
+                "collection": "ud",
+                "sutta_id": "ud4.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/35-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/35-3/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "moha": {
+        "name_pali": "මොහ",
+        "name_sinhala": "මෝහ",
+        "name_en": "Delusion",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 4,
+            "distinct_receipts": 4,
+            "relation_counts": {
+              "mentions": 4
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp20",
+                "collection": "dhp",
+                "sutta_id": "dhp20",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/2-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/2-1/sinh"
+              },
+              {
+                "ref": "dhp251",
+                "collection": "dhp",
+                "sutta_id": "dhp251",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/30-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/30-8/sinh"
+              },
+              {
+                "ref": "dhp358",
+                "collection": "dhp",
+                "sutta_id": "dhp358",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/44-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/44-0/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 25,
+            "distinct_receipts": 22,
+            "relation_counts": {
+              "causes": 1,
+              "conditions": 1,
+              "leads_to": 1,
+              "mentions": 21,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti3#s05",
+                "collection": "iti",
+                "sutta_id": "iti3",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/1-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/1-6/sinh"
+              },
+              {
+                "ref": "iti50#s02",
+                "collection": "iti",
+                "sutta_id": "iti50",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-5/sinh"
+              },
+              {
+                "ref": "iti50#s04",
+                "collection": "iti",
+                "sutta_id": "iti50",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-7/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "nibbana": {
+        "name_pali": "නිබ්බාණ",
+        "name_sinhala": "නිවන්",
+        "name_en": "Nibbāna",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 26,
+            "distinct_receipts": 18,
+            "relation_counts": {
+              "approaches": 2,
+              "described_as": 2,
+              "leads_to": 6,
+              "mentions": 16
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp203",
+                "collection": "dhp",
+                "sutta_id": "dhp203",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/25-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/25-5/sinh"
+              },
+              {
+                "ref": "dhp204",
+                "collection": "dhp",
+                "sutta_id": "dhp204",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/25-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/25-6/sinh"
+              },
+              {
+                "ref": "dhp21",
+                "collection": "dhp",
+                "sutta_id": "dhp21",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/2-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/2-4/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 22,
+            "distinct_receipts": 22,
+            "relation_counts": {
+              "mentions": 22
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti102#s07",
+                "collection": "iti",
+                "sutta_id": "iti102",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/72-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/72-4/sinh"
+              },
+              {
+                "ref": "iti112#s04",
+                "collection": "iti",
+                "sutta_id": "iti112",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/82-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/82-5/sinh"
+              },
+              {
+                "ref": "iti112#s08",
+                "collection": "iti",
+                "sutta_id": "iti112",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/83-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/83-0/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 25,
+            "distinct_receipts": 25,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 24
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud8.3#s03",
+                "collection": "ud",
+                "sutta_id": "ud8.3",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/81-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/81-4/sinh"
+              },
+              {
+                "ref": "ud1.10#s18",
+                "collection": "ud",
+                "sutta_id": "ud1.10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/8-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/8-3/sinh"
+              },
+              {
+                "ref": "ud2.8#s02",
+                "collection": "ud",
+                "sutta_id": "ud2.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/14-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/14-6/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "nonviolence": {
+        "name_pali": "—",
+        "name_sinhala": "අහිංසාව",
+        "name_en": "Nonviolence",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "leads_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp132",
+                "collection": "dhp",
+                "sutta_id": "dhp132",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/15-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/15-4/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud2.1#s05",
+                "collection": "ud",
+                "sutta_id": "ud2.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/9-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/9-7/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "panna": {
+        "name_pali": "පඤ්ඤ",
+        "name_sinhala": "ප්‍රඥා",
+        "name_en": "Wisdom",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 21,
+            "distinct_receipts": 18,
+            "relation_counts": {
+              "counters": 1,
+              "hinders": 1,
+              "leads_to": 1,
+              "mentions": 18
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp282",
+                "collection": "dhp",
+                "sutta_id": "dhp282",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/34-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/34-6/sinh"
+              },
+              {
+                "ref": "dhp38",
+                "collection": "dhp",
+                "sutta_id": "dhp38",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/4-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/4-6/sinh"
+              },
+              {
+                "ref": "dhp40",
+                "collection": "dhp",
+                "sutta_id": "dhp40",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/4-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/4-8/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 19,
+            "distinct_receipts": 18,
+            "relation_counts": {
+              "mentions": 18,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti93#s08",
+                "collection": "iti",
+                "sutta_id": "iti93",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/64-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/64-0/sinh"
+              },
+              {
+                "ref": "iti103#s06",
+                "collection": "iti",
+                "sutta_id": "iti103",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/73-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/73-2/sinh"
+              },
+              {
+                "ref": "iti104#s02",
+                "collection": "iti",
+                "sutta_id": "iti104",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/73-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/73-9/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 9,
+            "distinct_receipts": 9,
+            "relation_counts": {
+              "mentions": 9
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud3.2#s14",
+                "collection": "ud",
+                "sutta_id": "ud3.2",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/22-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/22-3/sinh"
+              },
+              {
+                "ref": "ud3.2#s15",
+                "collection": "ud",
+                "sutta_id": "ud3.2",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/22-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/22-4/sinh"
+              },
+              {
+                "ref": "ud4.1#s09",
+                "collection": "ud",
+                "sutta_id": "ud4.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/34-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/34-4/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "practising_meditation": {
+        "name_pali": "—",
+        "name_sinhala": "භාවනා පිළිපැදීම",
+        "name_en": "Practising Meditation",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "releases_from": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp276",
+                "collection": "dhp",
+                "sutta_id": "dhp276",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/34-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/34-0/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti60#s02",
+                "collection": "iti",
+                "sutta_id": "iti60",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/35-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/35-4/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "punna": {
+        "name_pali": "පුඤ්ඤ",
+        "name_sinhala": "පින",
+        "name_en": "Merit",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 7,
+            "distinct_receipts": 6,
+            "relation_counts": {
+              "leads_to": 2,
+              "mentions": 5
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp16",
+                "collection": "dhp",
+                "sutta_id": "dhp16",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/1-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/1-8/sinh"
+              },
+              {
+                "ref": "dhp18",
+                "collection": "dhp",
+                "sutta_id": "dhp18",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/1-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/1-10/sinh"
+              },
+              {
+                "ref": "dhp108",
+                "collection": "dhp",
+                "sutta_id": "dhp108",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/11-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/11-5/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 16,
+            "distinct_receipts": 12,
+            "relation_counts": {
+              "described_as": 4,
+              "mentions": 12
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti22#s02",
+                "collection": "iti",
+                "sutta_id": "iti22",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/11-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/11-3/sinh"
+              },
+              {
+                "ref": "iti60#s02",
+                "collection": "iti",
+                "sutta_id": "iti60",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/35-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/35-4/sinh"
+              },
+              {
+                "ref": "iti22#s04",
+                "collection": "iti",
+                "sutta_id": "iti22",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/11-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/11-5/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "samsara": {
+        "name_pali": "සංසාර",
+        "name_sinhala": "සංසාර",
+        "name_en": "Round of rebirth",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 3,
+            "distinct_receipts": 3,
+            "relation_counts": {
+              "mentions": 3
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp153",
+                "collection": "dhp",
+                "sutta_id": "dhp153",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/18-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/18-5/sinh"
+              },
+              {
+                "ref": "dhp414",
+                "collection": "dhp",
+                "sutta_id": "dhp414",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/50-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/50-0/sinh"
+              },
+              {
+                "ref": "dhp60",
+                "collection": "dhp",
+                "sutta_id": "dhp60",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/6-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/6-9/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 12,
+            "distinct_receipts": 10,
+            "relation_counts": {
+              "conditions": 3,
+              "mentions": 9
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti14#s02",
+                "collection": "iti",
+                "sutta_id": "iti14",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/6-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/6-10/sinh"
+              },
+              {
+                "ref": "iti15#s02",
+                "collection": "iti",
+                "sutta_id": "iti15",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/7-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/7-3/sinh"
+              },
+              {
+                "ref": "iti96#s06",
+                "collection": "iti",
+                "sutta_id": "iti96",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/65-13/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/65-13/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "sankhara": {
+        "name_pali": "සඞ්ඛාරා",
+        "name_sinhala": "සංස්කාර",
+        "name_en": "Conditioned formations",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 8,
+            "distinct_receipts": 6,
+            "relation_counts": {
+              "described_as": 2,
+              "mentions": 6
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp277",
+                "collection": "dhp",
+                "sutta_id": "dhp277",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/34-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/34-1/sinh"
+              },
+              {
+                "ref": "dhp278",
+                "collection": "dhp",
+                "sutta_id": "dhp278",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/34-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/34-2/sinh"
+              },
+              {
+                "ref": "dhp203",
+                "collection": "dhp",
+                "sutta_id": "dhp203",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/25-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/25-5/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "conditions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "sati": {
+        "name_pali": "සති",
+        "name_sinhala": "සිහිය",
+        "name_en": "Mindfulness",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 11,
+            "distinct_receipts": 11,
+            "relation_counts": {
+              "mentions": 11
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp181",
+                "collection": "dhp",
+                "sutta_id": "dhp181",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/22-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/22-6/sinh"
+              },
+              {
+                "ref": "dhp24",
+                "collection": "dhp",
+                "sutta_id": "dhp24",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/2-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/2-7/sinh"
+              },
+              {
+                "ref": "dhp293",
+                "collection": "dhp",
+                "sutta_id": "dhp293",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/36-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/36-1/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti34#s05",
+                "collection": "iti",
+                "sutta_id": "iti34",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/18-13/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/18-13/sinh"
+              },
+              {
+                "ref": "iti47#s05",
+                "collection": "iti",
+                "sutta_id": "iti47",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/27-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/27-6/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 4,
+            "distinct_receipts": 4,
+            "relation_counts": {
+              "mentions": 4
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud3.4#s01",
+                "collection": "ud",
+                "sutta_id": "ud3.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/26-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/26-4/sinh"
+              },
+              {
+                "ref": "ud4.1#s19",
+                "collection": "ud",
+                "sutta_id": "ud4.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/35-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/35-6/sinh"
+              },
+              {
+                "ref": "ud5.10#s01",
+                "collection": "ud",
+                "sutta_id": "ud5.10",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/59-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/59-7/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "sila": {
+        "name_pali": "සීල",
+        "name_sinhala": "සීල",
+        "name_en": "Virtue",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 6,
+            "distinct_receipts": 6,
+            "relation_counts": {
+              "mentions": 6
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp144",
+                "collection": "dhp",
+                "sutta_id": "dhp144",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/17-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/17-1/sinh"
+              },
+              {
+                "ref": "dhp217",
+                "collection": "dhp",
+                "sutta_id": "dhp217",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/27-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/27-3/sinh"
+              },
+              {
+                "ref": "dhp289",
+                "collection": "dhp",
+                "sutta_id": "dhp289",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/35-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/35-6/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 19,
+            "distinct_receipts": 18,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 18
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti60#s02",
+                "collection": "iti",
+                "sutta_id": "iti60",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/35-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/35-4/sinh"
+              },
+              {
+                "ref": "iti104#s02",
+                "collection": "iti",
+                "sutta_id": "iti104",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/73-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/73-9/sinh"
+              },
+              {
+                "ref": "iti104#s05",
+                "collection": "iti",
+                "sutta_id": "iti104",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/74-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/74-1/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 26,
+            "distinct_receipts": 26,
+            "relation_counts": {
+              "mentions": 26
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud4.1#s08",
+                "collection": "ud",
+                "sutta_id": "ud4.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/34-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/34-3/sinh"
+              },
+              {
+                "ref": "ud4.1#s09",
+                "collection": "ud",
+                "sutta_id": "ud4.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/34-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/34-4/sinh"
+              },
+              {
+                "ref": "ud4.1#s13",
+                "collection": "ud",
+                "sutta_id": "ud4.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/35-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/35-0/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "sukha": {
+        "name_pali": "සුඛ",
+        "name_sinhala": "සුව",
+        "name_en": "Happiness",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 39,
+            "distinct_receipts": 30,
+            "relation_counts": {
+              "contrasts_with": 1,
+              "described_as": 2,
+              "leads_to": 6,
+              "mentions": 30
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp118",
+                "collection": "dhp",
+                "sutta_id": "dhp118",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/13-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/13-1/sinh"
+              },
+              {
+                "ref": "dhp132",
+                "collection": "dhp",
+                "sutta_id": "dhp132",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/15-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/15-4/sinh"
+              },
+              {
+                "ref": "dhp2",
+                "collection": "dhp",
+                "sutta_id": "dhp2",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/0-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/0-7/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 25,
+            "distinct_receipts": 24,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 24
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti22#s02",
+                "collection": "iti",
+                "sutta_id": "iti22",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/11-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/11-3/sinh"
+              },
+              {
+                "ref": "iti19#s02",
+                "collection": "iti",
+                "sutta_id": "iti19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/9-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/9-3/sinh"
+              },
+              {
+                "ref": "iti19#s04",
+                "collection": "iti",
+                "sutta_id": "iti19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/9-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/9-5/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 4,
+            "distinct_receipts": 3,
+            "relation_counts": {
+              "described_as": 4
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud2.1#s05",
+                "collection": "ud",
+                "sutta_id": "ud2.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/9-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/9-7/sinh"
+              },
+              {
+                "ref": "ud2.1#s06",
+                "collection": "ud",
+                "sutta_id": "ud2.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/9-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/9-8/sinh"
+              },
+              {
+                "ref": "ud2.2#s08",
+                "collection": "ud",
+                "sutta_id": "ud2.2",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/10-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/10-3/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "tanha": {
+        "name_pali": "තණ්හ",
+        "name_sinhala": "තණ්හා",
+        "name_en": "Craving",
+        "appears_in_all_collections": true,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 21,
+            "distinct_receipts": 18,
+            "relation_counts": {
+              "causes": 3,
+              "mentions": 18
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp216",
+                "collection": "dhp",
+                "sutta_id": "dhp216",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/27-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/27-2/sinh"
+              },
+              {
+                "ref": "dhp338",
+                "collection": "dhp",
+                "sutta_id": "dhp338",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/41-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/41-8/sinh"
+              },
+              {
+                "ref": "dhp154",
+                "collection": "dhp",
+                "sutta_id": "dhp154",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/19-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/19-0/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 16,
+            "distinct_receipts": 15,
+            "relation_counts": {
+              "conditions": 1,
+              "mentions": 15
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti15#s02",
+                "collection": "iti",
+                "sutta_id": "iti15",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/7-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/7-3/sinh"
+              },
+              {
+                "ref": "iti105#s02",
+                "collection": "iti",
+                "sutta_id": "iti105",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/74-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/74-11/sinh"
+              },
+              {
+                "ref": "iti105#s03",
+                "collection": "iti",
+                "sutta_id": "iti105",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/74-12/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/74-12/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 12,
+            "distinct_receipts": 10,
+            "relation_counts": {
+              "conditions": 2,
+              "mentions": 10
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud1.1#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/0-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/0-9/sinh"
+              },
+              {
+                "ref": "ud1.2#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.2",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/1-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/1-3/sinh"
+              },
+              {
+                "ref": "ud1.3#s02",
+                "collection": "ud",
+                "sutta_id": "ud1.3",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/1-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/1-9/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "tanha_ending": {
+        "name_pali": "තණ්හක්ඛය",
+        "name_sinhala": "තෘෂ්ණාක්ෂය",
+        "name_en": "Ending of craving",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 4,
+            "distinct_receipts": 3,
+            "relation_counts": {
+              "mentions": 3,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp354",
+                "collection": "dhp",
+                "sutta_id": "dhp354",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/43-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/43-4/sinh"
+              },
+              {
+                "ref": "dhp187",
+                "collection": "dhp",
+                "sutta_id": "dhp187",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/23-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/23-4/sinh"
+              },
+              {
+                "ref": "dhp353",
+                "collection": "dhp",
+                "sutta_id": "dhp353",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/43-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/43-3/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud2.2#s08",
+                "collection": "ud",
+                "sutta_id": "ud2.2",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/10-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/10-3/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "unattractiveness_meditation": {
+        "name_pali": "—",
+        "name_sinhala": "අශුභ භාවනාව",
+        "name_en": "Unattractiveness Meditation",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "iti": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti93#s07",
+                "collection": "iti",
+                "sutta_id": "iti93",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/63-13/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/63-13/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud4.1#s16",
+                "collection": "ud",
+                "sutta_id": "ud4.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/35-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/35-3/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "welfare": {
+        "name_pali": "—",
+        "name_sinhala": "යහපත",
+        "name_en": "Welfare",
+        "appears_in_all_collections": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "leads_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp76",
+                "collection": "dhp",
+                "sutta_id": "dhp76",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/7-12/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/7-12/sinh"
+              }
+            ]
+          },
+          "iti": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "leads_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti23#s02",
+                "collection": "iti",
+                "sutta_id": "iti23",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/12-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/12-3/sinh"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
 }

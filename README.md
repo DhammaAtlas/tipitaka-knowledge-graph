@@ -27,9 +27,15 @@ Alternatively, put the four pinned source files (`kn-dhp.json`, `kn-ud.json`, `k
 | `data/processed/verses.json` | Canonical verse and sutta/segment IDs with aligned original text |
 | `graph/verified_graph.json` | Only verified edges, connected nodes and the data required for receipts |
 | `graph/needs_review.json` | Quarantine; not loaded by the viewer |
-| [`graph/verification_report.json`](graph/verification_report.json) | Tracked counts and provenance, with no verbatim verse text |
+| [`graph/verification_report.json`](graph/verification_report.json) | Generated audit and research index, without verbatim verse text |
 | `web/` | Local Vite / React / 3d-force-graph explorer |
 | `mcp/` | Local stdio and public Streamable HTTP read-only MCP |
+
+## Use the report for research
+
+[Read the current machine-readable verification report](https://raw.githubusercontent.com/chamarairesh1982/tipitaka-knowledge-grap/main/graph/verification_report.json). The `research_context` section records the source edition and pinned inputs, how to interpret each evidence class, a citation index of the verified semantic readings, and cross-text hubs with per-collection counts and example receipts. Use the receipt ID to open both primary-source links or call `get_verse_receipt` via MCP. Public MCP returns IDs and links; local MCP returns the bilingual text. The report does not substitute for reading a passage, and a graph path is not a doctrinal inference.
+
+Regenerate and commit `graph/verification_report.json` with every change to sources, ingestion or graph rules. After regeneration, run `git diff --exit-code -- graph/verification_report.json` to check that the committed report is current. Builds stay pinned to reviewed source revisions rather than silently accepting upstream edits.
 
 ## Run the explorer locally
 

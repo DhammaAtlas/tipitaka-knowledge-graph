@@ -6,6 +6,7 @@ from itivuttaka_graph import SEMANTIC_ITI, iti_mention
 from udana_graph import SEMANTIC_UD, contextual_epithet, structure_valid, udana_mention
 from reviewed_lexicon import diagnostics, sides
 from reviewed_semantics import V3, fingerprint, summary
+from report_context import build_context
 from extract_graph import GRAPH, BASELINE_LEX, LEX, SEMANTIC, TYPE_SET, extract
 
 NODE_KEYS={'id','type','name_pali','name_sinhala','name_en','description'}
@@ -145,6 +146,8 @@ if __name__=='__main__':
     all_receipts=receipt_index(index)
     report['contextual_epithets_verified']=[{k:e[k] for k in ('sutta_ref','target_id')}
        for e in ok if e['relation_type']=='mentions' and contextual_epithet(all_receipts[e['sutta_ref']],e['target_id'])]
+    scopes={key:value[0] for rules in (V3, SEMANTIC_UD, SEMANTIC_ITI) for key,value in rules.items()}
+    report['research_context']=build_context(ok,review,nodes,metadata,COLLECTIONS,scopes,PIN,INPUTS)
     dump(GRAPH/'verification_report.json',report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
