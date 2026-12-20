@@ -47,7 +47,9 @@ export function createGraphAssetReader(manifest,{origin='',fetchImpl=fetch}={}){
      // A runtime may always supply an empty platform ASSETS binding.
      // Never let it shadow the build-pinned, explicit external release.
      const url=new URL(route.slice(1),remote);
-     response=await fetchImpl(url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{accept:'application/json'}});
+     // Sites' current Worker compatibility profile does not support
+     // redirect:'error'. Manual mode still fails closed on every non-2xx.
+     response=await fetchImpl(url,{redirect:'manual',signal:AbortSignal.timeout(12000),headers:{accept:'application/json'}});
    }else if(env?.ASSETS){
      response=await env.ASSETS.fetch(new Request('https://graph-assets.invalid'+route));
    }else throw Error('No graph asset binding or origin.');

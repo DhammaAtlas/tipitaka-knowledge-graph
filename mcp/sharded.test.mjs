@@ -64,7 +64,7 @@ test('external bytes validated and coincident requests deduplicate; tampering is
  const route='/data/core_graph.json', content=Buffer.from('{"ok":true}'), sha256=createHash('sha256').update(content).digest('hex');
  let calls=0;
  const good=createGraphAssetReader({[route]:{size:content.length,sha256}},{origin:'https://assets.example/release/',fetchImpl:async(url,opts)=>{
-  calls++;assert.equal(url.href,'https://assets.example/release/data/core_graph.json');assert.equal(opts.redirect,'error');return new Response(content);
+  calls++;assert.equal(url.href,'https://assets.example/release/data/core_graph.json');assert.equal(opts.redirect,'manual');return new Response(content);
  }});
  assert.deepEqual(await Promise.all([good.json(route),good.json(route)]),[{ok:true},{ok:true}]);assert.equal(calls,1);
  assert.throws(()=>createGraphAssetReader({'/etc/private':{size:1,sha256}}),/Invalid/);
@@ -93,4 +93,16 @@ test('an implicit platform ASSETS binding cannot shadow the pinned release URL',
  });
  const env={ASSETS:{fetch:()=>{throw Error('Default platform assets must not be used.');}}};
  assert.deepEqual(await reader.json(route,env),{id:'pinned-release'});
+});
+
+test('a release object redirect is rejected without following it',async()=>{
+ const route='/data/core_graph.json',content=Buffer.from('{}');
+ const sha256=createHash('sha256').update(content).digest('hex');
+ let calls=0;
+ const reader=createGraphAssetReader({[route]:{size:content.length,sha256}},{
+   origin:'https://assets.example/release/',
+   fetchImpl:async (url,opts)=>{calls++;assert.equal(opts.redirect,'manual');return new Response(null,{status:302,headers:{location:'https://example.net/'}});},
+ });
+ await assert.rejects(reader.json(route),/302/);
+ assert.equal(calls,1);
 });
