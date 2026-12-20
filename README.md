@@ -6,7 +6,7 @@ A citation-first Dhammapada explorer inspired by Viśvarūpa / KumoKG. The graph
 
 [Open Dhammapada Cosmos on ChatGPT Sites](https://dhammapada-cosmos.laceypigeon64.chatgpt.site)
 
-The hosted explorer is currently private to the owner. It includes Concept Graph and Full Cosmos views, Sinhala/Pāli/English search, and Sutta Path with links to the original Tipitaka.lk verse at each hop. For inline bilingual quotations, [run the explorer locally](#run-the-explorer-locally).
+The hosted explorer is public; no sign-in is required. It includes Concept Graph and Full Cosmos views, Sinhala/Pāli/English search, and Sutta Path with links to the original Tipitaka.lk verse at each hop. For inline bilingual quotations, [run the explorer locally](#run-the-explorer-locally).
 
 ## Generate the verified graph
 
