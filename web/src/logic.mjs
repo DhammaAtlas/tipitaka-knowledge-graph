@@ -1,11 +1,12 @@
 export const key = x => String(x ?? '').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
 const usable = x => typeof x==='string' && !!x.trim() && !/^[-–—]+$/.test(x.trim());
 export const label = (n,lang) => [n?.['name_'+lang],n?.name_en,n?.name_sinhala,n?.id].find(usable) || '';
-export const BOOKS={dhp:{label:'Dhammapada',filename:'kn-dhp',color:'#f0b85d'},ud:{label:'Udāna',filename:'kn-ud',color:'#82b0ff'}};
+export const BOOKS={dhp:{label:'Dhammapada',filename:'kn-dhp',color:'#f0b85d'},ud:{label:'Udāna',filename:'kn-ud',color:'#82b0ff'},iti:{label:'Itivuttaka',filename:'kn-iti',color:'#ef82c2'}};
 export function bookOf(ref){
  if (typeof ref!=='string') return null;
  if (/^dhp[1-9][0-9]{0,2}$/.test(ref)&&+ref.slice(3)<=423)return 'dhp';
  if (/^ud[1-8][.](?:[1-9]|10)#s(?:0[1-9]|[1-9][0-9]{1,2})$/.test(ref))return 'ud';
+ if (/^iti(?:[1-9]|[1-9][0-9]|10[0-9]|11[0-2])#s(?:0[1-9]|[1-9][0-9]{1,2})$/.test(ref))return 'iti';
  return null;
 }
 export function verifiedGraph(raw,{linked=false}={}) {
@@ -19,7 +20,7 @@ export function verifiedGraph(raw,{linked=false}={}) {
   const records=new Map(Object.entries(raw.record_metadata??{}));
   for(const [ref,anchor] of anchors){
     const b=bookOf(ref);
-    if(!b||typeof anchor!=='string'||!anchor.startsWith(BOOKS[b].filename+'/')||!/^kn-(?:dhp|ud)\/[0-9]{1,3}-[0-9]{1,3}$/.test(anchor))throw Error('Invalid BJT citation anchor.');
+    if(!b||typeof anchor!=='string'||!anchor.startsWith(BOOKS[b].filename+'/')||!/^kn-(?:dhp|ud|iti)\/[0-9]{1,3}-[0-9]{1,3}$/.test(anchor))throw Error('Invalid BJT citation anchor.');
   }
   const edges = [];
   const links = new Map();
@@ -52,15 +53,23 @@ export function scopeGraph(graph,collection){
 }
 export function galaxyColor(n,g){
  const b=g.memberships.get(n.id);
- return b?.size===2?'#72dfb7':BOOKS[b?.values().next().value]?.color??'#b7c7db';
+ return b?.size===3?'#c9ff72':b?.size===2?'#72dfb7':BOOKS[b?.values().next().value]?.color??'#b7c7db';
 }
 export function galaxyForce(memberships,mode){
  let nodes=[];
+ const scale=mode==='full'?1:.62;
+ const points={dhp:[-205,83],ud:[205,83],iti:[0,-210]};
  function force(alpha){
-   const span=mode==='full'?170:100;
    for(const n of nodes){const b=memberships.get(n.id);if(!b?.size)continue;
-     const x=b.size>1?0:b.has('dhp')?-span:span;
-     n.vx+=(x-n.x)*alpha*(b.size>1?.075:.044);n.vy-=n.y*alpha*.008;n.vz-=n.z*alpha*.011;
+     let x=0,y=0;
+     if(b.size<3) {
+       for(const book of b){x+=points[book][0];y+=points[book][1];}
+       x=x*scale/b.size;y=y*scale/b.size;
+     }
+     const strength=b.size===3?.13:b.size===2?.073:.048;
+     n.vx+=(x-n.x)*alpha*strength;
+     n.vy+=(y-n.y)*alpha*strength;
+     n.vz-=n.z*alpha*.02;
    }
  }
  force.initialize=v=>{nodes=v;};
@@ -111,7 +120,8 @@ export function hubLabels(graph) {
   const choose=(types,n)=>[...graph.nodes.values()].filter(node=>types.includes(node.type))
     .sort((a,b)=>(degrees.get(b.id)??0)-(degrees.get(a.id)??0)||a.id.localeCompare(b.id))
     .slice(0,n).map(node=>node.id);
-  return new Set([...choose(['Concept','Person'],8),...choose(['Vagga'],5)]);
+  const shared=choose(['Concept','Person'],graph.nodes.size).filter(id=>graph.memberships.get(id)?.size===3).slice(0,5);
+  return new Set([...shared,...choose(['Concept','Person'],8).slice(0,8-shared.length),...choose(['Vagga'],5)]);
 }
 
 export function preferredPath(graph,start,end) {

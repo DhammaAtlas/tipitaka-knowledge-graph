@@ -3,6 +3,7 @@ import json
 from lexicon import entries, match
 from reviewed_lexicon import sides, baseline_pairs
 from reviewed_semantics import BY_VERSE, LABELS_V3
+from itivuttaka_graph import add_itivuttaka
 from udana_graph import add_udana, contextual_epithet
 from ingest_bjt import INDEX, ROOT, dump
 
@@ -91,6 +92,7 @@ def extract(index):
             if r==ref:
                 candidates.append(edge(row,s,t,rel))
     add_udana(index,node,edge,nodes,candidates)
+    add_itivuttaka(index,node,edge,nodes,candidates)
     return nodes,candidates
 
 if __name__=='__main__':

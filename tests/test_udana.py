@@ -24,9 +24,9 @@ class CombinedPipelineTests(unittest.TestCase):
         self.assertEqual(len(self.index['udana']['chapters']),8)
         self.assertEqual(len(self.index['udana']['suttas']),80)
         self.assertEqual(len(self.index['udana']['segments']),618)
-        self.assertEqual(len(g['anchors']),1041)
+        self.assertEqual(sum(r.startswith(('dhp','ud')) for r in g['anchors']),1041)
         self.assertEqual(g['record_metadata'],self.meta)
-        self.assertEqual(set(g['collections']),{'dhp','ud'})
+        self.assertTrue({'dhp','ud'} <= set(g['collections']))
         for e in g['edges']:
             r=self.receipt[e['sutta_ref']]
             self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(r['pali'],r['sinhala']))
@@ -47,10 +47,10 @@ class CombinedPipelineTests(unittest.TestCase):
         self.assertEqual(sum(e['sutta_ref'].startswith('dhp') for e in sem),75)
         self.assertEqual(sum(e['sutta_ref'].startswith('ud') for e in sem),27)
         tanha={e['sutta_ref'][:2] for e in sem if e['source_id']=='tanha'}
-        self.assertEqual(tanha,{'dh','ud'})
+        self.assertTrue({'dh','ud'} <= tanha)
         self.assertEqual(sum(n['id']=='tanha' for n in self.graph['nodes']),1)
         citta_books={self.meta[e['sutta_ref']]['collection'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']=='citta'}
-        self.assertEqual(citta_books,{'dhp','ud'})
+        self.assertTrue({'dhp','ud'} <= citta_books)
 
     def test_cross_segment_and_wrong_parent_rejected(self):
         e=next(x for x in self.graph['edges'] if x['sutta_ref']=='ud1.1#s01' and x['source_id']=='ud1.1#s01')

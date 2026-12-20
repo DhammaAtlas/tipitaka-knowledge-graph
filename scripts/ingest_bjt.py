@@ -6,6 +6,7 @@ import csv
 from pathlib import Path
 from urllib.request import urlopen
 from ingest_udana import build_udana
+from ingest_itivuttaka import build_itivuttaka
 
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/'data/raw'
@@ -14,6 +15,7 @@ PIN='0e53332d94648a5a9a57c2cf54fa3dfd22556486'
 INPUTS={
  'kn-dhp.json':('public/static/text/kn-dhp.json','15e297bf4fc14a4cba32cb330acd55caaa2844b1f6520162a9a352cc34ff97b2'),
  'kn-ud.json':('public/static/text/kn-ud.json','1e08bfc811ad49575241c1b65e3b5a3638b7149f0666281c8c427a22d972edd6'),
+ 'kn-iti.json':('public/static/text/kn-iti.json','cc9859a0074f2b6c5ec7e8308eb8e24bdaf269091a8c02eb3876bbbd6448a8b6'),
  'anchors.tsv':('dev/cst-map/anchors.tsv','7bdd0bcb5d5b265f32173a39fb93b1af57a0015637760acc62fc3a40d8ab7048'),
 }
 def dump(path, obj):
@@ -101,21 +103,24 @@ def build_index(raw, tsv):
         verse['fallback_range']='Dhp 320-333'
     return dict(chapters=chapters,source_commit=PIN, unnumbered_summary_rows_excluded=summaries, verses=list(verses.values()))
 
-COLLECTIONS={'dhp':{'label':'Dhammapada','filename':'kn-dhp'},'ud':{'label':'Udāna','filename':'kn-ud'}}
+COLLECTIONS={'dhp':{'label':'Dhammapada','filename':'kn-dhp'},'ud':{'label':'Udāna','filename':'kn-ud'},'iti':{'label':'Itivuttaka','filename':'kn-iti'}}
 
 def build_corpus(fetch=False):
     tsv=read_raw('anchors.tsv',fetch)
     dhp=build_index(read_raw('kn-dhp.json',fetch),tsv)
-    return dict(**dhp,udana=build_udana(read_raw('kn-ud.json',fetch),tsv))
+    return dict(**dhp,udana=build_udana(read_raw('kn-ud.json',fetch),tsv),
+                itivuttaka=build_itivuttaka(read_raw('kn-iti.json',fetch),tsv))
 
 def receipt_index(index):
-    return {r['id']:r for r in (*index['verses'],*index['udana']['segments'])}
+    return {r['id']:r for r in (*index['verses'],*index['udana']['segments'],*index['itivuttaka']['segments'])}
 
 def record_metadata(index):
     d={r['id']:dict(collection='dhp',kind='verse',sutta_id=r['id'],bjt_anchor=r['bjt_anchor'])
        for r in index['verses']}
     d.update({r['id']:dict(collection='ud',kind='segment',sutta_id=r['sutta_id'],bjt_anchor=r['bjt_anchor'])
               for r in index['udana']['segments']})
+    d.update({r['id']:dict(collection='iti',kind='segment',sutta_id=r['sutta_id'],bjt_anchor=r['bjt_anchor'])
+              for r in index['itivuttaka']['segments']})
     return d
 
 if __name__=='__main__':
@@ -129,4 +134,6 @@ if __name__=='__main__':
     print('2 Udāna native heading fallbacks: Ud 6.5 and 6.6; no fabricated CST IDs')
     print(f"Indexed {len(obj['udana']['suttas'])} Udāna suttas with {len(obj['udana']['segments'])} exact paired segments")
     print(f"Indexed {len(obj['verses'])} canonical verses")
+    print(f"Indexed {len(obj['itivuttaka']['suttas'])} Itivuttaka suttas with {len(obj['itivuttaka']['segments'])} exact paired segments")
+    print('9 Itivuttaka native heading fallbacks; no fabricated CST IDs')
 

@@ -40,11 +40,11 @@ function Cosmos({data,pick,path,selected,language,mode}) {
      .linkLabel(e=>safe(edgeName(e.relation_type)+' · '+e.sutta_ref))
      .nodeThreeObject(n=>{const g=new THREE.Group();groups.set(n.id,g);queueMicrotask(()=>active&&updateLabels.current());return g;})
      .nodeThreeObjectExtend(true)
-     .nodeVal(n=>n.type==='Vagga'?8:['Verse','Segment'].includes(n.type)?1.2:3)
+     .nodeVal(n=>data.memberships.get(n.id)?.size===3?12:n.type==='Vagga'?8:['Verse','Segment'].includes(n.type)?1.2:3)
      .onNodeClick(n=>props.current.pick('node',n.id))
      .onLinkClick(e=>props.current.pick('edge',e.id))
      .cooldownTicks(160).onEngineTick(()=>{if(++ticks===25||ticks===75)fit(250);}).onEngineStop(()=>{settled=true;fit();});
-    if(data.collection==='all'&&data.edges.some(e=>e.book==='dhp')&&data.edges.some(e=>e.book==='ud'))instance.d3Force('book-galaxies',galaxyForce(data.memberships,mode));
+    if(data.collection==='all'&&new Set(data.edges.map(e=>e.book)).size>1)instance.d3Force('book-galaxies',galaxyForce(data.memberships,mode));
     updateLabels.current=()=>{
       const {selected,language}=props.current;
       const wanted=new Set(hubs);
@@ -155,22 +155,24 @@ function App() {
  const refs=new Set(scoped?.edges.map(e=>e.sutta_ref)??[]);
  const verseCount=[...refs].filter(ref=>ref.startsWith('dhp')).length;
  const udRefs=[...refs].filter(ref=>ref.startsWith('ud'));
+ const itiRefs=[...refs].filter(ref=>ref.startsWith('iti'));
  const discourseCount=new Set(udRefs.map(ref=>ref.split('#')[0])).size;
+ const itiCount=new Set(itiRefs.map(ref=>ref.split('#')[0])).size;
  const setScope=value=>{setCollection(value);select(null);receiptId('');setComputed(null);setA('');setB('');};
  const entities=nodes.filter(n=>n.type==='Concept'||n.type==='Person').length;
  return <div data-label-language={language}>
- <header><div><span className="eyebrow">TIPIṬAKA KNOWLEDGE GRAPH / KHUDDAKA NIKĀYA</span><h1>Tipiṭaka Cosmos</h1><p>Explore the Dhammapada and Udāna, connected through shared concepts.</p></div>
+ <header><div><span className="eyebrow">TIPIṬAKA KNOWLEDGE GRAPH / KHUDDAKA NIKĀYA</span><h1>Tipiṭaka Cosmos</h1><p>Explore the Dhammapada, Udāna and Itivuttaka, connected through shared concepts.</p></div>
  <label>Node labels<select value={language} onChange={e=>lang(e.target.value)}><option value="en">English</option><option value="pali">Pāli</option><option value="sinhala">සිංහල</option></select>{language==='pali'&&<small className="subtle">English shown for analytic labels without Pāli names.</small>}</label></header>
  {error?<main className="notice" role="alert"><strong>Could not load the verified graph.</strong><p>{error}</p><button onClick={()=>retry(n=>n+1)}>Retry</button></main>:!data?<main className="notice" role="status">Loading verified graph…</main>:
  <main className="layout">
  <section aria-label="Graph explorer">
-  <div className="modes" aria-label="Graph view"><label className="collection-filter">Collection<select value={collection} onChange={e=>setScope(e.target.value)}><option value="all">All Collections</option><option value="dhp">Dhammapada</option><option value="ud">Udāna</option></select></label><button aria-pressed={mode==='concept'} onClick={()=>setMode('concept')}>Concept Graph</button><button aria-pressed={mode==='full'} onClick={()=>setMode('full')}>Full Cosmos</button><div className="stats" aria-label="Graph totals">{collection!=='ud'&&<span>Dhammapada verses <strong>{verseCount}</strong></span>}{collection!=='dhp'&&<span>Udāna suttas <strong>{discourseCount}</strong> · segments <strong>{udRefs.length}</strong></span>}<span>Verified Edges <strong>{scoped.edges.length}</strong></span><span>Entities (connected) <strong>{entities}</strong></span></div></div>
-  <nav className="legend" aria-label="Node colours">{Object.entries(BOOKS).filter(([book])=>collection==='all'||collection===book).map(([book,info])=><span key={book}><i style={{background:info.color}}/>{info.label}</span>)}<span><i style={{background:'#72dfb7'}}/>Shared concepts</span><span className="counts">{visible.nodes.size} visible nodes · {visible.edges.length} links</span></nav>
+  <div className="modes" aria-label="Graph view"><label className="collection-filter">Collection<select value={collection} onChange={e=>setScope(e.target.value)}><option value="all">All Collections</option><option value="dhp">Dhammapada</option><option value="ud">Udāna</option><option value="iti">Itivuttaka</option></select></label><button aria-pressed={mode==='concept'} onClick={()=>setMode('concept')}>Concept Graph</button><button aria-pressed={mode==='full'} onClick={()=>setMode('full')}>Full Cosmos</button><div className="stats" aria-label="Graph totals">{(collection==='all'||collection==='dhp')&&<span>Dhammapada verses <strong>{verseCount}</strong></span>}{(collection==='all'||collection==='ud')&&<span>Udāna suttas <strong>{discourseCount}</strong> · segments <strong>{udRefs.length}</strong></span>}{(collection==='all'||collection==='iti')&&<span>Itivuttaka suttas <strong>{itiCount}</strong> · segments <strong>{itiRefs.length}</strong></span>}<span>Verified Edges <strong>{scoped.edges.length}</strong></span><span>Entities (connected) <strong>{entities}</strong></span></div></div>
+  <nav className="legend" aria-label="Node colours">{Object.entries(BOOKS).filter(([book])=>collection==='all'||collection===book).map(([book,info])=><span key={book}><i style={{background:info.color}}/>{info.label}</span>)}<span><i style={{background:'#72dfb7'}}/>Shared by 2 books</span><span><i style={{background:'#c9ff72'}}/>Shared by all 3</span><span className="counts">{visible.nodes.size} visible nodes · {visible.edges.length} links</span></nav>
   {visible.nodes.size?<Cosmos data={visible} pick={pick} path={path} selected={selected} language={language} mode={mode}/>:<p className="notice">No connected nodes in this view. Switch to Full Cosmos or use search.</p>}
  </section>
  <aside>
  <section>
-  <h2>Find a node</h2><label>Search Sinhala, Pāli or English<input type="search" value={query} onChange={e=>search(e.target.value)} placeholder="e.g. Dukkha, dhp278 or ud1.1"/></label>
+  <h2>Find a node</h2><label>Search Sinhala, Pāli or English<input type="search" value={query} onChange={e=>search(e.target.value)} placeholder="e.g. Dukkha, dhp278, ud1.1, iti1"/></label>
   {query.trim()&&<><p role="status" className="subtle">{matches.length} results{matches.length>30?' · showing 30':''}</p><ul className="results">{matches.slice(0,30).map(n=><li key={n.id}><button onClick={()=>pick('node',n.id)}><i style={{background:galaxyColor(n,data)}}/>{label(n,language)} <span className="subtle">{normType(n.type)}</span></button></li>)}</ul></>}
  </section>
  <section>

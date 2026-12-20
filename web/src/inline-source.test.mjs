@@ -66,3 +66,14 @@ test('Udāna native anchors are deterministic and exclude headings and summaries
  assert.equal(m.size,1);
  assert.deepEqual(m.get('ud1.1#s01'),{sutta_ref:'ud1.1#s01',bjt_anchor:'kn-ud/0-3',pali:'exact Pali',sinhala:'exact Sinhala'});
 });
+
+import {buildItiLocatorMap} from './inline-source.mjs';
+test('Itivuttaka source order maps triple markers to global canonical sutta IDs',()=>{
+ const q=(type,level,text)=>({type,level,text});
+ const p=[q('centered',1,'1. 1. 1.'),q('heading',1,'title'),q('gatha',1,'row one'),q('heading',2,'chapter two'),q('centered',1,'1. 2. 1.'),q('heading',1,'title'),q('gatha',1,'row two'),q('unindented',0,'end'),q('gatha',1,'summary')];
+ const s=p.map(x=>x.type==='gatha'?q('paragraph',0,'paired'):x);
+ const m=buildItiLocatorMap({pages:[{pali:{entries:p},sinh:{entries:s}}]});
+ assert.deepEqual([...m.keys()],['iti1#s01','iti2#s01']);
+ assert.equal(m.get('iti2#s01').bjt_anchor,'kn-iti/0-6');
+ assert.throws(()=>buildItiLocatorMap({pages:[{pali:{entries:p},sinh:{entries:s.map((x,i)=>i===0?q('centered',1,'1. 1. 2.'):x)}}]}));
+});

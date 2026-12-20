@@ -14,15 +14,15 @@ const nodes=[
 ];
 const p='පාලි\n2',s='සිංහල\n2';
 const edge=(source_id,target_id,sutta_ref,status='verified')=>({source_id,target_id,sutta_ref,status,evidence_quote_pali:p,evidence_quote_sinhala:s,relation_type:'leads_to'});
-const raw={nodes,anchors:{dhp21:'kn-dhp/1-3','ud1.1#s02':'kn-ud/0-9'},edges:[
- edge('appamada','nibbana','dhp21'),edge('dukkha','nibbana','ud1.1#s02'),edge('appamada','dukkha','bogus','needs_review')
+const raw={nodes,anchors:{dhp21:'kn-dhp/1-3','ud1.1#s02':'kn-ud/0-9','iti1#s01':'kn-iti/0-2'},edges:[
+ edge('appamada','nibbana','dhp21'),edge('dukkha','nibbana','ud1.1#s02'),edge('dukkha','nibbana','iti1#s01'),edge('appamada','dukkha','bogus','needs_review')
 ]};
 test('strict graph loading rejects conflicts and missing anchors',()=>{
  assert.throws(()=>indexGraph({...raw,anchors:{}}),/invalid receipt/);
  assert.throws(()=>indexGraph({...raw,edges:[...raw.edges,{...raw.edges[0],evidence_quote_pali:'different'}]}),/Conflicting/);
 });
 test('MCP stdio initializes, lists and actually calls all four tools',async()=>{
- const folder=await mkdtemp(join(tmpdir(),'tipitaka-mcp-test-'));
+ const folder=process.env.TIPITAKA_TEST_GRAPH?null:await mkdtemp(join(tmpdir(),'tipitaka-mcp-test-'));
  const path=process.env.TIPITAKA_TEST_GRAPH??join(folder,'verified_graph.json');
  if(!process.env.TIPITAKA_TEST_GRAPH) await writeFile(path,JSON.stringify(raw));
  const client=new Client({name:'tipitaka-smoke',version:'1'});
@@ -39,15 +39,19 @@ test('MCP stdio initializes, lists and actually calls all four tools',async()=>{
   assert.ok(receipt.pali&&receipt.sinhala&&receipt.source_pali.startsWith('https://tipitaka.lk/kn-dhp/'));
   const udReceipt=await call('get_verse_receipt',{ref:'ud1.1#s02'});
   assert.ok(udReceipt.pali&&udReceipt.sinhala&&udReceipt.source_pali.startsWith('https://tipitaka.lk/kn-ud/'));
-  const udSutta=await call('get_verse_receipt',{ref:'ud1.1'});
-  assert.ok(udSutta.segments.some(x=>x.ref==='ud1.1#s02'));
+  const udGroup=await call('get_verse_receipt',{ref:'ud1.1'});
+  assert.ok(udGroup.segments.some(x=>x.ref==='ud1.1#s02'));
   const pathResult=await call('find_sutta_path',{from_concept:'appamada',to_concept:'dukkha'});
   assert.ok(pathResult.found&&pathResult.hops.every(x=>x.receipt.pali&&x.receipt.sinhala));
   const comparison=await call('compare_concept_across_texts',{concept_id:'nibbana'});
   assert.ok(comparison.texts.dhp.verified_edges&&comparison.texts.ud.verified_edges);
+  if(comparison.texts.iti){
+   const itiReceipt=await call('get_verse_receipt',{ref:'iti1#s01'});
+   assert.ok(itiReceipt.pali&&itiReceipt.sinhala&&itiReceipt.source_sinhala.startsWith('https://tipitaka.lk/kn-iti/'));
+  }
   if(!process.env.TIPITAKA_TEST_GRAPH){
    assert.equal(receipt.pali,p);assert.equal(pathResult.distance,2);
    assert.equal((await call('get_verse_receipt',{ref:'ud1.1'})).segments[0].ref,'ud1.1#s02');
   }
- }finally{await client.close();await rm(folder,{recursive:true,force:true});}
+ }finally{await client.close();if(folder)await rm(folder,{recursive:true,force:true});}
 });

@@ -2,6 +2,7 @@
 import json
 from collections import Counter
 from ingest_bjt import INDEX, INPUTS, PIN, COLLECTIONS, build_corpus, dump, receipt_index, record_metadata
+from itivuttaka_graph import SEMANTIC_ITI, iti_mention
 from udana_graph import SEMANTIC_UD, contextual_epithet, structure_valid, udana_mention
 from reviewed_lexicon import diagnostics, sides
 from reviewed_semantics import V3, fingerprint, summary
@@ -39,11 +40,15 @@ def verify(index,nodes,candidates):
         elif r=='part_of':
             if not structure_valid(row,s,t,known):
                 reason='chapter_membership_mismatch'
-        elif r=='mentions' and s==ref and t in LEX:
-            accepted=(udana_mention(row,t) if ref.startswith('ud') else
+        elif r=='mentions' and s==ref and (t in LEX or ref.startswith('iti')):
+            accepted=(iti_mention(row,t) if ref.startswith('iti') else
+                      udana_mention(row,t) if ref.startswith('ud') else
                       all(sides(row,t,LEX)) or contextual_epithet(row,t))
             if not accepted:
                 reason='bilingual_mention_not_matched'
+        elif key in SEMANTIC_ITI:
+            if fingerprint(row)!=SEMANTIC_ITI[key][1]:
+                reason='reviewed_bilingual_context_mismatch'
         elif key in SEMANTIC_UD:
             if fingerprint(row)!=SEMANTIC_UD[key][1]:
                 reason='reviewed_bilingual_context_mismatch'
@@ -118,6 +123,23 @@ if __name__=='__main__':
         cst_mapped_sutta_starts=78,native_heading_fallbacks=['ud6.5','ud6.6'],
         unnumbered_summary_rows_excluded=ud['unnumbered_summary_rows_excluded'],
         sinhala_only_placeholders_excluded=ud['sinhala_only_placeholders_excluded'])
+    iti=index['itivuttaka']
+    by_book['iti'].update(suttas=len(iti['suttas']),segments=len(iti['segments']),
+        vaggas=len(iti['chapters']),nipatas=len(iti['nipatas']),
+        first_pair_cst_crosswalks=iti['cst_crosswalk_first_pair'],
+        second_pair_cst_crosswalks=iti['cst_crosswalk_second_pair'],
+        native_heading_fallbacks=iti['native_heading_fallbacks'],
+        pali_only_placeholders_excluded=iti['pali_only_excluded'],
+        summary_rows_excluded=len(iti['summary_rows_excluded']),
+        book_synopsis_excluded=len(iti['book_synopsis_excluded']))
+    concepts={n['id'] for n in nodes if n['type'] in {'Concept','Person','Place','Event'}}
+    memberships={k:set() for k in concepts}
+    for e in ok:
+        for key in ('source_id','target_id'):
+            if e[key] in memberships:
+                memberships[e[key]].add(metadata[e['sutta_ref']]['collection'])
+    report['three_collection_bridge_count']=sum(m==set(COLLECTIONS) for m in memberships.values())
+    report['three_collection_bridge_ids']=sorted(k for k,m in memberships.items() if m==set(COLLECTIONS))
     report['collections']=by_book
     report['total_exact_receipts']=len(approved_metadata)
     all_receipts=receipt_index(index)

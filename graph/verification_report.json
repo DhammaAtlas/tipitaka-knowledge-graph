@@ -3,6 +3,7 @@
   "source_sha256": {
     "kn-dhp.json": "15e297bf4fc14a4cba32cb330acd55caaa2844b1f6520162a9a352cc34ff97b2",
     "kn-ud.json": "1e08bfc811ad49575241c1b65e3b5a3638b7149f0666281c8c427a22d972edd6",
+    "kn-iti.json": "cc9859a0074f2b6c5ec7e8308eb8e24bdaf269091a8c02eb3876bbbd6448a8b6",
     "anchors.tsv": "7bdd0bcb5d5b265f32173a39fb93b1af57a0015637760acc62fc3a40d8ab7048"
   },
   "total_verses_indexed": 423,
@@ -24,18 +25,18 @@
     "dhp332",
     "dhp333"
   ],
-  "total_nodes_extracted": 1296,
-  "total_edges_extracted": 2893,
-  "verified_edges": 1843,
+  "total_nodes_extracted": 2250,
+  "total_edges_extracted": 4295,
+  "verified_edges": 3245,
   "needs_review_edges": 1050,
   "verified_by_relation": {
-    "part_of": 1121,
-    "mentions": 620,
-    "causes": 18,
-    "leads_to": 23,
-    "quells": 9,
-    "contrasts_with": 7,
-    "described_as": 12,
+    "part_of": 2048,
+    "mentions": 1064,
+    "causes": 21,
+    "leads_to": 31,
+    "quells": 12,
+    "contrasts_with": 9,
+    "described_as": 18,
     "approaches": 2,
     "straightens": 1,
     "guards": 2,
@@ -46,7 +47,7 @@
     "restrains": 1,
     "enjoins": 2,
     "quelled_by": 3,
-    "conditions": 13,
+    "conditions": 22,
     "allows": 1
   },
   "review_reasons": {
@@ -54,8 +55,8 @@
     "bilingual_semantic_rule_not_matched": 1
   },
   "total_vaggas": 26,
-  "curated_entity_nodes": 141,
-  "verified_connected_nodes": 1291,
+  "curated_entity_nodes": 157,
+  "verified_connected_nodes": 2245,
   "fallback_anchor_count": 14,
   "fallback_anchor_source": "native BJT chapter heading and verse coordinates, not CST",
   "original_mention_cohort": {
@@ -208,15 +209,15 @@
     ]
   },
   "semantic_summary": {
-    "edges_with_receipts": 102,
-    "distinct_directed_triples": 100,
-    "distinct_supporting_verses": 73,
+    "edges_with_receipts": 133,
+    "distinct_directed_triples": 130,
+    "distinct_supporting_verses": 96,
     "relations": {
-      "causes": 18,
-      "leads_to": 23,
-      "quells": 9,
-      "contrasts_with": 7,
-      "described_as": 12,
+      "causes": 21,
+      "leads_to": 31,
+      "quells": 12,
+      "contrasts_with": 9,
+      "described_as": 18,
       "approaches": 2,
       "straightens": 1,
       "guards": 2,
@@ -227,10 +228,26 @@
       "restrains": 1,
       "enjoins": 2,
       "quelled_by": 3,
-      "conditions": 13,
+      "conditions": 22,
       "allows": 1
     }
   },
+  "three_collection_bridge_count": 13,
+  "three_collection_bridge_ids": [
+    "appamada",
+    "citta",
+    "dukkha",
+    "jara",
+    "kamma",
+    "marana",
+    "metta",
+    "nibbana",
+    "panna",
+    "sati",
+    "sila",
+    "sukha",
+    "tanha"
+  ],
   "collections": {
     "dhp": {
       "verified_edges": 957,
@@ -300,9 +317,77 @@
           6
         ]
       ]
+    },
+    "iti": {
+      "verified_edges": 1402,
+      "needs_review_edges": 0,
+      "receipt_count": 815,
+      "lexical_mentions": 444,
+      "semantic": {
+        "edges_with_receipts": 31,
+        "distinct_directed_triples": 31,
+        "distinct_supporting_verses": 23,
+        "relations": {
+          "leads_to": 8,
+          "conditions": 9,
+          "described_as": 6,
+          "contrasts_with": 2,
+          "causes": 3,
+          "quells": 3
+        }
+      },
+      "suttas": 112,
+      "segments": 815,
+      "vaggas": 11,
+      "nipatas": 4,
+      "first_pair_cst_crosswalks": 75,
+      "second_pair_cst_crosswalks": 28,
+      "native_heading_fallbacks": [
+        "iti1",
+        "iti2",
+        "iti3",
+        "iti4",
+        "iti6",
+        "iti9",
+        "iti30",
+        "iti35",
+        "iti36"
+      ],
+      "pali_only_placeholders_excluded": [
+        [
+          12,
+          14
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          16,
+          15
+        ]
+      ],
+      "summary_rows_excluded": 11,
+      "book_synopsis_excluded": 1
     }
   },
-  "total_exact_receipts": 1041,
+  "total_exact_receipts": 1856,
   "contextual_epithets_verified": [
     {
       "sutta_ref": "dhp21",

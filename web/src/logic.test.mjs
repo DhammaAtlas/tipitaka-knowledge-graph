@@ -52,3 +52,11 @@ test('collection scope keeps shared nodes and rejects out-of-scope traversal',()
   assert.equal(preferredPath(scopeGraph(g,'all'),'a','b').edges.length,2);
   assert.equal(preferredPath(scopeGraph(g,'ud'),'shared','b').edges.length,1);
 });
+test('three-way shared concepts have a distinct colour and survive each scope',()=>{
+ const nodes=['d','u','i','shared'].map(id=>({id,type:'Concept'}));
+ const g=verifiedGraph({nodes,edges:[{...sample('d','shared'),sutta_ref:'dhp1'},{...sample('u','shared'),sutta_ref:'ud1.1#s01'},{...sample('i','shared'),sutta_ref:'iti1#s01'}]});
+ assert.equal(g.memberships.get('shared').size,3);
+ assert.equal(galaxyColor(g.nodes.get('shared'),g),'#c9ff72');
+ assert.equal(scopeGraph(g,'iti').nodes.size,2);
+ assert.equal(preferredPath(scopeGraph(g,'iti'),'d','shared'),null);
+});

@@ -1,18 +1,20 @@
 const key=x=>String(x??'').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
 const isEntity=n=>['Concept','Person'].includes(n?.type);
 const origin='https://tipitaka.lk/';
-const refPattern=/^(?:dhp[1-9]\d*|ud[1-9]\d*\.[1-9]\d*(?:#s[0-9]+)?)$/i;
-export function indexGraph(raw){
+const refPattern=/^(?:dhp[1-9]\d*|(?:ud[1-9]\d*\.[1-9]\d*|iti[1-9]\d*(?:\.[1-9]\d*)?)(?:#s[0-9]+)?)$/i;
+export function indexGraph(raw,{sourceFree=false}={}){
   if(!Array.isArray(raw.nodes)||!Array.isArray(raw.edges)) throw Error('Invalid verified graph.');
-  const nodes=new Map(raw.nodes.map(n=>[n.id,n])), receipts=new Map(), linked=new Map(), groups=new Map();
+  const publicNode=({id,type,name_en,name_pali,name_sinhala})=>({id,type,name_en,name_pali,name_sinhala});
+  const nodes=new Map(raw.nodes.map(n=>[n.id,sourceFree?publicNode(n):n])), receipts=new Map(), linked=new Map(), groups=new Map();
   if(nodes.size!==raw.nodes.length) throw Error('Duplicate graph IDs.');
   for(const e of raw.edges){
     if(e.status!=='verified') continue;
     const ref=e.sutta_ref, metadata=raw.record_metadata?.[ref]??{};
     const anchor=raw.anchors?.[ref]??metadata.bjt_anchor;
-    const inferred=ref?.startsWith('dhp')?'dhp':'ud';
-    if(!refPattern.test(ref)||!nodes.has(e.source_id)||!nodes.has(e.target_id)||!e.evidence_quote_pali?.trim()||!e.evidence_quote_sinhala?.trim()||typeof anchor!=='string'||!(new RegExp('^kn-'+inferred+'/[0-9]+-[0-9]+$')).test(anchor)|| (metadata.collection&&metadata.collection!==inferred)) throw Error('A verified edge has invalid receipt data or anchor.');
-    const receipt={ref,collection:inferred,sutta_id:metadata.sutta_id??ref.split('#')[0],kind:metadata.kind??(inferred==='dhp'?'verse':'segment'),pali:e.evidence_quote_pali,sinhala:e.evidence_quote_sinhala,source_pali:origin+anchor+'/pali',source_sinhala:origin+anchor+'/sinh'};
+    const inferred=ref?.startsWith('dhp')?'dhp':ref?.startsWith('iti')?'iti':'ud';
+    const anchorBook=inferred==='iti'?'(?:iti|it)':inferred;
+    if(!refPattern.test(ref)||!nodes.has(e.source_id)||!nodes.has(e.target_id)||(!sourceFree&&(!e.evidence_quote_pali?.trim()||!e.evidence_quote_sinhala?.trim()))||typeof anchor!=='string'||!(new RegExp('^kn-'+anchorBook+'/[0-9]+-[0-9]+$')).test(anchor)|| (metadata.collection&&metadata.collection!==inferred)) throw Error('A verified edge has invalid receipt data or anchor.');
+    const receipt={ref,collection:inferred,sutta_id:metadata.sutta_id??ref.split('#')[0],kind:metadata.kind??(inferred==='dhp'?'verse':'segment'),...(!sourceFree?{pali:e.evidence_quote_pali,sinhala:e.evidence_quote_sinhala}:{}),source_pali:origin+anchor+'/pali',source_sinhala:origin+anchor+'/sinh'};
     if(receipts.has(ref)&&JSON.stringify(receipts.get(ref))!==JSON.stringify(receipt)) throw Error('Conflicting exact receipts for '+ref);
     receipts.set(ref,receipt);
     for(const id of new Set([e.source_id,e.target_id])){
@@ -39,7 +41,7 @@ export function indexGraph(raw){
     const q=ref.trim().toLowerCase();
     if(receipts.has(q))return receipts.get(q);
     const list=groups.get(q);
-    if(list) return {sutta_id:q,total_segments:list.length,segments:citeList(list).map(({ref,source_pali,source_sinhala})=>({ref,source_pali,source_sinhala})),note:'Call get_verse_receipt with a segment ref for the exact bilingual pair.'};
+    if(list) return {sutta_id:q,total_segments:list.length,segments:citeList(list).map(({ref,source_pali,source_sinhala})=>({ref,source_pali,source_sinhala})),note:sourceFree?'Call get_verse_receipt with a segment ref for its exact citation and source links.':'Call get_verse_receipt with a segment ref for the exact bilingual pair.'};
     throw Error('No verified receipt for '+q);
   }
   function entity(id){const n=nodes.get(id);if(!isEntity(n))throw Error('Unknown concept/person ID. Use search_concepts first.');return n;}
@@ -74,7 +76,7 @@ export function indexGraph(raw){
     }
     return {concept,texts:Object.fromEntries([...buckets].map(([collection,edges])=>{
       const refs=citeList([...new Set(edges.map(e=>receipts.get(e.sutta_ref)))]);
-      const relation_counts={};
+      const relation_counts=Object.create(null);
       for(const e of edges) relation_counts[e.relation_type]=(relation_counts[e.relation_type]??0)+1;
       return [collection,{label:raw.collections?.[collection]?.label??collection,verified_edges:edges.length,distinct_receipts:refs.length,relation_counts,examples:refs.slice(0,5).map(({ref,sutta_id,source_pali,source_sinhala})=>({ref,sutta_id,source_pali,source_sinhala}))}];
     })),note:'No verified match in a text does not establish that the concept is absent.'};
