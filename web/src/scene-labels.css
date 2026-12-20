@@ -9,3 +9,6 @@
 @media(max-width:640px){.camera-tools .all-label-toggle{position:absolute;left:0;bottom:calc(100% + .35rem);min-height:30px;max-width:11rem;background:#161f31e8}}
 .camera-tools .all-label-toggle{position:absolute;bottom:calc(100% + .35rem);left:0;min-height:30px;max-width:12rem;background:#161f31ed}
 .scene-label-hint:not([hidden]){position:absolute;z-index:1;left:var(--gutter);bottom:calc(var(--journey-space) + var(--gutter) + 82px);max-width:min(32rem,calc(100% - 2 * var(--gutter)));padding:.26rem .5rem;border-radius:6px;border:1px solid #8598b43d;background:#111929df;color:#e6dbcc;font-size:.72rem;pointer-events:none}
+/* Screen-placement is collision-checked per frame; do not interpolate through another pill.
+   The site-wide reduced-motion duration accidentally enables default "all" transitions. */
+.scene-label{transition-property:none!important;animation:none!important}
