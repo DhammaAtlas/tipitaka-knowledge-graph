@@ -3,6 +3,14 @@ const copy={
  siteTitle:['ත්‍රිපිටක ධර්ම සිතියම','Tipiṭaka Cosmos'],
  siteKicker:['ඛුද්දක නිකාය · ධර්ම සම්බන්ධතා','Khuddaka Nikāya · Knowledge graph'],
  siteDescription:['ධම්මපදය, උදානය සහ ඉතිවුත්තකය අතර පොදු ධර්ම කරුණු සොයන්න.','Explore the Dhammapada, Udāna and Itivuttaka through shared concepts.'],
+ showAllLabels:['සියලු මූලික නම් පෙන්වන්න','Show all canonical labels'],
+ connectedConcepts:['සම්බන්ධ ධර්ම කරුණු','Connected concepts'],
+ noConnectedConcepts:['මෙම ග්‍රන්ථ තේරීමට සෘජුව සම්බන්ධ ධර්ම කරුණු නොමැත.','No directly connected concepts in this collection selection.'],
+ connectedDirection:['ඊතලය මූලාශ්‍රයේ සටහන් කළ සබඳතාවේ දිශාව දක්වයි.','Arrows show the recorded direction of the relationship.'],
+ connectionOutgoing:['තෝරාගත් කරුණෙන් අනෙක් කරුණට','from the selected concept'],
+ connectionIncoming:['අනෙක් කරුණෙන් තෝරාගත් කරුණට','toward the selected concept'],
+ connectedMore:['තවත් පාඨ {count}','{count} more passages'],
+ labelCrowding:['සමහර නම් එකිනෙක වැසෙන නිසා සඟවා ඇත. විශාල කරන්න හෝ විස්තර පුවරුව බලන්න.','Some labels do not fit. Zoom in or see all verified connections in the inspector.'],
  modeCanonical:['මූලික ධර්ම කරුණු','Canonical concepts'],
  modeContextual:['සන්දර්භගත යෙදුම්','Contextual phrases'],
  modeFull:['සම්පූර්ණ සිතියම','Full Cosmos'],
@@ -20,7 +28,7 @@ const copy={
  allCollections:['සියලු ග්‍රන්ථ','All collections'],
  labels:['නාම පෙන්වන භාෂාව','Label language'],
  languageSinhala:['සිංහල','Sinhala'], languagePali:['පාළි','Pāli'], languageEnglish:['ඉංග්‍රීසි','English'],
- paliLabelsNote:['නාම පාළියෙන් පෙන්වයි. පාලක සහ උපදෙස් සිංහලෙන් පවතී.','Node labels use Pāli. Controls and guidance remain in Sinhala.'],
+ paliLabelsNote:['නාම හා සබඳතා පාළියෙන් පෙන්වයි. පාලක සහ උපදෙස් සිංහලෙන් පවතී.','Node and relation labels use Pāli. Controls and guidance remain in Sinhala.'],
  share:['බෙදාගන්න','Share'], shareView:['මේ දර්ශනය බෙදාගන්න','Share this view'],
  copy:['පිටපත් කරන්න','Copy'], copied:['පිටපත් කළා','Copied'], copyFailed:['පිටපත් කළ නොහැක. සබැඳිය අතින් පිටපත් කරන්න.','Could not copy. Copy the link manually.'],
  linkCopied:['දර්ශනයේ සබැඳිය පිටපත් කළා.','View link copied.'], copyLink:['සබැඳිය පිටපත් කරන්න','Copy link'],
@@ -120,7 +128,7 @@ const relations={
  guards:['රකී','guards'], part_of:['කොටසකි','is part of'], mentions:['සඳහන් කරයි','mentions'],
  likened_to:['උපමා කරයි','is likened to'], quelled_by:['මඟින් දුරු වේ','is quelled by'],
  approaches:['ළඟා වෙයි','approaches'], releases_from:['නිදහස් කරයි','releases from'],
- enjoins:['අනුශාසනා කරයි','enjoins'], straightens:['ඍජු කරයි','straightens'],
+ enjoins:['අනුශාසනා කරයි','enjoins'], straightens:['සෘජු කරයි','straightens'],
  hinders:['බාධා කරයි','hinders'], counters:['මැඩලයි','counters'],
  restrains:['සංවර කරයි','restrains'], allows:['ඉඩ සලසයි','allows'],
 };
@@ -135,7 +143,19 @@ export function t(lang,key,vars={}){
  const value=(countCopy&&Object.hasOwn(vars,'count')?at(countCopy,lang):at(Object.hasOwn(copy,key)?copy[key]:null,lang))??key;
  return value.replace(/\{(\w+)\}/g,(token,name)=>Object.hasOwn(vars,name)?String(vars[name]):token);
 }
-export const relationLabel=(relation,lang)=>at(Object.hasOwn(relations,relation)?relations[relation]:null,lang)??String(relation??'');
+// Concise Pāli interface glosses (Sinhala script), not verbatim source quotes.
+const paliRelations={
+ causes:'හෙතු හොති', leads_to:'සංවත්තති', conditions:'පච්චයො හොති',
+ quells:'වූපසමෙති', contrasts_with:'පටිවිරුද්ධො', described_as:'වුච්චති',
+ guards:'රක්ඛති', part_of:'අඞ්ගං', mentions:'වදති', likened_to:'උපමා දීයති',
+ quelled_by:'වූපසම්මති', approaches:'උපසඞ්කමති', releases_from:'විමොචෙති',
+ enjoins:'අනුසාසති', straightens:'උජුං කරොති', hinders:'නිවාරෙති',
+ counters:'පටිබාහති', restrains:'සංවරති', allows:'අනුජානාති',
+};
+export function relationLabel(relation,lang){
+ const pali=lang==='pali'||lang==='pi';
+ return (pali&&Object.hasOwn(paliRelations,relation)?paliRelations[relation]:at(Object.hasOwn(relations,relation)?relations[relation]:null,lang))??String(relation??'');
+}
 export const collectionLabel=(book,lang)=>at(Object.hasOwn(collections,book)?collections[book]:null,lang)??String(book??'');
 
 const tours={

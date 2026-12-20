@@ -10,6 +10,8 @@ import './style.css';
 import Cosmos,{sacredColor} from './sacred-scene.jsx';
 import {t,relationLabel,collectionLabel,localizedJourney} from './i18n.mjs';
 import {ReceiptBody,EditorialNote,ReadingTimeline} from './reading.jsx';
+import ConnectedConcepts from './connections.jsx';
+import {expandCanonicalFocus} from './connection-model.mjs';
 
 const HOSTED=import.meta.env.VITE_HOSTED_RECEIPTS==='1';
 
@@ -21,6 +23,7 @@ function App() {
  const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,retry]=useState(0),[language,lang]=useState(LANG[initial.language]??'sinhala'),[query,search]=useState(''),[selected,select]=useState(initial.node?{kind:'node',id:initial.node}:null),[receipt,receiptId]=useState(''),[receiptOverride,setReceiptOverride]=useState(null),[a,setA]=useState(initial.from),[b,setB]=useState(initial.to),[computed,setComputed]=useState(null);
  const [journeyId,chooseJourney]=useState(initial.journey??''),[shareStatus,setShareStatus]=useState('');
  const [journeyStep,setJourneyStep]=useState(-1);
+ const [showAllLabels,setShowAllLabels]=useState(false);
  const [inspecting,setInspecting]=useState(Boolean(initial.node||initial.journey||initial.from&&initial.to));
  const [fontSize,setFontSize]=useState(()=>{try{const state=localStorage.getItem('tipitaka-reading-size');return ['small','normal','large'].includes(state)?state:'normal';}catch{return 'normal';}});
  const inspectorButton=useRef(null),inspectorScroll=useRef(null),closeButton=useRef(null),pathFocus=useRef(null);
@@ -39,6 +42,7 @@ function App() {
  const searchInput=useRef(null), drawer=useRef(null), initialApplied=useRef(false), shareInput=useRef(null);
  const clearSelection=()=>{select(null);receiptId('');setReceiptOverride(null);setJourneyStep(-1);};
  const pick=(kind,id)=>{
+   chooseJourney('');setJourneyStep(-1);
    if(kind==='node'){
      setComputed(null);setA('');setB('');
      if(data&&!visible?.nodes.has(id))setMode(isContextual(data.nodes.get(id))&&viewGraph(scoped,'concept',true).nodes.has(id)?'contextual':'full');
@@ -53,7 +57,7 @@ function App() {
      if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();setInspecting(true);requestAnimationFrame(()=>searchInput.current?.focus());}
      if(e.key==='Escape'){
        if(e.target===searchInput.current&&searchInput.current.value){search('');return;}
-       closeInspector();clearSelection();setComputed(null);setA('');setB('');
+       closeInspector();clearSelection();chooseJourney('');setComputed(null);setA('');setB('');
      }
    };
    window.addEventListener('keydown',listener);
@@ -78,7 +82,7 @@ function App() {
   return()=>{active=false;c.abort();};
  },[attempt]);
  const scoped=useMemo(()=>data?scopeGraph(data,collection):null,[data,collection]);
- const visible=useMemo(()=>scoped?constellation(scoped,mode):null,[scoped,mode]);
+ const baseVisible=useMemo(()=>scoped?constellation(scoped,mode):null,[scoped,mode]);
  const nodes=useMemo(()=>scoped?[...scoped.nodes.values()]:[],[scoped]);
  const options=useMemo(()=>nodes.filter(n=>n.type==='Concept').sort((a,b)=>label(a,language).localeCompare(label(b,language))),[nodes,language]);
  const matches=useMemo(()=>{
@@ -93,7 +97,23 @@ function App() {
  const citations=node?[...new Map((scoped.links.get(node.id)||[]).map(e=>[e.sutta_ref,e])).values()].sort((a,b)=>a.sutta_ref.localeCompare(b.sutta_ref,'en',{numeric:true})):edge?[edge]:[];
  const shown=receiptOverride??citations.find(e=>e.sutta_ref===receipt)??citations[0]??(computed?.path?.edges?.length?scoped?.edges.find(e=>e.id===computed.path.edges[0]):null);
  const journey=useMemo(()=>data&&journeyId?resolveJourney(data,journeyId):null,[data,journeyId]);
+ const journeyEdgeIds=useMemo(()=>journey?.steps.filter(s=>s.available&&s.edge).map(s=>s.edge.id)??[],[journey]);
+ const followConnection=(neighborId,relationship)=>{
+   if(relationship?.status!=='verified'||!scoped?.nodes.has(neighborId))return;
+   pick('node',neighborId);
+   receiptId(relationship.sutta_ref);setReceiptOverride(relationship);
+ };
  const path=computed?.path;
+ const visible=useMemo(()=>{
+   if(mode!=='canonical'||!baseVisible||!scoped)return baseVisible;
+   const focusIds=path?.nodes?[...path.nodes]:[];
+   if(selected?.kind==='node')focusIds.push(selected.id);
+   if(selected?.kind==='edge'&&edge)focusIds.push(edge.source_id,edge.target_id);
+   if(journeyId)for(const step of journey?.steps??[]){
+     if(step.available&&step.edge)focusIds.push(step.edge.source_id,step.edge.target_id);
+   }
+   return expandCanonicalFocus(baseVisible,scoped,{showAll:showAllLabels,focusIds});
+ },[mode,baseVisible,scoped,selected,edge,path,journeyId,journey,showAllLabels]);
  const selectMode=next=>{
    if(path&&(next!=='full'&&!path.semanticOnly || next==='canonical'&&path.nodes.some(id=>isContextual(scoped.nodes.get(id))))){setComputed(null);setA('');setB('');}
    setMode(next);
@@ -105,7 +125,7 @@ function App() {
    }
    setComputed({path:result});
  };
- const showPath=()=>{activateRoute(preferredPath(scoped,a,b));openInspector();requestAnimationFrame(()=>pathFocus.current?.scrollIntoView({behavior:reduceMotion()?'instant':'smooth',block:'nearest'}));};
+ const showPath=()=>{chooseJourney('');setJourneyStep(-1);activateRoute(preferredPath(scoped,a,b));openInspector();requestAnimationFrame(()=>pathFocus.current?.scrollIntoView({behavior:reduceMotion()?'instant':'smooth',block:'nearest'}));};
  useEffect(()=>{
    if(!scoped||initialApplied.current)return;
    initialApplied.current=true;
@@ -150,12 +170,12 @@ function App() {
  })??[];
  const journeySteps=journey?.steps.map((step,index)=>({...step,id:index,title:displayJourney?.steps?.[index]?.title??step.title,anchor:step.receipt?.anchor,edge:step.edge,reverse:false}))??[];
  const readingSizeControls=()=>[['small','A−','sizeSmall'],['normal','A','sizeNormal'],['large','A+','sizeLarge']].map(([id,value,title])=><button type="button" key={id} onClick={()=>setFontSize(id)} aria-pressed={fontSize===id} aria-label={l(title)} title={l(title)}>{value}</button>);
- const legend=[['#E5B567','threeTexts'],['#5EEAD4','canonical'],['#F59E0B','nodeVagga'],...(mode!=='canonical'&&phraseCount?[['#AD9BBF','contextual']]:[])];
+ const legend=[['#E5B567','threeTexts'],['#5EEAD4','canonical'],['#F59E0B','nodeVagga'],...((mode!=='canonical'&&phraseCount)||[...(visible?.nodes.values()??[])].some(isContextual)?[['#AD9BBF','contextual']]:[])];
  return <div className="sacred" data-label-language={language} data-view-mode={mode} data-inspecting={inspecting}>
   <main className="cosmos-floor" aria-label={l('graphRegion')}>
    {error?<div className="scene-state glass" role="alert"><h2>{l('loadError')}</h2><button type="button" onClick={()=>retry(n=>n+1)}>{l('retry')}</button></div>:
     !data?<div className="scene-state glass" role="status">{l('loading')}</div>:
-    visible.nodes.size?<Cosmos data={visible} pick={pick} path={path} selected={selected} language={language} mode={mode} onInspect={()=>openInspector(true)}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
+    visible.nodes.size?<Cosmos data={visible} pick={pick} path={path} selected={selected} language={language} mode={mode} inspecting={inspecting} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>openInspector(true)}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
   </main>
   <header className="masthead glass">
    <div className="site-id"><span className="eyebrow">{l('siteKicker')}</span><h1>{l('siteTitle')}</h1></div>
@@ -209,6 +229,7 @@ function App() {
      <ReadingTimeline title={displayJourney.title} description={displayJourney.description} steps={journeySteps} activeIndex={journeyStep} onStep={index=>openJourneyStep(journey.steps[index],index,false)} language={language}/>
      <div className="journey-actions">{journey.steps.some((step,i)=>i>journeyStep&&step.available)&&<button type="button" onClick={()=>{const next=journey.steps.findIndex((step,i)=>i>journeyStep&&step.available);openJourneyStep(journey.steps[next],next,false);}}>{l('nextStep')}</button>}<button type="button" onClick={()=>{chooseJourney('');clearSelection();}}>{l('closeJourney')}</button></div>
     </section>}
+    {node&&<ConnectedConcepts graph={scoped} focus={node.id} language={language} openConnection={followConnection}/>}
     {node&&(data.memberships.get(node.id)?.size??0)>=2&&<section className="comparison-panel"><CrossTextComparison key={node.id} focus={node} data={data} language={language} onSelectReceipt={(ref,e)=>{receiptId(ref);setReceiptOverride(e&&e.sutta_ref===ref?e:null);showReceipt();}}/></section>}
 
     <section ref={pathFocus}>
