@@ -1,0 +1,78 @@
+"""Validated collection manifests: source pins, selectors and explicit code adapters."""
+from dataclasses import dataclass
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DIRECTORY = ROOT / 'packs'
+ENTITY_TYPES = {'Concept', 'Person', 'Place', 'Event'}
+ADAPTERS = {'dhp': ('verses','verse'), 'ud': ('segments','segment'), 'iti': ('segments','segment')}
+
+def read_manifest(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+def read_source(obj, expected_path):
+    if (set(obj) != {'path','sha256'} or obj['path'] != expected_path
+        or not re.fullmatch('[a-f0-9]{64}',obj['sha256'])):
+        raise ValueError(f'Invalid pin for {expected_path}')
+    return obj['path'],obj['sha256']
+
+@dataclass(frozen=True)
+class Pack:
+    id: str
+    order: int
+    label: str
+    filename: str
+    source: tuple
+    index_key: str | None
+    record_key: str
+    record_kind: str
+    adapter: str
+
+    def section(self,index):
+        return index if self.index_key is None else index[self.index_key]
+
+    def rows(self,index):
+        return self.section(index)[self.record_key]
+
+def load_packs(directory=DIRECTORY):
+    packs=[]
+    for path in sorted(directory.glob('*.json')):
+        if path.name in {'source.json','editorial_conditions.json'}:
+            continue
+        item=read_manifest(path)
+        if (item.get('id') != path.stem or item.get('filename') != f'kn-{path.stem}'
+            or not re.fullmatch('[a-z][a-z0-9-]*',path.stem) or not item.get('label')
+            or not isinstance(item.get('order'),int) or item.get('order') < 0
+            or ADAPTERS.get(item.get('adapter')) != (item.get('record_key'),item.get('record_kind'))
+            or (item.get('index_key') is None) != (item.get('record_kind') == 'verse')):
+            raise ValueError(f'Invalid collection manifest: {path.name}')
+        item['source']=read_source(item['source'],f'public/static/text/{item["filename"]}.json')
+        packs.append(Pack(**item))
+    if (len(packs) == 0 or len({p.order for p in packs}) != len(packs)
+        or len({p.index_key for p in packs}) != len(packs) or sum(p.index_key is None for p in packs) != 1):
+        raise ValueError('Duplicate or missing pack order/index root')
+    return tuple(sorted(packs,key=lambda p:p.order))
+
+PACKS=load_packs()
+SOURCE=read_manifest(DIRECTORY/'source.json')
+PIN=SOURCE['pin']
+if not re.fullmatch('[a-f0-9]{40}',PIN):
+    raise ValueError('Invalid upstream source pin')
+INPUTS={f'{p.filename}.json':p.source for p in PACKS}
+INPUTS['anchors.tsv']=read_source(SOURCE['anchors'],'dev/cst-map/anchors.tsv')
+COLLECTIONS={p.id:dict(label=p.label,filename=p.filename) for p in PACKS}
+
+def conditions_config():
+    seen={}
+    for obj in read_manifest(DIRECTORY/'editorial_conditions.json'):
+        ref=tuple(obj[k] for k in ('ref','source_id','target_id','relation_type'))
+        values=obj['conditions']
+        if (ref in seen or not isinstance(values,list) or not values
+            or any(not isinstance(x,str) or not x.strip() for x in values)):
+            raise ValueError(f'Invalid editorial condition: {ref}')
+        seen[ref]=values
+    return seen
+
+EDITORIAL_CONDITIONS=conditions_config()

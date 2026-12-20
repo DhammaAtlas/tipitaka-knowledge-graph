@@ -1,20 +1,33 @@
-const key=x=>String(x??'').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
+import {key,searchIndex} from './search.mjs';
 const isEntity=n=>['Concept','Person'].includes(n?.type);
 const origin='https://tipitaka.lk/';
-const refPattern=/^(?:dhp[1-9]\d*|(?:ud[1-9]\d*\.[1-9]\d*|iti[1-9]\d*(?:\.[1-9]\d*)?)(?:#s[0-9]+)?)$/i;
+const refPattern=/^[a-z][a-z-]*[1-9][0-9]*(?:\.[1-9][0-9]*)*(?:#s[0-9]+)?$/;
+const anchorPattern=/^([a-z][a-z0-9-]*)\/[0-9]+-[0-9]+$/;
+const legacyCollections={dhp:'kn-dhp',ud:'kn-ud',iti:'kn-iti'};
+function lookupCollection(raw,ref,metadata){
+  const candidates=Object.keys(raw.collections??legacyCollections)
+    .filter(id=>/^[a-z][a-z-]*$/.test(id)&&ref.startsWith(id)&&/[1-9]/.test(ref[id.length]??''))
+    .sort((a,b)=>b.length-a.length);
+  const collection=candidates[0];
+  if (!collection || (metadata.collection&&metadata.collection!==collection)) return null;
+  const filename=raw.collections?.[collection]?.filename??legacyCollections[collection];
+  if(!filename||!/^[a-z][a-z0-9-]*$/.test(filename))return null;
+  const allowed=new Set([filename,...(collection==='iti'?['kn-it']:[])]);
+  return {collection,allowed};
+}
 export function indexGraph(raw,{sourceFree=false}={}){
   if(!Array.isArray(raw.nodes)||!Array.isArray(raw.edges)) throw Error('Invalid verified graph.');
-  const publicNode=({id,type,name_en,name_pali,name_sinhala})=>({id,type,name_en,name_pali,name_sinhala});
+  const publicNode=({id,type,name_en,name_pali,name_sinhala,node_tier})=>({id,type,name_en,name_pali,name_sinhala,node_tier});
   const nodes=new Map(raw.nodes.map(n=>[n.id,sourceFree?publicNode(n):n])), receipts=new Map(), linked=new Map(), groups=new Map();
   if(nodes.size!==raw.nodes.length) throw Error('Duplicate graph IDs.');
   for(const e of raw.edges){
     if(e.status!=='verified') continue;
     const ref=e.sutta_ref, metadata=raw.record_metadata?.[ref]??{};
     const anchor=raw.anchors?.[ref]??metadata.bjt_anchor;
-    const inferred=ref?.startsWith('dhp')?'dhp':ref?.startsWith('iti')?'iti':'ud';
-    const anchorBook=inferred==='iti'?'(?:iti|it)':inferred;
-    if(!refPattern.test(ref)||!nodes.has(e.source_id)||!nodes.has(e.target_id)||(!sourceFree&&(!e.evidence_quote_pali?.trim()||!e.evidence_quote_sinhala?.trim()))||typeof anchor!=='string'||!(new RegExp('^kn-'+anchorBook+'/[0-9]+-[0-9]+$')).test(anchor)|| (metadata.collection&&metadata.collection!==inferred)) throw Error('A verified edge has invalid receipt data or anchor.');
-    const receipt={ref,collection:inferred,sutta_id:metadata.sutta_id??ref.split('#')[0],kind:metadata.kind??(inferred==='dhp'?'verse':'segment'),...(!sourceFree?{pali:e.evidence_quote_pali,sinhala:e.evidence_quote_sinhala}:{}),source_pali:origin+anchor+'/pali',source_sinhala:origin+anchor+'/sinh'};
+    const pack=typeof ref==='string'&&refPattern.test(ref)&&lookupCollection(raw,ref,metadata);
+    const book=typeof anchor==='string'&&anchor.match(anchorPattern)?.[1];
+    if(!pack||!pack.allowed.has(book)||!nodes.has(e.source_id)||!nodes.has(e.target_id)||(!sourceFree&&(!e.evidence_quote_pali?.trim()||!e.evidence_quote_sinhala?.trim()))) throw Error('A verified edge has invalid receipt data or anchor.');
+    const receipt={ref,collection:pack.collection,sutta_id:metadata.sutta_id??ref.split('#')[0],kind:metadata.kind??(ref.includes('#s')?'segment':'verse'),...(!sourceFree?{pali:e.evidence_quote_pali,sinhala:e.evidence_quote_sinhala}:{}),source_pali:origin+anchor+'/pali',source_sinhala:origin+anchor+'/sinh'};
     if(receipts.has(ref)&&JSON.stringify(receipts.get(ref))!==JSON.stringify(receipt)) throw Error('Conflicting exact receipts for '+ref);
     receipts.set(ref,receipt);
     for(const id of new Set([e.source_id,e.target_id])){
@@ -27,59 +40,97 @@ export function indexGraph(raw,{sourceFree=false}={}){
     groups.get(receipt.sutta_id).push(receipt);
   }
   const order=(a,b)=>a.ref.localeCompare(b.ref,'en',{numeric:true});
-  const responseCap=20;
+  const collectionIds=[...new Set([...Object.keys(raw.collections??{}), ...Array.from(receipts.values(),r=>r.collection)])].sort();
+  const common={dhammapada:'dhp',udana:'ud',itivuttaka:'iti'};
+  const scope=value=>{
+    if(!value||['all','*'].includes(key(value)))return null;
+    const q=key(value);
+    return collectionIds.find(id=>id===q||key(raw.collections?.[id]?.label)===q||common[q]===id)??q;
+  };
+  function coverage(selected){
+    return {indexed_collections:collectionIds,...(selected?{collection:selected}:{}),
+      coverage_note:'Only verified links and receipt IDs in the indexed collections are searchable. No match does not establish absence from the Tipiṭaka.'};
+  }
+  const settings=({limit=10,collection}={})=>({limit,selected:scope(collection)});
+  const inScope=(e,selected)=>!selected||receipts.get(e.sutta_ref).collection===selected;
+  const entitySearch=searchIndex([...nodes.values()].filter(n=>isEntity(n)&&linked.has(n.id)));
+  const hasScope=(id,selected)=>(linked.get(id)??[]).some(e=>inScope(e,selected));
   const citeList=(refs)=>[...refs].sort(order);
-  function search(query){
-    const q=key(query);
-    if(!q) throw Error('Enter a non-empty query.');
-    return [...nodes.values()].filter(isEntity).map(n=>{
-      const candidates=[n.id,n.name_en,n.name_pali,n.name_sinhala,...(Array.isArray(n.aliases)?n.aliases:[])].map(key);
-      return {node:n,rank:candidates.includes(q)?0:candidates.some(x=>x.startsWith(q))?1:candidates.some(x=>x.includes(q))?2:3};
-    }).filter(n=>n.rank<3).sort((a,b)=>a.rank-b.rank||a.node.id.localeCompare(b.node.id)).slice(0,responseCap).map(({node})=>node);
+  function search(query,options){
+    const {limit,selected}=settings(options);
+    const results=entitySearch(query).filter(n=>hasScope(n.id,selected)).slice(0,limit);
+    return results.length?results:{results,reason:'no_match',...coverage(selected)};
   }
-  function receipt(ref){
-    const q=ref.trim().toLowerCase();
-    if(receipts.has(q))return receipts.get(q);
+  function receipt(ref,options){
+    const {limit,selected}=settings(options);
+    const q=key(ref);
+    const exact=receipts.get(q);
+    if(exact&&(!selected||exact.collection===selected))return exact;
     const list=groups.get(q);
-    if(list) return {sutta_id:q,total_segments:list.length,segments:citeList(list).map(({ref,source_pali,source_sinhala})=>({ref,source_pali,source_sinhala})),note:sourceFree?'Call get_verse_receipt with a segment ref for its exact citation and source links.':'Call get_verse_receipt with a segment ref for the exact bilingual pair.'};
-    throw Error('No verified receipt for '+q);
+    const scoped=list?.filter(r=>!selected||r.collection===selected);
+    if(scoped?.length)return {sutta_id:q,total_segments:scoped.length,truncated:scoped.length>limit,segments:citeList(scoped).slice(0,limit).map(({ref,source_pali,source_sinhala})=>({ref,source_pali,source_sinhala})),note:sourceFree?'Call get_verse_receipt with a segment ref for its exact citation and source links.':'Call get_verse_receipt with a segment ref for the exact bilingual pair.'};
+    return {ref:q,found:false,reason:exact||list?'outside_collection':'not_indexed',...coverage(selected)};
   }
-  function entity(id){const n=nodes.get(id);if(!isEntity(n))throw Error('Unknown concept/person ID. Use search_concepts first.');return n;}
-  function path(from,to){
-    entity(from);entity(to);
+  const idAliases=new Map();
+  for(const id of nodes.keys()){
+    const normalized=key(id);
+    idAliases.set(normalized,idAliases.has(normalized)?null:id);
+  }
+  const resolveId=input=>nodes.has(input)?input:idAliases.get(key(input));
+  const entity=id=>{const n=nodes.get(id);return isEntity(n)?n:null;};
+  const isSemantic=e=>Boolean(entity(e.source_id)&&entity(e.target_id)&&!['part_of','mentions'].includes(e.relation_type));
+  function path(from,to,options={}){
+    const {limit,selected}=settings(options);
+    const directed=Boolean(options.directed);
+    from=resolveId(from);to=resolveId(to);
+    const noPath=reason=>({found:false,hops:[],reason,directed,...coverage(selected)});
+    if(!entity(from)||!entity(to))return noPath('unknown_concept');
+    if(!hasScope(from,selected)||!hasScope(to,selected))return noPath('outside_collection');
     const previous=new Map([[from,null]]), queue=[from];
     for(let i=0;i<queue.length;i++){
       const id=queue[i];
       if(id===to){
-        const hops=[];
+        const reversed=[];
+        let distance=0;
         for(let cur=id;previous.get(cur);){
           const [before,e]=previous.get(cur);
-          hops.push({from:before,to:cur,source_id:e.source_id,target_id:e.target_id,relation_type:e.relation_type,receipt:receipts.get(e.sutta_ref)});
-          cur=before;
+          reversed.push({from:before,to:cur,source_id:e.source_id,target_id:e.target_id,relation_type:e.relation_type,
+            direction:e.source_id===before?'forward':'reverse',receipt:receipts.get(e.sutta_ref),
+            ...(e.editorial_scope?{editorial_scope:e.editorial_scope}:{}),
+            ...(Array.isArray(e.editorial_conditions)&&e.editorial_conditions.length?{editorial_conditions:e.editorial_conditions}:{}),
+          });
+          if(reversed.length>limit)reversed.shift();
+          cur=before;distance++;
         }
-        return {found:true,distance:hops.length,hops:hops.reverse(),note:'Shortest by link count. Traversing backwards does not reverse the asserted relation.'};
+        return {found:true,distance,hops:reversed.reverse(),directed,truncated:distance>limit,
+         note:directed?'Follows asserted directions of semantic edges only. A path is not a logical proof.':'Shortest by link count. A reverse traversal does not reverse the asserted relation.'};
       }
       for(const e of linked.get(id)??[]){
+        if(!inScope(e,selected)||(directed&&(e.source_id!==id||!isSemantic(e))))continue;
         const next=e.source_id===id?e.target_id:e.source_id;
         if(!previous.has(next)){previous.set(next,[id,e]);queue.push(next);}
       }
     }
-    return {found:false,hops:[]};
+    return noPath('no_path');
   }
-  function compare(id){
+  function compare(id,options){
+    const {limit,selected}=settings(options);
+    const q=key(id);
+    id=resolveId(id);
     const concept=entity(id);
-    const buckets=new Map(Object.keys(raw.collections??{dhp:{},ud:{}}).map(k=>[k,[]]));
+    if(!concept)return {concept_id:q,texts:{},reason:'unknown_concept',...coverage(selected)};
+    const buckets=new Map(collectionIds.filter(k=>!selected||k===selected).map(k=>[k,[]]));
     for(const e of linked.get(id)??[]){
       const r=receipts.get(e.sutta_ref);
-      if(!buckets.has(r.collection)) buckets.set(r.collection,[]);
-      buckets.get(r.collection).push(e);
+      if(buckets.has(r.collection)) buckets.get(r.collection).push(e);
     }
+    const empty=![...buckets.values()].some(edges=>edges.length);
     return {concept,texts:Object.fromEntries([...buckets].map(([collection,edges])=>{
       const refs=citeList([...new Set(edges.map(e=>receipts.get(e.sutta_ref)))]);
       const relation_counts=Object.create(null);
-      for(const e of edges) relation_counts[e.relation_type]=(relation_counts[e.relation_type]??0)+1;
-      return [collection,{label:raw.collections?.[collection]?.label??collection,verified_edges:edges.length,distinct_receipts:refs.length,relation_counts,examples:refs.slice(0,5).map(({ref,sutta_id,source_pali,source_sinhala})=>({ref,sutta_id,source_pali,source_sinhala}))}];
-    })),note:'No verified match in a text does not establish that the concept is absent.'};
+      for(const e of edges)relation_counts[e.relation_type]=(relation_counts[e.relation_type]??0)+1;
+      return [collection,{label:raw.collections?.[collection]?.label??collection,verified_edges:edges.length,distinct_receipts:refs.length,relation_counts,examples:refs.slice(0,limit).map(({ref,sutta_id,source_pali,source_sinhala})=>({ref,sutta_id,source_pali,source_sinhala}))}];
+    })),...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'};
   }
   return {search,receipt,path,compare};
 }

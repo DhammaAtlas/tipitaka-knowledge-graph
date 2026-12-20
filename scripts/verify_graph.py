@@ -2,36 +2,113 @@
 import json
 from collections import Counter
 from ingest_bjt import INDEX, INPUTS, PIN, COLLECTIONS, build_corpus, dump, receipt_index, record_metadata
-from itivuttaka_graph import SEMANTIC_ITI, iti_mention
-from udana_graph import SEMANTIC_UD, contextual_epithet, structure_valid, udana_mention
+from udana_graph import contextual_epithet
+from packs import PACKS, ENTITY_TYPES, EDITORIAL_CONDITIONS
 from reviewed_lexicon import diagnostics, sides
-from reviewed_semantics import V3, fingerprint, summary
+from reviewed_semantics import fingerprint, summary
 from report_context import build_context
-from extract_graph import GRAPH, BASELINE_LEX, LEX, SEMANTIC, TYPE_SET, extract
+from extract_graph import GRAPH, BASELINE_LEX, LEX, SEMANTIC, TYPE_SET, extract_nodes, mention_sides, TERMS, FINGERPRINT_RULES
 
 NODE_KEYS={'id','type','name_pali','name_sinhala','name_en','description'}
 EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_pali','evidence_quote_sinhala','status'}
+EXPLICIT_SCOPES={
+ ('dhp21','appamada','pamada','contrasts_with'):'Heedfulness and heedlessness are contrasted through their outcomes.',
+ ('dhp35','mind_tamed','sukha','leads_to'):'The verse associates a tamed mind with happiness.',
+ ('dhp282','training','panna','leads_to'):'Meditative application is associated with the arising of wisdom.',
+ ('dhp338','tanha','dukkha','causes'):'Suffering recurs as long as the underlying tendency to craving is not removed.',
+ ('dhp354','tanha_ending','dukkha','quells'):'The verse associates the ending of craving with overcoming suffering.',
+ ('dhp277','sankhara','anicca','described_as'):'The verse describes formations as impermanent.',
+ ('dhp278','sankhara','dukkha','described_as'):'The verse describes formations as suffering.',
+ ('dhp5','avera','vera','quells'):'Non-hostility, rather than hostility, ends hostility.',
+ ('dhp279','dhamma','anatta','described_as'):'The Pāli and BJT Sinhala render the scope differently; verify the bilingual gate before using this reading.',
+}
+
+def structural_match(row,s,t,nodes,record_kind):
+    st,tt=nodes[s]['type'],nodes[t]['type']
+    if record_kind=='verse':
+        return st=='Verse' and tt=='Vagga' and s==row['id'] and t==row['chapter_id']
+    if st=='Segment':
+        return s==row['id'] and t==row['sutta_id'] and tt=='Sutta'
+    return st=='Sutta' and tt=='Vagga' and s==row['sutta_id'] and row['id']==f'{s}#s01' and t==row['chapter_id']
+
+def semantic_metadata(adapter,key):
+    rule=FINGERPRINT_RULES[adapter].get(key)
+    result=dict(editorial_scope=rule[0] if rule else EXPLICIT_SCOPES[key],
+                evidence_gate='reviewed_bilingual_fingerprint' if rule else 'explicit_bilingual_rule')
+    if key in EDITORIAL_CONDITIONS:
+        result['editorial_conditions']=EDITORIAL_CONDITIONS[key]
+    return result
+
+def mention_telemetry(index,accepted,quarantined):
+    """Common one- or two-sided candidate accounting; legacy Dhp extras stay separate."""
+    meta=record_metadata(index)
+    indexed=receipt_index(index)
+    report={}
+    for pack in PACKS:
+        counter=Counter()
+        for result,edges in (('verified',accepted),('quarantined',quarantined)):
+            for e in edges:
+                ref=e['sutta_ref']
+                if (e['relation_type']!='mentions' or ref not in meta or meta[ref]['collection']!=pack.id):
+                    continue
+                left,right=mention_sides(pack.adapter,indexed[ref],e['target_id'])
+                stage='bilingual' if left and right else 'pali_only' if left else 'sinhala_only' if right else 'legacy_only'
+                counter[stage,result]+=1
+        common=('bilingual','pali_only','sinhala_only')
+        by_stage={stage:{out:counter[stage,out] for out in ('verified','quarantined')}
+                  for stage in (*common,'legacy_only')}
+        checked=len(pack.rows(index))
+        approved=sum(counter[stage,'verified'] for stage in common)
+        held=sum(counter[stage,'quarantined'] for stage in common)
+        report[pack.id]=dict(eligible_records=checked,enabled_lexical_targets=len(TERMS[pack.adapter]),
+            eligible_record_target_pairs=checked*len(TERMS[pack.adapter]),
+            common_candidates=approved+held,common_verified=approved,common_quarantined=held,by_stage=by_stage)
+    return report
+
+def common_probe_telemetry(index):
+    """One identical normalized matcher and target inventory; diagnostic only."""
+    target_ids=sorted(set.intersection(*(set(TERMS[p.adapter]) for p in PACKS)))
+    output={}
+    for pack in PACKS:
+        rows=pack.rows(index)
+        counts=dict.fromkeys(('bilingual','pali_only','sinhala_only','neither'),0)
+        for row in rows:
+            for key in target_ids:
+                a,b=sides(row,key,LEX)
+                stage='bilingual' if a and b else 'pali_only' if a else 'sinhala_only' if b else 'neither'
+                counts[stage]+=1
+        output[pack.id]=dict(eligible_records=len(rows),eligible_record_target_pairs=len(rows)*len(target_ids),
+                             **counts)
+    return dict(target_ids=target_ids,matcher='identical_reviewed_lexicon_sides',books=output,
+                scope='Diagnostic only: does not create or verify an edge. Dhammapada uses complete numbered verses; Udana and Itivuttaka use individual aligned BJT segments.')
+
 def verify(index,nodes,candidates):
-    expected,_=extract(index)
+    expected=extract_nodes(index)
     expected_by_id={n['id']:n for n in expected}
     known={}
     for n in nodes:
-        if set(n)!=NODE_KEYS or not all(isinstance(v,str) and v for v in n.values()) or not n['id'].isascii() or n['name_pali'].strip() in {'', '—'} or n['type'] not in TYPE_SET or n['id'] in known or n!=expected_by_id.get(n['id']):
+        if set(n)!=(NODE_KEYS|({'node_tier'} if n.get('type') in ENTITY_TYPES else set())) or not all(isinstance(v,str) and v for v in n.values()) or not n['id'].isascii() or n['name_pali'].strip() in {'', '—'} or n['type'] not in TYPE_SET or n['id'] in known or n!=expected_by_id.get(n['id']):
             raise ValueError('Invalid, compromised or duplicate node')
         known[n['id']]=n
     if set(known)!=set(expected_by_id):
         raise ValueError('Missing expected pilot nodes')
     verses=receipt_index(index)
+    by_ref={row['id']:pack for pack in PACKS for row in pack.rows(index)}
     verified, review, reasons = [],[],Counter()
     seen=set()
     for e in candidates:
-        if set(e)!=EDGE_KEYS or not all(isinstance(v,str) for v in e.values()) or e['status'] not in {'verified','needs_review'}:
+        supplied_meta={'editorial_scope','editorial_conditions','evidence_gate','review_reason'}
+        if set(e)-supplied_meta!=EDGE_KEYS or not all(isinstance(e[k],str) for k in EDGE_KEYS) or e['status'] not in {'verified','needs_review'}:
             raise ValueError('Malformed edge')
+        # Derive presentation fields again rather than trusting caller-supplied metadata.
+        e={k:v for k,v in e.items() if k in EDGE_KEYS}
         row=verses.get(e['sutta_ref'])
         s,t,r,ref=(e[k] for k in ('source_id','target_id','relation_type','sutta_ref'))
         qp,qs=e['evidence_quote_pali'],e['evidence_quote_sinhala']
         key=(ref,s,t,r)
         reason=None
+        editorial={}
+        pack=by_ref.get(ref)
         if key in seen:
             reason='duplicate_edge'
         elif s not in known or t not in known or not row:
@@ -39,35 +116,30 @@ def verify(index,nodes,candidates):
         elif (qp,qs)!=(row['pali'],row['sinhala']):
             reason='bilingual_verbatim_receipt_mismatch'
         elif r=='part_of':
-            if not structure_valid(row,s,t,known):
+            if not structural_match(row,s,t,known,pack.record_kind):
                 reason='chapter_membership_mismatch'
-        elif r=='mentions' and s==ref and (t in LEX or ref.startswith('iti')):
-            accepted=(iti_mention(row,t) if ref.startswith('iti') else
-                      udana_mention(row,t) if ref.startswith('ud') else
-                      all(sides(row,t,LEX)) or contextual_epithet(row,t))
-            if not accepted:
+        elif r=='mentions' and s==ref and t in TERMS[pack.adapter]:
+            if not all(mention_sides(pack.adapter,row,t)):
                 reason='bilingual_mention_not_matched'
-        elif key in SEMANTIC_ITI:
-            if fingerprint(row)!=SEMANTIC_ITI[key][1]:
+        elif key in FINGERPRINT_RULES[pack.adapter]:
+            if fingerprint(row)!=FINGERPRINT_RULES[pack.adapter][key][1]:
                 reason='reviewed_bilingual_context_mismatch'
-        elif key in SEMANTIC_UD:
-            if fingerprint(row)!=SEMANTIC_UD[key][1]:
-                reason='reviewed_bilingual_context_mismatch'
-        elif key in V3:
-            if fingerprint(row)!=V3[key][1]:
-                reason='reviewed_bilingual_context_mismatch'
-        elif key in SEMANTIC:
+            else:
+                editorial=semantic_metadata(pack.adapter,key)
+        elif pack.adapter=='dhp' and key in SEMANTIC:
             pa,si=SEMANTIC[key]
             if not (all(x in qp for x in pa) and all(x in qs for x in si)):
                 reason='bilingual_semantic_rule_not_matched'
+            else:
+                editorial=semantic_metadata(pack.adapter,key)
         else:
             reason='unsupported_relation_or_endpoints'
         seen.add(key)
         if reason:
             reasons[reason]+=1
-            review.append({**e,'status':'needs_review'})
+            review.append({**e,'status':'needs_review','review_reason':reason})
         else:
-            verified.append({**e,'status':'verified'})
+            verified.append({**e,**editorial,'status':'verified'})
     return verified,review,reasons
 
 def trusted_index():
@@ -112,13 +184,17 @@ if __name__=='__main__':
     report['v2_mention_diagnostics']=diagnostics(ok,review)
     report['semantic_summary']=summary(ok)
     ud=index['udana']
+    telemetry=mention_telemetry(index,ok,review)
     by_book=dict()
     for book in COLLECTIONS:
         selected=[e for e in ok if metadata[e['sutta_ref']]['collection']==book]
-        book_review=[e for e in review if metadata[e['sutta_ref']]['collection']==book]
+        book_review=[e for e in review if metadata.get(e['sutta_ref'],{}).get('collection')==book]
         by_book[book]=dict(verified_edges=len(selected),needs_review_edges=len(book_review),
             receipt_count=len({e['sutta_ref'] for e in selected}),
-            lexical_mentions=sum(e['relation_type']=='mentions' for e in selected),semantic=summary(selected))
+            lexical_mentions=sum(e['relation_type']=='mentions' for e in selected),semantic=summary(selected),
+            candidate_edges=len(selected)+len(book_review),
+            review_reasons=dict(sorted(Counter(e['review_reason'] for e in book_review).items())),
+            mention_telemetry=telemetry[book])
     by_book['dhp'].update(verses=len(index['verses']),vaggas=len(index['chapters']),native_heading_fallbacks=14)
     by_book['ud'].update(suttas=len(ud['suttas']),segments=len(ud['segments']),vaggas=len(ud['chapters']),
         cst_mapped_sutta_starts=78,native_heading_fallbacks=['ud6.5','ud6.6'],
@@ -142,12 +218,24 @@ if __name__=='__main__':
     report['three_collection_bridge_count']=sum(m==set(COLLECTIONS) for m in memberships.values())
     report['three_collection_bridge_ids']=sorted(k for k,m in memberships.items() if m==set(COLLECTIONS))
     report['collections']=by_book
+    report['matched_target_probe']=common_probe_telemetry(index)
+    report['telemetry_notes']={
+        'common_candidate':'A vetted Pāli or Sinhala side match under the same discovery rule. A verified mention requires both, with exact pinned receipts.',
+        'legacy_only':'Historical Dhammapada discovery hints are retained separately and do not enter the common-candidate totals.',
+        'denominator':'Eligible paired records × enabled lexical targets; target inventories and verse/segment granularity differ by collection.',
+        'matched_target_probe':'This separate probe uses identical lexical targets and matcher across books; its sample units differ and its hits do not authorize graph links.',
+        'interpretation':'Verification yield is not measured precision or recall: there is no exhaustively labelled benchmark.',
+    }
+    report['node_tiers']=dict(sorted(Counter(n['node_tier'] for n in nodes if 'node_tier' in n).items()))
+    report['semantic_edges_with_editorial_conditions']=sum('editorial_conditions' in e for e in ok)
+    approved_claims={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']) for e in ok}
+    if not EDITORIAL_CONDITIONS.keys() <= approved_claims:
+        raise ValueError('Orphaned editorial conditions: every condition must attach to a verified claim')
     report['total_exact_receipts']=len(approved_metadata)
     all_receipts=receipt_index(index)
     report['contextual_epithets_verified']=[{k:e[k] for k in ('sutta_ref','target_id')}
        for e in ok if e['relation_type']=='mentions' and contextual_epithet(all_receipts[e['sutta_ref']],e['target_id'])]
-    scopes={key:value[0] for rules in (V3, SEMANTIC_UD, SEMANTIC_ITI) for key,value in rules.items()}
-    report['research_context']=build_context(ok,review,nodes,metadata,COLLECTIONS,scopes,PIN,INPUTS)
+    report['research_context']=build_context(ok,review,nodes,metadata,COLLECTIONS,PIN,INPUTS)
     dump(GRAPH/'verification_report.json',report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
 

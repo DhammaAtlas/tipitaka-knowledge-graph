@@ -40,43 +40,14 @@ UD_MENTIONS={
  'kamma':(('කම්ම',),('කර්ම','කම්ම')),
 }
 
-def udana_mention(row,key):
+def udana_mention_sides(row,key):
     forms=UD_MENTIONS.get(key)
-    return bool(forms and match(row['pali'],forms[0]) and match(row['sinhala'],forms[1]))
+    return tuple(match(row[lang],forms[i]) for i,lang in enumerate(('pali','sinhala'))) if forms else (False,False)
+
+def udana_mention(row,key):
+    return all(udana_mention_sides(row,key))
 
 def contextual_epithet(row,key):
     if (rule:=EPITHETS.get((row['id'],key))) is None:
         return False
     return all(x in row['pali'] for x in rule[0]) and all(x in row['sinhala'] for x in rule[1])
-
-def add_udana(index,node,edge,nodes,candidates):
-    ud=index['udana']
-    nodes.extend(node(k,'Concept',pa,si,k.replace('_',' ').title(),
-                      'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote')
-                 for k,(si,pa) in UD_LABELS_V5.items())
-    nodes.extend(node(c['id'],'Vagga',c['pali'],c['sinhala'],c['english'],f"Udāna chapter {c['number']}")
-                 for c in ud['chapters'])
-    rows={r['id']:r for r in ud['segments']}
-    for s in ud['suttas']:
-        nodes.append(node(s['id'],'Sutta',s['pali'],s['sinhala'],f"Udāna {s['id'][2:]}",'Canonical Udāna discourse'))
-        candidates.append(edge(rows[s['first_segment_ref']],s['id'],s['chapter_id'],'part_of'))
-    for row in ud['segments']:
-        ref=row['id']
-        nodes.append(node(ref,'Segment','උදාන පාඨභාගො','උදාන කොටස',f"Udāna {ref[2:].replace('#s',' / segment ')}",
-                          'One verbatim aligned BJT source row; not a whole discourse'))
-        candidates.append(edge(row,ref,row['sutta_id'],'part_of'))
-        for key in UD_MENTIONS:
-            if udana_mention(row,key):
-                candidates.append(edge(row,ref,key,'mentions'))
-    for (ref,s,t,r),(_,digest) in SEMANTIC_UD.items():
-        if ref not in rows or fingerprint(rows[ref])!=digest:
-            raise ValueError(f'Udāna curated source row changed: {ref}')
-        candidates.append(edge(rows[ref],s,t,r))
-
-def structure_valid(row,s,t,known):
-    if row['id'].startswith('dhp'):
-        return s==row['id'] and t==row['chapter_id'] and known[s]['type']=='Verse' and known[t]['type']=='Vagga'
-    if known[s]['type']=='Segment':
-        return s==row['id'] and t==row['sutta_id'] and known[t]['type']=='Sutta'
-    return (s==row['sutta_id'] and row['id']==f'{s}#s01' and t==row['chapter_id']
-            and known[s]['type']=='Sutta' and known[t]['type']=='Vagga')

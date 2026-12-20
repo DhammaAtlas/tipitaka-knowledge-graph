@@ -48,6 +48,10 @@ test('official SDK discovers and calls the public tools over loopback Streamable
    assert.equal(r.ref,ref);assert.ok(r.source_pali.startsWith('https://tipitaka.lk/kn-'+book+'/'));
    assert.ok(!('pali' in r)&&!('sinhala' in r));
   }
+  const negative=await call('get_verse_receipt',{ref:'dhp21',collection:'iti'});
+  assert.equal(negative.reason,'outside_collection');assert.ok(negative.coverage_note);
+  const typo=await call('search_concepts',{query:'Nibbanna',limit:1});
+  assert.equal(typo[0]?.id,'nibbana');assert.equal(typo.length,1);
   const path=await call('find_sutta_path',{from_concept:'appamada',to_concept:'nibbana'});
   assert.ok(path.found&&path.hops.every(h=>h.receipt.ref&&!('pali' in h.receipt)&&!('sinhala' in h.receipt)));
   assert.deepEqual(Object.keys((await call('compare_concept_across_texts',{concept_id:'nibbana'})).texts).sort(),['dhp','iti','ud']);

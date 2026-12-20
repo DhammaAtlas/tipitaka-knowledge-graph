@@ -26,7 +26,7 @@ claude mcp list
 
 On Windows use a quoted full Windows path and, if the client does not have Node on PATH, supply the full path to `node.exe` instead of `node`.
 
-- `search_concepts(query)`: matches Sinhala, Sinhala-script Pāli, English and ASCII/Roman IDs (case/Latin diacritics folded). Returns up to 20 matches.
+- `search_concepts(query)`: matches Sinhala, Sinhala-script Pāli, English and ASCII/Roman IDs (case/Latin diacritics folded). Ranks exact labels and curated aliases ahead of prefix, substring and conservative typo matches.
 - `get_verse_receipt(ref)`: e.g. `dhp21`, `ud1.1#s02` or `iti1#s01`; returns exact original strings and both Tipitaka.lk links. A bare Udāna or Itivuttaka sutta ID lists the available verified segments without merging them into a new quote.
 - `find_sutta_path(from_concept,to_concept)`: shortest undirected browsing route by hop count, using original edge direction labels and a verbatim receipt per hop.
 - `compare_concept_across_texts(concept_id)`: counts by text and relation, and up to five example receipt links per text. Counts cover verified graph edges, not every occurrence in the original corpus.
@@ -89,3 +89,32 @@ loads source text from Path Nirvana for a selected citation.
 There is no persistent SSE stream, write scope, upstream fetch from the
 Worker, or account token. Native MCP HTTP clients are supported. Browser
 requests with an unexpected Origin are rejected.
+
+### Query scope and coverage
+
+All four tools accept optional `collection` (an indexed ID such as `dhp`,
+`ud`, or `iti`, its label, or `All`) and `limit` (an integer, default 10,
+maximum 50). Limits apply to search hits, sutta segment references, path hops
+returned, or examples per text. Counts and shortest-path distance describe
+the complete scoped result; a shortened list/path reports `truncated`.
+An exact single receipt is never split.
+
+Successful search results retain their array format. Search misses return
+`results: []`. Missing and out-of-scope receipts return `found: false`; failed
+paths return `found: false, hops: []`; an unknown concept comparison returns
+`texts: {}`. Misses are ordinary tool results with a reason,
+`indexed_collections`, and `coverage_note`: no indexed result is not evidence
+of absence from the canon.
+
+Search uses the original multilingual labels, a small conservative alias list
+(`search.mjs`), and bounded typo matching. Aliases affect discovery only and
+never imply a textual relationship. Paths preserve asserted source and target
+on every hop and mark backward navigation as `direction: "reverse"`. Set
+`directed: true` to follow only the asserted direction of semantic edges,
+without navigating through verse co-occurrences or structural links. Even a
+directed path is not a proof that a relationship composes across passages:
+read each cited receipt, editorial scope and conditions.
+
+Local stdio defaults to a 128 MiB graph-file ceiling. You can set
+`TIPITAKA_MCP_MAX_GRAPH_MIB` to an integer from 1 to 256 before starting it.
+The graph is indexed in memory; larger builds still need sufficient RAM.

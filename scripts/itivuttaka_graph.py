@@ -50,39 +50,13 @@ COMPLETE_FORMS={
  'tanha':{'තණ්හාසඤ්ඤොජනං','තණ්හාසංයොජනං'},
  'ignorance':{'අවිජ්ජානීවරණං'},
 }
-def iti_mention(row,key):
+def iti_mention_sides(row,key):
     forms=ITI_MENTIONS.get(key)
-    if not forms or not match(row['sinhala'],forms[1]):
-        return False
-    if match(row['pali'],forms[0]):
-        return True
-    if key in COMPLETE_FORMS:
-        from lexicon import tokens
-        return bool(set(tokens(row['pali']))&COMPLETE_FORMS[key])
-    return False
+    if not forms:
+        return False,False
+    from lexicon import tokens
+    left=match(row['pali'],forms[0]) or bool(set(tokens(row['pali'])) & COMPLETE_FORMS.get(key,set()))
+    return left,match(row['sinhala'],forms[1])
 
-def add_itivuttaka(index,node,edge,nodes,candidates):
-    iti=index['itivuttaka']
-    nodes.extend(node(k,'Concept',pa,si,k.replace('_',' ').title(),
-                      'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote')
-                 for k,(si,pa) in ITI_LABELS.items())
-    nodes.extend(node(c['id'],'Vagga',c['pali'],c['sinhala'],f"Itivuttaka {c['nipata']}.{c['number']}",
-                      'Native Itivuttaka text group')
-                 for c in iti['chapters'])
-    rows={r['id']:r for r in iti['segments']}
-    for s in iti['suttas']:
-        nodes.append(node(s['id'],'Sutta',s['pali'],s['sinhala'],f"Itivuttaka {s['id'][3:]}",
-                          'Canonical Itivuttaka discourse'))
-        candidates.append(edge(rows[s['first_segment_ref']],s['id'],s['chapter_id'],'part_of'))
-    for row in iti['segments']:
-        ref=row['id']
-        nodes.append(node(ref,'Segment','ඉතිවුත්තක පාඨභාගො','ඉතිවුත්තක කොටස',f"Itivuttaka {ref[3:].replace('#s',' / segment ')}",
-                          'One verbatim aligned BJT source row; not a whole discourse'))
-        candidates.append(edge(row,ref,row['sutta_id'],'part_of'))
-        for key in ITI_MENTIONS:
-            if iti_mention(row,key):
-                candidates.append(edge(row,ref,key,'mentions'))
-    for (ref,s,t,r),(_,digest) in SEMANTIC_ITI.items():
-        if ref not in rows or fingerprint(rows[ref])!=digest:
-            raise ValueError(f'Itivuttaka curated source row changed: {ref}')
-        candidates.append(edge(rows[ref],s,t,r))
+def iti_mention(row,key):
+    return all(iti_mention_sides(row,key))

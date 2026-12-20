@@ -51,7 +51,9 @@ export function scopeGraph(graph,collection){
  }
  return {...graph,edges,links,collection,nodes:new Map([...graph.nodes].filter(([id])=>links.has(id)))};
 }
+export const isContextual = n => n?.node_tier==='contextual_phrase';
 export function galaxyColor(n,g){
+ if(isContextual(n))return '#ac9bbc';
  const b=g.memberships.get(n.id);
  return b?.size===3?'#c9ff72':b?.size===2?'#72dfb7':BOOKS[b?.values().next().value]?.color??'#b7c7db';
 }
@@ -62,11 +64,12 @@ export function galaxyForce(memberships,mode){
  function force(alpha){
    for(const n of nodes){const b=memberships.get(n.id);if(!b?.size)continue;
      let x=0,y=0;
-     if(b.size<3) {
+     if(b.size<3||isContextual(n)) {
        for(const book of b){x+=points[book][0];y+=points[book][1];}
        x=x*scale/b.size;y=y*scale/b.size;
      }
-     const strength=b.size===3?.13:b.size===2?.073:.048;
+     if(isContextual(n)){const angle=[...n.id].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,0)%360*Math.PI/180; x+=Math.cos(angle)*92;y+=Math.sin(angle)*92;}
+     const strength=isContextual(n)?.045:b.size===3?.13:b.size===2?.073:.048;
      n.vx+=(x-n.x)*alpha*strength;
      n.vy+=(y-n.y)*alpha*strength;
      n.vz-=n.z*alpha*.02;
@@ -103,8 +106,9 @@ export function isSemantic(e, graph) {
     ENTITY.has(graph.nodes.get(e.target_id)?.type) && typeof e.relation_type==='string' && e.relation_type.length>0 && !STRUCTURAL.has(e.relation_type);
 }
 
-export function viewGraph(graph,mode) {
-  const edges=mode==='concept'?graph.edges.filter(e=>isSemantic(e,graph)):graph.edges;
+export function viewGraph(graph,mode,includeContext=false) {
+  const edges=mode==='concept'?graph.edges.filter(e=>isSemantic(e,graph)&&
+    (includeContext||![e.source_id,e.target_id].some(id=>isContextual(graph.nodes.get(id))))):graph.edges;
   const endpoints=new Set(edges.flatMap(e=>[e.source_id,e.target_id]));
   const nodes=new Map([...graph.nodes].filter(([id])=>endpoints.has(id)));
   return {...graph,nodes,edges};
@@ -117,11 +121,11 @@ export function hubLabels(graph) {
   for(const e of graph.edges) for(const id of [e.source_id,e.target_id]) {
     degrees.set(id,(degrees.get(id)??0)+1);
   }
-  const choose=(types,n)=>[...graph.nodes.values()].filter(node=>types.includes(node.type))
+  const choose=(types,n)=>[...graph.nodes.values()].filter(node=>types.includes(node.type)&&!isContextual(node))
     .sort((a,b)=>(degrees.get(b.id)??0)-(degrees.get(a.id)??0)||a.id.localeCompare(b.id))
     .slice(0,n).map(node=>node.id);
   const shared=choose(['Concept','Person'],graph.nodes.size).filter(id=>graph.memberships.get(id)?.size===3).slice(0,5);
-  return new Set([...shared,...choose(['Concept','Person'],8).slice(0,8-shared.length),...choose(['Vagga'],5)]);
+  return new Set([...shared,...choose(['Concept','Person'],graph.nodes.size).filter(id=>!shared.includes(id)).slice(0,8-shared.length),...choose(['Vagga'],5)]);
 }
 
 export function preferredPath(graph,start,end) {

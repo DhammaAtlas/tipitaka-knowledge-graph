@@ -2,9 +2,10 @@
 import json
 from lexicon import entries, match
 from reviewed_lexicon import sides, baseline_pairs
-from reviewed_semantics import BY_VERSE, LABELS_V3
-from itivuttaka_graph import add_itivuttaka
-from udana_graph import add_udana, contextual_epithet
+from reviewed_semantics import V3, LABELS_V3
+from packs import PACKS, ENTITY_TYPES
+from itivuttaka_graph import ITI_LABELS, SEMANTIC_ITI, ITI_MENTIONS, iti_mention_sides
+from udana_graph import UD_LABELS_V5, SEMANTIC_UD, contextual_epithet, UD_MENTIONS, udana_mention_sides
 from ingest_bjt import INDEX, ROOT, dump
 
 GRAPH=ROOT/'graph'
@@ -67,32 +68,87 @@ for k,labels,pa,si,typ in entries():
 VAGGA_EN=('Pairs','Heedfulness','Mind','Flowers','Fools','The Wise','Arahants','Thousands','Evil','Violence','Ageing','Self','The World','The Buddha','Happiness','The Dear','Anger','Impurities','The Just','The Path','Miscellaneous','Hell','The Elephant','Craving','The Monk','The Brahmin')
 
 def node(id,type,pali,si,en,description):
-    return dict(id=id,type=type,name_pali=pali,name_sinhala=si,name_en=en,description=description)
+    obj=dict(id=id,type=type,name_pali=pali,name_sinhala=si,name_en=en,description=description)
+    if type in ENTITY_TYPES:
+        obj['node_tier']='canonical' if id in LABELS else 'contextual_phrase'
+    return obj
+
+def mention_sides(adapter,row,key):
+    if adapter=='dhp':
+        return (True,True) if contextual_epithet(row,key) else sides(row,key,LEX) if key in LEX else (False,False)
+    return {'ud':udana_mention_sides,'iti':iti_mention_sides}[adapter](row,key)
+
+def mention_candidates(pack,rows,prior):
+    terms=TERMS[pack.adapter]
+    for row in rows:
+        ref=row['id']
+        for k,forms in terms.items():
+            if any(mention_sides(pack.adapter,row,k)) or (
+                pack.adapter=='dhp' and ((ref,k) in prior or match(row['pali'],forms[0]) or match(row['sinhala'],forms[1])
+                or (k in BASELINE_LEX and any(any(x in row[lang] for x in BASELINE_LEX[k][i])
+                                              for i,lang in enumerate(('pali','sinhala')))))):
+                yield edge(row,ref,k,'mentions')
 
 def edge(row,s,t,r):
     return dict(source_id=s,target_id=t,relation_type=r,sutta_ref=row['id'],evidence_quote_pali=row['pali'],evidence_quote_sinhala=row['sinhala'],status='needs_review')
 
-def extract(index):
+TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS}
+PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS}
+FINGERPRINT_RULES={'dhp':V3,'ud':SEMANTIC_UD,'iti':SEMANTIC_ITI}
+SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉතිවුත්තක','ඉතිවුත්තක කොටස')}
+
+def extract_nodes(index):
     nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
-    nodes.extend(node(c['id'],'Vagga',c['pali'],c['sinhala'],VAGGA_EN[c['number']-1],f"Dhammapada chapter {c['number']}") for c in index['chapters'])
-    nodes.extend(node(k,'Concept',pa,si,k.replace('_',' ').title(),'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote') for k,(si,pa) in LABELS_V3.items())
-    prior=baseline_pairs()
+    for pack in PACKS:
+        section=pack.section(index)
+        nodes.extend(node(k,'Concept',pa,si,k.replace('_',' ').title(),
+                          'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote')
+                     for k,(si,pa) in PHRASE_LABELS[pack.adapter].items())
+        for c in section['chapters']:
+            if pack.record_kind=='verse':
+                title=VAGGA_EN[c['number']-1]
+                desc=f"{pack.label} chapter {c['number']}"
+            elif 'nipata' in c:
+                title=f"{pack.label} {c['nipata']}.{c['number']}"
+                desc=f'Native {pack.label} text group'
+            else:
+                title=c['english']
+                desc=f"{pack.label} chapter {c['number']}"
+            nodes.append(node(c['id'],'Vagga',c['pali'],c['sinhala'],title,desc))
+        for discourse in section.get('suttas',()):
+            ref=discourse['id']
+            title=f'{pack.label} {ref[len(pack.id):]}'
+            nodes.append(node(ref,'Sutta',discourse['pali'],discourse['sinhala'],title,f'Canonical {pack.label} discourse'))
+        for row in pack.rows(index):
+            ref=row['id']
+            ref_number=ref[len(pack.id):]
+            if pack.record_kind=='verse':
+                nodes.append(node(ref,'Verse',f'ධම්මපද {ref_number}',f'ධම්මපද ගාථා {ref_number}',
+                                  f'{pack.label} {ref_number}',f'Canonical {pack.label} verse'))
+            else:
+                pali,si=SEGMENT_TEXT[pack.adapter]
+                title=f"{pack.label} {ref_number.replace('#s',' / segment ')}"
+                nodes.append(node(ref,'Segment',f'{pali} පාඨභාගො',si,title,
+                                  'One verbatim aligned BJT source row; not a whole discourse'))
+    return nodes
+
+def extract(index):
+    nodes=extract_nodes(index)
     candidates=[]
-    for row in index['verses']:
-        r=row['id']
-        n=r[3:]
-        nodes.append(node(r,'Verse',f'ධම්මපද {n}',f'ධම්මපද ගාථා {n}',f'Dhammapada {n}','Canonical Dhammapada verse'))
-        candidates.append(edge(row,r,row['chapter_id'],'part_of'))
-        for k,(pa,si) in LEX.items():
-            if contextual_epithet(row,k) or (r,k) in prior or any(sides(row,k,LEX)) or match(row['pali'],pa) or match(row['sinhala'],si) or (k in BASELINE_LEX and (any(x in row['pali'] for x in BASELINE_LEX[k][0]) or any(x in row['sinhala'] for x in BASELINE_LEX[k][1]))):
-                candidates.append(edge(row,r,k,'mentions'))
-        for _,s,t,rel in BY_VERSE.get(r, ()):
-            candidates.append(edge(row,s,t,rel))
-        for ref,s,t,rel in SEMANTIC:
-            if r==ref:
-                candidates.append(edge(row,s,t,rel))
-    add_udana(index,node,edge,nodes,candidates)
-    add_itivuttaka(index,node,edge,nodes,candidates)
+    prior=baseline_pairs()
+    for pack in PACKS:
+        rows={row['id']:row for row in pack.rows(index)}
+        for discourse in pack.section(index).get('suttas',()):
+            candidates.append(edge(rows[discourse['first_segment_ref']],discourse['id'],discourse['chapter_id'],'part_of'))
+        for ref,row in rows.items():
+            candidates.append(edge(row,ref,row.get('sutta_id',row['chapter_id']),'part_of'))
+        candidates.extend(mention_candidates(pack,rows.values(),prior))
+        for (ref,s,t,rel),(_,digest) in FINGERPRINT_RULES[pack.adapter].items():
+            if ref not in rows:
+                raise ValueError(f'{pack.label} curated rule has an unknown source row: {ref}')
+            candidates.append(edge(rows[ref],s,t,rel))
+        if pack.record_kind=='verse':
+            candidates.extend(edge(rows[ref],s,t,rel) for ref,s,t,rel in SEMANTIC)
     return nodes,candidates
 
 if __name__=='__main__':

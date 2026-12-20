@@ -60,3 +60,21 @@ test('three-way shared concepts have a distinct colour and survive each scope',(
  assert.equal(scopeGraph(g,'iti').nodes.size,2);
  assert.equal(preferredPath(scopeGraph(g,'iti'),'d','shared'),null);
 });
+
+test('contextual phrases remain verifiable and navigable but cannot become canonical hubs',()=>{
+ const nodes=[{id:'a',type:'Concept',node_tier:'canonical'},{id:'b',type:'Concept'},{id:'p',type:'Concept',node_tier:'contextual_phrase'}];
+ const link=(a,b,ref)=>({...sample(a,b),relation_type:'leads_to',sutta_ref:ref,editorial_scope:'passage_only',editorial_conditions:['Canonical label does not replace this phrase.']});
+ const g=verifiedGraph({nodes,edges:[link('a','b','dhp1'),link('a','p','dhp1'),link('a','p','ud1.1#s01'),link('a','p','iti1#s01')]});
+ assert.equal(viewGraph(g,'concept').edges.length,1);
+ assert.equal(viewGraph(g,'concept',true).edges.length,4);
+ assert.equal(viewGraph(g,'full').edges.length,4);
+ assert.equal(g.memberships.get('p').size,3);
+ assert.equal(galaxyColor(g.nodes.get('p'),g),'#ac9bbc');
+ assert.equal(galaxyColor(g.nodes.get('a'),g),'#c9ff72');
+ assert.equal(hubLabels(viewGraph(g,'full')).has('p'),false);
+ const path=preferredPath(g,'p','a');
+ assert.deepEqual(path,{nodes:['p','a'],edges:[1],semanticOnly:true});
+ assert.equal(g.edges[path.edges[0]].source_id,'a');
+ assert.equal(g.edges[path.edges[0]].evidence_quote_pali,'P');
+ assert.equal(g.edges[path.edges[0]].editorial_scope,'passage_only');
+});

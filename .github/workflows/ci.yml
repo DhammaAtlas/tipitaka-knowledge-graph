@@ -1,0 +1,49 @@
+name: Tipitaka pipeline, MCP and grounding CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            mcp/package-lock.json
+            web/package-lock.json
+      - name: Rebuild from pinned BJT source
+        run: |
+          python scripts/ingest_bjt.py --fetch
+          python scripts/extract_graph.py
+          python scripts/verify_graph.py
+      - name: Reject stale verification report
+        run: git diff --exit-code -- graph/verification_report.json
+      - name: Check verifier, ASCII IDs and Sinhala-script Pāli labels
+        run: python -m unittest discover -s tests -v
+      - name: Install and test MCP
+        run: |
+          npm --prefix mcp ci
+          TIPITAKA_TEST_GRAPH="$PWD/graph/verified_graph.json" npm --prefix mcp test
+      - name: Run all 25 MCP grounding evals
+        run: python scripts/run_evals.py --out out/eval-summary.json
+      - name: Test and build the web app
+        run: |
+          npm --prefix web ci
+          npm --prefix web test
+          npm --prefix web run build
+      - name: Upload quote-free eval summary
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tipitaka-grounding-eval
+          path: out/eval-summary.json
+          if-no-files-found: ignore

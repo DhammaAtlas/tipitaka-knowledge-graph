@@ -1,11 +1,11 @@
 """Deterministic, quote-free research metadata for humans and model clients."""
 from collections import Counter, defaultdict
+from packs import ENTITY_TYPES
 
 ORIGIN = 'https://tipitaka.lk/'
-ENTITY_TYPES = {'Concept', 'Person', 'Place', 'Event'}
 
 
-def build_context(verified, quarantine, nodes, metadata, collections, scopes, source_commit, input_files):
+def build_context(verified, quarantine, nodes, metadata, collections, source_commit, input_files):
     """Never serialize verse text, raw candidate relationships, or node descriptions."""
     def citation(ref):
         m = metadata[ref]
@@ -20,11 +20,11 @@ def build_context(verified, quarantine, nodes, metadata, collections, scopes, so
     for e in ordered:
         ref, src, dst, rel = (e[k] for k in ('sutta_ref', 'source_id', 'target_id', 'relation_type'))
         if rel not in {'mentions', 'part_of'}:
-            key = (ref, src, dst, rel)
-            semantics.append(dict(source_id=src, target_id=dst, relation_type=rel,
-                                  editorial_scope=scopes.get(key),
-                                  evidence_gate='reviewed_bilingual_fingerprint' if key in scopes else 'explicit_bilingual_rule',
-                                  receipt=citation(ref)))
+            claim=dict(source_id=src, target_id=dst, relation_type=rel,
+                       editorial_scope=e['editorial_scope'], evidence_gate=e['evidence_gate'], receipt=citation(ref))
+            if 'editorial_conditions' in e:
+                claim['editorial_conditions']=e['editorial_conditions']
+            semantics.append(claim)
         for node in {src, dst} & entities.keys():
             by_entity[node][metadata[ref]['collection']].append(e)
 
@@ -43,7 +43,7 @@ def build_context(verified, quarantine, nodes, metadata, collections, scopes, so
             per_book[book] = dict(verified_edges=len(edges), distinct_receipts=len(refs),
                                   relation_counts=dict(sorted(Counter(e['relation_type'] for e in edges).items())),
                                   sample_receipts=[citation(ref) for ref in example_refs])
-        hubs[node] = dict(name_pali=n['name_pali'], name_sinhala=n['name_sinhala'], name_en=n['name_en'],
+        hubs[node] = dict(name_pali=n['name_pali'], name_sinhala=n['name_sinhala'], name_en=n['name_en'],node_tier=n['node_tier'],
                           appears_in_all_collections=set(texts) == set(collections), by_collection=per_book)
 
     review_counts = Counter(metadata.get(e['sutta_ref'], {}).get('collection','unmapped') for e in quarantine)
@@ -61,6 +61,8 @@ def build_context(verified, quarantine, nodes, metadata, collections, scopes, so
         evidence_guide=dict(
             part_of='Verified structural membership, not a claim about doctrine.',
             mentions='A bilingual lexical occurrence, not a definition or a semantic assertion.',
+            ontology='Canonical labels name shared concepts/figures; contextual phrases name verse-scoped analytic expressions, not canonical headwords. Structural nodes have no tier.',
+            editorial_conditions='Editorial scope and conditions describe the reviewed reading; they are not verbatim evidence or general doctrine.',
             semantic='A directed, verse- or segment-scoped editorial reading checked against an exact BJT bilingual receipt; not independent proof of a broader claim.',
             graph_paths='Links may be traversed in reverse for navigation; do not reverse predicates or infer transitivity.',
             no_result='Missing data or a quarantined match does not establish absence in the source. Zero flagged candidates does not establish complete extraction.',

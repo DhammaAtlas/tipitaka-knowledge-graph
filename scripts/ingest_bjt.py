@@ -7,17 +7,11 @@ from pathlib import Path
 from urllib.request import urlopen
 from ingest_udana import build_udana
 from ingest_itivuttaka import build_itivuttaka
+from packs import PACKS, PIN, INPUTS, COLLECTIONS
 
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/'data/raw'
 INDEX=ROOT/'data/processed/verses.json'
-PIN='0e53332d94648a5a9a57c2cf54fa3dfd22556486'
-INPUTS={
- 'kn-dhp.json':('public/static/text/kn-dhp.json','15e297bf4fc14a4cba32cb330acd55caaa2844b1f6520162a9a352cc34ff97b2'),
- 'kn-ud.json':('public/static/text/kn-ud.json','1e08bfc811ad49575241c1b65e3b5a3638b7149f0666281c8c427a22d972edd6'),
- 'kn-iti.json':('public/static/text/kn-iti.json','cc9859a0074f2b6c5ec7e8308eb8e24bdaf269091a8c02eb3876bbbd6448a8b6'),
- 'anchors.tsv':('dev/cst-map/anchors.tsv','7bdd0bcb5d5b265f32173a39fb93b1af57a0015637760acc62fc3a40d8ab7048'),
-}
 def dump(path, obj):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -103,25 +97,31 @@ def build_index(raw, tsv):
         verse['fallback_range']='Dhp 320-333'
     return dict(chapters=chapters,source_commit=PIN, unnumbered_summary_rows_excluded=summaries, verses=list(verses.values()))
 
-COLLECTIONS={'dhp':{'label':'Dhammapada','filename':'kn-dhp'},'ud':{'label':'Udāna','filename':'kn-ud'},'iti':{'label':'Itivuttaka','filename':'kn-iti'}}
-
 def build_corpus(fetch=False):
     tsv=read_raw('anchors.tsv',fetch)
-    dhp=build_index(read_raw('kn-dhp.json',fetch),tsv)
-    return dict(**dhp,udana=build_udana(read_raw('kn-ud.json',fetch),tsv),
-                itivuttaka=build_itivuttaka(read_raw('kn-iti.json',fetch),tsv))
+    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka}
+    corpus={}
+    for pack in PACKS:
+        section=parsers[pack.adapter](read_raw(f'{pack.filename}.json',fetch),tsv)
+        if pack.index_key is None:
+            corpus.update(section)
+        else:
+            corpus[pack.index_key]=section
+    return corpus
 
 def receipt_index(index):
-    return {r['id']:r for r in (*index['verses'],*index['udana']['segments'],*index['itivuttaka']['segments'])}
+    result={}
+    for pack in PACKS:
+        for row in pack.rows(index):
+            if row['id'] in result:
+                raise ValueError(f'Duplicate receipt ID across packs: {row["id"]}')
+            result[row['id']]=row
+    return result
 
 def record_metadata(index):
-    d={r['id']:dict(collection='dhp',kind='verse',sutta_id=r['id'],bjt_anchor=r['bjt_anchor'])
-       for r in index['verses']}
-    d.update({r['id']:dict(collection='ud',kind='segment',sutta_id=r['sutta_id'],bjt_anchor=r['bjt_anchor'])
-              for r in index['udana']['segments']})
-    d.update({r['id']:dict(collection='iti',kind='segment',sutta_id=r['sutta_id'],bjt_anchor=r['bjt_anchor'])
-              for r in index['itivuttaka']['segments']})
-    return d
+    return {row['id']:dict(collection=pack.id,kind=pack.record_kind,
+            sutta_id=row.get('sutta_id',row['id']),bjt_anchor=row['bjt_anchor'])
+            for pack in PACKS for row in pack.rows(index)}
 
 if __name__=='__main__':
     import argparse

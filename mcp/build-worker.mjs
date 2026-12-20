@@ -14,9 +14,9 @@ if (!Array.isArray(ordinary.nodes) || !Array.isArray(ordinary.edges) ||
     !ordinary.anchors || !ordinary.record_metadata || !ordinary.collections) {
   throw Error('Generate the verified multi-text graph before packaging.');
 }
-const used=['source_id','target_id','relation_type','sutta_ref','status'];
+const used=['source_id','target_id','relation_type','sutta_ref','status','editorial_scope','editorial_conditions'];
 const publicGraph={
-  nodes:ordinary.nodes.map(({id,type,name_pali,name_sinhala,name_en,description,aliases})=>({id,type,name_pali,name_sinhala,name_en,description,aliases})),
+  nodes:ordinary.nodes.map(({id,type,name_pali,name_sinhala,name_en,description,node_tier})=>({id,type,name_pali,name_sinhala,name_en,description,node_tier})),
   edges:ordinary.edges.map(edge=>{
     if (edge.status!=='verified' || !ordinary.anchors[edge.sutta_ref] ||
         typeof edge.evidence_quote_pali!=='string' || !edge.evidence_quote_pali.trim() ||

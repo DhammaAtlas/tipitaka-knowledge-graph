@@ -26,17 +26,16 @@
     "dhp333"
   ],
   "total_nodes_extracted": 2250,
-  "total_edges_extracted": 4295,
+  "total_edges_extracted": 5483,
   "verified_edges": 3245,
-  "needs_review_edges": 1050,
+  "needs_review_edges": 2238,
   "verified_by_relation": {
     "part_of": 2048,
     "mentions": 1064,
     "causes": 21,
     "leads_to": 31,
-    "quells": 12,
-    "contrasts_with": 9,
     "described_as": 18,
+    "quells": 12,
     "approaches": 2,
     "straightens": 1,
     "guards": 2,
@@ -44,6 +43,7 @@
     "hinders": 1,
     "counters": 1,
     "likened_to": 4,
+    "contrasts_with": 9,
     "restrains": 1,
     "enjoins": 2,
     "quelled_by": 3,
@@ -51,7 +51,7 @@
     "allows": 1
   },
   "review_reasons": {
-    "bilingual_mention_not_matched": 1049,
+    "bilingual_mention_not_matched": 2237,
     "bilingual_semantic_rule_not_matched": 1
   },
   "total_vaggas": 26,
@@ -215,9 +215,8 @@
     "relations": {
       "causes": 21,
       "leads_to": 31,
-      "quells": 12,
-      "contrasts_with": 9,
       "described_as": 18,
+      "quells": 12,
       "approaches": 2,
       "straightens": 1,
       "guards": 2,
@@ -225,6 +224,7 @@
       "hinders": 1,
       "counters": 1,
       "likened_to": 4,
+      "contrasts_with": 9,
       "restrains": 1,
       "enjoins": 2,
       "quelled_by": 3,
@@ -261,9 +261,8 @@
         "relations": {
           "causes": 18,
           "leads_to": 22,
-          "quells": 3,
-          "contrasts_with": 7,
           "described_as": 7,
+          "quells": 3,
           "approaches": 2,
           "straightens": 1,
           "guards": 1,
@@ -271,9 +270,41 @@
           "hinders": 1,
           "counters": 1,
           "likened_to": 4,
+          "contrasts_with": 7,
           "restrains": 1,
           "enjoins": 2,
           "quelled_by": 3
+        }
+      },
+      "candidate_edges": 2007,
+      "review_reasons": {
+        "bilingual_mention_not_matched": 1049,
+        "bilingual_semantic_rule_not_matched": 1
+      },
+      "mention_telemetry": {
+        "eligible_records": 423,
+        "enabled_lexical_targets": 56,
+        "eligible_record_target_pairs": 23688,
+        "common_candidates": 1395,
+        "common_verified": 459,
+        "common_quarantined": 936,
+        "by_stage": {
+          "bilingual": {
+            "verified": 459,
+            "quarantined": 0
+          },
+          "pali_only": {
+            "verified": 0,
+            "quarantined": 120
+          },
+          "sinhala_only": {
+            "verified": 0,
+            "quarantined": 816
+          },
+          "legacy_only": {
+            "verified": 0,
+            "quarantined": 113
+          }
         }
       },
       "verses": 423,
@@ -282,7 +313,7 @@
     },
     "ud": {
       "verified_edges": 886,
-      "needs_review_edges": 0,
+      "needs_review_edges": 234,
       "receipt_count": 618,
       "lexical_mentions": 161,
       "semantic": {
@@ -296,6 +327,36 @@
           "leads_to": 1,
           "guards": 1,
           "allows": 1
+        }
+      },
+      "candidate_edges": 1120,
+      "review_reasons": {
+        "bilingual_mention_not_matched": 234
+      },
+      "mention_telemetry": {
+        "eligible_records": 618,
+        "enabled_lexical_targets": 10,
+        "eligible_record_target_pairs": 6180,
+        "common_candidates": 395,
+        "common_verified": 161,
+        "common_quarantined": 234,
+        "by_stage": {
+          "bilingual": {
+            "verified": 161,
+            "quarantined": 0
+          },
+          "pali_only": {
+            "verified": 0,
+            "quarantined": 46
+          },
+          "sinhala_only": {
+            "verified": 0,
+            "quarantined": 188
+          },
+          "legacy_only": {
+            "verified": 0,
+            "quarantined": 0
+          }
         }
       },
       "suttas": 80,
@@ -320,7 +381,7 @@
     },
     "iti": {
       "verified_edges": 1402,
-      "needs_review_edges": 0,
+      "needs_review_edges": 954,
       "receipt_count": 815,
       "lexical_mentions": 444,
       "semantic": {
@@ -334,6 +395,36 @@
           "contrasts_with": 2,
           "causes": 3,
           "quells": 3
+        }
+      },
+      "candidate_edges": 2356,
+      "review_reasons": {
+        "bilingual_mention_not_matched": 954
+      },
+      "mention_telemetry": {
+        "eligible_records": 815,
+        "enabled_lexical_targets": 33,
+        "eligible_record_target_pairs": 26895,
+        "common_candidates": 1398,
+        "common_verified": 444,
+        "common_quarantined": 954,
+        "by_stage": {
+          "bilingual": {
+            "verified": 444,
+            "quarantined": 0
+          },
+          "pali_only": {
+            "verified": 0,
+            "quarantined": 94
+          },
+          "sinhala_only": {
+            "verified": 0,
+            "quarantined": 860
+          },
+          "legacy_only": {
+            "verified": 0,
+            "quarantined": 0
+          }
         }
       },
       "suttas": 112,
@@ -387,6 +478,60 @@
       "book_synopsis_excluded": 1
     }
   },
+  "matched_target_probe": {
+    "target_ids": [
+      "appamada",
+      "citta",
+      "dukkha",
+      "kamma",
+      "metta",
+      "nibbana",
+      "panna",
+      "sati",
+      "sila",
+      "tanha"
+    ],
+    "matcher": "identical_reviewed_lexicon_sides",
+    "books": {
+      "dhp": {
+        "eligible_records": 423,
+        "eligible_record_target_pairs": 4230,
+        "bilingual": 152,
+        "pali_only": 27,
+        "sinhala_only": 293,
+        "neither": 3758
+      },
+      "ud": {
+        "eligible_records": 618,
+        "eligible_record_target_pairs": 6180,
+        "bilingual": 162,
+        "pali_only": 61,
+        "sinhala_only": 177,
+        "neither": 5780
+      },
+      "iti": {
+        "eligible_records": 815,
+        "eligible_record_target_pairs": 8150,
+        "bilingual": 183,
+        "pali_only": 68,
+        "sinhala_only": 250,
+        "neither": 7649
+      }
+    },
+    "scope": "Diagnostic only: does not create or verify an edge. Dhammapada uses complete numbered verses; Udana and Itivuttaka use individual aligned BJT segments."
+  },
+  "telemetry_notes": {
+    "common_candidate": "A vetted Pāli or Sinhala side match under the same discovery rule. A verified mention requires both, with exact pinned receipts.",
+    "legacy_only": "Historical Dhammapada discovery hints are retained separately and do not enter the common-candidate totals.",
+    "denominator": "Eligible paired records × enabled lexical targets; target inventories and verse/segment granularity differ by collection.",
+    "matched_target_probe": "This separate probe uses identical lexical targets and matcher across books; its sample units differ and its hits do not authorize graph links.",
+    "interpretation": "Verification yield is not measured precision or recall: there is no exhaustively labelled benchmark."
+  },
+  "node_tiers": {
+    "canonical": 59,
+    "contextual_phrase": 98
+  },
+  "semantic_edges_with_editorial_conditions": 10,
   "total_exact_receipts": 1856,
   "contextual_epithets_verified": [
     {
@@ -436,6 +581,8 @@
     "evidence_guide": {
       "part_of": "Verified structural membership, not a claim about doctrine.",
       "mentions": "A bilingual lexical occurrence, not a definition or a semantic assertion.",
+      "ontology": "Canonical labels name shared concepts/figures; contextual phrases name verse-scoped analytic expressions, not canonical headwords. Structural nodes have no tier.",
+      "editorial_conditions": "Editorial scope and conditions describe the reviewed reading; they are not verbatim evidence or general doctrine.",
       "semantic": "A directed, verse- or segment-scoped editorial reading checked against an exact BJT bilingual receipt; not independent proof of a broader claim.",
       "graph_paths": "Links may be traversed in reverse for navigation; do not reverse predicates or infer transitivity.",
       "no_result": "Missing data or a quarantined match does not establish absence in the source. Zero flagged candidates does not establish complete extraction.",
@@ -456,8 +603,8 @@
     "review_backlog": {
       "by_collection": {
         "dhp": 1050,
-        "iti": 0,
-        "ud": 0
+        "iti": 954,
+        "ud": 234
       },
       "excluded_from_graph": true
     },
@@ -826,7 +973,7 @@
         "source_id": "appamada",
         "target_id": "pamada",
         "relation_type": "contrasts_with",
-        "editorial_scope": null,
+        "editorial_scope": "Heedfulness and heedlessness are contrasted through their outcomes.",
         "evidence_gate": "explicit_bilingual_rule",
         "receipt": {
           "ref": "dhp21",
@@ -1126,7 +1273,7 @@
         "source_id": "sankhara",
         "target_id": "anicca",
         "relation_type": "described_as",
-        "editorial_scope": null,
+        "editorial_scope": "The verse describes formations as impermanent.",
         "evidence_gate": "explicit_bilingual_rule",
         "receipt": {
           "ref": "dhp277",
@@ -1141,7 +1288,7 @@
         "source_id": "sankhara",
         "target_id": "dukkha",
         "relation_type": "described_as",
-        "editorial_scope": null,
+        "editorial_scope": "The verse describes formations as suffering.",
         "evidence_gate": "explicit_bilingual_rule",
         "receipt": {
           "ref": "dhp278",
@@ -1171,7 +1318,7 @@
         "source_id": "training",
         "target_id": "panna",
         "relation_type": "leads_to",
-        "editorial_scope": null,
+        "editorial_scope": "Meditative application is associated with the arising of wisdom.",
         "evidence_gate": "explicit_bilingual_rule",
         "receipt": {
           "ref": "dhp282",
@@ -1231,7 +1378,7 @@
         "source_id": "tanha",
         "target_id": "dukkha",
         "relation_type": "causes",
-        "editorial_scope": null,
+        "editorial_scope": "Suffering recurs as long as the underlying tendency to craving is not removed.",
         "evidence_gate": "explicit_bilingual_rule",
         "receipt": {
           "ref": "dhp338",
@@ -1240,13 +1387,16 @@
           "unit": "verse",
           "source_pali": "https://tipitaka.lk/kn-dhp/41-8/pali",
           "source_sinhala": "https://tipitaka.lk/kn-dhp/41-8/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "The underlying tendency to craving remains uncut."
+        ]
       },
       {
         "source_id": "mind_tamed",
         "target_id": "sukha",
         "relation_type": "leads_to",
-        "editorial_scope": null,
+        "editorial_scope": "The verse associates a tamed mind with happiness.",
         "evidence_gate": "explicit_bilingual_rule",
         "receipt": {
           "ref": "dhp35",
@@ -1255,13 +1405,16 @@
           "unit": "verse",
           "source_pali": "https://tipitaka.lk/kn-dhp/4-3/pali",
           "source_sinhala": "https://tipitaka.lk/kn-dhp/4-3/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "The mind is tamed; the reading does not assert that any mental state brings happiness."
+        ]
       },
       {
         "source_id": "tanha_ending",
         "target_id": "dukkha",
         "relation_type": "quells",
-        "editorial_scope": null,
+        "editorial_scope": "The verse associates the ending of craving with overcoming suffering.",
         "evidence_gate": "explicit_bilingual_rule",
         "receipt": {
           "ref": "dhp354",
@@ -1411,7 +1564,7 @@
         "source_id": "avera",
         "target_id": "vera",
         "relation_type": "quells",
-        "editorial_scope": null,
+        "editorial_scope": "Non-hostility, rather than hostility, ends hostility.",
         "evidence_gate": "explicit_bilingual_rule",
         "receipt": {
           "ref": "dhp5",
@@ -1420,7 +1573,10 @@
           "unit": "verse",
           "source_pali": "https://tipitaka.lk/kn-dhp/0-10/pali",
           "source_sinhala": "https://tipitaka.lk/kn-dhp/0-10/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "The verse contrasts non-hostility with answering hostility through hostility."
+        ]
       },
       {
         "source_id": "good_speech_without_practice",
@@ -1690,7 +1846,10 @@
           "unit": "segment",
           "source_pali": "https://tipitaka.lk/kn-iti/9-10/pali",
           "source_sinhala": "https://tipitaka.lk/kn-iti/9-10/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "The person would have to die in that state, as framed in the passage."
+        ]
       },
       {
         "source_id": "clear_mind",
@@ -1705,7 +1864,10 @@
           "unit": "segment",
           "source_pali": "https://tipitaka.lk/kn-iti/10-9/pali",
           "source_sinhala": "https://tipitaka.lk/kn-iti/10-9/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "The person would have to die in that state, as framed in the passage."
+        ]
       },
       {
         "source_id": "punna",
@@ -1735,7 +1897,10 @@
           "unit": "segment",
           "source_pali": "https://tipitaka.lk/kn-iti/12-3/pali",
           "source_sinhala": "https://tipitaka.lk/kn-iti/12-3/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "Heedfulness is practised repeatedly in wholesome qualities."
+        ]
       },
       {
         "source_id": "metta_liberation",
@@ -1930,7 +2095,10 @@
           "unit": "segment",
           "source_pali": "https://tipitaka.lk/kn-iti/31-14/pali",
           "source_sinhala": "https://tipitaka.lk/kn-iti/31-14/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "This is an instruction on how to see pleasant feeling; it does not deny that it is experienced as pleasant."
+        ]
       },
       {
         "source_id": "dana",
@@ -1990,7 +2158,10 @@
           "unit": "segment",
           "source_pali": "https://tipitaka.lk/kn-iti/38-17/pali",
           "source_sinhala": "https://tipitaka.lk/kn-iti/38-17/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "The passage names lust, aversion and delusion together as unabandoned."
+        ]
       },
       {
         "source_id": "unattractiveness_meditation",
@@ -2350,7 +2521,10 @@
           "unit": "segment",
           "source_pali": "https://tipitaka.lk/kn-ud/32-2/pali",
           "source_sinhala": "https://tipitaka.lk/kn-ud/32-2/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "All clinging has ended."
+        ]
       },
       {
         "source_id": "metta",
@@ -2425,7 +2599,10 @@
           "unit": "segment",
           "source_pali": "https://tipitaka.lk/kn-ud/35-6/pali",
           "source_sinhala": "https://tipitaka.lk/kn-ud/35-6/sinh"
-        }
+        },
+        "editorial_conditions": [
+          "Mindfulness and ardour are both specified."
+        ]
       },
       {
         "source_id": "nibbana",
@@ -2463,6 +2640,7 @@
         "name_pali": "අකුසල",
         "name_sinhala": "අකුසල",
         "name_en": "Unwholesome conduct",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -2541,6 +2719,7 @@
         "name_pali": "අනිච්ච",
         "name_sinhala": "අනිත්‍ය",
         "name_en": "Impermanence",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -2584,6 +2763,7 @@
         "name_pali": "අප්පමාද",
         "name_sinhala": "අප්‍රමාද",
         "name_en": "Heedfulness",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -2688,6 +2868,7 @@
         "name_pali": "අරහන්ත",
         "name_sinhala": "අරහත්",
         "name_en": "Arahant",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -2746,6 +2927,7 @@
         "name_pali": "භව",
         "name_sinhala": "භවය",
         "name_en": "Becoming",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "iti": {
@@ -2804,6 +2986,7 @@
         "name_pali": "බුද්ධ",
         "name_sinhala": "බුද්ධ",
         "name_en": "Buddha",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -2878,6 +3061,7 @@
         "name_pali": "චිත්ත",
         "name_sinhala": "සිත",
         "name_en": "Mind",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -2987,6 +3171,7 @@
         "name_pali": "ඵස්ස",
         "name_sinhala": "ස්පර්ශය",
         "name_en": "Contact",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "iti": {
@@ -3037,6 +3222,7 @@
         "name_pali": "දාන",
         "name_sinhala": "දාන",
         "name_en": "Giving",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -3113,6 +3299,7 @@
         "name_pali": "දොස",
         "name_sinhala": "ද්වේෂ",
         "name_en": "Aversion",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -3191,6 +3378,7 @@
         "name_pali": "දුක්ඛ",
         "name_sinhala": "දුක",
         "name_en": "Suffering",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -3305,6 +3493,7 @@
         "name_pali": "දුක්ඛස්සන්ත",
         "name_sinhala": "දුක කෙළවර කිරීම",
         "name_en": "Ending Suffering",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -3355,6 +3544,7 @@
         "name_pali": "භය",
         "name_sinhala": "බිය",
         "name_en": "Fear",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -3429,6 +3619,7 @@
         "name_pali": "වෙදනා",
         "name_sinhala": "වේදනාව",
         "name_en": "Feeling",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "iti": {
@@ -3487,6 +3678,7 @@
         "name_pali": "සුගති",
         "name_sinhala": "සුගතිය",
         "name_en": "Good Destiny",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -3529,6 +3721,7 @@
         "name_pali": "සොක",
         "name_sinhala": "ශෝකය",
         "name_en": "Grief",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -3595,6 +3788,7 @@
         "name_pali": "අවිජ්ජා",
         "name_sinhala": "අවිද්‍යාව",
         "name_en": "Ignorance",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "iti": {
@@ -3654,6 +3848,7 @@
         "name_pali": "ජරා",
         "name_sinhala": "ජරා",
         "name_en": "Ageing",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -3745,6 +3940,7 @@
         "name_pali": "ජාති",
         "name_sinhala": "ජාති",
         "name_en": "Birth",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -3804,6 +4000,7 @@
         "name_pali": "කම්ම",
         "name_sinhala": "කර්ම",
         "name_en": "Kamma",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -3903,6 +4100,7 @@
         "name_pali": "කොධ",
         "name_sinhala": "ක්‍රෝධ",
         "name_en": "Anger",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -3979,6 +4177,7 @@
         "name_pali": "කුසල",
         "name_sinhala": "කුසල",
         "name_en": "Wholesome conduct",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -4054,6 +4253,7 @@
         "name_pali": "ලොභ",
         "name_sinhala": "ලෝභ",
         "name_en": "Greed",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -4115,6 +4315,7 @@
         "name_pali": "රාග",
         "name_sinhala": "රාගය",
         "name_en": "Lust",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "iti": {
@@ -4174,6 +4375,7 @@
         "name_pali": "මග්ග",
         "name_sinhala": "මාර්ග",
         "name_en": "Path",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -4248,6 +4450,7 @@
         "name_pali": "මාර",
         "name_sinhala": "මාර",
         "name_en": "Māra",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -4323,6 +4526,7 @@
         "name_pali": "මාරබන්ධන",
         "name_sinhala": "මාර බන්ධනය",
         "name_en": "Mara Bondage",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -4373,6 +4577,7 @@
         "name_pali": "මරණ",
         "name_sinhala": "මරණ",
         "name_en": "Death",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -4465,6 +4670,7 @@
         "name_pali": "මෙත්ත",
         "name_sinhala": "මෛත්‍රි",
         "name_en": "Loving-kindness",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -4542,6 +4748,7 @@
         "name_pali": "මොහ",
         "name_sinhala": "මෝහ",
         "name_en": "Delusion",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -4620,6 +4827,7 @@
         "name_pali": "නිබ්බාණ",
         "name_sinhala": "නිවන්",
         "name_en": "Nibbāna",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -4731,6 +4939,7 @@
         "name_pali": "අවිහිංසා",
         "name_sinhala": "අහිංසාව",
         "name_en": "Nonviolence",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -4773,6 +4982,7 @@
         "name_pali": "පඤ්ඤ",
         "name_sinhala": "ප්‍රඥා",
         "name_en": "Wisdom",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -4884,6 +5094,7 @@
         "name_pali": "ඣානභාවනා",
         "name_sinhala": "භාවනා පිළිපැදීම",
         "name_en": "Practising Meditation",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -4926,6 +5137,7 @@
         "name_pali": "පුඤ්ඤ",
         "name_sinhala": "පින",
         "name_en": "Merit",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -5002,6 +5214,7 @@
         "name_pali": "සංසාර",
         "name_sinhala": "සංසාර",
         "name_en": "Round of rebirth",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -5077,6 +5290,7 @@
         "name_pali": "සඞ්ඛාරා",
         "name_sinhala": "සංස්කාර",
         "name_en": "Conditioned formations",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -5136,6 +5350,7 @@
         "name_pali": "සති",
         "name_sinhala": "සිහිය",
         "name_en": "Mindfulness",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -5235,6 +5450,7 @@
         "name_pali": "සීල",
         "name_sinhala": "සීල",
         "name_en": "Virtue",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -5343,6 +5559,7 @@
         "name_pali": "සුඛ",
         "name_sinhala": "සුව",
         "name_en": "Happiness",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -5454,6 +5671,7 @@
         "name_pali": "තණ්හ",
         "name_sinhala": "තණ්හා",
         "name_en": "Craving",
+        "node_tier": "canonical",
         "appears_in_all_collections": true,
         "by_collection": {
           "dhp": {
@@ -5564,6 +5782,7 @@
         "name_pali": "තණ්හක්ඛය",
         "name_sinhala": "තෘෂ්ණාක්ෂය",
         "name_en": "Ending of craving",
+        "node_tier": "canonical",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {
@@ -5623,6 +5842,7 @@
         "name_pali": "අසුභභාවනා",
         "name_sinhala": "අශුභ භාවනාව",
         "name_en": "Unattractiveness Meditation",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "iti": {
@@ -5665,6 +5885,7 @@
         "name_pali": "අත්ථ",
         "name_sinhala": "යහපත",
         "name_en": "Welfare",
+        "node_tier": "contextual_phrase",
         "appears_in_all_collections": false,
         "by_collection": {
           "dhp": {

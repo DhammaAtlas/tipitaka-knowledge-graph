@@ -25,6 +25,14 @@ These are shared indexed concepts, not claims that every occurrence has the same
 
 Use ASCII entity IDs in links and MCP calls (for example, `jati` for jāti, birth). Sinhala-script Pāli display labels remain intact. Editorial labels name a graph concept; always open the cited passage for the actual wording.
 
+## Book packs and ontology
+
+Each manifest in [`packs/`](packs/) declares the collection's source pin and parser layout. The shared pipeline reconstructs receipt IDs and replays the bilingual verifier before exporting any edge. Layout adapters normalize the differences between numbered verses and prose segments; they do not define a weaker evidence gate for any book.
+
+The verification report distinguishes **59 canonical concepts and figures** from **98 contextual phrase nodes**. The Concept Graph starts with canonical hubs; enable contextual phrases to see narrower analytic nodes. Full Cosmos, search and cited paths retain contextual evidence. Editorial scope and conditions are metadata, not verbatim passage text or new evidence.
+
+Candidate counts are reported by collection, with the number of receipt–entity pairs searched and the same bilingual, Pāli-only and Sinhala-only candidate classifications. Quarantine counts include uncertainty, not errors in the BJT. A fixed ten-target probe also runs the same normalized forms and rules across all three collections for comparison. Candidate yield is not recall or precision; measuring those would require a separately labelled reference set.
+
 ## Generate the verified graph
 
 Use Python 3.10+ (no third-party Python packages). Run from the repository root:
@@ -53,6 +61,10 @@ Alternatively, put the four pinned source files (`kn-dhp.json`, `kn-ud.json`, `k
 [Read the current machine-readable verification report](https://raw.githubusercontent.com/chamarairesh1982/tipitaka-knowledge-grap/main/graph/verification_report.json). The `research_context` section records the source edition and pinned inputs, how to interpret each evidence class, a citation index of the verified semantic readings, and cross-text hubs with per-collection counts and example receipts. Use the receipt ID to open both primary-source links or call `get_verse_receipt` via MCP. Public MCP returns IDs and links; local MCP returns the bilingual text. The report does not substitute for reading a passage, and a graph path is not a doctrinal inference.
 
 Regenerate and commit `graph/verification_report.json` with every change to sources, ingestion or graph rules. After regeneration, run `git diff --exit-code -- graph/verification_report.json` to check that the committed report is current. Builds stay pinned to reviewed source revisions rather than silently accepting upstream edits.
+
+## Grounding checks
+
+[The 25-case MCP suite](evals/) checks multilingual search, scope refusals, exact source receipts and directed paths through the official MCP client: `python scripts/run_evals.py` after installing MCP dependencies and generating the graph. CI regenerates the pinned report, tests the pipeline, runs the MCP and grounding checks, and builds the web app.
 
 ## Run the explorer locally
 
@@ -93,7 +105,7 @@ codex mcp add tipitaka-public --url https://dhammapada-cosmos.laceypigeon64.chat
 claude mcp add --transport http --scope user tipitaka-public https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp
 ```
 
-Use Streamable HTTP, not the legacy SSE transport. The endpoint is public and stateless with no account required. The Site viewer reads the original source directly for inline quotations. See [MCP setup and deployment](mcp/README.md) or the client docs for [Codex](https://developers.openai.com/learn/docs-mcp) and [Claude Code](https://code.claude.com/docs/en/mcp).
+Use Streamable HTTP, not the legacy SSE transport. The endpoint is public and stateless with no account required. All four tools accept a collection and a limit (10 by default, at most 50). Directed paths follow asserted semantic predicates only; a browsing path may travel backwards without reversing the predicate. An empty result identifies the indexed collections and does not establish that a text or concept is absent from the Tipiṭaka. The Site viewer reads the original source directly for inline quotations. See [MCP setup and deployment](mcp/README.md) or the client docs for [Codex](https://developers.openai.com/learn/docs-mcp) and [Claude Code](https://code.claude.com/docs/en/mcp).
 
 ## What “verified” means
 

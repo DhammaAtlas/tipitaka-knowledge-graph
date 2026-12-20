@@ -35,6 +35,14 @@ test('MCP stdio initializes, lists and actually calls all four tools',async()=>{
   for(const query of ['Nibbāna','නිබ්බා','නිවන්']){
    const matches=await call('search_concepts',{query});assert.ok(matches.some(x=>x.id==='nibbana'));
   }
+  const miss=await call('get_verse_receipt',{ref:'dn99'});
+  assert.equal(miss.reason,'not_indexed');assert.ok(miss.indexed_collections.includes('dhp')&&miss.coverage_note);
+  const typo=await call('search_concepts',{query:'Nibbanna',limit:1,collection:'Dhammapada'});
+  assert.equal(typo[0]?.id,'nibbana');assert.equal(typo.length,1);
+  const negative=await call('search_concepts',{query:'Dīgha Nikāya',collection:'ud'});
+  assert.deepEqual(negative.results,[]);assert.equal(negative.collection,'ud');
+  const limitError=await client.callTool({name:'search_concepts',arguments:{query:'Nibbāna',limit:51}});
+  assert.ok(limitError.isError);
   const receipt=await call('get_verse_receipt',{ref:'dhp21'});
   assert.ok(receipt.pali&&receipt.sinhala&&receipt.source_pali.startsWith('https://tipitaka.lk/kn-dhp/'));
   const udReceipt=await call('get_verse_receipt',{ref:'ud1.1#s02'});
