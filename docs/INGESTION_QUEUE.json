@@ -616,11 +616,31 @@
             {
               "id": "kn-thag-14",
               "title": "Cuddasanipāta",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-thag-11.json"
               ],
-              "source_heading": "kn-thag-11/5-0"
+              "source_heading": "kn-thag-11/5-0",
+              "completed_at": "2026-12-20T20:41:04.126Z",
+              "source_sha256": "bce7c2295a022823eab825c9cdfee757ba4511b50eb489737736d9192f2aa9ef",
+              "sutta_count": 2,
+              "receipt_count": 30,
+              "range_receipt_count": 0,
+              "verified_edge_count": 72,
+              "verified_mention_count": 32,
+              "semantic_receipt_count": 8,
+              "code_commit": "8f2724f14e4bded040f1ed933c1de05acd72c4a5",
+              "asset_commit": "ae884fd133bc8300e0998b13c952d84069814d49",
+              "ci_run_id": 50677110753,
+              "unit_tests_passed": 207,
+              "grounding": {
+                "local_passed": 87,
+                "live_passed": 87,
+                "total": 87,
+                "receipt_occurrences_checked": 255
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_6588120b5120819187d8309705fe8dd6",
+              "site_deployment": "appgdep_6b283d550de88191993ca095cd044bc7"
             },
             {
               "id": "kn-thag-16",
@@ -1070,20 +1090,15 @@
     }
   ],
   "latest_release": {
-    "collection": "thag-11-13",
-    "unit": "kn-thag-11-13",
-    "verified_edges": 8357,
+    "collection": "thag-14",
+    "unit": "kn-thag-14",
+    "verified_edges": 8429,
     "cross_text_hubs": 67,
     "hubs_in_all_released_canonical_books": 20,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 4142,
+    "exact_receipts": 4172,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T20:04:34.258Z",
-    "units": [
-      "kn-thag-11",
-      "kn-thag-12",
-      "kn-thag-13"
-    ]
+    "completed_at": "2026-12-20T20:41:04.126Z"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
