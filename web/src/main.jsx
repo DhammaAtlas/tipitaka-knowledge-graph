@@ -285,7 +285,7 @@ function App() {
     <div className="secondary-controls">
      <label className="collection-filter"><span className="sr-only">{l('collection')}</span><select value={collection} onChange={e=>setScope(e.target.value)}><option value="all">{l('allCollections')}</option>{Object.keys(books).map(book=><option key={book} value={book}>{collectionLabel(book,language,books)}</option>)}</select></label>
      <button type="button" className="context-toggle" aria-pressed={mode==='contextual'} onClick={()=>selectMode(mode==='contextual'?'canonical':'contextual')}>{l('showContextual')}</button>
-     <button className="icon-button" type="button" onClick={copyLink} aria-label={l('share')} title={l('share')}>↗</button>
+     <button className="icon-button" type="button" onClick={copyLink} aria-label={l('share')} title={l('share')}><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d="M5 5h6v6M11 5 5 11"/><rect x="2" y="2" width="12" height="12" rx="3"/></svg></button>
      <button className="icon-button inspector-toggle" type="button" ref={inspectorButton} aria-label={l(inspecting?'closeInspector':'openInspector')} aria-expanded={inspecting} aria-controls="graph-inspector" onClick={()=>inspecting?closeInspector(false):openInspector(true)} title={l('inspector')}>☰</button>
      <span className="share-status" role="status">{shareStatus==='Link copied'?l('copied'):''}</span>{shareStatus==='Copy this link'&&<input ref={shareInput} readOnly value={location.href} aria-label={l('copyFailed')}/>}
     </div>
