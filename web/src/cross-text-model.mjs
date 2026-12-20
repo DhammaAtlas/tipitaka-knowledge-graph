@@ -1,3 +1,4 @@
+import {canonicalGroups} from './canonical-books.mjs';
 import {receiptLinks} from './reading-model.mjs';
 // Compare verified attestations without promoting co-occurrence into a claim.
 const selectedBooks = [
@@ -46,6 +47,12 @@ export function compareAcrossTexts(graph, focus) {
     book.semanticCount=book.items.filter(item=>isSemanticComparison(item.edge)).length;
     delete book.known;
   }
-  const bookCount=new Set(sections.filter(b=>b.receiptCount>0).map(b=>configured?.[b.id]?.canonical_book??b.id)).size;
-  return bookCount>=2?{id,node,bookCount,sections}:null;
+  const groups=canonicalGroups(configured??Object.fromEntries(selectedBooks.map(b=>[b.id,b]))).map(group=>{
+    const chapters=sections.filter(book=>group.packs.includes(book.id));
+    if(chapters.length===1)return {...chapters[0],names:group.names,chapters};
+    const items=chapters.flatMap(b=>b.items).sort((a,b)=>Number(isSemanticComparison(b.edge))-Number(isSemanticComparison(a.edge))||a.ref.localeCompare(b.ref,'en',{numeric:true}));
+    return {...group,chapters,items,receiptCount:chapters.reduce((n,b)=>n+b.receiptCount,0),semanticCount:chapters.reduce((n,b)=>n+b.semanticCount,0),needsLoad:chapters.some(b=>b.needsLoad)};
+  });
+  const bookCount=groups.filter(g=>g.receiptCount>0).length;
+  return bookCount>=2?{id,node,bookCount,sections:groups}:null;
 }

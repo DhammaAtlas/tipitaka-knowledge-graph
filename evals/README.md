@@ -7,7 +7,7 @@ npm --prefix mcp ci
 python scripts/run_evals.py --out out/eval-summary.json
 ```
 
-To run the same 28 cases against the public deployment:
+To run the same 78 cases against the public deployment:
 
 ```sh
 python scripts/run_evals.py --endpoint https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp --out out/eval-public-summary.json

@@ -1,3 +1,4 @@
+import {scopePacks} from './canonical-books.mjs';
 import {isContextual,isSemantic} from './logic.mjs';
 // Editorial browse presets, not new claims or edges.
 export const TOPICS=Object.freeze([
@@ -25,7 +26,7 @@ export function applyTopic(graph,key){
 }
 export function verseBooks(graph,focus,scope){
  if(!isFocusEntity(graph?.nodes.get(focus)))return [];
- return [...(graph.memberships.get(focus)??[])].filter(book=>scope==='all'||scope===book)
+ return [...(graph.memberships.get(focus)??[])].filter(book=>scopePacks(scope,graph.books??{}).includes(book))
   .sort((a,b)=>Object.keys(graph.books??{}).indexOf(a)-Object.keys(graph.books??{}).indexOf(b));
 }
 export function includeVerifiedFocus(view,scoped,ids,edgeIds=[],{allowContext=true,allowVerses=true,neighborhood=''}={}){

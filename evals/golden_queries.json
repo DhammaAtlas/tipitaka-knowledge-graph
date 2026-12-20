@@ -73,6 +73,11 @@
     {"id":"receipt-thag-ten-opening","tool":"get_verse_receipt","args":{"ref":"thag10.1#s01","collection":"thag-10"},"expect":{"kind":"receipt","ref":"thag10.1#s01","anchor":"kn-thag/75-2"}},
     {"id":"receipt-thag-ten-attribution","tool":"get_verse_receipt","args":{"ref":"thag10.7#s11","collection":"thag-10"},"expect":{"kind":"receipt","ref":"thag10.7#s11","anchor":"kn-thag/80-7"}},
     {"id":"path-thag-ten-death-certain-for-the-born","tool":"find_sutta_path","args":{"from_concept":"jati","to_concept":"marana","directed":true,"collection":"thag-10"},"expect":{"kind":"path","first":["jati","leads_to","marana","thag10.3#s07"],"direction":"forward"}},
+    {"id":"path-khp-teaching-leads-to-nibbana","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"nibbana","directed":true,"collection":"khp"},"expect":{"kind":"path","first":["dhamma","leads_to","nibbana","khp6#s12"],"direction":"forward"}},
+    {"id":"path-khp-mindfulness-guards-loving-kindness","tool":"find_sutta_path","args":{"from_concept":"sati","to_concept":"metta","directed":true,"collection":"khp"},"expect":{"kind":"path","first":["sati","guards","metta","khp9#s09"],"direction":"forward"}},
+    {"id":"path-khp-no-reverse-guard","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"sati","directed":true,"collection":"khp"},"expect":{"kind":"empty"}},
+    {"id":"path-snp3-ignorance-conditions-suffering","tool":"find_sutta_path","args":{"from_concept":"ignorance","to_concept":"dukkha","directed":true,"collection":"snp-3"},"expect":{"kind":"path","first":["ignorance","conditions","dukkha","snp3.12#s11"],"direction":"forward"}},
+    {"id":"path-thag-ten-wisdom-happiness","tool":"find_sutta_path","args":{"from_concept":"panna","to_concept":"sukha","directed":true,"collection":"thag-10"},"expect":{"kind":"path","first":["panna","leads_to","sukha","thag10.3#s05"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

@@ -52,6 +52,37 @@ def sides(row,k,legacy):
     return (match(ptext,pa) or bool(set(tokens(ptext)) & set(COMPOUNDS.get(k,'').split())),
             match(row['sinhala'],si))
 
+# Stricter portable forms for terms with short, ambiguous prefixes. These
+# bounds apply to the cross-corpus backfill, not the original audited rules.
+PORTABLE_OVERRIDES={
+ 'buddha':(('බුද්ධ','තථාගත','සම්බුද්ධ'),('බුද්ධ','බුදු','තථාගත','සම්බුදු')),
+ 'jhana':(('ඣාන','ඣාය'),('ධ්‍යාන','දැහැන්')),
+ 'dana':(('දාන',),('දාන','දන්')),
+ 'dosa':(('දොස',),('ද්වේෂ','ද්වෙෂ')),
+ 'flower':(('පුප්ඵ',),('මල්','පුෂ්ප')),
+ 'river':(('නදී','සරිතා'),('ගඟ','ගංගා')),
+ 'sleep':(('නිද්දා','සුපති','සුපන්ති'),('නින්ද','නිදා')),
+ 'divine':(('දෙවතා','දෙවා','දෙවො'),('දෙවිය','දෙවිවරු','දෙවතා')),
+ 'marana':(('මරණ','මච්චු'),('මරණ','මිය','මැරෙ')),
+ 'samsara':(('සංසාර','සංසර'),('සංසාර','සසර')),
+}
+PORTABLE_EXACT={
+ 'becoming':(('භව','භවො','භවං','භවෙ','භවස්ස','භවෙන','භවා','පුනබ්භවං','පුනබ්භවො'),
+             ('භව','භවය','භවයෙහි','භවයට','භවයෙන්','පුනර්භවය','පුනබ්භවය')),
+ 'mara':(('මාර','මාරො','මාරං','මාරෙන','මාරස්ස','මාරතො'),
+         ('මාර','මාරයා','මාරයාගේ','මාරයාට','මාරයාගෙන්','මරු','මරහු')),
+}
+
+def canonical_sides(row,key,lexicon):
+    """Portable bilingual evidence for newly enabled targets and shared probes."""
+    if key in PORTABLE_EXACT:
+        return tuple(not set(tokens(row[lang])).isdisjoint(allowed)
+                     for lang,allowed in zip(('pali','sinhala'),PORTABLE_EXACT[key]))
+    if key in PORTABLE_OVERRIDES:
+        p,s=PORTABLE_OVERRIDES[key]
+        return match(row['pali'],p),match(row['sinhala'],s)
+    return sides(row,key,lexicon)
+
 def baseline_pairs():
     path=ROOT/'docs/mention-cohort-v2.tsv'
     cohorts={}

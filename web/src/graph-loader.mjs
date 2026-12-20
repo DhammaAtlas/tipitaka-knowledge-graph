@@ -1,8 +1,9 @@
+import {scopePacks} from './canonical-books.mjs';
 import {inferPack,manifestRelease,normalizeManifest,ManifestMismatch} from './manifest.mjs';
 import {BOOKS,bookOf,verifiedGraph} from './logic.mjs';
 
 export const collectionIds=Object.freeze(Object.keys(BOOKS));
-export const booksInScope=(scope,books=BOOKS)=>scope==='all'?Object.keys(books):[scope].filter(x=>Object.hasOwn(books,x));
+export const booksInScope=(scope,books=BOOKS)=>scopePacks(scope,books);
 export const edgeIdentity=e=>JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref]);
 const own=(object,key)=>object&&Object.hasOwn(object,key);
 const nonempty=x=>typeof x==='string'&&Boolean(x.trim());
@@ -138,7 +139,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    await loadCore();
    const books=booksInScope(scope,manifest?.collections);
    if(!books.length)throw Error('Unknown graph collection.');
-   await Promise.all(books.map(loadShard));
+   for(let i=0;i<books.length;i+=4)await Promise.all(books.slice(i,i+4).map(loadShard));
    return snapshot();
  };
  const loadReceipt=async(ref,expectedAnchor)=>{

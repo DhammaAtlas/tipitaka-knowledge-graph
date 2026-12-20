@@ -1,3 +1,4 @@
+import {scopePacks} from './canonical-books.mjs';
 import {inferPack,nativeAnchor} from './manifest.mjs';
 export const key = x => String(x ?? '').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
 const usable = x => typeof x==='string' && !!x.trim() && !/^[-–—]+$/.test(x.trim());
@@ -47,12 +48,12 @@ export function verifiedGraph(raw,{linked=false,stableIds=false,manifest=null}={
 }
 export function scopeGraph(graph,collection){
  if(collection==='all')return graph;
- const edges=graph.edges.filter(e=>e.book===collection),links=new Map();
+ const scope=new Set(scopePacks(collection,graph.books)),edges=graph.edges.filter(e=>scope.has(e.book)),links=new Map();
  for(const e of edges)for(const id of new Set([e.source_id,e.target_id])){
    if(!links.has(id))links.set(id,[]);
    links.get(id).push(e);
  }
- return {...graph,edges,links,collection,nodes:new Map([...graph.nodes].filter(([id])=>links.has(id)||graph.memberships.get(id)?.has(collection)))};
+ return {...graph,edges,links,collection,nodes:new Map([...graph.nodes].filter(([id])=>links.has(id)||[...(graph.memberships.get(id)??[])].some(p=>scope.has(p))||scope.has(bookOf(id,graph.books))))};
 }
 export const isContextual = n => n?.node_tier==='contextual_phrase';
 export function galaxyColor(n,g){

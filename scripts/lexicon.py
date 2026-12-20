@@ -1,5 +1,6 @@
 """Curated discovery stems (Sinhala-script Pali); no gloss implies equivalence."""
 import re
+from functools import lru_cache
 import unicodedata
 
 # id | English label | Pali form(s) | Sinhala form(s) | type override
@@ -54,9 +55,10 @@ divine|Deva|දෙව,දිබ්බ|දෙවි,දිව්‍ය"""
 def normalize(text):
     return unicodedata.normalize('NFC',text).replace('\u200d','').replace('\u200c','')
 
+@lru_cache(maxsize=12000)
 def tokens(text):
     # Keep Sinhala combining marks inside a word; punctuation is a separator.
-    return ''.join(c if '\u0d80'<=c<='\u0dff' else ' ' for c in normalize(text)).split()
+    return tuple(''.join(c if '\u0d80'<=c<='\u0dff' else ' ' for c in normalize(text)).split())
 
 def match(text, forms):
     words=tokens(text)

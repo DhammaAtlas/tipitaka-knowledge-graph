@@ -1,3 +1,4 @@
+import {canonicalName} from './canonical-books.mjs';
 import React,{useId,useMemo,useRef,useState} from 'react';
 import {label} from './logic.mjs';
 import {compareAcrossTexts,isSemanticComparison} from './cross-text-model.mjs';
@@ -46,12 +47,12 @@ function ComparisonTabs({comparison,data,language,onSelectReceipt,onRequestBook}
         aria-controls={base+'-panel-'+book.id} aria-selected={i===active} id={base+'-tab-'+book.id}
         tabIndex={i===active?0:-1} ref={el=>{tabs.current[i]=el;}}
         onKeyDown={e=>switchByKey(e,i)} onClick={()=>change(i)}>
-        {collectionLabel(book.id,language,data.books)}
+        {canonicalName(book,language)}
       </button>)}
     </div>
     {bookList.map((book,i)=><div key={book.id} className="cross-text-panel" role="tabpanel"
       id={base+'-panel-'+book.id} aria-labelledby={base+'-tab-'+book.id} tabIndex={0} hidden={i!==active}>
-      {i===active&&book.needsLoad&&onRequestBook&&<button className="cross-text-more" type="button" onClick={()=>onRequestBook(book.id)}>{tx('loadPassages',{book:collectionLabel(book.id,language,data.books)})}</button>}
+      {i===active&&book.needsLoad&&onRequestBook&&<div className="cross-text-chapters">{book.chapters.filter(ch=>ch.needsLoad).map(ch=><button key={ch.id} className="cross-text-more" type="button" onClick={()=>onRequestBook(ch.id)}>{tx('loadPassages',{book:book.chapters.length===1?canonicalName(book,language):collectionLabel(ch.id,language,data.books)})}</button>)}</div>}
       {i===active&&(!book.items.length?
       book.receiptCount>0?<p className="cross-text-count">{tx('compareCitedCounts',{receipts:book.receiptCount,semantic:book.semanticCount})}</p>:<p className="cross-text-note">{tx('compareNoMatch')}</p>:
       <>

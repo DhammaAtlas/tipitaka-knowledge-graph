@@ -1,4 +1,5 @@
 import {inferPack,nativeAnchor} from './manifest.mjs';
+import {backfillConditionsSi} from './reviewed-conditions-si.mjs';
 // Presentation only: canonical references and paired source strings are immutable.
 export function readingOrder(language='sinhala'){
   return language==='si'||language==='sinhala'?['sinhala','pali']:['pali','sinhala'];
@@ -19,6 +20,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  ...backfillConditionsSi,
   "The contrast is about whom to associate with, not an assertion that people belong to fixed classes.":"මෙහි වෙනස කවුරුන් ඇසුරු කළ යුතුද යන්න ගැනයි. මිනිසුන් ස්ථිර වර්ගවලට වෙන් කිරීමක් නොවේ.",
   "This link reflects the final clause on birth as an origin of suffering, not a claim that birth is the only condition.":"දුකට ජාතිය මූලයක් බව දැක්වෙන අවසාන පදය මෙම සම්බන්ධයට අදාළයි. ජාතිය එකම ප්‍රත්‍යය බව මෙයින් නොකියයි.",
   "The answer identifies pleasant and unpleasant feeling as dependent on contact.":"මේ පිළිතුරේ සුඛ හා දුක්ඛ වේදනා ස්පර්ශය මත රඳා පවතින බව දැක්වේ.",

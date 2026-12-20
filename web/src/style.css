@@ -235,3 +235,17 @@ kbd{font:600 .68em/1.3 ui-monospace,monospace;padding:.1em .4em;color:var(--quie
  .sacred[data-inspecting=true] .legend,.sacred[data-inspecting=true] .camera-tools{display:none}
  .inspector{bottom:calc(var(--journey-space) + 8px);background:#111724fc}
 }
+
+/* The primary view switch is independent of topic and collection filters. */
+.cosmos-switch{display:flex;gap:.15rem;align-items:center;max-width:100%;min-width:0}
+.explore-tools .cosmos-switch button{white-space:nowrap}
+.secondary-controls{flex-wrap:wrap}
+@media(max-width:530px){
+ .cosmos-switch{order:-1;flex:1 0 100%}
+ .cosmos-switch button{flex:1 1 0;min-width:0;white-space:normal}
+ .explore-tools .cosmos-switch button{white-space:normal}
+}
+.cross-text-chapters{display:flex;flex-wrap:wrap;gap:.35rem}
+@media(max-width:900px){
+ .sacred .legend{top:max(calc(var(--gutter) + var(--bar-top)),var(--explore-bottom,0px))}
+}

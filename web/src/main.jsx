@@ -1,3 +1,5 @@
+import {canonicalGroups,canonicalName,bookScope} from './canonical-books.mjs';
+import {galaxyOverview} from './galaxy-model.mjs';
 import {parseUrlState,serializeUrlState} from './url-state.mjs';
 import {JOURNEYS,resolveJourney} from './journeys.mjs';
 import McpDialog from './mcp-dialog.jsx';
@@ -23,7 +25,7 @@ const LANG_CODE={sinhala:'si',pali:'pi',en:'en'};
 const validTopic=topic=>TOPICS.some(x=>x[0]===topic)?topic:'all';
 function App() {
  const [initial]=useState(()=>parseUrlState(location.search,{defer:true}));
- const [mode,setMode]=useState(initial.mode==='contextual'?'contextual':'canonical'),[collection,setCollection]=useState(initial.collection);
+ const [mode,setMode]=useState(initial.mode),[collection,setCollection]=useState(initial.collection);
  const [topic,setTopic]=useState(()=>validTopic(new URLSearchParams(location.search).get('topic')));
  const [initialVerses]=useState(()=>new URLSearchParams(location.search).get('verses'));
  const [commandOpen,setCommandOpen]=useState(false),[commandBusy,setCommandBusy]=useState(false),[commandError,setCommandError]=useState('');
@@ -32,6 +34,16 @@ function App() {
  const [journeyId,chooseJourney]=useState(initial.journey??''),[shareStatus,setShareStatus]=useState('');
  const loader=useMemo(()=>createGraphLoader(),[attempt]);
  const books=data?.books??BOOKS;
+ const groups=useMemo(()=>canonicalGroups(books),[books]);
+ const exploreBar=useRef(null);
+ useEffect(()=>{
+   const bar=exploreBar.current;if(!bar)return;
+   const measure=()=>bar.parentElement?.style.setProperty('--explore-bottom',(bar.offsetTop+bar.offsetHeight+8)+'px');
+   const observer=new ResizeObserver(measure);observer.observe(bar);measure();
+   return()=>observer.disconnect();
+ },[Boolean(data)]);
+
+ const scopeIds=useMemo(()=>booksInScope(collection,books),[collection,books]);
  const journeys=data?.manifest?.journeys??JOURNEYS;
  const [loadingParts,setLoadingParts]=useState(0),[partError,setPartError]=useState(null);
  const requestEpoch=useRef(0);
@@ -116,7 +128,8 @@ function App() {
    return()=>{active=false;};
  },[loader]);
  const scoped=useMemo(()=>data?scopeGraph(data,collection):null,[data,collection]);
- const baseVisible=useMemo(()=>scoped?constellation(scoped,mode):null,[scoped,mode]);
+ const baseVisible=useMemo(()=>scoped?(mode==='galaxy'?galaxyOverview(scoped):constellation(scoped,mode)):null,[scoped,mode]);
+ useEffect(()=>{if(mode==='full'&&data&&scopeIds.some(id=>!data.loadedBooks.has(id)))fetchPart(collection,false);},[mode,collection,Boolean(data),fetchPart]);
  const nodes=useMemo(()=>scoped?[...scoped.nodes.values()]:[],[scoped]);
  const options=useMemo(()=>nodes.filter(n=>n.type==='Concept').sort((a,b)=>label(a,language).localeCompare(label(b,language))),[nodes,language]);
  const commands=useMemo(()=>commandOptions({query,nodes,books,counts:data?.collectionCounts,scope:collection,language,journeys}),[query,nodes,books,data?.collectionCounts,collection,language,journeys]);
@@ -162,16 +175,18 @@ function App() {
  };
  const visible=useMemo(()=>{
    if(!baseVisible||!scoped)return baseVisible;
+   if(mode==='galaxy'&&topic==='all'&&!selected&&!path&&!journeyEdgeIds.length&&!verseEnabled)return baseVisible;
    const clean=mode==='canonical'?expandCanonicalFocus(baseVisible,scoped,{showAll:true}):baseVisible;
-   const focused=applyTopic(clean,topic);
+   const themed=applyTopic(scoped,topic);
+   const focused=mode==='galaxy'&&topic!=='all'?galaxyOverview({...scoped,nodes:new Map([...scoped.nodes].filter(([id,n])=>['Sutta','Vagga'].includes(n.type)||themed.nodes.has(id)))}):mode==='galaxy'?clean:applyTopic(clean,topic);
    const nodeIds=[...(path?.nodes??[]),...(selected?.kind==='node'?[selected.id]:[])];
    if(edge)nodeIds.push(edge.source_id,edge.target_id);
    const edgeIds=[...(path?.edges??[]),...journeyEdgeIds,...(edge?[edge.id]:[])];
-   const next=includeVerifiedFocus(focused,scoped,nodeIds,edgeIds,{allowContext:mode==='contextual',allowVerses:false,neighborhood:node?.id??''});
+   const next=includeVerifiedFocus(focused,scoped,nodeIds,edgeIds,{allowContext:mode==='contextual',allowVerses:mode==='full',neighborhood:node?.id??''});
    const withVerses=verseEnabled?withLocalVerses(next,scoped,{focus:node?.id,book:verseBook}):next;
    const neighbors=node?.id?withVerses.edges.filter(e=>e.source_id===node.id||e.target_id===node.id).sort((a,b)=>Number(b.relation_type==='mentions')-Number(a.relation_type==='mentions')||String(a.id).localeCompare(String(b.id))).slice(0,82):[];
    const keepEdges=[...edgeIds.slice(0,112),...neighbors.map(e=>e.id)];
-   return renderBudget(withVerses,{nodeLimit:180,edgeLimit:720,keep:nodeIds.slice(0,112),keepEdges});
+   return renderBudget(withVerses,{nodeLimit:mode==='full'?1800:mode==='galaxy'?1500:180,edgeLimit:mode==='full'?4200:720,keep:nodeIds.slice(0,112),keepEdges});
  },[mode,baseVisible,scoped,selected,edge,path,journeyEdgeIds,topic,verseEnabled,node,verseBook]);
  const selectMode=next=>{requestEpoch.current++;setMode(next);};
  const activateRoute=(result,needsCollection=false,graph=data)=>{
@@ -197,13 +212,13 @@ function App() {
  useEffect(()=>{
    if(!scoped||initialApplied.current)return;
    initialApplied.current=true;
-   if(initial.collection!=='all'&&!Object.hasOwn(books,initial.collection))setCollection('all');
+   if(initial.collection!=='all'&&!booksInScope(initial.collection,books).length)setCollection('all');
    if(initial.journey&&!journeys.some(j=>j.id===initial.journey))chooseJourney('');
    if(initial.node){
      const refBook=bookForReference(initial.node,books);
      const restoreBook=initialVerses;
      if(!scoped.nodes.has(initial.node)){
-       if(refBook&&(initial.collection==='all'||initial.collection===refBook)){
+       if(refBook&&booksInScope(initial.collection,books).includes(refBook)){
          const request=++requestEpoch.current;
          fetchPart(refBook).then(graph=>{if(request===requestEpoch.current&&graph&&!graph.nodes.has(initial.node))select(null);});
        }else select(null);
@@ -215,14 +230,14 @@ function App() {
      }
    }
    if(initial.from&&initial.to&&scoped.nodes.get(initial.from)?.type==='Concept'&&scoped.nodes.get(initial.to)?.type==='Concept')
-     routeFor(initial.from,initial.to,Object.hasOwn(books,initial.collection)?initial.collection:'all',data);
+     routeFor(initial.from,initial.to,booksInScope(initial.collection,books).length?initial.collection:'all',data);
    else {if(!scoped.nodes.has(initial.from))setA('');if(!scoped.nodes.has(initial.to))setB('');}
  },[scoped]);
  const openJourneyStep=(step,index,scroll=true)=>{
    if(!step.available||!step.edge)return;
    requestEpoch.current++;
    const e=step.edge;
-   if(collection!=='all'&&collection!==e.book)setCollection('all');
+   if(!scopeIds.includes(e.book))setCollection('all');
    if((journey?.steps??[step]).some(s=>s.edge&&[s.edge.source_id,s.edge.target_id].some(id=>isContextual(data.nodes.get(id)))))setMode('contextual');
    setVerseLocal({enabled:false,book:''});
    setComputed(null);setA('');setB('');setJourneyStep(index);
@@ -241,13 +256,16 @@ function App() {
    const first=journey.steps.findIndex(step=>step.available);
    if(first>=0)openJourneyStep(journey.steps[first],first,false);
  },[data]);
- const summary=Object.keys(books).filter(book=>collection==='all'||book===collection).map(book=>{
-   const counts=data?.collectionCounts?.[book];
-   return {book,count:book==='dhp'?counts?.receipts??null:counts?.suttas??null,rows:counts?.receipts??null};
+ const summary=groups.flatMap(group=>{
+   const packs=group.packs.filter(id=>scopeIds.includes(id));
+   if(!packs.length)return [];
+   const counts=packs.map(id=>data?.collectionCounts?.[id]);
+   const total=k=>counts.every(c=>Number.isInteger(c?.[k]))?counts.reduce((n,c)=>n+c[k],0):null;
+   return [{book:group.id,title:packs.length===1&&collection!=='all'&&collection===packs[0]?collectionLabel(packs[0],language,books):canonicalName(group,language),count:total(group.id==='dhp'?'receipts':'suttas'),rows:total('receipts')}];
  });
  const setScope=value=>{requestEpoch.current++;setCollection(value);clearSelection();chooseJourney('');setComputed(null);setA('');setB('');};
- const totalEdges=collection==='all'?data?.corpusCounts?.edges:data?.collectionCounts?.[collection]?.edges;
- const unloadedFocusBooks=node?[...data.entityAttestations.get(node.id)?.keys()??[]].filter(book=>!data.loadedBooks.has(book)&&(collection==='all'||collection===book)):[];
+ const totalEdges=collection==='all'?data?.corpusCounts?.edges:scopeIds.reduce((sum,book)=>sum+(data?.collectionCounts?.[book]?.edges??0),0);
+ const unloadedFocusBooks=node?[...data.entityAttestations.get(node.id)?.keys()??[]].filter(book=>!data.loadedBooks.has(book)&&scopeIds.includes(book)):[];
  const entities=nodes.filter(n=>(n.type==='Concept'||n.type==='Person')&&!isContextual(n)).length;
  const phraseCount=nodes.filter(isContextual).length;
  const displayJourney=journey?localizedJourney(journey,language):null;
@@ -257,7 +275,7 @@ function App() {
    return {id,edge:link,reverse,available:true,anchor:data.anchors.get(link.sutta_ref),manifest:data.manifest,record:data.records.get(link.sutta_ref),title:label(data.nodes.get(path.nodes[index]),language)+(reverse?' ← ':' → ')+label(data.nodes.get(path.nodes[index+1]),language)};
  })??[];
  const journeySteps=journey?.steps.map((step,index)=>({...step,id:index,title:displayJourney?.steps?.[index]?.title??step.title,anchor:step.receipt?.anchor,edge:step.edge,manifest:data.manifest,record:data.records.get(step.sutta_ref),reverse:false}))??[];
- const legend=[['#E5B567',Object.keys(books).length===3?'threeTexts':'crossTextBridge'],['#5EEAD4','canonical'],...((mode==='contextual'&&phraseCount)||[...(visible?.nodes.values()??[])].some(isContextual)?[['#A78BFA','contextual']]:[])];
+ const legend=[...(mode==='galaxy'?[['#bc9aff','attestedLinks']]:[]),['#E5B567',Object.keys(books).length===3?'threeTexts':'crossTextBridge'],['#5EEAD4','canonical'],...((mode==='contextual'&&phraseCount)||[...(visible?.nodes.values()??[])].some(isContextual)?[['#A78BFA','contextual']]:[])];
  const closeJourney=()=>{chooseJourney('');clearSelection();};
  const clearPath=()=>{requestEpoch.current++;setComputed(null);setA('');setB('');};
  const setActiveReceipt=(ref,edge)=>{receiptId(ref);setReceiptOverride(edge?.sutta_ref===ref?edge:null);};
@@ -268,10 +286,10 @@ function App() {
   <main className="cosmos-floor" aria-label={l('graphRegion')}>
    {error?<div className="scene-state glass" role="alert"><h2>{l(error==='mismatch'?'dataMismatch':'loadError')}</h2><button type="button" onClick={()=>error==='mismatch'?location.reload():retry(n=>n+1)}>{l(error==='mismatch'?'reloadData':'retry')}</button></div>:
     !data?<div className="scene-state glass" role="status">{l('loading')}</div>:
-    visible.nodes.size?<Cosmos data={visible} pick={pick} path={path} selected={selected} language={language} mode={mode} inspecting={inspecting} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>openInspector(true)}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
+    visible.nodes.size?<Cosmos data={visible} pick={(kind,id)=>{if(kind==='node'&&id.startsWith('galaxy:')){setScope(bookScope(id.slice(7)));return;}const pack=kind==='node'?bookForReference(id,books):null;if(pack&&!data.loadedBooks.has(pack))fetchPart(pack);pick(kind,id);}} path={path} selected={selected} language={language} mode={mode} inspecting={inspecting} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>openInspector(true)}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
   </main>
   <header className="masthead glass">
-   <div className="site-id"><span className="eyebrow">{l('collectionCount',{count:Object.keys(books).length})}</span><h1>{l('siteTitle')}</h1></div>
+   <div className="site-id"><span className="eyebrow">{l('collectionCount',{count:groups.length})}</span><h1>{l('siteTitle')}</h1></div>
    <div className="command-launch"><span className="command-icon" aria-hidden="true">⌕</span><input type="search" ref={launcher} aria-haspopup="dialog" aria-expanded={commandOpen} aria-label={l('commandSearch')} placeholder={l('commandPlaceholder')} value="" onClick={openCommand} onChange={e=>{search(e.target.value);openCommand();}} onKeyDown={e=>{if(e.key==='Enter'||e.key==='/'){e.preventDefault();openCommand();}}}/><kbd aria-hidden="true">/</kbd></div>
    <div className="header-controls">
     <div className="language-buttons" role="group" aria-label={l('labels')}>{[['en','EN','languageEnglish'],['sinhala','සිං','languageSinhala'],['pali','පාලි','languagePali']].map(([id,short,name])=><button type="button" key={id} aria-label={l(name)} title={l(name)} aria-pressed={language===id} onClick={()=>chooseLanguage(id)}>{short}</button>)}</div>
@@ -280,11 +298,12 @@ function App() {
   </header>
   <CommandPalette language={language} launcher={launcher} open={commandOpen} onClose={closeCommand} query={query} onQuery={value=>{commandEpoch.current++;setCommandBusy(false);setCommandError('');search(value);}} groups={commands} onChoose={chooseCommand} busy={commandBusy} error={commandError}/>
   {data&&<>
-   <nav className="view-controls explore-tools glass" aria-label={l('topicFilters')}>
+   <nav ref={exploreBar} className="view-controls explore-tools glass" aria-label={l('topicFilters')}>
     <div className="topic-pills" role="group" aria-label={l('topicFilters')}>{TOPICS.map(([id,name])=><button type="button" key={id} aria-pressed={topic===id} onClick={()=>{requestEpoch.current++;setTopic(id);clearSelection();chooseJourney('');setComputed(null);setA('');setB('');}}>{l(name)}</button>)}</div>
     <div className="secondary-controls">
-     <label className="collection-filter"><span className="sr-only">{l('collection')}</span><select value={collection} onChange={e=>setScope(e.target.value)}><option value="all">{l('allCollections')}</option>{Object.keys(books).map(book=><option key={book} value={book}>{collectionLabel(book,language,books)}</option>)}</select></label>
-     <button type="button" className="context-toggle" aria-pressed={mode==='contextual'} onClick={()=>selectMode(mode==='contextual'?'canonical':'contextual')}>{l('showContextual')}</button>
+     <label className="collection-filter"><span className="sr-only">{l('collection')}</span><select value={collection} onChange={e=>setScope(e.target.value)}><option value="all">{l('allCollections')}</option>{groups.map(group=>group.packs.length===1?<option key={group.id} value={group.packs[0]}>{canonicalName(group,language)}</option>:<optgroup key={group.id} label={canonicalName(group,language)}><option value={bookScope(group.id)}>{canonicalName(group,language)} · {l('allBookChapters')}</option>{group.packs.map(book=><option key={book} value={book}>{collectionLabel(book,language,books)}</option>)}</optgroup>)}</select></label>
+     <div className="cosmos-switch" role="group" aria-label={l('viewMode')}>{[['galaxy','galaxyMode'],['canonical','conceptMode'],['full','fullMode']].map(([value,copy])=><button key={value} type="button" aria-pressed={mode===value||value==='canonical'&&mode==='contextual'} onClick={()=>selectMode(value)}>{l(copy)}</button>)}</div>
+     {(mode==='canonical'||mode==='contextual')&&<button type="button" className="context-toggle" aria-pressed={mode==='contextual'} onClick={()=>selectMode(mode==='contextual'?'canonical':'contextual')}>{l('showContextual')}</button>}
      <button className="icon-button" type="button" onClick={copyLink} aria-label={l('share')} title={l('share')}><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d="M5 5h6v6M11 5 5 11"/><rect x="2" y="2" width="12" height="12" rx="3"/></svg></button>
      <button className="icon-button inspector-toggle" type="button" ref={inspectorButton} aria-label={l(inspecting?'closeInspector':'openInspector')} aria-expanded={inspecting} aria-controls="graph-inspector" onClick={()=>inspecting?closeInspector(false):openInspector(true)} title={l('inspector')}>☰</button>
      <span className="share-status" role="status">{shareStatus==='Link copied'?l('copied'):''}</span>{shareStatus==='Copy this link'&&<input ref={shareInput} readOnly value={location.href} aria-label={l('copyFailed')}/>}
@@ -294,7 +313,7 @@ function App() {
    <section className="legend glass" aria-label={l('worldStats')}>
     <div className="legend-keys">{legend.map(([clr,name])=><span key={name}><i style={{background:clr}}/>{l(name)}</span>)}</div>
     <details className="inventory"><summary>{l('visibleCounts',{nodes:visible.nodes.size,links:visible.edges.length})}</summary>
-     <div className="stats" aria-label={l('worldStats')}>{summary.map(({book,count,rows})=><span key={book}>{collectionLabel(book,language,books)} · {l(book==='dhp'?'verse':'sutta')} <strong>{count??'—'}</strong>{book!=='dhp'&&<> · {l('segments')} <strong>{rows??'—'}</strong></>}</span>)}<span>{l('verifiedLinks',{count:totalEdges??scoped.edges.length})}</span><span>{l('canonical')} <strong>{entities}</strong></span><span>{l('contextual')} <strong>{phraseCount}</strong></span></div>
+     <div className="stats" aria-label={l('worldStats')}>{summary.map(({book,count,rows,title})=><span key={book}>{title} · {l(book==='dhp'?'verse':'sutta')} <strong>{count??'—'}</strong>{book!=='dhp'&&<> · {l('segments')} <strong>{rows??'—'}</strong></>}</span>)}<span>{l('verifiedLinks',{count:totalEdges??scoped.edges.length})}</span><span>{l('canonical')} <strong>{entities}</strong></span><span>{l('contextual')} <strong>{phraseCount}</strong></span></div>
     </details>
     {visible.renderLimited&&<p className="subtle">{l('renderLimit')}</p>}
    </section>

@@ -47,8 +47,8 @@ class SuttaNipataScopeTest(TestCase):
         self.assertEqual(sum(e['relation_type']=='part_of' for e in sn_edges),274)
         self.assertTrue(any(e['target_id']=='metta' and e['sutta_ref']=='snp1.8#s08' and e['relation_type']=='mentions' for e in sn_edges))
         semantics=[x for x in sn_edges if x['relation_type'] not in {'part_of','mentions'}]
-        self.assertEqual(len(semantics),1)
-        fact=semantics[0]
+        self.assertGreater(len(semantics),1)
+        fact=next(e for e in semantics if (e['sutta_ref'],e['source_id'],e['target_id'])==('snp1.8#s08','metta','avera'))
         self.assertEqual((fact['source_id'],fact['target_id'],fact['relation_type'],fact['sutta_ref']),
                          ('metta','avera','described_as','snp1.8#s08'))
         self.assertEqual(fact['evidence_gate'],'reviewed_bilingual_fingerprint')

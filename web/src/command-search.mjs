@@ -1,3 +1,4 @@
+import {scopePacks} from './canonical-books.mjs';
 import {bookForReference} from './graph-loader.mjs';
 import {key,label} from './logic.mjs';
 import {searchJourney,searchKeys,searchTerms} from './search-aliases.mjs';
@@ -20,7 +21,7 @@ export function commandOptions({query,nodes,books,counts,scope='all',language='e
  }
  const known=COMMAND_GROUPS.some(kind=>groups.get(kind).some(x=>x.id===normalized));
  const verseMatch=/^dhp([1-9]\d*)$/.exec(normalized);
- if(!known&&recognized&&!normalized.includes('-vagga-')&&(scope==='all'||scope===recognized)&&
+ if(!known&&recognized&&!normalized.includes('-vagga-')&&scopePacks(scope,books).includes(recognized)&&
     (!verseMatch||!counts?.dhp?.receipts||Number(verseMatch[1])<=counts.dhp.receipts)){
    const kind=normalized.includes('#s')||verseMatch?'verse':'sutta';
    groups.get(kind).push({id:normalized,kind,rank:0,book:recognized,title:normalized});

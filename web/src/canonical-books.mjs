@@ -1,0 +1,27 @@
+const names={
+ dhp:['Dhammapada','ධම්මපදය','ධම්මපදං'], ud:['Udāna','උදානය','උදානං'],
+ iti:['Itivuttaka','ඉතිවුත්තකය','ඉතිවුත්තකං'], snp:['Sutta Nipāta','සුත්ත නිපාතය','සුත්තනිපාතො'],
+ khp:['Khuddakapāṭha','ඛුද්දකපාඨය','ඛුද්දකපාඨො'], thag:['Theragāthā','ථේරගාථා','ථෙරගාථා'],
+};
+export const canonicalId=(books,id)=>books[id]?.canonical_book??id;
+export const canonicalName=(group,language)=>group.names[language]??group.names.en;
+export function canonicalGroups(books){
+ const groups=new Map();
+ for(const [pack,metadata] of Object.entries(books??{})){
+  const id=canonicalId(books,pack), raw=books[id]??metadata;
+  const [en,sinhala,pali]=names[id]??[raw.label??id,raw.titles?.si??raw.label??id,raw.titles?.pi??raw.label??id];
+  if(!groups.has(id))groups.set(id,{id,names:{en,sinhala,pali},color:raw.color,packs:[]});
+  groups.get(id).packs.push(pack);
+ }
+ for(const g of groups.values())g.packs.sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+ return [...groups.values()].sort((a,b)=>{
+  const keys=Object.keys(names),rank=id=>keys.includes(id)?keys.indexOf(id):keys.length;
+  return rank(a.id)-rank(b.id)||a.id.localeCompare(b.id);
+ });
+}
+export const bookScope=id=>'book-'+id;
+export function scopePacks(scope,books){
+ if(scope==='all')return Object.keys(books);
+ if(scope?.startsWith('book-'))return canonicalGroups(books).find(g=>bookScope(g.id)===scope)?.packs??[];
+ return Object.hasOwn(books,scope)?[scope]:[];
+}

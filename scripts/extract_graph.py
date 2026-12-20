@@ -1,7 +1,7 @@
 """Extract explicit, bounded assertions plus bilingual concept mentions."""
 import json
 from lexicon import entries, match
-from reviewed_lexicon import sides, baseline_pairs
+from reviewed_lexicon import sides, baseline_pairs, canonical_sides
 from reviewed_semantics import V3, LABELS_V3
 from packs import PACKS, ENTITY_TYPES, CANONICAL_PROMOTIONS
 from itivuttaka_graph import ITI_LABELS, SEMANTIC_ITI, ITI_MENTIONS, iti_mention_sides
@@ -74,11 +74,18 @@ def node(id,type,pali,si,en,description):
     return obj
 
 def mention_sides(adapter,row,key):
-    if adapter in {'snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10'}:
-        return sides(row,key,LEX) if key in SNP_TERMS else (False,False)
     if adapter=='dhp':
-        return (True,True) if contextual_epithet(row,key) else sides(row,key,LEX) if key in LEX else (False,False)
-    return {'ud':udana_mention_sides,'iti':iti_mention_sides}[adapter](row,key)
+        if contextual_epithet(row,key):
+            return True,True
+        if key in LEX:
+            return sides(row,key,LEX)
+    elif adapter=='ud' and key in UD_MENTIONS:
+        return udana_mention_sides(row,key)
+    elif adapter=='iti' and key in ITI_MENTIONS:
+        return iti_mention_sides(row,key)
+    elif adapter not in {'dhp','ud','iti'} and key in FORMER_PILOT_TERMS:
+        return sides(row,key,LEX)
+    return canonical_sides(row,key,CANONICAL_TERMS) if key in CANONICAL_TERMS else (False,False)
 
 def mention_candidates(pack,rows,prior):
     terms=TERMS[pack.adapter]
@@ -94,8 +101,27 @@ def mention_candidates(pack,rows,prior):
 def edge(row,s,t,r):
     return dict(source_id=s,target_id=t,relation_type=r,sutta_ref=row['id'],evidence_quote_pali=row['pali'],evidence_quote_sinhala=row['sinhala'],status='needs_review')
 
-SNP_TERMS={k:LEX[k] for k in UD_MENTIONS}
-TERMS={'dhp':LEX,'ud':UD_MENTIONS,'iti':ITI_MENTIONS,'snp':SNP_TERMS,'snp-2':SNP_TERMS,'snp-3':SNP_TERMS,'snp-4':SNP_TERMS,'snp-5':SNP_TERMS,'khp':SNP_TERMS,'thag':SNP_TERMS,'thag-2':SNP_TERMS,'thag-3':SNP_TERMS,'thag-4':SNP_TERMS,'thag-5':SNP_TERMS,'thag-6':SNP_TERMS,'thag-7':SNP_TERMS,'thag-8':SNP_TERMS,'thag-9':SNP_TERMS,'thag-10':SNP_TERMS}
+# Keep existing receipt-scoped and book-specific aliases, but all books now
+# search the complete canonical inventory, including the promoted concepts.
+FORMER_PILOT_TERMS=frozenset(UD_MENTIONS)
+PROMOTED_TERMS={
+    'becoming':(('භව',),('භව',)),
+    'contact':(('ඵස්ස',),('පහස','ස්පර්ශ')),
+    'feeling':(('වෙදනා',),('වේදනා','වෙදනා')),
+    'ignorance':(('අවිජ්ජා',),('අවිද්‍යා','අවිජ්ජා')),
+    'lust':(('රාග',),('රාග',)),
+}
+if set(PROMOTED_TERMS)!=set(CANONICAL_PROMOTIONS):
+    raise ValueError('Promoted ontology headwords and lexical inventory differ')
+CANONICAL_TERMS={**LEX,**PROMOTED_TERMS,
+    'vera':(('වෙර',),('වෛර','වෙර')),
+    'avera':(('අවෙර',),('අවෛර','අවෙර')),
+    'dhamma':(('ධම්ම',),('ධර්ම','ධම්ම')),
+}
+if set(CANONICAL_TERMS)!=set(LABELS)|set(CANONICAL_PROMOTIONS):
+    raise ValueError('Canonical nodes and lexical inventory differ')
+_PACK_TERMS={'ud':UD_MENTIONS,'iti':ITI_MENTIONS}
+TERMS={p.adapter:{**CANONICAL_TERMS,**_PACK_TERMS.get(p.adapter,{})} for p in PACKS}
 PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{},'snp-2':{},'snp-3':{},'snp-4':{},'snp-5':{},'khp':{},'thag':{},'thag-2':{},'thag-3':{},'thag-4':{},'thag-5':{},'thag-6':{},'thag-7':{},'thag-8':{},'thag-9':{},'thag-10':{}}
 # Promotions change metadata only; existing corpus labels and rules remain authoritative.
 for _promoted_id,_expected_pali in CANONICAL_PROMOTIONS.items():

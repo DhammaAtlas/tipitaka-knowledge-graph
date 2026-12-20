@@ -1,7 +1,8 @@
 /** UI text only. Do not pass source excerpts or editorial metadata to t(). */
 const copy={
  mcpLaunch:['AI සම්බන්ධ කරන්න (MCP)','Connect AI (MCP)'],
- collectionCount:['ග්‍රන්ථ {count}','{count} collections'],
+ collectionCount:['ග්‍රන්ථ {count}','{count} canonical books'],
+ galaxyMode:['ග්‍රන්ථ මන්දාකිණි','Galaxy Cosmos'],conceptMode:['සංකල්ප ජාලය','Concept Web'],fullMode:['සියලු පාඨ','Full Verses'],viewMode:['දර්ශන ආකාරය','View mode'],allBookChapters:['සියලු පරිච්ඡේද','All chapters'],attestedLinks:['පාඨ සඳහන්වීම්','Text attestations'],
  commandSearch:['ත්‍රිපිටකය සොයන්න','Search the Tipiṭaka'],
  commandTitle:['ත්‍රිපිටක සෙවුම','Search the Tipiṭaka'],
  commandClose:['සෙවුම් කවුළුව වසන්න','Close search'],
@@ -186,7 +187,7 @@ const collections={
 export const chromeLanguage=lang=>lang==='en'||lang==='english'?'en':'si';
 const at=(options,lang)=>options?.[chromeLanguage(lang)==='en'?1:0];
 const paliChrome={
- siteTitle:'තිපිටක ධම්මචිත්තං', mcpLaunch:'AI (MCP)', collectionCount:'ගන්ථා {count}',
+ siteTitle:'තිපිටක ධම්මචිත්තං', mcpLaunch:'AI (MCP)', collectionCount:'ගන්ථා {count}', galaxyMode:'ගන්ථමණ්ඩලානි',conceptMode:'ධම්මජාලං',fullMode:'සබ්බපාඨා',viewMode:'දස්සනං',allBookChapters:'සබ්බවග්ගා',attestedLinks:'පාඨනිද්දෙසා',
  commandSearch:'තිපිටකං විචිනථ', commandTitle:'තිපිටකවිචයො',
  commandPlaceholder:'ධම්මං, සුත්තං වා ගාථං විචිනථ…',
  commandConcepts:'ධම්මා',commandSuttas:'සුත්තානි',commandVerses:'ගාථායො',commandGuides:'අනුපුබ්බපාඨා',

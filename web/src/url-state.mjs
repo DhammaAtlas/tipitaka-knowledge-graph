@@ -1,11 +1,12 @@
+import {canonicalGroups,bookScope} from './canonical-books.mjs';
 import {validPackId} from './manifest.mjs';
 import {JOURNEYS} from './journeys.mjs';
 
 export const DEFAULT_URL_STATE=Object.freeze({
- node:'',from:'',to:'',mode:'canonical',collection:'all',language:'en',journey:'',
+ node:'',from:'',to:'',mode:'galaxy',collection:'all',language:'en',journey:'',
 });
 const allowed={
- mode:new Set(['canonical','contextual','full']),
+ mode:new Set(['galaxy','canonical','contextual','full']),
  collection:new Set(['all','dhp','ud','iti']),
  language:new Set(['si','pi','en']),
  journey:new Set(JOURNEYS.map(j=>j.id)),
@@ -19,9 +20,9 @@ function normalize(state,{manifest=null,defer=false}={}){
  }
  for(const [field,values] of Object.entries(allowed)){
    const value=typeof state[field]==='string'?state[field].toLowerCase():null;
-   const group=field==='collection'&&manifest?new Set(['all',...Object.keys(manifest.collections)]):
+   const group=field==='collection'&&manifest?new Set(['all',...Object.keys(manifest.collections),...canonicalGroups(manifest.collections).map(g=>bookScope(g.id))]):
       field==='journey'&&manifest?new Set(manifest.journeys.map(j=>j.id)):values;
-   const provisional=defer&&(field==='collection'&&validPackId(value)||field==='journey'&&typeof value==='string'&&/^[a-z0-9-]{1,76}$/.test(value));
+   const provisional=defer&&(field==='collection'&&(validPackId(value)||typeof value==='string'&&/^book-[a-z0-9-]+$/.test(value))||field==='journey'&&typeof value==='string'&&/^[a-z0-9-]{1,76}$/.test(value));
    if(group.has(value)||provisional)out[field]=value;
  }
  return out;

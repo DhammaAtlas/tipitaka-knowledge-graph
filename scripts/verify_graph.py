@@ -4,11 +4,11 @@ from collections import Counter
 from ingest_bjt import INDEX, INPUTS, PIN, COLLECTIONS, build_corpus, dump, receipt_index, record_metadata
 from udana_graph import contextual_epithet
 from packs import PACKS, ENTITY_TYPES, EDITORIAL_CONDITIONS
-from reviewed_lexicon import diagnostics, sides
+from reviewed_lexicon import diagnostics, canonical_sides
 from reviewed_semantics import fingerprint, summary
 from report_context import build_context
 from integrity_audit import audit_verified_graph
-from extract_graph import GRAPH, BASELINE_LEX, LEX, SEMANTIC, TYPE_SET, extract_nodes, mention_sides, TERMS, FINGERPRINT_RULES
+from extract_graph import GRAPH, BASELINE_LEX, LEX, SEMANTIC, TYPE_SET, extract_nodes, mention_sides, TERMS, CANONICAL_TERMS, FINGERPRINT_RULES
 
 NODE_KEYS={'id','type','name_pali','name_sinhala','name_en','description'}
 EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_pali','evidence_quote_sinhala','status'}
@@ -62,25 +62,27 @@ def mention_telemetry(index,accepted,quarantined):
         approved=sum(counter[stage,'verified'] for stage in common)
         held=sum(counter[stage,'quarantined'] for stage in common)
         report[pack.id]=dict(eligible_records=checked,enabled_lexical_targets=len(TERMS[pack.adapter]),
+            canonical_targets_scanned=len(CANONICAL_TERMS),
+            canonical_record_target_pairs=checked*len(CANONICAL_TERMS),
             eligible_record_target_pairs=checked*len(TERMS[pack.adapter]),
             common_candidates=approved+held,common_verified=approved,common_quarantined=held,by_stage=by_stage)
     return report
 
 def common_probe_telemetry(index):
     """One identical normalized matcher and target inventory; diagnostic only."""
-    target_ids=sorted(set.intersection(*(set(TERMS[p.adapter]) for p in PACKS)))
+    target_ids=sorted(CANONICAL_TERMS)
     output={}
     for pack in PACKS:
         rows=pack.rows(index)
         counts=dict.fromkeys(('bilingual','pali_only','sinhala_only','neither'),0)
         for row in rows:
             for key in target_ids:
-                a,b=sides(row,key,LEX)
+                a,b=canonical_sides(row,key,CANONICAL_TERMS)
                 stage='bilingual' if a and b else 'pali_only' if a else 'sinhala_only' if b else 'neither'
                 counts[stage]+=1
         output[pack.id]=dict(eligible_records=len(rows),eligible_record_target_pairs=len(rows)*len(target_ids),
                              **counts)
-    return dict(target_ids=target_ids,matcher='identical_reviewed_lexicon_sides',books=output,
+    return dict(target_ids=target_ids,matcher='identical_portable_canonical_sides',books=output,
                 scope='Diagnostic only: does not create or verify an edge. Dhammapada uses complete numbered verses; Udana and Itivuttaka use individual aligned BJT segments.')
 
 def verify(index,nodes,candidates):
@@ -313,9 +315,9 @@ if __name__=='__main__':
     report['collections']=by_book
     report['matched_target_probe']=common_probe_telemetry(index)
     report['telemetry_notes']={
-        'common_candidate':'A vetted Pāli or Sinhala side match under the same discovery rule. A verified mention requires both, with exact pinned receipts.',
+        'common_candidate':'A vetted Pāli or Sinhala side match under the canonical inventory or a preserved book-specific rule. A verified mention requires both, with exact pinned receipts.',
         'legacy_only':'Historical Dhammapada discovery hints are retained separately and do not enter the common-candidate totals.',
-        'denominator':'Eligible paired records × enabled lexical targets; target inventories and verse/segment granularity differ by collection.',
+        'denominator':'Eligible paired records × enabled lexical targets; the 64 canonical targets are scanned in every pack; legacy extras and verse/segment granularity can differ.',
         'matched_target_probe':'This separate probe uses identical lexical targets and matcher across books; its sample units differ and its hits do not authorize graph links.',
         'interpretation':'Verification yield is not measured precision or recall: there is no exhaustively labelled benchmark.',
     }

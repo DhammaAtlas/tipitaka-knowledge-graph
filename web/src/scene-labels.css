@@ -12,3 +12,8 @@
 /* Screen-placement is collision-checked per frame; do not interpolate through another pill.
    The site-wide reduced-motion duration accidentally enables default "all" transitions. */
 .scene-label{transition-property:none!important;animation:none!important}
+.galaxy-fallback{position:absolute;inset:10% 3% 15%;display:grid;place-items:center;pointer-events:none}
+.galaxy-fallback svg{width:100%;height:100%;min-height:0;filter:drop-shadow(0 0 4px #98ace455)}
+.galaxy-fallback-choices{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;max-width:100%;pointer-events:auto}
+.galaxy-fallback-choices button{border-radius:999px;background:#111827ed;color:#fff5dc;padding:.25rem .6rem;min-width:0}
+.galaxy-fallback+.webgl-fallback{top:auto;bottom:24px;z-index:3}
