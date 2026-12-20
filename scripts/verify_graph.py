@@ -215,17 +215,23 @@ if __name__=='__main__':
         documented_crosswalk_rows=snp['documented_crosswalk_rows'],
         rejected_crosswalk_rows=snp['rejected_crosswalk_rows'])
     cula=index['culavagga']
-    by_book['snp-2'].update(scope='Sn 2 Cūḷavagga only, physical shard of Sutta Nipāta; Sn 4–5 are not indexed.',
+    by_book['snp-2'].update(scope='Sn 2 Cūḷavagga only, physical shard of Sutta Nipāta; other chapters are accounted for separately.',
         canonical_book='snp',suttas=len(cula['suttas']),segments=len(cula['segments']),vaggas=len(cula['chapters']),
         numbered_gatha_rows=cula['gatha_rows'],prose_rows=cula['prose_rows'],range_receipts=cula['range_receipts'],
         summary_rows_excluded=cula['summary_rows_excluded'],
         documented_crosswalk_rows=cula['documented_crosswalk_rows'],rejected_crosswalk_rows=cula['rejected_crosswalk_rows'])
     maha=index['mahavagga_snp']
-    by_book['snp-3'].update(scope='Sn 3 Mahāvagga only; a physical shard of Sutta Nipāta. Sn 4–5 are not indexed.',
+    by_book['snp-3'].update(scope='Sn 3 Mahāvagga only; a physical shard of Sutta Nipāta. Other chapters are accounted for separately.',
         canonical_book='snp',suttas=len(maha['suttas']),segments=len(maha['segments']),vaggas=len(maha['chapters']),
         numbered_gatha_rows=maha['gatha_rows'],prose_rows=maha['prose_rows'],range_receipts=maha['range_receipts'],
         summary_rows_excluded=maha['summary_rows_excluded'], documented_crosswalk_rows=maha['documented_crosswalk_rows'],
         rejected_crosswalk_rows=maha['rejected_crosswalk_rows'])
+    attha=index['atthakavagga_snp']
+    by_book['snp-4'].update(scope='Sn 4 Aṭṭhakavagga only; a physical shard of Sutta Nipāta. Sn 5 is not indexed.',
+        canonical_book='snp',suttas=len(attha['suttas']),segments=len(attha['segments']),vaggas=len(attha['chapters']),
+        numbered_gatha_rows=attha['gatha_rows'],prose_rows=attha['prose_rows'],range_receipts=attha['range_receipts'],
+        summary_rows_excluded=attha['summary_rows_excluded'], documented_crosswalk_rows=attha['documented_crosswalk_rows'],
+        editorial_labels_excluded=attha['editorial_labels_excluded'], rejected_crosswalk_rows=attha['rejected_crosswalk_rows'])
     concepts={n['id'] for n in nodes if n['type'] in {'Concept','Person','Place','Event'}}
     memberships={k:set() for k in concepts}
     for e in ok:

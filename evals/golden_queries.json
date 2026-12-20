@@ -34,6 +34,9 @@
     {"id":"receipt-maha-pabbajja-opening","tool":"get_verse_receipt","args":{"ref":"snp3.1#s01","collection":"snp-3"},"expect":{"kind":"receipt","ref":"snp3.1#s01","anchor":"kn-snp-3/0-3"}},
     {"id":"receipt-maha-nalaka-bjt-686","tool":"get_verse_receipt","args":{"ref":"snp3.11#s05","collection":"snp-3"},"expect":{"kind":"receipt","ref":"snp3.11#s05","anchor":"kn-snp-3/46-0"}},
     {"id":"path-maha-grief-conditions-dukkha","tool":"find_sutta_path","args":{"from_concept":"grief","to_concept":"dukkha","directed":true,"collection":"snp-3"},"expect":{"kind":"path","first":["grief","conditions","dukkha","snp3.8#s13"],"direction":"forward"}},
+    {"id":"receipt-attha-opening","tool":"get_verse_receipt","args":{"ref":"snp4.1#s01","collection":"snp-4"},"expect":{"kind":"receipt","ref":"snp4.1#s01","anchor":"kn-snp-4/0-3"}},
+    {"id":"receipt-attha-final","tool":"get_verse_receipt","args":{"ref":"snp4.16#s21","collection":"snp-4"},"expect":{"kind":"receipt","ref":"snp4.16#s21","anchor":"kn-snp-4/31-6"}},
+    {"id":"path-attha-contact-conditions-feeling","tool":"find_sutta_path","args":{"from_concept":"contact","to_concept":"feeling","directed":true,"collection":"snp-4"},"expect":{"kind":"path","first":["contact","conditions","feeling","snp4.11#s09"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

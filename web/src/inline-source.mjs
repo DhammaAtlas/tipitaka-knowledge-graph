@@ -1,3 +1,4 @@
+import {buildAtthaLocatorMap} from './attha-source.mjs';
 import {buildMahaLocatorMap} from './maha-source.mjs';
 import {buildCulaLocatorMap} from './cula-source.mjs';
 import {buildSnpLocatorMap} from './snp-source.mjs';
@@ -122,6 +123,7 @@ function parseLocator(locator){
     throw Error('Invalid Uragavagga citation.');
   if(meta.reader==='snp-2'&&!/^snp2\.(?:[1-9]|1[0-4])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref))throw Error('Invalid Cūḷavagga citation.');
   if(meta.reader==='snp-3'&&(!/^snp3\.(?:[1-9]|1[0-2])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)||locator.record?.source_entries!==undefined||locator.record?.bjt_anchor_end!==undefined))throw Error('Invalid Mahāvagga citation.');
+  if(meta.reader==='snp-4'&&(!/^snp4\.(?:[1-9]|1[0-6])#s(?:0[1-9]|[1-9]\d{1,2})$/.test(locator.sutta_ref)||locator.record?.source_entries!==undefined||locator.record?.bjt_anchor_end!==undefined))throw Error('Invalid Aṭṭhakavagga citation.');
   return {...loc,n,book,books,meta,sutta_ref:locator.sutta_ref,bjt_anchor:locator.bjt_anchor,record:locator.record};
 }
 export function resolveRangeReceipt(source,locator){
@@ -185,7 +187,7 @@ export function createInlineReceiptLoader({
   }
   return async function loadInlineReceipt(locator) {
     const target=parseLocator(locator),meta=target.meta,key=[meta.hash,meta.reader,meta.file].join(':');
-    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):meta.reader==='snp'?buildSnpLocatorMap(book):meta.reader==='snp-2'?buildCulaLocatorMap(book):meta.reader==='snp-3'?buildMahaLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
+    if(!pending.has(key))pending.set(key,getVerifiedSource(meta).then(book=>({book,map:meta.reader==='ud'?buildUdLocatorMap(book):meta.reader==='iti'?buildItiLocatorMap(book):meta.reader==='snp'?buildSnpLocatorMap(book):meta.reader==='snp-2'?buildCulaLocatorMap(book):meta.reader==='snp-3'?buildMahaLocatorMap(book):meta.reader==='snp-4'?buildAtthaLocatorMap(book):null})).catch(error=>{pending.delete(key);throw error;}));
     const {book,map}=await pending.get(key);
     if(meta.reader==='snp-2'){
       const pair=map.get(target.sutta_ref), actual=target.record?.source_entries;
