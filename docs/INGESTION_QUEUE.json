@@ -1009,12 +1009,35 @@
   "latest_release": {
     "collection": "thag-10",
     "unit": "kn-thag-10",
-    "verified_edges": 6328,
-    "cross_text_hubs": 49,
-    "hubs_in_all_released_canonical_books": 8,
-    "hubs_in_all_released_physical_shards": 0,
+    "verified_edges": 8251,
+    "cross_text_hubs": 67,
+    "hubs_in_all_released_canonical_books": 20,
+    "hubs_in_all_released_physical_shards": 1,
     "exact_receipts": 4092,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T18:07:48.534Z"
+    "completed_at": "2026-12-20T18:51:20.003Z"
+  },
+  "latest_graph_upgrade": {
+    "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
+    "completed_at": "2026-12-20T18:51:20.003Z",
+    "adding_corpus_units": false,
+    "canonical_lexical_targets": 64,
+    "physical_shards": 19,
+    "canonical_books": 6,
+    "new_verified_mentions": 1829,
+    "new_semantic_receipts": 94,
+    "total_semantic_receipts": 245,
+    "code_commit": "10f1e28d04eb3a94a91a6926fc0e5b28cfaa2dac",
+    "asset_commit": "67ceba7b63bd1ac75ede7511854cd6150d63eab2",
+    "ci_run_id": 50665522903,
+    "unit_tests_passed": 200,
+    "grounding": {
+      "local_passed": 78,
+      "live_passed": 78,
+      "total": 78,
+      "receipt_occurrences_checked": 232
+    },
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_9c22a9e8dac48191812ec2ba62cdaa25",
+    "site_deployment": "appgdep_6b28238b20dc8191888adc9802659aec"
   }
 }
