@@ -102,5 +102,15 @@ export const backfillConditionsSi=Object.freeze({
   "The relationship uses the elephant metaphor, not an anatomical assertion.": "මෙය හස්ති උපමාවේ සබඳතාවකි. ශරීර ව්‍යුහය පිළිබඳ ප්‍රකාශයක් නොවේ.",
   "This is a description of the Buddha in the poem, not a schedule or a universal rule about meditation.": "මේ ගාථාවේ බුදුරදුන් ගැන විස්තරයකි. භාවනාව පිළිබඳ පොදු නියමයක් නොවේ.",
   "The lotus comparison concerns unstained presence in the world.": "පියුම් උපමාව ලෝකයෙහි වෙසෙමින් එයින් නොතැවරීම ගැනයි.",
-  "The stanza concerns parinibbāna upon relinquishing the body, not the initial attainment of awakening.": "ගාථාව සිරුර අත්හැරීමේදී පිරිනිවීම ගැනයි. පළමු බුද්ධත්වය ලැබීම ගැන නොවේ."
+  "The stanza concerns parinibbāna upon relinquishing the body, not the initial attainment of awakening.": "ගාථාව සිරුර අත්හැරීමේදී පිරිනිවීම ගැනයි. පළමු බුද්ධත්වය ලැබීම ගැන නොවේ.",
+  "The text describes this group’s practice of awakening factors and powers, not renunciation or ordination alone.": "මෙහි පිරිස බොජ්ඣංග හා බල වැඩූ බව දැක්වේ. පැවිදි වීම පමණක් අදහස් නොවේ.",
+  "The verse is about the wealthy recipients of resources described here; it does not diagnose every instance of non-giving.": "මෙහි දැක්වෙන්නේ සඳහන් ධනවත් අයයි. නොදෙන සෑම අවස්ථාවකටම මේ හේතුව නොපවරයි.",
+  "The contrast is in response to contact, not in whether contact occurs.": "මෙහි සසඳන්නේ පහස ලැබූ විට ප්‍රතිචාරයයි. පහස ලැබෙනවාද යන්න නොවේ.",
+  "The claim is scoped to doing harmful deeds while deluded, not to all action.": "මෙහි අදහස මෝහයෙන් පව්කම් කිරීම ගැනයි. සියලු ක්‍රියා ගැන නොවේ.",
+  "The stanza is about harmful action and its consequences, not a claim that every pain is exclusively due to past kamma.": "මෙහි විෂය පව්කම් හා එහි විපාකයි. සියලු දුක් පෙර කර්මයෙන් පමණක් ඇති බව නොකියයි.",
+  "This receipt is the contact example within Māluṅkyaputta’s sequence; arising and growth are not the same claim.": "මෙය මාලුඞ්ක්‍යපුත්ත තෙරුන්ගේ අනුක්‍රමයේ පහස පිළිබඳ උදාහරණයයි. හටගැනීම හා වැඩීම එකම කරුණ නොවේ.",
+  "The verse ties nearness to mindfulness and the reduction rather than accumulation of suffering; it does not claim that bare attention alone suffices.": "නිවන ළඟ බව සිහිය හා දුක් රැස් නොකර පහ කිරීම සමඟ දක්වයි. අවධානය පමණක් ප්‍රමාණවත් බව නොකියයි.",
+  "Both witnesses support virtue and wisdom. The Pāli names mindfulness alongside wisdom where BJT Sinhala says concentration, so this edge does not equate the two.": "ශීලය හා ප්‍රඥාව දෙබසෙහිම ඇත. පාළියේ සිහිය කියන තැන සිංහලයේ සමාධිය ඇති බැවින් ඒ දෙක එකක් ලෙස නොගනී.",
+  "The verse’s image does not promise the erasure of all past results; the poem also recounts encountering the results of past deeds.": "මේ උපමාව සියලු පෙර විපාක මැකෙන බවට පොරොන්දුවක් නොවේ. එම කාව්‍යය පෙර කර්මවිපාක විඳීම ද කියයි.",
+  "The object being guarded is heedfulness, not material treasure; treasure is the comparison.": "රකින දෙය අප්‍රමාදයයි. ධනය මෙහි උපමාවක් පමණි."
 });

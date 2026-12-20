@@ -65,3 +65,20 @@ class TheragathaMiddleTest(unittest.TestCase):
         p=report['collections']['thag-16']
         self.assertEqual(p['semantic']['edges_with_receipts'],10)
         self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+
+    def test_twenty_transmission_excludes_only_known_unpaired_cues(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        work=build_theragatha_middle(raw,tsv,20)
+        self.assertEqual([s['segment_count'] for s in work['suttas']],[22,22,23,26,25,25,25,27,29,30])
+        self.assertEqual([r['native_verse_number'] for r in work['segments'] if r['type']=='gatha'],list(range(705,949)))
+        self.assertTrue(all(s['anchor_origin']=='bjt_heading_fallback' for s in work['suttas']))
+        self.assertEqual(work['documented_crosswalk_starts'],0)
+        b=json.loads(raw); b['pages'][20]['sinh']['entries'][7]['text']='unreviewed speaker'
+        with self.assertRaisesRegex(ValueError,'speaker cue'):
+            build_theragatha_middle(json.dumps(b).encode(),tsv,20)
+
+    def test_twenty_curated_claims_and_full_inventory(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        p=report['collections']['thag-20']
+        self.assertEqual(p['semantic']['edges_with_receipts'],10)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
