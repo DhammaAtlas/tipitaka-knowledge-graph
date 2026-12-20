@@ -246,11 +246,30 @@
             {
               "id": "kn-thag-1",
               "title": "Ekakanipāta",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-thag.json"
               ],
-              "source_heading": "kn-thag/0-7"
+              "source_heading": "kn-thag/0-7",
+              "completed_at": "2026-12-20T13:36:48.590Z",
+              "source_sha256": "7189eb09fd357e2f4a7924eb7e605a6539c71d0adaa976f89684cc707da0ffa8",
+              "sutta_count": 120,
+              "receipt_count": 240,
+              "range_receipt_count": 1,
+              "verified_edge_count": 410,
+              "semantic_receipt_count": 1,
+              "code_commit": "38ba1d4f68d7461ad6e05d9cd41456c4f05c0801",
+              "asset_commit": "7b99866ada3340d94c18f88fcffc7fd3382a4992",
+              "ci_run_id": 50631828288,
+              "unit_tests_passed": 158,
+              "grounding": {
+                "local_passed": 46,
+                "live_passed": 46,
+                "total": 46,
+                "receipt_occurrences_checked": 163
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_c2b0848a52588191b6b20cec23d12f67",
+              "site_deployment": "appgdep_6b27d98d37348191ada0083754feca0e"
             },
             {
               "id": "kn-thag-2",
@@ -817,14 +836,14 @@
     }
   ],
   "latest_release": {
-    "collection": "khp",
-    "unit": "kn-kp",
-    "verified_edges": 5084,
+    "collection": "thag",
+    "unit": "kn-thag-1",
+    "verified_edges": 5494,
     "cross_text_hubs": 47,
     "hubs_in_all_released_canonical_books": 8,
     "hubs_in_all_released_physical_shards": 5,
-    "exact_receipts": 3259,
+    "exact_receipts": 3499,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T13:07:58.892Z"
+    "completed_at": "2026-12-20T13:36:48.590Z"
   }
 }
