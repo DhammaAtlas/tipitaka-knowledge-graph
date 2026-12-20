@@ -177,7 +177,7 @@ const relations={
  guards:['රකී','guards'], part_of:['කොටසකි','is part of'], mentions:['සඳහන් කරයි','mentions'],
  likened_to:['උපමා කරයි','is likened to'], quelled_by:['මඟින් දුරු වේ','is quelled by'],
  approaches:['ළඟා වෙයි','approaches'], releases_from:['නිදහස් කරයි','releases from'],
- enjoins:['අනුශාසනා කරයි','enjoins'], straightens:['සෘජු කරයි','straightens'],
+ teaches:['දේශනා කරයි','teaches'], enjoins:['අනුශාසනා කරයි','enjoins'], straightens:['සෘජු කරයි','straightens'],
  hinders:['බාධා කරයි','hinders'], counters:['මැඩලයි','counters'],
  restrains:['සංවර කරයි','restrains'], allows:['ඉඩ සලසයි','allows'],
 };
@@ -208,7 +208,7 @@ const paliRelations={
  quells:'වූපසමෙති', contrasts_with:'පටිවිරුද්ධො', described_as:'වුච්චති',
  guards:'රක්ඛති', part_of:'අඞ්ගං', mentions:'වදති', likened_to:'උපමා දීයති',
  quelled_by:'වූපසම්මති', approaches:'උපසඞ්කමති', releases_from:'විමොචෙති',
- enjoins:'අනුසාසති', straightens:'උජුං කරොති', hinders:'නිවාරෙති',
+ teaches:'දෙසෙති', enjoins:'අනුසාසති', straightens:'උජුං කරොති', hinders:'නිවාරෙති',
  counters:'පටිබාහති', restrains:'සංවරති', allows:'අනුජානාති',
 };
 export function relationLabel(relation,lang){

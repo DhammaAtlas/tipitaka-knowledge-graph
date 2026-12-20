@@ -84,6 +84,9 @@
     {"id":"path-thag-11-scoped","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"becoming","directed":true,"collection":"thag-11"},"expect":{"kind":"path","first":["tanha","conditions","becoming","thag11.1#s08"],"direction":"forward"}},
     {"id":"path-thag-12-scoped","tool":"find_sutta_path","args":{"from_concept":"sila","to_concept":"citta","directed":true,"collection":"thag-12"},"expect":{"kind":"path","first":["sila","guards","citta","thag12.1#s06"],"direction":"forward"}},
     {"id":"path-thag-13-scoped","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thag-13"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thag13.1#s06"],"direction":"forward"}},
+    {"id":"receipt-thag14-s01","tool":"get_verse_receipt","args":{"ref":"thag14.2#s01","collection":"thag-14"},"expect":{"kind":"receipt","ref":"thag14.2#s01","anchor":"kn-thag-11/6-4"}},
+    {"id":"receipt-thag14-s03","tool":"get_verse_receipt","args":{"ref":"thag14.2#s03","collection":"thag-14"},"expect":{"kind":"receipt","ref":"thag14.2#s03","anchor":"kn-thag-11/6-6"}},
+    {"id":"path-thag14-training","tool":"find_sutta_path","args":{"from_concept":"training","to_concept":"nibbana","directed":true,"collection":"thag-14"},"expect":{"kind":"path","first":["training","leads_to","nibbana","thag14.2#s14"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

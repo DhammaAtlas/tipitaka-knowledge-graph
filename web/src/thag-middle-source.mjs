@@ -1,10 +1,10 @@
 const file='kn-thag-11';
-const plans={11:[0,1,597,1],12:[1,3,608,2],13:[3,5,632,1]};
+const plans={11:[0,1,597,1],12:[1,3,608,2],13:[3,5,632,1],14:[5,8,645,2]};
 const anchor=([p,e])=>file+'/'+p+'-'+e;
 export function buildThagMiddleLocatorMap(book,n){
  if(book?.filename!==file||book.pages?.length!==62||!Object.hasOwn(plans,n))throw Error('Unexpected second Theragāthā source.');
  const [begin,end,first,count]=plans[n];
- for(const [p,k] of [[begin,n],[end,n+1]])for(const lang of ['pali','sinh']){
+ for(const [p,k] of [[begin,n],[end,n===14?16:n+1]])for(const lang of ['pali','sinh']){
   const h=book.pages[p]?.[lang]?.entries?.[0];
   if(h?.type!=='heading'||h.level!==3||!h.text.startsWith(k+'. '))throw Error('Unexpected middle Theragāthā boundary.');
  }
@@ -21,7 +21,7 @@ export function buildThagMiddleLocatorMap(book,n){
   if(passages.length!==n+1||!head?.slice(1).every(h=>h.type==='heading'&&h.level===1&&h.text.trim()))throw Error('Unexpected poem boundary.');
   for(const [j,[,a,b]] of passages.entries()){
    const v=first+(k-1)*n+j;
-   if(j<n?(a.type!=='gatha'||b.type!=='paragraph'||![a,b].every(r=>r.text.startsWith(v+'. '))):
+   if(j<n?(a.type!=='gatha'||b.type!=='paragraph'||!a.text.startsWith(v+'. ')||!b.text.startsWith(n===14&&v===661?'661.මිනිස්සු ':v+'. ')):
      (a.type!==(n===11?'gatha':'paragraph')||b.type!=='paragraph'||!a.text.startsWith('ඉත්ථං සුදං')||!b.text.trim()))throw Error('Unexpected Theragāthā receipt.');
   }
   const groups=passages.map(r=>[r]);

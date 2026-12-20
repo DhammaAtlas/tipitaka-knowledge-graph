@@ -8,14 +8,15 @@ FILE='kn-thag-11'
 # chapter -> inclusive first page, exclusive last page, first verse, poems, English title
 PLAN={11:(0,1,597,1,'Ekādasanipāta · Eleven-Verse Chapter'),
       12:(1,3,608,2,'Dvādasakanipāta · Twelve-Verse Chapter'),
-      13:(3,5,632,1,'Terasanipāta · Thirteen-Verse Chapter')}
+      13:(3,5,632,1,'Terasanipāta · Thirteen-Verse Chapter'),
+      14:(5,8,645,2,'Cuddasanipāta · Fourteen-Verse Chapter')}
 
 def build_theragatha_middle(raw,tsv,n):
     book=json.loads(raw); pages=book['pages']
     if book['filename']!=FILE or len(pages)!=62:
         raise ValueError('Unexpected second Theragāthā source')
     start,stop,first,count,title=PLAN[n]
-    for p,k in ((start,n),(stop,n+1)):
+    for p,k in ((start,n),(stop,16 if n==14 else n+1)):
         for l in ('pali','sinh'):
             h=pages[p][l]['entries'][0]
             if h.get('type')!='heading' or h.get('level')!=3 or not h['text'].startswith(f'{k}. '):
@@ -42,14 +43,20 @@ def build_theragatha_middle(raw,tsv,n):
             raise ValueError('Middle Theragāthā poem marker mismatch')
         values=table[i+1:i+n+2]
         end=table[i+n+2]
-        if len(values)!=n+1 or values[0][0]!=cst.get(k) or any(h.get('type')!='heading' or h.get('level')!=1 for h in end[1:]):
+        # Godatta has no Thag 14.2 entry in this pinned CST crosswalk.
+        # Use the exact paired native marker and first source row, not a guessed CST ID.
+        fallback=(n,k)==(14,2)
+        native=(6,4)
+        if fallback and (k in cst or values[0][0]!=native):
+            raise ValueError('Unreviewed Godatta anchor')
+        if len(values)!=n+1 or (not fallback and values[0][0]!=cst.get(k)) or any(h.get('type')!='heading' or h.get('level')!=1 for h in end[1:]):
             raise ValueError('Middle Theragāthā heading or crosswalk mismatch')
         for j,(pos,p,s) in enumerate(values[:-1]):
             v=first+(k-1)*n+j
             # Sunīta 627–629 are numbered in both lanes but shifted by a
             # translation marker and carry-over. Validate the contiguous range,
             # never treat its printed row numbers as one-to-one alignments.
-            if p['type']!='gatha' or s['type']!='paragraph' or any(not x['text'].startswith(f'{v}. ') for x in (p,s)):
+            if p['type']!='gatha' or s['type']!='paragraph' or not p['text'].startswith(f'{v}. ') or not s['text'].startswith('661.මිනිස්සු ' if n==14 and v==661 else f'{v}. '):
                 raise ValueError(f'Middle Theragāthā numbered passage mismatch at {pos}')
         _,p,s=values[-1]
         if p['type']!=('gatha' if n==11 else 'paragraph') or s['type']!='paragraph' or not p['text'].startswith('ඉත්ථං සුදං') or not s['text'].strip():
@@ -62,7 +69,7 @@ def build_theragatha_middle(raw,tsv,n):
             indexes=indexes[:7]+[[7,8,9]]+indexes[10:]
         suttas.append(dict(id=sid,chapter_id=chapter['id'],english=f'Theragāthā {n}.{k}',pali=end[1]['text'],sinhala=end[2]['text'],
                            heading_anchor=native_anchor(FILE,end[0]),first_segment_ref=sid+'#s01',bjt_anchor=native_anchor(FILE,values[0][0]),
-                           anchor_origin='upstream_verified_start',segment_count=len(indexes)))
+                           anchor_origin='bjt_heading_fallback' if fallback else 'upstream_verified_start',segment_count=len(indexes)))
         for j,indices in enumerate(indexes,1):
             coords=[values[x][0] for x in indices];checked.update(coords)
             pos,p,s=values[indices[0]]
@@ -78,10 +85,15 @@ def build_theragatha_middle(raw,tsv,n):
                                  source_page=pos[0],source_entry=pos[1],printed_page=pages[pos[0]]['pageNum'],
                                  anchor_origin=('native_bjt_aligned_range' if len(coords)>1 else 'native_bjt_paired_row' if verse else 'native_bjt_paired_attribution'),
                                  **receipt,**extra))
+    if n==14:
+        # Validate the chapter's unnumbered summary separately; never index it as a poem.
+        tail=table[-3:]
+        if [x[0] for x in tail]!=[(7,6),(7,7),(7,8)] or [x[1]['type'] for x in tail]!=['unindented','gatha','centered'] or not tail[1][1]['text'].startswith('රෙවතො චෙව ගොදත්තො'):
+            raise ValueError('Unreviewed Fourteen-Verse chapter summary')
     expected=n*count+count-(2 if n==12 else 0)
-    if len(suttas)!=count or len(segments)!=expected or set(cst)!=set(range(1,count+1)) or any(
+    if len(suttas)!=count or len(segments)!=expected or set(cst)!=(set(range(1,count+1))-{2} if n==14 else set(range(1,count+1))) or any(
         (p['type']=='paragraph' or p['type']=='gatha' and (re.match(r'\d+\. ',p['text']) or p['text'].startswith('ඉත්ථං සුදං')))
         and pos not in checked for pos,p,_ in table
     ):raise ValueError('Incomplete middle Theragāthā coverage')
     return dict(chapters=[chapter],suttas=suttas,segments=segments,gatha_rows=n*count-(2 if n==12 else 0),
-                prose_rows=count,range_receipts=int(n==12),documented_crosswalk_starts=count)
+                prose_rows=count,range_receipts=int(n==12),documented_crosswalk_starts=len(cst))

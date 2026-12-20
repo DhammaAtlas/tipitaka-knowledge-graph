@@ -33,3 +33,19 @@ class TheragathaMiddleTest(unittest.TestCase):
         rows=[report['collections'][x] for x in ids]
         self.assertTrue(all(r['mention_telemetry']['canonical_targets_scanned']>=64 for r in rows))
         self.assertGreaterEqual(sum(r['semantic']['edges_with_receipts'] for r in rows),8)
+    def test_fourteen_native_numbering_and_crosswalk_gap(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        work=build_theragatha_middle(raw,tsv,14)
+        self.assertEqual([r['native_verse_number'] for r in work['segments'] if r['type']=='gatha'],list(range(645,673)))
+        self.assertEqual(len(work['segments']),30)
+        self.assertEqual(work['documented_crosswalk_starts'],1)
+        self.assertEqual(work['suttas'][1]['anchor_origin'],'bjt_heading_fallback')
+        self.assertEqual(work['suttas'][1]['bjt_anchor'],'kn-thag-11/6-4')
+        self.assertTrue(work['segments'][17]['sinhala'].startswith('661.මිනිස්සු '))
+        self.assertEqual(work['segments'][-1]['bjt_anchor'],'kn-thag-11/7-4')
+
+    def test_fourteen_full_lexical_and_semantic_gate(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        pack=report['collections']['thag-14']
+        self.assertGreaterEqual(pack['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertEqual(pack['semantic']['edges_with_receipts'],8)

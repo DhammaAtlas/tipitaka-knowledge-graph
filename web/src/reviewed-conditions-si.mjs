@@ -84,5 +84,13 @@ export const backfillConditionsSi=Object.freeze({
   "The verse specifies conceit and outward longing alongside heedlessness, not heedlessness as an isolated sufficient condition.": "ප්‍රමාදය සමඟ මානයත් බාහිර දේ කෙරෙහි ආශාවත් සඳහන් වේ. ප්‍රමාදය තනි හේතුවක් බව නොකියයි.",
   "The concentration in question is that of the monk described, with all three obstacles named together.": "මෙහි අදාළ වන්නේ ගාථාවේ දැක්වෙන මහණහුගේ සමාධියයි. බාධා තුනම එකට සඳහන් වේ.",
   "The predicate denotes an impediment to fulfillment, not that all wisdom is absent.": "මෙය නුවණ පරිපූර්ණ වීමට ඇති බාධාවකි. කිසිදු නුවණක් නැති බව නොකියයි.",
-  "The instruction includes self-exhortation and continuing on the stated straight path; it is not a prediction that merely hearing the teaching suffices.": "තමාටම අවවාද කරගනිමින් දැක්වූ ඍජු මඟෙහි නොනැවතී යාම මෙහි උපදෙසයි. දේශනාව ඇසීම පමණක් ප්‍රමාණවත් බව නොකියයි."
+  "The instruction includes self-exhortation and continuing on the stated straight path; it is not a prediction that merely hearing the teaching suffices.": "තමාටම අවවාද කරගනිමින් දැක්වූ ඍජු මඟෙහි නොනැවතී යාම මෙහි උපදෙසයි. දේශනාව ඇසීම පමණක් ප්‍රමාණවත් බව නොකියයි.",
+  "The teaching here is the gradual development of measureless loving-kindness.": "මෙහි දේශනාව අප්‍රමාණ මෛත්‍රිය ක්‍රමයෙන් වැඩීම ගැනයි.",
+  "This describes the particular mind being cultivated, not every state of mind.": "මෙහි දැක්වෙන්නේ වඩන සිතයි. සිතේ සියලු තත්ත්ව මෙයින් අදහස් නොවේ.",
+  "Revata speaks of carrying out the instruction in his own practice, not merely hearing it.": "රේවත තෙරුන් කතා කරන්නේ උපදෙස තමන් පිළිපැදීම ගැනයි. එය ඇසීම පමණක් ගැන නොවේ.",
+  "Calm here means the specific steadiness across painful, pleasant and neutral experience described by the simile.": "මෙහි සන්සුන් බව යනු දුක, සැප සහ මධ්‍යස්ථ අත්දැකීම් හමුවේ උපමාවෙන් දැක්වෙන නොසැලීමයි.",
+  "The wise here are the non-clinging people described in the stanza.": "මෙහි ප්‍රාඥයෝ යනු ගාථාවේ දැක්වෙන නොඇලෙන අයයි.",
+  "The contrast concerns whose assessment is preferable in this stanza.": "මෙහි සසඳන්නේ කාගේ ඇගයීම වඩා වටිනවාද යන්නයි.",
+  "The qualifiers are essential: discomfort of seclusion and pleasure of sensuality, not all pain and all pleasure.": "මෙහි වෙනස විවේකයෙන් හටගත් දුක හා කාමයෙන් හටගත් සැප අතරයි. සියලු දුක හා සියලු සැප අතර නොවේ.",
+  "The training is the joint development of awakening factors, faculties and powers; the verse names the taint-free.": "මෙහි පුහුණුව බොජ්ඣංග, ඉන්ද්‍රිය හා බල එක්ව වැඩීමයි. ගාථාවේ ආසව නැති අය සඳහන් වේ."
 });
