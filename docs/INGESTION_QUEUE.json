@@ -1547,7 +1547,7 @@
         {
           "id": "kn-pv",
           "title": "Petavatthu",
-          "status": "pending",
+          "status": "done",
           "source_files": [
             "kn-pv.json"
           ],
@@ -1678,14 +1678,43 @@
             {
               "id": "kn-pv-4",
               "title": "Mahāvagga",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-pv.json"
               ],
               "source_page_idx_range": [
                 49,
                 79
-              ]
+              ],
+              "completed_at": "2026-12-21T17:32:48.540647+00:00",
+              "source_sha256": "c346585b40bc6f638fa63b070398932c6bbfe7ebdcd1912eca2ef2d52dd87454",
+              "collection": "pv-4",
+              "canonical_book": "pv",
+              "sutta_count": 16,
+              "receipt_count": 298,
+              "range_receipt_count": 0,
+              "verified_edge_count": 498,
+              "verified_mention_count": 173,
+              "semantic_receipt_count": 11,
+              "distinct_semantic_receipts": 11,
+              "canonical_targets": 64,
+              "total_verified_edges": 13968,
+              "total_exact_receipts": 7214,
+              "canonical_cross_text_hubs": 87,
+              "code_commit": "98a7174b1a7fc6c5852fd2e2d6290b6b2da7e295",
+              "asset_commit": "c4606e540747c85ff337edc83b5fcbb9a9d0e4ab",
+              "asset_tree": "d0c2e2c43756be0fac5e7afa65563bf6a0b0314f",
+              "ci_run_id": 50858481430,
+              "feature_ci_run_id": 50854080749,
+              "unit_tests_passed": 310,
+              "grounding": {
+                "local_passed": 174,
+                "live_passed": 174,
+                "total": 174,
+                "receipt_occurrences_checked": 486
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_3493f2327d94819184f24f2cc9a23b1d",
+              "site_deployment": "appgdep_6b2962b4b77881919597a9d7272e0ed4"
             }
           ]
         },
@@ -2048,15 +2077,15 @@
     }
   ],
   "latest_release": {
-    "collection": "pv-3",
-    "unit": "kn-pv-3",
-    "verified_edges": 13470,
+    "collection": "pv-4",
+    "unit": "kn-pv-4",
+    "verified_edges": 13968,
     "cross_text_hubs": 87,
-    "hubs_in_all_released_canonical_books": 16,
+    "hubs_in_all_released_canonical_books": 19,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 6916,
+    "exact_receipts": 7214,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T16:32:56.532834+00:00"
+    "completed_at": "2026-12-21T17:32:48.540647+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
