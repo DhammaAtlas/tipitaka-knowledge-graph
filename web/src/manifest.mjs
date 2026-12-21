@@ -22,7 +22,7 @@ function normalizeSource(input,book){
  if(reader==='thig-5'&&(book!==reader||file!=='kn-thig'||pages!==55||input.ref_prefix!=='thig103.'||input.canonical_book!=='thig'))throw Error('Invalid pinned Therīgāthā Five-Verse source.');
  if(reader==='thig-6'&&(book!==reader||file!=='kn-thig'||pages!==55||input.ref_prefix!=='thig104.'||input.canonical_book!=='thig'))throw Error('Invalid pinned Therīgāthā Six-Verse source.');
  if(reader==='thig-7'&&(book!==reader||file!=='kn-thig'||pages!==55||input.ref_prefix!=='thig105.'||input.canonical_book!=='thig'))throw Error('Invalid pinned Therīgāthā Seven-Verse source.');
- if(reader==='thig-8-11'&&(book!==reader||file!=='kn-thig'||pages!==55||input.ref_prefix!=='thig106.'||input.canonical_book!=='thig'))throw Error('Invalid pinned Therīgāthā nipātas 8, 9 and 11 source.');
+ if(reader==='thig-8-11'&&(book!==reader||file!=='kn-thig'||pages!==55||input.ref_prefix!=='thig106.'||input.canonical_book!=='thig'))throw Error('Invalid pinned Therīgāthā nipātas 8, 9, 11, 12 and 16 source.');
  if(reader==='thag'&&(book!=='thag'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag1.'))throw Error('Invalid pinned Theragāthā One-Verse source.');
  if(reader==='thag-2'&&(book!=='thag-2'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag2.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Two-Verse source.');
  if(reader==='thag-3'&&(book!=='thag-3'||file!=='kn-thag'||pages!==81||input.ref_prefix!=='thag3.'||input.canonical_book!=='thag'))throw Error('Invalid pinned Theragāthā Three-Verse source.');

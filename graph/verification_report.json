@@ -34,17 +34,17 @@
     "dhp332",
     "dhp333"
   ],
-  "total_nodes_extracted": 5949,
-  "total_edges_extracted": 17961,
-  "verified_edges": 10320,
-  "needs_review_edges": 7641,
+  "total_nodes_extracted": 5982,
+  "total_edges_extracted": 18043,
+  "verified_edges": 10379,
+  "needs_review_edges": 7664,
   "verified_by_relation": {
-    "part_of": 5695,
-    "mentions": 4239,
+    "part_of": 5726,
+    "mentions": 4259,
     "causes": 26,
-    "leads_to": 103,
-    "described_as": 68,
-    "quells": 58,
+    "leads_to": 105,
+    "described_as": 70,
+    "quells": 59,
     "approaches": 3,
     "straightens": 1,
     "guards": 6,
@@ -52,23 +52,23 @@
     "hinders": 5,
     "counters": 2,
     "likened_to": 11,
-    "contrasts_with": 21,
+    "contrasts_with": 23,
     "restrains": 11,
     "enjoins": 2,
     "quelled_by": 3,
-    "conditions": 56,
+    "conditions": 57,
     "allows": 1,
     "teaches": 4,
     "defiles": 1,
     "transcends": 2
   },
   "review_reasons": {
-    "bilingual_mention_not_matched": 7640,
+    "bilingual_mention_not_matched": 7663,
     "bilingual_semantic_rule_not_matched": 1
   },
   "total_vaggas": 26,
   "curated_entity_nodes": 157,
-  "verified_connected_nodes": 5949,
+  "verified_connected_nodes": 5982,
   "fallback_anchor_count": 14,
   "fallback_anchor_source": "native BJT chapter heading and verse coordinates, not CST",
   "original_mention_cohort": {
@@ -221,14 +221,14 @@
     ]
   },
   "semantic_summary": {
-    "edges_with_receipts": 386,
-    "distinct_directed_triples": 286,
-    "distinct_supporting_verses": 321,
+    "edges_with_receipts": 394,
+    "distinct_directed_triples": 292,
+    "distinct_supporting_verses": 329,
     "relations": {
       "causes": 26,
-      "leads_to": 103,
-      "described_as": 68,
-      "quells": 58,
+      "leads_to": 105,
+      "described_as": 70,
+      "quells": 59,
       "approaches": 3,
       "straightens": 1,
       "guards": 6,
@@ -236,11 +236,11 @@
       "hinders": 5,
       "counters": 2,
       "likened_to": 11,
-      "contrasts_with": 21,
+      "contrasts_with": 23,
       "restrains": 11,
       "enjoins": 2,
       "quelled_by": 3,
-      "conditions": 56,
+      "conditions": 57,
       "allows": 1,
       "teaches": 4,
       "defiles": 1,
@@ -296,7 +296,7 @@
   "all_collection_bridge_ids": [],
   "all_collection_bridge_count": 0,
   "canonical_text_count": 7,
-  "cross_text_bridge_count": 70,
+  "cross_text_bridge_count": 74,
   "all_canonical_text_bridge_count": 19,
   "collections": {
     "dhp": {
@@ -2675,45 +2675,47 @@
       "documented_crosswalk_starts": 0
     },
     "thig-8-11": {
-      "verified_edges": 64,
-      "needs_review_edges": 35,
-      "receipt_count": 31,
-      "lexical_mentions": 22,
+      "verified_edges": 123,
+      "needs_review_edges": 58,
+      "receipt_count": 60,
+      "lexical_mentions": 42,
       "semantic": {
-        "edges_with_receipts": 8,
-        "distinct_directed_triples": 8,
-        "distinct_supporting_verses": 8,
+        "edges_with_receipts": 16,
+        "distinct_directed_triples": 16,
+        "distinct_supporting_verses": 16,
         "relations": {
-          "leads_to": 4,
-          "conditions": 3,
-          "quells": 1
+          "leads_to": 6,
+          "conditions": 4,
+          "quells": 2,
+          "contrasts_with": 2,
+          "described_as": 2
         }
       },
-      "candidate_edges": 99,
+      "candidate_edges": 181,
       "review_reasons": {
-        "bilingual_mention_not_matched": 35
+        "bilingual_mention_not_matched": 58
       },
       "mention_telemetry": {
-        "eligible_records": 31,
+        "eligible_records": 60,
         "enabled_lexical_targets": 64,
         "canonical_targets_scanned": 64,
-        "canonical_record_target_pairs": 1984,
-        "eligible_record_target_pairs": 1984,
-        "common_candidates": 57,
-        "common_verified": 22,
-        "common_quarantined": 35,
+        "canonical_record_target_pairs": 3840,
+        "eligible_record_target_pairs": 3840,
+        "common_candidates": 100,
+        "common_verified": 42,
+        "common_quarantined": 58,
         "by_stage": {
           "bilingual": {
-            "verified": 22,
+            "verified": 42,
             "quarantined": 0
           },
           "pali_only": {
             "verified": 0,
-            "quarantined": 13
+            "quarantined": 23
           },
           "sinhala_only": {
             "verified": 0,
-            "quarantined": 22
+            "quarantined": 35
           },
           "legacy_only": {
             "verified": 0,
@@ -2721,13 +2723,13 @@
           }
         }
       },
-      "scope": "Therīgāthā native nipātas 8, 9 and 11 (BJT verses 196–223); no nipāta numbered 10 in the source.",
-      "suttas": 3,
-      "segments": 31,
-      "book_groups": 3,
-      "numbered_gatha_rows": 28,
-      "prose_rows": 3,
-      "range_receipts": 0,
+      "scope": "Therīgāthā native nipātas 8, 9, 11, 12 and 16 (BJT verses 196–251); 247–248 form one conditional passage. The existing shard and earlier receipt IDs are preserved.",
+      "suttas": 5,
+      "segments": 60,
+      "book_groups": 5,
+      "numbered_gatha_rows": 56,
+      "prose_rows": 5,
+      "range_receipts": 1,
       "documented_crosswalk_starts": 0
     }
   },
@@ -3081,12 +3083,12 @@
         "neither": 1493
       },
       "thig-8-11": {
-        "eligible_records": 31,
-        "eligible_record_target_pairs": 1984,
-        "bilingual": 22,
-        "pali_only": 13,
-        "sinhala_only": 22,
-        "neither": 1927
+        "eligible_records": 60,
+        "eligible_record_target_pairs": 3840,
+        "bilingual": 42,
+        "pali_only": 23,
+        "sinhala_only": 35,
+        "neither": 3740
       }
     },
     "scope": "Diagnostic only: does not create or verify an edge. Dhammapada uses complete numbered verses; Udana and Itivuttaka use individual aligned BJT segments."
@@ -3108,8 +3110,8 @@
     "canonical_to_contextual_ratio": 0.688172,
     "warning": "Contextual phrases outnumber canonical entities; review label scope without changing evidence to meet a quota."
   },
-  "semantic_edges_with_editorial_conditions": 232,
-  "total_exact_receipts": 5094,
+  "semantic_edges_with_editorial_conditions": 240,
+  "total_exact_receipts": 5123,
   "contextual_epithets_verified": [
     {
       "sutta_ref": "dhp21",
@@ -3164,7 +3166,7 @@
         "thig-5": "Therīgāthā · Pañcakanipāta",
         "thig-6": "Therīgāthā · Chakkanipāta",
         "thig-7": "Therīgāthā · Sattanipāta",
-        "thig-8-11": "Therīgāthā · Aṭṭhaka, Navaka and Ekādasaka"
+        "thig-8-11": "Therīgāthā · Chapters 8, 9, 11, 12 and 16"
       },
       "coverage": "Selected collections and curated relationships, not an exhaustive concordance of the Tipiṭaka.",
       "source_commit": "0e53332d94648a5a9a57c2cf54fa3dfd22556486",
@@ -3282,7 +3284,7 @@
         "thig-5": 58,
         "thig-6": 68,
         "thig-7": 26,
-        "thig-8-11": 35,
+        "thig-8-11": 58,
         "ud": 931
       },
       "excluded_from_graph": true
@@ -9383,6 +9385,173 @@
         ]
       },
       {
+        "source_id": "sensual_desire",
+        "target_id": "renunciation_of_sensuality",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "Uppalavaṇṇā contrasts the danger in sensual pleasures with the safety she saw in renunciation.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "thig106.4#s03",
+          "collection": "thig-8-11",
+          "sutta_id": "thig106.4",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-thig/26-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-thig/26-4/sinh"
+        },
+        "editorial_conditions": [
+          "The comparison is the ground for her going forth, not a claim that ordination alone ensures liberation."
+        ]
+      },
+      {
+        "source_id": "buddha_teaching",
+        "target_id": "nibbana",
+        "relation_type": "leads_to",
+        "editorial_scope": "Uppalavaṇṇā reports accomplishing the Buddha’s instruction and reaching the exhaustion of taints, which BJT Sinhala identifies as Nibbāna.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "thig106.4#s05",
+          "collection": "thig-8-11",
+          "sutta_id": "thig106.4",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-thig/26-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-thig/26-6/sinh"
+        },
+        "editorial_conditions": [
+          "This is a personal account of accomplished practice. Pāli states exhaustion of the taints; BJT Sinhala explicitly glosses it as Nibbāna."
+        ]
+      },
+      {
+        "source_id": "citta",
+        "target_id": "mind_tamed",
+        "relation_type": "described_as",
+        "editorial_scope": "Uppalavaṇṇā reports having gained mastery over her own mind.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "thig106.4#s10",
+          "collection": "thig-8-11",
+          "sutta_id": "thig106.4",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-thig/26-11/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-thig/26-11/sinh"
+        },
+        "editorial_conditions": [
+          "The tamed-mind node glosses mastery here; this is not the exact phrase used in Dhammapada 35."
+        ]
+      },
+      {
+        "source_id": "sensual_desire",
+        "target_id": "harm",
+        "relation_type": "described_as",
+        "editorial_scope": "Uppalavaṇṇā depicts sensual pleasures as harmful by comparing them to blades and stakes.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "thig106.4#s11",
+          "collection": "thig-8-11",
+          "sutta_id": "thig106.4",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-thig/26-12/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-thig/26-12/sinh"
+        },
+        "editorial_conditions": [
+          "This is a simile in her reply to Māra, not a literal identification of pleasures with weapons."
+        ]
+      },
+      {
+        "source_id": "tanha_ending",
+        "target_id": "mara",
+        "relation_type": "quells",
+        "editorial_scope": "Uppalavaṇṇā declares delight defeated and darkness broken before declaring Māra beaten.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "thig106.4#s12",
+          "collection": "thig-8-11",
+          "sutta_id": "thig106.4",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-thig/26-13/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-thig/26-13/sinh"
+        },
+        "editorial_conditions": [
+          "The answer names both the end of delight and the breaking of darkness. BJT Sinhala glosses this delight as craving."
+        ]
+      },
+      {
+        "source_id": "akusala",
+        "target_id": "punna",
+        "relation_type": "contrasts_with",
+        "editorial_scope": "Puṇṇā distinguishes past wrongs from merit in a reductio: if rivers carried away the former, they would also carry away the latter.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "thig106.5#s08",
+          "collection": "thig-8-11",
+          "sutta_id": "thig106.5",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-thig/27-9/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-thig/27-9/sinh"
+        },
+        "editorial_conditions": [
+          "The conditional is an objection to ritual purification, not an assertion that water removes wrongdoing or merit."
+        ]
+      },
+      {
+        "source_id": "akusala",
+        "target_id": "dukkha",
+        "relation_type": "conditions",
+        "editorial_scope": "Puṇṇā warns that one who does wrong, openly or secretly, cannot escape suffering by fleeing.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "thig106.5#s12",
+          "collection": "thig-8-11",
+          "sutta_id": "thig106.5",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-thig/28-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-thig/28-1/sinh",
+          "bjt_anchor_end": "kn-thig/28-2",
+          "source_entries": {
+            "pali": [
+              {
+                "page_idx": 28,
+                "entry_idx": 1
+              },
+              {
+                "page_idx": 28,
+                "entry_idx": 2
+              }
+            ],
+            "sinhala": [
+              {
+                "page_idx": 28,
+                "entry_idx": 1
+              },
+              {
+                "page_idx": 28,
+                "entry_idx": 2
+              }
+            ]
+          }
+        },
+        "editorial_conditions": [
+          "The condition and consequence continue across BJT verses 247–248; keep both rows of each language together."
+        ]
+      },
+      {
+        "source_id": "sila",
+        "target_id": "welfare",
+        "relation_type": "leads_to",
+        "editorial_scope": "Puṇṇā recommends taking refuge in the Buddha, Dhamma and Saṅgha and undertaking precepts for the brahmin’s welfare.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "thig106.5#s13",
+          "collection": "thig-8-11",
+          "sutta_id": "thig106.5",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-thig/28-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-thig/28-3/sinh"
+        },
+        "editorial_conditions": [
+          "The advice names refuge with ethical observance; the verse does not promise a specific rebirth."
+        ]
+      },
+      {
         "source_id": "becoming",
         "target_id": "jati",
         "relation_type": "conditions",
@@ -10320,12 +10489,53 @@
             ]
           },
           "thig-8-11": {
-            "verified_edges": 1,
-            "distinct_receipts": 1,
+            "verified_edges": 9,
+            "distinct_receipts": 7,
             "relation_counts": {
-              "mentions": 1
+              "conditions": 1,
+              "contrasts_with": 1,
+              "mentions": 7
             },
             "sample_receipts": [
+              {
+                "ref": "thig106.5#s08",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/27-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/27-9/sinh"
+              },
+              {
+                "ref": "thig106.5#s12",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/28-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/28-1/sinh",
+                "bjt_anchor_end": "kn-thig/28-2",
+                "source_entries": {
+                  "pali": [
+                    {
+                      "page_idx": 28,
+                      "entry_idx": 1
+                    },
+                    {
+                      "page_idx": 28,
+                      "entry_idx": 2
+                    }
+                  ],
+                  "sinhala": [
+                    {
+                      "page_idx": 28,
+                      "entry_idx": 1
+                    },
+                    {
+                      "page_idx": 28,
+                      "entry_idx": 2
+                    }
+                  ]
+                }
+              },
               {
                 "ref": "thig106.1#s08",
                 "collection": "thig-8-11",
@@ -12117,6 +12327,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-thig/18-5/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-thig/18-5/sinh"
+              }
+            ]
+          },
+          "thig-8-11": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.4#s07",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-8/sinh"
               }
             ]
           },
@@ -14339,10 +14566,10 @@
             ]
           },
           "thig-8-11": {
-            "verified_edges": 2,
-            "distinct_receipts": 2,
+            "verified_edges": 7,
+            "distinct_receipts": 7,
             "relation_counts": {
-              "mentions": 2
+              "mentions": 7
             },
             "sample_receipts": [
               {
@@ -14360,6 +14587,14 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-thig/24-7/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-thig/24-7/sinh"
+              },
+              {
+                "ref": "thig106.4#s05",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-6/sinh"
               }
             ]
           },
@@ -14393,6 +14628,50 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-ud/16-0/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-ud/16-0/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "buddha_teaching": {
+        "name_pali": "බුද්ධාන සාසනං",
+        "name_sinhala": "බුදුවරුන්ගේ අනුශාසනාව",
+        "name_en": "Buddha Teaching",
+        "node_tier": "contextual_phrase",
+        "appears_in_all_collections": false,
+        "appears_in_all_canonical_texts": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "enjoins": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp183",
+                "collection": "dhp",
+                "sutta_id": "dhp183",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/23-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/23-0/sinh"
+              }
+            ]
+          },
+          "thig-8-11": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "leads_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.4#s05",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-6/sinh"
               }
             ]
           }
@@ -15401,12 +15680,21 @@
             ]
           },
           "thig-8-11": {
-            "verified_edges": 2,
-            "distinct_receipts": 2,
+            "verified_edges": 4,
+            "distinct_receipts": 3,
             "relation_counts": {
-              "mentions": 2
+              "described_as": 1,
+              "mentions": 3
             },
             "sample_receipts": [
+              {
+                "ref": "thig106.4#s10",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-11/sinh"
+              },
               {
                 "ref": "thig106.1#s02",
                 "collection": "thig-8-11",
@@ -18638,11 +18926,11 @@
             ]
           },
           "thig-8-11": {
-            "verified_edges": 7,
-            "distinct_receipts": 6,
+            "verified_edges": 10,
+            "distinct_receipts": 8,
             "relation_counts": {
-              "conditions": 1,
-              "mentions": 5,
+              "conditions": 2,
+              "mentions": 7,
               "quells": 1
             },
             "sample_receipts": [
@@ -18663,12 +18951,35 @@
                 "source_sinhala": "https://tipitaka.lk/kn-thig/24-4/sinh"
               },
               {
-                "ref": "thig106.3#s02",
+                "ref": "thig106.5#s12",
                 "collection": "thig-8-11",
-                "sutta_id": "thig106.3",
+                "sutta_id": "thig106.5",
                 "unit": "segment",
-                "source_pali": "https://tipitaka.lk/kn-thig/25-3/pali",
-                "source_sinhala": "https://tipitaka.lk/kn-thig/25-3/sinh"
+                "source_pali": "https://tipitaka.lk/kn-thig/28-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/28-1/sinh",
+                "bjt_anchor_end": "kn-thig/28-2",
+                "source_entries": {
+                  "pali": [
+                    {
+                      "page_idx": 28,
+                      "entry_idx": 1
+                    },
+                    {
+                      "page_idx": 28,
+                      "entry_idx": 2
+                    }
+                  ],
+                  "sinhala": [
+                    {
+                      "page_idx": 28,
+                      "entry_idx": 1
+                    },
+                    {
+                      "page_idx": 28,
+                      "entry_idx": 2
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -19497,6 +19808,50 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-thag/60-2/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-thag/60-2/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "harm": {
+        "name_pali": "අනත්ථ",
+        "name_sinhala": "හානිය",
+        "name_en": "Harm",
+        "node_tier": "contextual_phrase",
+        "appears_in_all_collections": false,
+        "appears_in_all_canonical_texts": false,
+        "by_collection": {
+          "iti": {
+            "verified_edges": 3,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "causes": 3
+            },
+            "sample_receipts": [
+              {
+                "ref": "iti50#s04",
+                "collection": "iti",
+                "sutta_id": "iti50",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-iti/30-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-iti/30-7/sinh"
+              }
+            ]
+          },
+          "thig-8-11": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.4#s11",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-12/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-12/sinh"
               }
             ]
           }
@@ -22235,6 +22590,23 @@
               }
             ]
           },
+          "thig-8-11": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.5#s03",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/27-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/27-4/sinh"
+              }
+            ]
+          },
           "ud": {
             "verified_edges": 3,
             "distinct_receipts": 3,
@@ -23979,6 +24351,23 @@
               }
             ]
           },
+          "thig-8-11": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.4#s12",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-13/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-13/sinh"
+              }
+            ]
+          },
           "ud": {
             "verified_edges": 4,
             "distinct_receipts": 4,
@@ -25042,6 +25431,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-thag-11/48-0/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-thag-11/48-0/sinh"
+              }
+            ]
+          },
+          "thig-8-11": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.4#s10",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-11/sinh"
               }
             ]
           }
@@ -26536,10 +26942,10 @@
             ]
           },
           "thig-8-11": {
-            "verified_edges": 4,
-            "distinct_receipts": 3,
+            "verified_edges": 5,
+            "distinct_receipts": 4,
             "relation_counts": {
-              "leads_to": 3,
+              "leads_to": 4,
               "mentions": 1
             },
             "sample_receipts": [
@@ -28699,6 +29105,24 @@
               }
             ]
           },
+          "thig-8-11": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "contrasts_with": 1,
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.5#s08",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/27-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/27-9/sinh"
+              }
+            ]
+          },
           "ud": {
             "verified_edges": 2,
             "distinct_receipts": 2,
@@ -28721,6 +29145,50 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-ud/86-0/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-ud/86-0/sinh"
+              }
+            ]
+          }
+        }
+      },
+      "renunciation_of_sensuality": {
+        "name_pali": "කාමානං සමතික්කමො",
+        "name_sinhala": "කාමයන් ඉක්මීම",
+        "name_en": "Renunciation Of Sensuality",
+        "node_tier": "contextual_phrase",
+        "appears_in_all_collections": false,
+        "appears_in_all_canonical_texts": false,
+        "by_collection": {
+          "thig-8-11": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "contrasts_with": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.4#s03",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-4/sinh"
+              }
+            ]
+          },
+          "ud": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "ud2.1#s06",
+                "collection": "ud",
+                "sutta_id": "ud2.1",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-ud/9-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-ud/9-8/sinh"
               }
             ]
           }
@@ -30862,6 +31330,31 @@
               }
             ]
           },
+          "thig-8-11": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.5#s13",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/28-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/28-3/sinh"
+              },
+              {
+                "ref": "thig106.5#s14",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/28-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/28-4/sinh"
+              }
+            ]
+          },
           "ud": {
             "verified_edges": 6,
             "distinct_receipts": 6,
@@ -31919,6 +32412,59 @@
           }
         }
       },
+      "sensual_desire": {
+        "name_pali": "කාම",
+        "name_sinhala": "කාමය",
+        "name_en": "Sensual Desire",
+        "node_tier": "contextual_phrase",
+        "appears_in_all_collections": false,
+        "appears_in_all_canonical_texts": false,
+        "by_collection": {
+          "dhp": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "causes": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "dhp215",
+                "collection": "dhp",
+                "sutta_id": "dhp215",
+                "unit": "verse",
+                "source_pali": "https://tipitaka.lk/kn-dhp/27-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-dhp/27-1/sinh"
+              }
+            ]
+          },
+          "thig-8-11": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "contrasts_with": 1,
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.4#s03",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-4/sinh"
+              },
+              {
+                "ref": "thig106.4#s11",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-12/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-12/sinh"
+              }
+            ]
+          }
+        }
+      },
       "sila": {
         "name_pali": "සීල",
         "name_sinhala": "සීල",
@@ -32423,10 +32969,11 @@
             ]
           },
           "thig-8-11": {
-            "verified_edges": 1,
-            "distinct_receipts": 1,
+            "verified_edges": 3,
+            "distinct_receipts": 2,
             "relation_counts": {
-              "leads_to": 1
+              "leads_to": 2,
+              "mentions": 1
             },
             "sample_receipts": [
               {
@@ -32436,6 +32983,14 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-thig/23-2/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-thig/23-2/sinh"
+              },
+              {
+                "ref": "thig106.5#s13",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/28-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/28-3/sinh"
               }
             ]
           },
@@ -34468,10 +35023,11 @@
             ]
           },
           "thig-8-11": {
-            "verified_edges": 1,
-            "distinct_receipts": 1,
+            "verified_edges": 2,
+            "distinct_receipts": 2,
             "relation_counts": {
-              "conditions": 1
+              "conditions": 1,
+              "quells": 1
             },
             "sample_receipts": [
               {
@@ -34481,6 +35037,14 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-thig/24-3/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-thig/24-3/sinh"
+              },
+              {
+                "ref": "thig106.4#s12",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.4",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/26-13/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/26-13/sinh"
               }
             ]
           },
@@ -35334,6 +35898,23 @@
                 "source_sinhala": "https://tipitaka.lk/kn-iti/12-3/sinh"
               }
             ]
+          },
+          "thig-8-11": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "leads_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "thig106.5#s13",
+                "collection": "thig-8-11",
+                "sutta_id": "thig106.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-thig/28-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-thig/28-3/sinh"
+              }
+            ]
           }
         }
       },
@@ -35484,18 +36065,18 @@
     "invalid_public_source_link_pairs": 0,
     "missing_public_claim_receipts": 0,
     "extra_or_repeated_public_claim_receipts": 0,
-    "nodes_checked": 5949,
-    "edges_checked": 10320,
+    "nodes_checked": 5982,
+    "edges_checked": 10379,
     "entities_checked": 157,
     "entities_with_complete_labels": 157,
     "catalog_entities_checked": 157,
     "catalog_entities_with_complete_labels": 157,
-    "receipt_anchors_checked": 5094,
-    "public_source_link_pairs_checked": 2349,
-    "valid_public_source_link_pairs": 2349,
+    "receipt_anchors_checked": 5123,
+    "public_source_link_pairs_checked": 2380,
+    "valid_public_source_link_pairs": 2380,
     "weak_components": 15,
     "weak_component_sizes": [
-      5918,
+      5951,
       4,
       3,
       2,

@@ -109,11 +109,25 @@ class TherigathaEightElevenTests(unittest.TestCase):
         raw=read_raw('kn-thig.json')
         book=build_therigatha_eight_eleven(raw,b'')
         rows=book['segments']
-        self.assertEqual((len(book['chapters']),len(book['suttas']),len(rows),book['range_receipts']),(3,3,31,0))
-        self.assertEqual([s['heading_anchor'] for s in book['suttas']],['kn-thig/23-11','kn-thig/24-12','kn-thig/25-14'])
-        self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],list(range(196,224)))
-        self.assertEqual((rows[0]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-thig/23-2','kn-thig/25-13'))
+        self.assertEqual((len(book['chapters']),len(book['suttas']),len(rows),book['range_receipts']),(5,5,60,1))
+        self.assertEqual([s['heading_anchor'] for s in book['suttas']],['kn-thig/23-11','kn-thig/24-12','kn-thig/25-14','kn-thig/26-15','kn-thig/28-7'])
+        self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],[n for n in range(196,252) if n!=248])
+        self.assertEqual((rows[0]['bjt_anchor'],rows[30]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-thig/23-2','kn-thig/25-13','kn-thig/28-6'))
         altered=json.loads(raw)
         altered['pages'][25]['sinh']['entries'][0]['text']='10. unexpected chapter'
         with self.assertRaisesRegex(ValueError,'Unexpected Therīgāthā end boundary'):
             build_therigatha_eight_eleven(json.dumps(altered).encode(),b'')
+
+    def test_reviewed_continuation_preserves_old_route_and_exact_two_row_condition(self):
+        from ingest_therigatha import build_therigatha_eight_eleven
+        from source_ranges import verify_source_ranges
+        raw=read_raw('kn-thig.json')
+        rows=build_therigatha_eight_eleven(raw,b'')['segments']
+        book=json.loads(raw)
+        r=next(r for r in rows if r['id']=='thig106.5#s12')
+        self.assertEqual((r['bjt_anchor'],r['bjt_anchor_end']),('kn-thig/28-1','kn-thig/28-2'))
+        self.assertEqual([len(r['source_entries'][l]) for l in ('pali','sinhala')],[2,2])
+        verify_source_ranges(book, rows)
+        book['pages'][28]['sinh']['entries'][2]['text']='249. wrong translation'
+        with self.assertRaisesRegex(ValueError,'247–248 alignment'):
+            build_therigatha_eight_eleven(json.dumps(book).encode(),b'')

@@ -59,11 +59,20 @@ test('all 24 chapter 7 bilingual pairs match the Python index',{skip:!raw},async
  b.pages[22].sinh.entries[0].text='185. wrong alignment';
  assert.throws(()=>buildThigSevenMap(b),/Unexpected Therīgāthā paired passage/);
 });
-test('all 31 exact receipts preserve the native 8, 9, 11 sequence',{skip:!raw},async()=>{
+test('all 60 exact receipts preserve the native 8, 9, 11, 12, 16 sequence',{skip:!raw},async()=>{
  const {buildThigEightElevenMap}=await import('./thig-source.mjs'), b=JSON.parse(raw), m=buildThigEightElevenMap(b);
  const section=JSON.parse(await readFile(new URL('../../data/processed/verses.json',import.meta.url))).therigatha_eight_eleven;
- assert.equal(m.size,31);
- for(const {id,bjt_anchor,pali,sinhala} of section.segments)assert.deepEqual(m.get(id),{sutta_ref:id,bjt_anchor,pali,sinhala});
+ assert.equal(m.size,60);
+ for(const {id,bjt_anchor,bjt_anchor_end,pali,sinhala,source_entries} of section.segments)
+  assert.deepEqual(m.get(id),{sutta_ref:id,bjt_anchor,pali,sinhala,...(source_entries?{source_entries,bjt_anchor_end}:{})});
+ assert.equal(m.get('thig106.3#s12').bjt_anchor,'kn-thig/25-13');
+ assert.deepEqual(m.get('thig106.5#s12').source_entries.sinhala,[{page_idx:28,entry_idx:1},{page_idx:28,entry_idx:2}]);
  b.pages[25].sinh.entries[0].text='10. unexpected chapter';
  assert.throws(()=>buildThigEightElevenMap(b),/Unexpected Therīgāthā end boundary/);
+});
+
+test('Therīgāthā 247–248 browser mapping rejects a shifted second translation',{skip:!raw},async()=>{
+ const {buildThigEightElevenMap}=await import('./thig-source.mjs'), b=JSON.parse(raw);
+ b.pages[28].sinh.entries[2].text='249. unexpected';
+ assert.throws(()=>buildThigEightElevenMap(b),/247–248 alignment/);
 });

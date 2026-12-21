@@ -215,4 +215,12 @@ export const backfillConditionsSi=Object.freeze({
   "The endpoint is the destruction of the taints. The verse does not name a particular absorption stage, and the meditation is heedful.": "අවසානය ලෙස ආස්‍රව ක්ෂය වීම දැක්වේ. නිශ්චිත ධ්‍යාන මට්ටමක් ගාථාවේ සඳහන් නොවේ. භාවනාව අප්‍රමාදීව සිදු වේ.",
   "BJT Sinhala identifies the peace as Nibbāna and glosses the sustained effort in terms of the four right efforts.": "බුද්ධ ජයන්ති සිංහල පාඨය ශාන්තිය නිවන් ලෙස හඳුන්වා, දිගටම කළ වීර්යය සතර සම්‍යක් ප්‍රධාන වශයෙන් විස්තර කරයි.",
   "The path leads to realization; the verse does not say it manufactures the unconditioned.": "මඟ නිවන් පසක් කිරීමට මඟ පාදයි. එය අසංඛතය උපදවන බව ගාථාවේ නොකියයි.",
+  "The comparison is the ground for her going forth, not a claim that ordination alone ensures liberation.": "මෙම සැසඳීම ඇය පැවිදි වීමට හේතු වූ දෘෂ්ටියයි. පැවිද්ද පමණක් විමුක්තිය සහතික කරන බව නොකියයි.",
+  "This is a personal account of accomplished practice. Pāli states exhaustion of the taints; BJT Sinhala explicitly glosses it as Nibbāna.": "මෙය තමා සම්පූර්ණ කළ පුහුණුව පිළිබඳ විස්තරයකි. පාලිය ආස්‍රව ක්ෂය සඳහන් කරයි. බුද්ධ ජයන්ති සිංහලය එය නිවන ලෙස හඳුන්වයි.",
+  "The tamed-mind node glosses mastery here; this is not the exact phrase used in Dhammapada 35.": "දැමුණු සිත යන සංකල්පයෙන් මෙහි සිත වසඟ කරගැනීම අදහස් කරයි. මෙය ධම්මපද 35හි යෙදෙන වචනම නොවේ.",
+  "This is a simile in her reply to Māra, not a literal identification of pleasures with weapons.": "මෙය මාරයාට දෙන පිළිතුරේ උපමාවකි. කාමයන් හා ආයුධ වචනාර්ථයෙන් එකක් බව නොකියයි.",
+  "The answer names both the end of delight and the breaking of darkness. BJT Sinhala glosses this delight as craving.": "පිළිතුර නන්දිය නැසීමත් අඳුර සිඳීමත් දෙකම සඳහන් කරයි. බුද්ධ ජයන්ති සිංහලය මෙහි නන්දිය තෘෂ්ණාව ලෙස පහදයි.",
+  "The conditional is an objection to ritual purification, not an assertion that water removes wrongdoing or merit.": "මෙම කොන්දේසිය ජලස්නානයෙන් පවිත්‍ර වීමේ අදහසට එරෙහි තර්කයකි. ජලයෙන් පව් හෝ පින් ඉවත් වන බව නොකියයි.",
+  "The condition and consequence continue across BJT verses 247–248; keep both rows of each language together.": "කොන්දේසිය සහ ප්‍රතිඵලය බුද්ධ ජයන්ති ගාථා 247–248 අතර බැඳී ඇත. දෙබසෙහිම පෙළ දෙක එකට තබා ඇත.",
+  "The advice names refuge with ethical observance; the verse does not promise a specific rebirth.": "උපදෙස ශීලය සමඟ තෙරුවන් සරණ යාම ද සඳහන් කරයි. ගාථාව නිශ්චිත පුනර්භවයක් සහතික නොකරයි.",
 });

@@ -126,6 +126,9 @@
     {"id":"receipt-thig-eight-opening","tool":"get_verse_receipt","args":{"ref":"thig106.1#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.1#s01","anchor":"kn-thig/23-2"}},
     {"id":"receipt-thig-eleven-gotami-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.3#s12","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.3#s12","anchor":"kn-thig/25-13"}},
     {"id":"path-thig-eleven-eightfold-path-nibbana","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thig106.3#s10"],"direction":"forward"}},
+    {"id":"receipt-thig-twelve-uppalavanna-opening","tool":"get_verse_receipt","args":{"ref":"thig106.4#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.4#s01","anchor":"kn-thig/26-2"}},
+    {"id":"receipt-thig-sixteen-punna-condition-range","tool":"get_verse_receipt","args":{"ref":"thig106.5#s12","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.5#s12","anchor":"kn-thig/28-1"}},
+    {"id":"path-thig-sixteen-wrongdoing-suffering","tool":"find_sutta_path","args":{"from_concept":"akusala","to_concept":"dukkha","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["akusala","conditions","dukkha","thig106.5#s12"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }
