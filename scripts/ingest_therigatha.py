@@ -34,8 +34,12 @@ def build_therigatha_eight_eleven(raw,_crosswalk):
         ((25,0),(26,0),213,11,1,"Ekādasakanipāta · Eleven-Verse Chapter"),
         ((26,0),(27,0),224,12,1,"Dvādasakanipāta · Twelve-Verse Chapter"),
         ((27,0),(29,0),236,16,1,"Soḷasanipāta · Sixteen-Verse Chapter"),
+        ((29,0),(39,0),252,(19,20,21,25,28),5,"Vīsatinipāta · Twenty-Verse Chapter"),
     ]
-    return _build(raw,plan,8,"thig-8-11","thig106.",(8,9,11,12,16,20))
+    return _build(raw,plan,8,"thig-8-11","thig106.",(8,9,11,12,16,20,30))
+
+def _sizes(size,count):
+    return (size,)*count if isinstance(size,int) else size
 
 def _build(raw,plan,first_nipata,shard,prefix,boundaries=None):
     book=json.loads(raw); pages=book['pages']
@@ -59,10 +63,12 @@ def _build(raw,plan,first_nipata,shard,prefix,boundaries=None):
             raise ValueError('Unexpected Therīgāthā chapter heading')
         chapter=dict(id=f'{shard}-vagga-{group:02d}',number=group,pali=p['text'],sinhala=s['text'],english=title)
         chapters.append(chapter)
-        if len(pairs)!=2+count*(size+3) or any(x['type']!='centered' or x['level']!=2 for x in pairs[-1][1:]):
+        sizes=_sizes(size,count)
+        if len(sizes)!=count or len(pairs)!=2+sum(s+3 for s in sizes) or any(x['type']!='centered' or x['level']!=2 for x in pairs[-1][1:]):
             raise ValueError('Unexpected Therīgāthā chapter extent')
-        for k in range(1,count+1):
-            i=1+(k-1)*(size+3)
+        for k,size in enumerate(sizes,1):
+            preceding=sum(sizes[:k-1])
+            i=1+preceding+(k-1)*3
             if any(x['type']!='centered' or x['level']!=1 or x['text']!=f'{n}. {k}.' for x in pairs[i][1:]):
                 raise ValueError('Unexpected Therīgāthā poem marker')
             vals=pairs[i+1:i+size+2]; head=pairs[i+size+2]
@@ -71,12 +77,29 @@ def _build(raw,plan,first_nipata,shard,prefix,boundaries=None):
             sid=f'{prefix}{len(suttas)+1}'
             merged=shard=="thig-6" and n==6 and k==8
             pa_together=shard=="thig-8-11" and n==16 and k==1
+            capa_range=shard=="thig-8-11" and n==20 and k==3
             suttas.append(dict(id=sid,chapter_id=chapter['id'],english=f'Therīgāthā {n}.{k} (BJT)',
               pali=head[1]['text'],sinhala=head[2]['text'],heading_anchor=native_anchor(FILE,head[0]),
               first_segment_ref=sid+'#s01',bjt_anchor=native_anchor(FILE,vals[0][0]),
-              anchor_origin='bjt_heading_fallback',segment_count=size+1-int(merged or pa_together)))
+              anchor_origin='bjt_heading_fallback',segment_count=size+1-int(merged or pa_together or capa_range)))
             for j,(pos,p,s) in enumerate(vals):
-                v=first+(k-1)*size+j
+                v=first+preceding+j
+                if capa_range and j in (18,19):
+                    if j==19:
+                        continue
+                    stop,p2,s2=vals[j+1]
+                    if (pos!=(34,0) or stop!=(34,1) or v!=309
+                        or p['type']!='gatha' or p2['type']!='gatha'
+                        or not p['text'].startswith('309. ') or not p2['text'].startswith('310. ')
+                        or s['type']!='paragraph' or not s['text'].startswith('309-310. ')
+                        or s2['type']!='paragraph' or s2['text']!=''):
+                        raise ValueError('Unexpected Therīgāthā 309–310 alignment')
+                    start_coord=dict(page_idx=34,entry_idx=0)
+                    data=build_multirow_receipt(book,dict(pali=[start_coord,dict(page_idx=34,entry_idx=1)],sinhala=[start_coord]))
+                    segments.append(dict(id=f'{sid}#s19',sutta_id=sid,chapter_id=chapter['id'],type='gatha',
+                        source_page=34,source_entry=0,printed_page=pages[34]['pageNum'],anchor_origin='native_bjt_aligned_range',
+                        native_verse_number=309,native_verse_number_end=310,**data))
+                    continue
                 if pa_together and j in (11,12):
                     if j==12:
                         continue
@@ -109,8 +132,8 @@ def _build(raw,plan,first_nipata,shard,prefix,boundaries=None):
                     continue
                 if s['type']!='paragraph'  or (j<size and (p['type']!='gatha' or any(not x['text'].startswith(f'{v}. ') for x in (p,s)))) or (j==size and (p['type']!='paragraph' or not p['text'].startswith('ඉත්ථං සුදං') or not s['text'].strip())):
                     raise ValueError(f'Unexpected paired Therīgāthā passage at {pos}')
-                segments.append(dict(id=f'{sid}#s{j+1-int((merged and j>2) or (pa_together and j>12)):02d}',sutta_id=sid,chapter_id=chapter['id'],type=p['type'],
+                segments.append(dict(id=f'{sid}#s{j+1-int((merged and j>2) or (pa_together and j>12) or (capa_range and j>19)):02d}',sutta_id=sid,chapter_id=chapter['id'],type=p['type'],
                   source_page=pos[0],source_entry=pos[1],printed_page=pages[pos[0]]['pageNum'],bjt_anchor=native_anchor(FILE,pos),
                   anchor_origin='native_bjt_paired_row' if j<size else 'native_bjt_paired_attribution',pali=p['text'],sinhala=s['text'],
                   **({'native_verse_number':v} if j<size else {})))
-    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=sum(size*count for _,_,_,size,count,_ in plan),prose_rows=len(suttas),range_receipts=sum("source_entries" in row for row in segments),documented_crosswalk_starts=0)
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=sum(sum(_sizes(size,count)) for _,_,_,size,count,_ in plan),prose_rows=len(suttas),range_receipts=sum("source_entries" in row for row in segments),documented_crosswalk_starts=0)

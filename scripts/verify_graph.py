@@ -322,7 +322,7 @@ if __name__=='__main__':
         numbered_gatha_rows=thig_seven['gatha_rows'],prose_rows=thig_seven['prose_rows'],range_receipts=thig_seven['range_receipts'],
         documented_crosswalk_starts=thig_seven['documented_crosswalk_starts'])
     thig_part=index['therigatha_eight_eleven']
-    by_book['thig-8-11'].update(scope='Therīgāthā native nipātas 8, 9, 11, 12 and 16 (BJT verses 196–251); 247–248 form one conditional passage. The existing shard and earlier receipt IDs are preserved.',
+    by_book['thig-8-11'].update(scope='Therīgāthā native nipātas 8, 9, 11, 12, 16 and 20 (BJT verses 196–364); 247–248 form one conditional passage and 309–310 share one Sinhala paragraph. The existing shard and earlier receipt IDs are preserved.',
         suttas=len(thig_part['suttas']),segments=len(thig_part['segments']),book_groups=len(thig_part['chapters']),
         numbered_gatha_rows=thig_part['gatha_rows'],prose_rows=thig_part['prose_rows'],range_receipts=thig_part['range_receipts'],
         documented_crosswalk_starts=thig_part['documented_crosswalk_starts'])

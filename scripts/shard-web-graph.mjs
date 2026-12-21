@@ -51,7 +51,9 @@ export function publicGraph(ordinary) {
   const graph={
     nodes:ordinary.nodes.map(node=>{
       const fields=pick(node,nodeKeys);
-      if(!node.node_tier)return fields;
+      // Structural descriptions are generated repetitions of a title/type, not
+      // source text. The public inspector/search use the localized names.
+      if(!node.node_tier){delete fields.description;return fields;}
       const roman=romanizePali(node.name_pali);
       return roman?{...fields,aliases:[roman]}:fields;
     }),

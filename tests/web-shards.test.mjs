@@ -83,3 +83,17 @@ test('manifest projection carries all locales, pinned source metadata and Romani
  assert.match(core.manifest.collections.iti.source.url,/^https:\/\/raw\.githubusercontent\.com\/pathnirvana\/tipitaka\.lk\/[a-f\d]{40}\/public\/static\/text\/kn-iti\.json$/);
  assert.match(core.manifest.collections.iti.source.sha256,/^[a-f\d]{64}$/);
 });
+
+test('public indexes omit generic structural prose but retain names, entity descriptions and anchors',()=>{
+ const source=graph();
+ source.nodes[0].description='Curated concept description';
+ source.nodes[2].description='Generated chapter caption';
+ source.nodes[2].name_en='Chapter';
+ const {core,shards}=shardGraph(source);
+ assert.equal(core.nodes.find(n=>n.id==='example').description,'Curated concept description');
+ const chapter=core.nodes.find(n=>n.id==='iti-chapter');
+ assert.equal(chapter.name_en,'Chapter');
+ assert.equal(Object.hasOwn(chapter,'description'),false);
+ assert.equal(source.nodes[2].description,'Generated chapter caption');
+ assert.equal(shards.get('iti').anchors['iti1#s1'],'kn-iti/0-1');
+});
