@@ -20,6 +20,14 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "Anomadassī teaches the path to gods and humans; the Sinhala specifies the Noble Eightfold Path.": "ශ්‍රී ලංකා පරිවර්තනයෙහි මෙය ආර්ය අෂ්ටාංගික මාර්ගය ලෙස පැහැදිලි කරයි.",
+  "In Anomadassī’s narrative, listeners reach the Deathless on hearing his teaching; seeing him is said to bring joy.": "මෙය අනෝමදස්සී බුදුන්ගේ දේශනාව ඇසූ පිරිස පිළිබඳ වංස කථනයකි. ඇසීම පමණක් සැමට ප්‍රමාණවත් බවක් නොකියයි.",
+  "The narrator provides food and drink to Anomadassī together with his Saṅgha.": "අනෝමදස්සී බුදුන් සමඟ සංඝයාට ආහාරපාන පූජා කළ අවස්ථාවයි.",
+  "The teacher and his disciples have vanished; their passing illustrates the instability of formations.": "ගුරුවරයා සහ ශ්‍රාවකයන් අතුරුදහන් වීම නිදසුනයි. මෙය අනිච්ච යන පදය වචනාර්ථයෙන් යෙදුණු තැනක් නොවේ.",
+  "Paduma is praised for incomparable virtue, alongside concentration, knowledge, and liberation.": "පදුම බුදුන්ගේ ගුණ වර්ණනාවකි; ශීලය සහ විමුක්තිය අතර හේතුඵලයක් මෙහි ප්‍රකාශ නොවේ.",
+  "Realizations at Paduma’s turning of the Dhamma wheel are said to drive away great darkness, understood by the Sinhala as delusion.": "මොහඳුර දුරු කිරීම අදාළ වන්නේ දේශනාවෙහි ධර්මාවබෝධයටය; ධර්මය ඇසීමට පමණක් නොවේ.",
+  "The nāga Verocana gives an offering to the teacher Nārada; the disciples’ gathering is a separate detail.": "වෙරෝචන නා රජු නාරද බුදුන්ට දන් දෙන බව කථාවේ සඳහන් වේ.",
+  "The Dhamma is pictured as a bridge for those practising to cross the stream of saṃsāra.": "සංසාරය තරණය කිරීමට පිළිපදින අයට දහම හෙයක් ලෙස උපමා කරයි.",
   "The arahants at Sumana’s assemblies are described as having peaceful minds.": "සුමන බුදුරදුන්ගේ ශ්‍රාවක සමාගම්වල රහතන් වහන්සේලා සන්සුන් සිත් ඇති අය ලෙස විස්තර කෙරෙති.",
   "In Sumana’s closing verse, the disappearance of his knowledge and treasures illustrates the transience of conditioned things.": "සුමන බුද්ධවංසයේ අවසන් ගාථාවෙහි ඤාණය හා රත්න අතුරුදහන් වීමෙන් සංස්කාරයන්ගේ අනිත්‍ය බව පෙන්වයි.",
   "Revata’s teaching is described as ending the processes of becoming, with BJT Sinhala qualifying bhavābhava as growth and decline.": "රේවත බුදුරදුන්ගේ දහම භවාභව ප්‍රහාණය කරන බව කියයි. බුද්ධ ජයන්ති සිංහල පරිවර්තනය එය වෘද්ධි හා හානි ආදියෙන් විස්තර කරයි.",
@@ -55,6 +63,14 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  "Anomadassī teaches the path to gods and humans; the Sinhala specifies the Noble Eightfold Path.": "ශ්‍රී ලංකා පරිවර්තනයෙහි මෙය ආර්ය අෂ්ටාංගික මාර්ගය ලෙස පැහැදිලි කරයි.",
+  "In Anomadassī’s narrative, listeners reach the Deathless on hearing his teaching; seeing him is said to bring joy.": "මෙය අනෝමදස්සී බුදුන්ගේ දේශනාව ඇසූ පිරිස පිළිබඳ වංස කථනයකි. ඇසීම පමණක් සැමට ප්‍රමාණවත් බවක් නොකියයි.",
+  "The narrator provides food and drink to Anomadassī together with his Saṅgha.": "අනෝමදස්සී බුදුන් සමඟ සංඝයාට ආහාරපාන පූජා කළ අවස්ථාවයි.",
+  "The teacher and his disciples have vanished; their passing illustrates the instability of formations.": "ගුරුවරයා සහ ශ්‍රාවකයන් අතුරුදහන් වීම නිදසුනයි. මෙය අනිච්ච යන පදය වචනාර්ථයෙන් යෙදුණු තැනක් නොවේ.",
+  "Paduma is praised for incomparable virtue, alongside concentration, knowledge, and liberation.": "පදුම බුදුන්ගේ ගුණ වර්ණනාවකි; ශීලය සහ විමුක්තිය අතර හේතුඵලයක් මෙහි ප්‍රකාශ නොවේ.",
+  "Realizations at Paduma’s turning of the Dhamma wheel are said to drive away great darkness, understood by the Sinhala as delusion.": "මොහඳුර දුරු කිරීම අදාළ වන්නේ දේශනාවෙහි ධර්මාවබෝධයටය; ධර්මය ඇසීමට පමණක් නොවේ.",
+  "The nāga Verocana gives an offering to the teacher Nārada; the disciples’ gathering is a separate detail.": "වෙරෝචන නා රජු නාරද බුදුන්ට දන් දෙන බව කථාවේ සඳහන් වේ.",
+  "The Dhamma is pictured as a bridge for those practising to cross the stream of saṃsāra.": "සංසාරය තරණය කිරීමට පිළිපදින අයට දහම හෙයක් ලෙස උපමා කරයි.",
   ...culavaggaScopesSi,
   "Dīpaṅkara establishes some listeners in five or ten precepts.": "දීපඞ්කර බුදුරජාණන් වහන්සේ ඇතැම් ශ්‍රාවකයන් පංචශීලයෙහි හෝ දසශීලයෙහි පිහිටුවති.",
   "Dīpaṅkara imparts the paths of recluseship to some listeners, distinct from the fruits.": "දීපඞ්කර බුදුරජාණන් වහන්සේ ඇතැමුන්ට ශ්‍රාමණ්‍ය මාර්ග දක්වති. මෙහි ඒවා ඵලවලින් වෙන් කර දක්වා ඇත.",

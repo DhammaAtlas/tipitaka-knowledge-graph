@@ -16,3 +16,5 @@
 - Buddhavaṃsa opening candidate: The Jewelled Walk and The Story of Sumedha add 267 bilingual receipts for 268 numbered verses. Sumedha 4–5 retain the single Sinhala paragraph; the Sinhala-only editorial note is not a receipt. The complete 64-target lexicon returned 182 verified mentions; nine directed semantic claims passed, and 228 one-language candidates stayed in review. Coverage is limited to those two chapters; this is a candidate record, not a deployment claim.
 
 - Buddhavaṃsa 4–6 candidate: 128 exact bilingual receipts, 55 verified mentions and 8 distinct scoped semantic links. The verification report records 120 quarantined candidates and 14,790 verified links across all collections. The queue records promotion and live status separately.
+
+- Buddhavaṃsa 7–9 candidate: 127 exact 1:1 bilingual receipts, 38 verified mentions and eight scoped links. Seven apparent bilingual hits are held as name/title overlaps. This is a candidate record; the queue separately tracks CI and verified live delivery.

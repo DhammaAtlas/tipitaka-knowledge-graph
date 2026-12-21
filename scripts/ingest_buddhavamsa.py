@@ -95,6 +95,11 @@ def build_buddhavamsa_first_three(raw, _crosswalk):
 def build_buddhavamsa_four_to_six(raw, _crosswalk):
     return _build_biographies(raw,FOUR_TO_SIX,49,7,'bv4.',None,128)
 
+SEVEN_TO_NINE=((7, 49, 52, 8, 41, 'Anomadassī'), (8, 53, 55, 15, 41, 'Paduma'), (9, 56, 59, 12, 45, 'Nārada'))
+
+def build_buddhavamsa_seven_to_nine(raw, _crosswalk):
+    return _build_biographies(raw,SEVEN_TO_NINE,60,10,'bv7.',None,127)
+
 def _build_biographies(raw, layout, next_page, next_chapter, prefix, shared, expected):
     book=json.loads(raw)
     pages=book['pages']

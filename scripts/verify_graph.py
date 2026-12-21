@@ -12,6 +12,13 @@ from extract_graph import GRAPH, BASELINE_LEX, LEX, SEMANTIC, TYPE_SET, extract_
 
 NODE_KEYS={'id','type','name_pali','name_sinhala','name_en','description'}
 EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_pali','evidence_quote_sinhala','status'}
+# Bilingual spellings in these exact new receipts name people, a monastery,
+# or a royal title; they do not attest the canonical concept.
+BV_NAME_OVERLAP={
+    ('bv7.7#s22','citta'),('bv7.8#s21','citta'),('bv7.9#s23','citta'),
+    ('bv7.7#s41','dhamma'),('bv7.8#s41','dhamma'),
+    ('bv7.9#s02','wheel'),('bv7.9#s12','vera'),
+}
 EXPLICIT_SCOPES={
  ('dhp21','appamada','pamada','contrasts_with'):'Heedfulness and heedlessness are contrasted through their outcomes.',
  ('dhp35','mind_tamed','sukha','leads_to'):'The verse associates a tamed mind with happiness.',
@@ -122,7 +129,9 @@ def verify(index,nodes,candidates):
             if not structural_match(row,s,t,known,pack.record_kind):
                 reason='chapter_membership_mismatch'
         elif r=='mentions' and s==ref and t in TERMS[pack.adapter]:
-            if not all(mention_sides(pack.adapter,row,t)):
+            if (ref,t) in BV_NAME_OVERLAP:
+                reason='reviewed_name_or_title_overlap'
+            elif not all(mention_sides(pack.adapter,row,t)):
                 reason='bilingual_mention_not_matched'
         elif key in FINGERPRINT_RULES[pack.adapter]:
             if fingerprint(row)!=FINGERPRINT_RULES[pack.adapter][key][1]:
@@ -381,6 +390,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv_third=index['buddhavamsa_seven_to_nine']
+    by_book['bv-7-9'].update(scope='BJT Buddhavaṃsa chapters 7–9: Anomadassī, Paduma and Nārada. All 127 numbered rows in source-array pages 49–59 have a 1:1 Sinhala translation. Headings and closing markers are excluded.',
+        suttas=len(bv_third['suttas']),segments=len(bv_third['segments']),book_groups=len(bv_third['chapters']),numbered_pali_entries=127,range_receipts=0)
     bv_second=index['buddhavamsa_four_to_six']
     by_book['bv-4-6'].update(scope='BJT Buddhavaṃsa chapters 4–6: Sumana, Revata and Sobhita. All 128 numbered rows in pages 37–48 have a 1:1 Sinhala translation. Headings and closing markers are not receipts; narrative claims are not treated as historical findings.',
         suttas=len(bv_second['suttas']),segments=len(bv_second['segments']),book_groups=len(bv_second['chapters']),numbered_pali_entries=128,range_receipts=0)

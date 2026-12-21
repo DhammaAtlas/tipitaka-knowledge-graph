@@ -67,3 +67,18 @@ class BuddhavamsaTests(unittest.TestCase):
         book['pages'][44]['sinh']['entries'][4]['text']='40. wrong number'
         with self.assertRaises(ValueError):
             build_buddhavamsa_four_to_six(json.dumps(book),None)
+
+    def test_seven_to_nine_covers_all_rows_and_rejects_next_heading_shift(self):
+        from ingest_buddhavamsa import build_buddhavamsa_seven_to_nine
+        out=build_buddhavamsa_seven_to_nine(self.raw,None)
+        rows=out['segments']
+        self.assertEqual(len(rows),127)
+        self.assertEqual([s['segment_count'] for s in out['suttas']],[41,41,45])
+        self.assertEqual(out['range_receipts'],0)
+        self.assertEqual((rows[0]['id'],rows[0]['bjt_anchor']),('bv7.7#s01','kn-bv/49-1'))
+        self.assertEqual((rows[-1]['id'],rows[-1]['bjt_anchor']),('bv7.9#s45','kn-bv/59-11'))
+        book=json.loads(self.raw)
+        verify_source_ranges(book,rows)
+        book['pages'][60]['sinh']['entries'][0]['text']='9. Wrong boundary'
+        with self.assertRaises(ValueError):
+            build_buddhavamsa_seven_to_nine(json.dumps(book),None)
