@@ -87,7 +87,15 @@ def build_buddhavamsa_opening(raw, _crosswalk):
 
 FIRST_THREE=((1,26,28,10,32,'Dīpaṅkara'),(2,29,32,8,41,'Koṇḍañña'),(3,33,36,12,44,'Maṅgala'))
 
+FOUR_TO_SIX=((4,37,40,12,46,'Sumana'),(5,41,44,5,41,'Revata'),(6,45,48,8,41,'Sobhita'))
+
 def build_buddhavamsa_first_three(raw, _crosswalk):
+    return _build_biographies(raw,FIRST_THREE,37,4,'bv3.',(28,0),116)
+
+def build_buddhavamsa_four_to_six(raw, _crosswalk):
+    return _build_biographies(raw,FOUR_TO_SIX,49,7,'bv4.',None,128)
+
+def _build_biographies(raw, layout, next_page, next_chapter, prefix, shared, expected):
     book=json.loads(raw)
     pages=book['pages']
     if book.get('filename')!=FILE or len(pages)!=123:
@@ -103,14 +111,14 @@ def build_buddhavamsa_first_three(raw, _crosswalk):
                    (prefix is None or r['text'].startswith(prefix)) for r in rows):
             raise ValueError(f'Unexpected Buddhavaṃsa boundary: {p}-{i}')
         return rows
-    boundary(37,0,'heading',2,'4. ')
+    boundary(next_page,0,'heading',2,f'{next_chapter}. ')
     chapters=[];suttas=[];segments=[]
-    for k,first,last,end,size,en in FIRST_THREE:
+    for k,first,last,end,size,en in layout:
         pl,si=boundary(first,0,'heading',2,f'{k}. ')
         boundary(last,end,'centered',1)
         if len(lanes(last)[0])!=end+1:
             raise ValueError('Unexpected rows beyond closing marker')
-        sid=f'bv3.{k}'
+        sid=f'{prefix}{k}'
         ch=dict(id=f'bv-vagga-{k+2:02d}',number=k+2,pali=pl['text'].split('. ',1)[1],
                 sinhala=si['text'].split('. ',1)[1],english=f'{en} Buddhavaṃsa')
         chapters.append(ch)
@@ -119,7 +127,7 @@ def build_buddhavamsa_first_three(raw, _crosswalk):
             a,b=lanes(p)
             i=int(p==first)
             while i<(end if p==last else len(a)):
-                pos=(p,i);x,y=a[i],b[i];merged=pos==(28,0)
+                pos=(p,i);x,y=a[i],b[i];merged=pos==shared
                 px=f'{n}. ';sy='23-24. ' if merged else px
                 if x['type']!='gatha' or y['type']!='paragraph' or not x['text'].startswith(px) or not y['text'].startswith(sy) or not x['text'][len(px):].strip() or not y['text'][len(sy):].strip():
                     raise ValueError(f'Unexpected Buddhavaṃsa pair {pos}: verse {n}')
@@ -135,13 +143,13 @@ def build_buddhavamsa_first_three(raw, _crosswalk):
                                  source_page=p,source_entry=i,printed_page=pages[p]['pageNum'],native_verse_number=n,**data))
                 step=2 if merged else 1
                 n+=step;i+=step
-        if n!=size+1 or len(part)!=size-int(k==1):
+        if n!=size+1 or len(part)!=size-int(shared is not None and k==1):
             raise ValueError(f'Unexpected Buddhavaṃsa extent {sid}')
         suttas.append(dict(id=sid,chapter_id=ch['id'],pali=ch['pali'],sinhala=ch['sinhala'],english=ch['english'],
                            heading_anchor=native_anchor(FILE,(first,0)),first_segment_ref=part[0]['id'],
                            bjt_anchor=part[0]['bjt_anchor'],anchor_origin='bjt_heading_fallback',segment_count=len(part)))
         segments.extend(part)
-    if len(segments)!=116 or sum('bjt_anchor_end' in r for r in segments)!=1:
+    if len(segments)!=expected or sum('bjt_anchor_end' in r for r in segments)!=int(shared is not None):
         raise ValueError('Unexpected Buddhavaṃsa coverage')
-    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=116,prose_rows=0,
-                range_receipts=1,editorial_labels_excluded=0,recitation_markers_excluded=0)
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=expected,prose_rows=0,
+                range_receipts=int(shared is not None),editorial_labels_excluded=0,recitation_markers_excluded=0)

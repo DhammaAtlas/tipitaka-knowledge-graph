@@ -1,3 +1,4 @@
+import {compactCoreFrontcode} from '../web/src/core-frontcode.mjs';
 import {compactCoreEditorial} from '../web/src/core-editorial.mjs';
 import {compactViewerScript} from '../web/src/core-script.mjs';
 import {compactCoreAnchors} from '../web/src/core-anchors.mjs';
@@ -42,5 +43,5 @@ export function buildMcpShards(ordinary){
  const mcpShards=new Map(Array.from(shards,([book,{collection,nodes,edges,anchors,record_metadata}])=>[
     book,{collection,nodes,edges,anchors,record_metadata:anchorRows(record_metadata)},
  ]));
- return {mcpCore:compactCoreEditorial(compactViewerScript(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(mcpCore))))),mcpShards,viewerCore:encodePublicViewerCore(core),viewerShards:shards,legacy:old};
+ return {mcpCore:compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(mcpCore)))))),mcpShards,viewerCore:encodePublicViewerCore(core),viewerShards:shards,legacy:old};
 }

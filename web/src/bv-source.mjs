@@ -49,27 +49,35 @@ export function buildBvOpeningMap(book){
 
 // Independently resolve publisher numbering for the next three biographies.
 export function buildBvFirstThreeMap(book){
- const fail=where=>{throw Error('Unexpected Buddhavaṃsa chapters 1–3 layout: '+where);};
+ return buildBvBiographyMap(book,[[1,26,28,10,32],[2,29,32,8,41],[3,33,36,12,44]],37,4,'bv3.','28-0',116);
+}
+
+export function buildBvFourToSixMap(book){
+ return buildBvBiographyMap(book,[[4,37,40,12,46],[5,41,44,5,41],[6,45,48,8,41]],49,7,'bv4.',null,128);
+}
+
+function buildBvBiographyMap(book,layout,nextPage,nextChapter,prefix,shared,expected){
+ const fail=where=>{throw Error('Unexpected Buddhavaṃsa biography layout: '+where);};
  if(book?.filename!=='kn-bv'||book.pages?.length!==123)fail('file');
  const lanes=p=>['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries);
  function check(p,i,type,level,prefix){
   if(!lanes(p).every(l=>l?.[i]?.type===type&&l[i].level===level&&l[i].text?.trim()&&
     (!prefix||l[i].text.startsWith(prefix))))fail(p+'-'+i);
  }
- check(37,0,'heading',2,'4. ');
+ check(nextPage,0,'heading',2,nextChapter+'. ');
  const map=new Map();
- for(const [chapter,first,last,end,count] of [[1,26,28,10,32],[2,29,32,8,41],[3,33,36,12,44]]){
+ for(const [chapter,first,last,end,count] of layout){
   check(first,0,'heading',2,chapter+'. ');check(last,end,'centered',1);
   let verse=1;
   for(let page=first;page<=last;page++){
    const [a,b]=lanes(page);
    if(!a?.length||a.length!==b?.length||(page===last&&a.length!==end+1))fail(page);
    for(let i=Number(page===first);i<(page===last?end:a.length);i++){
-    const p=a[i],s=b[i],merged=page===28&&i===0,key=page+'-'+i;
+    const p=a[i],s=b[i],key=page+'-'+i,merged=key===shared;
     const xp=verse+'. ',yp=merged?'23-24. ':xp;
     if(p?.type!=='gatha'||s?.type!=='paragraph'||!p.text?.startsWith(xp)||!s.text?.startsWith(yp)||
       !p.text.slice(xp.length).trim()||!s.text.slice(yp.length).trim())fail(key);
-    const sutta_ref='bv3.'+chapter+'#s'+String(verse).padStart(2,'0');
+    const sutta_ref=prefix+chapter+'#s'+String(verse).padStart(2,'0');
     const pair={sutta_ref,bjt_anchor:'kn-bv/'+key,pali:p.text,sinhala:s.text};
     if(merged){
      const next=a[++i],blank=b[i];
@@ -85,6 +93,6 @@ export function buildBvFirstThreeMap(book){
   }
   if(verse!==count+1)fail(chapter);
  }
- if(map.size!==116)fail('total');
+ if(map.size!==expected)fail('total');
  return map;
 }

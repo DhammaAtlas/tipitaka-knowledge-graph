@@ -20,6 +20,14 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "The arahants at Sumana’s assemblies are described as having peaceful minds.": "සුමන බුදුරදුන්ගේ ශ්‍රාවක සමාගම්වල රහතන් වහන්සේලා සන්සුන් සිත් ඇති අය ලෙස විස්තර කෙරෙති.",
+  "In Sumana’s closing verse, the disappearance of his knowledge and treasures illustrates the transience of conditioned things.": "සුමන බුද්ධවංසයේ අවසන් ගාථාවෙහි ඤාණය හා රත්න අතුරුදහන් වීමෙන් සංස්කාරයන්ගේ අනිත්‍ය බව පෙන්වයි.",
+  "Revata’s teaching is described as ending the processes of becoming, with BJT Sinhala qualifying bhavābhava as growth and decline.": "රේවත බුදුරදුන්ගේ දහම භවාභව ප්‍රහාණය කරන බව කියයි. බුද්ධ ජයන්ති සිංහල පරිවර්තනය එය වෘද්ධි හා හානි ආදියෙන් විස්තර කරයි.",
+  "Revata is portrayed as bringing many across; the BJT Sinhala identifies what is crossed as saṃsāra.": "රේවත බුදුරදුන් බොහෝ දෙනා එතෙර කළ බව කියයි. බුද්ධ ජයන්ති සිංහල පරිවර්තනය එය සසරින් එතෙර කිරීමක් ලෙස දක්වයි.",
+  "In Revata’s closing account, he proclaims the deathless before his final extinguishment.": "රේවත බුද්ධවංසයේ අවසන් විස්තරය අනුව උන් වහන්සේ පිරිනිවීමට පෙර අමෘතය ප්‍රකාශ කරති.",
+  "The opening verse introduces Sobhita as collected and peaceful of mind.": "ආරම්භක ගාථාවෙහි සෝභිත බුදුරදුන් සමාහිත වූ සන්සුන් සිත් ඇති කෙනෙකු ලෙස හඳුන්වයි.",
+  "Sobhita is depicted turning the wheel of Dhamma for the assembled audience.": "රැස්වූ පිරිස මැද සෝභිත බුදුරදුන් දම්සක් පවත්වන බව දැක්වේ.",
+  "King Uggata gives a gift to Sobhita; the gathered arahants are not named as its recipients.": "උග්ගත රජු සෝභිත බුදුරදුන්ට දන් දෙයි. රැස්වූ රහතන් වහන්සේලා එහි ලබන්නන් ලෙස සඳහන් නොවේ.",
   "This is praise of Gotama alongside past Buddhas, not a claim that virtue alone produces awakening.": "මෙය අතීත බුදුවරුන් සමඟ ගෞතම බුදුන් වහන්සේගේ ගුණ වර්ණනා කිරීමකි. ශීලය පමණක් බෝධියට හේතු වන බවක් නොකියයි.",
   "Concentration is one of several distinct qualities praised in this stanza.": "සමාධිය මෙහි වර්ණනා කරන වෙන වෙනම ගුණ කිහිපයෙන් එකකි.",
   "The BJT Sinhala specifies supramundane wisdom; this edge describes an attributed quality.": "සිංහල බුද්ධ ජයන්ති පාඨය ලෝකෝත්තර ප්‍රඥාව විශේෂයෙන් සඳහන් කරයි. මෙම සබැඳිය වර්ණනා කළ ගුණයක් පෙන්වයි.",

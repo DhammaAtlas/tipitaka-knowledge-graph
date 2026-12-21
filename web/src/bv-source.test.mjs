@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
-import {buildBvOpeningMap,buildBvFirstThreeMap} from './bv-source.mjs';
+import {buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
 import {normalizeManifest} from './manifest.mjs';
 import {createInlineReceiptLoader} from './inline-source.mjs';
 
@@ -59,4 +59,22 @@ test('Buddhavaṃsa numbered chapters route the whole publisher range without a 
   record:{collection:'bv-1-3',bjt_anchor_end:'kn-bv/28-1'}}),/pinned passage/);
  book.pages[28].sinh.entries[1].text='24. fabricated';
  assert.throws(()=>buildBvFirstThreeMap(book),/Unexpected Buddhavaṃsa/);
+});
+
+test('Buddhavaṃsa 4–6 browser replays all 128 exact paired receipts', {skip:!raw},async()=>{
+ const book=JSON.parse(raw),map=buildBvFourToSixMap(book);
+ assert.equal(map.size,128);
+ assert.equal(map.get('bv4.4#s01').bjt_anchor,'kn-bv/37-1');
+ assert.equal(map.get('bv4.6#s41').bjt_anchor,'kn-bv/48-7');
+ const manifest=normalizeManifest({schema_version:2,build_id:'bv46-test',manifest:{collections:{bv:meta,
+   'bv-4-6':{...meta,ref_prefix:'bv4.',source:{...meta.source,reader:'bv-4-6'}}}}});
+ const load=createInlineReceiptLoader({digest:bytes=>webcrypto.subtle.digest('SHA-256',bytes),fetchSource:async()=>new Response(raw)});
+ for(const pair of map.values()){
+   const [page,row]=pair.bjt_anchor.split('/')[1].split('-').map(Number);
+   assert.equal(pair.pali,book.pages[page].pali.entries[row].text);
+   assert.equal(pair.sinhala,book.pages[page].sinh.entries[row].text);
+   assert.deepEqual(await load({manifest,sutta_ref:pair.sutta_ref,bjt_anchor:pair.bjt_anchor,record:{collection:'bv-4-6'}}),pair);
+ }
+ book.pages[44].sinh.entries[4].text='40. wrong number';
+ assert.throws(()=>buildBvFourToSixMap(book),/Unexpected Buddhavaṃsa/);
 });

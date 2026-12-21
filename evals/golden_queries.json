@@ -224,6 +224,9 @@
     },
     {"id": "receipt-bv-first-three-range", "tool": "get_verse_receipt", "args": {"ref": "bv3.1#s23", "collection": "bv-1-3"}, "expect": {"kind": "receipt", "ref": "bv3.1#s23", "anchor": "kn-bv/28-0", "anchor_end": "kn-bv/28-1"}},
     {"id": "receipt-bv-first-three-last", "tool": "get_verse_receipt", "args": {"ref": "bv3.3#s44", "collection": "bv-1-3"}, "expect": {"kind": "receipt", "ref": "bv3.3#s44", "anchor": "kn-bv/36-11"}},
-    {"id": "path-bv-first-three-truth-dispels-ignorance", "tool": "find_sutta_path", "args": {"from_concept": "sacca", "to_concept": "ignorance", "directed": true, "collection": "bv-1-3"}, "expect": {"kind": "path", "first": ["sacca", "quells", "ignorance", "bv3.3#s03"], "direction": "forward"}}
+    {"id": "path-bv-first-three-truth-dispels-ignorance", "tool": "find_sutta_path", "args": {"from_concept": "sacca", "to_concept": "ignorance", "directed": true, "collection": "bv-1-3"}, "expect": {"kind": "path", "first": ["sacca", "quells", "ignorance", "bv3.3#s03"], "direction": "forward"}},
+    {"id": "receipt-bv4.4-s01", "tool": "get_verse_receipt", "args": {"ref": "bv4.4#s01", "collection": "bv-4-6"}, "expect": {"kind": "receipt", "ref": "bv4.4#s01", "anchor": "kn-bv/37-1"}},
+    {"id": "receipt-bv4.6-s41", "tool": "get_verse_receipt", "args": {"ref": "bv4.6#s41", "collection": "bv-4-6"}, "expect": {"kind": "receipt", "ref": "bv4.6#s41", "anchor": "kn-bv/48-7"}},
+    {"id": "path-bv-revata-deathless", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "nibbana", "directed": true, "collection": "bv-4-6"}, "expect": {"kind": "path", "first": ["buddha", "teaches", "nibbana", "bv4.5#s39"], "direction": "forward"}}
   ]
 }

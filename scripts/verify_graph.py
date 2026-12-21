@@ -381,6 +381,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv_second=index['buddhavamsa_four_to_six']
+    by_book['bv-4-6'].update(scope='BJT Buddhavaṃsa chapters 4–6: Sumana, Revata and Sobhita. All 128 numbered rows in pages 37–48 have a 1:1 Sinhala translation. Headings and closing markers are not receipts; narrative claims are not treated as historical findings.',
+        suttas=len(bv_second['suttas']),segments=len(bv_second['segments']),book_groups=len(bv_second['chapters']),numbered_pali_entries=128,range_receipts=0)
     bv_first=index['buddhavamsa_first_three']
     by_book['bv-1-3'].update(scope='BJT Buddhavaṃsa numbered chapters 1–3, native pages 26–36; historical identities are not inferred. Dīpaṅkara 23–24 share one Sinhala passage. Parallel formulations stay at their own native anchors.',
         suttas=len(bv_first['suttas']),segments=len(bv_first['segments']),book_groups=len(bv_first['chapters']),numbered_pali_entries=117,range_receipts=1)

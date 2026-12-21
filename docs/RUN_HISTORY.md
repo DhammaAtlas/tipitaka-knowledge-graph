@@ -14,3 +14,5 @@
 - Petavatthu Uragavagga candidate: native BJT verses 1–94, 12 poems, 27 Sinhala speaker labels excluded, 46 verified mentions and 9 scoped semantic links. The three later chapters are distinct ordered queue units. Viewer-only wire encoding preserves every old edge and locator.
 
 - Buddhavaṃsa opening candidate: The Jewelled Walk and The Story of Sumedha add 267 bilingual receipts for 268 numbered verses. Sumedha 4–5 retain the single Sinhala paragraph; the Sinhala-only editorial note is not a receipt. The complete 64-target lexicon returned 182 verified mentions; nine directed semantic claims passed, and 228 one-language candidates stayed in review. Coverage is limited to those two chapters; this is a candidate record, not a deployment claim.
+
+- Buddhavaṃsa 4–6 candidate: 128 exact bilingual receipts, 55 verified mentions and 8 distinct scoped semantic links. The verification report records 120 quarantined candidates and 14,790 verified links across all collections. The queue records promotion and live status separately.

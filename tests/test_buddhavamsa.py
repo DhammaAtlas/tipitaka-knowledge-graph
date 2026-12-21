@@ -53,3 +53,17 @@ class BuddhavamsaTests(unittest.TestCase):
         book['pages'][28]['sinh']['entries'][1]['text']='24. fabricated'
         with self.assertRaises(ValueError):
             build_buddhavamsa_first_three(json.dumps(book),None)
+
+    def test_four_to_six_covers_all_native_rows_and_rejects_shift(self):
+        from ingest_buddhavamsa import build_buddhavamsa_four_to_six
+        out=build_buddhavamsa_four_to_six(self.raw,None)
+        rows=out['segments']
+        self.assertEqual([s['segment_count'] for s in out['suttas']],[46,41,41])
+        self.assertEqual(out['range_receipts'],0)
+        self.assertEqual((rows[0]['id'],rows[0]['bjt_anchor']),('bv4.4#s01','kn-bv/37-1'))
+        self.assertEqual((rows[-1]['id'],rows[-1]['bjt_anchor']),('bv4.6#s41','kn-bv/48-7'))
+        book=json.loads(self.raw)
+        verify_source_ranges(book,rows)
+        book['pages'][44]['sinh']['entries'][4]['text']='40. wrong number'
+        with self.assertRaises(ValueError):
+            build_buddhavamsa_four_to_six(json.dumps(book),None)
