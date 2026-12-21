@@ -5,7 +5,7 @@ export const buildThigThreeFourMap=book=>buildThigMap(book,THREE_FOUR,'thig102.'
 export const buildThigFiveMap=book=>buildThigMap(book,[[5,11,0,17,67,5,12]],"thig103.");
 export const buildThigSixMap=book=>buildThigMap(book,[[6,17,0,21,127,6,8]],"thig104.");
 export const buildThigSevenMap=book=>buildThigMap(book,[[7,21,0,23,175,7,3]],"thig105.");
-export const buildThigEightElevenMap=book=>buildThigMap(book,[[8,23,0,24,196,8,1],[9,24,0,25,204,9,1,11],[11,25,0,26,213,11,1],[12,26,0,27,224,12,1,16],[16,27,0,29,236,16,1,20],[20,29,0,39,252,[19,20,21,25,28],5,30],[30,39,0,42,365,34,1,40],[40,42,0,47,399,48,1,null]],"thig106.");
+export const buildThigEightElevenMap=book=>buildThigMap(book,[[8,23,0,24,196,8,1],[9,24,0,25,204,9,1,11],[11,25,0,26,213,11,1],[12,26,0,27,224,12,1,16],[16,27,0,29,236,16,1,20],[20,29,0,39,252,[19,20,21,25,28],5,30],[30,39,0,42,365,34,1,40],[40,42,0,47,399,48,1,null],[null,47,0,55,447,75,1,null]],"thig106.");
 const sizesFor=(size,count)=>Number.isInteger(size)?Array(count).fill(size):size;
 function buildThigMap(book,plan,prefix){
  if(book?.filename!=='kn-thig'||book.pages?.length!==55)throw Error('Unexpected Therīgāthā source.');
@@ -18,17 +18,28 @@ function buildThigMap(book,plan,prefix){
    if(a.length!==b.length)throw Error('Unaligned Therīgāthā source lanes.');
    return a.flatMap((p,j)=>i>0||j>=skip?[[start+i,j,p,b[j]]]:[]);
   });
-  for(const lane of ['pali','sinh']){
+  const great=n===null;
+  if(great){
+   if(end!==55||rows.length!==82||rows.at(-3)[0]!==54||rows.at(-3)[1]!==3)throw Error('Unexpected Therīgāthā book end.');
+   for(const [col,ending,bookEnd] of [[2,'මහානිපාතො නිට්ඨිතො.','ථෙරීගාථා සමත්තා.'],[3,'මහානිපාතය නිමි.','ථේරීගාථා සමාප්ත යි.']]){
+    const [section,tally,closing]=rows.slice(-3).map(r=>r[col]);
+    if(section.text!==ending||closing.text!==bookEnd||tally.type!==(col===2?'gatha':'paragraph')||!tally.text.trim()||closing.type!=='centered'||closing.level!==2)
+     throw Error('Unexpected Therīgāthā book end.');
+   }
+   rows.splice(-2);
+  }
+  for(const lane of great?[]:['pali','sinh']){
    const next=book.pages[end][lane].entries[0];
    const valid=following===null?next.text===(lane==='pali'?'මහානිපාතො.':'මහා නිපාතය'):next.text.startsWith(following+'. ');
    if(next.type!=='heading'||next.level!==2||!valid)throw Error('Unexpected Therīgāthā end boundary.');
   }
-  if(rows[0].slice(2).some(x=>x.type!=='heading'||x.level!==2||!x.text.startsWith(n+'. '))||
+  const valid=great?rows[0][2].text==='මහානිපාතො.'&&rows[0][3].text==='මහා නිපාතය':rows[0].slice(2).every(x=>x.text.startsWith(n+'. '));
+  if(!valid||rows[0].slice(2).some(x=>x.type!=='heading'||x.level!==2)||
     sizes.length!==count||rows.length!==2+sizes.reduce((sum,n)=>sum+n+3,0)||rows.at(-1).slice(2).some(x=>x.type!=='centered'||x.level!==2))throw Error('Unexpected Therīgāthā chapter extent.');
   for(let k=1;k<=count;k++){
    const size=sizes[k-1],preceding=sizes.slice(0,k-1).reduce((s,x)=>s+x,0);
    const i=1+preceding+(k-1)*3;serial++;
-   if(rows[i].slice(2).some(x=>x.type!=='centered'||x.level!==1||x.text!==n+'. '+k+'.')||
+   if(rows[i].slice(2).some(x=>x.type!=='centered'||x.level!==1||x.text!==(great?k+'.':n+'. '+k+'.'))||
      rows[i+size+2].slice(2).some(x=>x.type!=='heading'||x.level!==1||!x.text.trim()))throw Error('Unexpected Therīgāthā poem marker.');
    const merged=prefix==='thig104.'&&n===6&&k===8;
    const paTogether=prefix==='thig106.'&&n===16&&k===1;

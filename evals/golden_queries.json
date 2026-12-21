@@ -138,6 +138,9 @@
     {"id":"receipt-thig-forty-opening","tool":"get_verse_receipt","args":{"ref":"thig106.12#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.12#s01","anchor":"kn-thig/42-2"}},
     {"id":"receipt-thig-forty-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.12#s49","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.12#s49","anchor":"kn-thig/46-9"}},
     {"id":"path-thig-forty-buddha-realizes-nibbana","tool":"find_sutta_path","args":{"from_concept":"buddha","to_concept":"nibbana","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["buddha","realizes","nibbana","thig106.12#s33"],"direction":"forward"}},
+    {"id":"receipt-thig-maha-opening","tool":"get_verse_receipt","args":{"ref":"thig106.13#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.13#s01","anchor":"kn-thig/47-2"}},
+    {"id":"receipt-thig-maha-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.13#s76","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.13#s76","anchor":"kn-thig/54-1"}},
+    {"id":"path-thig-maha-becoming-impermanent","tool":"find_sutta_path","args":{"from_concept":"becoming","to_concept":"anicca","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["becoming","described_as","anicca","thig106.13#s08"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

@@ -37,8 +37,9 @@ def build_therigatha_eight_eleven(raw,_crosswalk):
         ((29,0),(39,0),252,(19,20,21,25,28),5,"Vīsatinipāta · Twenty-Verse Chapter"),
         ((39,0),(42,0),365,34,1,"Tiṃsanipāta · Thirty-Verse Chapter"),
         ((42,0),(47,0),399,48,1,"Cattālīsanipāta · Forty-Verse Chapter"),
+        ((47,0),(55,0),447,75,1,"Mahānipāta · Great Chapter"),
     ]
-    return _build(raw,plan,8,"thig-8-11","thig106.",(8,9,11,12,16,20,30,40,None))
+    return _build(raw,plan,8,"thig-8-11","thig106.",(8,9,11,12,16,20,30,40,None,None))
 
 def _sizes(size,count):
     return (size,)*count if isinstance(size,int) else size
@@ -55,15 +56,25 @@ def _build(raw,plan,first_nipata,shard,prefix,boundaries=None):
             a,b=(pages[page][lane]['entries'] for lane in ('pali','sinh'))
             if len(a)!=len(b):raise ValueError('Unaligned Therīgāthā source lanes')
             pairs.extend(((page,i),x,y) for i,(x,y) in enumerate(zip(a,b)) if (page,i)>=start)
+        great=n is None
+        if great:
+            if end!=(55,0) or len(pairs)!=82 or pairs[-3][0]!=(54,3):
+                raise ValueError('Unexpected Therīgāthā book end')
+            for col,ending,book_end in ((1,'මහානිපාතො නිට්ඨිතො.','ථෙරීගාථා සමත්තා.'),(2,'මහානිපාතය නිමි.','ථේරීගාථා සමාප්ත යි.')):
+                section,tally,closing=(r[col] for r in pairs[-3:])
+                if section['text']!=ending or closing['text']!=book_end or tally['type']!=('gatha' if col==1 else 'paragraph') or not tally['text'].strip() or (closing['type'],closing['level'])!=('centered',2):
+                    raise ValueError('Unexpected Therīgāthā book end')
+            pairs=pairs[:-2]
         group=len(chapters)+1
-        for lane in ('pali','sinh'):
+        for lane in (() if great else ('pali','sinh')):
             following=pages[end[0]][lane]['entries'][end[1]]
             expected = ('මහානිපාතො.' if lane=='pali' else 'මහා නිපාතය') if following_n is None else f'{following_n}. '
             valid_heading=following['text']==expected if following_n is None else following['text'].startswith(expected)
             if following['type']!='heading' or following['level']!=2 or not valid_heading:
                 raise ValueError('Unexpected Therīgāthā end boundary')
         _,p,s=pairs[0]
-        if any(x['type']!='heading' or x['level']!=2 or not x['text'].startswith(f'{n}. ') for x in (p,s)):
+        valid=(p['text']=='මහානිපාතො.' and s['text']=='මහා නිපාතය') if great else all(x['text'].startswith(f'{n}. ') for x in (p,s))
+        if not valid or any(x['type']!='heading' or x['level']!=2 for x in (p,s)):
             raise ValueError('Unexpected Therīgāthā chapter heading')
         chapter=dict(id=f'{shard}-vagga-{group:02d}',number=group,pali=p['text'],sinhala=s['text'],english=title)
         chapters.append(chapter)
@@ -73,7 +84,7 @@ def _build(raw,plan,first_nipata,shard,prefix,boundaries=None):
         for k,size in enumerate(sizes,1):
             preceding=sum(sizes[:k-1])
             i=1+preceding+(k-1)*3
-            if any(x['type']!='centered' or x['level']!=1 or x['text']!=f'{n}. {k}.' for x in pairs[i][1:]):
+            if any(x['type']!='centered' or x['level']!=1 or x['text']!=(f'{k}.' if great else f'{n}. {k}.') for x in pairs[i][1:]):
                 raise ValueError('Unexpected Therīgāthā poem marker')
             vals=pairs[i+1:i+size+2]; head=pairs[i+size+2]
             if any(x['type']!='heading' or x['level']!=1 or not x['text'].strip() for x in head[1:]):
@@ -82,7 +93,7 @@ def _build(raw,plan,first_nipata,shard,prefix,boundaries=None):
             merged=shard=="thig-6" and n==6 and k==8
             pa_together=shard=="thig-8-11" and n==16 and k==1
             capa_range=shard=="thig-8-11" and n==20 and k==3
-            suttas.append(dict(id=sid,chapter_id=chapter['id'],english=f'Therīgāthā {n}.{k} (BJT)',
+            suttas.append(dict(id=sid,chapter_id=chapter['id'],english='Therīgāthā Mahānipāta: Sumedhā (BJT)' if great else f'Therīgāthā {n}.{k} (BJT)',
               pali=head[1]['text'],sinhala=head[2]['text'],heading_anchor=native_anchor(FILE,head[0]),
               first_segment_ref=sid+'#s01',bjt_anchor=native_anchor(FILE,vals[0][0]),
               anchor_origin='bjt_heading_fallback',segment_count=size+1-int(merged or pa_together or capa_range)))

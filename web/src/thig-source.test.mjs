@@ -59,10 +59,10 @@ test('all 24 chapter 7 bilingual pairs match the Python index',{skip:!raw},async
  b.pages[22].sinh.entries[0].text='185. wrong alignment';
  assert.throws(()=>buildThigSevenMap(b),/Unexpected Therīgāthā paired passage/);
 });
-test('all 261 exact receipts preserve the native 8, 9, 11, 12, 16, 20, 30, 40 sequence',{skip:!raw},async()=>{
+test('all 337 exact receipts preserve the native 8, 9, 11, 12, 16, 20, 30, 40, Mahānipāta sequence',{skip:!raw},async()=>{
  const {buildThigEightElevenMap}=await import('./thig-source.mjs'), b=JSON.parse(raw), m=buildThigEightElevenMap(b);
  const section=JSON.parse(await readFile(new URL('../../data/processed/verses.json',import.meta.url))).therigatha_eight_eleven;
- assert.equal(m.size,261);
+ assert.equal(m.size,337);
  for(const {id,bjt_anchor,bjt_anchor_end,pali,sinhala,source_entries} of section.segments)
   assert.deepEqual(m.get(id),{sutta_ref:id,bjt_anchor,pali,sinhala,...(source_entries?{source_entries,bjt_anchor_end}:{})});
  assert.equal(m.get('thig106.3#s12').bjt_anchor,'kn-thig/25-13');
@@ -98,7 +98,16 @@ test('Therīgāthā chapter 40 ends before the unnumbered Mahānipāta',{skip:!r
  const {buildThigEightElevenMap}=await import('./thig-source.mjs'),b=JSON.parse(raw),m=buildThigEightElevenMap(b);
  assert.equal(m.get('thig106.12#s01').bjt_anchor,'kn-thig/42-2');
  assert.equal(m.get('thig106.12#s49').bjt_anchor,'kn-thig/46-9');
- assert.equal(m.has('thig106.13#s01'),false);
+ assert.equal(m.has('thig106.14#s01'),false);
  b.pages[47].sinh.entries[0].text='Numeral or title changed';
  assert.throws(()=>buildThigEightElevenMap(b),/Unexpected Therīgāthā end boundary/);
+});
+
+test('Mahānipāta keeps Sumedhā attribution but not the whole-book tally',{skip:!raw},async()=>{
+ const {buildThigEightElevenMap}=await import('./thig-source.mjs'),b=JSON.parse(raw),m=buildThigEightElevenMap(b);
+ assert.equal(m.get('thig106.13#s01').bjt_anchor,'kn-thig/47-2');
+ assert.equal(m.get('thig106.13#s76').bjt_anchor,'kn-thig/54-1');
+ assert.equal(m.has('thig106.13#s77'),false);
+ b.pages[54].sinh.entries[5].text='wrong terminal marker';
+ assert.throws(()=>buildThigEightElevenMap(b),/Unexpected Therīgāthā book end/);
 });

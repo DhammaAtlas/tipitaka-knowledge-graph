@@ -109,10 +109,10 @@ class TherigathaEightElevenTests(unittest.TestCase):
         raw=read_raw('kn-thig.json')
         book=build_therigatha_eight_eleven(raw,b'')
         rows=book['segments']
-        self.assertEqual((len(book['chapters']),len(book['suttas']),len(rows),book['range_receipts']),(8,12,261,2))
-        self.assertEqual([s['heading_anchor'] for s in book['suttas']],['kn-thig/23-11','kn-thig/24-12','kn-thig/25-14','kn-thig/26-15','kn-thig/28-7','kn-thig/30-10','kn-thig/32-9','kn-thig/34-4','kn-thig/36-3','kn-thig/38-7','kn-thig/41-12','kn-thig/46-10'])
-        self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],[n for n in range(196,447) if n not in (248,310)])
-        self.assertEqual((rows[0]['bjt_anchor'],rows[30]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-thig/23-2','kn-thig/25-13','kn-thig/46-9'))
+        self.assertEqual((len(book['chapters']),len(book['suttas']),len(rows),book['range_receipts']),(9,13,337,2))
+        self.assertEqual([s['heading_anchor'] for s in book['suttas']],['kn-thig/23-11','kn-thig/24-12','kn-thig/25-14','kn-thig/26-15','kn-thig/28-7','kn-thig/30-10','kn-thig/32-9','kn-thig/34-4','kn-thig/36-3','kn-thig/38-7','kn-thig/41-12','kn-thig/46-10','kn-thig/54-2'])
+        self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],[n for n in range(196,522) if n not in (248,310)])
+        self.assertEqual((rows[0]['bjt_anchor'],rows[30]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-thig/23-2','kn-thig/25-13','kn-thig/54-1'))
         altered=json.loads(raw)
         altered['pages'][25]['sinh']['entries'][0]['text']='10. unexpected chapter'
         with self.assertRaisesRegex(ValueError,'Unexpected Therīgāthā end boundary'):
@@ -154,7 +154,7 @@ class TherigathaEightElevenTests(unittest.TestCase):
         raw=read_raw('kn-thig.json')
         section=build_therigatha_eight_eleven(raw,b'')
         rows=section['segments'][177:212]
-        self.assertEqual(section['suttas'][-2]['segment_count'],35)
+        self.assertEqual(next(s['segment_count'] for s in section['suttas'] if s['id']=='thig106.11'),35)
         self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],list(range(365,399)))
         self.assertEqual((rows[0]['id'],rows[0]['bjt_anchor'],rows[-1]['bjt_anchor']),('thig106.11#s01','kn-thig/39-2','kn-thig/41-11'))
         book=json.loads(raw)
@@ -166,12 +166,26 @@ class TherigathaEightElevenTests(unittest.TestCase):
         from ingest_therigatha import build_therigatha_eight_eleven
         raw=read_raw('kn-thig.json')
         section=build_therigatha_eight_eleven(raw,b'')
-        rows=section['segments'][212:]
-        self.assertEqual(section['suttas'][-1]['segment_count'],49)
+        rows=section['segments'][212:261]
+        self.assertEqual(section['suttas'][-2]['segment_count'],49)
         self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],list(range(399,447)))
         self.assertEqual((rows[0]['id'],rows[0]['bjt_anchor'],rows[-1]['id'],rows[-1]['bjt_anchor']),
                          ('thig106.12#s01','kn-thig/42-2','thig106.12#s49','kn-thig/46-9'))
         book=json.loads(raw)
         book['pages'][47]['pali']['entries'][0]['text']='40. wrong boundary'
         with self.assertRaisesRegex(ValueError,'Unexpected Therīgāthā end boundary'):
+            build_therigatha_eight_eleven(json.dumps(book).encode(),b'')
+
+    def test_mahanipata_ends_with_sumedha_attribution_not_book_tally(self):
+        from ingest_therigatha import build_therigatha_eight_eleven
+        raw=read_raw('kn-thig.json')
+        section=build_therigatha_eight_eleven(raw,b'')
+        rows=section['segments'][261:]
+        self.assertEqual(section['suttas'][-1]['segment_count'],76)
+        self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],list(range(447,522)))
+        self.assertEqual((rows[0]['id'],rows[0]['bjt_anchor'],rows[-1]['id'],rows[-1]['bjt_anchor']),
+                         ('thig106.13#s01','kn-thig/47-2','thig106.13#s76','kn-thig/54-1'))
+        book=json.loads(raw)
+        book['pages'][54]['sinh']['entries'][-1]['text']='wrong terminal marker'
+        with self.assertRaisesRegex(ValueError,'Unexpected Therīgāthā book end'):
             build_therigatha_eight_eleven(json.dumps(book).encode(),b'')
