@@ -48,6 +48,16 @@ const conditionsSi=Object.freeze({
 });
 const scopesSi=Object.freeze({
   ...culavaggaScopesSi,
+  "Dīpaṅkara establishes some listeners in five or ten precepts.": "දීපඞ්කර බුදුරජාණන් වහන්සේ ඇතැම් ශ්‍රාවකයන් පංචශීලයෙහි හෝ දසශීලයෙහි පිහිටුවති.",
+  "Dīpaṅkara imparts the paths of recluseship to some listeners, distinct from the fruits.": "දීපඞ්කර බුදුරජාණන් වහන්සේ ඇතැමුන්ට ශ්‍රාමණ්‍ය මාර්ග දක්වති. මෙහි ඒවා ඵලවලින් වෙන් කර දක්වා ඇත.",
+  "In the joined passage, Dīpaṅkara turns the wheel of teaching at Nandārāma.": "එකට පරිවර්තනය වූ මේ ගාථා දෙකෙහි දීපඞ්කර බුදුරජාණන් වහන්සේ නන්දාරාමයේ දම්සක් පවත්වති.",
+  "The verse likens Koṇḍañña to Mount Meru in his concentration.": "මේ ගාථාව කොණ්ඩඤ්ඤ බුදුරජාණන් වහන්සේගේ සමාධිය මේරු පර්වතයට උපමා කරයි.",
+  "Maṅgala proclaims the four excellent truths.": "මඞ්ගල බුදුරජාණන් වහන්සේ උතුම් සත්‍ය හතර ප්‍රකාශ කරති.",
+  "The verse says that tasting truth dispels darkness, glossed as ignorance in BJT Sinhala.": "සත්‍යය රස විඳීමෙන් අඳුර දුරු වන බව ගාථාව කියයි. බුද්ධ ජයන්ති සිංහල පරිවර්තනය ඒ අඳුර අවිද්‍යාව ලෙස දක්වයි.",
+  "The narrator offers scents, flowers, and food to the community headed by Maṅgala.": "කථකයා මඞ්ගල බුදුරජාණන් වහන්සේ ප්‍රමුඛ සංඝයාට සුවඳ ද්‍රව්‍ය, මල් හා ආහාර පුදයි.",
+  "Carrying the torch of Dhamma, Maṅgala is said to have brought many across; BJT Sinhala specifies saṃsāra.": "ධර්මය පහනක් මෙන් දරා මඞ්ගල බුදුරජාණන් වහන්සේ බොහෝ දෙනකු එතෙර කළ බව ගාථාව කියයි. බුද්ධ ජයන්ති සිංහල පරිවර්තනය එය සසරින් එතෙර වීම ලෙස දක්වයි.",
+  "Maṅgala is said to have shown the nature of conditioned formations to the world including the devas.": "මඞ්ගල බුදුරජාණන් වහන්සේ දෙවියන් ඇතුළු ලෝකයාට සංස්කාරයන්ගේ ස්වභාවය දැක්වූ බව ගාථාව කියයි.",
+
   "The Blessings discourse contrasts avoiding the company of fools with associating with the wise.":"මංගල සූත්‍රය බාලයන් ඇසුරු නොකිරීම හා පණ්ඩිතයන් ඇසුරු කිරීම එකිනෙකට වෙනස් කොට දක්වයි.",
   "In Mettagū’s answer, the final clause presents birth as the origin of suffering.":"මෙත්තගූට දුන් පිළිතුරේ අවසාන පදය දුකට ජාතිය මූලයක් බව දක්වයි.",
   "In this answer on quarrels and disputes, contact conditions pleasant and unpleasant feeling.":"කලහවිවාද පිළිබඳ මේ පිළිතුරේ ස්පර්ශය සුඛ හා දුක්ඛ වේදනාවන්ට ප්‍රත්‍ය වේ.",

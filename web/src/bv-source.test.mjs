@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
-import {buildBvOpeningMap} from './bv-source.mjs';
+import {buildBvOpeningMap,buildBvFirstThreeMap} from './bv-source.mjs';
 import {normalizeManifest} from './manifest.mjs';
 import {createInlineReceiptLoader} from './inline-source.mjs';
 
@@ -42,4 +42,21 @@ test('Buddhavaṃsa refuses fabricated second translation and misnumbered verse'
  for(const corrupt of [b=>b.pages[9].sinh.entries[5].text='5. fabricated',b=>b.pages[0].pali.entries[4].text='2. wrong']){
   const b=JSON.parse(raw);corrupt(b);assert.throws(()=>buildBvOpeningMap(b),/Unexpected Buddhavaṃsa/);
  }
+});
+
+test('Buddhavaṃsa numbered chapters route the whole publisher range without a duplicate', {skip:!raw},async()=>{
+ const book=JSON.parse(raw),map=buildBvFirstThreeMap(book);
+ assert.equal(map.size,116);assert(!map.has('bv3.1#s24'));
+ const next=normalizeManifest({schema_version:2,build_id:'bv-test-2',manifest:{collections:{bv:meta,
+  'bv-1-3':{...meta,ref_prefix:'bv3.',source:{...meta.source,reader:'bv-1-3'}}}}});
+ const load=createInlineReceiptLoader({digest:bytes=>webcrypto.subtle.digest('SHA-256',bytes),fetchSource:async()=>new Response(raw)});
+ for(const {source_entries,...pair} of map.values()){
+  const record={collection:'bv-1-3',bjt_anchor_end:pair.bjt_anchor_end,source_entries};
+  assert.deepEqual(await load({manifest:next,sutta_ref:pair.sutta_ref,bjt_anchor:pair.bjt_anchor,record}),pair);
+ }
+ const pair=map.get('bv3.1#s23');
+ await assert.rejects(load({manifest:next,sutta_ref:pair.sutta_ref,bjt_anchor:pair.bjt_anchor,
+  record:{collection:'bv-1-3',bjt_anchor_end:'kn-bv/28-1'}}),/pinned passage/);
+ book.pages[28].sinh.entries[1].text='24. fabricated';
+ assert.throws(()=>buildBvFirstThreeMap(book),/Unexpected Buddhavaṃsa/);
 });

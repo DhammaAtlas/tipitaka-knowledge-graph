@@ -46,3 +46,45 @@ export function buildBvOpeningMap(book){
  if(result.size!==267)fail('total');
  return result;
 }
+
+// Independently resolve publisher numbering for the next three biographies.
+export function buildBvFirstThreeMap(book){
+ const fail=where=>{throw Error('Unexpected Buddhavaṃsa chapters 1–3 layout: '+where);};
+ if(book?.filename!=='kn-bv'||book.pages?.length!==123)fail('file');
+ const lanes=p=>['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries);
+ function check(p,i,type,level,prefix){
+  if(!lanes(p).every(l=>l?.[i]?.type===type&&l[i].level===level&&l[i].text?.trim()&&
+    (!prefix||l[i].text.startsWith(prefix))))fail(p+'-'+i);
+ }
+ check(37,0,'heading',2,'4. ');
+ const map=new Map();
+ for(const [chapter,first,last,end,count] of [[1,26,28,10,32],[2,29,32,8,41],[3,33,36,12,44]]){
+  check(first,0,'heading',2,chapter+'. ');check(last,end,'centered',1);
+  let verse=1;
+  for(let page=first;page<=last;page++){
+   const [a,b]=lanes(page);
+   if(!a?.length||a.length!==b?.length||(page===last&&a.length!==end+1))fail(page);
+   for(let i=Number(page===first);i<(page===last?end:a.length);i++){
+    const p=a[i],s=b[i],merged=page===28&&i===0,key=page+'-'+i;
+    const xp=verse+'. ',yp=merged?'23-24. ':xp;
+    if(p?.type!=='gatha'||s?.type!=='paragraph'||!p.text?.startsWith(xp)||!s.text?.startsWith(yp)||
+      !p.text.slice(xp.length).trim()||!s.text.slice(yp.length).trim())fail(key);
+    const sutta_ref='bv3.'+chapter+'#s'+String(verse).padStart(2,'0');
+    const pair={sutta_ref,bjt_anchor:'kn-bv/'+key,pali:p.text,sinhala:s.text};
+    if(merged){
+     const next=a[++i],blank=b[i];
+     if(verse!==23||next?.type!=='gatha'||!next.text?.startsWith('24. ')||!next.text.slice(4).trim()||
+       blank?.type!=='paragraph'||blank.text!=='')fail(key);
+     const start={page_idx:page,entry_idx:i-1};
+     pair.pali+='\n'+next.text;
+     pair.source_entries={pali:[start,{page_idx:page,entry_idx:i}],sinhala:[start]};
+     pair.bjt_anchor_end='kn-bv/28-1';verse++;
+    }
+    map.set(sutta_ref,Object.freeze(pair));verse++;
+   }
+  }
+  if(verse!==count+1)fail(chapter);
+ }
+ if(map.size!==116)fail('total');
+ return map;
+}

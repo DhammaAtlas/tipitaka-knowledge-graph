@@ -381,6 +381,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv_first=index['buddhavamsa_first_three']
+    by_book['bv-1-3'].update(scope='BJT Buddhavaṃsa numbered chapters 1–3, native pages 26–36; historical identities are not inferred. Dīpaṅkara 23–24 share one Sinhala passage. Parallel formulations stay at their own native anchors.',
+        suttas=len(bv_first['suttas']),segments=len(bv_first['segments']),book_groups=len(bv_first['chapters']),numbered_pali_entries=117,range_receipts=1)
     bv=index['buddhavamsa_opening']
     by_book['bv'].update(scope='Buddhavaṃsa opening only: Ratanacaṅkamanakaṇḍa 1–81 and Sumedhakathā 1–187, native pages 0–25. Sumedha 4–5 share one exact Sinhala passage; an unpaired Sinhala note is excluded. Later chapters not indexed.',
         suttas=len(bv['suttas']),segments=len(bv['segments']),book_groups=len(bv['chapters']),numbered_pali_entries=268,range_receipts=1,editorial_labels_excluded=1)

@@ -5,7 +5,7 @@ import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 
-from ingest_buddhavamsa import build_buddhavamsa_opening
+from ingest_buddhavamsa import build_buddhavamsa_opening, build_buddhavamsa_first_three
 from source_ranges import verify_source_ranges
 
 
@@ -39,3 +39,17 @@ class BuddhavamsaTests(unittest.TestCase):
             book['pages'][p][l]['entries'][i]['text']=value
             with self.assertRaises(ValueError):
                 build_buddhavamsa_opening(json.dumps(book),None)
+
+    def test_first_three_range_routes_and_refuses_fabricated_translation(self):
+        out=build_buddhavamsa_first_three(self.raw,None)
+        self.assertEqual([s['segment_count'] for s in out['suttas']],[31,41,44])
+        rows={r['id']:r for r in out['segments']}
+        merged=rows['bv3.1#s23']
+        self.assertNotIn('bv3.1#s24',rows)
+        self.assertEqual((merged['bjt_anchor'],merged['bjt_anchor_end']),('kn-bv/28-0','kn-bv/28-1'))
+        self.assertEqual(rows['bv3.3#s44']['bjt_anchor'],'kn-bv/36-11')
+        book=json.loads(self.raw)
+        verify_source_ranges(book,out['segments'])
+        book['pages'][28]['sinh']['entries'][1]['text']='24. fabricated'
+        with self.assertRaises(ValueError):
+            build_buddhavamsa_first_three(json.dumps(book),None)

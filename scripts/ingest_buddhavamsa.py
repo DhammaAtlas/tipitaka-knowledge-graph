@@ -84,3 +84,64 @@ def build_buddhavamsa_opening(raw, _crosswalk):
         raise ValueError('Unexpected Buddhavaṃsa opening coverage')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=267,prose_rows=0,
                 range_receipts=1,editorial_labels_excluded=1,recitation_markers_excluded=0)
+
+FIRST_THREE=((1,26,28,10,32,'Dīpaṅkara'),(2,29,32,8,41,'Koṇḍañña'),(3,33,36,12,44,'Maṅgala'))
+
+def build_buddhavamsa_first_three(raw, _crosswalk):
+    book=json.loads(raw)
+    pages=book['pages']
+    if book.get('filename')!=FILE or len(pages)!=123:
+        raise ValueError('Unexpected Buddhavaṃsa source')
+    def lanes(p):
+        a,b=(pages[p][lane]['entries'] for lane in ('pali','sinh'))
+        if len(a)!=len(b):
+            raise ValueError(f'Unequal Buddhavaṃsa lanes: {p}')
+        return a,b
+    def boundary(p,i,kind,level,prefix=None):
+        rows=[l[i] for l in lanes(p)]
+        if not all(r['type']==kind and r.get('level')==level and r['text'].strip() and
+                   (prefix is None or r['text'].startswith(prefix)) for r in rows):
+            raise ValueError(f'Unexpected Buddhavaṃsa boundary: {p}-{i}')
+        return rows
+    boundary(37,0,'heading',2,'4. ')
+    chapters=[];suttas=[];segments=[]
+    for k,first,last,end,size,en in FIRST_THREE:
+        pl,si=boundary(first,0,'heading',2,f'{k}. ')
+        boundary(last,end,'centered',1)
+        if len(lanes(last)[0])!=end+1:
+            raise ValueError('Unexpected rows beyond closing marker')
+        sid=f'bv3.{k}'
+        ch=dict(id=f'bv-vagga-{k+2:02d}',number=k+2,pali=pl['text'].split('. ',1)[1],
+                sinhala=si['text'].split('. ',1)[1],english=f'{en} Buddhavaṃsa')
+        chapters.append(ch)
+        n=1;part=[]
+        for p in range(first,last+1):
+            a,b=lanes(p)
+            i=int(p==first)
+            while i<(end if p==last else len(a)):
+                pos=(p,i);x,y=a[i],b[i];merged=pos==(28,0)
+                px=f'{n}. ';sy='23-24. ' if merged else px
+                if x['type']!='gatha' or y['type']!='paragraph' or not x['text'].startswith(px) or not y['text'].startswith(sy) or not x['text'][len(px):].strip() or not y['text'][len(sy):].strip():
+                    raise ValueError(f'Unexpected Buddhavaṃsa pair {pos}: verse {n}')
+                if merged:
+                    if n!=23 or a[i+1]['type']!='gatha' or not a[i+1]['text'].startswith('24. ') or b[i+1]['type']!='paragraph' or b[i+1]['text']!='':
+                        raise ValueError('Unexpected Dīpaṅkara shared Sinhala alignment')
+                    data=build_multirow_receipt(book,dict(pali=[dict(page_idx=p,entry_idx=j) for j in [i,i+1]],
+                                                          sinhala=[dict(page_idx=p,entry_idx=i)]))
+                    data.update(native_verse_end=24,anchor_origin='native_bjt_aligned_range')
+                else:
+                    data=dict(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(FILE,pos),anchor_origin='native_bjt_paired_row')
+                part.append(dict(id=f'{sid}#s{n:02d}',chapter_id=ch['id'],sutta_id=sid,type='gatha',
+                                 source_page=p,source_entry=i,printed_page=pages[p]['pageNum'],native_verse_number=n,**data))
+                step=2 if merged else 1
+                n+=step;i+=step
+        if n!=size+1 or len(part)!=size-int(k==1):
+            raise ValueError(f'Unexpected Buddhavaṃsa extent {sid}')
+        suttas.append(dict(id=sid,chapter_id=ch['id'],pali=ch['pali'],sinhala=ch['sinhala'],english=ch['english'],
+                           heading_anchor=native_anchor(FILE,(first,0)),first_segment_ref=part[0]['id'],
+                           bjt_anchor=part[0]['bjt_anchor'],anchor_origin='bjt_heading_fallback',segment_count=len(part)))
+        segments.extend(part)
+    if len(segments)!=116 or sum('bjt_anchor_end' in r for r in segments)!=1:
+        raise ValueError('Unexpected Buddhavaṃsa coverage')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=116,prose_rows=0,
+                range_receipts=1,editorial_labels_excluded=0,recitation_markers_excluded=0)
