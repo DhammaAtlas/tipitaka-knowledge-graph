@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata, build_vimanavatthu_paricchattaka
+from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata, build_vimanavatthu_paricchattaka, build_vimanavatthu_manjettaka
 from source_ranges import verify_source_ranges
 
 RAW=Path(__file__).resolve().parents[1]/'data/raw/kn-vv.json'
@@ -69,3 +69,31 @@ class VimanavatthuTests(unittest.TestCase):
         row['text']=row['text'].replace('-පෙ-','',1).replace('-පෙ-','')
         with self.assertRaisesRegex(ValueError,'abbreviated range'):
             build_vimanavatthu_paricchattaka(json.dumps(book),None)
+
+    def test_manjettaka_reads_all_numbered_rows_verbatim_and_excludes_recitation_marker(self):
+        raw=RAW.read_bytes()
+        source=json.loads(raw)
+        result=build_vimanavatthu_manjettaka(raw,None)
+        self.assertEqual((len(result['suttas']),result['gatha_rows'],result['prose_rows'],
+                          result['range_receipts'],result['paired_number_ranges'],
+                          result['recitation_markers_excluded']),(12,168,0,0,0,1))
+        rows=result['segments']
+        self.assertEqual([r['native_verse_number'] for r in rows],list(range(690,858)))
+        self.assertEqual((rows[0]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-vv/44-2','kn-vv/59-9'))
+        self.assertNotIn('kn-vv/50-7',{r['bjt_anchor'] for r in rows})
+        for row in rows:
+            page=source['pages'][row['source_page']]
+            self.assertNotIn('source_entries',row)
+            for key,lane in [('pali','pali'),('sinhala','sinh')]:
+                self.assertEqual(row[key],page[lane]['entries'][row['source_entry']]['text'])
+        verify_source_ranges(source,rows)
+
+    def test_manjettaka_rejects_tampered_recitation_marker_and_number(self):
+        book=json.loads(RAW.read_bytes())
+        book['pages'][50]['sinh']['entries'][7]['level']=2
+        with self.assertRaisesRegex(ValueError,'recitation marker'):
+            build_vimanavatthu_manjettaka(json.dumps(book),None)
+        book=json.loads(RAW.read_bytes())
+        book['pages'][44]['sinh']['entries'][2]['text']='689. wrong'
+        with self.assertRaisesRegex(ValueError,'Sinhala verse numbering'):
+            build_vimanavatthu_manjettaka(json.dumps(book),None)

@@ -150,6 +150,9 @@
     {"id":"receipt-vv3-opening-asymmetric","tool":"get_verse_receipt","args":{"ref":"vv3.1#s01","collection":"vv-3"},"expect":{"kind":"receipt","ref":"vv3.1#s01","anchor":"kn-vv/29-2"}},
     {"id":"receipt-vv3-abridged-native","tool":"get_verse_receipt","args":{"ref":"vv3.5#s22","collection":"vv-3"},"expect":{"kind":"receipt","ref":"vv3.5#s22","anchor":"kn-vv/36-1"}},
     {"id":"path-vv3-hearing-and-wholesome-resolve","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"kusala","directed":true,"collection":"vv-3"},"expect":{"kind":"path","first":["dhamma","leads_to","kusala","vv3.5#s32"],"direction":"forward"}},
-    {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
+    {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}},
+    {"id":"receipt-vv4-opening-verse","tool":"get_verse_receipt","args":{"ref":"vv4.1#s01","collection":"vv-4"},"expect":{"kind":"receipt","ref":"vv4.1#s01","anchor":"kn-vv/44-2"}},
+    {"id":"receipt-vv4-final-verse","tool":"get_verse_receipt","args":{"ref":"vv4.12#s31","collection":"vv-4"},"expect":{"kind":"receipt","ref":"vv4.12#s31","anchor":"kn-vv/59-9"}},
+    {"id":"path-vv4-path-to-deathless","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"vv-4"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","vv4.12#s20"],"direction":"forward"}}
   ]
 }

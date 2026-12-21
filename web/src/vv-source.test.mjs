@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildVvOpeningMap,buildVvCittalataMap,buildVvParicchattakaMap} from './vv-source.mjs';
+import {buildVvOpeningMap,buildVvCittalataMap,buildVvParicchattakaMap,buildVvManjettakaMap} from './vv-source.mjs';
 const raw=await readFile(new URL('../../data/raw/kn-vv.json',import.meta.url),'utf8').catch(()=>null);
 test('Pīṭhavagga native numbering and asymmetric bilingual ranges',{skip:!raw},()=>{
  const data=JSON.parse(raw),map=buildVvOpeningMap(data);
@@ -65,7 +65,7 @@ test('Cittalatāvagga is a lazy child of the existing Vimānavatthu galaxy',{ski
  }});
  const core=await loader.loadCore(),groups=canonicalGroups(core.books);
  assert.equal(groups.length,8);
- assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3']);
+ assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3','vv-4']);
  const r=await loader.loadReceipt(ref,anchor);
  assert.deepEqual(seen,['/data/core_graph.json','/data/collections/vv-2.json']);
  const load=createInlineReceiptLoader({digest:b=>webcrypto.subtle.digest('SHA-256',b),fetchSource:async()=>new Response(raw)});
@@ -88,4 +88,21 @@ test('Pāricchattakavagga retains the abbreviated native row and asymmetric star
  assert.equal(map.get('vv3.10#s09').bjt_anchor,'kn-vv/43-13');
  book.pages[29].sinh.entries[3].text='unexpected translation';
  assert.throws(()=>buildVvParicchattakaMap(book),/continuation/);
+});
+
+test('Mañjeṭṭhakavagga reads all exact paired verses and excludes the recitation marker',{skip:!raw},()=>{
+ const book=JSON.parse(raw),map=buildVvManjettakaMap(book),rows=[...map.values()];
+ assert.equal(map.size,168);
+ assert.equal(rows[0].bjt_anchor,'kn-vv/44-2');
+ assert.equal(rows.at(-1).bjt_anchor,'kn-vv/59-9');
+ assert.ok(!rows.some(row=>row.bjt_anchor==='kn-vv/50-7'));
+ for(const [i,row] of rows.entries()){
+  const [p,e]=row.bjt_anchor.split('/')[1].split('-').map(Number);
+  assert.equal(row.pali,book.pages[p].pali.entries[e].text);
+  assert.equal(row.sinhala,book.pages[p].sinh.entries[e].text);
+  assert.match(row.pali,new RegExp('^'+(690+i)+'\\.'));
+  assert.equal(row.source_entries,undefined);
+ }
+ book.pages[50].sinh.entries[7].level=2;
+ assert.throws(()=>buildVvManjettakaMap(book),/recitation marker/);
 });

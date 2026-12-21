@@ -1,4 +1,5 @@
 // Lossless, versioned transport for the browser and public MCP core indexes.
+import {restoreCoreMetadata} from './core-metadata.mjs';
 // Physical collection shards retain the shared object schema.
 const nodeRequired=['id','type','name_pali','name_sinhala','name_en'];
 const nodeFields=[...nodeRequired,'description','node_tier','aliases'];
@@ -38,6 +39,7 @@ export function encodeViewerCore(core){
 }
 
 export function decodeViewerCore(core){
+ core=restoreCoreMetadata(core);
  if(!Object.hasOwn(core??{},'record_encoding'))return core;
  const format=core.record_encoding;
  if(![legacyEncoding,coreRecordEncoding].includes(format)||!Array.isArray(core.edges)||!Array.isArray(core.nodes))

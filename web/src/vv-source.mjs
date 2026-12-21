@@ -70,8 +70,13 @@ export function buildVvParicchattakaMap(book){
   colophon:[['centered','centered'],['unindented','unindented'],['gatha','paragraph']],
   abbreviations:['338-341','344-349','350-373','374-381','382-389','390-397','398-405','406-413','414-421','422-609']});
 }
+export function buildVvManjettakaMap(book){
+ return buildVvContinuationMap(book,{chapter:4,name:'Mañjeṭṭhakavagga',firstPage:44,lastPage:59,stop:11,firstVerse:690,
+  lastVerse:857,recitationKey:'50-7',poems:12,receipts:168,rangeCount:0,internalCount:0,
+  colophon:[['centered','centered'],['unindented','unindented'],['gatha','paragraph'],['centered','centered']]});
+}
 function buildVvContinuationMap(book,{chapter,name,firstPage,lastPage,stop,firstVerse,lastVerse,proseKey,
-                                      poems,receipts,rangeCount,internalCount,colophon,abbreviations=[]}){
+                                      poems,receipts,rangeCount,internalCount,colophon,abbreviations=[],recitationKey}){
  const fail=(where)=>{throw Error('Unexpected '+name+' '+where);};
  if(book?.filename!=='kn-vv'||book.pages?.length!==109)fail('source');
  const entries=(i,l)=>book.pages[i][l].entries;
@@ -86,9 +91,13 @@ function buildVvContinuationMap(book,{chapter,name,firstPage,lastPage,stop,first
   for(let j=i===firstPage?1:0;j<(i===lastPage?stop:p.length);j++)rows.push([i,j,p[j],s[j]]);
  }
  const map=new Map(),position=(i,j)=>({page_idx:i,entry_idx:j});
- let verse=firstVerse,poem=0,completed=0,segment=0,ranges=0,internal=0,prose=0,abbreviated=0,excluded=0;
+ let verse=firstVerse,poem=0,completed=0,segment=0,ranges=0,internal=0,prose=0,abbreviated=0,excluded=0,recitations=0;
  for(let i=0;i<rows.length;i++){
   const [page,entry,p,s]=rows[i],key=page+'-'+entry;
+  if(key===recitationKey){
+   if(poem!==6||completed!==6||segment||!both(p,s,x=>x.type==='centered'&&x.level===1&&x.text.trim()&&!/^\s*\d/.test(x.text)))fail('recitation marker '+key);
+   recitations++;continue;
+  }
   if(p.type==='centered'){
    poem++;
    if(segment||poem!==completed+1||!both(p,s,x=>x.type==='centered'&&x.level===1&&x.text===chapter+'. '+poem+'.'))fail('poem marker '+key);
@@ -132,6 +141,6 @@ function buildVvContinuationMap(book,{chapter,name,firstPage,lastPage,stop,first
   }else fail('text type '+key);
   map.set(sutta_ref,row);
  }
- if(segment||verse!==lastVerse+1||completed!==poems||map.size!==receipts||ranges!==rangeCount||internal!==internalCount||prose!==(chapter===3?0:1)||excluded!==(chapter===3?1:0)||abbreviated!==abbreviations.length)fail('coverage');
+ if(segment||verse!==lastVerse+1||completed!==poems||map.size!==receipts||ranges!==rangeCount||internal!==internalCount||prose!==(chapter===2?1:0)||recitations!==(recitationKey?1:0)||excluded!==(chapter===3?1:0)||abbreviated!==abbreviations.length)fail('coverage');
  return map;
 }

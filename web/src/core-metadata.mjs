@@ -1,0 +1,78 @@
+// Versioned, lossless packing of source-free core locators and MCP comparison rows.
+export const coreMetadataEncoding='scoped-locators-v1';
+const knownKinds=['verse','segment'];
+const filePattern=/^[a-z][a-z0-9-]{1,34}$/;
+const posPattern=/^(0|[1-9][0-9]{0,4})-(0|[1-9][0-9]{0,4})$/;
+const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const fail=()=>{throw Error('Invalid packed core metadata.');};
+const count=n=>Number.isSafeInteger(n)&&n>=0;
+const entries=(o,f)=>object(o)?Object.fromEntries(Object.entries(o).map(f)):fail();
+const get=(o,k)=>Object.hasOwn(o??{},k)?o[k]:fail();
+const prefix=(ref)=>ref.split('#')[0];
+const filename=(collections,id)=>{
+ const file=get(collections,id)?.filename;
+ return typeof file==='string'&&filePattern.test(file)?file:fail();
+};
+const anchorParts=(a)=>{
+ const p=typeof a==='string'?a.split('/'):[];
+ return p.length===2&&filePattern.test(p[0])&&posPattern.test(p[1])?p:fail();
+};
+const indexed=(list,i)=>count(i)&&i<list.length?list[i]:fail();
+const compactAnchor=(a,f)=>{const [from,pos]=anchorParts(a);return f===from?pos:a;};
+const expandAnchor=(a,f)=>{if(typeof a==='string'&&posPattern.test(a))return f+'/'+a;anchorParts(a);return a;};
+
+export function compactCoreMetadata(raw){
+ if(Object.hasOwn(raw,'metadata_encoding'))fail();
+ // Empty/synthetic cores may omit the registered collections and stay in object form.
+ if(!object(raw.collections)||!Object.keys(raw.record_metadata??{}).length)return raw;
+ const collections=raw.collections, books=Object.keys(collections), ids=new Map(books.map((b,i)=>[b,i]));
+ const record_metadata=entries(raw.record_metadata,([ref,o])=>{
+  const {collection,kind,bjt_anchor,sutta_id,source_entries,bjt_anchor_end,...unknown}=o;
+  const i=ids.get(collection),type=knownKinds.indexOf(kind),file=filename(collections,collection),canonical=prefix(ref);
+  if(!count(i)||type<0||Object.keys(unknown).length||typeof sutta_id!=='string'||!sutta_id.trim()||
+    Boolean(source_entries)!==Boolean(bjt_anchor_end))fail();
+  const row=[i,type,compactAnchor(bjt_anchor,file)];
+  if(sutta_id!==canonical||source_entries)row.push(sutta_id===canonical?null:sutta_id);
+  if(source_entries)row.push(source_entries,compactAnchor(bjt_anchor_end,file));
+  return [ref,row];
+ });
+ const packExamples=(list,file)=>{
+  if(!Array.isArray(list))fail();
+  return list.map(row=>{
+   if(!Array.isArray(row)||row.length<2||row.length>4||typeof row[0]!=='string')fail();
+   const [r,a,...rest]=row;return [r,compactAnchor(a,file),...rest];
+  });
+ };
+ const compare_summary=Object.hasOwn(raw,'compare_summary')?entries(raw.compare_summary,([concept,perBook])=>[concept,entries(perBook,([b,o])=>{
+  const {verified_edges,distinct_receipts,relation_counts,examples,...unknown}=o;
+  if(Object.keys(unknown).length||!count(verified_edges)||!count(distinct_receipts)||!object(relation_counts))fail();
+  return [b,[verified_edges,verified_edges===distinct_receipts?null:distinct_receipts,relation_counts,packExamples(examples,filename(collections,b))]];
+ })]):undefined;
+ return {...raw,record_metadata,...(compare_summary?{compare_summary}:{}),metadata_encoding:coreMetadataEncoding};
+}
+
+export function restoreCoreMetadata(raw){
+ if(!Object.hasOwn(raw??{},'metadata_encoding'))return raw;
+ if(raw.metadata_encoding!==coreMetadataEncoding||!object(raw.collections))fail();
+ const collections=raw.collections, books=Object.keys(collections);
+ const record_metadata=entries(raw.record_metadata,([ref,row])=>{
+  if(!Array.isArray(row)||![3,4,6].includes(row.length))fail();
+  const [i,k,a,sid,source_entries,end]=row, collection=indexed(books,i),kind=indexed(knownKinds,k),file=filename(collections,collection);
+  if(sid!==undefined&&sid!==null&&(typeof sid!=='string'||!sid.trim()))fail();
+  if(row.length===6&&!object(source_entries))fail();
+  return [ref,{collection,kind,sutta_id:sid??prefix(ref),bjt_anchor:expandAnchor(a,file),
+     ...(row.length===6?{source_entries,bjt_anchor_end:expandAnchor(end,file)}:{})}];
+ });
+ const compare_summary=Object.hasOwn(raw,'compare_summary')?entries(raw.compare_summary,([concept,perBook])=>[concept,entries(perBook,([b,row])=>{
+  if(!Array.isArray(row)||row.length!==4)fail();
+  const [verified_edges,distinct,relation_counts,exampleRows]=row,file=filename(collections,b);
+  if(!count(verified_edges)||(distinct!==null&&!count(distinct))||!object(relation_counts)||!Array.isArray(exampleRows))fail();
+  const examples=exampleRows.map(ex=>{
+   if(!Array.isArray(ex)||ex.length<2||ex.length>4||typeof ex[0]!=='string')fail();
+   return [ex[0],expandAnchor(ex[1],file),...ex.slice(2)];
+  });
+  return [b,{verified_edges,distinct_receipts:distinct??verified_edges,relation_counts,examples}];
+ })]):undefined;
+ const {metadata_encoding, ...rest}=raw;
+ return {...rest,record_metadata,...(compare_summary?{compare_summary}:{})};
+}

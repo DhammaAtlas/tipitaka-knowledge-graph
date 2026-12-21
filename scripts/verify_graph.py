@@ -341,6 +341,11 @@ if __name__=='__main__':
         prose_rows=vv3['prose_rows'],range_receipts=vv3['range_receipts'],paired_number_ranges=vv3['paired_number_ranges'],
         abbreviated_range_receipts=vv3['abbreviated_range_receipts'],abbreviated_numbered_verse_slots=vv3['abbreviated_numbered_verse_slots'],
         editorial_expansion_notes_excluded=vv3['editorial_expansion_notes_excluded'])
+    vv4=index['vimanavatthu_manjettaka']
+    by_book['vv-4'].update(scope='Mañjeṭṭhakavagga, BJT verses 690–857. Native second-recitation marker and chapter tally excluded.',
+        suttas=len(vv4['suttas']),segments=len(vv4['segments']),book_groups=1,numbered_gatha_rows=vv4['gatha_rows'],
+        fully_printed_numbered_verses=vv4['gatha_rows'],prose_rows=vv4['prose_rows'],range_receipts=vv4['range_receipts'],
+        paired_number_ranges=vv4['paired_number_ranges'],recitation_markers_excluded=vv4['recitation_markers_excluded'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

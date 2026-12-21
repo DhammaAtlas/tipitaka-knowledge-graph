@@ -103,9 +103,19 @@ def build_vimanavatthu_paricchattaka(raw, _crosswalk):
                       (398,405),(406,413),(414,421),(422,609)}))
 
 
+def build_vimanavatthu_manjettaka(raw, _crosswalk):
+    titles=('Madder-red Mansion','Radiant Mansion','Elephant Mansion','Alomā’s Mansion',
+            'Rice-gruel Giver’s Mansion','Monastery Mansion','Four Women’s Mansion',
+            'Mango Mansion','Yellow Mansion','Sugar Cane Mansion','Vandanā’s Mansion','Rajjumālā’s Mansion')
+    return _build_vimanavatthu_continuation(raw, 4, 'Mañjeṭṭhakavagga',
+           'Mañjeṭṭhakavagga · Chapter on Madder Red', titles, 44, 59, 11, 690, 857, None,
+           (('centered','centered'),('unindented','unindented'),('gatha','paragraph'),('centered','centered')),
+           (168,0,0,0), recitation_position=(50,7))
+
+
 def _build_vimanavatthu_continuation(raw, chapter_number, name, english, titles, first_page, last_page,
                                       stop, first_verse, last_verse, prose_position, colophon, counts,
-                                      abbreviations=frozenset()):
+                                      abbreviations=frozenset(), recitation_position=None):
     book=json.loads(raw)
     pages=book['pages']
     if book.get('filename')!=FILE or len(pages)!=109:
@@ -127,9 +137,16 @@ def _build_vimanavatthu_continuation(raw, chapter_number, name, english, titles,
             raise ValueError(f'Unexpected {name} lane extent')
         rows.extend(((page,i),p,s) for i,(p,s) in enumerate(zip(left,right))
                     if (first_page,0)<(page,i)<(last_page,stop))
-    verse=first_verse; poems=[]; segments=[]; current=[]; poem=0; i=0; ranges=0; internal=0; prose=0; abbreviated=0; excluded_notes=0
+    verse=first_verse; poems=[]; segments=[]; current=[]; poem=0; i=0; ranges=0; internal=0; prose=0; abbreviated=0; excluded_notes=0; recitations=0
     while i<len(rows):
         pos,p,s=rows[i]; i+=1
+        if pos==recitation_position:
+            if (poem,len(poems),len(current))!=(6,6,0) or not all(
+                    x['type']=='centered' and x.get('level')==1 and x['text'].strip() and
+                    not x['text'].lstrip()[:1].isdigit() for x in (p,s)):
+                raise ValueError(f'Unexpected {name} recitation marker: {pos}')
+            recitations+=1
+            continue
         if p['type']=='centered':
             poem+=1
             if current or poem!=len(poems)+1 or not all(x['type']=='centered' and x.get('level')==1 and
@@ -203,4 +220,8 @@ def _build_vimanavatthu_continuation(raw, chapter_number, name, english, titles,
         result['editorial_expansion_notes_excluded']=excluded_notes
         result['abbreviated_range_receipts']=abbreviated
         result['abbreviated_numbered_verse_slots']=sum(hi-lo+1 for lo,hi in abbreviations)
+    if recitation_position is not None:
+        if recitations!=1:
+            raise ValueError(f'Unexpected {name} recitation-marker count: {recitations}')
+        result['recitation_markers_excluded']=recitations
     return result
