@@ -1897,14 +1897,44 @@
             {
               "id": "kn-bv-10-12",
               "title": "Padumuttara, Sumedha and Sujāta",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-bv.json"
               ],
               "source_page_idx_range": [
                 60,
                 71
-              ]
+              ],
+              "completed_at": "2026-12-21T22:34:03.773223+00:00",
+              "collection": "bv-10-12",
+              "canonical_book": "bv",
+              "source_sha256": "4031b4cb350c22f1a82d782b2fa4e6632e8adaeab3f56d4ed2791a24206960b9",
+              "sutta_count": 3,
+              "receipt_count": 134,
+              "range_receipt_count": 0,
+              "verified_edge_count": 175,
+              "verified_mention_count": 30,
+              "semantic_receipt_count": 8,
+              "distinct_semantic_receipts": 8,
+              "canonical_targets": 64,
+              "total_verified_edges": 15141,
+              "total_exact_receipts": 7986,
+              "canonical_cross_text_hubs": 87,
+              "code_commit": "b97b3ccff7e73bbf7f1cc692ef38c4aa44b41738",
+              "asset_commit": "d0fdd2d481fa927579bd22099ee421ad86b7fd02",
+              "asset_tree": "e64bbc88f1206b41c375fead4924ff96a8981cea",
+              "ci_run_id": 50915028720,
+              "feature_ci_run_id": 50910265242,
+              "pull_request_ci_run_id": 50910277273,
+              "unit_tests_passed": 328,
+              "grounding": {
+                "local_passed": 189,
+                "live_passed": 189,
+                "total": 189,
+                "receipt_occurrences_checked": 514
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_bb55d35d730881918ef5958e748a7b92",
+              "site_deployment": "appgdep_6b29a950ff808191ad264ac4b615ba7a"
             },
             {
               "id": "kn-bv-13-15",
@@ -2319,15 +2349,15 @@
     }
   ],
   "latest_release": {
-    "collection": "bv-7-9",
-    "unit": "kn-bv-7-9",
-    "verified_edges": 14966,
+    "collection": "bv-10-12",
+    "unit": "kn-bv-10-12",
+    "verified_edges": 15141,
     "cross_text_hubs": 87,
     "hubs_in_all_released_canonical_books": 16,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 7852,
+    "exact_receipts": 7986,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T21:33:07.527749+00:00"
+    "completed_at": "2026-12-21T22:34:03.773223+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
