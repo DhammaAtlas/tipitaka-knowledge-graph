@@ -9,9 +9,9 @@ import {indexShardedGraph} from './sharded.mjs';
 
 const nodes=[
  {id:'a',type:'Concept',node_tier:'canonical',name_en:'First',name_pali:'පාලි',name_sinhala:'පළමු',aliases:['Ādi']},
- {id:'b',type:'Concept',node_tier:'canonical',name_en:'Second'},
- {id:'c',type:'Concept',node_tier:'canonical',name_en:'Third'},
- {id:'dhp1',type:'Verse'},{id:'dhp2',type:'Verse'},{id:'dhp-vagga-1',type:'Vagga'},
+ {id:'b',type:'Concept',node_tier:'canonical',name_en:'Second',name_pali:'දුතිය',name_sinhala:'දෙවැනි'},
+ {id:'c',type:'Concept',node_tier:'canonical',name_en:'Third',name_pali:'තතිය',name_sinhala:'තුන්වැනි'},
+ {id:'dhp1',type:'Verse'},{id:'dhp2',type:'Verse'},{id:'dhp-vagga-1',type:'Vagga',name_en:'First chapter',name_pali:'පඨම වග්ග',name_sinhala:'පළමු පරිච්ඡේදය'},
  {id:'ud1.1#s02',type:'Segment'}, {id:'iti1#s01',type:'Segment'},
 ];
 const edge=(source_id,target_id,relation_type,sutta_ref)=>({source_id,target_id,relation_type,sutta_ref,status:'verified',evidence_quote_pali:'p',evidence_quote_sinhala:'s'});
