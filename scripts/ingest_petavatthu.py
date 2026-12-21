@@ -239,3 +239,65 @@ def build_petavatthu_cula(raw, _crosswalk):
         raise ValueError(f'Unexpected Cūḷavagga counts: {(n,len(poems),len(segments),notes,rangecount,numbered_prose,recitations)}')
     return dict(chapters=[ch],suttas=poems,segments=segments,gatha_rows=130,prose_rows=0,range_receipts=4,
                 editorial_labels_excluded=2,recitation_markers_excluded=1)
+
+
+def build_petavatthu_maha(raw, _crosswalk):
+    """The native fourth chapter has sixteen poems and 298 one-to-one verse pairs."""
+    book=json.loads(raw)
+    pages=book['pages']
+    if book.get('filename')!=FILE or len(pages)!=80:
+        raise ValueError('Unexpected Petavatthu source')
+    def pair(page, entry):
+        return tuple(pages[page][lane]['entries'][entry] for lane in ('pali','sinh'))
+    a,b=pair(49,0)
+    if not all(t['type']=='heading' and t.get('level')==2 and t['text'].startswith('4. ') for t in (a,b)):
+        raise ValueError('Unexpected Mahāvagga opening')
+    ch=dict(id='pv-4-vagga-04',number=4,pali=a['text'],sinhala=b['text'],english='Mahāvagga · Great Chapter')
+    for i,kinds in enumerate((('centered','centered'),('unindented','unindented'),('gatha','paragraph'),('centered','centered')),14):
+        if not all(t['type']==k and t['text'].strip() for t,k in zip(pair(79,i),kinds)):
+            raise ValueError('Unexpected Petavatthu closing matter')
+    titles=('Ambasakkhara','Serissaka','Nandaka','Revatī','Sugar Cane','The Prince',
+            'The King’s Son','The Dung Eater','The Dung-Eating Ghost','A Group of Ghosts',
+            'The Ghost of Pāṭaliputta','The Lotus Pool','The Mango Tree','Gathering Wealth',
+            'The Treasurer’s Son','The Sixty Thousand Hammers')
+    poems=[];segments=[];current=[];n=526;k=0;recitations=0
+    for p in range(49,80):
+        pl,si=(pages[p][lane]['entries'] for lane in ('pali','sinh'))
+        if len(pl)!=len(si) or p==79 and len(pl)!=18:
+            raise ValueError('Unexpected Mahāvagga lane size')
+        for i,(a,b) in enumerate(zip(pl,si)):
+            if not (49,0)<(p,i)<(79,14):
+                continue
+            x,y=a['text'],b['text']
+            if (p,i)==(65,9):
+                if len(poems)!=2 or current or (x,y)!=('භාණවාරං තතියං.','') or not all(t['type']=='centered' and t.get('level')==1 for t in (a,b)):
+                    raise ValueError('Unexpected Mahāvagga recitation cue')
+                recitations+=1
+                continue
+            if a['type']=='centered':
+                if current or k!=len(poems) or k>=len(titles): raise ValueError('Unexpected Mahāvagga poem marker')
+                k+=1
+                if not all(t['type']=='centered' and t.get('level')==1 and t['text']==f'4. {k}.' for t in (a,b)):
+                    raise ValueError('Invalid Mahāvagga poem marker')
+                continue
+            if k!=len(poems)+1: raise ValueError('Unscoped Mahāvagga row')
+            sid=f'pv4.{k}'
+            if a['type']=='heading':
+                if not current or not all(t['type']=='heading' and t.get('level')==1 and t['text'].strip() for t in (a,b)):
+                    raise ValueError('Unexpected Mahāvagga poem title')
+                poems.append(dict(id=sid,chapter_id=ch['id'],pali=x,sinhala=y,english=titles[k-1],
+                    heading_anchor=native_anchor(FILE,(p,i)),first_segment_ref=current[0]['id'],bjt_anchor=current[0]['bjt_anchor'],
+                    anchor_origin='bjt_heading_fallback',segment_count=len(current)))
+                segments.extend(current);current=[]
+                continue
+            prefix=f'{n}. '
+            if a['type']!='gatha' or b['type']!='paragraph' or not all(t.startswith(prefix) and t[len(prefix):].strip() for t in (x,y)):
+                raise ValueError(f'Invalid exact Mahāvagga pair {n} at {(p,i)}')
+            current.append(dict(id=f'{sid}#s{len(current)+1:02d}',chapter_id=ch['id'],sutta_id=sid,
+                type='gatha',pali=x,sinhala=y,bjt_anchor=native_anchor(FILE,(p,i)),anchor_origin='native_bjt_paired_row',
+                source_page=p,source_entry=i,printed_page=pages[p]['pageNum'],native_verse_number=n))
+            n+=1
+    if current or (n,len(poems),len(segments),recitations)!=(824,16,298,1):
+        raise ValueError('Unexpected Mahāvagga receipt extent')
+    return dict(chapters=[ch],suttas=poems,segments=segments,gatha_rows=298,prose_rows=0,range_receipts=0,
+                editorial_labels_excluded=0,recitation_markers_excluded=1)

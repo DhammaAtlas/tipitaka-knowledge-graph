@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from ingest_petavatthu import build_petavatthu_uraga, build_petavatthu_ubbari, build_petavatthu_cula
+from ingest_petavatthu import build_petavatthu_uraga, build_petavatthu_ubbari, build_petavatthu_cula, build_petavatthu_maha
 
 class PetavatthuTests(unittest.TestCase):
     def setUp(self):
@@ -64,3 +64,21 @@ class PetavatthuTests(unittest.TestCase):
             book['pages'][p][l]['entries'][i]['text']=value
             with self.assertRaises(ValueError):
                 build_petavatthu_cula(json.dumps(book),None)
+
+    def test_maha_complete_numbered_bilingual_chapter(self):
+        out=build_petavatthu_maha(self.raw,None)
+        self.assertEqual((len(out['suttas']),len(out['segments']),out['range_receipts'],out['recitation_markers_excluded']),
+                         (16,298,0,1))
+        r=out['segments']
+        self.assertEqual([x['native_verse_number'] for x in r],list(range(526,824)))
+        self.assertEqual((r[0]['id'],r[0]['bjt_anchor'],r[-1]['id'],r[-1]['bjt_anchor']),
+                         ('pv4.1#s01','kn-pv/49-2','pv4.16#s09','kn-pv/79-12'))
+        self.assertTrue(all('source_entries' not in x for x in r))
+
+    def test_maha_rejects_unpaired_rows_or_shifted_source(self):
+        for p,l,i,value in ((49,'sinh',2,'527. Bad'),(65,'sinh',9,'unexpected cue'),
+                            (79,'pali',12,'824. Bad'),(79,'sinh',17,'')):
+            book=json.loads(self.raw)
+            book['pages'][p][l]['entries'][i]['text']=value
+            with self.assertRaises(ValueError):
+                build_petavatthu_maha(json.dumps(book),None)

@@ -9,7 +9,8 @@ const edgeRequired=['source_id','target_id','relation_type','sutta_ref','status'
 const edgeFields=[...edgeRequired,'editorial_scope','editorial_conditions'];
 const legacyEncoding='record-tuples-v1';
 const indexedEncoding='indexed-records-v2';
-export const coreRecordEncoding='delta-records-v3';
+const deltaEncoding='delta-records-v3';
+export const coreRecordEncoding='column-records-v4';
 
 const nonempty=x=>typeof x==='string'&&Boolean(x.trim());
 const textOrNull=x=>x===null||typeof x==='string';
@@ -24,6 +25,30 @@ function encode(record,required,fields){
 }
 const decode=(row,fields)=>Object.fromEntries(fields.flatMap((key,i)=>row[i]===null?[]:[[key,row[i]]]));
 
+const malformed=()=>{throw Error('Invalid encoded core columns.');};
+function packColumn(values){
+ const strings=values.map(x=>x.toString(36));
+ const width=strings.reduce((m,v)=>Math.max(m,v.length),1);
+ return [width,strings.map(v=>v.padStart(width,'0')).join('')];
+}
+function unpackColumns(columns){
+ if(!Array.isArray(columns)||columns.length!==3)malformed();
+ const [indexColumns,gaps,editorial]=columns;
+ if(!Array.isArray(indexColumns)||indexColumns.length!==4||!Array.isArray(gaps)||
+    !Array.isArray(editorial)||editorial.length!==gaps.length)malformed();
+ const indexes=indexColumns.map(col=>{
+  if(!Array.isArray(col)||col.length!==2)malformed();
+  const [width,data]=col;
+  if(!Number.isInteger(width)||width<1||width>11||typeof data!=='string'||
+      data.length!==width*gaps.length||!/^[a-z0-9]*$/.test(data))malformed();
+  return gaps.map((_,i)=>Number.parseInt(data.slice(i*width,(i+1)*width),36));
+ });
+ return gaps.map((gap,i)=>{
+  const tail=editorial[i];
+  if(!Array.isArray(tail)||tail.length>2)malformed();
+  return [...indexes.map(col=>col[i]),gap,...tail];
+ });
+}
 export function encodeViewerCore(core){
  if(Object.hasOwn(core,'record_encoding')||Object.hasOwn(core,'relation_dictionary'))
   throw Error('Core graph is already encoded.');
@@ -42,32 +67,44 @@ export function encodeViewerCore(core){
   const gap=e[5]-last;last=e[5];
   return trimTail([...parts,gap,...e.slice(6)]);
  });
- return {...core,record_encoding:coreRecordEncoding,relation_dictionary,nodes,edges};
+ const node_type_dictionary=[...new Set(nodes.map(n=>n[1]))].sort();
+ const nodeTypes=indexOf(node_type_dictionary);
+ const nodeRows=nodes.map(([id,type,...rest])=>[id,nodeTypes.get(type),...rest]);
+ const edgeColumns=[[0,1,2,3].map(i=>packColumn(edges.map(e=>e[i]))),
+  edges.map(e=>e[4]),edges.map(e=>e.slice(5))];
+ return {...core,record_encoding:coreRecordEncoding,relation_dictionary,node_type_dictionary,nodes:nodeRows,edges:edgeColumns};
 }
 
 export function decodeViewerCore(core){
  core=restoreCoreMetadata(restoreViewerCatalog(restoreViewerScript(core)));
  if(!Object.hasOwn(core??{},'record_encoding'))return core;
  const format=core.record_encoding;
- if(![legacyEncoding,indexedEncoding,coreRecordEncoding].includes(format)||!Array.isArray(core.edges)||!Array.isArray(core.nodes))
+ if(![legacyEncoding,indexedEncoding,deltaEncoding,coreRecordEncoding].includes(format)||!Array.isArray(core.edges)||!Array.isArray(core.nodes))
   throw Error('Unsupported core record encoding.');
- const delta=format===coreRecordEncoding;
+ const columnar=format===coreRecordEncoding;
+ const delta=columnar||format===deltaEncoding;
+ const types=core.node_type_dictionary;
+ if(columnar&&(!Array.isArray(types)||!types.every(nonempty)||new Set(types).size!==types.length))malformed();
  const pad=(row,length)=>[...row,...Array(length-row.length).fill(null)];
  const nodes=core.nodes.map(value=>{
   if(!Array.isArray(value)||(delta?(value.length<nodeRequired.length||value.length>nodeFields.length):value.length!==nodeFields.length))
    throw Error('Invalid encoded core node.');
   const row=delta?pad(value,nodeFields.length):value;
+  if(columnar){
+   if(!validIndex(row[1],types))malformed();
+   row[1]=types[row[1]];
+  }
   if(row.length!==nodeFields.length||row.slice(0,5).some(x=>typeof x!=='string')||
    !nonempty(row[0])||!nonempty(row[1])||!textOrNull(row[5])||!textOrNull(row[6])||!stringsOrNull(row[7]))
    throw Error('Invalid encoded core node.');
   return decode(row,nodeFields);
  });
- const {relation_dictionary:relations,...ordinary}=core, ids=nodes.map(n=>n.id),refs=refsOf(core);
+ const {relation_dictionary:relations,node_type_dictionary,...ordinary}=core, ids=nodes.map(n=>n.id),refs=refsOf(core);
  if(format!==legacyEncoding&&(!Array.isArray(relations)||!relations.every(nonempty)||
     new Set(relations).size!==relations.length||new Set(ids).size!==ids.length))
   throw Error('Invalid encoded core dictionaries.');
  let last=0;
- const edges=core.edges.map(value=>{
+ const edges=(columnar?unpackColumns(core.edges):core.edges).map(value=>{
   let row=value;
   if(delta){
    if(!Array.isArray(value)||value.length<5||value.length>7||!Number.isSafeInteger(value[4]))throw Error('Invalid encoded core edge delta.');

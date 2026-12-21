@@ -376,6 +376,11 @@ if __name__=='__main__':
         suttas=len(pv3['suttas']),segments=len(pv3['segments']),book_groups=1,numbered_pali_entries=134,
         numbered_gatha_rows=pv3['gatha_rows'],prose_rows=pv3['prose_rows'],range_receipts=pv3['range_receipts'],
         editorial_labels_excluded=pv3['editorial_labels_excluded'],recitation_markers_excluded=pv3['recitation_markers_excluded'])
+    pv4=index['petavatthu_maha']
+    by_book['pv-4'].update(scope='Mahāvagga: BJT numbered verses 526–823, sixteen poems. Each numbered Pāli row has one Sinhala paragraph. Excludes the recitation cue, chapter tally and book colophon.',
+        suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
+        numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
+        editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

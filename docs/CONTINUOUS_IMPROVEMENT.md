@@ -13,3 +13,5 @@ With Pāyāsivagga included, the unmodified core format exceeded the existing we
 - Ubbarīvagga keeps 297 numbered entries in 282 bilingual passages, including twelve shared Sinhala translations. The public MCP core now uses the same lossless Sinhala-label wire alphabet as the viewer, with no change to runtime names, aliases, relations or receipts.
 
 - Cūḷavagga retains four exact many-to-one alignments; 130 receipts, 59 bilingual mentions and nine passage-scoped semantic claims were added. Viewer catalog v2 uses dense lossless count encoding to stay within the fixed startup cap and still reads previously published v1 catalogs.
+
+- Mahāvagga closes Petavatthu’s numbered BJT coverage with 298 exact bilingual pairs, 173 verified mentions and 11 scoped semantic claims. Lossless column-packed core edges and per-book MCP example dictionaries retain older decoders and all runtime fields. On the prior corpus, compression changed Web from 65,061 to 63,913 gzip bytes and MCP from 98,027 to 91,761. With this chapter included, Web is 65,096 and MCP 93,966 gzip bytes, within the existing 65,536 and 98,304 limits.

@@ -171,6 +171,9 @@
     {"id":"path-pv2-ubbari-loving-kindness","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"good_destiny","directed":true,"collection":"pv-2"},"expect":{"kind":"path","first":["metta","leads_to","good_destiny","pv2.13#s19"],"direction":"forward"}},
     {"id":"receipt-pv3-first","tool":"get_verse_receipt","args":{"ref":"pv3.1#s01","collection":"pv-3"},"expect":{"kind":"receipt","ref":"pv3.1#s01","anchor":"kn-pv/37-3"}},
     {"id":"receipt-pv3-aligned-range","tool":"get_verse_receipt","args":{"ref":"pv3.2#s12","collection":"pv-3"},"expect":{"kind":"receipt","ref":"pv3.2#s12","anchor":"kn-pv/39-9"}},
-    {"id":"path-pv3-dedicated-giving","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"sukha","directed":true,"collection":"pv-3"},"expect":{"kind":"path","first":["dana","conditions","sukha","pv3.6#s15"],"direction":"forward"}}
+    {"id":"path-pv3-dedicated-giving","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"sukha","directed":true,"collection":"pv-3"},"expect":{"kind":"path","first":["dana","conditions","sukha","pv3.6#s15"],"direction":"forward"}},
+    {"id":"receipt-pv4-opening","tool":"get_verse_receipt","args":{"ref":"pv4.1#s01","collection":"pv-4"},"expect":{"kind":"receipt","ref":"pv4.1#s01","anchor":"kn-pv/49-2"}},
+    {"id":"receipt-pv4-closing","tool":"get_verse_receipt","args":{"ref":"pv4.16#s09","collection":"pv-4"},"expect":{"kind":"receipt","ref":"pv4.16#s09","anchor":"kn-pv/79-12"}},
+    {"id":"path-pv4-eightfold-path-to-deathless","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"pv-4"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","pv4.3#s49"],"direction":"forward"}}
   ]
 }

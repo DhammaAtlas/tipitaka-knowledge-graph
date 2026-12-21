@@ -176,3 +176,51 @@ export function buildPvCulaMap(book){
  if(closed!==10||verse!==526||notes!==2||ranges!==culaRanges.size||map.size!==130)fail('totals '+[closed,verse,notes,ranges,map.size]);
  return map;
 }
+
+// Mahāvagga has 298 numbered one-to-one rows. Recitations, headings,
+// the tally and the book colophon are not passage receipts.
+export function buildPvMahaMap(book){
+ const fail=where=>{throw Error('Unexpected Petavatthu Mahāvagga source layout: '+where);};
+ if(book?.filename!=='kn-pv'||book.pages?.length!==80)fail('book');
+ const rows=(page,lang)=>book.pages[page]?.[lang]?.entries;
+ for(const lang of ['pali','sinh']){
+  const h=rows(49,lang)?.[0];
+  if(h?.type!=='heading'||h.level!==2||!h.text?.startsWith('4. '))fail('49-0');
+ }
+ for(const [i,p,s] of [[14,'centered','centered'],[15,'unindented','unindented'],[16,'gatha','paragraph'],[17,'centered','centered']]){
+  const a=rows(79,'pali')?.[i],b=rows(79,'sinh')?.[i];
+  if(a?.type!==p||b?.type!==s||!a.text?.trim()||!b.text?.trim())fail('79-'+i);
+ }
+ const map=new Map();
+ let poem=0,closed=0,count=0,verse=526;
+ for(let p=49;p<=79;p++){
+  const left=rows(p,'pali'),right=rows(p,'sinh');
+  if(!Array.isArray(left)||!Array.isArray(right)||left.length!==right.length||p===79&&left.length!==18)fail(p);
+  for(let i=p===49?1:0;i<(p===79?14:left.length);i++){
+   const key=p+'-'+i, a=left[i], b=right[i];
+   if(typeof a?.text!=='string'||typeof b?.text!=='string')fail(key);
+   if(key==='65-9'){
+    if(poem!==2||closed!==2||count||![a,b].every(x=>x.type==='centered'&&x.level===1)||a.text!=='භාණවාරං තතියං.'||b.text!=='')fail(key);
+    continue;
+   }
+   if(a.type==='centered'){
+    if(poem!==closed||count||++poem>16||
+      ![a,b].every(x=>x.type==='centered'&&x.level===1&&x.text==='4. '+poem+'.'))fail(key);
+    continue;
+   }
+   if(poem!==closed+1)fail(key);
+   if(a.type==='heading'){
+    if(!count||![a,b].every(x=>x.type==='heading'&&x.level===1&&x.text.trim()))fail(key);
+    count=0;closed++;continue;
+   }
+   const marker=verse+'. ';
+   if(a.type!=='gatha'||b.type!=='paragraph'||![a,b].every(x=>x.text.startsWith(marker)&&x.text.slice(marker.length).trim())||
+      [...a.text.matchAll(/^(\d+)\.\s*\S/gm)].map(x=>x[1]).join()!==String(verse))fail(key);
+   const sutta_ref='pv4.'+poem+'#s'+String(++count).padStart(2,'0');
+   map.set(sutta_ref,Object.freeze({sutta_ref,bjt_anchor:'kn-pv/'+key,pali:a.text,sinhala:b.text}));
+   verse++;
+  }
+ }
+ if(closed!==16||map.size!==298||verse!==824)fail('totals '+[closed,map.size,verse]);
+ return map;
+}

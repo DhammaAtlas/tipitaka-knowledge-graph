@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
 import {normalizeManifest} from './manifest.mjs';
 import {createInlineReceiptLoader} from './inline-source.mjs';
-import {buildPvUragaMap,buildPvUbbariMap,buildPvCulaMap} from './pv-source.mjs';
+import {buildPvUragaMap,buildPvUbbariMap,buildPvCulaMap,buildPvMahaMap} from './pv-source.mjs';
 const raw=await readFile(new URL('../../data/raw/kn-pv.json',import.meta.url),'utf8').catch(()=>null);
 test('Petavatthu reader replays the exact opening, typography variant and final anchors',{skip:!raw},()=>{
  const m=buildPvUragaMap(JSON.parse(raw));
@@ -83,4 +83,42 @@ test('Cūḷavagga inline loader authenticates source and rejects same-range coo
  const loc={manifest,record,sutta_ref:pair.sutta_ref,bjt_anchor:pair.bjt_anchor};
  assert.deepEqual(await load(loc),visible);
  await assert.rejects(load({...loc,record:{...record,source_entries:{...source_entries,sinhala:[{page_idx:39,entry_idx:10}]}}}),/pinned passage/);
+});
+
+test('Mahāvagga replays exact 526–823 across the sixteen native poems',{skip:!raw},()=>{
+ const book=JSON.parse(raw), map=buildPvMahaMap(book), pairs=[...map.values()];
+ assert.equal(pairs.length,298);
+ assert.equal(pairs[0].bjt_anchor,'kn-pv/49-2');
+ assert.equal(pairs.at(-1).sutta_ref,'pv4.16#s09');
+ assert.equal(pairs.at(-1).bjt_anchor,'kn-pv/79-12');
+ assert.equal(pairs.filter(p=>p.sutta_ref.endsWith('#s01')).length,16);
+ for(const [i,pair] of pairs.entries()){
+  const [p,j]=pair.bjt_anchor.split('/')[1].split('-').map(Number);
+  assert.equal(pair.pali,book.pages[p].pali.entries[j].text);
+  assert.equal(pair.sinhala,book.pages[p].sinh.entries[j].text);
+  assert.ok(pair.pali.startsWith((526+i)+'. '));
+  assert.ok(pair.sinhala.startsWith((526+i)+'. '));
+  assert.equal(pair.source_entries,undefined);
+ }
+ const b=JSON.parse(raw);
+ b.pages[65].sinh.entries[9].text='misplaced passage';
+ assert.throws(()=>buildPvMahaMap(b),/Mahāvagga source layout: 65-9/);
+});
+
+test('Mahāvagga inline reader validates the pinned source and refuses wrong anchors',{skip:!raw},async()=>{
+ const url='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-pv.json';
+ const meta={titles:{en:'Petavatthu',pi:'පෙතවත්ථු',si:'ප්‍රේතවස්තු'},color:'#ffaa00',canonical_book:'pv'};
+ const pin={url,sha256:'c346585b40bc6f638fa63b070398932c6bbfe7ebdcd1912eca2ef2d52dd87454',page_count:80};
+ const manifest=normalizeManifest({schema_version:2,build_id:'pv4-test',manifest:{collections:{
+  pv:{...meta,source:{...pin,reader:'pv'},ref_prefix:'pv1.'},
+  'pv-4':{...meta,source:{...pin,reader:'pv-4'},ref_prefix:'pv4.'},
+ }}});
+ const load=createInlineReceiptLoader({digest:bytes=>webcrypto.subtle.digest('SHA-256',bytes),fetchSource:async u=>{
+  assert.equal(u,url);
+  return new Response(raw);
+ }});
+ const pair=buildPvMahaMap(JSON.parse(raw)).get('pv4.3#s01');
+ const loc={manifest,record:{collection:'pv-4'},sutta_ref:pair.sutta_ref,bjt_anchor:pair.bjt_anchor};
+ assert.deepEqual(await load(loc),pair);
+ await assert.rejects(load({...loc,bjt_anchor:'kn-pv/66-2'}),/pinned passage/);
 });

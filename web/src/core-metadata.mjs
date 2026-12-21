@@ -1,5 +1,6 @@
 // Versioned, lossless packing of source-free core locators and MCP comparison rows.
-export const coreMetadataEncoding='scoped-locators-v1';
+const legacyEncoding='scoped-locators-v1';
+export const coreMetadataEncoding='scoped-locators-v2';
 const knownKinds=['verse','segment'];
 const filePattern=/^[a-z][a-z0-9-]{1,34}$/;
 const posPattern=/^(0|[1-9][0-9]{0,4})-(0|[1-9][0-9]{0,4})$/;
@@ -48,12 +49,38 @@ export function compactCoreMetadata(raw){
   if(Object.keys(unknown).length||!count(verified_edges)||!count(distinct_receipts)||!object(relation_counts))fail();
   return [b,[verified_edges,verified_edges===distinct_receipts?null:distinct_receipts,relation_counts,packExamples(examples,filename(collections,b))]];
  })]):undefined;
- return {...raw,record_metadata,...(compare_summary?{compare_summary}:{}),metadata_encoding:coreMetadataEncoding};
+ if(!compare_summary)return {...raw,record_metadata,metadata_encoding:legacyEncoding};
+ const byBook=new Map();
+ for(const perBook of Object.values(compare_summary))for(const [book,row] of Object.entries(perBook)){
+  if(!byBook.has(book))byBook.set(book,new Map());
+  const pool=byBook.get(book);
+  for(const example of row[3])pool.set(JSON.stringify(example),example);
+ }
+ const example_dictionary=Object.fromEntries([...byBook].map(([book,pool])=>[book,[...pool.entries()]
+   .sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,value])=>value)]));
+ const indexes=new Map(Object.entries(example_dictionary).map(([book,list])=>
+  [book,new Map(list.map((example,index)=>[JSON.stringify(example),index]))]));
+ for(const perBook of Object.values(compare_summary))for(const [book,row] of Object.entries(perBook)){
+  const index=indexes.get(book), width=exampleWidth(index.size);
+  row[3]=row[3].map(ex=>index.get(JSON.stringify(ex)).toString(36).padStart(width,'0')).join('');
+ }
+ return {...raw,record_metadata,compare_summary,example_dictionary,metadata_encoding:coreMetadataEncoding};
+}
+
+const exampleWidth=size=>Math.max(1,Math.max(0,size-1).toString(36).length);
+function unpackExamples(text,pool){
+ if(typeof text!=='string'||!Array.isArray(pool)||!/^[0-9a-z]*$/.test(text))fail();
+ const width=exampleWidth(pool.length), result=[];
+ if(text.length%width)fail();
+ for(let i=0;i<text.length;i+=width)result.push(indexed(pool,Number.parseInt(text.slice(i,i+width),36)));
+ return result;
 }
 
 export function restoreCoreMetadata(raw){
  if(!Object.hasOwn(raw??{},'metadata_encoding'))return raw;
- if(raw.metadata_encoding!==coreMetadataEncoding||!object(raw.collections))fail();
+ const dictionary=raw.metadata_encoding===coreMetadataEncoding;
+ if(![legacyEncoding,coreMetadataEncoding].includes(raw.metadata_encoding)||!object(raw.collections)||
+    (dictionary?(!object(raw.example_dictionary)||!object(raw.compare_summary)):Object.hasOwn(raw,'example_dictionary')))fail();
  const collections=raw.collections, books=Object.keys(collections);
  const record_metadata=entries(raw.record_metadata,([ref,row])=>{
   if(!Array.isArray(row)||![3,4,6].includes(row.length))fail();
@@ -65,7 +92,8 @@ export function restoreCoreMetadata(raw){
  });
  const compare_summary=Object.hasOwn(raw,'compare_summary')?entries(raw.compare_summary,([concept,perBook])=>[concept,entries(perBook,([b,row])=>{
   if(!Array.isArray(row)||row.length!==4)fail();
-  const [verified_edges,distinct,relation_counts,exampleRows]=row,file=filename(collections,b);
+  const [verified_edges,distinct,relation_counts,exampleWire]=row,file=filename(collections,b);
+  const exampleRows=dictionary?unpackExamples(exampleWire,get(raw.example_dictionary,b)):exampleWire;
   if(!count(verified_edges)||(distinct!==null&&!count(distinct))||!object(relation_counts)||!Array.isArray(exampleRows))fail();
   const examples=exampleRows.map(ex=>{
    if(!Array.isArray(ex)||ex.length<2||ex.length>4||typeof ex[0]!=='string')fail();
@@ -73,6 +101,6 @@ export function restoreCoreMetadata(raw){
   });
   return [b,{verified_edges,distinct_receipts:distinct??verified_edges,relation_counts,examples}];
  })]):undefined;
- const {metadata_encoding, ...rest}=raw;
+ const {metadata_encoding, example_dictionary, ...rest}=raw;
  return {...rest,record_metadata,...(compare_summary?{compare_summary}:{})};
 }

@@ -365,6 +365,17 @@ export const backfillConditionsSi=Object.freeze({
   "The friend seeks a partial restraint, refraining at night, and does not condone daylight killing.": "මිතුරා රාත්‍රියේ සතුන් මැරීමෙන් වැළකෙන ලෙස සීමිත සංවරයකට යොමු කරයි; දහවල් සතුන් මැරීම අනුමත නොකරයි.",
   "The application is specifically abstention from taking life and happiness in the next life.": "මෙය විශේෂයෙන් ප්‍රාණඝාතයෙන් වැළකීම සහ පරලොව සුවයට අදාළ ය.",
   "This is the hunter’s stated assessment of sustained practice, not an equation of his own night-time pleasure with Nibbāna.": "මෙය නිරන්තර පුහුණුව ගැන වැද්දා පවසන අදහසකි; ඔහු රැයේ විඳින සැපය නිවනට සමාන කිරීමක් නොවේ.",
+  "This is the spirit’s prediction about the condemned man in the tale, not a rule for judging others.": "මෙය කතාවේ දඬුවම් ලැබූ පුද්ගලයා ගැන යක්ෂයා කරන අනාවැකියකි. වෙනත් අය විනිශ්චය කිරීමට යොදාගත යුතු නියමයක් නොවේ.",
+  "The stanza discusses both wholesome and harmful deeds performed in the human world, not a single cause for every circumstance.": "ගාථාව මිනිස් ලොව කරන කුසල හා අකුසල කර්ම දෙවර්ගය ගැනයි. සියලු තත්ත්වයන්ට එකම හේතුවක් පෙන්වන්නේ නැත.",
+  "It also mentions restraint under the Pātimokkha; the description is of Kappinaka in this episode.": "පාතිමොක්ඛ සංවරය ද සඳහන් වේ. මේ විස්තරය මෙම කථාංගයේ කප්පිනක තෙරුන්ට අදාළය.",
+  "The advice joins specific abstentions with taking up the noble eightfold observance; it does not promise immediate pleasure.": "නිශ්චිත වැළකීම් සමඟ උතුම් අටඟ සීලය සමාදන් වීමට මෙහි උපදෙස් දෙයි. එය වහාම සැප ලැබෙන බවට පොරොන්දුවක් නොවේ.",
+  "The recipients are described as virtuous, free from passion, and learned.": "දානය ලබන භික්ෂූන් සිල්වත්, රාගයෙන් තොර සහ බොහෝ ඇසූ පිරූ තැන් ඇති අය ලෙස විස්තර කෙරේ.",
+  "The promised escape is conditional on careful wholesome conduct day and night; the stanza adds that deeds may still ripen elsewhere.": "නිරා දුකින් මිදීම දිවා රෑ නොපමාව කුසලයෙහි හැසිරීමට බැඳී ඇත. කළ කර්ම වෙනත් තැනක විපාක දිය හැකි බවත් ගාථාව කියයි.",
+  "This is a first-person account of becoming a lay follower and undertaking named restraints, not a claim that merely hearing suffices.": "මෙය උපාසකයකු වී නම් කළ සංවර පිළිවෙත් අනුගමනය කළ අයකුගේ ප්‍රකාශයකි. ඇසීම පමණක් ප්‍රමාණවත් බව නොකියයි.",
+  "Nandaka describes his own expected prolonged painful feeling and regret; the application is narrative-specific.": "නන්දක තමාට විඳීමට සිදුවන දිගු දුක් වේදනාව හා ශෝකය ගැන පවසයි. මෙය එම කතාවට අදාළය.",
+  "Nandaka urges the king to take refuge; the BJT Sinhala explicitly glosses the Deathless as Nibbāna.": "නන්දක රජුට සරණ යෑමට කියයි. අමෘතපදය නිවන ලෙස බුද්ධ ජයන්ති සිංහලය පැහැදිලි කරයි.",
+  "The group meant here is specifically the four practising for the paths and the four established in the fruits.": "මෙහි අදහස් වන්නේ මාර්ගයන්ට පිළිපන් සිවුදෙනා සහ ඵලයන්හි පිහිටි සිවුදෙනා ය.",
+  "The Sinhala version explicitly says that the fruit is not the identical object given; this is the narrative’s exhortation to give, not a material promise.": "දුන් දෙයම විපාකය ලෙස නොලැබෙන බව සිංහල පරිවර්තනය පැහැදිලි කරයි. මෙය දානයට කරන කතාවේ උනන්දු කිරීමකි; භෞතික ප්‍රතිලාභයක පොරොන්දුවක් නොවේ.",
 });
 
 export const culavaggaScopesSi=Object.freeze({
