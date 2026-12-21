@@ -1,6 +1,33 @@
 // Lossless deduplication: viewer runtime still receives the original collections
 // and web_shards maps. Older builds and MCP indexes need no format changes.
-export const coreCatalogEncoding='manifest-catalog-v1';
+const legacyEncoding='manifest-catalog-v1';
+export const coreCatalogEncoding='manifest-catalog-v2';
+const alphabet='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+function packCount(value){
+ let out='';
+ while(value>=32){out+=alphabet[32+value%32];value=Math.floor(value/32);}
+ return out+alphabet[value];
+}
+function unpackCounts(text,length){
+ if(typeof text!=='string'||text.length<length||text.length>11*length)fail();
+ let value=0,place=1;
+ const rows=[];
+ for(const c of text){
+  const digit=alphabet.indexOf(c);
+  if(digit<0||rows.length>=length)fail();
+  value+=(digit%32)*place;
+  if(!Number.isSafeInteger(value))fail();
+  if(digit<32){
+   if(place>1&&digit===0)fail();
+   rows.push(value);value=0;place=1;
+  }else{
+   place*=32;
+   if(!Number.isSafeInteger(place))fail();
+  }
+ }
+ if(place!==1||rows.length!==length)fail();
+ return rows;
+}
 const fail=()=>{throw Error('Invalid viewer catalog encoding.');};
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 function catalog(core){
@@ -38,13 +65,15 @@ function packAttestations(core,maps){
  if(!object(core.entity_attestations))fail();
  return Object.entries(core.entity_attestations).map(([id,values])=>{
   if(!idIndex.has(id)||!object(values))fail();
-  return [idIndex.get(id),Object.entries(values).map(([book,count])=>{
-    if(!bookIndex.has(book)||!Number.isSafeInteger(count)||count<1)fail();
-    return [bookIndex.get(book),count];
-  })];
+  const counts=Array(books.length).fill(0);
+  for(const [book,count] of Object.entries(values)){
+   if(!bookIndex.has(book)||!Number.isSafeInteger(count)||count<1)fail();
+   counts[bookIndex.get(book)]=count;
+  }
+  return [idIndex.get(id),counts.map(packCount).join('')];
  });
 }
-function unpackAttestations(core,maps){
+function unpackAttestations(core,maps,format){
  const [ids,books]=attestationDictionaries(core,maps);
  const tuples=(rows,dictionary,get)=>{
   if(!Array.isArray(rows))fail();
@@ -56,6 +85,8 @@ function unpackAttestations(core,maps){
    return [dictionary[row[0]],get(row[1])];
   }));
  };
+ if(format===coreCatalogEncoding)return tuples(core.entity_attestations,ids,text=>Object.fromEntries(
+  unpackCounts(text,books.length).flatMap((count,i)=>count?[[books[i],count]]:[])));
  return tuples(core.entity_attestations,ids,counts=>tuples(counts,books,count=>{
    if(!Number.isSafeInteger(count)||count<1)fail();
    return count;
@@ -71,9 +102,9 @@ export function compactViewerCatalog(core){
 }
 export function restoreViewerCatalog(core){
  if(!Object.hasOwn(core??{},'catalog_encoding'))return core;
- if(core.catalog_encoding!==coreCatalogEncoding||Object.hasOwn(core,'collections')||Object.hasOwn(core,'web_shards'))fail();
+ if(![legacyEncoding,coreCatalogEncoding].includes(core.catalog_encoding)||Object.hasOwn(core,'collections')||Object.hasOwn(core,'web_shards'))fail();
  const maps=catalog(core);
  if(!maps)fail();
  const {catalog_encoding,...rest}=core;
- return {...rest,...maps,...(Object.hasOwn(core,'entity_attestations')?{entity_attestations:unpackAttestations(core,maps)}:{})};
+ return {...rest,...maps,...(Object.hasOwn(core,'entity_attestations')?{entity_attestations:unpackAttestations(core,maps,catalog_encoding)}:{})};
 }

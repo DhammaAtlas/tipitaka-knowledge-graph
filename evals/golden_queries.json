@@ -168,6 +168,9 @@
     {"id":"path-pv-uraga-offering-merit","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"punna","directed":true,"collection":"pv"},"expect":{"kind":"path","first":["dana","leads_to","punna","pv1.1#s02"],"direction":"forward"}},
     {"id":"receipt-pv2-10-3","tool":"get_verse_receipt","args":{"ref":"pv2.1#s01","collection":"pv-2"},"expect":{"kind":"receipt","ref":"pv2.1#s01","anchor":"kn-pv/10-3"}},
     {"id":"receipt-pv2-12-4","tool":"get_verse_receipt","args":{"ref":"pv2.2#s02","collection":"pv-2"},"expect":{"kind":"receipt","ref":"pv2.2#s02","anchor":"kn-pv/12-4"}},
-    {"id":"path-pv2-ubbari-loving-kindness","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"good_destiny","directed":true,"collection":"pv-2"},"expect":{"kind":"path","first":["metta","leads_to","good_destiny","pv2.13#s19"],"direction":"forward"}}
+    {"id":"path-pv2-ubbari-loving-kindness","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"good_destiny","directed":true,"collection":"pv-2"},"expect":{"kind":"path","first":["metta","leads_to","good_destiny","pv2.13#s19"],"direction":"forward"}},
+    {"id":"receipt-pv3-first","tool":"get_verse_receipt","args":{"ref":"pv3.1#s01","collection":"pv-3"},"expect":{"kind":"receipt","ref":"pv3.1#s01","anchor":"kn-pv/37-3"}},
+    {"id":"receipt-pv3-aligned-range","tool":"get_verse_receipt","args":{"ref":"pv3.2#s12","collection":"pv-3"},"expect":{"kind":"receipt","ref":"pv3.2#s12","anchor":"kn-pv/39-9"}},
+    {"id":"path-pv3-dedicated-giving","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"sukha","directed":true,"collection":"pv-3"},"expect":{"kind":"path","first":["dana","conditions","sukha","pv3.6#s15"],"direction":"forward"}}
   ]
 }

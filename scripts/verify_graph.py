@@ -371,6 +371,11 @@ if __name__=='__main__':
         suttas=len(pv2['suttas']),segments=len(pv2['segments']),book_groups=1,numbered_pali_entries=297,
         numbered_gatha_rows=pv2['gatha_rows'],prose_rows=pv2['prose_rows'],range_receipts=pv2['range_receipts'],
         editorial_labels_excluded=pv2['editorial_labels_excluded'],recitation_markers_excluded=pv2['recitation_markers_excluded'])
+    pv3=index['petavatthu_cula']
+    by_book['pv-3'].update(scope='Cūḷavagga: BJT numbered verses 392–525, ten poems. Four shared Sinhala paragraphs retain each complete consecutive Pāli pair. Speaker cues, recitation marker, and chapter tally excluded.',
+        suttas=len(pv3['suttas']),segments=len(pv3['segments']),book_groups=1,numbered_pali_entries=134,
+        numbered_gatha_rows=pv3['gatha_rows'],prose_rows=pv3['prose_rows'],range_receipts=pv3['range_receipts'],
+        editorial_labels_excluded=pv3['editorial_labels_excluded'],recitation_markers_excluded=pv3['recitation_markers_excluded'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

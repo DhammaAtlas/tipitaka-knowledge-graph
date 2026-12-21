@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildPvUragaMap,buildPvUbbariMap} from './pv-source.mjs';
+import {webcrypto} from 'node:crypto';
+import {normalizeManifest} from './manifest.mjs';
+import {createInlineReceiptLoader} from './inline-source.mjs';
+import {buildPvUragaMap,buildPvUbbariMap,buildPvCulaMap} from './pv-source.mjs';
 const raw=await readFile(new URL('../../data/raw/kn-pv.json',import.meta.url),'utf8').catch(()=>null);
 test('Petavatthu reader replays the exact opening, typography variant and final anchors',{skip:!raw},()=>{
  const m=buildPvUragaMap(JSON.parse(raw));
@@ -36,4 +39,48 @@ test('Ubbarīvagga rejects damaged range continuations and chapter boundaries',{
   b=>b.pages[17].pali.entries[2].type='gatha']){
   const b=JSON.parse(raw);change(b);assert.throws(()=>buildPvUbbariMap(b),/Ubbarīvagga/);
  }
+});
+test('Cūḷavagga replays 130 exact pairs, including four unsplit Sinhala translations',{skip:!raw},()=>{
+ const b=JSON.parse(raw),m=buildPvCulaMap(b);
+ assert.equal(m.size,130);
+ assert.equal(m.get('pv3.1#s01').bjt_anchor,'kn-pv/37-3');
+ assert.equal(m.get('pv3.10#s10').bjt_anchor,'kn-pv/48-13');
+ assert.equal(m.has('pv3.10#s11'),false);
+ assert.equal(m.has('pv4.1#s01'),false);
+ const expected=[['pv3.2#s12',39,9],['pv3.2#s15',40,1],['pv3.5#s05',43,5],['pv3.6#s07',44,10]];
+ assert.deepEqual([...m.values()].filter(r=>r.source_entries).map(r=>r.sutta_ref),expected.map(([ref])=>ref));
+ for(const [ref,p,i] of expected){
+  const pair=m.get(ref);
+  assert.equal(pair.bjt_anchor,'kn-pv/'+p+'-'+i);
+  assert.equal(pair.bjt_anchor_end,'kn-pv/'+p+'-'+(i+1));
+  assert.deepEqual(pair.source_entries,{pali:[{page_idx:p,entry_idx:i},{page_idx:p,entry_idx:i+1}],sinhala:[{page_idx:p,entry_idx:i}]});
+  assert.equal(pair.pali,b.pages[p].pali.entries.slice(i,i+2).map(x=>x.text).join('\n'));
+  assert.equal(pair.sinhala,b.pages[p].sinh.entries[i].text);
+ }
+});
+test('Cūḷavagga rejects misnumbered continuations, duplicate Sinhala and wrong chapter ending',{skip:!raw},()=>{
+ for(const change of [b=>b.pages[39].pali.entries[10].text='426. wrong',
+  b=>b.pages[43].sinh.entries[6].text='extra translation',
+  b=>b.pages[49].pali.entries[0].text='5. wrong']){
+  const b=JSON.parse(raw);change(b);assert.throws(()=>buildPvCulaMap(b),/Cūḷavagga/);
+ }
+});
+test('Cūḷavagga inline loader authenticates source and rejects same-range coordinate tampering',{skip:!raw},async()=>{
+ const url='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-pv.json';
+ const meta={titles:{en:'Petavatthu',pi:'පෙතවත්ථු',si:'ප්‍රේතවස්තු'},color:'#ffaa00',canonical_book:'pv'};
+ const pin={url,sha256:'c346585b40bc6f638fa63b070398932c6bbfe7ebdcd1912eca2ef2d52dd87454',page_count:80};
+ const manifest=normalizeManifest({schema_version:2,build_id:'pv3-test',manifest:{collections:{
+  pv:{...meta,source:{...pin,reader:'pv'},ref_prefix:'pv1.'},
+  'pv-3':{...meta,source:{...pin,reader:'pv-3'},ref_prefix:'pv3.'},
+ }}});
+ const load=createInlineReceiptLoader({digest:bytes=>webcrypto.subtle.digest('SHA-256',bytes),fetchSource:async u=>{
+  assert.equal(u,url);
+  return new Response(raw);
+ }});
+ const pair=buildPvCulaMap(JSON.parse(raw)).get('pv3.2#s12');
+ const {source_entries,...visible}=pair;
+ const record={collection:'pv-3',bjt_anchor_end:pair.bjt_anchor_end,source_entries};
+ const loc={manifest,record,sutta_ref:pair.sutta_ref,bjt_anchor:pair.bjt_anchor};
+ assert.deepEqual(await load(loc),visible);
+ await assert.rejects(load({...loc,record:{...record,source_entries:{...source_entries,sinhala:[{page_idx:39,entry_idx:10}]}}}),/pinned passage/);
 });

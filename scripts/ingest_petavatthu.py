@@ -155,3 +155,87 @@ def build_petavatthu_ubbari(raw, _crosswalk):
         raise ValueError(f'Unexpected Ubbarīvagga counts: {(n,len(poems),len(segments),notes,rangecount,numbered_prose,recitations)}')
     return dict(chapters=[ch],suttas=poems,segments=segments,gatha_rows=279,prose_rows=3,range_receipts=12,
                 editorial_labels_excluded=80,recitation_markers_excluded=1)
+
+
+def build_petavatthu_cula(raw, _crosswalk):
+    """Reconstruct the third vagga with explicitly checked shared translations."""
+    book=json.loads(raw)
+    pages=book['pages']
+    if book.get('filename')!=FILE or len(pages)!=80:
+        raise ValueError('Unexpected Petavatthu source')
+    def pair(p,i):
+        return tuple(pages[p][l]['entries'][i] for l in ('pali','sinh'))
+    for p,n in ((37,3),(49,4)):
+        if not all(r['type']=='heading' and r.get('level')==2 and r['text'].startswith(f'{n}. ') for r in pair(p,0)):
+            raise ValueError('Unexpected Cūḷavagga boundary')
+    for i,types in enumerate((('centered','centered'),('unindented','unindented'),('gatha','paragraph')),15):
+        if not all(r['type']==t and r['text'].strip() for r,t in zip(pair(48,i),types)):
+            raise ValueError('Unexpected Cūḷavagga chapter tally')
+    a,b=pair(37,0)
+    ch=dict(id='pv-3-vagga-03',number=3,pali=a['text'],sinhala=b['text'],english='Cūḷavagga · Short Chapter')
+    titles=('Abhijjamāna','Sānuvāsin','The Chariot Maker','Chaff','The Prince',
+            'Seriṇī','The Deer Hunter','The Second Deer Hunter','The Corrupt Judge','The Reviler of Relics')
+    ranges={424:425,428:429,464:465,477:478}
+    rows=[]
+    for p in range(37,49):
+        pl,si=(pages[p][l]['entries'] for l in ('pali','sinh'))
+        if len(pl)!=len(si) or p==48 and len(pl)!=18:
+            raise ValueError('Unexpected Cūḷavagga page')
+        rows.extend(((p,i),x,y) for i,(x,y) in enumerate(zip(pl,si)) if (37,0)<(p,i)<(48,15))
+    n=392; k=0; i=0; notes=0; rangecount=0; numbered_prose=0; recitations=0
+    current=[]; poems=[]; segments=[]
+    while i<len(rows):
+        pos,pl,si=rows[i]; i+=1
+        p,s=pl['text'],si['text']
+        done=len(poems)
+        if pos==(42,4):
+            if done!=3 or current or (p,s)!=('භාණවාරං දුතියං.','දෙවන බණවර යි.') or not all(x['type']=='centered' and x.get('level')==1 for x in (pl,si)):
+                raise ValueError('Unexpected Cūḷavagga recitation cue')
+            recitations+=1; continue
+        if pl['type']=='centered':
+            if current or k!=done or k>=len(titles):
+                raise ValueError(f'Unexpected marker at {pos}')
+            k+=1
+            if not all(x['type']=='centered' and x.get('level')==1 and x['text']==f'3. {k}.' for x in (pl,si)):
+                raise ValueError(f'Wrong Cūḷavagga poem at {pos}')
+            continue
+        sid=f'pv3.{k}'
+        if k!=done+1: raise ValueError(f'No poem for Cūḷavagga row {pos}')
+        if not p:
+            if pos not in {(37,2),(40,13)} or pl['type'] not in ('paragraph','gatha') or si['type']!='paragraph' or not s.lstrip().startswith('('):
+                raise ValueError(f'Non-editorial blank Pāli at {pos}')
+            notes+=1; continue
+        if pl['type']=='heading':
+            if not current or not all(x['type']=='heading' and x.get('level')==1 and x['text'].strip() for x in (pl,si)):
+                raise ValueError(f'Unexpected title at {pos}')
+            poems.append(dict(id=sid,chapter_id=ch['id'],pali=p,sinhala=s,english=titles[k-1],
+                 heading_anchor=native_anchor(FILE,pos),first_segment_ref=current[0]['id'],bjt_anchor=current[0]['bjt_anchor'],
+                 anchor_origin='bjt_heading_fallback',segment_count=len(current)))
+            segments.extend(current);current=[];continue
+        kind='gatha'
+        if pl['type']!=kind or si['type']!='paragraph' or not p.startswith(f'{n}. '):
+            raise ValueError(f'Wrong Cūḷavagga Pāli at {pos}, expected {n}')
+        hi=ranges.get(n,n)
+        expected=(f'{n}-{hi}' if hi>n else str(n))+'.'
+        tail=s.removeprefix(expected)
+        if tail==s or not tail.strip() or not tail.startswith(' '):
+            raise ValueError(f'Wrong Cūḷavagga translation at {pos}')
+        data=dict(pali=p,sinhala=s,bjt_anchor=native_anchor(FILE,pos),anchor_origin='native_bjt_paired_row')
+        if hi!=n:
+            coords=[dict(page_idx=pos[0],entry_idx=pos[1])]
+            for j in range(n+1,hi+1):
+                other,x,y=rows[i];i+=1
+                if x['type']!='gatha' or not x['text'].startswith(f'{j}. ') or y['type']!='paragraph' or y['text']!='':
+                    raise ValueError(f'Wrong shared translation at {other}')
+                coords.append(dict(page_idx=other[0],entry_idx=other[1]))
+            data.update(build_multirow_receipt(book,dict(pali=coords,sinhala=coords[:1])),
+                        native_verse_end=hi,anchor_origin='native_bjt_aligned_range')
+            rangecount+=1
+        numbered_prose+=int(kind=='paragraph')
+        current.append(dict(id=f'{sid}#s{len(current)+1:02d}',chapter_id=ch['id'],sutta_id=sid,type=kind,
+            source_page=pos[0],source_entry=pos[1],printed_page=pages[pos[0]]['pageNum'],native_verse_number=n,**data))
+        n=hi+1
+    if current or (n,len(poems),len(segments),notes,rangecount,numbered_prose,recitations)!=(526,10,130,2,4,0,1):
+        raise ValueError(f'Unexpected Cūḷavagga counts: {(n,len(poems),len(segments),notes,rangecount,numbered_prose,recitations)}')
+    return dict(chapters=[ch],suttas=poems,segments=segments,gatha_rows=130,prose_rows=0,range_receipts=4,
+                editorial_labels_excluded=2,recitation_markers_excluded=1)

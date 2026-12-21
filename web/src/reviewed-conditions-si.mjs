@@ -356,6 +356,15 @@ export const backfillConditionsSi=Object.freeze({
   "It explicitly qualifies the giving by discernment of the recipients; this is not a claim about liberation.": "දානය පිළිගන්නා අය නුවණින් විමසා දීම මෙහි විශේෂයෙන් සඳහන් වේ; මෙය නිවන් පිළිබඳ ප්‍රකාශයක් නොවේ.",
   "The graph records the recipient as a monk; the Sinhala translation supplies a narrower identification.": "මෙහි දානය පිළිගන්නා තැනැත්තා භික්ෂුවක ලෙස දක්වයි; සිංහල පරිවර්තනයෙහි ඊට වඩා විශේෂ හැඳින්වීමක් ඇත.",
   "The verse describes a renunciant’s Brahmā-world rebirth and also mentions detachment from her former self-conception; it does not describe final liberation.": "ගාථාවෙන් පැවිදි තැනැත්තියක බඹලොව උපතත් පෙර ස්ත්‍රීභාවය කෙරෙහි සිත දුරු කිරීමත් සඳහන් වේ; මෙය අවසන් විමුක්තිය පිළිබඳ විස්තරයක් නොවේ.",
+  "The verse qualifies these donors as free from stinginess and as having done good previously.": "ගාථාවෙහි මේ දායකයන් මසුරුකම දුරු කළ, පෙර යහපත් ක්‍රියා කළ අය ලෙස විශේෂයෙන් දැක්වේ.",
+  "The claim concerns the verse’s this-world and next-world contrast, not the absence of all pain.": "මෙය ගාථාවේ මෙලොව හා පරලොව පිළිබඳ සංසන්දනයට අදාළ ය; සියලු වේදනා නැතිවීමක් අදහස් නොවේ.",
+  "This describes the named relatives in the story, not the cause of another person’s circumstances.": "මෙය කතාවේ සඳහන් ඥාතීන්ට අදාළ ය; වෙනත් කෙනකුගේ තත්ත්වයට හේතුව නිශ්චය කිරීමක් නොවේ.",
+  "The Saṅgha receives the gift; the elder dedicates it to his deceased parents and brother.": "දානය පිළිගන්නේ සංඝයා ය; තෙරුන් එහි පින පවරන්නේ මියගිය මව්පියන් සහ සොහොයුරා උදෙසා ය.",
+  "The deeds in this episode are described as yielding results in that specific heavenly setting.": "මෙහි දැක්වෙන ක්‍රියාවල විපාකය එම විශේෂ දිව්‍ය පරිසරයෙහි විඳීමට සුදුසු බව කථාංගය කියයි.",
+  "Both giving and dedication are named; the benefit is reported within this narrative.": "දානය දීමත් එහි පින පැවරීමත් යන දෙකම සඳහන් ය; ප්‍රතිඵලය මේ කතාව තුළ දැක්වෙයි.",
+  "The friend seeks a partial restraint, refraining at night, and does not condone daylight killing.": "මිතුරා රාත්‍රියේ සතුන් මැරීමෙන් වැළකෙන ලෙස සීමිත සංවරයකට යොමු කරයි; දහවල් සතුන් මැරීම අනුමත නොකරයි.",
+  "The application is specifically abstention from taking life and happiness in the next life.": "මෙය විශේෂයෙන් ප්‍රාණඝාතයෙන් වැළකීම සහ පරලොව සුවයට අදාළ ය.",
+  "This is the hunter’s stated assessment of sustained practice, not an equation of his own night-time pleasure with Nibbāna.": "මෙය නිරන්තර පුහුණුව ගැන වැද්දා පවසන අදහසකි; ඔහු රැයේ විඳින සැපය නිවනට සමාන කිරීමක් නොවේ.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

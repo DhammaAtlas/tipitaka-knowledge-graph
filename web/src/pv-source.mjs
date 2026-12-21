@@ -114,3 +114,65 @@ export function buildPvUbbariMap(book){
  if(closed!==13||verse!==392||notes!==80||ranges!==ubbariRanges.size||map.size!==282)fail('totals '+[closed,verse,notes,ranges,map.size]);
  return map;
 }
+
+// Four adjacent Pāli pairs share one Sinhala row in this chapter.
+const culaRanges=new Set([424,428,464,477]);
+export function buildPvCulaMap(book){
+ const fail=(where)=>{throw Error('Unexpected Petavatthu Cūḷavagga source layout: '+where);};
+ if(book?.filename!=='kn-pv'||book.pages?.length!==80)fail('book');
+ const rows=(p,l)=>book.pages[p]?.[l]?.entries;
+ for(const [p,n] of [[37,3],[49,4]])for(const l of ['pali','sinh']){
+  const h=rows(p,l)?.[0];
+  if(h?.type!=='heading'||h.level!==2||!h.text?.startsWith(n+'. '))fail(p+'-0');
+ }
+ for(const [i,p,s] of [[15,'centered','centered'],[16,'unindented','unindented'],[17,'gatha','paragraph']]){
+  const a=rows(48,'pali')?.[i],b=rows(48,'sinh')?.[i];
+  if(a?.type!==p||b?.type!==s||!a.text?.trim()||!b.text?.trim())fail('48-'+i);
+ }
+ let poem=0,closed=0,count=0,verse=392,notes=0,ranges=0;
+ const map=new Map();
+ for(let p=37;p<=48;p++){
+  const left=rows(p,'pali'),right=rows(p,'sinh');
+  if(!Array.isArray(left)||!Array.isArray(right)||left.length!==right.length||p===48&&left.length!==18)fail(p);
+  for(let i=p===37?1:0;i<(p===48?15:left.length);i++){
+   const a=left[i],b=right[i],key=p+'-'+i;
+   if(typeof a?.text!=='string'||typeof b?.text!=='string')fail(key);
+   if(key==='42-4'){
+    if(poem!==3||closed!==3||count||![a,b].every(x=>x.type==='centered'&&x.level===1&&x.text.trim()))fail(key);
+    continue;
+   }
+   if(a.type==='centered'){
+    if(poem!==closed||count||++poem>10||
+        ![a,b].every(x=>x.type==='centered'&&x.level===1&&x.text==='3. '+poem+'.'))fail(key);
+    continue;
+   }
+   if(poem!==closed+1)fail(key);
+   if(a.type==='heading'){
+    if(!count||![a,b].every(x=>x.type==='heading'&&x.level===1&&x.text.trim()))fail(key);
+    count=0;closed++;continue;
+   }
+   if(key==='37-2'||key==='40-13'){
+    if(a.type!=='paragraph'||a.text||b.type!=='paragraph'||!b.text.trim().startsWith('('))fail(key);
+    notes++;continue;
+   }
+   const range=culaRanges.has(verse);
+   const pm=verse+'. ',sm=(range?verse+'-'+(verse+1):verse)+'. ';
+   if(a.type!=='gatha'||b.type!=='paragraph'||!a.text.startsWith(pm)||!b.text.startsWith(sm)||
+      !a.text.slice(pm.length).trim()||!b.text.slice(sm.length).trim())fail(key);
+   const sutta_ref='pv3.'+poem+'#s'+String(++count).padStart(2,'0');
+   const pair={sutta_ref,bjt_anchor:'kn-pv/'+key,pali:a.text,sinhala:b.text};
+   if(range){
+    const first={page_idx:p,entry_idx:i},next=(verse+1)+'. ';
+    i++;const x=left[i],y=right[i];
+    if(x?.type!=='gatha'||!x.text?.startsWith(next)||!x.text.slice(next.length).trim()||y?.type!=='paragraph'||y.text!=='')fail(key);
+    pair.pali+='\n'+x.text;
+    pair.source_entries={pali:[first,{page_idx:p,entry_idx:i}],sinhala:[first]};
+    pair.bjt_anchor_end='kn-pv/'+p+'-'+i;
+    ranges++;
+   }
+   map.set(sutta_ref,Object.freeze(pair));verse+=range?2:1;
+  }
+ }
+ if(closed!==10||verse!==526||notes!==2||ranges!==culaRanges.size||map.size!==130)fail('totals '+[closed,verse,notes,ranges,map.size]);
+ return map;
+}

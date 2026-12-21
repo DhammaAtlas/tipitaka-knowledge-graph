@@ -32,9 +32,20 @@ test('rejects catalog ambiguity or malformed runtime metadata',()=>{
 test('round-trips exact positive attestation counts with ordered dictionary indices',()=>{
  const input={...core,nodes:[['abc'],['xyz']],entity_attestations:{xyz:{'vv-5':3,dhp:1},abc:{dhp:9}}};
  const wire=compactViewerCatalog(input);
- assert.deepEqual(wire.entity_attestations,[[1,[[1,3],[0,1]]],[0,[[0,9]]]]);
+ assert.deepEqual(wire.entity_attestations,[[1,'13'],[0,'90']]);
  assert.deepEqual(restoreViewerCatalog(JSON.parse(JSON.stringify(wire))),input);
  for(const malformed of [[[0,[[2,99]]]],[[0,[[0,0]]]],[[0,[]],[0,[]]]]){
   assert.throws(()=>restoreViewerCatalog({...wire,entity_attestations:malformed}),/Invalid viewer catalog/);
+ }
+});
+
+test('decodes prior sparse counts and rejects corrupt dense counts',()=>{
+ const original={...core,nodes:[['x']],entity_attestations:{x:{'vv-5':12345}}};
+ const wire=compactViewerCatalog(original);
+ assert.deepEqual(restoreViewerCatalog(wire),original);
+ const legacy={...wire,catalog_encoding:'manifest-catalog-v1',entity_attestations:[[0,[[1,12345]]]]};
+ assert.deepEqual(restoreViewerCatalog(legacy),original);
+ for(const counts of ['0','00?', 'W0', 'WWW','000','___________0']){
+  assert.throws(()=>restoreViewerCatalog({...wire,entity_attestations:[[0,counts]]}),/Invalid viewer catalog/);
  }
 });

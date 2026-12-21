@@ -11,3 +11,5 @@ With Pāyāsivagga included, the unmodified core format exceeded the existing we
 - Petavatthu’s opening increased the baseline viewer payload beyond the existing gzip cap. Sinhala and Sinhala-script Pāli labels now use a lossless printable wire alphabet in viewer core only. Runtime labels, search strings, individual shards and MCP data retain their original Unicode; older core encodings still decode.
 
 - Ubbarīvagga keeps 297 numbered entries in 282 bilingual passages, including twelve shared Sinhala translations. The public MCP core now uses the same lossless Sinhala-label wire alphabet as the viewer, with no change to runtime names, aliases, relations or receipts.
+
+- Cūḷavagga retains four exact many-to-one alignments; 130 receipts, 59 bilingual mentions and nine passage-scoped semantic claims were added. Viewer catalog v2 uses dense lossless count encoding to stay within the fixed startup cap and still reads previously published v1 catalogs.

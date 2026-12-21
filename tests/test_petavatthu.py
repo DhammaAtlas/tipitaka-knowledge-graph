@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from ingest_petavatthu import build_petavatthu_uraga, build_petavatthu_ubbari
+from ingest_petavatthu import build_petavatthu_uraga, build_petavatthu_ubbari, build_petavatthu_cula
 
 class PetavatthuTests(unittest.TestCase):
     def setUp(self):
@@ -43,3 +43,24 @@ class PetavatthuTests(unittest.TestCase):
             book['pages'][p][l]['entries'][i]['text']=value
             with self.assertRaises(ValueError):
                 build_petavatthu_ubbari(json.dumps(book),None)
+
+    def test_cula_covers_each_number_with_no_repeated_translation(self):
+        out=build_petavatthu_cula(self.raw,None)
+        self.assertEqual((len(out['suttas']),len(out['segments']),out['range_receipts']),(10,130,4))
+        records=out['segments']
+        numbers=[i for r in records for i in range(r['native_verse_number'],r.get('native_verse_end',r['native_verse_number'])+1)]
+        self.assertEqual(numbers,list(range(392,526)))
+        self.assertEqual((records[0]['id'],records[-1]['id']),('pv3.1#s01','pv3.10#s10'))
+        self.assertEqual([(r['native_verse_number'],r['native_verse_end']) for r in records if 'native_verse_end' in r],
+                         [(424,425),(428,429),(464,465),(477,478)])
+        for r in records:
+            if 'native_verse_end' in r:
+                self.assertEqual({lane:len(coords) for lane,coords in r['source_entries'].items()},
+                                 {'pali':2,'sinhala':1})
+
+    def test_cula_rejects_shifted_boundary_and_range(self):
+        for p,l,i,value in ((37,'pali',0,'2. Wrong'),(39,'sinh',10,'extra translation'),(42,'pali',4,'wrong marker'),(48,'pali',13,'526. wrong')):
+            book=json.loads(self.raw)
+            book['pages'][p][l]['entries'][i]['text']=value
+            with self.assertRaises(ValueError):
+                build_petavatthu_cula(json.dumps(book),None)
