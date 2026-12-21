@@ -60,6 +60,10 @@ export function buildBvSevenToNineMap(book){
  return buildBvBiographyMap(book,[[7,49,52,8,41],[8,53,55,15,41],[9,56,59,12,45]],60,10,'bv7.',null,127);
 }
 
+export function buildBvTenToTwelveMap(book){
+ return buildBvBiographyMap(book,[[10,60,63,9,43],[11,64,67,8,43],[12,68,71,13,48]],72,13,'bv10.',null,134);
+}
+
 function buildBvBiographyMap(book,layout,nextPage,nextChapter,prefix,shared,expected){
  const fail=where=>{throw Error('Unexpected Buddhavaṃsa biography layout: '+where);};
  if(book?.filename!=='kn-bv'||book.pages?.length!==123)fail('file');

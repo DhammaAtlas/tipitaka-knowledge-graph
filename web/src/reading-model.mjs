@@ -20,6 +20,14 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "Padumuttara guides many across; BJT Sinhala names what they cross as saṃsāra.": "පියුමතුරා බුදුන් බොහෝ දෙනා එතෙර කරවති. සිංහල බුද්ධ ජයන්ති පාඨය එය සසරින් එතෙර කිරීමක් ලෙස දක්වයි.",
+  "Jaṭila gives robes with food to the Saṅgha headed by Padumuttara.": "ජටිල තෙම පියුමතුරා බුදුන් ප්‍රමුඛ සංඝයාට ආහාර සහ සිවුරු පූජා කරයි.",
+  "Padumuttara establishes visiting ascetics in the five precepts.": "පියුමතුරා බුදුන් පැමිණි තීර්ථකයන් පන්සිල්හි පිහිටුවති.",
+  "The arahants in Sumedha’s assemblies are described as peaceful in mind.": "සුමේධ බුදුන්ගේ ශ්‍රාවක සමාගම්වල රහතුන් සන්සුන් සිත් ඇති අය ලෙස දක්වයි.",
+  "Uttara offers his wealth to Sumedha together with the Saṅgha.": "උත්තර තෙම සුමේධ බුදුන් සමඟ සංඝයාට තම ධනය පූජා කරයි.",
+  "Sujāta teaches the Dhamma; the verse reports understanding among his listeners.": "සුජාත බුදුන් දහම් දෙසති. අසන්නන් ධර්මය අවබෝධ කළ බව ගාථාවේ දැක්වේ.",
+  "Local supporters bring requisites and lodgings to the community of monks.": "දනව්වැසියෝ භික්ෂු සංඝයාට ප්‍රත්‍යය හා සේනාසන සපයති.",
+  "The disappearance of Sujāta and his qualities illustrates the instability of conditioned things.": "සුජාත බුදුන් හා උන් වහන්සේගේ ගුණ අතුරුදහන් වීමෙන් සංස්කාරයන්ගේ අනිත්‍ය බව පෙන්වයි.",
   "Anomadassī teaches the path to gods and humans; the Sinhala specifies the Noble Eightfold Path.": "ශ්‍රී ලංකා පරිවර්තනයෙහි මෙය ආර්ය අෂ්ටාංගික මාර්ගය ලෙස පැහැදිලි කරයි.",
   "In Anomadassī’s narrative, listeners reach the Deathless on hearing his teaching; seeing him is said to bring joy.": "මෙය අනෝමදස්සී බුදුන්ගේ දේශනාව ඇසූ පිරිස පිළිබඳ වංස කථනයකි. ඇසීම පමණක් සැමට ප්‍රමාණවත් බවක් නොකියයි.",
   "The narrator provides food and drink to Anomadassī together with his Saṅgha.": "අනෝමදස්සී බුදුන් සමඟ සංඝයාට ආහාරපාන පූජා කළ අවස්ථාවයි.",
@@ -63,6 +71,14 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  "Padumuttara guides many across; BJT Sinhala names what they cross as saṃsāra.": "පියුමතුරා බුදුන් බොහෝ දෙනා එතෙර කරවති. සිංහල බුද්ධ ජයන්ති පාඨය එය සසරින් එතෙර කිරීමක් ලෙස දක්වයි.",
+  "Jaṭila gives robes with food to the Saṅgha headed by Padumuttara.": "ජටිල තෙම පියුමතුරා බුදුන් ප්‍රමුඛ සංඝයාට ආහාර සහ සිවුරු පූජා කරයි.",
+  "Padumuttara establishes visiting ascetics in the five precepts.": "පියුමතුරා බුදුන් පැමිණි තීර්ථකයන් පන්සිල්හි පිහිටුවති.",
+  "The arahants in Sumedha’s assemblies are described as peaceful in mind.": "සුමේධ බුදුන්ගේ ශ්‍රාවක සමාගම්වල රහතුන් සන්සුන් සිත් ඇති අය ලෙස දක්වයි.",
+  "Uttara offers his wealth to Sumedha together with the Saṅgha.": "උත්තර තෙම සුමේධ බුදුන් සමඟ සංඝයාට තම ධනය පූජා කරයි.",
+  "Sujāta teaches the Dhamma; the verse reports understanding among his listeners.": "සුජාත බුදුන් දහම් දෙසති. අසන්නන් ධර්මය අවබෝධ කළ බව ගාථාවේ දැක්වේ.",
+  "Local supporters bring requisites and lodgings to the community of monks.": "දනව්වැසියෝ භික්ෂු සංඝයාට ප්‍රත්‍යය හා සේනාසන සපයති.",
+  "The disappearance of Sujāta and his qualities illustrates the instability of conditioned things.": "සුජාත බුදුන් හා උන් වහන්සේගේ ගුණ අතුරුදහන් වීමෙන් සංස්කාරයන්ගේ අනිත්‍ය බව පෙන්වයි.",
   "Anomadassī teaches the path to gods and humans; the Sinhala specifies the Noble Eightfold Path.": "ශ්‍රී ලංකා පරිවර්තනයෙහි මෙය ආර්ය අෂ්ටාංගික මාර්ගය ලෙස පැහැදිලි කරයි.",
   "In Anomadassī’s narrative, listeners reach the Deathless on hearing his teaching; seeing him is said to bring joy.": "මෙය අනෝමදස්සී බුදුන්ගේ දේශනාව ඇසූ පිරිස පිළිබඳ වංස කථනයකි. ඇසීම පමණක් සැමට ප්‍රමාණවත් බවක් නොකියයි.",
   "The narrator provides food and drink to Anomadassī together with his Saṅgha.": "අනෝමදස්සී බුදුන් සමඟ සංඝයාට ආහාරපාන පූජා කළ අවස්ථාවයි.",

@@ -15,3 +15,5 @@
 - Sunikkhittavagga leaves 362 bytes of browser gzip headroom and 3,400 bytes of MCP gzip headroom under the existing budgets. Profile startup editorial scope and further lossless packing before the next canonical book. Do not raise limits solely to accommodate it.
 
 - Before the next Buddhavaṃsa group, reserve explicit mutually exclusive chapter-to-pack routing for the shared publisher file; keep opening references stable. Opening-candidate web headroom is 1,051 gzip bytes. Recheck alignment, licensing and bundle budgets independently for each later group.
+
+- Before Buddhavaṃsa 13–15, measure gzip budgets against the 10–12 build: web core 65,197 of 65,536 bytes, MCP core 96,726 of 98,304. If the next pack overflows, move repeated or non-startup metadata out of the core with a lossless round-trip test. Do not raise budgets or remove citations.

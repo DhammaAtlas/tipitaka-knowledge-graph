@@ -18,3 +18,5 @@
 - Buddhavaṃsa 4–6 candidate: 128 exact bilingual receipts, 55 verified mentions and 8 distinct scoped semantic links. The verification report records 120 quarantined candidates and 14,790 verified links across all collections. The queue records promotion and live status separately.
 
 - Buddhavaṃsa 7–9 candidate: 127 exact 1:1 bilingual receipts, 38 verified mentions and eight scoped links. Seven apparent bilingual hits are held as name/title overlaps. This is a candidate record; the queue separately tracks CI and verified live delivery.
+
+- Buddhavaṃsa 10–12 candidate: 134 exact bilingual pairs, 30 verified mentions and eight scoped semantic links. Seven bilingual proper-name/title matches were held back. Main and public release status are tracked in the queue, not inferred from this entry.

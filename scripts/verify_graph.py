@@ -15,6 +15,8 @@ EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_p
 # Bilingual spellings in these exact new receipts name people, a monastery,
 # or a royal title; they do not attest the canonical concept.
 BV_NAME_OVERLAP={
+    ('bv10.10#s20','citta'),('bv10.11#s21','citta'),('bv10.12#s23','citta'),('bv10.12#s42','citta'),
+    ('bv10.11#s39','wheel'),('bv10.12#s11','wheel'),('bv10.12#s48','sila'),
     ('bv7.7#s22','citta'),('bv7.8#s21','citta'),('bv7.9#s23','citta'),
     ('bv7.7#s41','dhamma'),('bv7.8#s41','dhamma'),
     ('bv7.9#s02','wheel'),('bv7.9#s12','vera'),
@@ -390,6 +392,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv_fourth=index['buddhavamsa_ten_to_twelve']
+    by_book['bv-10-12'].update(scope='BJT Buddhavaṃsa chapters 10–12: Padumuttara, Sumedha and Sujāta. All 134 numbered rows in source-array pages 60–71 have a 1:1 Sinhala translation. Headings and closing markers are excluded.',
+        suttas=len(bv_fourth['suttas']),segments=len(bv_fourth['segments']),book_groups=len(bv_fourth['chapters']),numbered_pali_entries=134,range_receipts=0)
     bv_third=index['buddhavamsa_seven_to_nine']
     by_book['bv-7-9'].update(scope='BJT Buddhavaṃsa chapters 7–9: Anomadassī, Paduma and Nārada. All 127 numbered rows in source-array pages 49–59 have a 1:1 Sinhala translation. Headings and closing markers are excluded.',
         suttas=len(bv_third['suttas']),segments=len(bv_third['segments']),book_groups=len(bv_third['chapters']),numbered_pali_entries=127,range_receipts=0)
