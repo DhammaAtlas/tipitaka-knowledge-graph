@@ -9,3 +9,5 @@ When there is room after the exact receipt gates, make one small, tested improve
 With Pāyāsivagga included, the unmodified core format exceeded the existing web gzip limit at 66,047 bytes. The lossless v3 wire format uses signed edge-index differences, an implicit verified status, and trimmed trailing optional nulls. Browser and MCP restore full records and can still read both older formats. Re-encoding the same candidate produces 64,152 web gzip bytes; the MCP core is 93,037 bytes. Shard schemas, coverage, source checks, order and budgets are unchanged.
 
 - Petavatthu’s opening increased the baseline viewer payload beyond the existing gzip cap. Sinhala and Sinhala-script Pāli labels now use a lossless printable wire alphabet in viewer core only. Runtime labels, search strings, individual shards and MCP data retain their original Unicode; older core encodings still decode.
+
+- Ubbarīvagga keeps 297 numbered entries in 282 bilingual passages, including twelve shared Sinhala translations. The public MCP core now uses the same lossless Sinhala-label wire alphabet as the viewer, with no change to runtime names, aliases, relations or receipts.

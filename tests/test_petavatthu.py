@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from ingest_petavatthu import build_petavatthu_uraga
+from ingest_petavatthu import build_petavatthu_uraga, build_petavatthu_ubbari
 
 class PetavatthuTests(unittest.TestCase):
     def setUp(self):
@@ -26,3 +26,20 @@ class PetavatthuTests(unittest.TestCase):
             book['pages'][p][l]['entries'][i]['text']=value
             with self.assertRaises(ValueError):
                 build_petavatthu_uraga(json.dumps(book),None)
+
+    def test_ubbari_numbered_layout_and_ranges(self):
+        out=build_petavatthu_ubbari(self.raw,None)
+        self.assertEqual((len(out['suttas']),len(out['segments']),out['range_receipts']),(13,282,12))
+        numbers=[n for r in out['segments'] for n in range(r['native_verse_number'],r.get('native_verse_end',r['native_verse_number'])+1)]
+        self.assertEqual(numbers,list(range(95,392)))
+        self.assertEqual(sum(r['type']=='paragraph' for r in out['segments']),3)
+        row=next(x for x in out['segments'] if x['native_verse_number']==355)
+        self.assertEqual((row['native_verse_end'],row['bjt_anchor'],row['bjt_anchor_end']),(358,'kn-pv/34-0','kn-pv/34-3'))
+        self.assertEqual(len(row['source_entries']['sinhala']),1)
+
+    def test_ubbari_rejects_range_drift(self):
+        for p,l,i,value in ((12,'sinh',5,'added translation'),(17,'pali',2,'999 wrong'),(25,'pali',8,'wrong marker')):
+            book=json.loads(self.raw)
+            book['pages'][p][l]['entries'][i]['text']=value
+            with self.assertRaises(ValueError):
+                build_petavatthu_ubbari(json.dumps(book),None)

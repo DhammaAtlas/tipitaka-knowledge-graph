@@ -345,7 +345,17 @@ export const backfillConditionsSi=Object.freeze({
   "The example concerns wise people acting compassionately; it does not say that every mourner can stop grieving immediately.": "මෙය කරුණාවෙන් උපකාර කරන නුවණැත්තන් පිළිබඳ උදාහරණයකි. හැම ශෝකයට පත් අයකුට ම එසැණින් ශෝකය නැවැත්විය හැකි බවක් නොකියයි.",
   "This is the verse’s explanation of one character’s happiness.": "මෙය එක් චරිතයක සතුට ගැන ගාථාවෙන් දෙන පැහැදිලි කිරීමකි.",
   "The verse concerns deeds with painful results; it does not say that every kind of suffering proves prior wrongdoing.": "ගාථාවෙන් දැක්වෙන්නේ දුක්ඵල දෙන ක්‍රියා ගැන ය. සෑම දුකක් ම පෙර වරදක් කළ බවට සාක්ෂියක් යැයි නොකියයි.",
-  "The listeners also understand the reflection on short-lived wealth and life in the preceding stanza.": "පෙර ගාථාවේ දැක්වෙන ධනය හා ජීවිතය කෙටිකල් පවතින බව ද ශ්‍රාවකයෝ තේරුම් ගනිති."
+  "The listeners also understand the reflection on short-lived wealth and life in the preceding stanza.": "පෙර ගාථාවේ දැක්වෙන ධනය හා ජීවිතය කෙටිකල් පවතින බව ද ශ්‍රාවකයෝ තේරුම් ගනිති.",
+  "The claim is the speaker’s account of her own rebirth, not a diagnosis of anyone else’s misfortune.": "මෙය කථිකාව තම උපත ගැන දෙන විස්තරයකි; වෙනත් කෙනකුගේ අවාසනාවට හේතුව නිශ්චය කිරීමක් නොවේ.",
+  "The act in this episode is a reverential gesture to the Tathāgata; the result described is a heavenly rebirth.": "මෙහි කථාංගයේ ක්‍රියාව තථාගතයන් වහන්සේට ගෞරවයෙන් වැඳීමයි; දැක්වෙන ඵලය දෙව්ලොව උපතකි.",
+  "Compassionate guidance is illustrated by Ghaṭa’s aid to his elder brother; it is not a promise that grief always ends quickly.": "කරුණාවෙන් මඟ පෙන්වීම ඝට තම දෙටු සොහොයුරාට කළ උපකාරයෙන් දැක්වේ; ශෝකය සැමවිටම ඉක්මනින් නිමවන බවක් නොකියයි.",
+  "This refers to the painful outcome named by the narrator, not to all suffering.": "මෙය කථිකයා සඳහන් කරන දුක්ඵලයට අදාළ ය; සියලු දුක් පිළිබඳ ප්‍රකාශයක් නොවේ.",
+  "The Saṅgha receives the offering; the departed figure is the intended beneficiary of the dedication.": "දානය පිළිගන්නේ සංඝයා ය; එහි පින පවරන්නේ මියගිය තැනැත්තා උදෙසා ය.",
+  "The verse also describes gladness on seeing those who ask and joy after giving, not a result inferred from the gift alone.": "යදින අය දැක පැහැදීමත් දන් දුන් පසු සතුටත් මෙහි දැක්වේ; දානය පමණක් හේතුව ලෙස නොගත යුතුය.",
+  "The virtue here belongs to the recipients, and the quality of the recipients qualifies the stated fruit.": "මෙහි ශීලය දානය පිළිගන්නා අයට අදාළ ය; දැක්වෙන ඵලය පිළිගන්නා අයගේ ගුණ අනුව විශේෂ වේ.",
+  "It explicitly qualifies the giving by discernment of the recipients; this is not a claim about liberation.": "දානය පිළිගන්නා අය නුවණින් විමසා දීම මෙහි විශේෂයෙන් සඳහන් වේ; මෙය නිවන් පිළිබඳ ප්‍රකාශයක් නොවේ.",
+  "The graph records the recipient as a monk; the Sinhala translation supplies a narrower identification.": "මෙහි දානය පිළිගන්නා තැනැත්තා භික්ෂුවක ලෙස දක්වයි; සිංහල පරිවර්තනයෙහි ඊට වඩා විශේෂ හැඳින්වීමක් ඇත.",
+  "The verse describes a renunciant’s Brahmā-world rebirth and also mentions detachment from her former self-conception; it does not describe final liberation.": "ගාථාවෙන් පැවිදි තැනැත්තියක බඹලොව උපතත් පෙර ස්ත්‍රීභාවය කෙරෙහි සිත දුරු කිරීමත් සඳහන් වේ; මෙය අවසන් විමුක්තිය පිළිබඳ විස්තරයක් නොවේ.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

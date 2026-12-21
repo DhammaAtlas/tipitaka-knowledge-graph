@@ -366,6 +366,11 @@ if __name__=='__main__':
         suttas=len(pv['suttas']),segments=len(pv['segments']),book_groups=1,numbered_gatha_rows=pv['gatha_rows'],
         fully_printed_numbered_verses=94,prose_rows=pv['prose_rows'],range_receipts=pv['range_receipts'],
         editorial_labels_excluded=pv['editorial_labels_excluded'])
+    pv2=index['petavatthu_ubbari']
+    by_book['pv-2'].update(scope='Ubbarīvagga, BJT numbered entries 95–391, thirteen poems. Twelve shared Sinhala passages retained across their exact consecutive Pāli rows. Speaker cues and chapter tally excluded.',
+        suttas=len(pv2['suttas']),segments=len(pv2['segments']),book_groups=1,numbered_pali_entries=297,
+        numbered_gatha_rows=pv2['gatha_rows'],prose_rows=pv2['prose_rows'],range_receipts=pv2['range_receipts'],
+        editorial_labels_excluded=pv2['editorial_labels_excluded'],recitation_markers_excluded=pv2['recitation_markers_excluded'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

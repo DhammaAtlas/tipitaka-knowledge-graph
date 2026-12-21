@@ -1,7 +1,7 @@
 """Petavatthu Uragavagga: bind exact native chapter, poem and bilingual verse rows."""
 import json
 import re
-from source_ranges import native_anchor
+from source_ranges import native_anchor, build_multirow_receipt
 
 FILE = 'kn-pv'
 TITLES = ('The Field Simile','The Pig-faced Ghost','The Foul-mouthed Ghost',
@@ -71,3 +71,87 @@ def build_petavatthu_uraga(raw, _crosswalk):
         raise ValueError('Unexpected Uragavagga receipt extent')
     return dict(chapters=[chapter],suttas=poems,segments=segments,gatha_rows=94,prose_rows=0,
                 range_receipts=0,editorial_labels_excluded=len(notes))
+
+
+def build_petavatthu_ubbari(raw, _crosswalk):
+    """Reconstruct the second vagga with explicitly checked shared translations."""
+    book=json.loads(raw)
+    pages=book['pages']
+    if book.get('filename')!=FILE or len(pages)!=80:
+        raise ValueError('Unexpected Petavatthu source')
+    def pair(p,i):
+        return tuple(pages[p][l]['entries'][i] for l in ('pali','sinh'))
+    for p,n in ((10,2),(37,3)):
+        if not all(r['type']=='heading' and r.get('level')==2 and r['text'].startswith(f'{n}. ') for r in pair(p,0)):
+            raise ValueError('Unexpected Ubbarīvagga boundary')
+    for i,types in enumerate((('centered','centered'),('unindented','unindented'),('gatha','paragraph')),11):
+        if not all(r['type']==t and r['text'].strip() for r,t in zip(pair(36,i),types)):
+            raise ValueError('Unexpected Ubbarīvagga chapter tally')
+    a,b=pair(10,0)
+    ch=dict(id='pv-2-vagga-02',number=2,pali=a['text'],sinhala=b['text'],english='Ubbarīvagga · Chapter on Ubbarī')
+    titles=('Saṃsāramocaka','Sāriputta’s Mother','Mattā','Nandā','Maṭṭakuṇḍalī','Kaṇha',
+            'Dhanapāla','The Lesser Treasurer','Aṅkura','Uttara’s Mother','Sutta','Kaṇṇamuṇḍa','Ubbarī')
+    ranges={117:119,174:175,176:177,231:232,234:235,300:301,317:318,324:325,340:341,355:358,359:360,375:376}
+    rows=[]
+    for p in range(10,37):
+        pl,si=(pages[p][l]['entries'] for l in ('pali','sinh'))
+        if len(pl)!=len(si) or p==36 and len(pl)!=14:
+            raise ValueError('Unexpected Ubbarīvagga page')
+        rows.extend(((p,i),x,y) for i,(x,y) in enumerate(zip(pl,si)) if (10,0)<(p,i)<(36,11))
+    n=95; k=0; i=0; notes=0; rangecount=0; numbered_prose=0; recitations=0
+    current=[]; poems=[]; segments=[]
+    while i<len(rows):
+        pos,pl,si=rows[i]; i+=1
+        p,s=pl['text'],si['text']
+        done=len(poems)
+        if pos==(25,8):
+            if done!=8 or current or (p,s)!=('භාණවාරං පඨමං.','පළමුවන බණවර නිමි.') or not all(x['type']=='centered' and x.get('level')==1 for x in (pl,si)):
+                raise ValueError('Unexpected Ubbarīvagga recitation cue')
+            recitations+=1; continue
+        if pl['type']=='centered':
+            if current or k!=done or k>=len(titles):
+                raise ValueError(f'Unexpected marker at {pos}')
+            k+=1
+            if not all(x['type']=='centered' and x.get('level')==1 and x['text']==f'2. {k}.' for x in (pl,si)):
+                raise ValueError(f'Wrong Ubbarīvagga poem at {pos}')
+            continue
+        sid=f'pv2.{k}'
+        if k!=done+1: raise ValueError(f'No poem for Ubbarīvagga row {pos}')
+        if not p:
+            if pl['type'] not in ('paragraph','gatha') or si['type']!='paragraph' or not s.lstrip().startswith('('):
+                raise ValueError(f'Non-editorial blank Pāli at {pos}')
+            notes+=1; continue
+        if pl['type']=='heading':
+            if not current or not all(x['type']=='heading' and x.get('level')==1 and x['text'].strip() for x in (pl,si)):
+                raise ValueError(f'Unexpected title at {pos}')
+            poems.append(dict(id=sid,chapter_id=ch['id'],pali=p,sinhala=s,english=titles[k-1],
+                 heading_anchor=native_anchor(FILE,pos),first_segment_ref=current[0]['id'],bjt_anchor=current[0]['bjt_anchor'],
+                 anchor_origin='bjt_heading_fallback',segment_count=len(current)))
+            segments.extend(current);current=[];continue
+        kind='paragraph' if n in (158,168,178) else 'gatha'
+        if pl['type']!=kind or si['type']!='paragraph' or not p.startswith(str(n)+(' ' if n==168 else '. ')):
+            raise ValueError(f'Wrong Ubbarīvagga Pāli at {pos}, expected {n}')
+        hi=ranges.get(n,n)
+        expected=('-'.join(map(str,range(n,hi+1))) if n==355 else f'{n}-{hi}' if hi>n else str(n))+'.'
+        tail=s.removeprefix(expected)
+        if tail==s or not tail.strip() or (n not in (126,229,334) and not tail.startswith(' ')):
+            raise ValueError(f'Wrong Ubbarīvagga translation at {pos}')
+        data=dict(pali=p,sinhala=s,bjt_anchor=native_anchor(FILE,pos),anchor_origin='native_bjt_paired_row')
+        if hi!=n:
+            coords=[dict(page_idx=pos[0],entry_idx=pos[1])]
+            for j in range(n+1,hi+1):
+                other,x,y=rows[i];i+=1
+                if x['type']!='gatha' or not x['text'].startswith(f'{j}. ') or y['type']!='paragraph' or y['text']!='':
+                    raise ValueError(f'Wrong shared translation at {other}')
+                coords.append(dict(page_idx=other[0],entry_idx=other[1]))
+            data.update(build_multirow_receipt(book,dict(pali=coords,sinhala=coords[:1])),
+                        native_verse_end=hi,anchor_origin='native_bjt_aligned_range')
+            rangecount+=1
+        numbered_prose+=int(kind=='paragraph')
+        current.append(dict(id=f'{sid}#s{len(current)+1:02d}',chapter_id=ch['id'],sutta_id=sid,type=kind,
+            source_page=pos[0],source_entry=pos[1],printed_page=pages[pos[0]]['pageNum'],native_verse_number=n,**data))
+        n=hi+1
+    if current or (n,len(poems),len(segments),notes,rangecount,numbered_prose,recitations)!=(392,13,282,80,12,3,1):
+        raise ValueError(f'Unexpected Ubbarīvagga counts: {(n,len(poems),len(segments),notes,rangecount,numbered_prose,recitations)}')
+    return dict(chapters=[ch],suttas=poems,segments=segments,gatha_rows=279,prose_rows=3,range_receipts=12,
+                editorial_labels_excluded=80,recitation_markers_excluded=1)
