@@ -853,6 +853,58 @@
           "status": "pending",
           "source_files": [
             "kn-thig.json"
+          ],
+          "units": [
+            {
+              "id": "kn-thig-1-2",
+              "title": "Ekakanipāta and Dukanipāta",
+              "status": "done",
+              "source_files": [
+                "kn-thig.json"
+              ],
+              "source_heading": "kn-thig/0-3",
+              "source_end_exclusive": "kn-thig/7-0",
+              "completed_at": "2026-12-21T00:39:19.827360+00:00",
+              "source_sha256": "d2ab43060653e1430dabc3a32bead4ce0e62a06bc8b2efab91a7ef8aedd3773c",
+              "sutta_count": 28,
+              "receipt_count": 66,
+              "range_receipt_count": 0,
+              "verified_edge_count": 164,
+              "verified_mention_count": 61,
+              "semantic_receipt_count": 9,
+              "code_commit": "928a065136eb8cdc0db3933e5d931e03661d4907",
+              "asset_commit": "e0ff6b2f77c06b33a24c30583f528f57a7377969",
+              "ci_run_id": 50702116289,
+              "unit_tests_passed": 226,
+              "grounding": {
+                "local_passed": 111,
+                "live_passed": 111,
+                "total": 111,
+                "receipt_occurrences_checked": 345
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_56639d6cc5ac819184a1b0f4486de8ef",
+              "site_deployment": "appgdep_6b28752cb07081919bb4b0a2a45b5df9"
+            },
+            {
+              "id": "kn-thig-3-4",
+              "title": "Tikanipāta and Catukkanipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thig.json"
+              ],
+              "source_heading": "kn-thig/7-0",
+              "source_end_exclusive": "kn-thig/11-0"
+            },
+            {
+              "id": "kn-thig-5-end",
+              "title": "Pañcakanipāta through Mahānipāta",
+              "status": "pending",
+              "source_files": [
+                "kn-thig.json"
+              ],
+              "source_heading": "kn-thig/11-0",
+              "continuation_note": "Split by actual BJT nipāta boundaries before release; retain reviewed source order and preserve native paired ranges."
+            }
           ]
         },
         {
