@@ -17,11 +17,15 @@ const load=()=>{
  }});
  return {seen,loader};
 };
-test('default overview opens all six books with one core read; cells are real headings',async()=>{
+test('default overview opens every indexed canonical book with one core read; cells are real headings',async()=>{
  const {seen,loader}=load(),g=await loader.loadCore(),v=galaxyOverview(g);
  assert.deepEqual(seen,['data/core_graph.json']);
  const roots=[...v.nodes.values()].filter(n=>n.type==='Collection');
- assert.deepEqual(roots.slice(0,6).map(n=>n.id),['dhp','ud','iti','snp','khp','thag'].map(x=>'galaxy:'+x));
+ const renderedIds=roots.map(n=>n.id);
+ const indexedIds=[...new Set(Object.entries(g.books).map(([id,pack])=>pack.canonical_book??id))];
+ assert.deepEqual([...renderedIds].sort(),indexedIds.map(id=>'galaxy:'+id).sort());
+ const established=['dhp','ud','iti','snp','khp','thag','thig'].map(id=>'galaxy:'+id);
+ assert.deepEqual(renderedIds.filter(id=>established.includes(id)),established);
  assert.equal(new Set(roots.map(n=>n.galaxyColor)).size,roots.length);
  assert.ok([...v.nodes.values()].filter(n=>['Vagga','Sutta'].includes(n.type)).length>500);
  assert.ok(Math.abs(v.positions.get('nibbana').x)<110);
