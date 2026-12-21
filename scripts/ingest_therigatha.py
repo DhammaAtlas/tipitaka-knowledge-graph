@@ -1,4 +1,4 @@
-"""Read the first two complete native BJT Therīgāthā nipātas."""
+"""Read complete Therīgāthā nipāta groups from the native BJT edition."""
 import json
 from source_ranges import native_anchor
 
@@ -8,12 +8,22 @@ PLAN=[
     ((0,3),(4,0),1,1,18,'Ekakanipāta · One-Verse Chapter'),
     ((4,0),(7,0),19,2,10,'Dukanipāta · Two-Verse Chapter'),
 ]
+THREE_FOUR=[
+    ((7,0),(10,0),39,3,8,'Tikanipāta · Three-Verse Chapter'),
+    ((10,0),(11,0),63,4,1,'Catukkanipāta · Four-Verse Chapter'),
+]
 def build_therigatha_opening(raw,_crosswalk):
+    return _build(raw,PLAN,1,'thig','thig101.')
+
+def build_therigatha_three_four(raw,_crosswalk):
+    return _build(raw,THREE_FOUR,3,'thig-3-4','thig102.')
+
+def _build(raw,plan,first_nipata,shard,prefix):
     book=json.loads(raw); pages=book['pages']
     if book['filename']!=FILE or len(pages)!=55:
         raise ValueError('Unexpected Therīgāthā source')
     chapters,suttas,segments=[],[],[]
-    for n,(start,end,first,size,count,title) in enumerate(PLAN,1):
+    for n,(start,end,first,size,count,title) in enumerate(plan,first_nipata):
         pairs=[]
         for page in range(start[0],end[0]):
             a,b=(pages[page][lane]['entries'] for lane in ('pali','sinh'))
@@ -27,7 +37,7 @@ def build_therigatha_opening(raw,_crosswalk):
         _,p,s=pairs[0]
         if any(x['type']!='heading' or x['level']!=2 or not x['text'].startswith(f'{n}. ') for x in (p,s)):
             raise ValueError('Unexpected Therīgāthā chapter heading')
-        chapter=dict(id=f'thig-vagga-{group:02d}',number=group,pali=p['text'],sinhala=s['text'],english=title)
+        chapter=dict(id=f'{shard}-vagga-{group:02d}',number=group,pali=p['text'],sinhala=s['text'],english=title)
         chapters.append(chapter)
         if len(pairs)!=2+count*(size+3) or any(x['type']!='centered' or x['level']!=2 for x in pairs[-1][1:]):
             raise ValueError('Unexpected Therīgāthā chapter extent')
@@ -38,7 +48,7 @@ def build_therigatha_opening(raw,_crosswalk):
             vals=pairs[i+1:i+size+2]; head=pairs[i+size+2]
             if any(x['type']!='heading' or x['level']!=1 or not x['text'].strip() for x in head[1:]):
                 raise ValueError('Unexpected Therīgāthā attribution heading')
-            sid=f'thig101.{len(suttas)+1}'
+            sid=f'{prefix}{len(suttas)+1}'
             suttas.append(dict(id=sid,chapter_id=chapter['id'],english=f'Therīgāthā {n}.{k} (BJT)',
               pali=head[1]['text'],sinhala=head[2]['text'],heading_anchor=native_anchor(FILE,head[0]),
               first_segment_ref=sid+'#s01',bjt_anchor=native_anchor(FILE,vals[0][0]),
@@ -51,4 +61,4 @@ def build_therigatha_opening(raw,_crosswalk):
                   source_page=pos[0],source_entry=pos[1],printed_page=pages[pos[0]]['pageNum'],bjt_anchor=native_anchor(FILE,pos),
                   anchor_origin='native_bjt_paired_row' if j<size else 'native_bjt_paired_attribution',pali=p['text'],sinhala=s['text'],
                   **({'native_verse_number':v} if j<size else {})))
-    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=38,prose_rows=28,range_receipts=0,documented_crosswalk_starts=0)
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=sum(size*count for _,_,_,size,count,_ in plan),prose_rows=len(suttas),range_receipts=0,documented_crosswalk_starts=0)

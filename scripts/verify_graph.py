@@ -301,6 +301,11 @@ if __name__=='__main__':
         suttas=len(thig['suttas']),segments=len(thig['segments']),book_groups=len(thig['chapters']),
         numbered_gatha_rows=thig['gatha_rows'],prose_rows=thig['prose_rows'],range_receipts=thig['range_receipts'],
         documented_crosswalk_starts=thig['documented_crosswalk_starts'])
+    thig_part=index['therigatha_three_four']
+    by_book['thig-3-4'].update(scope='Therīgāthā nipātas 3–4 (BJT verses 39–66); native BJT pins and shard-local IDs.',
+        suttas=len(thig_part['suttas']),segments=len(thig_part['segments']),book_groups=len(thig_part['chapters']),
+        numbered_gatha_rows=thig_part['gatha_rows'],prose_rows=thig_part['prose_rows'],range_receipts=thig_part['range_receipts'],
+        documented_crosswalk_starts=thig_part['documented_crosswalk_starts'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

@@ -18,3 +18,17 @@ test('Therīgāthā has its own multilingual canonical galaxy and bounded route'
  assert.deepEqual(canonicalGroups(books).find(b=>b.id==='thig').names,{en:'Therīgāthā',sinhala:'ථේරීගාථා',pali:'ථෙරීගාථා'});
  assert.equal(inferPack('thig101.28#s03',books),'thig');
 });
+test('all 37 Therīgāthā chapters 3–4 receipts match the Python index',{skip:!raw},async()=>{
+ const {buildThigThreeFourMap}=await import('./thig-source.mjs');
+ const b=JSON.parse(raw),m=buildThigThreeFourMap(b);
+ const section=JSON.parse(await readFile(new URL('../../data/processed/verses.json',import.meta.url))).therigatha_three_four;
+ assert.equal(m.size,37);
+ for(const {id,bjt_anchor,pali,sinhala} of section.segments)assert.deepEqual(m.get(id),{sutta_ref:id,bjt_anchor,pali,sinhala});
+ assert.equal(m.get('thig102.9#s05').bjt_anchor,'kn-thig/10-6');
+ b.pages[11].sinh.entries[0].text='6. unexpected';
+ assert.throws(()=>buildThigThreeFourMap(b),/Unexpected Therīgāthā end boundary/);
+ const books={thig:{label:'Therīgāthā',canonical_book:'thig',ref_prefix:'thig101.'},
+ 'thig-3-4':{label:'Therīgāthā · Tikanipāta and Catukkanipāta',canonical_book:'thig',ref_prefix:'thig102.'}};
+ assert.equal(canonicalGroups(books).length,1);
+ assert.equal(inferPack('thig102.9#s05',books),'thig-3-4');
+});

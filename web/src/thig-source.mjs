@@ -1,8 +1,12 @@
-export function buildThigOpeningMap(book){
+const OPENING=[[1,0,3,4,1,1,18],[2,4,0,7,19,2,10]];
+const THREE_FOUR=[[3,7,0,10,39,3,8],[4,10,0,11,63,4,1]];
+export const buildThigOpeningMap=book=>buildThigMap(book,OPENING,'thig101.');
+export const buildThigThreeFourMap=book=>buildThigMap(book,THREE_FOUR,'thig102.');
+function buildThigMap(book,plan,prefix){
  if(book?.filename!=='kn-thig'||book.pages?.length!==55)throw Error('Unexpected Therīgāthā source.');
  const refs=new Map();
  let serial=0;
- for(const [n,start,skip,end,first,size,count] of [[1,0,3,4,1,1,18],[2,4,0,7,19,2,10]]){
+ for(const [n,start,skip,end,first,size,count] of plan){
   const rows=book.pages.slice(start,end).flatMap((page,i)=>{
    const a=page.pali.entries,b=page.sinh.entries;
    if(a.length!==b.length)throw Error('Unaligned Therīgāthā source lanes.');
@@ -22,11 +26,11 @@ export function buildThigOpeningMap(book){
     const [page,entry,p,s]=rows[i+j+1],v=first+(k-1)*size+j;
     if(s.type!=='paragraph'||(j<size?(p.type!=='gatha'||[p,s].some(x=>!x.text.startsWith(v+'. '))):
       (p.type!=='paragraph'||!p.text.startsWith('ඉත්ථං සුදං')||!s.text.trim())))throw Error('Unexpected Therīgāthā paired passage.');
-    const sutta_ref='thig101.'+serial+'#s'+String(j+1).padStart(2,'0');
+    const sutta_ref=prefix+serial+'#s'+String(j+1).padStart(2,'0');
     refs.set(sutta_ref,{sutta_ref,bjt_anchor:'kn-thig/'+page+'-'+entry,pali:p.text,sinhala:s.text});
    }
   }
  }
- if(refs.size!==66)throw Error('Incomplete Therīgāthā opening coverage.');
+ if(refs.size!==plan.reduce((sum,[,,,,,size,count])=>sum+(size+1)*count,0))throw Error('Incomplete Therīgāthā opening coverage.');
  return refs;
 }
