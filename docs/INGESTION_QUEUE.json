@@ -1637,14 +1637,43 @@
             {
               "id": "kn-pv-3",
               "title": "Cūḷavagga",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-pv.json"
               ],
               "source_page_idx_range": [
                 37,
                 48
-              ]
+              ],
+              "completed_at": "2026-12-21T16:32:56.532834+00:00",
+              "source_sha256": "c346585b40bc6f638fa63b070398932c6bbfe7ebdcd1912eca2ef2d52dd87454",
+              "collection": "pv-3",
+              "canonical_book": "pv",
+              "sutta_count": 10,
+              "receipt_count": 130,
+              "range_receipt_count": 4,
+              "verified_edge_count": 208,
+              "verified_mention_count": 59,
+              "semantic_receipt_count": 9,
+              "distinct_semantic_receipts": 9,
+              "canonical_targets": 64,
+              "total_verified_edges": 13470,
+              "total_exact_receipts": 6916,
+              "canonical_cross_text_hubs": 87,
+              "code_commit": "f758beb35b9c65922931e7034abcb7a7e9649589",
+              "asset_commit": "00c42c777144c1d117a18935d0609cc48ab3c10b",
+              "asset_tree": "c96c54bc45fc44eaf59c6f898f60c322f9b5708f",
+              "ci_run_id": 50846664338,
+              "feature_ci_run_id": 50842353487,
+              "unit_tests_passed": 304,
+              "grounding": {
+                "local_passed": 171,
+                "live_passed": 171,
+                "total": 171,
+                "receipt_occurrences_checked": 472
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_94a9711588d08191bcafd56343f44236",
+              "site_deployment": "appgdep_6b2954ac6a388191bfb51e8261e36303"
             },
             {
               "id": "kn-pv-4",
@@ -2019,15 +2048,15 @@
     }
   ],
   "latest_release": {
-    "collection": "pv-2",
-    "unit": "kn-pv-2",
-    "verified_edges": 13262,
-    "cross_text_hubs": 86,
-    "hubs_in_all_released_canonical_books": 14,
+    "collection": "pv-3",
+    "unit": "kn-pv-3",
+    "verified_edges": 13470,
+    "cross_text_hubs": 87,
+    "hubs_in_all_released_canonical_books": 16,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 6786,
+    "exact_receipts": 6916,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T15:34:48.455145+00:00"
+    "completed_at": "2026-12-21T16:32:56.532834+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
