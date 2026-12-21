@@ -928,10 +928,40 @@
             {
               "id": "kn-thig-5",
               "title": "Pañcakanipāta (Five-Verse Chapter)",
-              "status": "pending",
-              "source_files": ["kn-thig.json"],
+              "status": "done",
+              "source_files": [
+                "kn-thig.json"
+              ],
               "source_heading": "kn-thig/11-0",
-              "source_end_exclusive": "kn-thig/17-0"
+              "source_end_exclusive": "kn-thig/17-0",
+              "completed_at": "2026-12-21T02:08:28.401509+00:00",
+              "source_sha256": "d2ab43060653e1430dabc3a32bead4ce0e62a06bc8b2efab91a7ef8aedd3773c",
+              "collection": "thig-5",
+              "canonical_book": "thig",
+              "sutta_count": 12,
+              "receipt_count": 72,
+              "range_receipt_count": 0,
+              "verified_edge_count": 133,
+              "verified_mention_count": 39,
+              "semantic_receipt_count": 10,
+              "canonical_targets": 64,
+              "total_verified_edges": 10106,
+              "total_exact_receipts": 4984,
+              "canonical_cross_text_hubs": 70,
+              "code_commit": "d468432a3c0d7128a2ea9f856e2190ee65068ac5",
+              "asset_commit": "f63a0f8b1c9293fd5f59509373e45bfaaee9e616",
+              "asset_tree": "3af51f3b11b6c355ce748d993c7de8577d4da2af",
+              "ci_run_id": 50711935997,
+              "feature_ci_run_id": 50711731628,
+              "unit_tests_passed": 232,
+              "grounding": {
+                "local_passed": 117,
+                "live_passed": 117,
+                "total": 117,
+                "receipt_occurrences_checked": 358
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_0e59349c79c08191ae5394b8bc877b8e",
+              "site_deployment": "appgdep_6b288a10e1ec8191858cbff1530bc7a5"
             },
             {
               "id": "kn-thig-6-end",
@@ -1320,15 +1350,15 @@
     }
   ],
   "latest_release": {
-    "collection": "thag-50",
-    "unit": "kn-thag-50",
-    "verified_edges": 9439,
-    "cross_text_hubs": 69,
-    "hubs_in_all_released_canonical_books": 20,
+    "collection": "thig-5",
+    "unit": "kn-thig-5",
+    "verified_edges": 10106,
+    "cross_text_hubs": 70,
+    "hubs_in_all_released_canonical_books": 17,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 4666,
+    "exact_receipts": 4984,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-20T23:07:19.157Z"
+    "completed_at": "2026-12-21T02:08:28.401509+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
