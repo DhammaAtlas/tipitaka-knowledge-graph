@@ -9,3 +9,5 @@
 **Capacity warning:** After Mañjeṭṭhakavagga, the web core has 244 gzip bytes of headroom. Scoped locator tuples and compact MCP comparison rows preserve exact receipts; next, profile lossless manifest or topic partitioning without raising the budget.
 
 - Viewer core: the Mahārathavagga candidate has only 336 gzip bytes of remaining headroom. Plan a measured lazy split for growing editorial metadata; preserve exact locators, qualitative scope and attestation counts when evaluating it.
+
+- Pāyāsivagga raises browser gzip headroom to 1,384 bytes via reversible core transport. This is not evidence that future long books fit; measure on expansion and partition editorial startup data if needed.

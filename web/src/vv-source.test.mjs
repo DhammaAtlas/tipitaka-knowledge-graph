@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildVvOpeningMap,buildVvCittalataMap,buildVvParicchattakaMap,buildVvManjettakaMap,buildVvMaharathaMap} from './vv-source.mjs';
+import {buildVvOpeningMap,buildVvCittalataMap,buildVvParicchattakaMap,buildVvManjettakaMap,buildVvMaharathaMap,buildVvPayasiMap} from './vv-source.mjs';
 const raw=await readFile(new URL('../../data/raw/kn-vv.json',import.meta.url),'utf8').catch(()=>null);
 test('Pīṭhavagga native numbering and asymmetric bilingual ranges',{skip:!raw},()=>{
  const data=JSON.parse(raw),map=buildVvOpeningMap(data);
@@ -65,7 +65,7 @@ test('Cittalatāvagga is a lazy child of the existing Vimānavatthu galaxy',{ski
  }});
  const core=await loader.loadCore(),groups=canonicalGroups(core.books);
  assert.equal(groups.length,8);
- assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3','vv-4','vv-5']);
+ assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3','vv-4','vv-5','vv-6']);
  const r=await loader.loadReceipt(ref,anchor);
  assert.deepEqual(seen,['/data/core_graph.json','/data/collections/vv-2.json']);
  const load=createInlineReceiptLoader({digest:b=>webcrypto.subtle.digest('SHA-256',b),fetchSource:async()=>new Response(raw)});
@@ -122,4 +122,19 @@ test('Mahārathavagga keeps both Pāli rows with one native Sinhala passage',{sk
  }
  book.pages[79].sinh.entries[7].text='unexpected translation';
  assert.throws(()=>buildVvMaharathaMap(book),/continuation/);
+});
+
+test('Pāyāsivagga checks 66 exact native paired verses and the next heading',{skip:!raw},()=>{
+ const source=JSON.parse(raw), rows=[...buildVvPayasiMap(source).values()];
+ assert.equal(rows.length,66);
+ assert.equal(rows[0].bjt_anchor,'kn-vv/81-2');
+ assert.equal(rows.at(-1).bjt_anchor,'kn-vv/88-6');
+ for(const [i,row] of rows.entries()){
+  const [p,e]=row.bjt_anchor.split('/')[1].split('-').map(Number);
+  assert.equal(row.pali,source.pages[p].pali.entries[e].text);
+  assert.equal(row.sinhala,source.pages[p].sinh.entries[e].text);
+  assert.match(row.pali,new RegExp('^'+(1049+i)+'[.]'));
+ }
+ source.pages[89].pali.entries[0].level=1;
+ assert.throws(()=>buildVvPayasiMap(source),/boundary/);
 });

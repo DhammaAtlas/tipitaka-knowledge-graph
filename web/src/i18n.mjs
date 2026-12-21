@@ -180,6 +180,7 @@ const relations={
  approaches:['ළඟා වෙයි','approaches'], releases_from:['නිදහස් කරයි','releases from'],
  teaches:['දේශනා කරයි','teaches'], enjoins:['අනුශාසනා කරයි','enjoins'], straightens:['සෘජු කරයි','straightens'],
  hinders:['බාධා කරයි','hinders'], counters:['මැඩලයි','counters'],
+ offered_to:['පිළිගන්වයි','is offered to'], performed_with:['ඇතිව කරයි','is performed with'],
  restrains:['සංවර කරයි','restrains'], realizes:['පසක් කරයි','realizes'], precedes:['පෙර සිදුවේ','precedes'], allows:['ඉඩ සලසයි','allows'],
 };
 const collections={
@@ -211,6 +212,7 @@ const paliRelations={
  defiles:'කිලෙසෙති', transcends:'අතික්කමති',
  quelled_by:'වූපසම්මති', approaches:'උපසඞ්කමති', releases_from:'විමොචෙති',
  teaches:'දෙසෙති', enjoins:'අනුසාසති', straightens:'උජුං කරොති', hinders:'නිවාරෙති',
+ offered_to:'උපනාමීයති', performed_with:'සහ කරීයති',
  counters:'පටිබාහති', restrains:'සංවරති', realizes:'සච්ඡිකරොති', precedes:'පුබ්බෙ හොති', allows:'අනුජානාති',
 };
 export function relationLabel(relation,lang){

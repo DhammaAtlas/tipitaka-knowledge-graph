@@ -3,3 +3,7 @@
 Read `main`, the current release mirror and the verifier output before comparing any counts. The ingestion queue records complete leaf releases; historical architecture snapshots are not the live baseline.
 
 When there is room after the exact receipt gates, make one small, tested improvement. Rotate among bilingual recall/precision with negative examples, explicit semantic scope and direction, meaningful cross-text readings, accessible exploration, and measured startup or rendering costs. Preserve existing identifiers, provenance, and no-redistribution constraints. Add the measured change and deferred risks to the run history.
+
+### Pāyāsivagga core transport
+
+With Pāyāsivagga included, the unmodified core format exceeded the existing web gzip limit at 66,047 bytes. The lossless v3 wire format uses signed edge-index differences, an implicit verified status, and trimmed trailing optional nulls. Browser and MCP restore full records and can still read both older formats. Re-encoding the same candidate produces 64,152 web gzip bytes; the MCP core is 93,037 bytes. Shard schemas, coverage, source checks, order and budgets are unchanged.

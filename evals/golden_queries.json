@@ -156,6 +156,9 @@
     {"id":"path-vv4-path-to-deathless","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"vv-4"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","vv4.12#s20"],"direction":"forward"}},
     {"id":"receipt-vv5-opening-verse","tool":"get_verse_receipt","args":{"ref":"vv5.1#s01","collection":"vv-5"},"expect":{"kind":"receipt","ref":"vv5.1#s01","anchor":"kn-vv/60-2"}},
     {"id":"receipt-vv5-native-range-1042-1043","tool":"get_verse_receipt","args":{"ref":"vv5.14#s27","collection":"vv-5"},"expect":{"kind":"receipt","ref":"vv5.14#s27","anchor":"kn-vv/79-6"}},
-    {"id":"path-vv5-dhamma-quells-lust","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"lust","directed":true,"collection":"vv-5"},"expect":{"kind":"path","first":["dhamma","quells","lust","vv5.3#s02"],"direction":"forward"}}
+    {"id":"path-vv5-dhamma-quells-lust","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"lust","directed":true,"collection":"vv-5"},"expect":{"kind":"path","first":["dhamma","quells","lust","vv5.3#s02"],"direction":"forward"}},
+    {"id":"receipt-vv6-opening-verse","tool":"get_verse_receipt","args":{"ref":"vv6.1#s01","collection":"vv-6"},"expect":{"kind":"receipt","ref":"vv6.1#s01","anchor":"kn-vv/81-2"}},
+    {"id":"receipt-vv6-last-verse","tool":"get_verse_receipt","args":{"ref":"vv6.10#s06","collection":"vv-6"},"expect":{"kind":"receipt","ref":"vv6.10#s06","anchor":"kn-vv/88-6"}},
+    {"id":"path-vv6-gift-to-arahant","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"arahant","directed":true,"collection":"vv-6"},"expect":{"kind":"path","first":["dana","offered_to","arahant","vv6.4#s04"],"direction":"forward"}}
   ]
 }

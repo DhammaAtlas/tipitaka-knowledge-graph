@@ -236,3 +236,13 @@ def _build_vimanavatthu_continuation(raw, chapter_number, name, english, titles,
             raise ValueError(f'Unexpected {name} recitation-marker count: {recitations}')
         result['recitation_markers_excluded']=recitations
     return result
+
+
+def build_vimanavatthu_payasi(raw, _crosswalk):
+    titles=('First Householder’s Mansion','Second Householder’s Mansion','Fruit-giver’s Mansion',
+            'First Lodging-giver’s Mansion','Second Lodging-giver’s Mansion','Alms-giver’s Mansion',
+            'Barley Guard’s Mansion','First Earrings Mansion','Second Earrings Mansion','Uttara’s Mansion')
+    return _build_vimanavatthu_continuation(raw, 6, 'Pāyāsivagga',
+           'Pāyāsivagga · Chapter on Pāyāsi', titles, 81, 88, 8, 1049, 1114, None,
+           (('centered','centered'),('unindented','unindented'),('gatha','paragraph')),
+           (66,0,0,0))

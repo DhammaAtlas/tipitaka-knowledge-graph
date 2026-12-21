@@ -13,7 +13,7 @@ const fixture={schema_version:2,build_id:'fixture',nodes:[node,entity],edges:[es
 test('browser and MCP core transport round trips records and preserves object bundles',()=>{
  assert.equal(decodeViewerCore(fixture),fixture);
  const {record_encoding,...rest}=decodeViewerCore(JSON.parse(JSON.stringify(encodeViewerCore(fixture))));
- assert.equal(record_encoding,'indexed-records-v2');
+ assert.equal(record_encoding,'delta-records-v3');
  assert.deepEqual(rest,fixture);
 });
 
@@ -35,4 +35,17 @@ test('transport rejects malformed dictionaries, invalid offsets, and dropped met
  assert.throws(()=>decodeViewerCore({...encoded,edges:[[999,...encoded.edges[0].slice(1)]]}),/edge index/);
  assert.throws(()=>encodeViewerCore({...fixture,record_metadata:{}}),/no matching endpoint or source/);
  assert.throws(()=>encodeViewerCore({...fixture,edges:[{...qualified,new_field:'must not silently drop'}]}),/Unexpected/);
+});
+
+test('indexed v2 remains readable and v3 reversibly packs signed offsets and implicit status',()=>{
+ const legacy={...fixture,record_encoding:'indexed-records-v2',relation_dictionary:['realizes'],
+  nodes:[['buddha','Person','බුද්ධ','බුදුන්','Buddha',null,null,null],['nibbana','Concept','නිබ්බාන','නිවන','Nibbāna','Gloss','canonical',['nibbana']]],
+  edges:[[0,1,0,0,'verified',10,null,null],[0,1,0,0,'verified',11,'Scope',['Condition','සටහන']]]};
+ assert.deepEqual(decodeViewerCore(legacy).edges,fixture.edges);
+ const input={...fixture,edges:[{...qualified,edge_index:560},essential]};
+ const encoded=encodeViewerCore(input);
+ assert.deepEqual(encoded.edges[1],[0,1,0,0,-550]);
+ assert.deepEqual(decodeViewerCore(encoded).edges,input.edges);
+ assert.throws(()=>decodeViewerCore({...encoded,edges:[[0,1,0,0,-1]]}),/Invalid encoded core edge/);
+ assert.throws(()=>encodeViewerCore({...fixture,edges:[{...essential,status:'needs_review'}]}),/Invalid verified core edge/);
 });

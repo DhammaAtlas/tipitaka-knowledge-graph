@@ -319,9 +319,26 @@ export const backfillConditionsSi=Object.freeze({
   "Opening the door is a metaphor for making the way accessible; the BJT Sinhala paragraph covers both Pāli verses and is not split.": "දොර විවෘත කිරීම මඟ පෙන්වීම දක්වන උපමාවකි. බුද්ධ ජයන්ති සිංහල ඡේදය පාලි ගාථා දෙකම ආවරණය කරන බැවින් එය බෙදා නැත.",
   "The speaker refers to the offering described in the preceding stanzas; the verse does not equate heavenly enjoyment with liberation.": "කථිකයා සඳහන් කරන්නේ කලින් ගාථාවල දැක්වූ දානයයි. දෙව්ලොව සැප නිවන් දැකීම හා එකක් ලෙස මෙහි නොදක්වයි.",
   "The recommendation concerns this food and drink offering to one free of attachment, identified in BJT Sinhala as the Buddha.": "මෙම නිර්දේශය මනාව පිළියෙළ කළ ආහාරපාන නොඇලුණු සිත් ඇති බුදුරජාණන් වහන්සේට පිළිගැන්වීම ගැනයි.",
+  "The verse specifies the donor’s confident mind and the recipients who follow the straight path.": "දායකයාගේ පහන් සිතත් ඍජු මඟට පැමිණි ප්‍රතිග්‍රාහකයනුත් ගාථාවේ විශේෂයෙන් දැක්වේ.",
+  "This is the destination described for a confident gift to the upright, not a general guarantee or liberation claim.": "මෙය ඍජු මඟට පැමිණි අයට පහන් සිතින් පිරිනැමූ දානය ගැනයි. එය පොදු සහතිකයක් හෝ විමුක්තිය ගැන ප්‍රකාශයක් නොවේ.",
+  "The verse is a recommendation following the fruit-giver’s account, not a prediction for every gift.": "ඵල දායකයාගේ විස්තරයෙන් පසුව එන උපදෙසකි. සෑම දානයකටම නියත ඵලයක් කියන අනාවැකියක් නොවේ.",
+  "The recipient is attached to the lodging gift; the same verse separately records food and drink.": "මෙහි ප්‍රතිග්‍රාහකයා සඳහන් වන්නේ සෙනසුන් දානයටයි. එම ගාථාවේම ආහාරපාන ද වෙනම සඳහන් වේ.",
+  "This is one concrete act of giving in the Bhikkhādāyaka narrative.": "මෙය භික්ඛාදායක කථාවේ සඳහන් එක් නිශ්චිත දානයකි.",
+  "This describes a particular monk in the speaker’s account, not every member of the Saṅgha.": "මෙය කථිකයා දුටු එක් භික්ෂුවක් ගැනයි. සියලු සංඝ සාමාජිකයන් ගැන පොදු ප්‍රකාශයක් නොවේ.",
+  "The speaker describes his own delight in the narrative, not the attainment of Nibbāna.": "මෙය කථාවේ කථිකයාගේම සතුට පිළිබඳ විස්තරයකි. නිවන් අවබෝධය ගැන නොවේ.",
+  "The verse describes the donor’s disposition during this offering, not a necessary condition for every gift.": "ගාථාව දැක්වන්නේ මෙම දානය පිදූ විට දායකයාගේ සිතයි. සෑම දානයකටම අනිවාර්ය ප්‍රත්‍යයක් මෙහි නොදක්වයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({
+  "A confident donor who gives fruit to those who have gone straight receives ample fruit of merit.": "පහන් සිතින් ඍජු මඟට පැමිණි අයට පලතුරු දෙන තැනැත්තා මහත් පුණ්‍යඵල ලබන බව ගාථාව පවසයි.",
+  "The fruit-giver describes this offering as ripening in a heavenly destination, where its fruit is enjoyed.": "මෙම ඵල දානය දෙව්ලොව උපතට සම්බන්ධ කර දක්වන කථිකයා එහිදී එහි ඵල විඳින බව පවසයි.",
+  "The speaker recommends fruit-giving to those who seek happiness, whether human or heavenly.": "මිනිස් හෝ දිව්‍ය සැප පතන අයට ඵල දානය කිරීමට කථිකයා නිර්දේශ කරයි.",
+  "The first lodging-giver recalls that he and his wife offered lodging to an arahant.": "තමන් සහ බිරිඳ රහත් නමකට සෙනසුනක් පූජා කළ බව පළමු සෙනසුන් දායකයා පවසයි.",
+  "The alms-giver remembers offering a meal to a thirsty and exhausted monk.": "පිපාසිතව වෙහෙසට පත්ව සිටි භික්ෂුවකට බතක් පිදූ බව දායකයා සිහිපත් කරයි.",
+  "The barley guard describes the monk he saw as free of defilement and possessing an unclouded mind.": "තමා දුටු භික්ෂුව කෙලෙස් කිලුටෙන් නොකැලඹුණු පහන් සිතැත්තකු බව යවපල්ලා විස්තර කරයි.",
+  "The barley guard attributes his rejoicing in Nandana to personally giving a lump of food.": "තම අතින් කොමුපිඬක් පිදීම නිසා නඳුන් උයනේ සතුටු වන බව යවපල්ලා පවසයි.",
+  "Uttara recounts carefully giving food and drink with a confident mind.": "උත්තර පවසන්නේ තමන් පහන් සිතින් ආහාරපාන සකසා පූජා කළ බවයි.",
+
   "The Ratana stanza credits those firmly devoted to Gotama's teaching with reaching the Deathless. The BJT Sinhala identifies the practitioners as arahants and the Deathless as Nibbāna.": "රතන ගාථාව අනුව ගෞතම ශාසනයේ දැඩිව යෙදුණු අය අමෘතයට පැමිණෙති. බුද්ධ ජයන්ති සිංහල පරිවර්තනය ඔවුන් රහතුන් ලෙසත් අමෘතය නිවන් ලෙසත් හඳුන්වයි.",
   "Those who clearly discern the noble truths do not take up an eighth becoming, even if very heedless.": "ආර්ය සත්‍යයන් ප්‍රකටව අවබෝධ කරන අය බෙහෙවින් පමා වුවත් අටවැනි භවයක් නොගනිති.",
   "The Ratana stanza calls the excellent Dhamma taught by the Buddha a teaching that leads to Nibbāna.": "බුදුරජුන් දෙසූ උතුම් ධර්මය නිවන් කරා ගෙන යන බව රතන ගාථාව පවසයි.",

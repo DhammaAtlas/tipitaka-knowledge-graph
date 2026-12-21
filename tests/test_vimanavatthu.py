@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata, build_vimanavatthu_paricchattaka, build_vimanavatthu_manjettaka, build_vimanavatthu_maharatha
+from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata, build_vimanavatthu_paricchattaka, build_vimanavatthu_manjettaka, build_vimanavatthu_maharatha, build_vimanavatthu_payasi
 from source_ranges import verify_source_ranges
 
 RAW=Path(__file__).resolve().parents[1]/'data/raw/kn-vv.json'
@@ -122,3 +122,22 @@ class VimanavatthuTests(unittest.TestCase):
         book['pages'][79]['sinh']['entries'][7]['text']='unexpected translation'
         with self.assertRaisesRegex(ValueError,'continuation'):
             build_vimanavatthu_maharatha(json.dumps(book),None)
+
+
+    def test_payasi_keeps_all_pairs_and_omits_tally(self):
+        raw=RAW.read_bytes()
+        book=json.loads(raw)
+        result=build_vimanavatthu_payasi(raw,None)
+        rows=result['segments']
+        self.assertEqual((len(result['suttas']),len(rows),result['range_receipts']),(10,66,0))
+        self.assertEqual([r['native_verse_number'] for r in rows],list(range(1049,1115)))
+        self.assertEqual((rows[0]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-vv/81-2','kn-vv/88-6'))
+        for r in rows:
+            page=book['pages'][r['source_page']]
+            self.assertNotIn('source_entries',r)
+            self.assertEqual(r['pali'],page['pali']['entries'][r['source_entry']]['text'])
+            self.assertEqual(r['sinhala'],page['sinh']['entries'][r['source_entry']]['text'])
+        verify_source_ranges(book,rows)
+        book['pages'][89]['sinh']['entries'][0]['text']='8. wrong'
+        with self.assertRaisesRegex(ValueError,'boundary'):
+            build_vimanavatthu_payasi(json.dumps(book),None)
