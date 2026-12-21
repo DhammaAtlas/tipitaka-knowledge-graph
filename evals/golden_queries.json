@@ -132,6 +132,9 @@
     {"id":"receipt-thig-twenty-capa-aligned-range","tool":"get_verse_receipt","args":{"ref":"thig106.8#s19","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.8#s19","anchor":"kn-thig/34-0"}},
     {"id":"receipt-thig-twenty-subha-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.10#s29","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.10#s29","anchor":"kn-thig/38-6"}},
     {"id":"path-thig-twenty-ageing-pain","tool":"find_sutta_path","args":{"from_concept":"jara","to_concept":"dukkha","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["jara","conditions","dukkha","thig106.6#s19"],"direction":"forward"}},
+    {"id":"receipt-thig-thirty-subha-opening","tool":"get_verse_receipt","args":{"ref":"thig106.11#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.11#s01","anchor":"kn-thig/39-2"}},
+    {"id":"receipt-thig-thirty-subha-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.11#s35","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.11#s35","anchor":"kn-thig/41-11"}},
+    {"id":"path-thig-thirty-path-uproots-passion","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"lust","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["magga","quells","lust","thig106.11#s20"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

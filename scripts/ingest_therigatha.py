@@ -35,8 +35,9 @@ def build_therigatha_eight_eleven(raw,_crosswalk):
         ((26,0),(27,0),224,12,1,"Dvādasakanipāta · Twelve-Verse Chapter"),
         ((27,0),(29,0),236,16,1,"Soḷasanipāta · Sixteen-Verse Chapter"),
         ((29,0),(39,0),252,(19,20,21,25,28),5,"Vīsatinipāta · Twenty-Verse Chapter"),
+        ((39,0),(42,0),365,34,1,"Tiṃsanipāta · Thirty-Verse Chapter"),
     ]
-    return _build(raw,plan,8,"thig-8-11","thig106.",(8,9,11,12,16,20,30))
+    return _build(raw,plan,8,"thig-8-11","thig106.",(8,9,11,12,16,20,30,40))
 
 def _sizes(size,count):
     return (size,)*count if isinstance(size,int) else size

@@ -233,4 +233,12 @@ export const backfillConditionsSi=Object.freeze({
   "BJT Sinhala identifies the place of safety as Nibbāna; the account concerns the sages’ release.": "බුද්ධ ජයන්ති සිංහලය ක්ෂේමස්ථානය නිවන ලෙස හඳුන්වයි. විස්තරය මහර්ෂීන්ගේ විමුක්තිය ගැනයි.",
   "The verse warns about a course of conduct pursued under sensual desire, not a fixed fate for each person.": "මෙය කාම හේතුවෙන් පිළිපදින මඟක් පිළිබඳ අවවාදයකි. එක් එක් පුද්ගලයාට නියත ඉරණමක් නොකියයි.",
   "BJT Sinhala makes explicit that what the sages crossed is saṃsāra; the verse concerns following the path.": "මහර්ෂීන් තරණය කළේ සසර බව බුද්ධ ජයන්ති සිංහලය පැහැදිලි කරයි. ගාථාව මඟ අනුගමනය කිරීම ගැනයි.",
+  "The BJT Sinhala gloss characterizes her purity in wholesome terms. The verse concerns keeping the training, not merely hearing it.": "බුද්ධ ජයන්ති සිංහලය ඇගේ පාරිශුද්ධිය කුසලය ඇසුරෙන් පහදයි. මෙහි අදාළ වන්නේ ශික්ෂාව පිළිපැදීමයි. ඇසීම පමණක් නොවේ.",
+  "The two graph labels describe the contrast; the Pāli specifically says turbid and not turbid.": "සංකල්ප දෙකෙන් සැසඳීම දක්වයි. පාලියේ විශේෂයෙන් කැළඹුණු සිතත් නොකැළඹුණු සිතත් සඳහන් වේ.",
+  "The breakable body illustrates impermanence of a formation. The verse is about the body in this encounter.": "බිඳෙනසුලු කය සංස්කාරයක අනිත්‍යතාවට නිදසුනකි. ගාථාවේ සෘජු විෂය මේ හමුවේ සඳහන් කයයි.",
+  "Visual encounter is the contact in this report. This is the man’s description of his own response, not a universal claim or Subhā’s advice.": "මෙහි ස්පර්ශය යන්නෙන් දැකීම අදහස් කරයි. මේ පුරුෂයාගේම ප්‍රතිචාරයයි. පොදු නියමයක් හෝ සුභා තෙරණියගේ උපදෙසක් නොවේ.",
+  "The verse is a first-person account of uprooting passion, not merely restraining its outward expression.": "මෙය තමන්ගේ රාගය මුලින් නැසීම පිළිබඳ ප්‍රකාශයකි. බාහිර ප්‍රකාශනය පමණක් වළක්වා ගැනීමක් නොවේ.",
+  "The verse includes seeing conditioned things as unattractive. It does not present mindfulness alone as sufficient.": "සංස්කාරගත දේ අශුභ ලෙස දැකීමත් ගාථාවේ සඳහන් වේ. සිහිය පමණක් ප්‍රමාණවත් බව නොකියයි.",
+  "The endpoint refers to taintlessness described by Subhā; the word arahant is not itself used in the verse.": "මෙහි අරමුණ සුභා තෙරණිය සඳහන් කරන ආස්‍රව රහිත බවයි. ගාථාවේ අරහත් යන වචනයම නොයෙදේ.",
+  "This is a scoped reading of the man’s misperception. In this verse the Sinhala gloss makes the appropriation as mine explicit.": "මෙය පුරුෂයාගේ වැරදි දැක්මට සීමා වූ විග්‍රහයකි. මෙහි මගේ යැයි ගැනීම සිංහල විවරණයෙන් පැහැදිලි වේ.",
 });

@@ -59,10 +59,10 @@ test('all 24 chapter 7 bilingual pairs match the Python index',{skip:!raw},async
  b.pages[22].sinh.entries[0].text='185. wrong alignment';
  assert.throws(()=>buildThigSevenMap(b),/Unexpected Therīgāthā paired passage/);
 });
-test('all 177 exact receipts preserve the native 8, 9, 11, 12, 16, 20 sequence',{skip:!raw},async()=>{
+test('all 212 exact receipts preserve the native 8, 9, 11, 12, 16, 20, 30 sequence',{skip:!raw},async()=>{
  const {buildThigEightElevenMap}=await import('./thig-source.mjs'), b=JSON.parse(raw), m=buildThigEightElevenMap(b);
  const section=JSON.parse(await readFile(new URL('../../data/processed/verses.json',import.meta.url))).therigatha_eight_eleven;
- assert.equal(m.size,177);
+ assert.equal(m.size,212);
  for(const {id,bjt_anchor,bjt_anchor_end,pali,sinhala,source_entries} of section.segments)
   assert.deepEqual(m.get(id),{sutta_ref:id,bjt_anchor,pali,sinhala,...(source_entries?{source_entries,bjt_anchor_end}:{})});
  assert.equal(m.get('thig106.3#s12').bjt_anchor,'kn-thig/25-13');
@@ -84,4 +84,12 @@ test('Therīgāthā 309–310 keeps two Pāli rows and the one original Sinhala 
  assert.equal(m.get('thig106.10#s29').bjt_anchor,'kn-thig/38-6');
  b.pages[34].sinh.entries[1].text='310. unexpected';
  assert.throws(()=>buildThigEightElevenMap(b),/309–310 alignment/);
+});
+
+test('Therīgāthā chapter 30 verifies opening and closing in the stable physical route',{skip:!raw},async()=>{
+ const {buildThigEightElevenMap}=await import('./thig-source.mjs'),b=JSON.parse(raw),m=buildThigEightElevenMap(b);
+ assert.equal(m.get('thig106.11#s01').bjt_anchor,'kn-thig/39-2');
+ assert.equal(m.get('thig106.11#s35').bjt_anchor,'kn-thig/41-11');
+ b.pages[42].sinh.entries[0].text='41. not the native boundary';
+ assert.throws(()=>buildThigEightElevenMap(b),/Unexpected Therīgāthā end boundary/);
 });
