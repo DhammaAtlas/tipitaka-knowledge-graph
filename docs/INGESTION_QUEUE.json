@@ -1855,14 +1855,44 @@
             {
               "id": "kn-bv-7-9",
               "title": "Anomadassī, Paduma and Nārada",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-bv.json"
               ],
               "source_page_idx_range": [
                 49,
                 59
-              ]
+              ],
+              "completed_at": "2026-12-21T21:33:07.527749+00:00",
+              "collection": "bv-7-9",
+              "canonical_book": "bv",
+              "source_sha256": "4031b4cb350c22f1a82d782b2fa4e6632e8adaeab3f56d4ed2791a24206960b9",
+              "sutta_count": 3,
+              "receipt_count": 127,
+              "range_receipt_count": 0,
+              "verified_edge_count": 176,
+              "verified_mention_count": 38,
+              "semantic_receipt_count": 8,
+              "distinct_semantic_receipts": 8,
+              "canonical_targets": 64,
+              "total_verified_edges": 14966,
+              "total_exact_receipts": 7852,
+              "canonical_cross_text_hubs": 87,
+              "code_commit": "02aad67a935e8d261f2677fda370d113e862bc05",
+              "asset_commit": "6f92b830726d58c412266fc7fe676429efaacee6",
+              "asset_tree": "22f3e4a2f5811f55bb51a055d38e15ddd7c5fac5",
+              "ci_run_id": 50903581802,
+              "feature_ci_run_id": 50899464124,
+              "pull_request_ci_run_id": 50899501049,
+              "unit_tests_passed": 326,
+              "grounding": {
+                "local_passed": 186,
+                "live_passed": 186,
+                "total": 186,
+                "receipt_occurrences_checked": 511
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_e03463c65a2c81918169cda8cab044a5",
+              "site_deployment": "appgdep_6b299b07573481918c24efe9cc15959b"
             },
             {
               "id": "kn-bv-10-12",
@@ -2289,15 +2319,15 @@
     }
   ],
   "latest_release": {
-    "collection": "bv-4-6",
-    "unit": "kn-bv-4-6",
-    "verified_edges": 14790,
+    "collection": "bv-7-9",
+    "unit": "kn-bv-7-9",
+    "verified_edges": 14966,
     "cross_text_hubs": 87,
     "hubs_in_all_released_canonical_books": 16,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 7725,
+    "exact_receipts": 7852,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T20:35:27.731916+00:00"
+    "completed_at": "2026-12-21T21:33:07.527749+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
