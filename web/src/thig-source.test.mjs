@@ -40,3 +40,14 @@ test('all 72 chapter 5 bilingual pairs match exact Python passages',{skip:!raw},
  b.pages[16].sinh.entries[13].text='125. wrong row';
  assert.throws(()=>buildThigFiveMap(b),/Unexpected Therīgāthā paired passage/);
 });
+test('chapter 6 retains the two Pāli stanzas and the single Sinhala translation',{skip:!raw},async()=>{
+ const {buildThigSixMap}=await import('./thig-source.mjs'), b=JSON.parse(raw), m=buildThigSixMap(b);
+ const section=JSON.parse(await readFile(new URL('../../data/processed/verses.json',import.meta.url))).therigatha_six;
+ assert.equal(m.size,55);
+ for(const {id,bjt_anchor,bjt_anchor_end,source_entries,pali,sinhala} of section.segments){
+  assert.deepEqual(m.get(id),{sutta_ref:id,bjt_anchor,pali,sinhala,...(source_entries?{source_entries,bjt_anchor_end}:{})});
+ }
+ assert.deepEqual(m.get('thig104.8#s02').source_entries.sinhala,[{page_idx:20,entry_idx:11}]);
+ b.pages[20].sinh.entries[12].text='171. unexpected';
+ assert.throws(()=>buildThigSixMap(b),/170–171 alignment/);
+});

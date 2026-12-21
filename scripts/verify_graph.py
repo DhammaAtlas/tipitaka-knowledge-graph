@@ -311,6 +311,11 @@ if __name__=='__main__':
         suttas=len(thig_five['suttas']),segments=len(thig_five['segments']),book_groups=len(thig_five['chapters']),
         numbered_gatha_rows=thig_five['gatha_rows'],prose_rows=thig_five['prose_rows'],range_receipts=thig_five['range_receipts'],
         documented_crosswalk_starts=thig_five['documented_crosswalk_starts'])
+    thig_six=index['therigatha_six']
+    by_book['thig-6'].update(scope='Therīgāthā Chakkanipāta (BJT verses 127–174); 170–171 share one Sinhala paragraph.',
+        suttas=len(thig_six['suttas']),segments=len(thig_six['segments']),book_groups=len(thig_six['chapters']),
+        numbered_gatha_rows=thig_six['gatha_rows'],prose_rows=thig_six['prose_rows'],range_receipts=thig_six['range_receipts'],
+        documented_crosswalk_starts=thig_six['documented_crosswalk_starts'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

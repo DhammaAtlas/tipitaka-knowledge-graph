@@ -1,6 +1,6 @@
 """Read complete Therīgāthā nipāta groups from the native BJT edition."""
 import json
-from source_ranges import native_anchor
+from source_ranges import native_anchor, build_multirow_receipt
 
 FILE='kn-thig'
 # start page,row; end page,row; starting verse; stanza count per poem; English heading
@@ -20,6 +20,9 @@ def build_therigatha_three_four(raw,_crosswalk):
 
 def build_therigatha_five(raw,_crosswalk):
     return _build(raw,[((11,0),(17,0),67,5,12,"Pañcakanipāta · Five-Verse Chapter")],5,"thig-5","thig103.")
+
+def build_therigatha_six(raw,_crosswalk):
+    return _build(raw,[((17,0),(21,0),127,6,8,"Chakkanipāta · Six-Verse Chapter")],6,"thig-6","thig104.")
 
 def _build(raw,plan,first_nipata,shard,prefix):
     book=json.loads(raw); pages=book['pages']
@@ -52,16 +55,33 @@ def _build(raw,plan,first_nipata,shard,prefix):
             if any(x['type']!='heading' or x['level']!=1 or not x['text'].strip() for x in head[1:]):
                 raise ValueError('Unexpected Therīgāthā attribution heading')
             sid=f'{prefix}{len(suttas)+1}'
+            merged=shard=="thig-6" and n==6 and k==8
             suttas.append(dict(id=sid,chapter_id=chapter['id'],english=f'Therīgāthā {n}.{k} (BJT)',
               pali=head[1]['text'],sinhala=head[2]['text'],heading_anchor=native_anchor(FILE,head[0]),
               first_segment_ref=sid+'#s01',bjt_anchor=native_anchor(FILE,vals[0][0]),
-              anchor_origin='bjt_heading_fallback',segment_count=size+1))
+              anchor_origin='bjt_heading_fallback',segment_count=size+1-int(merged)))
             for j,(pos,p,s) in enumerate(vals):
                 v=first+(k-1)*size+j
-                if s['type']!='paragraph' or (j<size and (p['type']!='gatha' or any(not x['text'].startswith(f'{v}. ') for x in (p,s)))) or (j==size and (p['type']!='paragraph' or not p['text'].startswith('ඉත්ථං සුදං') or not s['text'].strip())):
+                if merged and j in (1,2):
+                    if j==2:
+                        continue
+                    stop,p2,s2=vals[j+1]
+                    if (pos!=(20,11) or stop!=(20,12) or v!=170
+                        or p['type']!='gatha' or p2['type']!='gatha'
+                        or not p['text'].startswith('170. ') or not p2['text'].startswith('171. ')
+                        or s['type']!='paragraph' or not s['text'].startswith('170-171. ')
+                        or s2['type']!='paragraph' or s2['text']!=''):
+                        raise ValueError('Unexpected Therīgāthā 170–171 alignment')
+                    start_coord=dict(page_idx=20,entry_idx=11)
+                    data=build_multirow_receipt(book,dict(pali=[start_coord,dict(page_idx=20,entry_idx=12)],sinhala=[start_coord]))
+                    segments.append(dict(id=f'{sid}#s02',sutta_id=sid,chapter_id=chapter['id'],type='gatha',
+                        source_page=20,source_entry=11,printed_page=pages[20]['pageNum'],anchor_origin='native_bjt_aligned_range',
+                        native_verse_number=170,native_verse_number_end=171,**data))
+                    continue
+                if s['type']!='paragraph'  or (j<size and (p['type']!='gatha' or any(not x['text'].startswith(f'{v}. ') for x in (p,s)))) or (j==size and (p['type']!='paragraph' or not p['text'].startswith('ඉත්ථං සුදං') or not s['text'].strip())):
                     raise ValueError(f'Unexpected paired Therīgāthā passage at {pos}')
-                segments.append(dict(id=f'{sid}#s{j+1:02d}',sutta_id=sid,chapter_id=chapter['id'],type=p['type'],
+                segments.append(dict(id=f'{sid}#s{j+1-int(merged and j>2):02d}',sutta_id=sid,chapter_id=chapter['id'],type=p['type'],
                   source_page=pos[0],source_entry=pos[1],printed_page=pages[pos[0]]['pageNum'],bjt_anchor=native_anchor(FILE,pos),
                   anchor_origin='native_bjt_paired_row' if j<size else 'native_bjt_paired_attribution',pali=p['text'],sinhala=s['text'],
                   **({'native_verse_number':v} if j<size else {})))
-    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=sum(size*count for _,_,_,size,count,_ in plan),prose_rows=len(suttas),range_receipts=0,documented_crosswalk_starts=0)
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=sum(size*count for _,_,_,size,count,_ in plan),prose_rows=len(suttas),range_receipts=sum("source_entries" in row for row in segments),documented_crosswalk_starts=0)

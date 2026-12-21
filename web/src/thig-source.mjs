@@ -3,6 +3,7 @@ const THREE_FOUR=[[3,7,0,10,39,3,8],[4,10,0,11,63,4,1]];
 export const buildThigOpeningMap=book=>buildThigMap(book,OPENING,'thig101.');
 export const buildThigThreeFourMap=book=>buildThigMap(book,THREE_FOUR,'thig102.');
 export const buildThigFiveMap=book=>buildThigMap(book,[[5,11,0,17,67,5,12]],"thig103.");
+export const buildThigSixMap=book=>buildThigMap(book,[[6,17,0,21,127,6,8]],"thig104.");
 function buildThigMap(book,plan,prefix){
  if(book?.filename!=='kn-thig'||book.pages?.length!==55)throw Error('Unexpected Therīgāthā source.');
  const refs=new Map();
@@ -23,15 +24,28 @@ function buildThigMap(book,plan,prefix){
    const i=1+(k-1)*(size+3);serial++;
    if(rows[i].slice(2).some(x=>x.type!=='centered'||x.level!==1||x.text!==n+'. '+k+'.')||
      rows[i+size+2].slice(2).some(x=>x.type!=='heading'||x.level!==1||!x.text.trim()))throw Error('Unexpected Therīgāthā poem marker.');
+   const merged=prefix==='thig104.'&&n===6&&k===8;
    for(let j=0;j<=size;j++){
     const [page,entry,p,s]=rows[i+j+1],v=first+(k-1)*size+j;
-    if(s.type!=='paragraph'||(j<size?(p.type!=='gatha'||[p,s].some(x=>!x.text.startsWith(v+'. '))):
+    if(merged&&(j===1||j===2)){
+      if(j===2)continue;
+      const [p2page,p2entry,p2,s2]=rows[i+j+2];
+      if(page!==20||entry!==11||p2page!==20||p2entry!==12||v!==170||
+        p.type!=='gatha'||p2.type!=='gatha'||!p.text.startsWith('170. ')||!p2.text.startsWith('171. ')||
+        s.type!=='paragraph'||!s.text.startsWith('170-171. ')||s2.type!=='paragraph'||s2.text!=='')
+        throw Error('Unexpected Therīgāthā 170–171 alignment.');
+      const anchor={page_idx:20,entry_idx:11},tail={page_idx:20,entry_idx:12},sutta_ref=prefix+serial+'#s02';
+      refs.set(sutta_ref,{sutta_ref,bjt_anchor:'kn-thig/20-11',bjt_anchor_end:'kn-thig/20-12',
+        pali:p.text+'\n'+p2.text,sinhala:s.text,source_entries:{pali:[anchor,tail],sinhala:[anchor]}});
+      continue;
+    }
+    if(s.type!=='paragraph' ||(j<size?(p.type!=='gatha'||[p,s].some(x=>!x.text.startsWith(v+'. '))):
       (p.type!=='paragraph'||!p.text.startsWith('ඉත්ථං සුදං')||!s.text.trim())))throw Error('Unexpected Therīgāthā paired passage.');
-    const sutta_ref=prefix+serial+'#s'+String(j+1).padStart(2,'0');
+    const sutta_ref=prefix+serial+'#s'+String(j+1-Number(merged&&j>2)).padStart(2,'0');
     refs.set(sutta_ref,{sutta_ref,bjt_anchor:'kn-thig/'+page+'-'+entry,pali:p.text,sinhala:s.text});
    }
   }
  }
- if(refs.size!==plan.reduce((sum,[,,,,,size,count])=>sum+(size+1)*count,0))throw Error('Incomplete Therīgāthā opening coverage.');
+ if(refs.size!==plan.reduce((sum,[,,,,,size,count])=>sum+(size+1)*count,0)-Number(prefix==='thig104.'))throw Error('Incomplete Therīgāthā opening coverage.');
  return refs;
 }

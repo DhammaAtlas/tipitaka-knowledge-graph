@@ -117,6 +117,9 @@
     {"id":"receipt-thig-five-opening","tool":"get_verse_receipt","args":{"ref":"thig103.1#s01","collection":"thig-5"},"expect":{"kind":"receipt","ref":"thig103.1#s01","anchor":"kn-thig/11-2"}},
     {"id":"receipt-thig-five-canda-attribution","tool":"get_verse_receipt","args":{"ref":"thig103.12#s06","collection":"thig-5"},"expect":{"kind":"receipt","ref":"thig103.12#s06","anchor":"kn-thig/16-14"}},
     {"id":"path-thig-five-gift-merit","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"punna","directed":true,"collection":"thig-5"},"expect":{"kind":"path","first":["dana","leads_to","punna","thig103.9#s05"],"direction":"forward"}},
+    {"id":"receipt-thig-six-opening","tool":"get_verse_receipt","args":{"ref":"thig104.1#s01","collection":"thig-6"},"expect":{"kind":"receipt","ref":"thig104.1#s01","anchor":"kn-thig/17-2"}},
+    {"id":"receipt-thig-six-merged-170-171","tool":"get_verse_receipt","args":{"ref":"thig104.8#s02","collection":"thig-6"},"expect":{"kind":"receipt","ref":"thig104.8#s02","anchor":"kn-thig/20-11"}},
+    {"id":"path-thig-six-craving-conditions-suffering","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"thig-6"},"expect":{"kind":"path","first":["tanha","conditions","dukkha","thig104.6#s02"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

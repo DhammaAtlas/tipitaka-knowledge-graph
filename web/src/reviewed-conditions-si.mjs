@@ -190,4 +190,12 @@ export const backfillConditionsSi=Object.freeze({
   "This personal account includes signless cultivation and non-clinging, not concentration alone.": "මේ පුද්ගල අත්දැකීමට අනිමිත්ත භාවනාව සහ උපාදාන නොකිරීමද ඇතුළත්ය. සමාධිය පමණක් නොවේ.",
   "The passage concerns this robe gift and this recipient, not a guarantee of equal merit for every gift.": "මෙහි කියවෙන්නේ මේ සිවුරු දානය හා එය ලැබූ තෙරණිය ගැනයි. සෑම දානයකින්ම සමාන පිනක් ලැබෙන බව නොකියයි.",
   "The verse reports following the instructions in practice; hearing by itself is not the claim.": "ගාථාවේ දැක්වෙන්නේ උපදෙස් අනුව පුහුණු වීමයි. සවන් දීම පමණක් පිළිබඳ ප්‍රකාශයක් නොවේ.",
+  "The dart is grief over the child, identified in the preceding verse; the speaker is still alive.": "පෙර ගාථාව අනුව උදුරා දැමූ හුල පුත්‍රශෝකයයි. මෙහි කථිකාව තවමත් ජීවත්ව සිටියි.",
+  "The account includes both going forth and putting the instruction into practice, not hearing alone.": "මේ විස්තරයට පැවිදි වීමත් උපදෙස් අනුව පුහුණු වීමත් ඇතුළත් වේ. ඇසීම පමණක් නොවේ.",
+  "The verse associates relief with carrying out the instruction, not merely paying homage.": "දුකින් මිදීම මෙහි සම්බන්ධ කරන්නේ අනුශාසනාව පිළිපැදීම සමඟයි. වැඳීම පමණක් සමඟ නොවේ.",
+  "The speaker describes her own realization after hearing the Buddha. “Deathless” is the epithet for Nibbāna here.": "බුදුන් වහන්සේගේ දේශනාව අසා තමන් කළ අවබෝධය සුජාතා තෙරණිය මෙහි දක්වයි. අමෘත පදය මෙහි නිවන් සඳහා යෙදේ.",
+  "The verse also mentions developing the eightfold path and realizing cessation.": "අටඟි මඟ වැඩීම සහ නිරෝධය පසක් කිරීම ද මේ ගාථාවේ සඳහන් වේ.",
+  "The destination is cessation in the context of fully known suffering and the ending of its cause, not that the path produces the unconditioned.": "මෙහි ගමනාන්තය දුක පිරිසිඳ දැන එහි හේතුව නැසීමේ පසුබිම තුළ නිරෝධයයි. මඟින් අසංඛතය උපදවන බව නොවේ.",
+  "This concerns a deceiving mind together with ignorance and delight in Māra’s domain, not all mental activity.": "මෙහි අදාළ වන්නේ මුළා කරන සිත සමඟ අවිද්‍යාව සහ මාර විෂයෙහි ඇලීමයි. සියලු චිත්ත ක්‍රියා නොවේ.",
+  "Ignorance is one condition among the factors named, not the sole factor asserted in this verse.": "මෙහි අවිද්‍යාව සඳහන් කළ ප්‍රත්‍ය අතරින් එකකි. ගාථාව එය එකම ප්‍රත්‍ය බව නොකියයි.",
 });
