@@ -1042,10 +1042,40 @@
             {
               "id": "kn-thig-8-11",
               "title": "Aṭṭhakanipāta, Navakanipāta and Ekādasakanipāta (8, 9, 11)",
-              "status": "pending",
-              "source_files": ["kn-thig.json"],
+              "status": "done",
+              "source_files": [
+                "kn-thig.json"
+              ],
               "source_heading": "kn-thig/23-0",
-              "source_end_exclusive": "kn-thig/26-0"
+              "source_end_exclusive": "kn-thig/26-0",
+              "completed_at": "2026-12-21T03:40:45.134199+00:00",
+              "source_sha256": "d2ab43060653e1430dabc3a32bead4ce0e62a06bc8b2efab91a7ef8aedd3773c",
+              "collection": "thig-8-11",
+              "canonical_book": "thig",
+              "sutta_count": 3,
+              "receipt_count": 31,
+              "range_receipt_count": 0,
+              "verified_edge_count": 64,
+              "verified_mention_count": 22,
+              "semantic_receipt_count": 8,
+              "canonical_targets": 64,
+              "total_verified_edges": 10320,
+              "total_exact_receipts": 5094,
+              "canonical_cross_text_hubs": 70,
+              "code_commit": "b02f3a67956ea0e12808f2d2214ff1e91f1be19b",
+              "asset_commit": "755ba4a109cf067505a550d45c599b27ce2bfb7d",
+              "asset_tree": "0ff386c4aff88f821448284999991e3d44de9b39",
+              "ci_run_id": 50722617757,
+              "feature_ci_run_id": 50722374279,
+              "unit_tests_passed": 238,
+              "grounding": {
+                "local_passed": 126,
+                "live_passed": 126,
+                "total": 126,
+                "receipt_occurrences_checked": 387
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_4d9a5d7878c88191bd60b854bf2c66fb",
+              "site_deployment": "appgdep_6b289fb269248191956636cb7b165f0a"
             },
             {
               "id": "kn-thig-12-end",
@@ -1434,15 +1464,15 @@
     }
   ],
   "latest_release": {
-    "collection": "thig-7",
-    "unit": "kn-thig-7",
-    "verified_edges": 10256,
+    "collection": "thig-8-11",
+    "unit": "kn-thig-8-11",
+    "verified_edges": 10320,
     "cross_text_hubs": 70,
-    "hubs_in_all_released_canonical_books": 18,
+    "hubs_in_all_released_canonical_books": 19,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 5063,
+    "exact_receipts": 5094,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T03:09:42.703548+00:00"
+    "completed_at": "2026-12-21T03:40:45.134199+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
