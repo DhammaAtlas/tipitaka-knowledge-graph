@@ -1771,14 +1771,44 @@
             {
               "id": "kn-bv-1-3",
               "title": "Dīpaṅkara, Koṇḍañña and Maṅgala",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-bv.json"
               ],
               "source_page_idx_range": [
                 26,
                 36
-              ]
+              ],
+              "completed_at": "2026-12-21T19:33:52.873326+00:00",
+              "collection": "bv-1-3",
+              "canonical_book": "bv",
+              "source_sha256": "4031b4cb350c22f1a82d782b2fa4e6632e8adaeab3f56d4ed2791a24206960b9",
+              "sutta_count": 3,
+              "receipt_count": 116,
+              "range_receipt_count": 1,
+              "verified_edge_count": 168,
+              "verified_mention_count": 40,
+              "semantic_receipt_count": 9,
+              "distinct_semantic_receipts": 8,
+              "canonical_targets": 64,
+              "total_verified_edges": 14596,
+              "total_exact_receipts": 7597,
+              "canonical_cross_text_hubs": 87,
+              "code_commit": "10cd565cc16bbb6af9babae0d0a8fd4eeaf702f3",
+              "asset_commit": "80a35c9ba3f1da1e20d5b585d86abd70e5345bb9",
+              "asset_tree": "7616b50b40210ea1c6758c1dfd54c2e5d65b2ba7",
+              "ci_run_id": 50881290935,
+              "feature_ci_run_id": 50876921951,
+              "pull_request_ci_run_id": 50877001847,
+              "unit_tests_passed": 319,
+              "grounding": {
+                "local_passed": 180,
+                "live_passed": 180,
+                "total": 180,
+                "receipt_occurrences_checked": 502
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_325df5b6d5148191984dd74583a574a3",
+              "site_deployment": "appgdep_6b297f1520348191b5b3dc698f8adbee"
             },
             {
               "id": "kn-bv-4-6",
@@ -2229,15 +2259,15 @@
     }
   ],
   "latest_release": {
-    "collection": "bv",
-    "unit": "kn-bv-opening",
-    "verified_edges": 14428,
+    "collection": "bv-1-3",
+    "unit": "kn-bv-1-3",
+    "verified_edges": 14596,
     "cross_text_hubs": 87,
-    "hubs_in_all_released_canonical_books": 15,
+    "hubs_in_all_released_canonical_books": 16,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 7481,
+    "exact_receipts": 7597,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T18:34:53.802835+00:00"
+    "completed_at": "2026-12-21T19:33:52.873326+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
