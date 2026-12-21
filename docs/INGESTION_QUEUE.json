@@ -1119,11 +1119,41 @@
             {
               "id": "kn-thig-20",
               "title": "Vīsatinipāta (20)",
-              "status": "pending",
-              "source_files": ["kn-thig.json"],
+              "status": "done",
+              "source_files": [
+                "kn-thig.json"
+              ],
               "source_heading": "kn-thig/29-0",
               "source_end_exclusive": "kn-thig/39-0",
-              "continuation_note": "Five native poems; append without replacing existing physical route or receipt IDs."
+              "continuation_note": "Five native poems; append without replacing existing physical route or receipt IDs.",
+              "completed_at": "2026-12-21T04:41:53.610417+00:00",
+              "source_sha256": "d2ab43060653e1430dabc3a32bead4ce0e62a06bc8b2efab91a7ef8aedd3773c",
+              "collection": "thig-8-11",
+              "canonical_book": "thig",
+              "sutta_count": 5,
+              "receipt_count": 117,
+              "range_receipt_count": 1,
+              "verified_edge_count": 218,
+              "verified_mention_count": 86,
+              "semantic_receipt_count": 10,
+              "canonical_targets": 64,
+              "total_verified_edges": 10597,
+              "total_exact_receipts": 5240,
+              "canonical_cross_text_hubs": 75,
+              "code_commit": "d11626f591caba01d8b5aa425447bce038d9e71c",
+              "asset_commit": "120aebd039695a589403fa6105bb93de1a7ef931",
+              "asset_tree": "2c2b4c77dbbe660da72647b8add891af202fc175",
+              "ci_run_id": 50729672995,
+              "feature_ci_run_id": 50729419999,
+              "unit_tests_passed": 243,
+              "grounding": {
+                "local_passed": 132,
+                "live_passed": 132,
+                "total": 132,
+                "receipt_occurrences_checked": 397
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_3c21459ecb508191a5f5cad044ae621d",
+              "site_deployment": "appgdep_6b28ae074f648191af59773e0e7456ad"
             },
             {
               "id": "kn-thig-30-end",
@@ -1513,14 +1543,14 @@
   ],
   "latest_release": {
     "collection": "thig-8-11",
-    "unit": "kn-thig-12-16",
-    "verified_edges": 10379,
-    "cross_text_hubs": 74,
-    "hubs_in_all_released_canonical_books": 19,
+    "unit": "kn-thig-20",
+    "verified_edges": 10597,
+    "cross_text_hubs": 75,
+    "hubs_in_all_released_canonical_books": 20,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 5123,
+    "exact_receipts": 5240,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T04:11:26.879149+00:00"
+    "completed_at": "2026-12-21T04:41:53.610417+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
