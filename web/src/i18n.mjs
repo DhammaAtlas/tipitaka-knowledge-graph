@@ -242,8 +242,8 @@ export const JOURNEY_TRANSLATIONS={
   steps:['අක්‍රෝධයෙන් ක්‍රෝධය ජය ගනී','මෛත්‍රියෙන් ද්වේෂය නිවයි','නිතර අසුභය මෙනෙහි කිරීමෙන් රාගය නිවයි','විනිවිද දකින ප්‍රඥාවෙන් මෝහය නිවයි'],
  },
  'nibbana-across-texts':{
-  title:'ග්‍රන්ථ තුනෙහි නිවන',
-  description:'පරම සුවය, අසංඛතය සහ නිබ්බාන ධාතු දෙක වෙන් කර දක්වන පාඨ කියවන්න. මේවා එකින් එක පැමිණෙන අවස්ථා නොවේ.',
+  title:'සියලු ග්‍රන්ථවල නිවන',
+  description:'නිවන පිළිබඳ තහවුරු කළ පාඨ සසඳන්න. මේවා එකින් එක පැමිණෙන අවස්ථා නොවේ.',
   steps:['ධම්මපදය: නිවන පරම සුවය ලෙස දක්වයි','උදානය: මේ පාඨය අසංඛතය විස්තර කරයි','ඉතිවුත්තකය: නිබ්බාන ධාතු දෙක වෙන් කර දක්වයි'],
  },
  'tamed-mind':{
@@ -257,8 +257,15 @@ export function localizedJourney(journey,lang){
  if(!journey)return journey;
  const code=({sinhala:'si',pali:'pi',si:'si',pi:'pi',en:'en'})[lang]??'si';
  const localization=journey.localizations?.[code]??(code==='pi'?journey.localizations?.si:null);
- if(!localization&&(code==='en'||!Object.hasOwn(JOURNEY_TRANSLATIONS,journey.id)))return journey;
- const translated=localization??JOURNEY_TRANSLATIONS[journey.id];
- return {...journey,title:translated.title??journey.title,description:translated.description??journey.description,
-  steps:journey.steps.map((step,index)=>({...step,title:typeof translated.steps?.[index]==='string'?translated.steps[index]:translated.steps?.[index]?.title??step.title}))};
+ const translated=localization??(code==='en'?{}:JOURNEY_TRANSLATIONS[journey.id]??{});
+ const coverage=journey.coverage;
+ if(!coverage&&!localization&&(code==='en'||!Object.hasOwn(JOURNEY_TRANSLATIONS,journey.id)))return journey;
+ let description=translated.description??journey.description;
+ if(coverage)description+=' '+(code==='en'
+  ?'Verified readings in '+coverage.verified+' of '+coverage.total+' indexed books.'+(coverage.verified<coverage.total?' A book without a reading here may still discuss Nibbāna.':'')
+  :'සූචිගත ග්‍රන්ථ '+coverage.total+' න් '+coverage.verified+' ක තහවුරු කළ පාඨ දක්වා ඇත.'+(coverage.verified<coverage.total?' මෙහි පාඨයක් නොදැක්වූ ග්‍රන්ථයකත් නිවන පිළිබඳ සාකච්ඡා තිබිය හැක.':''));
+ return {...journey,title:translated.title??journey.title,description,
+  steps:journey.steps.map((step,index)=>({...step,title:step.bookNames
+    ?(step.bookNames[code==='si'?'sinhala':code==='pi'?'pali':'en']??step.bookNames.en)+' · '+step.sutta_ref
+    :typeof translated.steps?.[index]==='string'?translated.steps[index]:translated.steps?.[index]?.title??step.title}))};
 }

@@ -65,7 +65,7 @@ export function normalizeManifest(raw){
    if(count>36)throw Error('Too many physical shards in a canonical book.');
    counts.set(parent,count);
  }
- if(counts.size>16)throw Error('Too many canonical books in one manifest.');
+ if(counts.size>32)throw Error('Too many canonical books in one manifest.');
  const prefixes=entries.map(([,x])=>x.ref_prefix).filter(Boolean);
  if(new Set(prefixes).size!==prefixes.length)throw Error('Ambiguous native receipt route.');
  const ids=new Set();for(const j of journeys){

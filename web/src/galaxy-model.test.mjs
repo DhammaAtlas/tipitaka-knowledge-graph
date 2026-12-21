@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {canonicalGroups,canonicalName,scopePacks} from './canonical-books.mjs';
 import {createGraphLoader} from './graph-loader.mjs';
-import {galaxyOverview} from './galaxy-model.mjs';
+import {defaultGalaxyLabels,galaxyFrame,galaxyOverview,GALAXY_CLEARANCE_RADIUS,showGalaxyNodeLabel} from './galaxy-model.mjs';
 import {scopeGraph} from './logic.mjs';
 import {compareAcrossTexts} from './cross-text-model.mjs';
 import {parseUrlState,serializeUrlState} from './url-state.mjs';
@@ -49,4 +49,34 @@ test('canonical scopes preserve first shard selection, parse in URL and load onl
  const comparison=compareAcrossTexts(g,'dukkha');
  assert.equal(comparison.sections.length,groups.length);
  assert.equal(comparison.sections.find(x=>x.id==='snp').chapters.length,5);
+});
+
+test('default hub labels prioritize all-book bridges, then descending degree, and reveal on intent',()=>{
+ const nodes=new Map(), memberships=new Map(), links=new Map(), entityAttestations=new Map(),books={one:{},two:{},three:{}};
+ nodes.set('galaxy:one',{id:'galaxy:one',type:'Collection'});
+ for(let i=0;i<24;i++){
+  const id='c'+String(i).padStart(2,'0'); nodes.set(id,{id,type:'Concept',galaxyHub:true,node_tier:i===23?'contextual_phrase':'canonical'});
+  memberships.set(id,new Set(i<2?['one','two','three']:['one','two']));
+  links.set(id,[]);entityAttestations.set(id,new Map([['one',i]]));
+ }
+ const ranked=[...defaultGalaxyLabels({nodes,memberships,links,entityAttestations,books})];
+ assert.equal(ranked.length,14);
+ assert.deepEqual(ranked.slice(0,3),['c01','c00','c22']);
+ assert.equal(ranked.includes('c23'),false);
+ const idle={topic:'all',zoom:1,canonical:true};
+ assert.equal(showGalaxyNodeLabel(idle),false);
+ for(const change of [{zoom:1.2},{topic:'mind'},{hovered:true},{focused:true},{heading:true},{ranked:true}])
+  assert.equal(showGalaxyNodeLabel({...idle,...change}),true);
+});
+test('dynamic ring clears all neighboring cluster bounds for 20–32 books',()=>{
+ for(const count of [20,24,32]){
+  const books=Object.fromEntries(Array.from({length:count},(_,i)=>['book'+i,{label:'Book '+i,color:'#ffffff'}]));
+  const graph=galaxyOverview({books,collection:'all',nodes:new Map(),links:new Map(),memberships:new Map(),edges:[]});
+  const all=[...graph.positions.values()];
+  assert.equal(all.length,count);
+  assert.deepEqual(graph.galaxyFrame,galaxyFrame(count));
+  assert.ok(galaxyFrame(count).ry>galaxyFrame(8).ry);
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)
+   assert.ok(Math.hypot(all[i].x-all[j].x,all[i].y-all[j].y)>=2*GALAXY_CLEARANCE_RADIUS+19);
+ }
 });

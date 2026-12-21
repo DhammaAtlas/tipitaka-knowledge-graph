@@ -274,4 +274,27 @@ export const backfillConditionsSi=Object.freeze({
   "This is the outcome for the particular gift to Kassapa, not a universal promise.": "මෙය කස්සප තෙරුන්ට දුන් එම දානයේ ප්‍රතිඵලයයි. සියලු දානයන් පිළිබඳ පොරොන්දුවක් නොවේ.",
   "The claim concerns an aspiration directed specifically at Nandana; the next verse voices regret, not a recommendation.": "මෙය නන්දන උයනට යොමු කළ විශේෂ ප්‍රාර්ථනාවකි. ඊළඟ ගාථාවේ ඇය ඒ ගැන පසුතැවෙයි.",
   "The path node refers here only to attained stream-entry, not to the mere intention to practise.": "මෙහි මාර්ගය යන්නෙන් අදහස් කරන්නේ සෝවාන් ඵලයට පැමිණීමයි. පිළිපැදීමට ඇති අදහස පමණක් නොවේ.",
+  "This concerns practitioners who have attained the fruit described in the stanza, not every student of the teaching.": "මෙය අදාළ වන්නේ ගාථාවේ දැක්වෙන ඵලය ලැබූ අයටයි. දහම හදාරන සියල්ලන් ගැන නොවේ.",
+  "The bound concerns the noble truths as realized and is not immediate cessation of all rebirth. Khp 6 preserves a parallel of this stanza.": "සීමාව අදාළ වන්නේ ආර්ය සත්‍ය අවබෝධ කළ අයටයි. සියලු පුනර්භව එසැණින් අවසන් වීමක් නොවේ. ඛුද්දකපාඨ 6 හි මේ ගාථාවට සමාන්තර පාඨයක් ඇත.",
+  "The Dhamma node here denotes the Buddha's excellent teaching, not phenomena generally. Khp 6 preserves a parallel of this stanza.": "මෙහි ධර්මය යනු බුදුරජුන්ගේ උතුම් දේශනාවයි; සියලු සංසිද්ධි නොවේ. ඛුද්දකපාඨ 6 හි මේ ගාථාවට සමාන්තර පාඨයක් ඇත.",
+  "This is a description of Gotama's teaching in this stanza, not a claim that all meanings of Dhamma are taught objects.": "මෙය ගාථාවේ ගෞතම බුදුරජුන්ගේ දේශනාව ගැනයි. ධර්මය යන වචනයේ සියලු අර්ථ ඊට අදාළ නොවේ.",
+  "The verse separately records the hearer's decision to go forth. It does not say that listening alone ended his suffering.": "අසන්නා පැවිදි වීමට ගත් තීරණය වෙනම සඳහන් වේ. ඇසීම පමණින් ඔහුගේ දුක් අවසන් වූ බව නොකියයි.",
+  "This describes the mind of the practitioner in that situation, not the nature of every mind.": "මෙය ඒ අවස්ථාවේ එම පුද්ගලයාගේ සිත පිළිබඳ විස්තරයකි. සැම සිතකම ස්වභාවය නොවේ.",
+  "The final stanza refers to the blessings collectively. The BJT Sinhala expresses the well-being as happiness in this life and the next. The link does not make giving alone sufficient.": "අවසන් ගාථාව මංගල කරුණු සමූහයටම අදාළයි. බුද්ධ ජයන්ති සිංහල පාඨය එම සෙත මෙලොව හා පරලොව සැප ලෙස දක්වයි. දානය පමණක් ප්‍රමාණවත් බව ඉන් නොකියයි.",
+  "The edge represents insight into the source of these defilements, not knowledge in general. The BJT Sinhala makes the reference to the defilements explicit.": "මෙය ඒ කෙලෙසුන්ගේ මූලය පිළිබඳ අවබෝධයට අදාළයි. සාමාන්‍ය දැනුමට නොවේ. බුද්ධ ජයන්ති සිංහල පාඨය කෙලෙසුන් පිළිබඳ යොමුව පැහැදිලි කරයි.",
+  "The verse also urges association with a wise, learned person. The BJT Sinhala specifies supramundane happiness; the Pāli says happiness.": "ගාථාව නුවණැති බහුශ්‍රැත අයකු ඇසුරු කරන්නට ද උපදෙස් දෙයි. පාළියේ සැපය දැක්වෙන අතර බුද්ධ ජයන්ති සිංහල පාඨය එය ලොවුතුරු සැප ලෙස විශේෂ කරයි.",
+  "Rashness and heedlessness are both specified; the verse does not isolate heedlessness as the sole impediment.": "සැහැසි බව හා ප්‍රමාදය යන දෙකම සඳහන් වේ. ප්‍රමාදය එකම බාධාව බව ගාථාව නොකියයි.",
+});
+
+export const culavaggaScopesSi=Object.freeze({
+  "The Ratana stanza credits those firmly devoted to Gotama's teaching with reaching the Deathless. The BJT Sinhala identifies the practitioners as arahants and the Deathless as Nibbāna.": "රතන ගාථාව අනුව ගෞතම ශාසනයේ දැඩිව යෙදුණු අය අමෘතයට පැමිණෙති. බුද්ධ ජයන්ති සිංහල පරිවර්තනය ඔවුන් රහතුන් ලෙසත් අමෘතය නිවන් ලෙසත් හඳුන්වයි.",
+  "Those who clearly discern the noble truths do not take up an eighth becoming, even if very heedless.": "ආර්ය සත්‍යයන් ප්‍රකටව අවබෝධ කරන අය බෙහෙවින් පමා වුවත් අටවැනි භවයක් නොගනිති.",
+  "The Ratana stanza calls the excellent Dhamma taught by the Buddha a teaching that leads to Nibbāna.": "බුදුරජුන් දෙසූ උතුම් ධර්මය නිවන් කරා ගෙන යන බව රතන ගාථාව පවසයි.",
+  "The Ratana stanza presents the unsurpassed Buddha as the teacher of the excellent Dhamma.": "රතන ගාථාව අනුත්තර බුදුරජුන් උතුම් ධර්මය දෙසූ ශාස්තෘවරයා ලෙස දක්වයි.",
+  "The closing verse of the Carrion Discourse describes the Buddha's well-spoken teaching as dispelling suffering.": "ආමගන්ධ සූත්‍රයේ අවසන් ගාථාව බුදුරජුන්ගේ සුභාෂිත දේශනාව දුක් දුරු කරන එකක් ලෙස දක්වයි.",
+  "The Maṅgala stanza describes a mind that stays steady amid worldly conditions, free of grief and defilement and secure.": "ලෝක ධර්ම හමුවේ නොසැලෙන, ශෝක හා කෙලෙස් රහිත, සුරක්ෂිත සිතක් මංගල ගාථාව විස්තර කරයි.",
+  "The Maṅgala conclusion associates practising the listed blessings with well-being. Giving, listed in verse 265, is one of those practices.": "මංගල සූත්‍රයේ අවසානයේ එහි දැක්වූ මංගල කරුණු පිළිපැදීම සෙතට සම්බන්ධ කරයි. 265 ගාථාවේ දානය ඒ අතර එකක් ලෙස දැක්වේ.",
+  "Sūciloma's answer ties dispelling the defilements under discussion to knowing their source. Lust is one of the defilements named in verse 273.": "සූචිලෝම පිළිතුර අදාළ කෙලෙසුන්ගේ මූලය දැනීම ඒවා දුරු කිරීම සමඟ සම්බන්ධ කරයි. 273 ගාථාවේ රාගය ඒ අතර නම් කරයි.",
+  "The Boat Discourse connects practising in line with a Teaching one has understood with attaining happiness.": "නාවා සූත්‍රය අවබෝධ කළ දහමට අනුව පිළිපැදීම සැප ලැබීම සමඟ සම්බන්ධ කරයි.",
+  "The discourse on proper conduct says that the wisdom and learning of a rash, heedless person do not grow.": "නිසි හැසිරීම ගැන විමසන සූත්‍රය සැහැසි, පමා වූ පුද්ගලයාගේ ප්‍රඥාව හා ශ්‍රැතය නොවැඩෙන බව පවසයි.",
 });

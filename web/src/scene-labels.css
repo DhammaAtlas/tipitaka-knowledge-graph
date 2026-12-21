@@ -17,3 +17,6 @@
 .galaxy-fallback-choices{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;max-width:100%;pointer-events:auto}
 .galaxy-fallback-choices button{border-radius:999px;background:#111827ed;color:#fff5dc;padding:.25rem .6rem;min-width:0}
 .galaxy-fallback+.webgl-fallback{top:auto;bottom:24px;z-index:3}
+
+@media (prefers-reduced-motion:no-preference){.scene-label{animation:scene-label-appear 160ms ease-out both}}
+@keyframes scene-label-appear{from{opacity:0}to{opacity:1}}

@@ -2,6 +2,30 @@ import {bookOf,isContextual,isSemantic} from './logic.mjs';
 import {canonicalGroups,canonicalId,scopePacks} from './canonical-books.mjs';
 
 const TAU=2*Math.PI,GOLDEN=Math.PI*(3-Math.sqrt(5));
+export const DEFAULT_HUB_LABEL_LIMIT=14;
+export const GALAXY_CLEARANCE_RADIUS=116;
+export function galaxyFrame(count){
+ // A book's spiral lies within 1.1 × 105 world units of its center.
+ // The minor axis is a lower bound on the distance in the stretched ring.
+ const ry=count<2?0:Math.max(210,(GALAXY_CLEARANCE_RADIUS*2+20)/(2*Math.sin(Math.PI/count)));
+ return {rx:Math.max(count<2?0:335,ry*1.32),ry};
+}
+export function defaultGalaxyLabels(graph){
+ const count=canonicalGroups(graph.books).length;
+ const rootCount=new Set([...graph.nodes.values()].filter(n=>n.type==='Collection').map(n=>n.id)).size;
+ // Preserve an uncluttered center even if every node qualifies as a bridge.
+ const labels=[...graph.nodes.values()].filter(n=>n.galaxyHub&&!isContextual(n)).map(n=>{
+   const books=new Set(), packs=graph.memberships.get(n.id)??[];
+   let degree=graph.links.get(n.id)?.length??0;
+   for(const pack of packs){books.add(canonicalId(graph.books,pack));degree+=graph.entityAttestations?.get(n.id)?.get(pack)??0;}
+   return {id:n.id,all:books.size===count,degree,bookCount:books.size};
+ });
+ labels.sort((a,b)=>Number(b.all)-Number(a.all)||b.degree-a.degree||b.bookCount-a.bookCount||a.id.localeCompare(b.id,'en'));
+ return new Set(labels.slice(0,rootCount?DEFAULT_HUB_LABEL_LIMIT:0).map(n=>n.id));
+}
+export const showGalaxyNodeLabel=({heading,focused,hovered,ranked,canonical,topic,zoom})=>
+ Boolean(heading||focused||hovered||ranked||(canonical&&(topic!=='all'||zoom>=1.18)));
+
 export function galaxyOverview(graph,showContext=false){
  const groups=canonicalGroups(graph.books), allowed=new Set(scopePacks(graph.collection,graph.books));
  const shownGroups=groups.filter(g=>g.packs.some(p=>allowed.has(p)));
@@ -25,9 +49,10 @@ export function galaxyOverview(graph,showContext=false){
    body(n,point(r*Math.cos(j),r*Math.sin(j),16*Math.sin(j)));
    nodes.get(n.id).galaxyHub=true;
  });
+ const frame=galaxyFrame(shownGroups.length);
  shownGroups.forEach((g,i)=>{
    const a=TAU*i/shownGroups.length-Math.PI/2;
-   const x=shownGroups.length===1?0:335*Math.cos(a), y=shownGroups.length===1?0:210*Math.sin(a), z=32*Math.sin(2*a);
+   const x=shownGroups.length===1?0:frame.rx*Math.cos(a), y=shownGroups.length===1?0:frame.ry*Math.sin(a), z=32*Math.sin(2*a);
    const id='galaxy:'+g.id;
    body({id,type:'Collection',name_en:g.names.en,name_sinhala:g.names.sinhala,name_pali:g.names.pali},point(x,y,z),g);
    const members=[...graph.nodes.values()].filter(n=>{
@@ -48,5 +73,5 @@ export function galaxyOverview(graph,showContext=false){
    for(const n of seen)filaments.push({id:'attestation:'+g.id+':'+n.id,source_id:n.id,target_id:id,color:g.color,count:supports.get(n.id).get(g.id)});
  });
  const edges=graph.edges.filter(e=>isSemantic(e,graph)&&nodes.has(e.source_id)&&nodes.has(e.target_id));
- return {...graph,nodes,edges,positions,filaments};
+ return {...graph,nodes,edges,positions,filaments,galaxyFrame:frame};
 }

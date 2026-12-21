@@ -4,21 +4,35 @@ import {encodeViewerCore,decodeViewerCore} from './core-transport.mjs';
 
 const essential={source_id:'buddha',target_id:'nibbana',relation_type:'realizes',sutta_ref:'thig106.12#s33',status:'verified',edge_index:10};
 const qualified={...essential,edge_index:11,editorial_scope:'Scope',editorial_conditions:['Condition','සටහන']};
-const node={id:'nibbana',type:'Concept',name_pali:'නිබ්බාන',name_sinhala:'නිවන',name_en:'Nibbāna'};
-const entity={...node,description:'Gloss',node_tier:'canonical',aliases:['nibbana']};
+const node={id:'buddha',type:'Person',name_pali:'බුද්ධ',name_sinhala:'බුදුන්',name_en:'Buddha'};
+const entity={id:'nibbana',type:'Concept',name_pali:'නිබ්බාන',name_sinhala:'නිවන',name_en:'Nibbāna',description:'Gloss',node_tier:'canonical',aliases:['nibbana']};
+const ref=essential.sutta_ref;
+const fixture={schema_version:2,build_id:'fixture',nodes:[node,entity],edges:[essential,qualified],
+ record_metadata:{[ref]:{bjt_anchor:'kn-thig/45-3'}}};
 
-test('viewer transport round trips all records without changing old object bundles',()=>{
- const core={schema_version:2,build_id:'fixture',nodes:[node,entity],edges:[essential,qualified],anchors:{'thig106.12#s33':'kn-thig/45-3'}};
- assert.equal(decodeViewerCore(core),core);
- const {record_encoding,...unpacked}=decodeViewerCore(JSON.parse(JSON.stringify(encodeViewerCore(core))));
- assert.equal(record_encoding,'record-tuples-v1');
- assert.deepEqual(unpacked,core);
+test('browser and MCP core transport round trips records and preserves object bundles',()=>{
+ assert.equal(decodeViewerCore(fixture),fixture);
+ const {record_encoding,...rest}=decodeViewerCore(JSON.parse(JSON.stringify(encodeViewerCore(fixture))));
+ assert.equal(record_encoding,'indexed-records-v2');
+ assert.deepEqual(rest,fixture);
 });
 
-test('viewer transport rejects unknown encodings, truncated tuples and dropped metadata',()=>{
- const encoded=encodeViewerCore({nodes:[entity],edges:[qualified]});
+test('old tuple format remains readable',()=>{
+ const encoded={...fixture,record_encoding:'record-tuples-v1',
+  nodes:[['buddha','Person','බුද්ධ','බුදුන්','Buddha',null,null,null]],
+  edges:[['buddha','nibbana','realizes',ref,'verified',11,'Scope',['Condition','සටහන']]]};
+ const restored=decodeViewerCore(encoded);
+ assert.deepEqual(restored.nodes,[node]);
+ assert.deepEqual(restored.edges,[qualified]);
+});
+
+test('transport rejects malformed dictionaries, invalid offsets, and dropped metadata',()=>{
+ const encoded=encodeViewerCore(fixture);
  assert.throws(()=>decodeViewerCore({...encoded,record_encoding:'unknown'}),/Unsupported/);
  assert.throws(()=>decodeViewerCore({...encoded,nodes:[encoded.nodes[0].slice(1)]}),/Invalid encoded/);
  assert.throws(()=>decodeViewerCore({...encoded,edges:[encoded.edges[0].slice(1)]}),/Invalid encoded/);
- assert.throws(()=>encodeViewerCore({nodes:[entity],edges:[{...qualified,new_field:'must not silently drop'}]}),/Unexpected/);
+ assert.throws(()=>decodeViewerCore({...encoded,relation_dictionary:['realizes','realizes']}),/Invalid encoded/);
+ assert.throws(()=>decodeViewerCore({...encoded,edges:[[999,...encoded.edges[0].slice(1)]]}),/edge index/);
+ assert.throws(()=>encodeViewerCore({...fixture,record_metadata:{}}),/no matching endpoint or source/);
+ assert.throws(()=>encodeViewerCore({...fixture,edges:[{...qualified,new_field:'must not silently drop'}]}),/Unexpected/);
 });

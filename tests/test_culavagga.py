@@ -9,7 +9,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from ingest_bjt import read_raw, record_metadata
 from ingest_culavagga import build_culavagga
-from verify_graph import trusted_index
+from extract_graph import FINGERPRINT_RULES, edge, extract_nodes
+from verify_graph import trusted_index, verify
 
 class CulaVaggaTest(TestCase):
     @classmethod
@@ -47,3 +48,25 @@ class CulaVaggaTest(TestCase):
         b['pages'][11]['sinh']['entries'][8]['text']=b['pages'][11]['sinh']['entries'][8]['text'].replace('301-302','301-303',1)
         with self.assertRaisesRegex(ValueError,'combined Sinhala translation disagrees'):
             build_culavagga(json.dumps(b,ensure_ascii=False).encode(),self.anchors)
+
+    def test_reviewed_semantics_preserve_canonical_endpoints_and_verbatim_receipts(self):
+        rules=FINGERPRINT_RULES['snp-2']
+        rows={r['id']: r for r in self.cula['segments']}
+        nodes=extract_nodes(self.index)
+        canonical={n['id'] for n in nodes if n.get('node_tier')=='canonical'}
+        candidates=[edge(rows[ref],src,dst,kind) for ref,src,dst,kind in rules]
+        approved, quarantine, _=verify(self.index,nodes,candidates)
+        self.assertFalse(quarantine)
+        keys={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']) for e in approved}
+        self.assertEqual(keys,set(rules))
+        self.assertGreaterEqual(len({(s,t,k) for _,s,t,k in keys}),11)
+        self.assertIn(('snp2.1#s12','dhamma','nibbana','leads_to'),keys)
+        self.assertIn(('snp2.4#s12','citta','mind_tamed','described_as'),keys)
+        for e in approved:
+            with self.subTest(ref=e['sutta_ref']):
+                row=rows[e['sutta_ref']]
+                self.assertIn(e['source_id'],canonical)
+                self.assertIn(e['target_id'],canonical)
+                self.assertTrue(e['editorial_conditions'])
+                self.assertEqual(e['evidence_quote_pali'],row['pali'])
+                self.assertEqual(e['evidence_quote_sinhala'],row['sinhala'])

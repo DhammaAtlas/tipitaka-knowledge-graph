@@ -1,5 +1,5 @@
 import {inferPack,nativeAnchor} from './manifest.mjs';
-import {backfillConditionsSi} from './reviewed-conditions-si.mjs';
+import {backfillConditionsSi,culavaggaScopesSi} from './reviewed-conditions-si.mjs';
 // Presentation only: canonical references and paired source strings are immutable.
 export function readingOrder(language='sinhala'){
   return language==='si'||language==='sinhala'?['sinhala','pali']:['pali','sinhala'];
@@ -38,6 +38,7 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  ...culavaggaScopesSi,
   "The Blessings discourse contrasts avoiding the company of fools with associating with the wise.":"මංගල සූත්‍රය බාලයන් ඇසුරු නොකිරීම හා පණ්ඩිතයන් ඇසුරු කිරීම එකිනෙකට වෙනස් කොට දක්වයි.",
   "In Mettagū’s answer, the final clause presents birth as the origin of suffering.":"මෙත්තගූට දුන් පිළිතුරේ අවසාන පදය දුකට ජාතිය මූලයක් බව දක්වයි.",
   "In this answer on quarrels and disputes, contact conditions pleasant and unpleasant feeling.":"කලහවිවාද පිළිබඳ මේ පිළිතුරේ ස්පර්ශය සුඛ හා දුක්ඛ වේදනාවන්ට ප්‍රත්‍ය වේ.",

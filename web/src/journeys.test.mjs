@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import {JOURNEYS,resolveJourney} from './journeys.mjs';
+import {localizedJourney} from './i18n.mjs';
+import {createGraphLoader} from './graph-loader.mjs';
 import {DEFAULT_URL_STATE,parseUrlState,serializeUrlState} from './url-state.mjs';
 
 test('Galaxy landing and lossless URL round-trip in browser-style query',()=>{
@@ -60,4 +62,24 @@ test('actual graph resolves every journey in bilingual and hosted source-only mo
   assert.deepEqual(dependent.slice(-2).map(s=>[s.source_id,s.target_id]),[['jati','jara'],['jati','marana']]);
   const descriptions=resolveJourney(local,'nibbana-across-texts').steps;
   assert.deepEqual(descriptions.map(s=>s.receipt.book),['dhp','ud','iti']);
+});
+
+test('hosted Nibbāna journey adapts to canonical books using only anchored verified readings',async()=>{
+ const base=new URL('../../release-assets/',import.meta.url);
+ const core=await createGraphLoader({base:'https://example.test/',fetcher:async u=>new Response(fs.readFileSync(new URL(u.pathname.slice(1),base)))}).loadCore();
+ const result=resolveJourney(core,'nibbana-across-texts');
+ assert.ok(result.steps.length>3);
+ assert.equal(result.coverage.total,new Set(Object.entries(core.books).map(([id,p])=>p.canonical_book??id)).size);
+ assert.equal(result.coverage.verified,result.steps.filter(s=>s.available).length);
+ for(const s of result.steps){
+  assert.equal(s.edge.status,'verified'); assert.ok(core.anchors.has(s.sutta_ref)); assert.match(s.receipt.source_sinhala,/^https:\/\/tipitaka\.lk\/kn-/);
+ }
+ const english=localizedJourney(result,'en');
+ const sinhala=localizedJourney(result,'sinhala');
+ assert.match(english.description,new RegExp('Verified readings in '+result.coverage.verified+' of '+result.coverage.total));
+ // Explicitly test the new manifest title via current pack config; release-assets may legitimately be the older snapshot.
+ const def=JSON.parse(fs.readFileSync(new URL('../../packs/guided_journeys.json',import.meta.url))).find(x=>x.id==='nibbana-across-texts');
+ assert.equal(localizedJourney(def,'en').title,'Nibbāna Across All Books');
+ assert.equal(localizedJourney(def,'sinhala').title,'සියලු ග්‍රන්ථවල නිවන');
+ assert.match(sinhala.steps[3].title,/[\u0d80-\u0dff]/u);
 });

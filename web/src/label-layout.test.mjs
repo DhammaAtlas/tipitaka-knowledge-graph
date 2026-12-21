@@ -70,3 +70,11 @@ test('2,245 nodes at detailed zoom terminate with only bounded safe placements',
  assert.equal(result.omittedOptional+result.hiddenMandatory.length+result.labels.length,nodes.length);
  check(result,settings);
 });
+test('a hovered lower-degree node gets a placement before dense Galaxy hubs',()=>{
+ const settings={...viewport,mode:'galaxy',width:420,height:240};
+ const dense=Array.from({length:14},(_,i)=>label('bridge'+i,210,120,{bridge:true,degree:200-i}));
+ const node=label('lower-degree',210,120,{hovered:true,degree:1,canonical:true});
+ const layout=layoutLabels([...dense,node],settings);
+ assert.equal(layout.labels[0].id,'lower-degree');
+ check(layout,settings);
+});

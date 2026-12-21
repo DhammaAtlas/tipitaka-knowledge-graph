@@ -2,6 +2,7 @@ import React,{useState,useEffect,useRef} from 'react';
 import {label,isSemantic,hubLabels,mainCluster,galaxyForce,isContextual,canonicalAttestationCount} from './logic.mjs';
 import {t,relationLabel} from './i18n.mjs';
 import {sceneFocus} from './scene-focus.mjs';
+import {defaultGalaxyLabels,showGalaxyNodeLabel} from './galaxy-model.mjs';
 import {layoutLabels} from './label-layout.mjs';
 import './scene-labels.css';
 
@@ -20,13 +21,13 @@ const entity=n=>n.type==='Concept'||n.type==='Person';
 const finite=n=>n&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z);
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EMPTY=[];
-export default function Cosmos({data,pick,path,selected,language,mode,onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,journeyEdgeIds=EMPTY}) {
+export default function Cosmos({data,pick,path,selected,language,mode,topic='all',onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,journeyEdgeIds=EMPTY}) {
  const host=useRef(null), layer=useRef(null), crowding=useRef(null), live=useRef({}), api=useRef({}), [failed,fail]=useState(false),[orbiting,setOrbiting]=useState(()=>!reduceMotion());
- live.current={pick,path,selected,language,orbiting,showAllLabels,inspecting,journeyEdgeIds};
+ live.current={pick,path,selected,language,orbiting,showAllLabels,inspecting,journeyEdgeIds,topic};
  useEffect(()=>{
   let alive=true,g,observer,timer,frame,fade,settled=false,ticks=0,baseline=0,dirty=true,oldCamera='',last=0;
-  let previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1;
-  const parts=[],spheres=new Map(),labelEls=new Map(),hubs=hubLabels(data);
+  let previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
+  const parts=[],spheres=new Map(),labelEls=new Map(),hubs=hubLabels(data),galaxyLabels=mode==='galaxy'?defaultGalaxyLabels(data):new Set();
   const cluster=mode==='full'&&data.collection!=='all'?mainCluster(data):null;
   const mark=()=>{dirty=true;};
   const medium=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,7 +46,9 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
     if(!alive)return;
     g=new ForceGraph3D(host.current,{controlType:'orbit',rendererConfig:{alpha:true,antialias:true}});
     g.renderer().setClearAlpha(0);g.renderer().setPixelRatio(Math.min(window.devicePixelRatio||1,mode==='full'?1.35:1.75));
-    const controls=g.controls();controls.autoRotateSpeed=.28;controls.minDistance=35;controls.maxDistance=4600;
+    const controls=g.controls();controls.autoRotateSpeed=.28;controls.minDistance=35;
+    const updateMaxDistance=()=>{controls.maxDistance=Math.max(4600,((data.galaxyFrame?.rx??0)+150)*4.6*Math.max(1,height/width));};
+    updateMaxDistance();
     const nodes=[...data.nodes.values()].map(n=>{
        const p=mode==='galaxy'?data.positions?.get(n.id):null;
        return p?{...n,...p,fx:p.x,fy:p.y,fz:p.z}:{...n};
@@ -124,7 +127,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
     api.current.focus=focus;
     api.current.zoom=delta=>{
       const target=controls.target,offset=g.camera().position.clone().sub(target),old=offset.length();
-      if(old){offset.setLength(Math.min(4600,Math.max(35,old*(delta<0?.74:1.35))));g.cameraPosition(target.clone().add(offset),target,during(240));mark();}
+      if(old){offset.setLength(Math.min(controls.maxDistance,Math.max(35,old*(delta<0?.74:1.35))));g.cameraPosition(target.clone().add(offset),target,during(240));mark();}
     };
     g.graphData({nodes,links}).showNavInfo(false)
       .nodeLabel(n=>{
@@ -144,6 +147,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
       .nodeThreeObjectExtend(false)
       .nodeVal(n=>radius(n))
       .onNodeClick(n=>live.current.pick('node',n.id))
+      .onNodeHover(n=>{hoveredId=n?.id??null;mark();})
       .onLinkClick(e=>live.current.pick('edge',e.id))
       .cooldownTicks(140).onEngineTick(()=>{mark();if(++ticks===22||ticks===64)focus(true);}).onEngineStop(()=>{settled=true;focus(true);mark();});
     g.d3Force('charge')?.strength(mode==='galaxy'?-120:mode==='full'?-30:-90);
@@ -204,7 +208,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
       if(settled&&!dirty&&oldCamera===cameraKey)return;
       dirty=false;oldCamera=cameraKey;last=now;
       const labels=layer.current;if(!labels||!width||!height)return;
-      const {language,showAllLabels,inspecting}=live.current;
+      const {language,showAllLabels,inspecting,topic}=live.current;
       const x0=width*.5,y0=height*.52,currentDistance=position.distanceTo(controls.target);
       const zoom=Math.max(.1,(baseline||(mode==='full'?900:435))/(currentDistance||1));
       const lang=language==='sinhala'?'si':language==='pali'?'pi-Sinh':'en';
@@ -213,10 +217,11 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
         if(!finite(node))continue;
         const id=node.id,selected=focusSet.selectedNodes.has(id),endpoint=focusSet.endpoints.has(id),neighbor=focusSet.neighbors.has(id),path=focusSet.routeNodes.has(id),isBridge=bridge(node,data);
         const focused=selected||endpoint||neighbor||path;
-        if(focusSet.active&&!focused)continue;
+        const hovered=hoveredId===id;
+        if(focusSet.active&&!focused&&!hovered)continue;
         const canonical=entity(node)&&!isContextual(node),contextual=isContextual(node),vagga=node.type==='Vagga',galaxyTitle=mode==='galaxy'&&node.type==='Collection';
-        if(!focused&&!isBridge&&!galaxyTitle){
-          if(mode==='galaxy'&&zoom<1.4)continue;
+        if(mode==='galaxy'&&!showGalaxyNodeLabel({heading:galaxyTitle,focused,hovered,ranked:galaxyLabels.has(id),canonical,topic,zoom}))continue;
+        if(mode!=='galaxy'&&!focused&&!hovered&&!isBridge){
           if(mode==='full'&&zoom<1.2)continue;
           if(mode==='canonical'&&!(showAllLabels&&canonical)&&!hubs.has(id))continue;
           if(mode==='contextual'&&zoom<1.2&&!hubs.has(id))continue;
@@ -225,7 +230,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
         const isLocal=Math.hypot(screen.x-x0,screen.y-y0)<Math.min(width,height)*.32;
         if(!focused&&mode==='full'&&!isBridge&&!isLocal&&zoom<1.65)continue;
         const font=selected||galaxyTitle?15:focused||isBridge?12:11;
-        candidates.push({id:'node:'+id,nodeId:id,lang,font,...screen,...measure(label(node,language),font),selected,endpoint,neighbor,path,bridge:isBridge||galaxyTitle,canonical,contextual,vagga,local:isLocal,radius:Math.min(20,radius(node)*Math.max(1.25,zoom)),degree:data.links.get(id)?.length??0,kind:'node',emphasis:selected||endpoint||path?'focus':isBridge?'bridge':'plain'});
+        candidates.push({id:'node:'+id,nodeId:id,lang,font,...screen,...measure(label(node,language),font),selected,endpoint,neighbor,path,hovered,bridge:isBridge||galaxyTitle,canonical,contextual,vagga,local:isLocal,radius:Math.min(20,radius(node)*Math.max(1.25,zoom)),degree:data.links.get(id)?.length??0,kind:'node',emphasis:selected||endpoint||path?'focus':isBridge?'bridge':'plain'});
       }
       for(const id of focusSet.pillEdges){
         const e=linkById.get(id),a=e&&nodeById.get(e.source_id),b=e&&nodeById.get(e.target_id);
@@ -259,7 +264,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
       labels.dataset.focusNodes=focusSet.nodeIds.size;
     };
     const motionChange=()=>{style();};medium.addEventListener('change',motionChange);parts.push({dispose:()=>medium.removeEventListener('change',motionChange)});
-    observer=new ResizeObserver(([entry])=>{const r=entry.contentRect;if(r.width&&r.height){width=r.width;height=r.height;g.width(width).height(height);mark();if(settled)focus(true);}});
+    observer=new ResizeObserver(([entry])=>{const r=entry.contentRect;if(r.width&&r.height){width=r.width;height=r.height;updateMaxDistance();g.width(width).height(height);mark();if(settled)focus(true);}});
     observer.observe(host.current);
     document.fonts?.load('650 12px "Noto Sans Sinhala"','සිංහල').then(()=>{if(alive){measurements.clear();mark();}}).catch(()=>{});
     style();frame=requestAnimationFrame(refresh);
@@ -271,7 +276,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
  },[data,mode]);
  useEffect(()=>{api.current.style?.();api.current.focus?.(true);},[path,selected,journeyEdgeIds]);
  useEffect(()=>{api.current.orbit?.();},[orbiting]);
- useEffect(()=>{api.current.mark?.();const after=setTimeout(()=>api.current.mark?.(),280);return()=>clearTimeout(after);},[language,showAllLabels,inspecting]);
+ useEffect(()=>{api.current.mark?.();const after=setTimeout(()=>api.current.mark?.(),280);return()=>clearTimeout(after);},[language,showAllLabels,inspecting,topic]);
  const labelToggle=mode==='canonical'&&onShowAllLabels&&<button type="button" className="all-label-toggle" aria-pressed={showAllLabels} onClick={()=>onShowAllLabels(!showAllLabels)}>{t(language,'showAllLabels')}</button>;
  return <div className="canvas" aria-label={t(language,'graphRegion')}><div className="scene" ref={host}/><div className="scene-label-layer" aria-hidden="true" ref={layer}/><span className="scene-label-hint" ref={crowding} hidden/>{failed&&mode==='galaxy'&&<GalaxyMap data={data} language={language} pick={pick}/>}
  {failed?<div className="canvas-note glass webgl-fallback"><p>{t(language,'webglUnavailable')}</p><button type="button" onClick={onInspect}>{t(language,'openInspector')}</button>{labelToggle}</div>:<div className="camera-tools glass" role="group" aria-label={t(language,'cameraControls')}>
@@ -286,9 +291,10 @@ export default function Cosmos({data,pick,path,selected,language,mode,onInspect,
 function GalaxyMap({data,language,pick}){
  const headings=[...data.nodes.values()].filter(n=>n.type==='Collection'&&data.positions?.has(n.id));
  if(!headings.length)return null;
+ const rx=Math.ceil(Math.max(460,(data.galaxyFrame?.rx??0)+125)),ry=Math.ceil(Math.max(320,(data.galaxyFrame?.ry??0)+125));
  const spot=id=>data.positions?.get(id), show=id=>[spot(id)?.x??0,-(spot(id)?.y??0)];
  return <div className="galaxy-fallback">
-  <svg viewBox="-460 -320 920 640" aria-hidden="true">
+  <svg viewBox={[-rx,-ry,2*rx,2*ry].join(' ')} aria-hidden="true">
    {(data.filaments??[]).map(e=>{
     const [x,y]=show(e.source_id),[a,b]=show(e.target_id);
     return <path key={e.id} d={`M${x} ${y} Q${(x+a)*.46} ${(y+b)*.54} ${a} ${b}`} stroke={e.color} fill="none" opacity=".52"/>;
