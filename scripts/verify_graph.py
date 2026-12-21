@@ -381,6 +381,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv=index['buddhavamsa_opening']
+    by_book['bv'].update(scope='Buddhavaṃsa opening only: Ratanacaṅkamanakaṇḍa 1–81 and Sumedhakathā 1–187, native pages 0–25. Sumedha 4–5 share one exact Sinhala passage; an unpaired Sinhala note is excluded. Later chapters not indexed.',
+        suttas=len(bv['suttas']),segments=len(bv['segments']),book_groups=len(bv['chapters']),numbered_pali_entries=268,range_receipts=1,editorial_labels_excluded=1)
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

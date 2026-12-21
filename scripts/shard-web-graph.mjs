@@ -1,3 +1,4 @@
+import {compactCoreEditorial,coreEditorialEncoding} from '../web/src/core-editorial.mjs';
 import {coreScriptEncoding,compactViewerScript} from '../web/src/core-script.mjs';
 import {coreCatalogEncoding,compactViewerCatalog} from '../web/src/core-catalog.mjs';
 import {coreAnchorEncoding,compactCoreAnchors} from '../web/src/core-anchors.mjs';
@@ -19,7 +20,7 @@ const edgeKeys=['source_id','target_id','relation_type','sutta_ref','status','ed
 const recordKeys=['collection','kind','sutta_id','bjt_anchor','source_commit','anchor_origin','source_entries','bjt_anchor_end'];
 const pick=(object,fields)=>Object.fromEntries(fields.filter(key=>Object.hasOwn(object,key)).map(key=>[key,object[key]]));
 export const schemaVersion=2;
-export const encodePublicViewerCore=core=>compactViewerScript(compactViewerCatalog(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(core)))));
+export const encodePublicViewerCore=core=>compactCoreEditorial(compactViewerScript(compactViewerCatalog(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(core))))));
 const packDir=resolve(root,'packs');
 const readPack=name=>JSON.parse(readFileSync(resolve(packDir,name),'utf8'));
 
@@ -85,7 +86,7 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
     return [book,'data/collections/'+book+'.json'];
   }));
   const manifest=makeManifest(old,{allowFixtures});
-  const manifestBytes=JSON.stringify({schemaVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,coreCatalogEncoding,coreScriptEncoding,manifest,old,includeQuotes});
+  const manifestBytes=JSON.stringify({schemaVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,coreCatalogEncoding,coreScriptEncoding,coreEditorialEncoding,manifest,old,includeQuotes});
   const build_id=createHash('sha256').update(manifestBytes).digest('hex');
   const bucket=collection=>({collection,schema_version:schemaVersion,build_id,nodes:[],edges:[],anchors:{},record_metadata:{},receipts:{}});
   const shards=new Map(Object.keys(web_shards).map(book=>[book,bucket(book)]));

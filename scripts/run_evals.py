@@ -151,6 +151,8 @@ class GroundingOracle:
         elif kind == 'receipt':
             check(self.receipt(data, scope, require_pair=True) == expect['ref'], 'Wrong root citation')
             check(self.graph['anchors'][expect['ref']] == expect['anchor'], 'Golden anchor changed')
+            if 'anchor_end' in expect:
+                check(self.metadata[expect['ref']].get('bjt_anchor_end') == expect['anchor_end'], 'Golden range end changed')
         elif kind == 'segments':
             check(data['sutta_id'] == expect['sutta_id'], 'Wrong sutta')
             check(0 < len(data['segments']) <= limit, 'Sutta segment limit not honored')
@@ -174,7 +176,7 @@ def main():
             p.error('--endpoint must be an HTTPS URL without credentials')
     config = ROOT/'evals'/'golden_queries.json'
     cases = load(config)['cases']
-    check(len(cases) == len({c['id'] for c in cases}) == 174, 'Expected exactly 174 uniquely named golden queries')
+    check(len(cases) == len({c['id'] for c in cases}) == 177, 'Expected exactly 177 uniquely named golden queries')
     graph = args.graph.resolve()
     oracle = GroundingOracle(load(graph), bool(args.endpoint))
     argv = ['node', str(ROOT/'mcp'/'eval-client.mjs'), str(config), str(graph)]

@@ -17,3 +17,13 @@ test('Sinhala wire label encoding refuses damaged markers and escaping',()=>{
   record_encoding:'delta-records-v3',script_encoding:'sinhala-labels-v1',nodes:[['x','Concept',label,'s','e']]
  }),/Invalid packed Sinhala core label/);
 });
+
+test('v2 packs localized manifest values and preserves nested metadata and previous version decoding',()=>{
+ const input={record_encoding:'column-records-v4',nodes:[['x',0,'භව','භවය','Becoming']],
+  manifest:{collections:{x:{id:'x',title:{si:'~ සිංහල',pi:'පාලි',en:'English'},source:{url:'https://example.test'}}},
+    journeys:[{localizations:{si:{title:'සිංහල පියවර',steps:['පළමුව','දෙවනුව']}}}]}};
+ const wire=compactViewerScript(input);
+ assert.notEqual(wire.manifest.collections.x.title.si,input.manifest.collections.x.title.si);
+ assert.deepEqual(restoreViewerScript(JSON.parse(JSON.stringify(wire))),input);
+ assert.deepEqual(restoreViewerScript({...wire,script_encoding:'sinhala-labels-v1',manifest:input.manifest}),input);
+});

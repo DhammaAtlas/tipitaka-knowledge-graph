@@ -174,6 +174,53 @@
     {"id":"path-pv3-dedicated-giving","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"sukha","directed":true,"collection":"pv-3"},"expect":{"kind":"path","first":["dana","conditions","sukha","pv3.6#s15"],"direction":"forward"}},
     {"id":"receipt-pv4-opening","tool":"get_verse_receipt","args":{"ref":"pv4.1#s01","collection":"pv-4"},"expect":{"kind":"receipt","ref":"pv4.1#s01","anchor":"kn-pv/49-2"}},
     {"id":"receipt-pv4-closing","tool":"get_verse_receipt","args":{"ref":"pv4.16#s09","collection":"pv-4"},"expect":{"kind":"receipt","ref":"pv4.16#s09","anchor":"kn-pv/79-12"}},
-    {"id":"path-pv4-eightfold-path-to-deathless","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"pv-4"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","pv4.3#s49"],"direction":"forward"}}
+    {"id":"path-pv4-eightfold-path-to-deathless","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"pv-4"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","pv4.3#s49"],"direction":"forward"}},
+    {
+      "id": "receipt-bv-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv1#s01",
+        "collection": "bv"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv1#s01",
+        "anchor": "kn-bv/0-4"
+      }
+    },
+    {
+      "id": "receipt-bv-sumedha-shared-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv2#s04",
+        "collection": "bv"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv2#s04",
+        "anchor": "kn-bv/9-4",
+        "anchor_end": "kn-bv/9-5"
+      }
+    },
+    {
+      "id": "path-bv-questioning-the-wise",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "pandita",
+        "to_concept": "panna",
+        "directed": true,
+        "collection": "bv"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "pandita",
+          "conditions",
+          "panna",
+          "bv2#s134"
+        ],
+        "direction": "forward"
+      }
+    }
   ]
 }

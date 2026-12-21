@@ -13,3 +13,5 @@
 - Pāyāsivagga raises browser gzip headroom to 1,384 bytes via reversible core transport. This is not evidence that future long books fit; measure on expansion and partition editorial startup data if needed.
 
 - Sunikkhittavagga leaves 362 bytes of browser gzip headroom and 3,400 bytes of MCP gzip headroom under the existing budgets. Profile startup editorial scope and further lossless packing before the next canonical book. Do not raise limits solely to accommodate it.
+
+- Before the next Buddhavaṃsa group, reserve explicit mutually exclusive chapter-to-pack routing for the shared publisher file; keep opening references stable. Opening-candidate web headroom is 1,051 gzip bytes. Recheck alignment, licensing and bundle budgets independently for each later group.

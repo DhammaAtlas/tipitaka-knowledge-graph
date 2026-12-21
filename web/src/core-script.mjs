@@ -1,6 +1,7 @@
 // A versioned, lossless wire alphabet for Sinhala labels. Its printable single-byte
 // alphabet improves gzip efficiency; the live graph/search receive original Unicode.
-export const coreScriptEncoding='sinhala-labels-v1';
+const legacyEncoding='sinhala-labels-v1';
+export const coreScriptEncoding='sinhala-labels-v2';
 const wireAlphabet=[...Array.from({length:95},(_,i)=>String.fromCharCode(32+i))
  .filter(c=>c!=='"'&&c!=='\\'&&c!=='~'),...Array.from({length:36},(_,i)=>String.fromCharCode(0x100+i))];
 const index=new Map(wireAlphabet.map((x,i)=>[x,i]));
@@ -40,13 +41,23 @@ function labels(rows,transform){
   return [row[0],row[1],transform(row[2]),transform(row[3]),...row.slice(4)];
  });
 }
+// The manifest is ordinary data after decoding. Transform values only: keys,
+ // collection order, IDs, hashes and URLs survive byte-for-byte.
+function manifestValues(value,transform){
+ if(typeof value==='string')return transform(value);
+ if(Array.isArray(value))return value.map(item=>manifestValues(item,transform));
+ if(value!==null&&typeof value==='object')return Object.fromEntries(
+  Object.entries(value).map(([key,item])=>[key,manifestValues(item,transform)]));
+ return value;
+}
+const manifest=(core,fn)=>Object.hasOwn(core,'manifest')?{manifest:manifestValues(core.manifest,fn)}:{};
 export function compactViewerScript(core){
  if(!core?.record_encoding||Object.hasOwn(core,'script_encoding'))fail();
- return {...core,nodes:labels(core.nodes,compact),script_encoding:coreScriptEncoding};
+ return {...core,...manifest(core,compact),nodes:labels(core.nodes,compact),script_encoding:coreScriptEncoding};
 }
 export function restoreViewerScript(core){
  if(!Object.hasOwn(core??{},'script_encoding'))return core;
- if(core.script_encoding!==coreScriptEncoding||!core.record_encoding)fail();
+ if(![legacyEncoding,coreScriptEncoding].includes(core.script_encoding)||!core.record_encoding)fail();
  const {script_encoding,...rest}=core;
- return {...rest,nodes:labels(rest.nodes,restore)};
+ return {...rest,...(script_encoding===coreScriptEncoding?manifest(rest,restore):{}),nodes:labels(rest.nodes,restore)};
 }

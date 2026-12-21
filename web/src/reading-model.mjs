@@ -20,6 +20,15 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "This is praise of Gotama alongside past Buddhas, not a claim that virtue alone produces awakening.": "මෙය අතීත බුදුවරුන් සමඟ ගෞතම බුදුන් වහන්සේගේ ගුණ වර්ණනා කිරීමකි. ශීලය පමණක් බෝධියට හේතු වන බවක් නොකියයි.",
+  "Concentration is one of several distinct qualities praised in this stanza.": "සමාධිය මෙහි වර්ණනා කරන වෙන වෙනම ගුණ කිහිපයෙන් එකකි.",
+  "The BJT Sinhala specifies supramundane wisdom; this edge describes an attributed quality.": "සිංහල බුද්ධ ජයන්ති පාඨය ලෝකෝත්තර ප්‍රඥාව විශේෂයෙන් සඳහන් කරයි. මෙම සබැඳිය වර්ණනා කළ ගුණයක් පෙන්වයි.",
+  "This is a visual simile in Sāriputta’s encounter, not a geographical clue.": "මෙය සැරියුත් තෙරුන් බුදුන් වහන්සේ දකින අවස්ථාවේ දෘශ්‍ය උපමාවකි. භූගෝලීය සාක්ෂියක් නොවේ.",
+  "The image is a whole clear pool with blossoming lotuses, not a statement about the physical site.": "උපමාව පිපුණු නෙළුම් සහිත පැහැදිලි විලක් පිළිබඳවය. එය සිද්ධිය වූ ස්ථානය පිළිබඳ ප්‍රකාශයක් නොවේ.",
+  "The Pāli explicitly urges careful practice; the Sinhala makes the local Buddhavaṃsa setting of the exhortation explicit.": "පාලි පාඨය සැලකිල්ලෙන් පිළිපදින්නැයි කියයි. සිංහල පාඨය එම අවවාදයේ බුද්ධවංශ සන්දර්භය පැහැදිලි කරයි.",
+  "The claim concerns release from the round of rebirth, not destroying saṃsāra as a place.": "මෙහි කියන්නේ සංසාර බැඳීමෙන් මිදීම ගැනයි. සංසාරය නම් ස්ථානයක් විනාශ කිරීම ගැන නොවේ.",
+  "In the narrative this is Sumedha’s confidence in the prediction of his awakening.": "කථාව තුළ මෙය තමාගේ අනාගත බුදුවීම පිළිබඳ අනාවැකිය කෙරෙහි සුමේධගේ විශ්වාසයයි.",
+  "The condition is actively questioning the wise, not mere association; the passage addresses Sumedha’s bodhisatta training.": "මෙහි ප්‍රත්‍යය ප්‍රඥාවන්තයන්ගෙන් ප්‍රශ්න ඇසීමයි. හුදු ඇසුර නොවේ. මෙය සුමේධගේ බෝසත් පුහුණුවට අදාළයි.",
   ...backfillConditionsSi,
   "The contrast is about whom to associate with, not an assertion that people belong to fixed classes.":"මෙහි වෙනස කවුරුන් ඇසුරු කළ යුතුද යන්න ගැනයි. මිනිසුන් ස්ථිර වර්ගවලට වෙන් කිරීමක් නොවේ.",
   "This link reflects the final clause on birth as an origin of suffering, not a claim that birth is the only condition.":"දුකට ජාතිය මූලයක් බව දැක්වෙන අවසාන පදය මෙම සම්බන්ධයට අදාළයි. ජාතිය එකම ප්‍රත්‍යය බව මෙයින් නොකියයි.",
