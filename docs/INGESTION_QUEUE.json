@@ -1275,7 +1275,7 @@
         {
           "id": "kn-vv",
           "title": "Vimānavatthu",
-          "status": "pending",
+          "status": "done",
           "source_files": [
             "kn-vv.json"
           ],
@@ -1506,13 +1506,43 @@
             {
               "id": "kn-vv-7",
               "title": "Sunikkhittavagga",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-vv.json"
               ],
-              "source_heading": "kn-vv/89-0"
+              "source_heading": "kn-vv/89-0",
+              "completed_at": "2026-12-21T13:05:11.483909+00:00",
+              "source_sha256": "ef5af8cabf1b86bcc0d190fd18f1ba78d5dc41190063a5ae8052ca07f1819a0a",
+              "collection": "vv-7",
+              "canonical_book": "vv",
+              "sutta_count": 11,
+              "receipt_count": 173,
+              "range_receipt_count": 4,
+              "verified_edge_count": 290,
+              "verified_mention_count": 96,
+              "semantic_receipt_count": 10,
+              "distinct_semantic_receipts": 9,
+              "canonical_targets": 64,
+              "total_verified_edges": 12644,
+              "total_exact_receipts": 6410,
+              "canonical_cross_text_hubs": 86,
+              "code_commit": "89861e1ee81909d23b8554021aca714c8c97a603",
+              "asset_commit": "a0a06f7bc55ae7e1f558bd7487cf04f3d14fb100",
+              "asset_tree": "ef5f99cee97d8b224fdabf68fbcd5ef5f02eabfb",
+              "ci_run_id": 50806518536,
+              "feature_ci_run_id": 50802204576,
+              "unit_tests_passed": 288,
+              "grounding": {
+                "local_passed": 162,
+                "live_passed": 162,
+                "total": 162,
+                "receipt_occurrences_checked": 445
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_62f58c6bd5f08191a9ace3df0b075ecd",
+              "site_deployment": "appgdep_6b2923f8d14881919246e753ec052ad9"
             }
-          ]
+          ],
+          "completed_at": "2026-12-21T13:05:11.483909+00:00"
         },
         {
           "id": "kn-pv",
@@ -1881,15 +1911,15 @@
     }
   ],
   "latest_release": {
-    "collection": "vv-6",
-    "unit": "kn-vv-6",
-    "verified_edges": 12354,
-    "cross_text_hubs": 85,
-    "hubs_in_all_released_canonical_books": 18,
+    "collection": "vv-7",
+    "unit": "kn-vv-7",
+    "verified_edges": 12644,
+    "cross_text_hubs": 86,
+    "hubs_in_all_released_canonical_books": 19,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 6237,
+    "exact_receipts": 6410,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T12:05:40.996339+00:00"
+    "completed_at": "2026-12-21T13:05:11.483909+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
