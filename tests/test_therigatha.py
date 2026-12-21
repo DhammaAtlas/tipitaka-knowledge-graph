@@ -102,3 +102,18 @@ class TherigathaSevenTests(unittest.TestCase):
         altered['pages'][22]['sinh']['entries'][0]['text']='185. wrong alignment'
         with self.assertRaisesRegex(ValueError,'Unexpected paired'):
             build_therigatha_seven(json.dumps(altered).encode(),b'')
+
+class TherigathaEightElevenTests(unittest.TestCase):
+    def test_native_numbering_gap_and_extent(self):
+        from ingest_therigatha import build_therigatha_eight_eleven
+        raw=read_raw('kn-thig.json')
+        book=build_therigatha_eight_eleven(raw,b'')
+        rows=book['segments']
+        self.assertEqual((len(book['chapters']),len(book['suttas']),len(rows),book['range_receipts']),(3,3,31,0))
+        self.assertEqual([s['heading_anchor'] for s in book['suttas']],['kn-thig/23-11','kn-thig/24-12','kn-thig/25-14'])
+        self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],list(range(196,224)))
+        self.assertEqual((rows[0]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-thig/23-2','kn-thig/25-13'))
+        altered=json.loads(raw)
+        altered['pages'][25]['sinh']['entries'][0]['text']='10. unexpected chapter'
+        with self.assertRaisesRegex(ValueError,'Unexpected Therīgāthā end boundary'):
+            build_therigatha_eight_eleven(json.dumps(altered).encode(),b'')

@@ -59,3 +59,11 @@ test('all 24 chapter 7 bilingual pairs match the Python index',{skip:!raw},async
  b.pages[22].sinh.entries[0].text='185. wrong alignment';
  assert.throws(()=>buildThigSevenMap(b),/Unexpected Therīgāthā paired passage/);
 });
+test('all 31 exact receipts preserve the native 8, 9, 11 sequence',{skip:!raw},async()=>{
+ const {buildThigEightElevenMap}=await import('./thig-source.mjs'), b=JSON.parse(raw), m=buildThigEightElevenMap(b);
+ const section=JSON.parse(await readFile(new URL('../../data/processed/verses.json',import.meta.url))).therigatha_eight_eleven;
+ assert.equal(m.size,31);
+ for(const {id,bjt_anchor,pali,sinhala} of section.segments)assert.deepEqual(m.get(id),{sutta_ref:id,bjt_anchor,pali,sinhala});
+ b.pages[25].sinh.entries[0].text='10. unexpected chapter';
+ assert.throws(()=>buildThigEightElevenMap(b),/Unexpected Therīgāthā end boundary/);
+});

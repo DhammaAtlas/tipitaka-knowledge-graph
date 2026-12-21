@@ -27,12 +27,21 @@ def build_therigatha_six(raw,_crosswalk):
 def build_therigatha_seven(raw,_crosswalk):
     return _build(raw,[((21,0),(23,0),175,7,3,"Sattanipāta · Seven-Verse Chapter")],7,"thig-7","thig105.")
 
-def _build(raw,plan,first_nipata,shard,prefix):
+def build_therigatha_eight_eleven(raw,_crosswalk):
+    plan=[
+        ((23,0),(24,0),196,8,1,"Aṭṭhakanipāta · Eight-Verse Chapter"),
+        ((24,0),(25,0),204,9,1,"Navakanipāta · Nine-Verse Chapter"),
+        ((25,0),(26,0),213,11,1,"Ekādasakanipāta · Eleven-Verse Chapter"),
+    ]
+    return _build(raw,plan,8,"thig-8-11","thig106.",(8,9,11,12))
+
+def _build(raw,plan,first_nipata,shard,prefix,boundaries=None):
     book=json.loads(raw); pages=book['pages']
     if book['filename']!=FILE or len(pages)!=55:
         raise ValueError('Unexpected Therīgāthā source')
     chapters,suttas,segments=[],[],[]
-    for n,(start,end,first,size,count,title) in enumerate(plan,first_nipata):
+    chapters_in_source=boundaries or range(first_nipata,first_nipata+len(plan)+1)
+    for n,following_n,(start,end,first,size,count,title) in zip(chapters_in_source[:-1],chapters_in_source[1:],plan,strict=True):
         pairs=[]
         for page in range(start[0],end[0]):
             a,b=(pages[page][lane]['entries'] for lane in ('pali','sinh'))
@@ -41,7 +50,7 @@ def _build(raw,plan,first_nipata,shard,prefix):
         group=len(chapters)+1
         for lane in ('pali','sinh'):
             following=pages[end[0]][lane]['entries'][end[1]]
-            if following['type']!='heading' or following['level']!=2 or not following['text'].startswith(f'{n+1}. '):
+            if following['type']!='heading' or following['level']!=2 or not following['text'].startswith(f'{following_n}. '):
                 raise ValueError('Unexpected Therīgāthā end boundary')
         _,p,s=pairs[0]
         if any(x['type']!='heading' or x['level']!=2 or not x['text'].startswith(f'{n}. ') for x in (p,s)):

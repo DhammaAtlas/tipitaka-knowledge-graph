@@ -207,4 +207,12 @@ export const backfillConditionsSi=Object.freeze({
   "This is Upacālā’s answer, not Māra’s invitation to sensual enjoyment in the preceding verse.": "මෙය උපචාලා තෙරණියගේ පිළිතුරයි. පෙර ගාථාවේ මාරයා කාමරතියට කළ ආරාධනය නොවේ.",
   "The examples are kinds of suffering to which birth exposes one, not a claim that every person experiences each injury.": "උපත නිසා මුහුණ දිය හැකි දුක් සඳහා නිදසුන් දක්වයි. සෑම අයකුටම ඒ සෑම හානියක්ම සිදුවන බව නොකියයි.",
   "The next verse specifies the four truths and path. The claim concerns practising that teaching, not mere listening.": "ඊළඟ ගාථාව සතර ආර්ය සත්‍ය හා මඟ දක්වයි. මෙහි අදාළ වන්නේ ඒ දහම අනුව පුහුණුවීමයි. ඇසීම පමණක් නොවේ.",
+  "The verse names ethical conduct with restraint of the senses; it does not present ethical conduct alone as sufficient.": "ගාථාව ශීලය හා ඉන්ද්‍රිය සංවරය එකට සඳහන් කරයි. ශීලය පමණක් ප්‍රමාණවත් බව නොකියයි.",
+  "The preceding stanza identifies the devas. The claim concerns continued becoming while not having gone beyond identity.": "පෙර ගාථාවේ දෙවියෝ හඳුන්වා දී ඇත. මෙහි අදාළ වන්නේ සක්කාය නොඉක්මවා භවයෙන් භවයට පැවතීමයි.",
+  "The parent’s warning concerns recurrent suffering and BJT Sinhala explicitly identifies the entanglement as craving.": "මවගේ අවවාදය නැවත නැවත ඇති වන දුක ගැනයි. බුද්ධ ජයන්ති සිංහල පාඨය මෙහි බැඳීම තෘෂ්ණාව ලෙස හඳුන්වයි.",
+  "These sages have also ended doubt and trained their faculties. The verse is not about ordinary sensory pleasure.": "මේ මුනිවරු සැකය ද දුරු කර ඉඳුරන් දමනය කළ අය වෙති. ගාථාව සාමාන්‍ය ඉන්ද්‍රිය සැප ගැන නොවේ.",
+  "The instruction concerns developing the path, not merely knowing its name.": "මෙහි උපදෙස මඟ වැඩීම ගැනයි. මඟේ නම දැන සිටීම පමණක් ගැන නොවේ.",
+  "The endpoint is the destruction of the taints. The verse does not name a particular absorption stage, and the meditation is heedful.": "අවසානය ලෙස ආස්‍රව ක්ෂය වීම දැක්වේ. නිශ්චිත ධ්‍යාන මට්ටමක් ගාථාවේ සඳහන් නොවේ. භාවනාව අප්‍රමාදීව සිදු වේ.",
+  "BJT Sinhala identifies the peace as Nibbāna and glosses the sustained effort in terms of the four right efforts.": "බුද්ධ ජයන්ති සිංහල පාඨය ශාන්තිය නිවන් ලෙස හඳුන්වා, දිගටම කළ වීර්යය සතර සම්‍යක් ප්‍රධාන වශයෙන් විස්තර කරයි.",
+  "The path leads to realization; the verse does not say it manufactures the unconditioned.": "මඟ නිවන් පසක් කිරීමට මඟ පාදයි. එය අසංඛතය උපදවන බව ගාථාවේ නොකියයි.",
 });

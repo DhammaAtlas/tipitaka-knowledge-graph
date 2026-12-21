@@ -5,11 +5,12 @@ export const buildThigThreeFourMap=book=>buildThigMap(book,THREE_FOUR,'thig102.'
 export const buildThigFiveMap=book=>buildThigMap(book,[[5,11,0,17,67,5,12]],"thig103.");
 export const buildThigSixMap=book=>buildThigMap(book,[[6,17,0,21,127,6,8]],"thig104.");
 export const buildThigSevenMap=book=>buildThigMap(book,[[7,21,0,23,175,7,3]],"thig105.");
+export const buildThigEightElevenMap=book=>buildThigMap(book,[[8,23,0,24,196,8,1],[9,24,0,25,204,9,1,11],[11,25,0,26,213,11,1]],"thig106.");
 function buildThigMap(book,plan,prefix){
  if(book?.filename!=='kn-thig'||book.pages?.length!==55)throw Error('Unexpected Therīgāthā source.');
  const refs=new Map();
  let serial=0;
- for(const [n,start,skip,end,first,size,count] of plan){
+ for(const [n,start,skip,end,first,size,count,following=n+1] of plan){
   const rows=book.pages.slice(start,end).flatMap((page,i)=>{
    const a=page.pali.entries,b=page.sinh.entries;
    if(a.length!==b.length)throw Error('Unaligned Therīgāthā source lanes.');
@@ -17,7 +18,7 @@ function buildThigMap(book,plan,prefix){
   });
   for(const lane of ['pali','sinh']){
    const next=book.pages[end][lane].entries[0];
-   if(next.type!=='heading'||next.level!==2||!next.text.startsWith((n+1)+'. '))throw Error('Unexpected Therīgāthā end boundary.');
+   if(next.type!=='heading'||next.level!==2||!next.text.startsWith(following+'. '))throw Error('Unexpected Therīgāthā end boundary.');
   }
   if(rows[0].slice(2).some(x=>x.type!=='heading'||x.level!==2||!x.text.startsWith(n+'. '))||
     rows.length!==2+count*(size+3)||rows.at(-1).slice(2).some(x=>x.type!=='centered'||x.level!==2))throw Error('Unexpected Therīgāthā chapter extent.');
