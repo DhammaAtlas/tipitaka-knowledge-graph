@@ -1235,12 +1235,40 @@
             {
               "id": "kn-thig-maha",
               "title": "Mahānipāta · Great Chapter",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-thig.json"
               ],
               "source_heading": "kn-thig/47-0",
-              "continuation_note": "Native BJT 447–521 and Sumedhā attribution. The whole-book tally and colophon are not separate sutta receipts."
+              "continuation_note": "Native BJT 447–521 and Sumedhā attribution. The whole-book tally and colophon are not separate sutta receipts.",
+              "completed_at": "2026-12-21T06:43:13.323294+00:00",
+              "source_sha256": "d2ab43060653e1430dabc3a32bead4ce0e62a06bc8b2efab91a7ef8aedd3773c",
+              "collection": "thig-8-11",
+              "canonical_book": "thig",
+              "sutta_count": 1,
+              "receipt_count": 76,
+              "range_receipt_count": 0,
+              "verified_edge_count": 134,
+              "verified_mention_count": 46,
+              "semantic_receipt_count": 11,
+              "canonical_targets": 64,
+              "total_verified_edges": 10863,
+              "total_exact_receipts": 5400,
+              "canonical_cross_text_hubs": 81,
+              "code_commit": "fa6d1b00f6483791d6b258de587140a9775f639c",
+              "asset_commit": "54f8289c6b9f0b7a732ba4e0ca607fd36d423dac",
+              "asset_tree": "e3d67bec07067d72e46b149d4110e70649094565",
+              "ci_run_id": 50744870580,
+              "feature_ci_run_id": 50744630153,
+              "unit_tests_passed": 251,
+              "grounding": {
+                "local_passed": 141,
+                "live_passed": 141,
+                "total": 141,
+                "receipt_occurrences_checked": 406
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_d854e45b12ec8191b0d72329fccdad50",
+              "site_deployment": "appgdep_6b28ca764b4c81919f4a610e679810ec"
             }
           ]
         },
@@ -1620,14 +1648,14 @@
   ],
   "latest_release": {
     "collection": "thig-8-11",
-    "unit": "kn-thig-40",
-    "verified_edges": 10729,
-    "cross_text_hubs": 80,
+    "unit": "kn-thig-maha",
+    "verified_edges": 10863,
+    "cross_text_hubs": 81,
     "hubs_in_all_released_canonical_books": 20,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 5324,
+    "exact_receipts": 5400,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T06:02:25.438429+00:00"
+    "completed_at": "2026-12-21T06:43:13.323294+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
