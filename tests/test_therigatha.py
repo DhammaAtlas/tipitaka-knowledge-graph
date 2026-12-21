@@ -88,3 +88,17 @@ class TherigathaSixTests(unittest.TestCase):
         altered['pages'][20]['sinh']['entries'][12]['text']='171. unexpected translation'
         with self.assertRaisesRegex(ValueError,'170–171 alignment'):
             build_therigatha_six(json.dumps(altered).encode(),b'')
+
+class TherigathaSevenTests(unittest.TestCase):
+    def test_exact_extent_and_continuation_across_pages(self):
+        from ingest_therigatha import build_therigatha_seven
+        raw=read_raw('kn-thig.json')
+        book=build_therigatha_seven(raw,b'')
+        rows=book['segments']
+        self.assertEqual((len(book['chapters']),len(book['suttas']),len(rows),book['range_receipts']),(1,3,24,0))
+        self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],list(range(175,196)))
+        self.assertEqual((rows[0]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-thig/21-2','kn-thig/22-13'))
+        altered=json.loads(raw)
+        altered['pages'][22]['sinh']['entries'][0]['text']='185. wrong alignment'
+        with self.assertRaisesRegex(ValueError,'Unexpected paired'):
+            build_therigatha_seven(json.dumps(altered).encode(),b'')

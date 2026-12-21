@@ -198,4 +198,13 @@ export const backfillConditionsSi=Object.freeze({
   "The destination is cessation in the context of fully known suffering and the ending of its cause, not that the path produces the unconditioned.": "මෙහි ගමනාන්තය දුක පිරිසිඳ දැන එහි හේතුව නැසීමේ පසුබිම තුළ නිරෝධයයි. මඟින් අසංඛතය උපදවන බව නොවේ.",
   "This concerns a deceiving mind together with ignorance and delight in Māra’s domain, not all mental activity.": "මෙහි අදාළ වන්නේ මුළා කරන සිත සමඟ අවිද්‍යාව සහ මාර විෂයෙහි ඇලීමයි. සියලු චිත්ත ක්‍රියා නොවේ.",
   "Ignorance is one condition among the factors named, not the sole factor asserted in this verse.": "මෙහි අවිද්‍යාව සඳහන් කළ ප්‍රත්‍ය අතරින් එකකි. ගාථාව එය එකම ප්‍රත්‍ය බව නොකියයි.",
+  "The examination follows settling the mind. The negative expression “not as self” is explicit in Pāli.": "සිත එකඟ කළ පසු සංස්කාර විමසීම මෙහි අදාළ වේ. ආත්ම වශයෙන් නොදකින ලෙස පාලි පාඨය පැහැදිලිව කියයි.",
+  "BJT Sinhala identifies the darkness as delusion. The earlier instruction includes concentrated examination of formations.": "බුද්ධ ජයන්ති සිංහල පාඨය අඳුර මෝහය ලෙස හඳුන්වයි. පෙර උපදෙසට එකඟ සිතින් සංස්කාර විමසීම ඇතුළත් වේ.",
+  "Mindfulness is named with developed faculties, not as a sufficient practice in isolation.": "සිහිය වැඩූ ඉඳුරන් සමඟ සඳහන් වේ. සිහිය පමණක් ප්‍රමාණවත් බව මෙහි නොකියයි.",
+  "The verse describes the peaceful state, not ordinary sensory pleasure.": "ගාථාව ශාන්ත පදය ගැනයි. සාමාන්‍ය ඉන්ද්‍රිය සැප ගැන නොවේ.",
+  "It is the path named in the sequence of the four truths.": "මෙය සතර ආර්ය සත්‍ය අනුපිළිවෙළෙහි සඳහන් මාර්ගයයි.",
+  "Craving and delusion are addressed together. The repeated wording in verse 195 supplies no additional claim here.": "තෘෂ්ණාව සහ මෝහය දෙකම එකට සඳහන් වේ. 195 ගාථාවේ නැවත එන වදන් වෙනම සම්බන්ධයක් ලෙස මෙහි ගණන් නොගනී.",
+  "This is Upacālā’s answer, not Māra’s invitation to sensual enjoyment in the preceding verse.": "මෙය උපචාලා තෙරණියගේ පිළිතුරයි. පෙර ගාථාවේ මාරයා කාමරතියට කළ ආරාධනය නොවේ.",
+  "The examples are kinds of suffering to which birth exposes one, not a claim that every person experiences each injury.": "උපත නිසා මුහුණ දිය හැකි දුක් සඳහා නිදසුන් දක්වයි. සෑම අයකුටම ඒ සෑම හානියක්ම සිදුවන බව නොකියයි.",
+  "The next verse specifies the four truths and path. The claim concerns practising that teaching, not mere listening.": "ඊළඟ ගාථාව සතර ආර්ය සත්‍ය හා මඟ දක්වයි. මෙහි අදාළ වන්නේ ඒ දහම අනුව පුහුණුවීමයි. ඇසීම පමණක් නොවේ.",
 });

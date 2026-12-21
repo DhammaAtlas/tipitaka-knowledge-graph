@@ -24,6 +24,9 @@ def build_therigatha_five(raw,_crosswalk):
 def build_therigatha_six(raw,_crosswalk):
     return _build(raw,[((17,0),(21,0),127,6,8,"Chakkanipāta · Six-Verse Chapter")],6,"thig-6","thig104.")
 
+def build_therigatha_seven(raw,_crosswalk):
+    return _build(raw,[((21,0),(23,0),175,7,3,"Sattanipāta · Seven-Verse Chapter")],7,"thig-7","thig105.")
+
 def _build(raw,plan,first_nipata,shard,prefix):
     book=json.loads(raw); pages=book['pages']
     if book['filename']!=FILE or len(pages)!=55:

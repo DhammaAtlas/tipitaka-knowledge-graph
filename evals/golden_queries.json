@@ -120,6 +120,9 @@
     {"id":"receipt-thig-six-opening","tool":"get_verse_receipt","args":{"ref":"thig104.1#s01","collection":"thig-6"},"expect":{"kind":"receipt","ref":"thig104.1#s01","anchor":"kn-thig/17-2"}},
     {"id":"receipt-thig-six-merged-170-171","tool":"get_verse_receipt","args":{"ref":"thig104.8#s02","collection":"thig-6"},"expect":{"kind":"receipt","ref":"thig104.8#s02","anchor":"kn-thig/20-11"}},
     {"id":"path-thig-six-craving-conditions-suffering","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"thig-6"},"expect":{"kind":"path","first":["tanha","conditions","dukkha","thig104.6#s02"],"direction":"forward"}},
+    {"id":"receipt-thig-seven-opening","tool":"get_verse_receipt","args":{"ref":"thig105.1#s01","collection":"thig-7"},"expect":{"kind":"receipt","ref":"thig105.1#s01","anchor":"kn-thig/21-2"}},
+    {"id":"receipt-thig-seven-upacala-attribution","tool":"get_verse_receipt","args":{"ref":"thig105.3#s08","collection":"thig-7"},"expect":{"kind":"receipt","ref":"thig105.3#s08","anchor":"kn-thig/22-13"}},
+    {"id":"path-thig-seven-birth-leads-to-death","tool":"find_sutta_path","args":{"from_concept":"jati","to_concept":"marana","directed":true,"collection":"thig-7"},"expect":{"kind":"path","first":["jati","leads_to","marana","thig105.3#s03"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }
