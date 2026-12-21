@@ -22,3 +22,20 @@ test('invalid prefix lengths and editorial back references fail closed',()=>{
  b.edges[2][2]=[null,0];
  assert.throws(()=>restoreCoreFrontcode(b),/Invalid front-coded/);
 });
+
+test('Bilingual label prefixes stay exact and prior viewer cores still decode',()=>{
+ const source={record_encoding:'column-records-v4',nodes:[
+  ['x',0,'~:abcdefghijkl','~:abcdefghijkl-m','One'],
+  ['y',0,'~:abcdefg12345','~:abcdefg12345-z','Two'],
+ ],edges:[[],[],[['Scoped claim',['Scoped claim']]]]};
+ const encoded=compactCoreFrontcode(source);
+ assert.equal(encoded.frontcode_encoding,'front-code-v2');
+ assert.deepEqual(encoded.nodes[0][3],[14,'-m',1]);
+ assert.deepEqual(restoreCoreFrontcode(encoded),source);
+ const legacy={...encoded,frontcode_encoding:'front-code-v1',nodes:source.nodes};
+ assert.deepEqual(restoreCoreFrontcode(legacy),source);
+ assert.throws(()=>restoreCoreFrontcode({...encoded,frontcode_encoding:'front-code-v1'}),/Invalid front-coded/);
+ const corrupted=structuredClone(encoded);
+ corrupted.nodes[0][3]=[500,'-m',1];
+ assert.throws(()=>restoreCoreFrontcode(corrupted),/Invalid front-coded/);
+});

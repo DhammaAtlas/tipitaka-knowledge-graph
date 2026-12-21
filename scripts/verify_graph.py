@@ -15,6 +15,11 @@ EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_p
 # Bilingual spellings in these exact new receipts name people, a monastery,
 # or a royal title; they do not attest the canonical concept.
 BV_NAME_OVERLAP={
+    ('bv13.13#s20','citta'),('bv13.14#s19','citta'),('bv13.15#s18','citta'),
+    ('bv13.13#s33','dhamma'),('bv13.13#s34','dhamma'),('bv13.14#s32','dhamma'),
+    ('bv13.15#s01','dhamma'),('bv13.15#s03','dhamma'),('bv13.15#s06','dhamma'),
+    ('bv13.15#s25','dhamma'),('bv13.15#s29','dhamma'),('bv13.15#s30','dhamma'),
+    ('bv13.15#s37','dhamma'),('bv13.15#s27','punna'),
     ('bv10.10#s20','citta'),('bv10.11#s21','citta'),('bv10.12#s23','citta'),('bv10.12#s42','citta'),
     ('bv10.11#s39','wheel'),('bv10.12#s11','wheel'),('bv10.12#s48','sila'),
     ('bv7.7#s22','citta'),('bv7.8#s21','citta'),('bv7.9#s23','citta'),
@@ -392,6 +397,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv_fifth=index['buddhavamsa_thirteen_to_fifteen']
+    by_book['bv-13-15'].update(scope='BJT Buddhavaṃsa chapters 13–15: Piyadassī, Atthadassī and Dhammadassī. All 114 numbered rows in source-array pages 72–80 have a 1:1 Sinhala translation. Headings and closing markers are excluded.',
+        suttas=len(bv_fifth['suttas']),segments=len(bv_fifth['segments']),book_groups=len(bv_fifth['chapters']),numbered_pali_entries=114,range_receipts=0)
     bv_fourth=index['buddhavamsa_ten_to_twelve']
     by_book['bv-10-12'].update(scope='BJT Buddhavaṃsa chapters 10–12: Padumuttara, Sumedha and Sujāta. All 134 numbered rows in source-array pages 60–71 have a 1:1 Sinhala translation. Headings and closing markers are excluded.',
         suttas=len(bv_fourth['suttas']),segments=len(bv_fourth['segments']),book_groups=len(bv_fourth['chapters']),numbered_pali_entries=134,range_receipts=0)

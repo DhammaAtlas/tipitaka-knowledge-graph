@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
-import {buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
+import {buildBvThirteenToFifteenMap,buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
 import {normalizeManifest} from './manifest.mjs';
 import {createInlineReceiptLoader} from './inline-source.mjs';
 
@@ -113,4 +113,22 @@ test('Buddhavaṃsa 10–12 resolves all 134 native paired receipts without cros
  }
  book.pages[72].sinh.entries[0].text='12. Wrong boundary';
  assert.throws(()=>buildBvTenToTwelveMap(book),/Unexpected Buddhavaṃsa/);
+});
+
+test('Buddhavaṃsa 13–15 resolves all 114 native paired receipts without crossing into chapter 16', {skip:!raw},async()=>{
+ const book=JSON.parse(raw),map=buildBvThirteenToFifteenMap(book);
+ assert.equal(map.size,114);
+ assert.equal(map.get('bv13.13#s01').bjt_anchor,'kn-bv/72-1');
+ assert.equal(map.get('bv13.15#s37').bjt_anchor,'kn-bv/80-11');
+ const manifest=normalizeManifest({schema_version:2,build_id:'bv1315-test',manifest:{collections:{bv:meta,
+   'bv-13-15':{...meta,ref_prefix:'bv13.',source:{...meta.source,reader:'bv-13-15'}}}}});
+ const load=createInlineReceiptLoader({digest:bytes=>webcrypto.subtle.digest('SHA-256',bytes),fetchSource:async()=>new Response(raw)});
+ for(const pair of map.values()){
+   const [page,row]=pair.bjt_anchor.split('/')[1].split('-').map(Number);
+   assert.equal(pair.pali,book.pages[page].pali.entries[row].text);
+   assert.equal(pair.sinhala,book.pages[page].sinh.entries[row].text);
+   assert.deepEqual(await load({manifest,sutta_ref:pair.sutta_ref,bjt_anchor:pair.bjt_anchor,record:{collection:'bv-13-15'}}),pair);
+ }
+ book.pages[81].sinh.entries[0].text='15. Wrong boundary';
+ assert.throws(()=>buildBvThirteenToFifteenMap(book),/Unexpected Buddhavaṃsa/);
 });

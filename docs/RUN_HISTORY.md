@@ -20,3 +20,5 @@
 - Buddhavaṃsa 7–9 candidate: 127 exact 1:1 bilingual receipts, 38 verified mentions and eight scoped links. Seven apparent bilingual hits are held as name/title overlaps. This is a candidate record; the queue separately tracks CI and verified live delivery.
 
 - Buddhavaṃsa 10–12 candidate: 134 exact bilingual pairs, 30 verified mentions and eight scoped semantic links. Seven bilingual proper-name/title matches were held back. Main and public release status are tracked in the queue, not inferred from this entry.
+
+- Buddhavaṃsa 13–15 candidate: 114 exact bilingual pairs, 31 verified mentions, eight scoped semantic claims, and 119 quarantined mentions (14 exact name/title matches). Lossless same-node front coding preserves the English, Sinhala and Pāli strings while keeping the browser core inside budget. Queue completion and live delivery are verified separately.

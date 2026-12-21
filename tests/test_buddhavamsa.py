@@ -97,3 +97,19 @@ class BuddhavamsaTests(unittest.TestCase):
         book['pages'][72]['sinh']['entries'][0]['text']='12. Wrong boundary'
         with self.assertRaises(ValueError):
             build_buddhavamsa_ten_to_twelve(json.dumps(book),None)
+    def test_thirteen_to_fifteen_replays_every_native_pair(self):
+        from ingest_buddhavamsa import build_buddhavamsa_thirteen_to_fifteen
+        result=build_buddhavamsa_thirteen_to_fifteen(self.raw,None)
+        rows=result['segments']
+        self.assertEqual([s['segment_count'] for s in result['suttas']],[39,38,37])
+        self.assertEqual(result['range_receipts'],0)
+        self.assertEqual((rows[0]['id'],rows[0]['bjt_anchor']),('bv13.13#s01','kn-bv/72-1'))
+        self.assertEqual((rows[-1]['id'],rows[-1]['bjt_anchor']),('bv13.15#s37','kn-bv/80-11'))
+        book=json.loads(self.raw)
+        for r in rows:
+            p,i=r['source_page'],r['source_entry']
+            self.assertEqual(r['pali'],book['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(r['sinhala'],book['pages'][p]['sinh']['entries'][i]['text'])
+        book['pages'][76]['sinh']['entries'][1]['text']='11. Incorrect verse numbering'
+        with self.assertRaises(ValueError):
+            build_buddhavamsa_thirteen_to_fifteen(json.dumps(book),None)

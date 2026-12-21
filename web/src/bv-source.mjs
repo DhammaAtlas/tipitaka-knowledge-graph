@@ -104,3 +104,7 @@ function buildBvBiographyMap(book,layout,nextPage,nextChapter,prefix,shared,expe
  if(map.size!==expected)fail('total');
  return map;
 }
+
+export function buildBvThirteenToFifteenMap(book){
+ return buildBvBiographyMap(book,[[13,72,74,14,39],[14,75,77,14,38],[15,78,80,12,37]],81,16,'bv13.',null,114);
+}

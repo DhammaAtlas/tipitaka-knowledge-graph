@@ -20,6 +20,14 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "Piyadassī dispels darkness before turning the Dhamma wheel; BJT Sinhala identifies the darkness as delusion.": "පියදස්සී බුදුන් දම්සක් පැවැත්වීමට පෙර දුරු කළ අඳුර සිංහල පාඨය මෝහය ලෙස දක්වයි.",
+  "Piyadassī teaches the Dhamma to dispel the wrong view of the deity Sudassana.": "පියදස්සී බුදුන් සුදස්සන දෙව්රජුගේ මිථ්‍යාදෘෂ්ටිය දුරු කරමින් දහම් දෙසති.",
+  "In this account, hearing Piyadassī’s Dhamma inspires confidence (pasāda) in the brahmin Kassapa.": "මෙම කථාවේ කාශ්‍යප බමුණා පියදස්සී බුදුන්ගේ දහම අසා පැහැදෙයි. මෙහි ප්‍රසාදය යන්න විශ්වාසයේ ප්‍රකාශයකි.",
+  "Kassapa offers the monastery to Piyadassī, then undertakes refuge and the five precepts; no universal causal claim is made.": "කාශ්‍යප බමුණා පියදස්සී බුදුන්ට ආරාමය පූජා කර සරණ හා පන්සිල් සමාදන් වෙයි. මෙය හැම දානයකම ඵලයක් පිළිබඳ ප්‍රකාශයක් නොවේ.",
+  "Atthadassī turns the Dhamma wheel and is pictured as satisfying the world with the Deathless; this is teaching imagery, not a claim that every hearer attains Nibbāna.": "අත්ථදස්සී බුදුන් දම්සක් පවත්වා ලොව අමාවෙන් සැතැප්වූ බව උපමාවෙන් දක්වයි. සියලු අසන්නන් නිවන් ලැබූ බවක් නොකියයි.",
+  "The arahants in Atthadassī’s assemblies are described as peaceful in mind.": "අත්ථදස්සී බුදුන්ගේ ශ්‍රාවක සන්නිපාතවල රහතුන් සන්සුන් සිත් ඇති අය ලෙස දක්වයි.",
+  "Atthadassī’s passing illustrates impermanence through the simile of fire when fuel is exhausted. The scope is conditioned life, not Nibbāna.": "ඉන්ධන අවසන් වූ විට ගින්න නිවෙන උපමාවෙන් අත්ථදස්සී බුදුන්ගේ ජීවිතයේ අනිත්‍යතාව දක්වයි. මෙය නිවන අනිත්‍ය බවක් නොකියයි.",
+  "The chapter reports Dhammadassī’s final extinguishment at Kesārāma, not his first realization of Nibbāna.": "මෙහි දැක්වෙන්නේ ධම්මදස්සී බුදුන් කෙසාරාමයෙහි පිරිනිවන් පෑමයි; පළමුවරට නිවන් අවබෝධ කළ අවස්ථාව නොවේ.",
   "Padumuttara guides many across; BJT Sinhala names what they cross as saṃsāra.": "පියුමතුරා බුදුන් බොහෝ දෙනා එතෙර කරවති. සිංහල බුද්ධ ජයන්ති පාඨය එය සසරින් එතෙර කිරීමක් ලෙස දක්වයි.",
   "Jaṭila gives robes with food to the Saṅgha headed by Padumuttara.": "ජටිල තෙම පියුමතුරා බුදුන් ප්‍රමුඛ සංඝයාට ආහාර සහ සිවුරු පූජා කරයි.",
   "Padumuttara establishes visiting ascetics in the five precepts.": "පියුමතුරා බුදුන් පැමිණි තීර්ථකයන් පන්සිල්හි පිහිටුවති.",

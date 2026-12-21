@@ -1,9 +1,10 @@
 // Additional lossless compression for adjacent labels and repeated editorial scope.
 // Apply to the wire representation, after script and editorial encoding.
-const encoding='front-code-v1';
+const legacyEncoding='front-code-v1';
+const encoding='front-code-v2';
 const labelColumns=[0,2,3,4];
 const bad=()=>{throw Error('Invalid front-coded graph core.');};
-function transform(core,decode){
+function transform(core,decode,localLabels=true){
  if(core.record_encoding!=='column-records-v4'||!Array.isArray(core.nodes)||
     !Array.isArray(core.edges)||core.edges.length!==3||!Array.isArray(core.edges[2]))bad();
  const nodes=[];
@@ -11,20 +12,25 @@ function transform(core,decode){
   if(!Array.isArray(raw))bad();
   const previous=decode?nodes.at(-1):core.nodes[nodes.length-1], row=[...raw];
   for(const col of labelColumns){
-   const value=row[col], base=previous?.[col];
+   const value=row[col], prior=previous?.[col];
    if(decode&&Array.isArray(value)){
-    const [length,suffix]=value;
-    if(value.length!==2||typeof base!=='string'||!Number.isSafeInteger(length)||
+    const [length,suffix,local]=value;
+    const useLocal=localLabels&&value.length===3&&local===1&&col===3;
+    const base=useLocal?row[2]:prior;
+    if((value.length!==2&&!useLocal)||typeof base!=='string'||!Number.isSafeInteger(length)||
        length<3||length>base.length||typeof suffix!=='string')bad();
     row[col]=base.slice(0,length)+suffix;
    }else if(typeof value!=='string')bad();
-   else if(!decode&&typeof base==='string'){
-    let length=0;
-    while(length<value.length&&value[length]===base[length])length++;
-    // Keep adjacent UTF-16 surrogate pairs intact and avoid expanding tiny values.
-    if(length>0&&/[\uD800-\uDBFF]/.test(value[length-1]))length--;
-    if(length>=3&&JSON.stringify([length,value.slice(length)]).length<JSON.stringify(value).length)
-     row[col]=[length,value.slice(length)];
+   else if(!decode){
+    const choices=[[prior,false],...(col===3?[[raw[2],true]]:[])];
+    for(const [base,local] of choices){
+     if(typeof base!=='string')continue;
+     let length=0;
+     while(length<value.length&&value[length]===base[length])length++;
+     if(length>0&&/[\uD800-\uDBFF]/.test(value[length-1]))length--;
+     const packed=local?[length,value.slice(length),1]:[length,value.slice(length)];
+     if(length>=3&&JSON.stringify(packed).length<JSON.stringify(row[col]).length)row[col]=packed;
+    }
    }
   }
   nodes.push(row);
@@ -49,6 +55,6 @@ export function compactCoreFrontcode(core){
 export function restoreCoreFrontcode(core){
  if(!Object.hasOwn(core??{},'frontcode_encoding'))return core;
  const {frontcode_encoding,...rest}=core;
- if(frontcode_encoding!==encoding)bad();
- return transform(rest,true);
+ if(![legacyEncoding,encoding].includes(frontcode_encoding))bad();
+ return transform(rest,true,frontcode_encoding===encoding);
 }
