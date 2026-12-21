@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildVvOpeningMap} from './vv-source.mjs';
+import {buildVvOpeningMap,buildVvCittalataMap} from './vv-source.mjs';
 const raw=await readFile(new URL('../../data/raw/kn-vv.json',import.meta.url),'utf8').catch(()=>null);
 test('Pīṭhavagga native numbering and asymmetric bilingual ranges',{skip:!raw},()=>{
  const data=JSON.parse(raw),map=buildVvOpeningMap(data);
@@ -41,4 +41,37 @@ test('browser opens the new galaxy and fetches only its selected shard and exact
  assert.equal(pair.sinhala,original.sinh.entries[1].text);
  assert.equal(sourceRequests.length,1);
  await assert.rejects(load({...loc,record:{...loc.record,bjt_anchor_end:'kn-vv/13-3'}}),/does not match/);
+});
+
+test('Cittalatāvagga replays all BJT rows and the triple-to-single Sinhala receipt',{skip:!raw},()=>{
+ const book=JSON.parse(raw),map=buildVvCittalataMap(book),r=map.get('vv2.1#s08');
+ assert.equal(map.size,115);
+ assert.equal(r.pali,book.pages[17].pali.entries.slice(9,12).map(x=>x.text).join('\n'));
+ assert.equal(r.sinhala,book.pages[17].sinh.entries[9].text);
+ assert.equal(r.bjt_anchor_end,'kn-vv/17-11');
+ assert.equal(map.get('vv2.11#s07').bjt_anchor,'kn-vv/28-3');
+ book.pages[17].sinh.entries[11].text='not empty';
+ assert.throws(()=>buildVvCittalataMap(book),/continuation/);
+});
+
+test('Cittalatāvagga is a lazy child of the existing Vimānavatthu galaxy',{skip:!raw},async()=>{
+ const {createGraphLoader}=await import('./graph-loader.mjs');
+ const {createInlineReceiptLoader}=await import('./inline-source.mjs');
+ const {canonicalGroups}=await import('./canonical-books.mjs');
+ const {webcrypto}=await import('node:crypto');
+ const seen=[], ref='vv2.1#s08', anchor='kn-vv/17-9';
+ const loader=createGraphLoader({base:'https://cosmos.test/',fetcher:async u=>{
+  seen.push(u.pathname);return new Response(await readFile(new URL('../public'+u.pathname,import.meta.url)));
+ }});
+ const core=await loader.loadCore(),groups=canonicalGroups(core.books);
+ assert.equal(groups.length,8);
+ assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2']);
+ const r=await loader.loadReceipt(ref,anchor);
+ assert.deepEqual(seen,['/data/core_graph.json','/data/collections/vv-2.json']);
+ const load=createInlineReceiptLoader({digest:b=>webcrypto.subtle.digest('SHA-256',b),fetchSource:async()=>new Response(raw)});
+ const loc={manifest:r.manifest,sutta_ref:ref,bjt_anchor:anchor,record:r.record};
+ const pair=await load(loc), b=JSON.parse(raw).pages[17];
+ assert.equal(pair.pali,b.pali.entries.slice(9,12).map(x=>x.text).join('\n'));
+ assert.equal(pair.sinhala,b.sinh.entries[9].text);
+ await assert.rejects(load({...loc,record:{...loc.record,bjt_anchor_end:'kn-vv/17-10'}}),/does not match/);
 });

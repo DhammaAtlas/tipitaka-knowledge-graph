@@ -330,6 +330,10 @@ if __name__=='__main__':
     by_book['vv'].update(scope='Pīṭhavagga, BJT verses 1–155 and Uttarā’s concluding prose. Chapter summary excluded.',
         suttas=len(vv['suttas']),segments=len(vv['segments']),book_groups=1,numbered_gatha_rows=vv['gatha_rows'],
         numbered_verses=155,prose_rows=vv['prose_rows'],range_receipts=vv['range_receipts'],paired_number_ranges=vv['paired_number_ranges'])
+    vv2=index['vimanavatthu_cittalata']
+    by_book['vv-2'].update(scope='Cittalatāvagga, BJT verses 156–282 plus Lakhumā’s closing prose. Chapter tally and recitation colophon excluded.',
+        suttas=len(vv2['suttas']),segments=len(vv2['segments']),book_groups=1,numbered_gatha_rows=vv2['gatha_rows'],
+        numbered_verses=127,prose_rows=vv2['prose_rows'],range_receipts=vv2['range_receipts'],paired_number_ranges=vv2['paired_number_ranges'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

@@ -266,4 +266,12 @@ export const backfillConditionsSi=Object.freeze({
   "This is Sirimā’s own account. Hearing alone is not presented as sufficient for everyone.": "මෙය සිරිමාවගේම විස්තරයයි. ඇසීම පමණක් සියල්ලන්ට ප්‍රමාණවත් බව නොකියයි.",
   "The epithet characterizes the Buddha; it does not say he cuts someone else’s craving on their behalf.": "මෙම විශේෂණය බුදුරජාණන් වහන්සේ ගැනයි. උන්වහන්සේ අන් අය වෙනුවෙන් ඔවුන්ගේ තණ්හාව සිඳින බවක් නොකියයි.",
   "The claim is scoped to this birth in the narrative. It does not claim that every feature of a birth has one cause.": "මේ සබැඳිය කතාවේ එම උපතට පමණක් අදාළයි. උපතක සෑම ලක්ෂණයකටම එකම හේතුවක් ඇති බවක් නොකියයි.",
+  "The description concerns the five training rules and the speaker’s practice.": "මෙය පස් සිකපද හා කථිකාවගේ පිළිපැදීම පිළිබඳ විස්තරයකි.",
+  "Nandana is the particular destination named by this speaker.": "මෙහි කථිකාව සඳහන් කරන විශේෂ ගමනාන්තය නන්දන උයනයි.",
+  "This is the speaker’s account of happiness here and hereafter.": "මෙය මෙලොව හා පරලොව සැප පිළිබඳ කථිකාවගේ ප්‍රකාශයයි.",
+  "The recommendation is directed to those aspiring to join the gods of Tāvatiṃsa.": "මෙම උපදෙස තව්තිසා දෙවියන් හා එක්වීමට අපේක්ෂා කරන අයටයි.",
+  "The ethics framing is supplied by the immediately preceding range and following verse, not by an explicit sīla word in this row.": "ශීලය පිළිබඳ රාමුව ලැබෙන්නේ යාබද පාඨවලිනි. මේ පේළියේ ශීල යන වචනය නැත.",
+  "This is the outcome for the particular gift to Kassapa, not a universal promise.": "මෙය කස්සප තෙරුන්ට දුන් එම දානයේ ප්‍රතිඵලයයි. සියලු දානයන් පිළිබඳ පොරොන්දුවක් නොවේ.",
+  "The claim concerns an aspiration directed specifically at Nandana; the next verse voices regret, not a recommendation.": "මෙය නන්දන උයනට යොමු කළ විශේෂ ප්‍රාර්ථනාවකි. ඊළඟ ගාථාවේ ඇය ඒ ගැන පසුතැවෙයි.",
+  "The path node refers here only to attained stream-entry, not to the mere intention to practise.": "මෙහි මාර්ගය යන්නෙන් අදහස් කරන්නේ සෝවාන් ඵලයට පැමිණීමයි. පිළිපැදීමට ඇති අදහස පමණක් නොවේ.",
 });

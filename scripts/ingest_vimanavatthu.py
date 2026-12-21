@@ -78,3 +78,89 @@ def build_vimanavatthu_opening(raw, _crosswalk):
     if current or skip or (verse,len(suttas),len(segments))!=(156,17,154):
         raise ValueError('Unexpected Pīṭhavagga extent')
     return dict(chapters=[chapter],suttas=suttas,segments=segments,gatha_rows=153,prose_rows=1,range_receipts=1,paired_number_ranges=1)
+
+
+def build_vimanavatthu_cittalata(raw, _crosswalk):
+    """Read Cittalatāvagga, preserving abbreviated native Sinhala range numbers."""
+    book=json.loads(raw)
+    pages=book['pages']
+    if book.get('filename')!=FILE or len(pages)!=109:
+        raise ValueError('Unexpected Vimānavatthu source')
+    def pair(page,entry):
+        return tuple(pages[page][lane]['entries'][entry] for lane in ('pali','sinh'))
+    if any(r['type']!='heading' or r.get('level')!=2 or not r['text'].startswith(f'{n}. ')
+           for page,n in ((17,2),(29,3)) for r in pair(page,0)):
+        raise ValueError('Unexpected Cittalatāvagga boundary')
+    if any((r['type']!=kind and (i,r['type'])!=(7,'paragraph')) or not r['text'].strip()
+           for i,kind in enumerate(('centered','unindented','gatha','centered'),5) for r in pair(28,i)):
+        raise ValueError('Unexpected Cittalatāvagga colophon')
+    chapter=dict(id='vv-2-vagga-02',number=2,pali=pair(17,0)[0]['text'],sinhala=pair(17,0)[1]['text'],
+                 english='Cittalatāvagga · Chapter on Cittalatā')
+    titles=('Servant’s Mansion','Lakhumā’s Mansion','Rice Gruel Giver’s Mansion','Caṇḍālī’s Mansion',
+            'Bhadditthī’s Mansion','Soṇadinnā’s Mansion','Uposathā’s Mansion','Saddhā’s Mansion',
+            'Sunandā’s Mansion','First Alms-giver’s Mansion','Second Alms-giver’s Mansion')
+    rows=[]
+    for page in range(17,29):
+        left,right=(pages[page][lane]['entries'] for lane in ('pali','sinh'))
+        if len(left)!=len(right) or (page==28 and len(left)!=9):
+            raise ValueError('Unexpected Cittalatāvagga lane extent')
+        rows.extend(((page,i),p,s) for i,(p,s) in enumerate(zip(left,right))
+                    if (17,0)<(page,i)<(28,5))
+    verse=156; poems=[]; segments=[]; current=[]; poem=0; i=0; ranges=0; internal=0; prose=0
+    while i<len(rows):
+        pos,p,s=rows[i]; i+=1
+        if p['type']=='centered':
+            poem+=1
+            if current or poem!=len(poems)+1 or not all(x['type']=='centered' and x.get('level')==1 and
+                    x['text']==f'2. {poem}.' for x in (p,s)):
+                raise ValueError(f'Unexpected Cittalatāvagga poem marker: {pos}')
+            continue
+        if poem!=len(poems)+1 or not 1<=poem<=len(titles) or not p['text'].strip() or not s['text'].strip():
+            raise ValueError(f'Unexpected Cittalatāvagga row: {pos}')
+        sid=f'vv2.{poem}'
+        if p['type']=='heading':
+            if not current or not all(x['type']=='heading' and x.get('level')==1 for x in (p,s)):
+                raise ValueError(f'Unexpected Cittalatāvagga poem title: {pos}')
+            poems.append(dict(id=sid,chapter_id=chapter['id'],english=titles[poem-1],pali=p['text'],sinhala=s['text'],
+                heading_anchor=native_anchor(FILE,pos),first_segment_ref=current[0]['id'],bjt_anchor=current[0]['bjt_anchor'],
+                anchor_origin='bjt_heading_fallback',segment_count=len(current)))
+            segments.extend(current);current=[]
+            continue
+        data=dict(pali=p['text'],sinhala=s['text'],bjt_anchor=native_anchor(FILE,pos),anchor_origin='native_bjt_paired_row')
+        if s['type']!='paragraph':
+            raise ValueError(f'Unexpected Cittalatāvagga translation type: {pos}')
+        if p['type']=='paragraph' and pos==(19,4):
+            prose+=1
+        elif p['type']=='gatha':
+            m=re.match(r'^(\d+)(?:-(\d+))?\.\s+\S',s['text'])
+            if not m or int(m[1])!=verse:
+                raise ValueError(f'Unexpected Cittalatāvagga Sinhala verse numbering: {pos}')
+            end=int(str(verse)[:-len(m[2])]+m[2]) if m[2] else verse
+            if not verse<=end<=min(verse+2,282):
+                raise ValueError(f'Unexpected Cittalatāvagga range: {pos}')
+            nums=list(map(int,re.findall(r'^(\d+)\.\s*\S',p['text'],re.M)))
+            if nums==list(range(verse,end+1)):
+                internal+=int(end>verse)
+            elif nums==[verse] and end>verse:
+                locs=[dict(page_idx=pos[0],entry_idx=pos[1])]
+                for n in range(verse+1,end+1):
+                    if i>=len(rows): raise ValueError('Truncated Cittalatāvagga range')
+                    coord,other,blank=rows[i]; i+=1
+                    if other['type']!='gatha' or not re.match(rf'^{n}\.\s*\S',other['text']) or blank['type']!='paragraph' or blank['text']!='':
+                        raise ValueError(f'Unexpected Cittalatāvagga continuation: {coord}')
+                    locs.append(dict(page_idx=coord[0],entry_idx=coord[1]))
+                data.update(build_multirow_receipt(book,dict(pali=locs,sinhala=locs[:1])),anchor_origin='native_bjt_aligned_range')
+                ranges+=1
+            else:
+                raise ValueError(f'Unexpected Cittalatāvagga Pāli verse numbering: {pos}')
+            data['native_verse_number']=verse
+            if end>verse: data['native_verse_end']=end
+            verse=end+1
+        else:
+            raise ValueError(f'Unexpected Cittalatāvagga text type: {pos}')
+        current.append(dict(id=f'{sid}#s{len(current)+1:02d}',chapter_id=chapter['id'],sutta_id=sid,type=p['type'],
+            source_page=pos[0],source_entry=pos[1],printed_page=pages[pos[0]]['pageNum'],**data))
+    if current or (verse,len(poems),len(segments),ranges,internal,prose)!=(283,11,115,11,1,1):
+        raise ValueError(f'Unexpected Cittalatāvagga coverage: {(verse,len(poems),len(segments),ranges,internal,prose)}')
+    return dict(chapters=[chapter],suttas=poems,segments=segments,gatha_rows=len(segments)-prose,prose_rows=prose,
+                range_receipts=ranges,paired_number_ranges=internal)
