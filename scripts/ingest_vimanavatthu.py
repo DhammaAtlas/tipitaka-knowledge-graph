@@ -126,16 +126,23 @@ def build_vimanavatthu_maharatha(raw, _crosswalk):
 
 def _build_vimanavatthu_continuation(raw, chapter_number, name, english, titles, first_page, last_page,
                                       stop, first_verse, last_verse, prose_position, colophon, counts,
-                                      abbreviations=frozenset(), recitation_position=None):
+                                      abbreviations=frozenset(), recitation_position=None, terminal=False):
     book=json.loads(raw)
     pages=book['pages']
     if book.get('filename')!=FILE or len(pages)!=109:
         raise ValueError('Unexpected Vimānavatthu source')
     def pair(page,entry):
         return tuple(pages[page][lane]['entries'][entry] for lane in ('pali','sinh'))
+    boundaries=((first_page,chapter_number),) if terminal else ((first_page,chapter_number),(last_page+1,chapter_number+1))
     if any(r['type']!='heading' or r.get('level')!=2 or not r['text'].startswith(f'{n}. ')
-           for page,n in ((first_page,chapter_number),(last_page+1,chapter_number+1)) for r in pair(page,0)):
+           for page,n in boundaries for r in pair(page,0)):
         raise ValueError(f'Unexpected {name} boundary')
+    if terminal:
+        last=stop+len(colophon)-1
+        paired=pair(last_page,last)
+        if last_page!=len(pages)-1 or any(r['type']!='centered' or r.get('level')!=2 or r['text'].strip()!=expected
+               for r,expected in zip(paired,('විමානවත්ථු නිට්ඨිතං','විමාන වස්තු නිමියේ යි.'))):
+            raise ValueError(f'Unexpected {name} end of book')
     if any(r['type']!=kind or not r['text'].strip()
            for i,kinds in enumerate(colophon,stop) for kind,r in zip(kinds,pair(last_page,i))):
         raise ValueError(f'Unexpected {name} colophon')
@@ -246,3 +253,13 @@ def build_vimanavatthu_payasi(raw, _crosswalk):
            'Pāyāsivagga · Chapter on Pāyāsi', titles, 81, 88, 8, 1049, 1114, None,
            (('centered','centered'),('unindented','unindented'),('gatha','paragraph')),
            (66,0,0,0))
+
+
+def build_vimanavatthu_sunikkhitta(raw, _crosswalk):
+    titles=('Cittalatā Mansion','Nandana Mansion','Jewelled Pillar Mansion','Golden Mansion',
+            'Mango Mansion','Cowherd’s Mansion','Kanthaka’s Mansion','Many-coloured Mansion',
+            'Maṭṭakuṇḍalī’s Mansion','Serissaka Mansion','Well-placed Garland Mansion')
+    return _build_vimanavatthu_continuation(raw, 7, 'Sunikkhittavagga',
+           'Sunikkhittavagga · Chapter on the Well-placed Offering', titles, 89, 108, 5, 1115, 1291, None,
+           (('centered','centered'),('unindented','unindented'),('gatha','paragraph'),('centered','centered'),('centered','centered')),
+           (173,4,0,0), terminal=True)

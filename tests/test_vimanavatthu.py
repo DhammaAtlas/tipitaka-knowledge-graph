@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata, build_vimanavatthu_paricchattaka, build_vimanavatthu_manjettaka, build_vimanavatthu_maharatha, build_vimanavatthu_payasi
+from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata, build_vimanavatthu_paricchattaka, build_vimanavatthu_manjettaka, build_vimanavatthu_maharatha, build_vimanavatthu_payasi, build_vimanavatthu_sunikkhitta
 from source_ranges import verify_source_ranges
 
 RAW=Path(__file__).resolve().parents[1]/'data/raw/kn-vv.json'
@@ -141,3 +141,18 @@ class VimanavatthuTests(unittest.TestCase):
         book['pages'][89]['sinh']['entries'][0]['text']='8. wrong'
         with self.assertRaisesRegex(ValueError,'boundary'):
             build_vimanavatthu_payasi(json.dumps(book),None)
+
+
+    def test_sunikkhitta_includes_the_final_verse_and_four_ranges_but_not_the_colophon(self):
+        raw=RAW.read_bytes()
+        book=json.loads(raw)
+        result=build_vimanavatthu_sunikkhitta(raw,None)
+        rows=result['segments']
+        self.assertEqual((len(result['suttas']),len(rows),result['range_receipts']),(11,173,4))
+        self.assertEqual((rows[0]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-vv/89-2','kn-vv/108-3'))
+        self.assertEqual([r['native_verse_number'] for r in rows if 'source_entries' in r],[1137,1174,1176,1187])
+        self.assertEqual([n for r in rows for n in range(r['native_verse_number'],r.get('native_verse_end',r['native_verse_number'])+1)],list(range(1115,1292)))
+        verify_source_ranges(book,rows)
+        book['pages'][108]['sinh']['entries'][9]['text']='other'
+        with self.assertRaisesRegex(ValueError,'end of book'):
+            build_vimanavatthu_sunikkhitta(json.dumps(book),None)

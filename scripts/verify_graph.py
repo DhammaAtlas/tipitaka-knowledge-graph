@@ -356,6 +356,11 @@ if __name__=='__main__':
         suttas=len(vv6['suttas']),segments=len(vv6['segments']),book_groups=1,numbered_gatha_rows=vv6['gatha_rows'],
         fully_printed_numbered_verses=vv6['gatha_rows'],prose_rows=vv6['prose_rows'],range_receipts=vv6['range_receipts'],
         paired_number_ranges=vv6['paired_number_ranges'])
+    vv7=index['vimanavatthu_sunikkhitta']
+    by_book['vv-7'].update(scope='Sunikkhittavagga, BJT 1115–1291, eleven poems. Four paired ranges retain two Pāli rows for one Sinhala paragraph; the book colophon is excluded.',
+        suttas=len(vv7['suttas']),segments=len(vv7['segments']),book_groups=1,numbered_gatha_rows=vv7['gatha_rows'],
+        fully_printed_numbered_verses=177,prose_rows=vv7['prose_rows'],range_receipts=vv7['range_receipts'],
+        paired_number_ranges=vv7['paired_number_ranges'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

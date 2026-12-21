@@ -8,3 +8,5 @@
 - **Mahārathavagga candidate**: 14 poems, 190 exact bilingual receipts, 105 verified mentions and 12 distinct scoped claims. BJT 1042–1043 share one Sinhala paragraph. Lossless catalog and attestation packing keeps the web core at 65,200 gzip bytes with the original limit unchanged. This records candidate metrics, not a deployment claim.
 
 - Pāyāsivagga candidate: all 66 paired verses (BJT 1049–1114, ten poems), 45 verified mentions and 8 distinct scoped relations. The 110 uncertain candidates remain quarantined. Queue completion and live verification are tracked separately.
+
+- Sunikkhittavagga candidate: 173 exact bilingual receipts across 11 poems and 177 numbered verses; four preserve two Pāli rows with one Sinhala passage. Added 96 verified mentions and 10 distinct scoped claims. The final book colophon is not an indexed verse, and the Kanthaka narrative is not asserted as independent historical evidence. This records candidate coverage, not deployment.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildVvOpeningMap,buildVvCittalataMap,buildVvParicchattakaMap,buildVvManjettakaMap,buildVvMaharathaMap,buildVvPayasiMap} from './vv-source.mjs';
+import {buildVvOpeningMap,buildVvCittalataMap,buildVvParicchattakaMap,buildVvManjettakaMap,buildVvMaharathaMap,buildVvPayasiMap,buildVvSunikkhittaMap} from './vv-source.mjs';
 const raw=await readFile(new URL('../../data/raw/kn-vv.json',import.meta.url),'utf8').catch(()=>null);
 test('Pīṭhavagga native numbering and asymmetric bilingual ranges',{skip:!raw},()=>{
  const data=JSON.parse(raw),map=buildVvOpeningMap(data);
@@ -65,7 +65,7 @@ test('Cittalatāvagga is a lazy child of the existing Vimānavatthu galaxy',{ski
  }});
  const core=await loader.loadCore(),groups=canonicalGroups(core.books);
  assert.equal(groups.length,8);
- assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3','vv-4','vv-5','vv-6']);
+ assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3','vv-4','vv-5','vv-6','vv-7']);
  const r=await loader.loadReceipt(ref,anchor);
  assert.deepEqual(seen,['/data/core_graph.json','/data/collections/vv-2.json']);
  const load=createInlineReceiptLoader({digest:b=>webcrypto.subtle.digest('SHA-256',b),fetchSource:async()=>new Response(raw)});
@@ -137,4 +137,21 @@ test('Pāyāsivagga checks 66 exact native paired verses and the next heading',{
  }
  source.pages[89].pali.entries[0].level=1;
  assert.throws(()=>buildVvPayasiMap(source),/boundary/);
+});
+
+test('Sunikkhittavagga preserves four exact asymmetric alignments and fails on a different book ending',{skip:!raw},()=>{
+ const data=JSON.parse(raw), rows=[...buildVvSunikkhittaMap(data).values()];
+ assert.equal(rows.length,173);
+ assert.equal(rows[0].bjt_anchor,'kn-vv/89-2');
+ assert.equal(rows.at(-1).bjt_anchor,'kn-vv/108-3');
+ assert.deepEqual(rows.filter(r=>r.source_entries).map(r=>[r.bjt_anchor,r.bjt_anchor_end]),[
+  ['kn-vv/91-7','kn-vv/91-8'],['kn-vv/95-6','kn-vv/95-7'],['kn-vv/95-8','kn-vv/95-9'],['kn-vv/96-5','kn-vv/96-6']
+ ]);
+ for(const r of rows){
+  const [p,e]=r.bjt_anchor.split('/')[1].split('-').map(Number);
+  assert.equal(r.pali,data.pages[p].pali.entries.slice(e,e+(r.source_entries?2:1)).map(x=>x.text).join('\n'));
+  assert.equal(r.sinhala,data.pages[p].sinh.entries[e].text);
+ }
+ data.pages[108].pali.entries[9].text='other';
+ assert.throws(()=>buildVvSunikkhittaMap(data),/end of book/);
 });

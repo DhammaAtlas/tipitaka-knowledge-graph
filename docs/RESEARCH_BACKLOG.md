@@ -11,3 +11,5 @@
 - Viewer core: the Mahārathavagga candidate has only 336 gzip bytes of remaining headroom. Plan a measured lazy split for growing editorial metadata; preserve exact locators, qualitative scope and attestation counts when evaluating it.
 
 - Pāyāsivagga raises browser gzip headroom to 1,384 bytes via reversible core transport. This is not evidence that future long books fit; measure on expansion and partition editorial startup data if needed.
+
+- Sunikkhittavagga leaves 362 bytes of browser gzip headroom and 3,400 bytes of MCP gzip headroom under the existing budgets. Profile startup editorial scope and further lossless packing before the next canonical book. Do not raise limits solely to accommodate it.

@@ -85,13 +85,20 @@ export function buildVvPayasiMap(book){
   lastVerse:1114,poems:10,receipts:66,rangeCount:0,internalCount:0,
   colophon:[['centered','centered'],['unindented','unindented'],['gatha','paragraph']]});
 }
+export function buildVvSunikkhittaMap(book){
+ return buildVvContinuationMap(book,{chapter:7,name:'Sunikkhittavagga',firstPage:89,lastPage:108,stop:5,firstVerse:1115,
+  lastVerse:1291,poems:11,receipts:173,rangeCount:4,internalCount:0,terminal:true,
+  colophon:[['centered','centered'],['unindented','unindented'],['gatha','paragraph'],['centered','centered'],['centered','centered']]});
+}
 function buildVvContinuationMap(book,{chapter,name,firstPage,lastPage,stop,firstVerse,lastVerse,proseKey,
-                                      poems,receipts,rangeCount,internalCount,colophon,abbreviations=[],recitationKey}){
+                                      poems,receipts,rangeCount,internalCount,colophon,abbreviations=[],recitationKey,terminal=false}){
  const fail=(where)=>{throw Error('Unexpected '+name+' '+where);};
  if(book?.filename!=='kn-vv'||book.pages?.length!==109)fail('source');
  const entries=(i,l)=>book.pages[i][l].entries;
  const pair=(i,j)=>[entries(i,'pali')[j],entries(i,'sinh')[j]];
- for(const [i,n] of [[firstPage,chapter],[lastPage+1,chapter+1]])if(!pair(i,0).every(x=>x?.type==='heading'&&x.level===2&&x.text.startsWith(n+'. ')))fail('boundary');
+ const boundaries=terminal?[[firstPage,chapter]]:[[firstPage,chapter],[lastPage+1,chapter+1]];
+ for(const [i,n] of boundaries)if(!pair(i,0).every(x=>x?.type==='heading'&&x.level===2&&x.text.startsWith(n+'. ')))fail('boundary');
+ if(terminal&&(lastPage!==book.pages.length-1||!pair(lastPage,stop+colophon.length-1).every((r,k)=>r?.type==='centered'&&r.level===2&&r.text.trim()===['විමානවත්ථු නිට්ඨිතං','විමාන වස්තු නිමියේ යි.'][k])))fail('end of book');
  for(const [offset,kinds] of colophon.entries())
   if(!pair(lastPage,stop+offset).every((x,k)=>x?.type===kinds[k]&&x.text.trim()))fail('colophon');
  const rows=[];
