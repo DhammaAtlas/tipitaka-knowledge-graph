@@ -326,6 +326,10 @@ if __name__=='__main__':
         suttas=len(thig_part['suttas']),segments=len(thig_part['segments']),book_groups=len(thig_part['chapters']),
         numbered_gatha_rows=thig_part['gatha_rows'],prose_rows=thig_part['prose_rows'],range_receipts=thig_part['range_receipts'],
         documented_crosswalk_starts=thig_part['documented_crosswalk_starts'])
+    vv=index['vimanavatthu_opening']
+    by_book['vv'].update(scope='Pīṭhavagga, BJT verses 1–155 and Uttarā’s concluding prose. Chapter summary excluded.',
+        suttas=len(vv['suttas']),segments=len(vv['segments']),book_groups=1,numbered_gatha_rows=vv['gatha_rows'],
+        numbered_verses=155,prose_rows=vv['prose_rows'],range_receipts=vv['range_receipts'],paired_number_ranges=vv['paired_number_ranges'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

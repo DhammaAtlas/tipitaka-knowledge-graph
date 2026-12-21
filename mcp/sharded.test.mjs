@@ -23,7 +23,7 @@ const fixture={
    edge('dhp1','dhp-vagga-1','part_of','dhp1'),edge('dhp2','dhp-vagga-1','part_of','dhp2'),
    edge('ud1.1#s02','c','mentions','ud1.1#s02'),edge('iti1#s01','c','mentions','iti1#s01'),
    edge('a','c','conditions','ud1.1#s02')],
- record_metadata:Object.fromEntries(Object.keys(anchors).map(ref=>[ref,{collection:ref.match(/^[a-z]+/)[0],kind:ref.includes('#')?'segment':'verse',
+ record_metadata:Object.fromEntries(Object.keys(anchors).map(ref=>[ref,{bjt_anchor:anchors[ref],collection:ref.match(/^[a-z]+/)[0],kind:ref.includes('#')?'segment':'verse',
   sutta_id:ref.split('#')[0],...(ref==='dhp1'?{bjt_anchor_end:'kn-dhp/1-0',source_entries:entries}:{})}])),
 };
 function setup(raw=fixture){

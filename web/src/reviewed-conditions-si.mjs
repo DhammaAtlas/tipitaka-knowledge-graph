@@ -258,4 +258,12 @@ export const backfillConditionsSi=Object.freeze({
   "BJT Sinhala identifies the deathless as Nibbāna; effort is appropriately directed, not sufficient by itself.": "බුද්ධ ජයන්ති සිංහල පරිවර්තනය අමතය නිවන ලෙස දක්වයි. මෙහි වෑයම නිසි ලෙස යෙදෙන එකක් මිස වෑයම පමණක් ප්‍රමාණවත් බවක් නොවේ.",
   "BJT Sinhala identifies the highest fruit as arahantship. The edge is scoped to the training described here, not meditation of any kind.": "බුද්ධ ජයන්ති සිංහල පරිවර්තනය අග්‍ර ඵලය අරහත් බව ලෙස දක්වයි. මේ සබැඳිය මෙහි කියන හික්මීමට පමණක් අදාළයි.",
   "The Sinhala translation makes the causal reference to the gift in verse 517 explicit. This is Sumedhā’s recollection, not a guarantee for every gift.": "සිංහල පරිවර්තනය 517 වැනි ගාථාවේ විහාර දානයත් මේ විපාකයත් සම්බන්ධ කරයි. මෙය සුමේධාවගේ මතක විස්තරය මිස සෑම දානයක් ගැනම සහතිකයක් නොවේ.",
+  "The recipients and the giver’s confidence are explicit; this is a speaker’s claim within the story.": "දානය ලබන අයත් දායකයාගේ පැහැදීමත් මෙහි පැහැදිලිව සඳහන් වේ. මෙය කතාවේ කථිකාව කරන ප්‍රකාශයකි.",
+  "The endpoint is the favorable celestial result depicted in the story, not an unconditional prediction about every meritorious act.": "මෙහි ප්‍රතිඵලය කතාවේ දැක්වෙන සුගතිමය දිව්‍ය සම්පත්තියයි. සෑම පිනකටම මේ ප්‍රතිඵලය අනිවාර්ය බව නොකියයි.",
+  "The river is an image within the poem’s account of results, not a physical prediction.": "මෙහි ගංගාව කවියේ විපාක නිරූපණයට අයත්ය. එය භෞතික සිදුවීමක් ගැන අනාවැකියක් නොවේ.",
+  "Harm here represents killing specifically; the speaker does not say that virtue prevents all forms of harm.": "මෙහි හිංසාව විශේෂයෙන් අදහස් කරන්නේ පණ නැසීමයි. ශීලයෙන් සියලු හිංසා වැළකෙන බවක් මෙහි නොකියයි.",
+  "This description concerns cessation, not the path or the truths of suffering and its origin.": "මේ විස්තරය අදාළ වන්නේ නිරෝධයටයි. මාර්ගයට හෝ දුක්ඛ හා සමුදය සත්‍යයන්ට නොවේ.",
+  "This is Sirimā’s own account. Hearing alone is not presented as sufficient for everyone.": "මෙය සිරිමාවගේම විස්තරයයි. ඇසීම පමණක් සියල්ලන්ට ප්‍රමාණවත් බව නොකියයි.",
+  "The epithet characterizes the Buddha; it does not say he cuts someone else’s craving on their behalf.": "මෙම විශේෂණය බුදුරජාණන් වහන්සේ ගැනයි. උන්වහන්සේ අන් අය වෙනුවෙන් ඔවුන්ගේ තණ්හාව සිඳින බවක් නොකියයි.",
+  "The claim is scoped to this birth in the narrative. It does not claim that every feature of a birth has one cause.": "මේ සබැඳිය කතාවේ එම උපතට පමණක් අදාළයි. උපතක සෑම ලක්ෂණයකටම එකම හේතුවක් ඇති බවක් නොකියයි.",
 });

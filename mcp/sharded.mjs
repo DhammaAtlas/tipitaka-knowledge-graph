@@ -1,3 +1,4 @@
+import {restoreCoreAnchors} from '../web/src/core-anchors.mjs';
 import {indexGraph,lookupCollection} from './graph.mjs';
 import {key} from './search.mjs';
 const CORE_ROUTE='/data/mcp_core_index.json';
@@ -28,7 +29,7 @@ export function indexShardedGraph(loadAsset){
    return pending;
  }
  function getCore(){
-  return core??=(Promise.resolve().then(()=>loadAsset(CORE_ROUTE)).then(raw=>{
+  return core??=(Promise.resolve().then(()=>loadAsset(CORE_ROUTE)).then(restoreCoreAnchors).then(raw=>{
    if(!raw?.compare_summary||!raw?.collection_paths||!Array.isArray(raw?.edges)||!raw.edges.every(noQuotes))throw Error('Invalid public MCP core.');
    for(const [book,path] of Object.entries(raw.collection_paths)){
     if(!Object.hasOwn(raw.collections,book)||!/^[a-z][a-z0-9_-]*$/.test(book)||path!==routeFor(book))throw Error('Invalid MCP collection route.');

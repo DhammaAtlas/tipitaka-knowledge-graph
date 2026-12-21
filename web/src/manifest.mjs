@@ -1,7 +1,7 @@
 const idPattern=/^[a-z]{2,12}[a-z0-9_-]{0,12}$/;
 const releasePattern=/^[A-Za-z0-9_.-]{1,125}$/;
 const rawSource=/^https:\/\/raw\.githubusercontent\.com\/pathnirvana\/tipitaka\.lk\/[a-f0-9]{40}\/public\/static\/text\/(kn-[a-z0-9-]+|[a-z0-9-]+)\.json$/;
-const readers=new Set(['dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10','thag-11','thag-12','thag-13','thag-14','thag-16','thag-20','thag-30','thag-40','thag-50','thag-60','thag-70','thig','thig-3-4','thig-5','thig-6','thig-7','thig-8-11','nikaya','range']);
+const readers=new Set(['vv','dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10','thag-11','thag-12','thag-13','thag-14','thag-16','thag-20','thag-30','thag-40','thag-50','thag-60','thag-70','thig','thig-3-4','thig-5','thig-6','thig-7','thig-8-11','nikaya','range']);
 export const validPackId=x=>typeof x==='string'&&idPattern.test(x);
 export const manifestRelease=x=>{const r=x?.build_id??x?.manifest_version??x?.manifest?.version??x?.manifest?.release??x?.version;return typeof r==='string'&&releasePattern.test(r)?r:null;};
 export class ManifestMismatch extends Error{constructor(){super('The graph data and this release do not match. Reload and try again.');this.name='ManifestMismatch';}}
@@ -16,6 +16,7 @@ function normalizeSource(input,book){
  if(reader==='snp-3'&&(book!=='snp-3'||file!=='kn-snp-3'||pages!==60||input.ref_prefix!=='snp3.'))throw Error('The Mahāvagga reader supports only the pinned BJT Sutta Nipāta Mahāvagga file.');
  if(reader==='snp-4'&&(book!=='snp-4'||file!=='kn-snp-4'||pages!==32||input.ref_prefix!=='snp4.'))throw Error('The Aṭṭhakavagga reader supports only the pinned BJT Sutta Nipāta Aṭṭhakavagga file.');
  if(reader==='snp-5'&&(book!=='snp-5'||file!=='kn-snp-5'||pages!==24||input.ref_prefix!=='snp5.'))throw Error('The Pārāyanavagga reader supports only the pinned BJT Sutta Nipāta Pārāyanavagga file.');
+ if(reader==='vv'&&(book!=='vv'||file!=='kn-vv'||pages!==109||input.ref_prefix!=='vv1.'))throw Error('Invalid pinned Vimānavatthu source.');
  if(reader==='khp'&&(book!=='khp'||file!=='kn-khp'||pages!==11||input.ref_prefix))throw Error('The Khuddakapāṭha reader supports only its pinned BJT file.');
  if(reader==='thig'&&(book!=='thig'||file!=='kn-thig'||pages!==55||input.ref_prefix!=='thig101.'||input.canonical_book!=='thig'))throw Error('Invalid pinned Therīgāthā opening source.');
  if(reader==='thig-3-4'&&(book!==reader||file!=='kn-thig'||pages!==55||input.ref_prefix!=='thig102.'||input.canonical_book!=='thig'))throw Error('Invalid pinned Therīgāthā 3–4 source.');
@@ -43,7 +44,7 @@ export function normalizeManifest(raw){
  const release=manifestRelease(raw);
  if(!release||raw.schema_version!==2)throw new ManifestMismatch();
  const {collections,journeys=[]}=raw.manifest;
- if(!collections||typeof collections!=='object'||Array.isArray(collections)||!Object.keys(collections).length||Object.keys(collections).length>36||!Array.isArray(journeys))throw Error('Invalid graph manifest.');
+ if(!collections||typeof collections!=='object'||Array.isArray(collections)||!Object.keys(collections).length||Object.keys(collections).length>96||!Array.isArray(journeys))throw Error('Invalid graph manifest.');
  const entries=Object.entries(collections).map(([id,pack])=>{
    const titles=pack.titles??pack.title;
    if(!validPackId(id)||!titles||['si','pi','en'].some(lang=>typeof titles[lang]!=='string'||!titles[lang].trim()||titles[lang].length>160)||typeof pack.color!=='string'||!/^#[0-9a-f]{6}$/i.test(pack.color))throw Error('Invalid collection metadata.');
@@ -52,6 +53,18 @@ export function normalizeManifest(raw){
    if((ref_prefix!==undefined&&!/^[a-z]{2,12}[1-9]\d*\.$/.test(ref_prefix))||(canonical_book!==undefined&&!Object.hasOwn(collections,canonical_book)))throw Error('Invalid native route or canonical book.');
    return [id,Object.freeze({id,titles,source,filename:source.file,label:titles.en,color:pack.color,ref_prefix,canonical_book})];
  });
+ // Bound request fan-out by physical shard and guard canonical fan-out independently.
+ // The separate raw/gzip CI budgets continue to govern startup transfer size.
+ const byId=new Map(entries), counts=new Map();
+ for(const [id,pack] of entries){
+   const parent=pack.canonical_book??id;
+   const group=byId.get(parent);
+   if(!group||(group.canonical_book!==undefined&&group.canonical_book!==parent))throw Error('Invalid canonical book hierarchy.');
+   const count=1+(counts.get(parent)??0);
+   if(count>36)throw Error('Too many physical shards in a canonical book.');
+   counts.set(parent,count);
+ }
+ if(counts.size>16)throw Error('Too many canonical books in one manifest.');
  const prefixes=entries.map(([,x])=>x.ref_prefix).filter(Boolean);
  if(new Set(prefixes).size!==prefixes.length)throw Error('Ambiguous native receipt route.');
  const ids=new Set();for(const j of journeys){

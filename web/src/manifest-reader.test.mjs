@@ -77,3 +77,17 @@ test('manifest pack deep links round-trip; Romanized phrase opens configured jou
  assert(searchTerms('paññā').some(x=>searchKeys({id:'panna',name_pali:'පඤ්ඤා'}).includes(x)));
  assert.equal(searchJourney('nibbana',journeys),null);
 });
+
+test('manifest admits eight books but rejects nested canonical aliases and per-book fan-out',()=>{
+ const packs=n=>Object.fromEntries(Array.from({length:n},(_,i)=>{
+   const id='xy'+i;
+   return [id,{...catalog.collections.xy,source:{...catalog.collections.xy.source,url:URLROOT+'kn-'+id+'.json'}}];
+ }));
+ const eight=packs(8);
+ assert.equal(Object.keys(normalizeManifest({...core,manifest:{collections:eight}}).collections).length,8);
+ eight.xy1.canonical_book='xy0';eight.xy2.canonical_book='xy1';
+ assert.throws(()=>normalizeManifest({...core,manifest:{collections:eight}}),/hierarchy/);
+ const crowded=packs(37);
+ for(const [id,p] of Object.entries(crowded))if(id!=='xy0')p.canonical_book='xy0';
+ assert.throws(()=>normalizeManifest({...core,manifest:{collections:crowded}}),/Too many physical/);
+});

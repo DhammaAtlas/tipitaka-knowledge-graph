@@ -1,3 +1,4 @@
+import {restoreCoreAnchors} from './core-anchors.mjs';
 import {scopePacks} from './canonical-books.mjs';
 import {inferPack,manifestRelease,normalizeManifest,ManifestMismatch} from './manifest.mjs';
 import {BOOKS,bookOf,verifiedGraph} from './logic.mjs';
@@ -103,7 +104,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
  const loadCore=()=>{
    if(!corePromise)corePromise=read(fetcher,graphAsset(base,'data/core_graph.json'))
       .then(wire=>{
-        const raw=decodeViewerCore(wire);
+        const raw=restoreCoreAnchors(decodeViewerCore(wire));
         const mapping=raw.web_shards;
         manifest=normalizeManifest(raw);
         const ids=Object.keys(manifest?.collections??BOOKS);
