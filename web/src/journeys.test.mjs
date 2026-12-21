@@ -7,7 +7,7 @@ import {createGraphLoader} from './graph-loader.mjs';
 import {DEFAULT_URL_STATE,parseUrlState,serializeUrlState} from './url-state.mjs';
 
 test('Galaxy landing and lossless URL round-trip in browser-style query',()=>{
-  assert.deepEqual(parseUrlState(),{node:'',from:'',to:'',mode:'galaxy',collection:'all',language:'en',journey:''});
+  assert.deepEqual(parseUrlState(),{node:'',from:'',to:'',mode:'galaxy',collection:'all',language:'si',journey:''});
   const expected={node:'ud1.1#s02',from:'jāti',to:'marana',mode:'contextual',collection:'ud',language:'pi',journey:'dependent-origination'};
   const canonical=serializeUrlState(expected);
   assert.match(canonical,/node=ud1.1%23s02/);
@@ -21,7 +21,7 @@ test('Galaxy landing and lossless URL round-trip in browser-style query',()=>{
 test('unknown values and malformed ids are ignored without preserving attacker-controlled data',()=>{
   assert.deepEqual(parseUrlState('?node=%3Csvg%3E&from=a%20b&to=%00&mode=other&collection=dn&language=xx&journey=ghost&noise=7'),DEFAULT_URL_STATE);
   assert.deepEqual(parseUrlState('?node='+'a'.repeat(5000)),DEFAULT_URL_STATE);
-  assert.equal(serializeUrlState({node:{},collection:'dn',language:'en',arbitrary:'setting'}),'');
+  assert.equal(serializeUrlState({node:{},collection:'dn',language:'bogus',arbitrary:'setting'}),'');
 });
 
 test('journey receipt matching is exact and direction-sensitive; no reversed or unverified fallback',()=>{

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "verified_baseline": {
+    "main": "3fa45f80362a675a890f4f4f2be9b1439274a079",
+    "site_version": 57,
+    "canonical_books": 8,
+    "physical_packs": 38,
+    "exact_bilingual_receipts": 5669,
+    "verified_edges": 11336,
+    "semantic_edges": 458,
+    "cross_book_hubs": 84,
+    "local_tests_passed": 268,
+    "live_mcp_evals_passed": 147,
+    "web_core_gzip_bytes": 64117,
+    "mcp_core_gzip_bytes": 94912
+  },
+  "current_graph": "../graph/verification_report.json",
+  "release_history": "INGESTION_QUEUE.json",
+  "not_measured_in_baseline": [
+    "search_latency",
+    "renderer_memory",
+    "cold_mobile_load"
+  ],
+  "native_receipt_check": {
+    "collection": "vv-3",
+    "records": 144,
+    "native_abbreviated_ranges": 10,
+    "numbered_slots_in_those_ranges": 270,
+    "full_words_reconstructed": false
+  },
+  "corpus_candidate_metrics": {
+    "receipts": 5813,
+    "verified_edges": 11597,
+    "semantic_edges": 468,
+    "cross_book_hubs": 84,
+    "web_core_gzip_bytes": 65351,
+    "mcp_core_gzip_bytes": 97157,
+    "worker_gzip_bytes": 926506,
+    "web_core_gzip_headroom_bytes": 185,
+    "local_mcp_grounding_evals": 150
+  }
+}

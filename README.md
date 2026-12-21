@@ -1,12 +1,12 @@
 # Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, all five chapters of Sutta Nipāta, Khuddakapāṭha, and the first thirteen Theragāthā chapters**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
+A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, Sutta Nipāta, Khuddakapāṭha, Theragāthā, Therīgāthā, and indexed Vimānavatthu chapters**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
 
 ## Hosted explorer
 
 [Open Tipiṭaka Cosmos on ChatGPT Sites](https://dhammapada-cosmos.laceypigeon64.chatgpt.site)
 
-The hosted explorer defaults to English and **Galaxy Cosmos**: six color-coded book clusters with shared, gold concept hubs in the centre. **Concept Web** isolates doctrinal links; **Full Verses** loads the selected book or chapter on demand. Filter by topic or canonical book and its nested chapters, or search in English, Sinhala, Sinhala-script Pāli and Romanized Pāli. Attestation filaments summarize verified references; they are not additional semantic claims. On browsers without WebGL, the 2D constellation keeps the same book structure and inspection controls. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
+The hosted explorer defaults to Sinhala on a first visit (saved and explicit English/Pāli choices are honored) and **Galaxy Cosmos**: canonical book clusters with shared, gold concept hubs in the centre. **Concept Web** isolates doctrinal links; **Full Verses** loads the selected book or chapter on demand. Filter by topic or canonical book and its nested chapters, or search in English, Sinhala, Sinhala-script Pāli and Romanized Pāli. Attestation filaments summarize verified references; they are not additional semantic claims. On browsers without WebGL, the 2D constellation keeps the same book structure and inspection controls. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
 
 ## Verified release files
 
@@ -14,7 +14,9 @@ The hosted explorer defaults to English and **Galaxy Cosmos**: six color-coded b
 
 All 22 physical shards scan the same **64 canonical targets**; Itivuttaka retains two extra legacy targets. The preceding Galaxy backfill added **1,829 verified mentions** and **94 receipt-verified semantic links** across Sutta Nipāta, Khuddakapāṭha, and Theragāthā. Editorial conditions delimit the claims; parallel passages may support the same relation and do not count as different doctrines. Uncertain or one-sided lexical matches remain unpublished. See the [verification report](graph/verification_report.json) for counts and audit details.
 
-## Released scope: six canonical books (Theragāthā partial)
+## Historical six-book checkpoint (earlier Theragāthā scope)
+
+See the [current verifier output](graph/verification_report.json) and the [ingestion queue](docs/INGESTION_QUEUE.json) for live release scope and later additions.
 
 | Collection | Indexed texts | Exact bilingual receipts | Verified links | Semantic claim receipts |
 |---|---|---:|---:|---:|
@@ -103,7 +105,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer build, run `npm test` and `npm run build`, then `npm run preview` to serve it locally (default port 4173). The build generates a compact core and quote-free collection assets from the local graph into `web/public/data/`; production copies those generated assets into `web/dist/data/`. Local web receipts use the same checked upstream source as the public site. For an offline bilingual receipt, use the local MCP server or private shard export described in the [collection checklist](docs/ADDING_A_COLLECTION.md). English is the first-visit default, or use `?lang=en`, `?lang=si` or `?lang=pi` to override a saved explicit preference. Sinhala displays the translation first; English and Pāli show the Pāli source first. Pāli uses Sinhala-script labels and compact reader controls. Search is available from the centered command field, `/` or `⌘K` (Ctrl+K on Windows/Linux). Results are grouped into concepts, suttas, passages and guided readings. Select a concept or citation to open the drawer; page through verified passages without adding verse nodes to the scene. The optional 3D passage lens is limited to one focus and one collection. The Sutta Path semantic-first option prefers routes with fewer non-semantic links, then fewer total hops. Each hop keeps both source links and reads the pinned bilingual text in the browser when requested. A path is for exploring related citations, not a logical proof or necessarily a chain of causes.
+Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer build, run `npm test` and `npm run build`, then `npm run preview` to serve it locally (default port 4173). The build generates a compact core and quote-free collection assets from the local graph into `web/public/data/`; production copies those generated assets into `web/dist/data/`. Local web receipts use the same checked upstream source as the public site. For an offline bilingual receipt, use the local MCP server or private shard export described in the [collection checklist](docs/ADDING_A_COLLECTION.md). Sinhala is the first-visit default, or use `?lang=en`, `?lang=si` or `?lang=pi` to override a saved explicit preference. Sinhala displays the translation first; English and Pāli show the Pāli source first. Pāli uses Sinhala-script labels and compact reader controls. Search is available from the centered command field, `/` or `⌘K` (Ctrl+K on Windows/Linux). Results are grouped into concepts, suttas, passages and guided readings. Select a concept or citation to open the drawer; page through verified passages without adding verse nodes to the scene. The optional 3D passage lens is limited to one focus and one collection. The Sutta Path semantic-first option prefers routes with fewer non-semantic links, then fewer total hops. Each hop keeps both source links and reads the pinned bilingual text in the browser when requested. A path is for exploring related citations, not a logical proof or necessarily a chain of causes.
 
 ## Explore and share
 

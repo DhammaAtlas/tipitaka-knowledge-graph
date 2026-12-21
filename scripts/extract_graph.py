@@ -164,6 +164,7 @@ FINGERPRINT_RULES['thig-5']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startsw
 FINGERPRINT_RULES['thig-6']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig104.')}
 FINGERPRINT_RULES['thig-7']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig105.')}
 FINGERPRINT_RULES['thig-8-11']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig106.')}
+FINGERPRINT_RULES['vv-3']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('vv3.')}
 FINGERPRINT_RULES['vv-2']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('vv2.')}
 FINGERPRINT_RULES['vv']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('vv1.')}
 FINGERPRINT_RULES['snp']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('snp1.')}
@@ -171,7 +172,7 @@ SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉත�
 
 SEGMENT_TEXT['thig-3-4']=SEGMENT_TEXT['thig-5']=SEGMENT_TEXT['thig-6']=SEGMENT_TEXT['thig-7']=SEGMENT_TEXT['thig-8-11']=SEGMENT_TEXT['thig']
 
-SEGMENT_TEXT['vv-2']=('විමානවත්ථු','විමානවස්තු කොටස')
+SEGMENT_TEXT['vv-3']=SEGMENT_TEXT['vv-2']=('විමානවත්ථු','විමානවස්තු කොටස')
 SEGMENT_TEXT['vv']=('විමානවත්ථු','විමානවස්තු කොටස')
 
 def extract_nodes(index):

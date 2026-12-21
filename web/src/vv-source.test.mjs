@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildVvOpeningMap,buildVvCittalataMap} from './vv-source.mjs';
+import {buildVvOpeningMap,buildVvCittalataMap,buildVvParicchattakaMap} from './vv-source.mjs';
 const raw=await readFile(new URL('../../data/raw/kn-vv.json',import.meta.url),'utf8').catch(()=>null);
 test('Pīṭhavagga native numbering and asymmetric bilingual ranges',{skip:!raw},()=>{
  const data=JSON.parse(raw),map=buildVvOpeningMap(data);
@@ -65,7 +65,7 @@ test('Cittalatāvagga is a lazy child of the existing Vimānavatthu galaxy',{ski
  }});
  const core=await loader.loadCore(),groups=canonicalGroups(core.books);
  assert.equal(groups.length,8);
- assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2']);
+ assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3']);
  const r=await loader.loadReceipt(ref,anchor);
  assert.deepEqual(seen,['/data/core_graph.json','/data/collections/vv-2.json']);
  const load=createInlineReceiptLoader({digest:b=>webcrypto.subtle.digest('SHA-256',b),fetchSource:async()=>new Response(raw)});
@@ -74,4 +74,18 @@ test('Cittalatāvagga is a lazy child of the existing Vimānavatthu galaxy',{ski
  assert.equal(pair.pali,b.pali.entries.slice(9,12).map(x=>x.text).join('\n'));
  assert.equal(pair.sinhala,b.sinh.entries[9].text);
  await assert.rejects(load({...loc,record:{...loc.record,bjt_anchor_end:'kn-vv/17-10'}}),/does not match/);
+});
+
+test('Pāricchattakavagga retains the abbreviated native row and asymmetric start',{skip:!raw},()=>{
+ const book=JSON.parse(raw), map=buildVvParicchattakaMap(book);
+ assert.equal(map.size,144);
+ assert.equal(map.get('vv3.1#s01').bjt_anchor_end,'kn-vv/29-3');
+ assert.deepEqual(map.get('vv3.1#s01').source_entries,{pali:[{page_idx:29,entry_idx:2},{page_idx:29,entry_idx:3}],sinhala:[{page_idx:29,entry_idx:2}]});
+ assert.equal(map.get('vv3.5#s22').pali,book.pages[36].pali.entries[1].text);
+ assert.equal(map.get('vv3.5#s22').bjt_anchor,'kn-vv/36-1');
+ assert.equal(map.get('vv3.5#s22').source_entries,undefined);
+ assert.ok(![...map.values()].some(row=>row.bjt_anchor==='kn-vv/35-0'));
+ assert.equal(map.get('vv3.10#s09').bjt_anchor,'kn-vv/43-13');
+ book.pages[29].sinh.entries[3].text='unexpected translation';
+ assert.throws(()=>buildVvParicchattakaMap(book),/continuation/);
 });

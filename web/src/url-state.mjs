@@ -3,7 +3,7 @@ import {validPackId} from './manifest.mjs';
 import {JOURNEYS} from './journeys.mjs';
 
 export const DEFAULT_URL_STATE=Object.freeze({
- node:'',from:'',to:'',mode:'galaxy',collection:'all',language:'en',journey:'',
+ node:'',from:'',to:'',mode:'galaxy',collection:'all',language:'si',journey:'',
 });
 const allowed={
  mode:new Set(['galaxy','canonical','contextual','full']),

@@ -284,6 +284,16 @@ export const backfillConditionsSi=Object.freeze({
   "The edge represents insight into the source of these defilements, not knowledge in general. The BJT Sinhala makes the reference to the defilements explicit.": "මෙය ඒ කෙලෙසුන්ගේ මූලය පිළිබඳ අවබෝධයට අදාළයි. සාමාන්‍ය දැනුමට නොවේ. බුද්ධ ජයන්ති සිංහල පාඨය කෙලෙසුන් පිළිබඳ යොමුව පැහැදිලි කරයි.",
   "The verse also urges association with a wise, learned person. The BJT Sinhala specifies supramundane happiness; the Pāli says happiness.": "ගාථාව නුවණැති බහුශ්‍රැත අයකු ඇසුරු කරන්නට ද උපදෙස් දෙයි. පාළියේ සැපය දැක්වෙන අතර බුද්ධ ජයන්ති සිංහල පාඨය එය ලොවුතුරු සැප ලෙස විශේෂ කරයි.",
   "Rashness and heedlessness are both specified; the verse does not isolate heedlessness as the sole impediment.": "සැහැසි බව හා ප්‍රමාදය යන දෙකම සඳහන් වේ. ප්‍රමාදය එකම බාධාව බව ගාථාව නොකියයි.",
+  "This is one narrative sequence: death follows the blow given in anger, not anger acting directly or invariably.": "මෙය එක් කථා සිදුවීමකි. මරණය සිදුවන්නේ කෝපයෙන් කළ පහරදීමෙන් මිස කෝපය පමණක් ඇති වූ නිසා නොවේ.",
+  "The link concerns the bodily and verbal restraints the speaker lists, not every possible form of harm.": "මෙය කථිකාව සඳහන් කළ කායික හා වාචික සංවරය පිළිබඳවයි. සිදුවිය හැකි සියලු හානි ගැන නොවේ.",
+  "The eight factors refer to the Uposatha observance in the preceding stanza, not the Noble Eightfold Path.": "අංග අටෙන් අදහස් කරන්නේ කලින් ගාථාවේ සඳහන් අටසිල් පෙහෙවස් සමාදන් වීමයි. ආර්ය අෂ්ටාංගික මාර්ගය නොවේ.",
+  "Such action refers back to her eightfold observance, and the speaker presents her own outcome.": "මෙබඳු ක්‍රියාවෙන් අදහස් වන්නේ ඇය අටසිල් පෙහෙවස් සමාදන් වීමයි. මෙය ඇය තමාට ලැබුණු ප්‍රතිඵලය ගැන කරන ප්‍රකාශයකි.",
+  "This is one speaker’s account of a particular food offering, not a promise about all gifts.": "මෙය එක් කථිකාවක් කළ විශේෂ ආහාර පූජාවක ප්‍රතිඵලය පිළිබඳ කථාවකි. සියලු දාන පිළිබඳ පොරොන්දුවක් නොවේ.",
+  "The verse records an intention to give, live uprightly and practise restraint; it does not report that the resolve was fulfilled.": "ගාථාවේ සඳහන් වන්නේ දන් දීමටත් දැහැමිව හැසිරීමටත් සංවර වීමටත් ගත් අදිටනයි. ඒ අදිටන ඉටු කළ බවක් එයින් නොකියවේ.",
+  "The teaching recalled in this verse concerns the result of sharing; context specifies giving to the Saṅgha.": "මෙහි සිහිපත් කරන දේශනාව දානයේ කර්ම විපාකය පිළිබඳවයි. පසුබිම් පාඨයේ විශේෂයෙන් දැක්වෙන්නේ සංඝයාට දීමයි.",
+  "Wisdom is one of three qualities named; the passage describes this noble Saṅgha rather than asserting that all monastics have attained them.": "ප්‍රඥාව මෙහි සඳහන් ගුණ තුනෙන් එකකි. මෙම ආර්ය සංඝයා ගැන මිස සියලු පැවිද්දන් ඒ ගුණ ලබා ඇති බවක් මෙයින් නොකියවේ.",
+  "The Pāli names the Dhamma; path is the specific reading in BJT Sinhala, and the actors are the foremost disciples within the Saṅgha.": "පාලියේ සඳහන් වන්නේ ධර්මය දේශනා කිරීමයි. බුද්ධ ජයන්ති සිංහල පරිවර්තනය එය නිවන් මඟ පෙන්වීම ලෙස දක්වයි. මේ කරන්නේ සංඝයා අතර සිටින ශ්‍රේෂ්ඨ ශ්‍රාවකයෝය.",
+  "The next verse explicitly distinguishes the outcome of the garland from virtue whose result she says has not yet ripened.": "ඊළඟ ගාථාව අනුව මෙය මල්මාලා පූජාවේ විපාකයයි. ඇය රැකි ශීලය තවමත් විපාක දී නැති බව ඇය පවසයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

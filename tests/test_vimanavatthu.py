@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata
+from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata, build_vimanavatthu_paricchattaka
 from source_ranges import verify_source_ranges
 
 RAW=Path(__file__).resolve().parents[1]/'data/raw/kn-vv.json'
@@ -46,3 +46,26 @@ class VimanavatthuTests(unittest.TestCase):
         source['pages'][17]['sinh']['entries'][10]['text']='Unexpected translation'
         with self.assertRaisesRegex(ValueError,'continuation'):
             build_vimanavatthu_cittalata(json.dumps(source),None)
+
+    def test_paricchattaka_does_not_expand_abbreviations_or_index_the_editorial_note(self):
+        raw=RAW.read_bytes()
+        result=build_vimanavatthu_paricchattaka(raw,None)
+        rows={r['id']:r for r in result['segments']}
+        self.assertEqual((len(result['suttas']),len(rows),result['range_receipts']),(10,144,3))
+        self.assertEqual((result['abbreviated_range_receipts'],result['abbreviated_numbered_verse_slots']),(10,270))
+        self.assertEqual(result['editorial_expansion_notes_excluded'],1)
+        self.assertNotIn('kn-vv/35-0',{r['bjt_anchor'] for r in rows.values()})
+        abbreviated=rows['vv3.5#s22']
+        self.assertEqual((abbreviated['native_verse_number'],abbreviated['native_verse_end']),(422,609))
+        self.assertEqual(abbreviated['anchor_origin'],'native_bjt_abbreviated_range')
+        self.assertNotIn('source_entries',abbreviated)
+        self.assertEqual(rows['vv3.1#s01']['bjt_anchor_end'],'kn-vv/29-3')
+        self.assertEqual(rows['vv3.10#s09']['native_verse_number'],689)
+        verify_source_ranges(json.loads(raw),list(rows.values()))
+
+    def test_paricchattaka_rejects_a_fabricated_abbreviation(self):
+        book=json.loads(RAW.read_bytes())
+        row=book['pages'][36]['pali']['entries'][1]
+        row['text']=row['text'].replace('-පෙ-','',1).replace('-පෙ-','')
+        with self.assertRaisesRegex(ValueError,'abbreviated range'):
+            build_vimanavatthu_paricchattaka(json.dumps(book),None)

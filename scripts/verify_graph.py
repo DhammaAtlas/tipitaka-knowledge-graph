@@ -334,6 +334,13 @@ if __name__=='__main__':
     by_book['vv-2'].update(scope='Cittalatāvagga, BJT verses 156–282 plus Lakhumā’s closing prose. Chapter tally and recitation colophon excluded.',
         suttas=len(vv2['suttas']),segments=len(vv2['segments']),book_groups=1,numbered_gatha_rows=vv2['gatha_rows'],
         numbered_verses=127,prose_rows=vv2['prose_rows'],range_receipts=vv2['range_receipts'],paired_number_ranges=vv2['paired_number_ranges'])
+    vv3=index['vimanavatthu_paricchattaka']
+    by_book['vv-3'].update(scope='Pāricchattakavagga, BJT numbered slots 283–689. Guttila has ten native abbreviated receipts, not fully printed stanzas. Editorial expansion note and chapter tally excluded.',
+        suttas=len(vv3['suttas']),segments=len(vv3['segments']),book_groups=1,numbered_gatha_rows=vv3['gatha_rows'],
+        numbered_verse_slots=407,fully_printed_numbered_verses=407-vv3['abbreviated_numbered_verse_slots'],
+        prose_rows=vv3['prose_rows'],range_receipts=vv3['range_receipts'],paired_number_ranges=vv3['paired_number_ranges'],
+        abbreviated_range_receipts=vv3['abbreviated_range_receipts'],abbreviated_numbered_verse_slots=vv3['abbreviated_numbered_verse_slots'],
+        editorial_expansion_notes_excluded=vv3['editorial_expansion_notes_excluded'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),
