@@ -152,5 +152,16 @@ export const backfillConditionsSi=Object.freeze({
   "The relation records a necessary quality of practice, not that effort alone guarantees attainment.": "මෙහි දක්වන්නේ පිළිවෙතකට අවශ්‍ය ගුණයකි. වීර්යය පමණින් ඵලය නියත බව නොවේ.",
   "This simile refers to Mahāmoggallāna in the adjoining sequence, not to the lotus as a method of attainment.": "මේ උපමාව මහමුගලන් තෙරුන් සම්බන්ධයෙනි. නෙළුම ඵලය ලැබීමේ ක්‍රමයක් ලෙස නොදක්වයි.",
   "First-person account of carrying out the teaching, not a claim that hearing or knowing it alone uproots craving.": "මෙය දහම පිළිපැදීම පිළිබඳ ස්වයං විස්තරයකි. ඇසීම හෝ දැනීම පමණින් තණ්හාව නැසෙන බව නොකියයි.",
-  "The agent is Dussī Māra in this episode; the predicate refers to the specific act, not other people’s kamma.": "මෙහි කර්තෘ දුස්සී මාරයායි. සම්බන්ධය එම ක්‍රියාවට පමණි. අනුන්ගේ කර්මය ගැන නොවේ."
+  "The agent is Dussī Māra in this episode; the predicate refers to the specific act, not other people’s kamma.": "මෙහි කර්තෘ දුස්සී මාරයායි. සම්බන්ධය එම ක්‍රියාවට පමණි. අනුන්ගේ කර්මය ගැන නොවේ.",
+  "The verse records hearing the instruction and the speaker taking delight in the path, not attainment upon hearing.": "මඟ අසා එහි සිත නිරත වූ බව දක්වයි. ඇසූ පමණින් ඵලය ලැබූ බව නොකියයි.",
+  "This is a contemplative instruction, not a claim about bodily pain in every experience.": "මෙය සංඛාර මෙනෙහි කිරීමේ උපදෙසකි. හැම අත්දැකීමකම කායික වේදනාව ඇති බව නොකියයි.",
+  "Seeing formations as suffering is also prescribed in this verse; the instructions are given together.": "සංඛාර දුක් ලෙස දැකීමත් මෙහි නියම කරයි. උපදෙස් දෙක එකට දී ඇත.",
+  "This refers to truth in speech, not specifically the numbered Four Noble Truths.": "මෙහි අදහස සත්‍ය වචනයයි. චතුරාර්ය සත්‍ය සතර විශේෂයෙන් සඳහන් නොවේ.",
+  "Speech is described by its purpose; the verse does not promise attainment merely by listening.": "වචනයේ අරමුණ දක්වයි. අසා සිටීමෙන් පමණක් ඵලය නියත බව නොකියයි.",
+  "The dart is figurative praise, not a claim about automatic removal of someone else’s craving.": "ශල්‍යය උපමාවකි. අනුන්ගේ තණ්හාව ඉබේ ඉවත් වන බවක් නොකියයි.",
+  "BJT Sinhala reads the flood as the four floods; the imagery is not about physical travel.": "සිංහල පරිවර්තනය චතුරෝඝය ලෙස දක්වයි. භෞතික ගමනක් ගැන නොවේ.",
+  "Heedfulness is a manner of training, not a substitute for training.": "අප්‍රමාදය හික්මෙන ආකාරයයි. එය ශික්ෂාවට ආදේශයක් නොවේ.",
+  "This is a first-person description of confidence arising, not a claim that listening always has that effect.": "මෙය පැහැදීම ඇති වූ අයුරු පිළිබඳ ස්වයං විස්තරයකි. හැමවිටම එය සිදුවන බව නොකියයි.",
+  "Here the truths are explicitly the four noble truths, not merely truthful speech.": "මෙහි නිශ්චිතවම චතුරාර්ය සත්‍යය අදහස් වේ. හුදෙක් සත්‍ය වචනය නොවේ.",
+  "This specifies the noble eightfold path; it is not a claim that every path eliminates suffering.": "අදහස් කරන්නේ ආර්ය අෂ්ටාංගික මාර්ගයයි. ඕනෑම මඟක් දුක නැති කරන බව නොකියයි."
 });

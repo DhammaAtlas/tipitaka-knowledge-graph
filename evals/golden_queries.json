@@ -105,6 +105,9 @@
     {"id":"receipt-thag60-opening","tool":"get_verse_receipt","args":{"ref":"thag60.1#s01","collection":"thag-60"},"expect":{"kind":"receipt","ref":"thag60.1#s01","anchor":"kn-thag-11/49-2"}},
     {"id":"receipt-thag60-attribution","tool":"get_verse_receipt","args":{"ref":"thag60.1#s70","collection":"thag-60"},"expect":{"kind":"receipt","ref":"thag60.1#s70","anchor":"kn-thag-11/54-6"}},
     {"id":"path-thag60-conditions-impermanence","tool":"find_sutta_path","args":{"from_concept":"sankhara","to_concept":"anicca","directed":true,"collection":"thag-60"},"expect":{"kind":"path","first":["sankhara","described_as","anicca","thag60.1#s20"],"direction":"forward"}},
+    {"id":"receipt-thag70-opening","tool":"get_verse_receipt","args":{"ref":"thag70.1#s01","collection":"thag-70"},"expect":{"kind":"receipt","ref":"thag70.1#s01","anchor":"kn-thag-11/55-2"}},
+    {"id":"receipt-thag70-attribution","tool":"get_verse_receipt","args":{"ref":"thag70.1#s73","collection":"thag-70"},"expect":{"kind":"receipt","ref":"thag70.1#s73","anchor":"kn-thag-11/61-2"}},
+    {"id":"path-thag70-eightfold-path-quieting","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"dukkha","directed":true,"collection":"thag-70"},"expect":{"kind":"path","first":["magga","quells","dukkha","thag70.1#s52"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

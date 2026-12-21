@@ -163,3 +163,21 @@ class TheragathaMiddleTest(unittest.TestCase):
         p=report['collections']['thag-60']
         self.assertEqual(p['semantic']['distinct_directed_triples'],9)
         self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+
+    def test_great_chapter_indexes_printed_sequence_and_excludes_book_summary(self):
+        raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
+        work=build_theragatha_middle(raw,tsv,70)
+        self.assertEqual(len(work['segments']),73)
+        self.assertEqual([r['native_verse_number'] for r in work['segments'] if r['type']=='gatha'],list(range(1220,1292)))
+        self.assertEqual(work['segments'][-1]['bjt_anchor'],'kn-thag-11/61-2')
+        self.assertEqual(work['range_receipts'],0)
+        b=json.loads(raw)
+        b['pages'][61]['pali']['entries'][10]['text']='changed book ending'
+        with self.assertRaisesRegex(ValueError,'closing Theragāthā summaries'):
+            build_theragatha_middle(json.dumps(b).encode(),tsv,70)
+
+    def test_great_chapter_scans_all_canonical_terms_and_has_distinct_claims(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        book=report['collections']['thag-70']
+        self.assertEqual(book['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertEqual(book['semantic']['distinct_directed_triples'],11)
