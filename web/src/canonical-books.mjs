@@ -1,7 +1,7 @@
 const names={
  dhp:['Dhammapada','ධම්මපදය','ධම්මපදං'], ud:['Udāna','උදානය','උදානං'],
  iti:['Itivuttaka','ඉතිවුත්තකය','ඉතිවුත්තකං'], snp:['Sutta Nipāta','සුත්ත නිපාතය','සුත්තනිපාතො'],
- khp:['Khuddakapāṭha','ඛුද්දකපාඨය','ඛුද්දකපාඨො'], thag:['Theragāthā','ථේරගාථා','ථෙරගාථා'],
+ khp:['Khuddakapāṭha','ඛුද්දකපාඨය','ඛුද්දකපාඨො'], thag:['Theragāthā','ථේරගාථා','ථෙරගාථා'], thig:['Therīgāthā','ථේරීගාථා','ථෙරීගාථා'],
 };
 export const canonicalId=(books,id)=>books[id]?.canonical_book??id;
 export const canonicalName=(group,language)=>group.names[language]??group.names.en;

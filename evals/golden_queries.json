@@ -108,6 +108,9 @@
     {"id":"receipt-thag70-opening","tool":"get_verse_receipt","args":{"ref":"thag70.1#s01","collection":"thag-70"},"expect":{"kind":"receipt","ref":"thag70.1#s01","anchor":"kn-thag-11/55-2"}},
     {"id":"receipt-thag70-attribution","tool":"get_verse_receipt","args":{"ref":"thag70.1#s73","collection":"thag-70"},"expect":{"kind":"receipt","ref":"thag70.1#s73","anchor":"kn-thag-11/61-2"}},
     {"id":"path-thag70-eightfold-path-quieting","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"dukkha","directed":true,"collection":"thag-70"},"expect":{"kind":"path","first":["magga","quells","dukkha","thag70.1#s52"],"direction":"forward"}},
+    {"id":"receipt-thig-opening-first","tool":"get_verse_receipt","args":{"ref":"thig101.1#s01","collection":"thig"},"expect":{"kind":"receipt","ref":"thig101.1#s01","anchor":"kn-thig/0-5"}},
+    {"id":"receipt-thig-opening-attribution","tool":"get_verse_receipt","args":{"ref":"thig101.28#s03","collection":"thig"},"expect":{"kind":"receipt","ref":"thig101.28#s03","anchor":"kn-thig/6-13"}},
+    {"id":"path-thig-opening-punna-wisdom","tool":"find_sutta_path","args":{"from_concept":"panna","to_concept":"moha","directed":true,"collection":"thig"},"expect":{"kind":"path","first":["panna","quells","moha","thig101.3#s01"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

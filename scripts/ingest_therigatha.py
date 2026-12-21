@@ -1,0 +1,54 @@
+"""Read the first two complete native BJT Therīgāthā nipātas."""
+import json
+from source_ranges import native_anchor
+
+FILE='kn-thig'
+# start page,row; end page,row; starting verse; stanza count per poem; English heading
+PLAN=[
+    ((0,3),(4,0),1,1,18,'Ekakanipāta · One-Verse Chapter'),
+    ((4,0),(7,0),19,2,10,'Dukanipāta · Two-Verse Chapter'),
+]
+def build_therigatha_opening(raw,_crosswalk):
+    book=json.loads(raw); pages=book['pages']
+    if book['filename']!=FILE or len(pages)!=55:
+        raise ValueError('Unexpected Therīgāthā source')
+    chapters,suttas,segments=[],[],[]
+    for n,(start,end,first,size,count,title) in enumerate(PLAN,1):
+        pairs=[]
+        for page in range(start[0],end[0]):
+            a,b=(pages[page][lane]['entries'] for lane in ('pali','sinh'))
+            if len(a)!=len(b):raise ValueError('Unaligned Therīgāthā source lanes')
+            pairs.extend(((page,i),x,y) for i,(x,y) in enumerate(zip(a,b)) if (page,i)>=start)
+        group=len(chapters)+1
+        for lane in ('pali','sinh'):
+            following=pages[end[0]][lane]['entries'][end[1]]
+            if following['type']!='heading' or following['level']!=2 or not following['text'].startswith(f'{n+1}. '):
+                raise ValueError('Unexpected Therīgāthā end boundary')
+        _,p,s=pairs[0]
+        if any(x['type']!='heading' or x['level']!=2 or not x['text'].startswith(f'{n}. ') for x in (p,s)):
+            raise ValueError('Unexpected Therīgāthā chapter heading')
+        chapter=dict(id=f'thig-vagga-{group:02d}',number=group,pali=p['text'],sinhala=s['text'],english=title)
+        chapters.append(chapter)
+        if len(pairs)!=2+count*(size+3) or any(x['type']!='centered' or x['level']!=2 for x in pairs[-1][1:]):
+            raise ValueError('Unexpected Therīgāthā chapter extent')
+        for k in range(1,count+1):
+            i=1+(k-1)*(size+3)
+            if any(x['type']!='centered' or x['level']!=1 or x['text']!=f'{n}. {k}.' for x in pairs[i][1:]):
+                raise ValueError('Unexpected Therīgāthā poem marker')
+            vals=pairs[i+1:i+size+2]; head=pairs[i+size+2]
+            if any(x['type']!='heading' or x['level']!=1 or not x['text'].strip() for x in head[1:]):
+                raise ValueError('Unexpected Therīgāthā attribution heading')
+            sid=f'thig101.{len(suttas)+1}'
+            suttas.append(dict(id=sid,chapter_id=chapter['id'],english=f'Therīgāthā {n}.{k} (BJT)',
+              pali=head[1]['text'],sinhala=head[2]['text'],heading_anchor=native_anchor(FILE,head[0]),
+              first_segment_ref=sid+'#s01',bjt_anchor=native_anchor(FILE,vals[0][0]),
+              anchor_origin='bjt_heading_fallback',segment_count=size+1))
+            for j,(pos,p,s) in enumerate(vals):
+                v=first+(k-1)*size+j
+                if s['type']!='paragraph' or (j<size and (p['type']!='gatha' or any(not x['text'].startswith(f'{v}. ') for x in (p,s)))) or (j==size and (p['type']!='paragraph' or not p['text'].startswith('ඉත්ථං සුදං') or not s['text'].strip())):
+                    raise ValueError(f'Unexpected paired Therīgāthā passage at {pos}')
+                segments.append(dict(id=f'{sid}#s{j+1:02d}',sutta_id=sid,chapter_id=chapter['id'],type=p['type'],
+                  source_page=pos[0],source_entry=pos[1],printed_page=pages[pos[0]]['pageNum'],bjt_anchor=native_anchor(FILE,pos),
+                  anchor_origin='native_bjt_paired_row' if j<size else 'native_bjt_paired_attribution',pali=p['text'],sinhala=s['text'],
+                  **({'native_verse_number':v} if j<size else {})))
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=38,prose_rows=28,range_receipts=0,documented_crosswalk_starts=0)

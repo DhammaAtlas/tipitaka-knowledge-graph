@@ -163,5 +163,14 @@ export const backfillConditionsSi=Object.freeze({
   "Heedfulness is a manner of training, not a substitute for training.": "අප්‍රමාදය හික්මෙන ආකාරයයි. එය ශික්ෂාවට ආදේශයක් නොවේ.",
   "This is a first-person description of confidence arising, not a claim that listening always has that effect.": "මෙය පැහැදීම ඇති වූ අයුරු පිළිබඳ ස්වයං විස්තරයකි. හැමවිටම එය සිදුවන බව නොකියයි.",
   "Here the truths are explicitly the four noble truths, not merely truthful speech.": "මෙහි නිශ්චිතවම චතුරාර්ය සත්‍යය අදහස් වේ. හුදෙක් සත්‍ය වචනය නොවේ.",
-  "This specifies the noble eightfold path; it is not a claim that every path eliminates suffering.": "අදහස් කරන්නේ ආර්ය අෂ්ටාංගික මාර්ගයයි. ඕනෑම මඟක් දුක නැති කරන බව නොකියයි."
+  "This specifies the noble eightfold path; it is not a claim that every path eliminates suffering.": "අදහස් කරන්නේ ආර්ය අෂ්ටාංගික මාර්ගයයි. ඕනෑම මඟක් දුක නැති කරන බව නොකියයි.",
+  "BJT Sinhala explicitly reads the darkness as delusion. The image does not refer to literal darkness.": "සිංහල පරිවර්තනය අඳුර මෝහය ලෙස දක්වයි. භෞතික අඳුරක් ගැන නොවේ.",
+  "The happiness concerns the calming described in the passage, not the enjoyment of sense pleasures.": "මෙහි සුවය සන්සිඳීම පිළිබඳවයි. ඉන්ද්‍රිය සැප භුක්ති විඳීම ගැන නොවේ.",
+  "The Sinhala identifies the qualities with the noble path and Māra with defilements; the battle is figurative.": "සිංහලය වීරධර්ම ආර්ය මාර්ගය ලෙසත් මාරයා කෙලෙස් ලෙසත් දක්වයි. සටන රූපකයකි.",
+  "The Sinhala identifies the stated security with arahantship and Nibbāna; the verse also names faith and good friends.": "සිංහලය යෝගක්ෂේමය අරහත් බව හා නිවන ලෙස දක්වයි. ශ්‍රද්ධාව හා කලණ මිතුරෝ ද සඳහන් වෙති.",
+  "The Sinhala identifies the guide as craving. Freedom from birth and death is distinct from the three domestic burdens named earlier in the poem.": "සිංහලය භව නේත්‍රිය තණ්හාව ලෙස දක්වයි. ජාති මරණයෙන් මිදීම මුලින් සඳහන් ගෘහස්ථ බර තුනෙන් මිදීමට වෙනස්ය.",
+  "This is a first-person account that also names restraint of body, speech and mind.": "මෙය කය, වචනය හා සිත සංවර කිරීම ද සඳහන් කරන ස්වයං විස්තරයකි.",
+  "Here the verse names the seven awakening factors as the way; it does not enumerate the eightfold path.": "මෙහි මඟ ලෙස සඳහන් වන්නේ සප්ත බොජ්ඣංගයි. අෂ්ටාංගික මාර්ගයේ අංග මෙහි ලැයිස්තුගත නොකරයි.",
+  "The verse describes meditating, without specifying a numbered absorption or promising that all meditation feels pleasant.": "භාවනාවේ අත්දැකීමක් දක්වයි. නිශ්චිත ධ්‍යාන මට්ටමක් හෝ සැම භාවනාවක්ම සුවදායක බවක් නොකියයි.",
+  "This is her first-person account of carrying out the Buddha’s instruction, not a guarantee about heedfulness in isolation.": "මෙය බුදු අනුශාසනය පිළිපැදීම පිළිබඳ ඇගේ ස්වයං විස්තරයකි. අප්‍රමාදය පමණක් ගැන සහතිකයක් නොවේ."
 });

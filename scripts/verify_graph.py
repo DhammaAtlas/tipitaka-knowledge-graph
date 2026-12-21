@@ -296,6 +296,11 @@ if __name__=='__main__':
             suttas=len(part['suttas']),segments=len(part['segments']),book_groups=len(part['chapters']),
             numbered_gatha_rows=part['gatha_rows'],prose_rows=part['prose_rows'],range_receipts=part['range_receipts'],
             documented_crosswalk_starts=part['documented_crosswalk_starts'])
+    thig=index['therigatha_opening']
+    by_book['thig'].update(scope='Therīgāthā nipātas 1–2 only; native BJT pins and opening-shard-local IDs.',
+        suttas=len(thig['suttas']),segments=len(thig['segments']),book_groups=len(thig['chapters']),
+        numbered_gatha_rows=thig['gatha_rows'],prose_rows=thig['prose_rows'],range_receipts=thig['range_receipts'],
+        documented_crosswalk_starts=thig['documented_crosswalk_starts'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),
