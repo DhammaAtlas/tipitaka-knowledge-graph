@@ -4,3 +4,5 @@
 - **Following scheduled pass**: preserved explicit URL and saved language preferences, with Sinhala as the first-visit fallback. The corpus queue order and release gates remain unchanged.
 
 - **Mañjeṭṭhakavagga candidate**: 168 exact pairs, 114 verified mentions and 13 distinct semantic claims; 209 uncertain matches retained for review. The scoped-transport update reduces the web core to 65,292 bytes and MCP core to 91,359 bytes gzip while adding a collection. This entry records measured build results, not a deployment claim.
+
+- **Mahārathavagga candidate**: 14 poems, 190 exact bilingual receipts, 105 verified mentions and 12 distinct scoped claims. BJT 1042–1043 share one Sinhala paragraph. Lossless catalog and attestation packing keeps the web core at 65,200 gzip bytes with the original limit unchanged. This records candidate metrics, not a deployment claim.

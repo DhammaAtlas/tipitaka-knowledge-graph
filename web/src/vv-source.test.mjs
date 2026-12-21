@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildVvOpeningMap,buildVvCittalataMap,buildVvParicchattakaMap,buildVvManjettakaMap} from './vv-source.mjs';
+import {buildVvOpeningMap,buildVvCittalataMap,buildVvParicchattakaMap,buildVvManjettakaMap,buildVvMaharathaMap} from './vv-source.mjs';
 const raw=await readFile(new URL('../../data/raw/kn-vv.json',import.meta.url),'utf8').catch(()=>null);
 test('Pīṭhavagga native numbering and asymmetric bilingual ranges',{skip:!raw},()=>{
  const data=JSON.parse(raw),map=buildVvOpeningMap(data);
@@ -65,7 +65,7 @@ test('Cittalatāvagga is a lazy child of the existing Vimānavatthu galaxy',{ski
  }});
  const core=await loader.loadCore(),groups=canonicalGroups(core.books);
  assert.equal(groups.length,8);
- assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3','vv-4']);
+ assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3','vv-4','vv-5']);
  const r=await loader.loadReceipt(ref,anchor);
  assert.deepEqual(seen,['/data/core_graph.json','/data/collections/vv-2.json']);
  const load=createInlineReceiptLoader({digest:b=>webcrypto.subtle.digest('SHA-256',b),fetchSource:async()=>new Response(raw)});
@@ -105,4 +105,21 @@ test('Mañjeṭṭhakavagga reads all exact paired verses and excludes the recit
  }
  book.pages[50].sinh.entries[7].level=2;
  assert.throws(()=>buildVvManjettakaMap(book),/recitation marker/);
+});
+
+test('Mahārathavagga keeps both Pāli rows with one native Sinhala passage',{skip:!raw},()=>{
+ const book=JSON.parse(raw),map=buildVvMaharathaMap(book),shared=map.get('vv5.14#s27');
+ assert.equal(map.size,190);
+ assert.equal(map.get('vv5.1#s01').bjt_anchor,'kn-vv/60-2');
+ assert.equal(map.get('vv5.14#s32').bjt_anchor,'kn-vv/80-3');
+ assert.equal(shared.bjt_anchor,'kn-vv/79-6');
+ assert.equal(shared.bjt_anchor_end,'kn-vv/79-7');
+ assert.deepEqual(shared.source_entries,{pali:[{page_idx:79,entry_idx:6},{page_idx:79,entry_idx:7}],sinhala:[{page_idx:79,entry_idx:6}]});
+ for(const row of map.values()){
+  const [p,e]=row.bjt_anchor.split('/')[1].split('-').map(Number);
+  assert.equal(row.pali,book.pages[p].pali.entries.slice(e,e+(row===shared?2:1)).map(x=>x.text).join('\n'));
+  assert.equal(row.sinhala,book.pages[p].sinh.entries[e].text);
+ }
+ book.pages[79].sinh.entries[7].text='unexpected translation';
+ assert.throws(()=>buildVvMaharathaMap(book),/continuation/);
 });

@@ -113,6 +113,17 @@ def build_vimanavatthu_manjettaka(raw, _crosswalk):
            (168,0,0,0), recitation_position=(50,7))
 
 
+def build_vimanavatthu_maharatha(raw, _crosswalk):
+    titles=('Frog Deity’s Mansion','Revatī’s Mansion','The Brahmin Student Chatta’s Mansion',
+            'Crab Broth Giver’s Mansion','Gatekeeper’s Mansion','First Duty Mansion','Second Duty Mansion',
+            'First Needle Mansion','Second Needle Mansion','First Elephant Mansion','Second Elephant Mansion',
+            'Third Elephant Mansion','Little Chariot Mansion','Great Chariot Mansion')
+    return _build_vimanavatthu_continuation(raw, 5, 'Mahārathavagga',
+           'Mahārathavagga · Chapter on the Great Chariot', titles, 60, 80, 5, 858, 1048, None,
+           (('centered','centered'),('unindented','unindented'),('gatha','paragraph'),('centered','centered')),
+           (190,1,0,0))
+
+
 def _build_vimanavatthu_continuation(raw, chapter_number, name, english, titles, first_page, last_page,
                                       stop, first_verse, last_verse, prose_position, colophon, counts,
                                       abbreviations=frozenset(), recitation_position=None):
@@ -194,7 +205,7 @@ def _build_vimanavatthu_continuation(raw, chapter_number, name, english, titles,
             elif nums==[verse] and end>verse:
                 locs=[dict(page_idx=pos[0],entry_idx=pos[1])]
                 for n in range(verse+1,end+1):
-                    if i>=len(rows): raise ValueError('Truncated Cittalatāvagga range')
+                    if i>=len(rows): raise ValueError(f'Truncated {name} range')
                     coord,other,blank=rows[i]; i+=1
                     if other['type']!='gatha' or not re.match(rf'^{n}\.\s*\S',other['text']) or blank['type']!='paragraph' or blank['text']!='':
                         raise ValueError(f'Unexpected {name} continuation: {coord}')

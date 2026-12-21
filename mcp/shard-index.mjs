@@ -1,7 +1,7 @@
 import {compactCoreAnchors} from '../web/src/core-anchors.mjs';
 import {compactCoreMetadata} from '../web/src/core-metadata.mjs';
 /** Build-only, source-free MCP assets from the same trusted viewer export. */
-import {shardGraph} from '../scripts/shard-web-graph.mjs';
+import {encodePublicViewerCore,shardGraph} from '../scripts/shard-web-graph.mjs';
 import {encodeViewerCore} from '../web/src/core-transport.mjs';
 import {indexGraph,lookupCollection,receiptRange} from './graph.mjs';
 
@@ -40,5 +40,5 @@ export function buildMcpShards(ordinary){
  const mcpShards=new Map(Array.from(shards,([book,{collection,nodes,edges,anchors,record_metadata}])=>[
     book,{collection,nodes,edges,anchors,record_metadata:anchorRows(record_metadata)},
  ]));
- return {mcpCore:compactCoreMetadata(compactCoreAnchors(encodeViewerCore(mcpCore))),mcpShards,viewerCore:compactCoreMetadata(compactCoreAnchors(encodeViewerCore(core))),viewerShards:shards,legacy:old};
+ return {mcpCore:compactCoreMetadata(compactCoreAnchors(encodeViewerCore(mcpCore))),mcpShards,viewerCore:encodePublicViewerCore(core),viewerShards:shards,legacy:old};
 }

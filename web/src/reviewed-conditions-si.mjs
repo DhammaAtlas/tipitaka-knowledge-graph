@@ -307,6 +307,18 @@ export const backfillConditionsSi=Object.freeze({
   "BJT Sinhala identifies the deathless destination as Nibbāna; the next stanza identifies the deathless peace explicitly.": "බුද්ධ ජයන්ති සිංහල පරිවර්තනය අමතය ලෙස දැක්වෙන ගමනාන්තය නිර්වාණය ලෙස හඳුන්වයි. ඊළඟ ගාථාවෙහි අමත ශාන්තිය නිර්වාණපදය ලෙස පැහැදිලිව සඳහන් වේ.",
   "Instruction refers to the teaching set out in the previous verse; adhering to it is stated, not hearing it alone.": "අවවාදය යනු පෙර ගාථාවේ සඳහන් දේශනාවයි. එම අවවාදයෙහි පිහිටීම ගැන මිස ඇසීම පමණක් ගැන නොකියවේ.",
   "This claim is voiced in the celestial attendants' song; it does not identify their pleasure with Nibbāna.": "මෙය දෙවඟනන් ගයන ගීයේ සඳහන් කරුණකි. ඔවුන් ලබන සැප නිර්වාණය හා සමාන කර නොදක්වයි.",
+  "This is the judgment within the Revatī story, which describes several faults; the verse does not make a rule about every isolated act.": "මෙය රේවතී කථාවේ ඇගේ හැසිරීම ගැන කරන විනිශ්චයකි. එහි වැරදි කිහිපයක් දැක්වේ. එක් එක් ක්‍රියාව ගැන පොදු නියමයක් මෙයින් නොදක්වයි.",
+  "The verse condemns deceptive speech in this specific situation; the next stanza narrates the result.": "මෙහි දොස් දක්වන්නේ මේ අවස්ථාවේ අනුන් රැවටීමට කී බොරු බසටය. එහි විපාකය ඊළඟ ගාථාවේ දැක්වේ.",
+  "Giving is listed alongside right conduct, moral restraint and sense restraint; this is a resolve, not a claim that she carried it out.": "දානය සමඟ යහපත් පැවැත්මත් ශීල සංයමයත් ඉන්ද්‍රිය දමනයත් දැක්වේ. මෙය ඇගේ අදිටනකි; එය ඉටු කළ බවක් නොකියවේ.",
+  "The claim occurs in her plea to return to the human world and cultivate generosity and restraint.": "මෙය මිනිස් ලොවට ආපසු ගෙන ගොස් දානය හා සංවරය වඩන්නට ඉඩ දෙන්නැයි ඇය කළ ඉල්ලීමෙහි සඳහන් වේ.",
+  "The opening Pāli compound is read in BJT as dispassion from lust; Sinhala distinguishes realized Dhamma from the textual teaching in the latter half of the stanza.": "මුල් පාලි පදය බුද්ධ ජයන්ති පරිවර්තනයේ රාගය දුරු කිරීම ලෙස ගෙන ඇත. ගාථාවේ දෙවන අර්ධයේ සඳහන් පර්යාප්ති ධර්මයෙන් මෙය වෙන් කර දක්වයි.",
+  "The edge denotes abstention from killing; it does not claim that moral restraint eliminates all possible forms of harm.": "මෙහි දැක්වෙන්නේ ප්‍රාණඝාතයෙන් වැළකීමයි. ශීල සංවරයෙන් සියලු ආකාරයේ හානි නවතී යැයි නොකියවේ.",
+  "The Sinhala identifies the question introducing the practice as referring to the five precepts; the Pāli stanza states the prohibition on false speech.": "පිළිපැදීමට පෙර ඇසූ පැනය පන්සිල් ගැන බව සිංහල පරිවර්තනයේ දක්වයි. පාලි ගාථාවේ සඳහන් වන්නේ බොරු කීමෙන් වැළකීමට දුන් උපදෙසයි.",
+  "The previous stanza names taking up the five precepts and practising the Tathāgata's Dhamma; the claim is Chatta's personal account.": "පෙර ගාථාවේ පන්සිල් සමාදන් වී තථාගත ධර්මය පිළිපැදීම සඳහන් වේ. මෙය ඡත්තමාණවකයා තමන් ගැන කරන ප්‍රකාශයකි.",
+  "This is about a confident mental disposition toward the Buddha in one narrative, not mind in general as the sole condition for rebirth.": "මෙය එක් කථාවක බුදුරජාණන් වහන්සේ කෙරෙහි සිත පහදවා ගැනීම ගැනයි. පොදුවේ සිත පමණක් උපතට හේතු වන බවක් නොකියවේ.",
+  "Opening the door is a metaphor for making the way accessible; the BJT Sinhala paragraph covers both Pāli verses and is not split.": "දොර විවෘත කිරීම මඟ පෙන්වීම දක්වන උපමාවකි. බුද්ධ ජයන්ති සිංහල ඡේදය පාලි ගාථා දෙකම ආවරණය කරන බැවින් එය බෙදා නැත.",
+  "The speaker refers to the offering described in the preceding stanzas; the verse does not equate heavenly enjoyment with liberation.": "කථිකයා සඳහන් කරන්නේ කලින් ගාථාවල දැක්වූ දානයයි. දෙව්ලොව සැප නිවන් දැකීම හා එකක් ලෙස මෙහි නොදක්වයි.",
+  "The recommendation concerns this food and drink offering to one free of attachment, identified in BJT Sinhala as the Buddha.": "මෙම නිර්දේශය මනාව පිළියෙළ කළ ආහාරපාන නොඇලුණු සිත් ඇති බුදුරජාණන් වහන්සේට පිළිගැන්වීම ගැනයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

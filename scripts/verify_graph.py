@@ -346,6 +346,11 @@ if __name__=='__main__':
         suttas=len(vv4['suttas']),segments=len(vv4['segments']),book_groups=1,numbered_gatha_rows=vv4['gatha_rows'],
         fully_printed_numbered_verses=vv4['gatha_rows'],prose_rows=vv4['prose_rows'],range_receipts=vv4['range_receipts'],
         paired_number_ranges=vv4['paired_number_ranges'],recitation_markers_excluded=vv4['recitation_markers_excluded'])
+    vv5=index['vimanavatthu_maharatha']
+    by_book['vv-5'].update(scope='Mahārathavagga, BJT verses 858–1048. The chapter tally and third-recitation colophon are excluded; 1042–1043 retain one shared Sinhala translation.',
+        suttas=len(vv5['suttas']),segments=len(vv5['segments']),book_groups=1,numbered_gatha_rows=vv5['gatha_rows'],
+        fully_printed_numbered_verses=191,prose_rows=vv5['prose_rows'],range_receipts=vv5['range_receipts'],
+        paired_number_ranges=vv5['paired_number_ranges'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),

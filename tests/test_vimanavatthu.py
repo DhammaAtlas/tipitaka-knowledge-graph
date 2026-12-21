@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata, build_vimanavatthu_paricchattaka, build_vimanavatthu_manjettaka
+from ingest_vimanavatthu import build_vimanavatthu_opening, build_vimanavatthu_cittalata, build_vimanavatthu_paricchattaka, build_vimanavatthu_manjettaka, build_vimanavatthu_maharatha
 from source_ranges import verify_source_ranges
 
 RAW=Path(__file__).resolve().parents[1]/'data/raw/kn-vv.json'
@@ -97,3 +97,28 @@ class VimanavatthuTests(unittest.TestCase):
         book['pages'][44]['sinh']['entries'][2]['text']='689. wrong'
         with self.assertRaisesRegex(ValueError,'Sinhala verse numbering'):
             build_vimanavatthu_manjettaka(json.dumps(book),None)
+
+    def test_maharatha_preserves_asymmetric_numbered_range_and_excludes_colophon(self):
+        raw=RAW.read_bytes()
+        book=json.loads(raw)
+        result=build_vimanavatthu_maharatha(raw,None)
+        rows={r['id']:r for r in result['segments']}
+        self.assertEqual((len(result['suttas']),len(rows),result['range_receipts']),(14,190,1))
+        self.assertEqual(rows['vv5.1#s01']['native_verse_number'],858)
+        self.assertEqual(rows['vv5.14#s32']['native_verse_number'],1048)
+        self.assertEqual([n for r in rows.values() for n in range(r['native_verse_number'],
+                          r.get('native_verse_end',r['native_verse_number'])+1)],list(range(858,1049)))
+        shared=rows['vv5.14#s27']
+        self.assertEqual((shared['bjt_anchor'],shared['bjt_anchor_end']),('kn-vv/79-6','kn-vv/79-7'))
+        self.assertEqual((shared['native_verse_number'],shared['native_verse_end']),(1042,1043))
+        self.assertEqual(list(map(len,(shared['source_entries']['pali'],shared['source_entries']['sinhala']))),[2,1])
+        self.assertEqual(shared['pali'],'\n'.join(x['text'] for x in book['pages'][79]['pali']['entries'][6:8]))
+        self.assertEqual(shared['sinhala'],book['pages'][79]['sinh']['entries'][6]['text'])
+        self.assertFalse({f'kn-vv/80-{i}' for i in range(5,9)} & {r['bjt_anchor'] for r in rows.values()})
+        verify_source_ranges(book,list(rows.values()))
+
+    def test_maharatha_rejects_a_second_sinhala_paragraph_in_the_numbered_range(self):
+        book=json.loads(RAW.read_bytes())
+        book['pages'][79]['sinh']['entries'][7]['text']='unexpected translation'
+        with self.assertRaisesRegex(ValueError,'continuation'):
+            build_vimanavatthu_maharatha(json.dumps(book),None)

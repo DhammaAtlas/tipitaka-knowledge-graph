@@ -75,6 +75,11 @@ export function buildVvManjettakaMap(book){
   lastVerse:857,recitationKey:'50-7',poems:12,receipts:168,rangeCount:0,internalCount:0,
   colophon:[['centered','centered'],['unindented','unindented'],['gatha','paragraph'],['centered','centered']]});
 }
+export function buildVvMaharathaMap(book){
+ return buildVvContinuationMap(book,{chapter:5,name:'Mahārathavagga',firstPage:60,lastPage:80,stop:5,firstVerse:858,
+  lastVerse:1048,poems:14,receipts:190,rangeCount:1,internalCount:0,
+  colophon:[['centered','centered'],['unindented','unindented'],['gatha','paragraph'],['centered','centered']]});
+}
 function buildVvContinuationMap(book,{chapter,name,firstPage,lastPage,stop,firstVerse,lastVerse,proseKey,
                                       poems,receipts,rangeCount,internalCount,colophon,abbreviations=[],recitationKey}){
  const fail=(where)=>{throw Error('Unexpected '+name+' '+where);};
