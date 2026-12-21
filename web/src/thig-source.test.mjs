@@ -32,3 +32,11 @@ test('all 37 Therīgāthā chapters 3–4 receipts match the Python index',{skip
  assert.equal(canonicalGroups(books).length,1);
  assert.equal(inferPack('thig102.9#s05',books),'thig-3-4');
 });
+test('all 72 chapter 5 bilingual pairs match exact Python passages',{skip:!raw},async()=>{
+ const {buildThigFiveMap}=await import('./thig-source.mjs'), b=JSON.parse(raw), m=buildThigFiveMap(b);
+ const section=JSON.parse(await readFile(new URL('../../data/processed/verses.json',import.meta.url))).therigatha_five;
+ assert.equal(m.size,72);
+ for(const {id,bjt_anchor,pali,sinhala} of section.segments)assert.deepEqual(m.get(id),{sutta_ref:id,bjt_anchor,pali,sinhala});
+ b.pages[16].sinh.entries[13].text='125. wrong row';
+ assert.throws(()=>buildThigFiveMap(b),/Unexpected Therīgāthā paired passage/);
+});

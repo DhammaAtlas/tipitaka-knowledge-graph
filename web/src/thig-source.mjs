@@ -2,6 +2,7 @@ const OPENING=[[1,0,3,4,1,1,18],[2,4,0,7,19,2,10]];
 const THREE_FOUR=[[3,7,0,10,39,3,8],[4,10,0,11,63,4,1]];
 export const buildThigOpeningMap=book=>buildThigMap(book,OPENING,'thig101.');
 export const buildThigThreeFourMap=book=>buildThigMap(book,THREE_FOUR,'thig102.');
+export const buildThigFiveMap=book=>buildThigMap(book,[[5,11,0,17,67,5,12]],"thig103.");
 function buildThigMap(book,plan,prefix){
  if(book?.filename!=='kn-thig'||book.pages?.length!==55)throw Error('Unexpected Therīgāthā source.');
  const refs=new Map();

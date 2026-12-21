@@ -18,6 +18,9 @@ def build_therigatha_opening(raw,_crosswalk):
 def build_therigatha_three_four(raw,_crosswalk):
     return _build(raw,THREE_FOUR,3,'thig-3-4','thig102.')
 
+def build_therigatha_five(raw,_crosswalk):
+    return _build(raw,[((11,0),(17,0),67,5,12,"Pañcakanipāta · Five-Verse Chapter")],5,"thig-5","thig103.")
+
 def _build(raw,plan,first_nipata,shard,prefix):
     book=json.loads(raw); pages=book['pages']
     if book['filename']!=FILE or len(pages)!=55:

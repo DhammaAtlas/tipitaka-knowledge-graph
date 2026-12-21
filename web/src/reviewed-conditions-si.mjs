@@ -181,4 +181,13 @@ export const backfillConditionsSi=Object.freeze({
   "The Sinhala BJT reads this as the extinguishing of defilements while the speaker is alive; the preceding verse explains the removed dart as grief.": "බුද්ධ ජයන්ති සිංහල පාඨය මෙය කථිකාව ජීවත්ව සිටියදී කෙලෙස් නිවීමක් ලෙස දක්වයි. ඉවත් කළ හුල ශෝකය බව පෙර ගාථාව පෙන්වයි.",
   "Both ending delight and shattering delusion are named together. The same refrain in verse 62 is not counted as another claim.": "ආශාව නැසීම සහ මෝහය බිඳීම දෙකම එක්ව සඳහන් වේ. 62 ගාථාවේ නැවත එන එම ප්‍රකාශය වෙනම සම්බන්ධයක් ලෙස ගණන් නොගනී.",
   "This is the elder’s report about two renunciants. Taming stands with going forth and seeing danger, not as a sufficient condition on its own.": "මෙය පැවිදි වූ දෙදෙනකු පිළිබඳ තෙරණියගේ විස්තරයකි. දමනය, ලොව ආදීනව දැකීම සහ පැවිදි වීම සමඟ සඳහන් වේ; දමනය පමණක් ප්‍රමාණවත් බව නොකියයි.",
+  "The preceding verse specifies wise examination of the body; heedfulness alone is not presented as sufficient.": "පෙර ගාථාවේ කය උපාය මනසිකාරයෙන් විමසීම සඳහන් වේ. අප්‍රමාදය පමණක් ප්‍රමාණවත් බව මෙහි නොකියයි.",
+  "This is a reflection that prompts practice, not a claim that ageing automatically produces heedfulness.": "මෙය නොපමාව පුහුණුවීමට හේතු වන මෙනෙහි කිරීමකි. ජරාවෙන් නිරායාසයෙන් අප්‍රමාදය උපදින බව මෙහි නොකියයි.",
+  "This is Sakulā’s own account; the verse does not guarantee the same result from listening alone.": "මෙය සකුලා තෙරණියගේම විස්තරයකි. ඇසීම පමණින් සැමට එම ප්‍රතිඵලය ලැබෙන බව ගාථාව සහතික නොකරයි.",
+  "Lust and aversion are named separately as abandoned; the path is practised, not merely heard.": "රාගය හා ද්වේෂය දුරු කළ බව වෙන වෙනම සඳහන් වේ. මෙහි මඟ අසා සිටීම පමණක් නොව එය වැඩීම අදාළ වේ.",
+  "The verse refers to conditioned formations; it does not apply break-up to the unconditioned.": "ගාථාව ප්‍රත්‍යයෙන් හටගත් සංස්කාර ගැනයි. බිඳීම අසංඛතයට අදාළ නොකරයි.",
+  "The Pāli expression here is seeing as other, not the literal occurrence of the headword anattā.": "මෙහි පාලි යෙදුම අනෙකක් ලෙස දැකීම යන්නයි. අනත්තා යන මූල පදය මෙහි එලෙසම නොයෙදේ.",
+  "This personal account includes signless cultivation and non-clinging, not concentration alone.": "මේ පුද්ගල අත්දැකීමට අනිමිත්ත භාවනාව සහ උපාදාන නොකිරීමද ඇතුළත්ය. සමාධිය පමණක් නොවේ.",
+  "The passage concerns this robe gift and this recipient, not a guarantee of equal merit for every gift.": "මෙහි කියවෙන්නේ මේ සිවුරු දානය හා එය ලැබූ තෙරණිය ගැනයි. සෑම දානයකින්ම සමාන පිනක් ලැබෙන බව නොකියයි.",
+  "The verse reports following the instructions in practice; hearing by itself is not the claim.": "ගාථාවේ දැක්වෙන්නේ උපදෙස් අනුව පුහුණු වීමයි. සවන් දීම පමණක් පිළිබඳ ප්‍රකාශයක් නොවේ.",
 });

@@ -57,3 +57,16 @@ class TherigathaThreeFourTests(unittest.TestCase):
         book=json.loads((ROOT/'graph/verification_report.json').read_text())['collections']['thig-3-4']
         self.assertEqual(book['mention_telemetry']['canonical_targets_scanned'],64)
         self.assertEqual(book['semantic']['distinct_directed_triples'],8)
+
+class TherigathaFiveTests(unittest.TestCase):
+    def test_chapter_pairing_and_exact_boundaries(self):
+        from ingest_therigatha import build_therigatha_five
+        book=build_therigatha_five(read_raw('kn-thig.json'),b'')
+        rows=book['segments']
+        self.assertEqual((len(book['chapters']),len(book['suttas']),len(rows)),(1,12,72))
+        self.assertEqual([r['native_verse_number'] for r in rows if r['type']=='gatha'],list(range(67,127)))
+        self.assertEqual((rows[0]['bjt_anchor'],rows[-1]['bjt_anchor']),('kn-thig/11-2','kn-thig/16-14'))
+        altered=json.loads(read_raw('kn-thig.json'))
+        altered['pages'][16]['sinh']['entries'][13]['text']='125. wrong row'
+        with self.assertRaisesRegex(ValueError,'Unexpected paired'):
+            build_therigatha_five(json.dumps(altered).encode(),b'')

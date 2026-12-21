@@ -114,6 +114,9 @@
     {"id":"receipt-thig-3-4-first","tool":"get_verse_receipt","args":{"ref":"thig102.1#s01","collection":"thig-3-4"},"expect":{"kind":"receipt","ref":"thig102.1#s01","anchor":"kn-thig/7-2"}},
     {"id":"receipt-thig-3-4-last-attribution","tool":"get_verse_receipt","args":{"ref":"thig102.9#s05","collection":"thig-3-4"},"expect":{"kind":"receipt","ref":"thig102.9#s05","anchor":"kn-thig/10-6"}},
     {"id":"path-thig-3-4-awakening-factors","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thig-3-4"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thig102.3#s01"],"direction":"forward"}},
+    {"id":"receipt-thig-five-opening","tool":"get_verse_receipt","args":{"ref":"thig103.1#s01","collection":"thig-5"},"expect":{"kind":"receipt","ref":"thig103.1#s01","anchor":"kn-thig/11-2"}},
+    {"id":"receipt-thig-five-canda-attribution","tool":"get_verse_receipt","args":{"ref":"thig103.12#s06","collection":"thig-5"},"expect":{"kind":"receipt","ref":"thig103.12#s06","anchor":"kn-thig/16-14"}},
+    {"id":"path-thig-five-gift-merit","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"punna","directed":true,"collection":"thig-5"},"expect":{"kind":"path","first":["dana","leads_to","punna","thig103.9#s05"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }

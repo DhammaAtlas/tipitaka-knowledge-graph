@@ -24,7 +24,7 @@ from ingest_theragatha_eight import build_theragatha_eight
 from ingest_theragatha_nine import build_theragatha_nine
 from ingest_theragatha_ten import build_theragatha_ten
 from ingest_theragatha_middle import build_theragatha_middle
-from ingest_therigatha import build_therigatha_opening, build_therigatha_three_four
+from ingest_therigatha import build_therigatha_opening, build_therigatha_three_four, build_therigatha_five
 from packs import PACKS, PIN, INPUTS, COLLECTIONS
 from source_ranges import OPTIONAL_FIELDS, verify_source_ranges
 
@@ -118,7 +118,7 @@ def build_index(raw, tsv):
 
 def build_corpus(fetch=False):
     tsv=read_raw('anchors.tsv',fetch)
-    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka,'snp':build_suttanipata,'snp-2':build_culavagga,'snp-3':build_mahavagga,'snp-4':build_atthakavagga,'snp-5':build_parayanavagga,'khp':build_khuddakapatha,'thag':build_theragatha_one,'thag-2':build_theragatha_two,'thag-3':build_theragatha_three,'thag-4':build_theragatha_four,'thag-5':build_theragatha_five,'thag-6':build_theragatha_six,'thag-7':build_theragatha_seven,'thag-8':build_theragatha_eight,'thag-9':build_theragatha_nine,'thag-10':build_theragatha_ten, 'thag-11':lambda raw,tsv:build_theragatha_middle(raw,tsv,11), 'thag-12':lambda raw,tsv:build_theragatha_middle(raw,tsv,12), 'thag-13':lambda raw,tsv:build_theragatha_middle(raw,tsv,13), 'thag-14':lambda raw,tsv:build_theragatha_middle(raw,tsv,14), 'thag-16':lambda raw,tsv:build_theragatha_middle(raw,tsv,16), 'thag-20':lambda raw,tsv:build_theragatha_middle(raw,tsv,20), 'thag-30':lambda raw,tsv:build_theragatha_middle(raw,tsv,30), 'thag-40':lambda raw,tsv:build_theragatha_middle(raw,tsv,40), 'thag-50':lambda raw,tsv:build_theragatha_middle(raw,tsv,50), 'thag-60':lambda raw,tsv:build_theragatha_middle(raw,tsv,60), 'thag-70':lambda raw,tsv:build_theragatha_middle(raw,tsv,70), 'thig':build_therigatha_opening,'thig-3-4':build_therigatha_three_four}
+    parsers={'dhp':build_index,'ud':build_udana,'iti':build_itivuttaka,'snp':build_suttanipata,'snp-2':build_culavagga,'snp-3':build_mahavagga,'snp-4':build_atthakavagga,'snp-5':build_parayanavagga,'khp':build_khuddakapatha,'thag':build_theragatha_one,'thag-2':build_theragatha_two,'thag-3':build_theragatha_three,'thag-4':build_theragatha_four,'thag-5':build_theragatha_five,'thag-6':build_theragatha_six,'thag-7':build_theragatha_seven,'thag-8':build_theragatha_eight,'thag-9':build_theragatha_nine,'thag-10':build_theragatha_ten, 'thag-11':lambda raw,tsv:build_theragatha_middle(raw,tsv,11), 'thag-12':lambda raw,tsv:build_theragatha_middle(raw,tsv,12), 'thag-13':lambda raw,tsv:build_theragatha_middle(raw,tsv,13), 'thag-14':lambda raw,tsv:build_theragatha_middle(raw,tsv,14), 'thag-16':lambda raw,tsv:build_theragatha_middle(raw,tsv,16), 'thag-20':lambda raw,tsv:build_theragatha_middle(raw,tsv,20), 'thag-30':lambda raw,tsv:build_theragatha_middle(raw,tsv,30), 'thag-40':lambda raw,tsv:build_theragatha_middle(raw,tsv,40), 'thag-50':lambda raw,tsv:build_theragatha_middle(raw,tsv,50), 'thag-60':lambda raw,tsv:build_theragatha_middle(raw,tsv,60), 'thag-70':lambda raw,tsv:build_theragatha_middle(raw,tsv,70), 'thig':build_therigatha_opening,'thig-3-4':build_therigatha_three_four,'thig-5':build_therigatha_five}
     corpus={}
     for pack in PACKS:
         raw=read_raw(f'{pack.filename}.json',fetch)

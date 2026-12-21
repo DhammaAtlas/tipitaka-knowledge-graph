@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / 'packs'
 ENTITY_TYPES = {'Concept', 'Person', 'Place', 'Event'}
-ADAPTERS = {'dhp': ('verses','verse'), 'ud': ('segments','segment'), 'iti': ('segments','segment'), 'snp': ('segments','segment'), 'snp-2': ('segments','segment'), 'snp-3': ('segments','segment'), 'snp-4': ('segments','segment'), 'snp-5': ('segments','segment'), 'khp': ('segments','segment'), 'thag': ('segments','segment'), 'thag-2': ('segments','segment'), 'thag-3': ('segments','segment'), 'thag-4': ('segments','segment'), 'thag-5': ('segments','segment'), 'thag-6': ('segments','segment'), 'thag-7': ('segments','segment'), 'thag-8': ('segments','segment'), 'thag-9': ('segments','segment'), 'thag-10': ('segments','segment'), 'thag-11': ('segments','segment'), 'thag-12': ('segments','segment'), 'thag-13': ('segments','segment'), 'thag-14': ('segments','segment'), 'thag-16': ('segments','segment'), 'thag-20': ('segments','segment'), 'thag-30': ('segments','segment'), 'thag-40': ('segments','segment'), 'thag-50': ('segments','segment'), 'thag-60': ('segments','segment'), 'thag-70': ('segments','segment'), 'thig': ('segments','segment'), 'thig-3-4': ('segments','segment')}
+ADAPTERS = {'dhp': ('verses','verse'), 'ud': ('segments','segment'), 'iti': ('segments','segment'), 'snp': ('segments','segment'), 'snp-2': ('segments','segment'), 'snp-3': ('segments','segment'), 'snp-4': ('segments','segment'), 'snp-5': ('segments','segment'), 'khp': ('segments','segment'), 'thag': ('segments','segment'), 'thag-2': ('segments','segment'), 'thag-3': ('segments','segment'), 'thag-4': ('segments','segment'), 'thag-5': ('segments','segment'), 'thag-6': ('segments','segment'), 'thag-7': ('segments','segment'), 'thag-8': ('segments','segment'), 'thag-9': ('segments','segment'), 'thag-10': ('segments','segment'), 'thag-11': ('segments','segment'), 'thag-12': ('segments','segment'), 'thag-13': ('segments','segment'), 'thag-14': ('segments','segment'), 'thag-16': ('segments','segment'), 'thag-20': ('segments','segment'), 'thag-30': ('segments','segment'), 'thag-40': ('segments','segment'), 'thag-50': ('segments','segment'), 'thag-60': ('segments','segment'), 'thag-70': ('segments','segment'), 'thig': ('segments','segment'), 'thig-3-4': ('segments','segment'), 'thig-5': ('segments','segment')}
 
 def read_manifest(path):
     return json.loads(path.read_text(encoding='utf-8'))
@@ -49,9 +49,9 @@ def load_packs(directory=DIRECTORY):
         if path.name in {'source.json','editorial_conditions.json','ontology_tiers.json','guided_journeys.json'}:
             continue
         item=read_manifest(path)
-        thig_continuation = (path.stem=='thig-3-4' and item.get('filename')=='kn-thig' and item.get('canonical_book')=='thig'
-                             and item.get('adapter')=='thig-3-4' and item.get('source_reader')=='thig-3-4'
-                             and item.get('ref_prefix')=='thig102.' and item.get('page_count')==55)
+        thig_continuation = (path.stem in {'thig-3-4','thig-5'} and item.get('filename')=='kn-thig' and item.get('canonical_book')=='thig'
+                             and item.get('adapter')==path.stem and item.get('source_reader')==path.stem
+                             and item.get('ref_prefix')=={'thig-3-4':'thig102.','thig-5':'thig103.'}[path.stem] and item.get('page_count')==55)
         if (item.get('id') != path.stem or (item.get('filename') != f'kn-{path.stem}' and not thig_continuation and not (item.get('canonical_book')=='thag' and ((item.get('filename')=='kn-thag' and re.fullmatch(r'thag-(?:[2-9]|10)',path.stem)) or (item.get('filename')=='kn-thag-11' and path.stem in {'thag-12','thag-13','thag-14','thag-16','thag-20','thag-30','thag-40','thag-50','thag-60','thag-70'}))))
             or not re.fullmatch('[a-z][a-z0-9-]*',path.stem) or not item.get('label')
             or not isinstance(item.get('order'),int) or item.get('order') < 0
