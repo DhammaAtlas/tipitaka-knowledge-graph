@@ -180,7 +180,7 @@ const relations={
  approaches:['ළඟා වෙයි','approaches'], releases_from:['නිදහස් කරයි','releases from'],
  teaches:['දේශනා කරයි','teaches'], enjoins:['අනුශාසනා කරයි','enjoins'], straightens:['සෘජු කරයි','straightens'],
  hinders:['බාධා කරයි','hinders'], counters:['මැඩලයි','counters'],
- restrains:['සංවර කරයි','restrains'], allows:['ඉඩ සලසයි','allows'],
+ restrains:['සංවර කරයි','restrains'], realizes:['පසක් කරයි','realizes'], precedes:['පෙර සිදුවේ','precedes'], allows:['ඉඩ සලසයි','allows'],
 };
 const collections={
  all:copy.allCollections,dhp:['ධම්මපදය','Dhammapada'],ud:['උදානය','Udāna'],iti:['ඉතිවුත්තකය','Itivuttaka'],
@@ -211,7 +211,7 @@ const paliRelations={
  defiles:'කිලෙසෙති', transcends:'අතික්කමති',
  quelled_by:'වූපසම්මති', approaches:'උපසඞ්කමති', releases_from:'විමොචෙති',
  teaches:'දෙසෙති', enjoins:'අනුසාසති', straightens:'උජුං කරොති', hinders:'නිවාරෙති',
- counters:'පටිබාහති', restrains:'සංවරති', allows:'අනුජානාති',
+ counters:'පටිබාහති', restrains:'සංවරති', realizes:'සච්ඡිකරොති', precedes:'පුබ්බෙ හොති', allows:'අනුජානාති',
 };
 export function relationLabel(relation,lang){
  const pali=lang==='pali'||lang==='pi';

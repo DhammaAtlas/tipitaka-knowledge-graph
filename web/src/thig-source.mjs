@@ -5,7 +5,7 @@ export const buildThigThreeFourMap=book=>buildThigMap(book,THREE_FOUR,'thig102.'
 export const buildThigFiveMap=book=>buildThigMap(book,[[5,11,0,17,67,5,12]],"thig103.");
 export const buildThigSixMap=book=>buildThigMap(book,[[6,17,0,21,127,6,8]],"thig104.");
 export const buildThigSevenMap=book=>buildThigMap(book,[[7,21,0,23,175,7,3]],"thig105.");
-export const buildThigEightElevenMap=book=>buildThigMap(book,[[8,23,0,24,196,8,1],[9,24,0,25,204,9,1,11],[11,25,0,26,213,11,1],[12,26,0,27,224,12,1,16],[16,27,0,29,236,16,1,20],[20,29,0,39,252,[19,20,21,25,28],5,30],[30,39,0,42,365,34,1,40]],"thig106.");
+export const buildThigEightElevenMap=book=>buildThigMap(book,[[8,23,0,24,196,8,1],[9,24,0,25,204,9,1,11],[11,25,0,26,213,11,1],[12,26,0,27,224,12,1,16],[16,27,0,29,236,16,1,20],[20,29,0,39,252,[19,20,21,25,28],5,30],[30,39,0,42,365,34,1,40],[40,42,0,47,399,48,1,null]],"thig106.");
 const sizesFor=(size,count)=>Number.isInteger(size)?Array(count).fill(size):size;
 function buildThigMap(book,plan,prefix){
  if(book?.filename!=='kn-thig'||book.pages?.length!==55)throw Error('Unexpected Therīgāthā source.');
@@ -20,7 +20,8 @@ function buildThigMap(book,plan,prefix){
   });
   for(const lane of ['pali','sinh']){
    const next=book.pages[end][lane].entries[0];
-   if(next.type!=='heading'||next.level!==2||!next.text.startsWith(following+'. '))throw Error('Unexpected Therīgāthā end boundary.');
+   const valid=following===null?next.text===(lane==='pali'?'මහානිපාතො.':'මහා නිපාතය'):next.text.startsWith(following+'. ');
+   if(next.type!=='heading'||next.level!==2||!valid)throw Error('Unexpected Therīgāthā end boundary.');
   }
   if(rows[0].slice(2).some(x=>x.type!=='heading'||x.level!==2||!x.text.startsWith(n+'. '))||
     sizes.length!==count||rows.length!==2+sizes.reduce((sum,n)=>sum+n+3,0)||rows.at(-1).slice(2).some(x=>x.type!=='centered'||x.level!==2))throw Error('Unexpected Therīgāthā chapter extent.');

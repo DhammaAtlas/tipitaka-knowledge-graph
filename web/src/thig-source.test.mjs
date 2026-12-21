@@ -59,10 +59,10 @@ test('all 24 chapter 7 bilingual pairs match the Python index',{skip:!raw},async
  b.pages[22].sinh.entries[0].text='185. wrong alignment';
  assert.throws(()=>buildThigSevenMap(b),/Unexpected Therīgāthā paired passage/);
 });
-test('all 212 exact receipts preserve the native 8, 9, 11, 12, 16, 20, 30 sequence',{skip:!raw},async()=>{
+test('all 261 exact receipts preserve the native 8, 9, 11, 12, 16, 20, 30, 40 sequence',{skip:!raw},async()=>{
  const {buildThigEightElevenMap}=await import('./thig-source.mjs'), b=JSON.parse(raw), m=buildThigEightElevenMap(b);
  const section=JSON.parse(await readFile(new URL('../../data/processed/verses.json',import.meta.url))).therigatha_eight_eleven;
- assert.equal(m.size,212);
+ assert.equal(m.size,261);
  for(const {id,bjt_anchor,bjt_anchor_end,pali,sinhala,source_entries} of section.segments)
   assert.deepEqual(m.get(id),{sutta_ref:id,bjt_anchor,pali,sinhala,...(source_entries?{source_entries,bjt_anchor_end}:{})});
  assert.equal(m.get('thig106.3#s12').bjt_anchor,'kn-thig/25-13');
@@ -91,5 +91,14 @@ test('Therīgāthā chapter 30 verifies opening and closing in the stable physic
  assert.equal(m.get('thig106.11#s01').bjt_anchor,'kn-thig/39-2');
  assert.equal(m.get('thig106.11#s35').bjt_anchor,'kn-thig/41-11');
  b.pages[42].sinh.entries[0].text='41. not the native boundary';
+ assert.throws(()=>buildThigEightElevenMap(b),/Unexpected Therīgāthā end boundary/);
+});
+
+test('Therīgāthā chapter 40 ends before the unnumbered Mahānipāta',{skip:!raw},async()=>{
+ const {buildThigEightElevenMap}=await import('./thig-source.mjs'),b=JSON.parse(raw),m=buildThigEightElevenMap(b);
+ assert.equal(m.get('thig106.12#s01').bjt_anchor,'kn-thig/42-2');
+ assert.equal(m.get('thig106.12#s49').bjt_anchor,'kn-thig/46-9');
+ assert.equal(m.has('thig106.13#s01'),false);
+ b.pages[47].sinh.entries[0].text='Numeral or title changed';
  assert.throws(()=>buildThigEightElevenMap(b),/Unexpected Therīgāthā end boundary/);
 });

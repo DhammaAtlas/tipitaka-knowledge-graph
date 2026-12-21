@@ -1,5 +1,6 @@
 /** Build-only, source-free MCP assets from the same trusted viewer export. */
 import {shardGraph} from '../scripts/shard-web-graph.mjs';
+import {encodeViewerCore} from '../web/src/core-transport.mjs';
 import {indexGraph,lookupCollection,receiptRange} from './graph.mjs';
 
 export const CORE_ROUTE='/data/mcp_core_index.json';
@@ -37,5 +38,5 @@ export function buildMcpShards(ordinary){
  const mcpShards=new Map(Array.from(shards,([book,{collection,nodes,edges,anchors,record_metadata}])=>[
     book,{collection,nodes,edges,anchors,record_metadata:anchorRows(record_metadata)},
  ]));
- return {mcpCore,mcpShards,viewerCore:core,viewerShards:shards,legacy:old};
+ return {mcpCore,mcpShards,viewerCore:encodeViewerCore(core),viewerShards:shards,legacy:old};
 }

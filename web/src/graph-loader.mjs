@@ -1,6 +1,7 @@
 import {scopePacks} from './canonical-books.mjs';
 import {inferPack,manifestRelease,normalizeManifest,ManifestMismatch} from './manifest.mjs';
 import {BOOKS,bookOf,verifiedGraph} from './logic.mjs';
+import {decodeViewerCore} from './core-transport.mjs';
 
 export const collectionIds=Object.freeze(Object.keys(BOOKS));
 export const booksInScope=(scope,books=BOOKS)=>scopePacks(scope,books);
@@ -101,7 +102,8 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
  };
  const loadCore=()=>{
    if(!corePromise)corePromise=read(fetcher,graphAsset(base,'data/core_graph.json'))
-      .then(raw=>{
+      .then(wire=>{
+        const raw=decodeViewerCore(wire);
         const mapping=raw.web_shards;
         manifest=normalizeManifest(raw);
         const ids=Object.keys(manifest?.collections??BOOKS);

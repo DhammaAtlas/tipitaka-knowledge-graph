@@ -36,8 +36,9 @@ def build_therigatha_eight_eleven(raw,_crosswalk):
         ((27,0),(29,0),236,16,1,"Soḷasanipāta · Sixteen-Verse Chapter"),
         ((29,0),(39,0),252,(19,20,21,25,28),5,"Vīsatinipāta · Twenty-Verse Chapter"),
         ((39,0),(42,0),365,34,1,"Tiṃsanipāta · Thirty-Verse Chapter"),
+        ((42,0),(47,0),399,48,1,"Cattālīsanipāta · Forty-Verse Chapter"),
     ]
-    return _build(raw,plan,8,"thig-8-11","thig106.",(8,9,11,12,16,20,30,40))
+    return _build(raw,plan,8,"thig-8-11","thig106.",(8,9,11,12,16,20,30,40,None))
 
 def _sizes(size,count):
     return (size,)*count if isinstance(size,int) else size
@@ -57,7 +58,9 @@ def _build(raw,plan,first_nipata,shard,prefix,boundaries=None):
         group=len(chapters)+1
         for lane in ('pali','sinh'):
             following=pages[end[0]][lane]['entries'][end[1]]
-            if following['type']!='heading' or following['level']!=2 or not following['text'].startswith(f'{following_n}. '):
+            expected = ('මහානිපාතො.' if lane=='pali' else 'මහා නිපාතය') if following_n is None else f'{following_n}. '
+            valid_heading=following['text']==expected if following_n is None else following['text'].startswith(expected)
+            if following['type']!='heading' or following['level']!=2 or not valid_heading:
                 raise ValueError('Unexpected Therīgāthā end boundary')
         _,p,s=pairs[0]
         if any(x['type']!='heading' or x['level']!=2 or not x['text'].startswith(f'{n}. ') for x in (p,s)):

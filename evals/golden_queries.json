@@ -135,6 +135,9 @@
     {"id":"receipt-thig-thirty-subha-opening","tool":"get_verse_receipt","args":{"ref":"thig106.11#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.11#s01","anchor":"kn-thig/39-2"}},
     {"id":"receipt-thig-thirty-subha-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.11#s35","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.11#s35","anchor":"kn-thig/41-11"}},
     {"id":"path-thig-thirty-path-uproots-passion","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"lust","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["magga","quells","lust","thig106.11#s20"],"direction":"forward"}},
+    {"id":"receipt-thig-forty-opening","tool":"get_verse_receipt","args":{"ref":"thig106.12#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.12#s01","anchor":"kn-thig/42-2"}},
+    {"id":"receipt-thig-forty-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.12#s49","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.12#s49","anchor":"kn-thig/46-9"}},
+    {"id":"path-thig-forty-buddha-realizes-nibbana","tool":"find_sutta_path","args":{"from_concept":"buddha","to_concept":"nibbana","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["buddha","realizes","nibbana","thig106.12#s33"],"direction":"forward"}},
     {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}}
   ]
 }
