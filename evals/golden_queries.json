@@ -162,6 +162,9 @@
     {"id":"path-vv6-gift-to-arahant","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"arahant","directed":true,"collection":"vv-6"},"expect":{"kind":"path","first":["dana","offered_to","arahant","vv6.4#s04"],"direction":"forward"}},
     {"id":"receipt-vv7-kanthaka-range","tool":"get_verse_receipt","args":{"ref":"vv7.7#s14","collection":"vv-7"},"expect":{"kind":"receipt","ref":"vv7.7#s14","anchor":"kn-vv/96-5"}},
     {"id":"receipt-vv7-book-end","tool":"get_verse_receipt","args":{"ref":"vv7.11#s08","collection":"vv-7"},"expect":{"kind":"receipt","ref":"vv7.11#s08","anchor":"kn-vv/108-3"}},
-    {"id":"path-vv7-dhamma-to-virtue","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"sila","directed":true,"collection":"vv-7"},"expect":{"kind":"path","first":["dhamma","leads_to","sila","vv7.10#s27"],"direction":"forward"}}
+    {"id":"path-vv7-dhamma-to-virtue","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"sila","directed":true,"collection":"vv-7"},"expect":{"kind":"path","first":["dhamma","leads_to","sila","vv7.10#s27"],"direction":"forward"}},
+    {"id":"receipt-pv-uraga-opening","tool":"get_verse_receipt","args":{"ref":"pv1.1#s01","collection":"pv"},"expect":{"kind":"receipt","ref":"pv1.1#s01","anchor":"kn-pv/0-5"}},
+    {"id":"receipt-pv-uraga-final","tool":"get_verse_receipt","args":{"ref":"pv1.12#s10","collection":"pv"},"expect":{"kind":"receipt","ref":"pv1.12#s10","anchor":"kn-pv/9-9"}},
+    {"id":"path-pv-uraga-offering-merit","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"punna","directed":true,"collection":"pv"},"expect":{"kind":"path","first":["dana","leads_to","punna","pv1.1#s02"],"direction":"forward"}}
   ]
 }

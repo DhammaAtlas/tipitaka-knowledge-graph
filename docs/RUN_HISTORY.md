@@ -10,3 +10,5 @@
 - Pāyāsivagga candidate: all 66 paired verses (BJT 1049–1114, ten poems), 45 verified mentions and 8 distinct scoped relations. The 110 uncertain candidates remain quarantined. Queue completion and live verification are tracked separately.
 
 - Sunikkhittavagga candidate: 173 exact bilingual receipts across 11 poems and 177 numbered verses; four preserve two Pāli rows with one Sinhala passage. Added 96 verified mentions and 10 distinct scoped claims. The final book colophon is not an indexed verse, and the Kanthaka narrative is not asserted as independent historical evidence. This records candidate coverage, not deployment.
+
+- Petavatthu Uragavagga candidate: native BJT verses 1–94, 12 poems, 27 Sinhala speaker labels excluded, 46 verified mentions and 9 scoped semantic links. The three later chapters are distinct ordered queue units. Viewer-only wire encoding preserves every old edge and locator.

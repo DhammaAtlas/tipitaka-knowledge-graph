@@ -1,4 +1,5 @@
 // Lossless, versioned transport for the browser and public MCP core indexes.
+import {restoreViewerScript} from './core-script.mjs';
 import {restoreViewerCatalog} from './core-catalog.mjs';
 import {restoreCoreMetadata} from './core-metadata.mjs';
 // Physical collection shards retain the shared object schema.
@@ -45,7 +46,7 @@ export function encodeViewerCore(core){
 }
 
 export function decodeViewerCore(core){
- core=restoreCoreMetadata(restoreViewerCatalog(core));
+ core=restoreCoreMetadata(restoreViewerCatalog(restoreViewerScript(core)));
  if(!Object.hasOwn(core??{},'record_encoding'))return core;
  const format=core.record_encoding;
  if(![legacyEncoding,indexedEncoding,coreRecordEncoding].includes(format)||!Array.isArray(core.edges)||!Array.isArray(core.nodes))

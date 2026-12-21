@@ -9,7 +9,8 @@ export function canonicalGroups(books){
  const groups=new Map();
  for(const [pack,metadata] of Object.entries(books??{})){
   const id=canonicalId(books,pack), raw=books[id]??metadata;
-  const [en,sinhala,pali]=names[id]??[raw.label??id,raw.titles?.si??raw.label??id,raw.titles?.pi??raw.label??id];
+  const parentTitle=label=>(label??id).split(' · ')[0];
+  const [en,sinhala,pali]=names[id]??[raw.titles?.en??raw.label,raw.titles?.si??raw.label,raw.titles?.pi??raw.label].map(parentTitle);
   if(!groups.has(id))groups.set(id,{id,names:{en,sinhala,pali},color:raw.color,packs:[]});
   groups.get(id).packs.push(pack);
  }

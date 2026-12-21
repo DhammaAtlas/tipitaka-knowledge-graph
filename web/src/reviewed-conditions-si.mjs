@@ -337,6 +337,15 @@ export const backfillConditionsSi=Object.freeze({
   "This is his own response to Kumārakassapa’s discourse, not a guarantee for every listener.": "මෙය කුමාරකස්සප තෙරුන්ගේ දේශනාවට ඔහුගේම ප්‍රතිචාරයයි. සියලු අසන්නන්ට පොදු සහතිකයක් නොවේ.",
   "The immediately preceding stanza names his individual observances; the mansion is a narrative destination, not liberation.": "ඊට පෙර ගාථාවේ ඔහුගේ පෞද්ගලික රැකීම් සඳහන්ය. විමානය කථාවේ ගතියක් මිස විමුක්තිය නොවේ.",
   "The grief is anticipatory and attributed to this particular speaker.": "මෙහි ශෝකය ඉදිරියේ සිදුවන දෙය සිතීමෙන් ඇතිවූ එකක් වන අතර එය මෙම කථිකයාට අදාළය.",
+  "The poem distinguishes the giver’s merit from the benefit it ascribes to the departed.": "කෙත් උපමාවෙන් දැක්වෙන්නේ දායකයාට ලැබෙන පින සහ මියගියවුන්ට ලැබෙන බව කියන ප්‍රයෝජනය වෙන වෙනම ය.",
+  "The passage also specifies honouring the departed; its destination is heaven, not liberation.": "මෙහි මියගියවුන්ට පුද පැවැත්වීම ද සඳහන් වේ. මෙහි දැක්වෙන ගමනාන්තය දෙව්ලොව මිස නිවන් නොවේ.",
+  "The Saṅgha is the recipient of the offering; the departed person is its intended beneficiary in the narrative.": "දානය පිළිගන්නේ සංඝයා ය. කතාව අනුව එයින් ප්‍රයෝජන ලැබීමට අදහස් කරන්නේ මියගිය තැනැත්තා ය.",
+  "This is the speaker’s explanation of her own destination in the story, not a diagnosis of any other person’s suffering.": "කතාවේ කථිකාව තම ගතිය ගැන දෙන පැහැදිලි කිරීමකි. එය වෙනත් අයකුගේ දුකට හේතුව නිශ්චය කිරීමක් නොවේ.",
+  "The false oath is named together with the earlier harmful deed, not as a sole cause.": "බොරු දිවුරුම සඳහන් වන්නේ පෙර කළ හානිකර ක්‍රියාව සමඟ ය; එය එකම හේතුව ලෙස නොදැක්වේ.",
+  "The example concerns wise people acting compassionately; it does not say that every mourner can stop grieving immediately.": "මෙය කරුණාවෙන් උපකාර කරන නුවණැත්තන් පිළිබඳ උදාහරණයකි. හැම ශෝකයට පත් අයකුට ම එසැණින් ශෝකය නැවැත්විය හැකි බවක් නොකියයි.",
+  "This is the verse’s explanation of one character’s happiness.": "මෙය එක් චරිතයක සතුට ගැන ගාථාවෙන් දෙන පැහැදිලි කිරීමකි.",
+  "The verse concerns deeds with painful results; it does not say that every kind of suffering proves prior wrongdoing.": "ගාථාවෙන් දැක්වෙන්නේ දුක්ඵල දෙන ක්‍රියා ගැන ය. සෑම දුකක් ම පෙර වරදක් කළ බවට සාක්ෂියක් යැයි නොකියයි.",
+  "The listeners also understand the reflection on short-lived wealth and life in the preceding stanza.": "පෙර ගාථාවේ දැක්වෙන ධනය හා ජීවිතය කෙටිකල් පවතින බව ද ශ්‍රාවකයෝ තේරුම් ගනිති."
 });
 
 export const culavaggaScopesSi=Object.freeze({

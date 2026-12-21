@@ -361,6 +361,11 @@ if __name__=='__main__':
         suttas=len(vv7['suttas']),segments=len(vv7['segments']),book_groups=1,numbered_gatha_rows=vv7['gatha_rows'],
         fully_printed_numbered_verses=177,prose_rows=vv7['prose_rows'],range_receipts=vv7['range_receipts'],
         paired_number_ranges=vv7['paired_number_ranges'])
+    pv=index['petavatthu_uraga']
+    by_book['pv'].update(scope='Uragavagga, BJT verses 1–94, twelve poems. Sinhala-only speaker notes and the native chapter tally are not separate paired receipts.',
+        suttas=len(pv['suttas']),segments=len(pv['segments']),book_groups=1,numbered_gatha_rows=pv['gatha_rows'],
+        fully_printed_numbered_verses=94,prose_rows=pv['prose_rows'],range_receipts=pv['range_receipts'],
+        editorial_labels_excluded=pv['editorial_labels_excluded'])
     khp=index['khuddakapatha']
     by_book['khp'].update(scope='Complete Khuddakapāṭha; nine texts in their native BJT order.',
         suttas=len(khp['suttas']),segments=len(khp['segments']),book_groups=len(khp['chapters']),
