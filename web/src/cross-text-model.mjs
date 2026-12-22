@@ -12,7 +12,7 @@ const get=(source,id)=>source instanceof Map?source.get(id):source?.[id];
 export const isSemanticComparison = edge => !structural.has(edge.relation_type);
 export const relationLabel = relation => relation.replaceAll('_',' ');
 
-export function compareAcrossTexts(graph, focus) {
+export function compareAcrossTexts(graph, focus, {includeSingle=false}={}) {
   if(!graph || !focus) return null;
   const id=typeof focus==='string'?focus:focus.id;
   const node=graph.nodes instanceof Map?graph.nodes.get(id):graph.nodes?.find(n=>n.id===id);
@@ -54,5 +54,5 @@ export function compareAcrossTexts(graph, focus) {
     return {...group,chapters,items,receiptCount:chapters.reduce((n,b)=>n+b.receiptCount,0),semanticCount:chapters.reduce((n,b)=>n+b.semanticCount,0),needsLoad:chapters.some(b=>b.needsLoad)};
   });
   const bookCount=groups.filter(g=>g.receiptCount>0).length;
-  return bookCount>=2?{id,node,bookCount,sections:groups}:null;
+  return (includeSingle?bookCount>=1:bookCount>=2)?{id,node,bookCount,sections:groups}:null;
 }

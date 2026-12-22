@@ -23,3 +23,9 @@ test('a verified route brings genuine one-hop nodes into focus without treating 
  assert.equal(s.nodeIds.has('d'),false);
  assert.equal(s.nodeIds.has('x'),false);
 });
+test('Fly Path lights only the exact route, selected stop endpoints and no unrelated neighbor galaxies',()=>{
+ const links=[e(1,'a','b'),e(2,'b','c'),e(3,'a','z'),e(4,'b','d'),e(5,'c','x','conditions','needs_review')];
+ const s=sceneFocus(links,{selected:{kind:'edge',id:1},path:{edges:[1,2]},flyEdgeId:2});
+ assert.equal(s.flight,true);assert.deepEqual([...s.focusEdges],[1,2]);assert.deepEqual([...s.endpoints],['b','c']);assert.deepEqual([...s.routeNodes],['a','b','c']);assert.equal(s.neighbors.size,0);assert.equal(s.nodeIds.has('z'),false);assert.equal(s.nodeIds.has('x'),false);
+ assert.equal(sceneFocus(links,{path:{edges:[1,2]},flyEdgeId:5}).flight,false);
+});

@@ -1,6 +1,7 @@
 import React,{useMemo,useState} from 'react';
 import {conceptExplorer,conceptCoverage} from './concept-explorer-model.mjs';
 import {collectionLabel,t,relationLabel} from './i18n.mjs';
+import {dossierText} from './dossier-copy.mjs';
 import {label} from './logic.mjs';
 import {ReceiptBody,EditorialNote} from './reading.jsx';
 import CrossTextComparison from './cross-text.jsx';
@@ -23,20 +24,22 @@ export default function ConceptExplorer({focus,data,scoped,language,loader,fetch
  const global=useMemo(()=>conceptCoverage(data,focus.id),[data,focus.id]);
  const [pages,setPages]=useState({}),[loading,setLoading]=useState(false);
  const tx=(k,v)=>t(language,k,v);
+ const dt=(k,v)=>dossierText(language,k,v);
+ const tanha=focus.id==='tanha';
  const load=async(ids)=>{if(!ids.length||loading)return;setLoading(true);try{await fetchOverview?.(ids);}finally{setLoading(false);}};
  return <section data-concept-explorer={focus.id} className="concept-explorer">
-  <header><p className="concept-kicker">{tx('conceptExplorerKicker')}</p><h3>{tx('conceptExplorerTitle')}</h3><p>{tx('conceptExplorerDescription')}</p></header>
+  <header><p className="concept-kicker">{tx('conceptExplorerKicker')}</p><h3>{tanha?tx('conceptExplorerTitle'):dt('title',{name:label(focus,language)})}</h3><p>{tx('conceptExplorerDescription')}</p></header>
   <p className="concept-coverage" role="status">{tx('conceptScopeCoverage',scope.coverage)}</p>
   {scope.coverage.missing.length>0&&<><p className="subtle">{tx('conceptPartialCoverage')}</p><button type="button" disabled={loading} onClick={()=>load(scope.coverage.missing)}>{tx(loading?'conceptLoading':'conceptLoadSummaries')}</button></>}
   {groups.map(([key,title,desc])=>{const list=scope.buckets[key],show=pages[key]??4;return <section key={key} data-concept-group={key} className="concept-group">
-   <h4>{tx(title)} <span className="concept-number">{list.length}</span></h4><p className="subtle">{tx(desc)}</p>
+   <h4>{tanha?tx(title):dt(key==='conditions'?'causes':key)} <span className="concept-number">{list.length}</span></h4><p className="subtle">{tanha?tx(desc):dt(key==='conditions'?'causesDescription':key+'Description')}</p>
    {!list.length?<p>{tx(scope.coverage.missing.length?'conceptAwaitingEvidence':'conceptNoEvidence')}</p>:list.slice(0,show).map(item=><Claim key={item.key} {...{item,data,language,loader}}/>)}
    {list.length>show&&<button type="button" onClick={()=>setPages({...pages,[key]:show+4})}>{tx('conceptShowMore',{count:list.length-show})}</button>}
   </section>;})}
   <section data-concept-group="comparison" className="concept-group">
    <h4>{tx('conceptComparison')}</h4><p>{tx('conceptGlobalCoverage',global)}</p>
    {global.missing.length>0&&<button type="button" disabled={loading} onClick={()=>load(global.missing)}>{tx(loading?'conceptLoading':'conceptLoadSummaries')}</button>}
-   <CrossTextComparison {...{focus,data,language,onSelectReceipt}} onRequestBook={fetchPart}/>
+   {global.attestedReceipts>0?<CrossTextComparison {...{focus,data,language,onSelectReceipt}} includeSingle onRequestBook={fetchPart}/>:<p>{dt('compareEmpty')}</p>}
   </section>
  </section>;
 }

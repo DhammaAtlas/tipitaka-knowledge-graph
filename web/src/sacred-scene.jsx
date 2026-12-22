@@ -26,13 +26,13 @@ const entity=n=>n.type==='Concept'||n.type==='Person';
 const finite=n=>n&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z);
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EMPTY=[];
-export default function Cosmos({data,pick,path,selected,language,mode,topic='all',onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,filtersOpen=false,journeyEdgeIds=EMPTY}) {
+export default function Cosmos({data,pick,path,selected,language,mode,topic='all',onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,filtersOpen=false,journeyEdgeIds=EMPTY,flyEdgeId=null}) {
  const host=useRef(null), layer=useRef(null), crowding=useRef(null), live=useRef({}), api=useRef({}), [failed,fail]=useState(false),[orbiting,setOrbiting]=useState(false);
- live.current={pick,path,selected,language,orbiting,showAllLabels,inspecting,journeyEdgeIds,topic,filtersOpen};
+ live.current={pick,path,selected,language,orbiting,showAllLabels,inspecting,journeyEdgeIds,topic,filtersOpen,flyEdgeId};
  useEffect(()=>{
   let alive=true,g,observer,timer,frame,fade,settled=false,ticks=0,baseline=0,dirty=true,oldCamera='',last=0;
   let previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
-  const parts=[],spheres=new Map(),labelEls=new Map(),hubs=hubLabels(data),galaxyLabels=mode==='galaxy'?defaultGalaxyLabels(data):new Set();
+  const filamentMaterials=[],parts=[],spheres=new Map(),labelEls=new Map(),hubs=hubLabels(data),galaxyLabels=mode==='galaxy'?defaultGalaxyLabels(data):new Set();
   const cluster=mode==='full'&&data.collection!=='all'?mainCluster(data):null;
   const mark=()=>{dirty=true;};
   const medium=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,7 +93,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(a.x,a.y,a.z),new THREE.Vector3((a.x+b.x)*.44,(a.y+b.y)*.58,26+(a.z+b.z)*.5),new THREE.Vector3(b.x,b.y,b.z));
         const geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(18));
         const mat=new THREE.LineBasicMaterial({color:e.color??GOLD,transparent:true,opacity:.38,depthWrite:false,blending:THREE.AdditiveBlending});
-        parts.push(geo,mat);g.scene().add(new THREE.Line(geo,mat));
+        parts.push(geo,mat);filamentMaterials.push(mat);g.scene().add(new THREE.Line(geo,mat));
       }
     }
     const spiralMaterials=new Map();
@@ -119,13 +119,15 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     };
     const focus=(force=false)=>{
       updateProjection();
-      const {selected,path}=live.current, edge=selected?.kind==='edge'?linkById.get(selected.id):null;
-      let ids=path?.nodes??(edge?[edge.source_id,edge.target_id]:selected?.kind==='node'?[selected.id]:[]);
+      const {selected,path,flyEdgeId}=live.current, edge=selected?.kind==='edge'?linkById.get(selected.id):null;
+      const flying=focusSet.flight?linkById.get(flyEdgeId):null;
+      let ids=flying?[flying.source_id,flying.target_id]:path?.nodes??(edge?[edge.source_id,edge.target_id]:selected?.kind==='node'?[selected.id]:[]);
+      if(flying)host.current.dataset.flyFocusEdge=flying.id;else delete host.current.dataset.flyFocusEdge;
       if(!path&&!edge&&selected?.kind==='node'&&focusSet.neighbors.size>0&&focusSet.neighbors.size<=15)
         ids=[...ids,...focusSet.neighbors];
       const group=ids.map(id=>nodeById.get(id)).filter(finite);
       if(!group.length){if(force)fit();return;}
-      if(group.length>1){const subset=new Set(group.map(n=>n.id));g.zoomToFit(during(520),Math.max(48,Math.min(118,width*.19)),n=>subset.has(n.id));return;}
+      if(group.length>1){const subset=new Set(group.map(n=>n.id));g.zoomToFit(during(flying?1120:520),Math.max(48,Math.min(118,width*.19)),n=>subset.has(n.id));return;}
       const [target]=group,delta=g.camera().position.clone().sub(target),scale=delta.length()||1;
       const distance=Math.max(90,Math.min(212,width*.30));
       g.cameraPosition({x:target.x+delta.x/scale*distance,y:target.y+delta.y/scale*distance,z:target.z+(delta.z||1)/scale*distance},target,during(490));
@@ -198,11 +200,12 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         if(ring)ring.visible=!dim;if(halo)halo.visible=!dim;
         if(spiralMaterials.has(id))spiralMaterials.get(id).opacity=dim?.16:.94;
       }
+      for(const mat of filamentMaterials)mat.opacity=focusSet.flight?.025:.38;
       g.linkColor(e=>focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(94,156,135,0.14)':e.relation_type==='part_of'?AMBER:relationColor(e))
-       .linkWidth(e=>focusSet.focusEdges.has(e.id)?1.45:focusSet.active?.07:mode==='galaxy'?.45:.17)
+       .linkWidth(e=>focusSet.flight&&e.id===live.current.flyEdgeId?2.25:focusSet.focusEdges.has(e.id)?1.45:focusSet.active?.07:mode==='galaxy'?.45:.17)
        .linkDirectionalArrowLength(e=>isSemantic(e,data)&&(!focusSet.active||focusSet.focusEdges.has(e.id))?2.55:0)
        .linkDirectionalArrowRelPos(.68)
-       .linkDirectionalParticles(e=>!medium.matches&&isSemantic(e,data)&&(focusSet.focusEdges.has(e.id)||(!focusSet.active&&idleParticles.has(e.id)))?1:0)
+       .linkDirectionalParticles(e=>!medium.matches&&isSemantic(e,data)&&(focusSet.focusEdges.has(e.id)||(!focusSet.active&&idleParticles.has(e.id)))?(focusSet.flight&&e.id===live.current.flyEdgeId?2:1):0)
        .linkDirectionalParticleSpeed(.006).linkDirectionalParticleWidth(1.3).linkOpacity(.72);
       updateMotion();mark();
     };
@@ -230,6 +233,10 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       const interval=mode==='full'?115:74;if(now-last<interval)return;
       updateProjection();
       const camera=g.camera(),position=camera.position,rotation=camera.quaternion;
+      if(focusSet.flight){
+        host.current.dataset.flyCameraTarget=[controls.target.x,controls.target.y,controls.target.z].map(v=>v.toFixed(3)).join(',');
+        host.current.dataset.flyCameraPosition=[position.x,position.y,position.z].map(v=>v.toFixed(3)).join(',');
+      }else{delete host.current.dataset.flyCameraTarget;delete host.current.dataset.flyCameraPosition;}
       const cameraKey=[position.x,position.y,position.z,rotation.x,rotation.y,rotation.z,rotation.w].map(v=>Math.round(v*10000)).join();
       if(settled&&!dirty&&oldCamera===cameraKey)return;
       dirty=false;oldCamera=cameraKey;last=now;
@@ -300,7 +307,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
   })();
   return()=>{alive=false;cancelAnimationFrame(frame);cancelAnimationFrame(fade);clearTimeout(timer);observer?.disconnect();for(const el of labelEls.values())el.remove();parts.forEach(item=>item.dispose());g?._destructor?.();api.current={};};
  },[data,mode]);
- useEffect(()=>{api.current.style?.();api.current.focus?.(true);},[path,selected,journeyEdgeIds]);
+ useEffect(()=>{api.current.style?.();api.current.focus?.(true);},[path,selected,journeyEdgeIds,flyEdgeId]);
  useEffect(()=>{api.current.orbit?.();},[orbiting]);
  useEffect(()=>{api.current.mark?.();const after=setTimeout(()=>api.current.mark?.(),280);return()=>clearTimeout(after);},[language,showAllLabels,inspecting,topic,filtersOpen]);
  const labelToggle=mode==='canonical'&&onShowAllLabels&&<button type="button" className="all-label-toggle" aria-pressed={showAllLabels} onClick={()=>onShowAllLabels(!showAllLabels)}>{t(language,'showAllLabels')}</button>;

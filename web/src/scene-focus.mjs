@@ -1,6 +1,7 @@
 // Build visual selection solely from edges in the rendered, verified graph.
-export function sceneFocus(edges,{selected,path,journeyEdgeIds=[]}={}){
+export function sceneFocus(edges,{selected,path,journeyEdgeIds=[],flyEdgeId=null}={}){
  const pathIds=new Set(path?.edges??[]), routeIds=new Set(journeyEdgeIds);
+ const flight=Boolean(flyEdgeId&&(pathIds.has(flyEdgeId)||routeIds.has(flyEdgeId))&&edges.some(e=>e.id===flyEdgeId&&e.status==='verified'));
  const selectedNodes=new Set(),neighbors=new Set(),endpoints=new Set(),routeNodes=new Set();
  const focusEdges=new Set(), pillEdges=new Set();
  const pillsByRelation=new Map();
@@ -10,9 +11,9 @@ export function sceneFocus(edges,{selected,path,journeyEdgeIds=[]}={}){
  };
  for(const e of edges){
    if(e.status!=='verified')continue;
-   const activeEdge=selected?.kind==='edge'&&selected.id===e.id;
+   const activeEdge=flight?flyEdgeId===e.id:selected?.kind==='edge'&&selected.id===e.id;
    const route=pathIds.has(e.id)||routeIds.has(e.id);
-   const neighbor=selected?.kind==='node'&&(e.source_id===selected.id||e.target_id===selected.id);
+   const neighbor=!flight&&selected?.kind==='node'&&(e.source_id===selected.id||e.target_id===selected.id);
    if(!activeEdge&&!route&&!neighbor)continue;
    focusEdges.add(e.id);
    if(activeEdge){
@@ -32,7 +33,7 @@ export function sceneFocus(edges,{selected,path,journeyEdgeIds=[]}={}){
  // A path or journey lends emphasis to its verified one-hop context, but
  // neighbors never become route steps or additional inferred intersections.
  const seeds=new Set([...endpoints,...routeNodes]);
- if(seeds.size)for(const e of edges){
+ if(!flight&&seeds.size)for(const e of edges){
    if(e.status!=='verified'||focusEdges.has(e.id))continue;
    const from=seeds.has(e.source_id),to=seeds.has(e.target_id);
    if(!from&&!to)continue;
@@ -41,8 +42,8 @@ export function sceneFocus(edges,{selected,path,journeyEdgeIds=[]}={}){
    if(to&&!from)neighbors.add(e.source_id);
    addPill(e);
  }
- if(selected?.kind==='node')selectedNodes.add(selected.id);
+ if(!flight&&selected?.kind==='node')selectedNodes.add(selected.id);
  for(const id of pillsByRelation.values())pillEdges.add(id);
  const nodeIds=new Set([...selectedNodes,...neighbors,...endpoints,...routeNodes]);
- return {selectedNodes,neighbors,endpoints,routeNodes,nodeIds,focusEdges,pillEdges,active:nodeIds.size>0};
+ return {selectedNodes,neighbors,endpoints,routeNodes,nodeIds,focusEdges,pillEdges,active:nodeIds.size>0,flight};
 }

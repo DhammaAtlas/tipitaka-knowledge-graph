@@ -3,6 +3,8 @@ import {collectionLabel,relationLabel,t} from './i18n.mjs';
 import {isContextual,label} from './logic.mjs';
 import {EditorialNote,ReceiptBody,ReadingTimeline} from './reading.jsx';
 import ConnectedConcepts from './connections.jsx';
+import {dossierText} from './dossier-copy.mjs';
+import FlyPath from './fly-path.jsx';
 import ConceptExplorer from './concept-explorer.jsx';
 import CrossTextComparison from './cross-text.jsx';
 import {conceptNames,receiptWindow} from './inspector-model.mjs';
@@ -67,7 +69,7 @@ function ReceiptPager({citations,shown,language,onSelectReceipt}){
    </div>
  </nav>;
 }
-function PathPanel({controls,language,focusRef}){
+function PathPanel({controls,language,focusRef,data,loader,flyFocus,inspecting}){
  const [expanded,setExpanded]=useState(false);
  const tx=(key,vars)=>t(language,key,vars);
  const computedRoute=controls?.computed;
@@ -90,8 +92,9 @@ function PathPanel({controls,language,focusRef}){
      {computed&&<button type="button" onClick={onClear}>{tx('clearPath')}</button>}
    </div>
    <div aria-live="polite">{computed&&(path?
+     <><FlyPath steps={routeSteps} kind="route" {...{data,loader,language,flyFocus,onStep}} activeIndex={activeIndex} enabled={expanded&&inspecting}/>
      <ReadingTimeline title={tx(path.semanticOnly?'semanticRoute':'structuralRoute')} description={tx('pathHops',{count:path.edges.length})}
-       steps={routeSteps} activeIndex={activeIndex} onStep={onStep} language={language}/>:<p>{tx(computed?.needsCollection?'pathChooseCollection':'noPath')}</p>)}
+       steps={routeSteps} activeIndex={activeIndex} onStep={onStep} language={language}/></>:<p>{tx(computed?.needsCollection?'pathChooseCollection':'noPath')}</p>)}
    </div>
  </details>;
 }
@@ -99,24 +102,27 @@ function PathPanel({controls,language,focusRef}){
 export default function InspectorPanel({
  language='sinhala',inspecting,fontSize='normal',onFontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,
  data,books,loader,scoped,node,edge,shown,selected,citations=[],unloadedFocusBooks=[],fetchPart,fetchOverview,followConnection,onSelectReceipt,
- verseLens,journey,pathControls,
+ verseLens,journey,pathControls,flyFocus,
 }){
  const tx=(key,vars)=>t(language,key,vars);
  const record=shown&&data.records.get(shown.sutta_ref);
  const sourceVersion=record?.source_commit??data.manifest?.source_commit;
- const isTanha=node?.id==='tanha'&&node.node_tier==='canonical';
+ const isCanonical=node?.node_tier==='canonical'&&['Concept','Person'].includes(node.type);
+ const [paper,setPaper]=useState(()=>{try{return localStorage.getItem('tipitaka-reading-theme')==='parchment';}catch{return false;}});
+ useEffect(()=>{try{localStorage.setItem('tipitaka-reading-theme',paper?'parchment':'night');}catch{}},[paper]);
  const memberships=node?.id?data.entityAttestations?.get(node.id)?.size??data.memberships.get(node.id)?.size??0:0;
- return <aside id="graph-inspector" className="inspector glass inspector-panel" data-reading-size={fontSize}
+ return <aside id="graph-inspector" className="inspector glass inspector-panel" data-reading-size={fontSize} data-reading-theme={paper?'parchment':'night'}
    aria-label={tx('inspector')} aria-hidden={!inspecting} inert={!inspecting}>
    <header className="inspector-head"><h2>{tx('inspector')}</h2>
      <button className="icon-button" ref={closeButton} type="button" onClick={()=>closeInspector?.()}
        aria-label={tx('closeInspector')} title={tx('closeInspector')}>×</button></header>
    <div className="inspector-scroll" ref={inspectorScroll}>
      <ConceptHeader {...{node,edge,data,books,language}}/>
-     {isTanha&&<ConceptExplorer key={node.id} focus={node} {...{data,scoped,language,loader,fetchOverview,fetchPart,onSelectReceipt}}/>}
+     <div className="inspector-reading-tools"><ReadingSize {...{language,fontSize,onFontSize}}/><button type="button" className="inspector-paper-toggle" aria-pressed={paper} onClick={()=>setPaper(!paper)}>{dossierText(language,'paper')}</button></div>
+     {isCanonical&&<ConceptExplorer key={node.id} focus={node} {...{data,scoped,language,loader,fetchOverview,fetchPart,onSelectReceipt}}/>}
      {node&&<ConnectedConcepts graph={scoped} focus={node.id} language={language} openConnection={followConnection}/>}
      <section ref={drawer} className="receipt receipt-drawer inspector-passage" tabIndex={0} aria-label={tx('citationReceipt')}>
-       <div className="inspector-passage-head"><h3>{tx('citationReceipt')}</h3><ReadingSize {...{language,fontSize,onFontSize}}/></div>
+       <div className="inspector-passage-head"><h3>{tx('citationReceipt')}</h3></div>
        <VerseLens lens={verseLens} language={language}/>
        {!shown?<p className="subtle">{tx(selected?'noReceipt':'selectReceipt')}</p>:<>
          <ReceiptPager {...{citations,shown,language,onSelectReceipt}}/>
@@ -133,14 +139,15 @@ export default function InspectorPanel({
        </div>}
      </section>
      {journey&&<section className="journey-panel">
+       <FlyPath steps={journey.steps} kind="journey" enabled={inspecting} activeIndex={journey.activeIndex} onStep={journey.onStep} {...{data,loader,language,flyFocus}}/>
        <ReadingTimeline title={journey.title} description={journey.description} steps={journey.steps} activeIndex={journey.activeIndex}
          onStep={journey.onStep} language={language}/>
        <div className="journey-actions"><button type="button" onClick={journey.onClose}>{tx('closeJourney')}</button></div>
      </section>}
-     {node&&!isTanha&&memberships>=2&&<section className="comparison-panel">
+     {node&&!isCanonical&&memberships>=2&&<section className="comparison-panel">
        <CrossTextComparison key={node.id} focus={node} data={data} language={language} onRequestBook={fetchPart} onSelectReceipt={onSelectReceipt}/>
      </section>}
-     <PathPanel controls={pathControls} language={language} focusRef={pathFocus}/>
+     <PathPanel controls={pathControls} language={language} focusRef={pathFocus} {...{data,loader,flyFocus,inspecting}}/>
    </div>
  </aside>;
 }

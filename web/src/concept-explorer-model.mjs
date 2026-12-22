@@ -19,7 +19,7 @@ export function conceptExplorer(graph,id='tanha'){
  for(const e of graph.links.get(id)??[]){
   if(e.status!=='verified'||!scope.has(e.book)||!graph.nodes.has(e.source_id)||!graph.nodes.has(e.target_id))continue;
   const incoming=e.target_id===id,outgoing=e.source_id===id;
-  const bucket=incoming&&['causes','conditions'].includes(e.relation_type)?'conditions':
+  const bucket=incoming&&['causes','conditions','leads_to'].includes(e.relation_type)?'conditions':
    outgoing&&['causes','conditions','leads_to'].includes(e.relation_type)?'outcomes':
    incoming&&['quells','restrains'].includes(e.relation_type)?'restraints':null;
   if(!bucket||incoming&&outgoing)continue;

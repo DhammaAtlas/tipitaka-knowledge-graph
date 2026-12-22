@@ -9,8 +9,8 @@ import './cross-text.css';
 const pageSize=4;
 const lookup=(data,id)=>data.nodes instanceof Map?data.nodes.get(id):data.nodes.find(n=>n.id===id);
 
-export default function CrossTextComparison({focus,data,language='sinhala',onSelectReceipt,onRequestBook}){
-  const comparison=useMemo(()=>compareAcrossTexts(data,focus),[data,focus]);
+export default function CrossTextComparison({focus,data,language='sinhala',onSelectReceipt,onRequestBook,includeSingle=false}){
+  const comparison=useMemo(()=>compareAcrossTexts(data,focus,{includeSingle}),[data,focus,includeSingle]);
   return comparison?<ComparisonTabs key={comparison.id} {...{comparison,data,language,onSelectReceipt,onRequestBook}}/>:null;
 }
 
