@@ -8,6 +8,10 @@ A citation-first explorer of selected Buddha Jayanthi Tipiṭaka (BJT) collectio
 
 The hosted explorer defaults to Sinhala on a first visit (saved and explicit English/Pāli choices are honored) and **Galaxy Cosmos**: canonical book clusters with shared, gold concept hubs in the centre. **Concept Web** isolates doctrinal links; **Full Verses** loads the selected book or chapter on demand. Filter by topic or canonical book and its nested chapters, or search in English, Sinhala, Sinhala-script Pāli and Romanized Pāli. Attestation filaments summarize verified references; they are not additional semantic claims. On browsers without WebGL, the 2D constellation keeps the same book structure and inspection controls. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
 
+## Engineering and UI/UX review
+
+[Full engineering, UI/UX, data and deployment review log](docs/FULL_ENGINEERING_UI_UX_REVIEW_LOG.md) · [Run history](docs/RUN_HISTORY.md) · [Architecture snapshot](docs/ARCHITECT_SNAPSHOT.md) · [Quality metrics](docs/QUALITY_METRICS.json). Updated after each verified release; historical details remain explicitly labelled.
+
 ## Verified release files
 
 [`release-assets/`](release-assets/) mirrors the latest verified public graph and MCP indexes on `main`. This snapshot contains generated assets only, not raw BJT files or verbatim Sinhala receipts. The live site uses an immutable, quote-free commit in [DhammaAtlas/tipitaka-release-assets](https://github.com/DhammaAtlas/tipitaka-release-assets), while the code repository retains the identical `cosmos-release-assets` tree for reproducibility and rollback. Follow the [ingestion queue](docs/INGESTION_QUEUE.json) and [deployment migration record](docs/DEPLOYMENT_MIGRATION.md) for the exact deployed asset and code identities.

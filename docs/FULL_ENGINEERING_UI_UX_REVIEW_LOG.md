@@ -1,0 +1,452 @@
+# Latest verified release update — 2026-12-22 20:23 UTC
+
+Taṇhā Explorer is now exact main `13197c8e22001f533bce12b7642d37820b653b01` and Site v99. [PR #5](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/5); exact feature CI [51158465577](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51158465577), PR [51158514925](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51158514925), main [51159472291](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51159472291) all green. 445 local tests, 266/266 local and live MCP (736 receipt occurrences), 249/249 live asset bytes/length/hash/MIME exact. Worker gzip 842,119 (+4,587), raw 1,374,730; web/MCP 17,445/10,511 unchanged. Live browser deep link [Taṇhā](https://dhammapada-cosmos.laceypigeon64.chatgpt.site/?node=tanha&lang=en) showed all 34 summaries, 5 conditions, 19 outcomes, 8 quelling/restraints, 128 receipts and 9 books; opened the actual pinned bilingual Dhammapada 338 text. Browser used 2D fallback; native Chromium desktop 1440 and mobile 390 passed locally. The core graph/report and all public assets are identical to the ontology release. Main release-record CI follows this mirror.
+
+**Next direct user request (20:18 UK):** two separate Heritage Cosmos PRs; A fixes 0-links HUD/spiral galaxies and warm museum design with English-first three-language parity, streamlined header and responsive labels. B adds evidence-backed directed Fly Path and all 74 canonical concept dossiers with warm parchment reading. Both are local development, NOT live. Preserve all quality gates, no added unverified data or new schedule; jat-18 next pending corpus. Continue the 30-minute 2:1:1 task after direct releases. Keep this full log synchronized after every verified release.
+
+---
+
+The following is the prior 20:15 snapshot and full historical context; its candidate and pending statements describe that earlier time, not current status.
+
+# Tipiṭaka Cosmos — full technical, data and UI/UX review log
+
+Snapshot: 22 December 2026, 20:15 UK. **This is Tipiṭaka Cosmos, not Jātaka Cosmos.**
+
+## Current production release (verified)
+- Code: https://github.com/DhammaAtlas/tipitaka-knowledge-graph ; live https://dhammapada-cosmos.laceypigeon64.chatgpt.site/ ; remote read-only MCP https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp
+- Code release 90bd57a414c060a98d72127f6f7778a56f042a34; [PR #4](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/4). Final recorded/main mirror 7cae09095c7fbeb233cfe496a17c9f4457573555; [mirror CI 51158246245](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51158246245) passed. Feature/PR/main all passed. Public Site version 98, verified live at 20:08:21 UTC; 249/249 asset HTTP/hash/length/MIME checks and 266/266 MCP grounding (736 receipt occurrences) passed. 442 automatic tests.
+- Code asset branch commit e1d09de2f8364af74e0e06675a2e24d97014c432 and public immutable asset commit e725b75d3a2cfe346c882e9a345009d81f6935f0 have same tree 58b972e5f2be37bb1469a90b6c1a585ec9dddf45. Public assets 250/250 including manifest checked, no raw source dump. Exact manifest SHA d170a1f4bff061247d9cad716f5cfd45c65d0205da55952ee859087e12cefe6a.
+- Corpus: 12 canonical books (some partial), 75 physical shards, 13,779 connected verified nodes, 21,961 verified edges: 13,420 structural + 7,682 lexical mentions + 859 scoped semantic claim receipts (521 distinct triples, 756 distinct supporting receipts), 12,084 exact bilingual receipts. 15,460 uncertain candidates quarantined, 0 isolated nodes, 11 weak components. 74 canonical entities, 87 contextual phrases, 102 cross-text hubs, 12 all-book hubs. Do not count these as distinct doctrines or entire Sutta Piṭaka completion.
+- Ontology expansion from 64 to 74: +159 verified lexical mentions, +9 semantic receipts, all 75 packs scanned 74 canonical targets; no new corpus. New vocabulary/aliases and promotions retain stable IDs. Last ingestion jat-17: 245 exact native paired stanzas; 385 new verified edges; jat-18 remains pending. No false 1:1 splits or unsupported claims.
+- Worker production gzip 837,532 bytes, raw 1,369,754; +1,334 gzip vs jat-17, down from 985,266 presprint; target <920,000, hard cap 1,150,000 unchanged. Web core 17,445 gzip of 65,536 cap; MCP core 10,511 of 98,304 cap. No corpus bundled in Worker. 10x isolated growth benchmark kept root near-flat; real worst-case loading still needs device/latency measurements.
+
+## Pending / candidate only
+- Taṇhā Intelligent Concept Explorer PR #5, candidate 13197c8e22001f533bce12b7642d37820b653b01. 32 directed semantic claims (5 incoming conditions,19 outcomes,8 quells/restrains), 128 exact attestations in 9 canonical books and 34 packs; all en/si/pi, no ungrounded links; 445 local automated checks, 266 grounding and native desktop/mobile passed. Feature CI passed; PR CI pending as of snapshot. Not yet public. No new graph/asset changes. Continue exact main and live gates after PR.
+- Existing 30-minute rotation: next UX then jat-18, then remaining 2:1:1 ingestion, ontology and UX. Do not duplicate schedule, do not modify Jātaka Cosmos. Worker target delta must be measured again after jat-18. No paid services.
+
+## Review instructions for Gemini / architecture reviewer
+Inspect actual site on 1440px, 1920px, 390px, with English/Sinhala/Pāli, 2D fallback and graph search. Assess (1) Galaxy Cosmos book-cluster and gold hub distribution, label collision and zoom; (2) Concept Web vs Full Verses progressive disclosure; (3) drawer readability and exact citation retrieval; (4) graph path directional clarity and cross-book comparison; (5) lazy data loading and MCP response quality; (6) accessible controls and low-end mobile performance; (7) strict source and quarantine discipline. Give concrete prioritized changes, reproducible bugs or observations, affected modules, acceptance tests, and phased suggestions. A design idea is not a defect without evidence. No changing existing quotes, sources or gates. Current docs and metrics override historical snippets, and use actual live status.
+
+---
+# Architecture snapshot from current main (historical context and generated metrics)
+# Tipiṭaka Cosmos: architecture snapshot
+
+**Historical architecture reference:** [`84b94c1`](https://github.com/chamarairesh1982/tipitaka-knowledge-grap/commit/84b94c1bd5bf7dec2888150554ae6fd6c1a838ef), public Site v13, 20 Dec 2026. **Historical scope:** Dhammapada (Dhp), Udāna (Ud), Itivuttaka (Iti) in the Buddha Jayanthi Tipiṭaka (BJT). “Verified” means a deterministic receipt and rule check, not a claim that every editorial reading is uniquely correct.
+
+## 1. Repo Map & Tech Stack
+
+```text
+packs/                      # source pin, book manifests, ontology tiers, editorial conditions
+scripts/
+  ingest_bjt.py             # fetch/hash, normalize three layouts into one corpus
+  extract_graph.py          # structural, lexical and reviewed semantic candidates
+  verify_graph.py           # pass/quarantine; report_context.py + integrity_audit.py
+  sync_docs.py              # deterministic documentation/queue candidate statistics
+  shard-web-graph.mjs       # public web projection, private opt-in receipt export
+  run_evals.py              # oracle over actual MCP calls
+data/
+  raw/                     # pinned source JSON and anchors.tsv; not checked in
+  processed/verses.json    # normalized bilingual corpus; generated, ignored
+graph/
+  *_semantic_*.tsv         # reviewed editorial labels/rules
+  verification_report.json # tracked, quote-free audit; other graph JSON is generated
+web/
+  src/                     # UI, shard loader, Three.js scene, localized inspector
+  public/data/             # generated core_graph.json + collections/*.json
+mcp/                       # SDK tools/index, stdio transport, Worker HTTP transport/build
+evals/golden_queries.json  # protocol-level grounding contract
+tests/                     # pipeline, schema, integrity and sharding tests
+docs/ADDING_A_COLLECTION.md
+.github/workflows/ci.yml
+```
+
+- **Pipeline:** Python 3.10+ (stdlib only); CI runs Python 3.12.
+- **Web:** Node 24 in CI; React 19.3.1, Vite 8.4.4, Three.js 0.187.0, 3d-force-graph 1.81.2, local Noto Sans Sinhala and Cormorant Garamond.
+- **MCP/hosting:** Node ≥20 for stdio; `@modelcontextprotocol/sdk` 1.32.3, Zod 3.25.76, esbuild 0.25.12. ChatGPT Sites publishes a Cloudflare Worker; no database, embedding store or LLM is needed at runtime.
+
+## 2. Data & Pack Schemas
+
+These are exact objects (formatting only). `name_pali` uses Sinhala script. `node_tier` applies to entity types, not structural types such as Verse or Vagga.
+
+**Pack** (`packs/dhp.json`):
+
+```json
+{
+  "id": "dhp",
+  "order": 0,
+  "label": "Dhammapada",
+  "filename": "kn-dhp",
+  "source": {
+    "path": "public/static/text/kn-dhp.json",
+    "sha256": "15e297bf4fc14a4cba32cb330acd55caaa2844b1f6520162a9a352cc34ff97b2"
+  },
+  "index_key": null,
+  "record_key": "verses",
+  "record_kind": "verse",
+  "adapter": "dhp"
+}
+```
+
+**Canonical entity** (`verified_graph.json`):
+
+```json
+{
+  "id": "nibbana",
+  "type": "Concept",
+  "name_pali": "නිබ්බාණ",
+  "name_sinhala": "නිවන්",
+  "name_en": "Nibbāna",
+  "description": "BJT pilot concept",
+  "node_tier": "canonical"
+}
+```
+
+**Contextual phrase** (`verified_graph.json`):
+
+```json
+{
+  "id": "good_speech_without_practice",
+  "type": "Concept",
+  "name_pali": "සුභාසිතං අප්පටිපජ්ජතො",
+  "name_sinhala": "පිළිපැදීමෙන් තොර සුභාෂිතය",
+  "name_en": "Good Speech Without Practice",
+  "description": "Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote",
+  "node_tier": "contextual_phrase"
+}
+```
+
+**Semantic edge** (public collection overview; editorial conditions are a scoped interpretation, not source words):
+
+```json
+{
+  "source_id": "mind_tamed",
+  "target_id": "sukha",
+  "relation_type": "leads_to",
+  "sutta_ref": "dhp35",
+  "status": "verified",
+  "editorial_scope": "The verse associates a tamed mind with happiness.",
+  "editorial_conditions": [
+    "The mind is tamed; the reading does not assert that any mental state brings happiness."
+  ],
+  "edge_index": 950
+}
+```
+
+**Mention edge** (public Iti shard; it attests a term, not a relationship between two concepts):
+
+```json
+{
+  "source_id": "iti44#s03",
+  "target_id": "nibbana",
+  "relation_type": "mentions",
+  "sutta_ref": "iti44#s03",
+  "status": "verified",
+  "edge_index": 2910
+}
+```
+
+**Bilingual receipt schema** (private normalized BJT segment): the private record stores the stable receipt ID, exact Pāli and Sinhala fields, parent sutta and chapter IDs, record type, native source page and entry, printed page, BJT anchor, and anchor-origin classification. Actual bilingual passage text is intentionally omitted from this public document; see the private verified graph after generating the pinned source corpus.
+
+The private edge format also has both exact quote strings, and reviewed semantic edges carry their `evidence_gate`. Public edges exclude verbatim text. `edge_index` identifies export order, not a durable database key; use `(ref, source, predicate, target)` for edge identity.
+
+## 3. Verification & Provenance Pipeline
+
+**Inputs → candidates → verifier → graph/quarantine/report → public web/MCP.** [BJT source](https://github.com/pathnirvana/tipitaka.lk/tree/0e53332d94648a5a9a57c2cf54fa3dfd22556486) is commit-pinned. `packs/source.json` pins the CST crosswalk; each book manifest pins its source file and expected adapter. SHA-256 authenticates exact input bytes against the repository's pins, not historical authenticity.
+
+Deterministic gates:
+
+1. Validate book manifests, the allowed adapters and unique reference namespace. Hash inputs before parsing; rebuild the source index and require exact equality with the saved processed index. Layout-specific gates check filenames, bilingual page/row pairing, headings and numbering, valid native positions, crosswalk ranges/coverage and expected counts. Declared gaps/excluded summaries and one-sided rows are recorded; fallback BJT anchors are not invented CST offsets.
+2. Recompute the entire expected node inventory: exact keys, known types, non-empty strings, ASCII unique IDs, no placeholder Pāli names, expected content/tier, no missing nodes. Candidate edges require an exact core schema, string fields and valid status enum. Ignore caller-supplied verdict/editorial fields when earning verification.
+3. Quarantine repeat edge identities, unknown endpoints/refs and any receipt whose **full** Pāli/Sinhala strings differ from its indexed source row. `part_of` must match the exact verse→vagga, segment→sutta or first-segment-backed sutta→vagga rule.
+4. `mentions` must start at the receipt ID, target a concept enabled in that book and pass **both** language checks. Semantic edges require an allowlisted, directed, receipt-specific rule: a reviewed bilingual fingerprint or an explicit Dhp rule with all required Pāli and Sinhala fragments. Reject unsupported predicates/endpoints and stale fingerprints. Rebuild editorial scope/conditions from reviewed rules; every condition must attach to a verified claim.
+5. Require a non-empty verified graph; export only endpoints of approved edges and their exact anchors. The audit rejects isolated nodes, duplicate node/edge IDs (or implicit identities), missing endpoints, non-verified export edges, reversed asymmetric triples and same-receipt reversed duplicates for symmetric contrast. Verify both tiers and all three labels (export and catalog), matching pack/anchor/ref metadata, exact HTTPS Tipitaka.lk language URLs, and no missing/extra/repeated public semantic claim entries. Log weak components separately. CLI invalidates old export/report outputs before rechecking.
+6. **CI** on push, pull request or manual run: rebuild from the pin, require zero tracked report diff, run Python verifier/schema tests, MCP protocol tests against the real generated graph, the checked-in golden eval suite, deterministic documentation drift checks, Vite build and frontend tests, sharding tests and Worker packaging. Packaging compares public shard bytes with a fresh projection and rejects non-verified or quote-bearing public input. CI uploads a quote-free eval summary.
+
+**Lexical verification is not fuzzy search.** Normalize each language to NFC, remove joiners for comparison, split Sinhala-script tokens while retaining combining marks, match approved surface forms/stems and multi-token phrases, and use explicitly reviewed whole-token Pāli compounds or receipt-specific epithets. Each adapter has a vetted term inventory; loose legacy Dhp cues can nominate but cannot verify. MCP fuzzy lookup only finds entity labels; it cannot approve graph edges.
+
+**Historical quarantine baseline (three-book checkpoint):** 2,238 candidates (Dhp 1,050, Ud 234, Iti 954): 2,237 missing a verified match in at least one language, one explicit bilingual semantic rule mismatch. This includes one-sided/ambiguous language matches and legacy hints, not necessarily errors in the source. Exact source text alone does not establish a mention or support a reading. The common matched-target probe is diagnostic; it is not a precision/recall benchmark.
+
+## 4. Web UI & Scaling Architecture
+
+The verified Jātaka Tiṃsatinipāta corpus is unchanged by the priority-zero refactor. See [measured before/after sizes and isolated growth benchmarks](SCALABILITY_SPRINT.md) for the current architecture rather than the historical three-book bundle measurements.
+
+- **Data flow:** Startup `core_graph.json` contains stable entities, collection statistics/attestation summaries and immutable manifest only. No corpus headings, semantic edges or anchors. Existing `titles/<pack>.json` URLs carry a compact overview of exact headings and semantic edges with native locators. Full `collections/<pack>.json` contains every verified edge, heading, segment, verse and receipt metadata. Default Galaxy renders book/hub summaries; selected book, concept, guided journey, cross-book path or title search loads lightweight overview partitions on demand in bounded batches. Full Verses or explicit passage details load the corresponding complete collection. Root-derived counts and visual filaments are summaries, not extra graph evidence. Each scope uses the exact release ID and schema; the loader validates partition ownership, preserves stable edge identity and checks overlap consistency on promotion from overview to full shard. No 1:N split or quotation is generated by the browser. 
+- **Receipt access:** The public shards contain no bilingual passages. The browser fetches the pinned original BJT book when first needed, checks hash, shape and native row alignment, and displays only the selected pair in memory. Both source links remain available. The optional local-only shard export can contain the exact pairs. Upstream reuse terms describe Pāli; they do not grant redistribution of Sinhala.
+- **Scene:** Lazily load Three.js/force graph; Canonical, + Contextual Phrases and Full Cosmos views; gold shared hubs, focus halos, dimmed unrelated nodes, active links and directional/scope-aware receipt inspection. Camera fit/zoom/flight and reduced-motion support. Graph mixes semantic, lexical and structural links; a browsing path is not transitive entailment.
+- **Labels and mobile:** Project world positions to screen. Rank focus/path/neighbor labels and gold edge midpoint badges ahead of bridge/default labels; use zoom level, measured text, stable alternative positions and collision/obstacle checks; hide labels that cannot fit. Responsive CSS grid, mobile inspector sheet, safe-area scroll padding, touch zoom and persistent reading size; WebGL failure falls back to search, receipts and paths. On large Full views, target render budget is 1,800 nodes/4,200 edges while retaining active selection/path data. This bounds rendering, not parsing, searching or download size.
+- **Languages:** `si` default (Sinhala chrome and translation-first receipt), `pi` (Pāli graph labels in Sinhala script; Sinhala chrome), `en` (English chrome/labels). Scripture quotations are not translated by the UI. URL state preserves language, view, collection, selected node/path or guided journey.
+
+## 5. MCP Server & Grounding Evals
+
+Public endpoint: [`/api/mcp`](https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp) on the Site. Stateless Streamable HTTP with JSON POST responses; no GET/SSE stream, no secret, no writes, default-deny browser Origin, single JSON-RPC messages, 16 KiB input and 64 KiB tool-result JSON limit. Local stdio exposes the same tools, but may return the exact protected bilingual text. Remote returns traceable links, not quotes. The small public MCP root has canonical/contextual entity labels/aliases, exact compact collection-membership bitmaps and the route manifest. Physical MCP shards carry complete scoped indexes. Sixteen hash-addressed incident adjacency partitions use lossless tuples and allow global comparison and directed/browsing path traversal without loading every physical book. Every partition is versioned and native receipts are validated; hashes are indexes, never evidence.
+
+All tool strings are trimmed, nonempty, max 120 characters. All tools accept optional `collection` (single ID/label or All) and `limit` integer 1–50, default 10.
+
+| Tool | Other input parameters | Grounded behavior |
+|---|---|---|
+| `search_concepts` | `query` required | Ranked multilingual labels/aliases, then bounded typo matching |
+| `get_verse_receipt` | `ref` required | Exact verse/segment; a sutta ID returns a limited list of segment IDs |
+| `find_sutta_path` | `from_concept`, `to_concept` required; `directed` optional boolean | BFS shortest route; directed excludes structural/mention links and never reverses assertions; browsing preserves direction metadata |
+| `compare_concept_across_texts` | `concept_id` required | Verified relation counts, distinct receipts and bounded source-linked examples by book |
+
+**Live response** to `get_verse_receipt({"ref":"iti44#s03","collection":"iti"})` (decoded JSON payload inside the MCP text content):
+
+```json
+{
+  "ref": "iti44#s03",
+  "collection": "iti",
+  "sutta_id": "iti44",
+  "kind": "segment",
+  "source_pali": "https://tipitaka.lk/kn-iti/25-4/pali",
+  "source_sinhala": "https://tipitaka.lk/kn-iti/25-4/sinh"
+}
+```
+
+Historical three-book gold suite: **5 compare, 4 search, 5 empty/scope, 5 path, 5 receipt, 1 segment-list**. Checks shared/one-book concepts, cross-script aliases and typos, unsupported books and wrong scopes, no reversed assertions in directed mode, browsing direction, hop truncation, native fallback anchors, exact bilingual local text vs. no public quotes, and exact receipt refs plus both source URLs (63 receipt occurrences). Historical result: 25/25 locally and over live HTTP. No exhaustive alias ambiguity, multi-edition/parallel-text mapping, split/merged translation alignment, or large-graph concurrency/latency evals.
+
+## 6. Current Metrics & Known Limitations
+
+<!-- BEGIN GENERATED VERIFICATION STATS -->
+
+Generated from the current verifier output by `python scripts/sync_docs.py`. These are **candidate** counts, not a deployment claim. The independently recorded public release remains in [`latest_release`](INGESTION_QUEUE.json).
+
+| Metric | Current verified candidate |
+|---|---:|
+| Canonical books (partial scope is possible) | 12 |
+| Physical collection shards | 75 |
+| Verified connected nodes | 13,779 |
+| Verified edges | 21,961 |
+| Structural edges | 13,420 |
+| Lexical mentions | 7,682 |
+| Semantic claim receipts | 859 |
+| Distinct directed semantic triples | 521 |
+| Distinct semantic supporting receipts | 756 |
+| Exact bilingual receipts | 12,084 |
+| Quarantined candidates | 15,460 |
+| Canonical entities | 74 |
+| Contextual phrases | 87 |
+| Cross-text hubs | 102 |
+| Hubs in all indexed canonical books | 12 |
+| Hubs in all indexed physical collections | 0 |
+| Isolated exported nodes | 0 |
+| Integrity audit | Passed |
+
+<!-- END GENERATED VERIFICATION STATS -->
+
+[Full integrity report](../graph/verification_report.json). These counts come from the generated report, not a hand-maintained release total. The earlier three-book checkpoint and architecture measurements above are preserved as historical comparisons. Publication still requires every independent test, CI and live-deployment gate.
+
+**Before 50,000+ real nodes:**
+
+1. **Alignment first.** Book manifests do not make layouts interchangeable. Add Sutta Nipāta tests for Sinhala translations spanning multiple Pāli verses, prose and sparse crosswalks; preserve range receipts rather than inventing one-to-one translations. Dīgha, Majjhima and Saṃyutta need layout and reference coverage fixtures. Generalize frontend scopes, source locator/hash checks and journeys currently keyed to the existing collections. See the [four-step checklist](ADDING_A_COLLECTION.md).
+2. **Measure and bound expensive paths.** Isolated 2×/5×/10× benchmarks separately demonstrate that passage and semantic growth do not enlarge startup cores when the catalogue is fixed. Physical collection manifests still scale with the number of packs; full collection and adjacency partitions must be split before the 32 MiB immutable asset bound. Cross-book title search and full view still retain data in browser memory; track slow mobile latency and memory and add incremental or worker-side search as needed.
+3. **Monitor external partition serving.** The Worker ships only UI and immutable asset digest metadata. Profile cold fetches, cache churn, response latency and provider limits under concurrency; do not raise byte ceilings to hide growth. All public indexes are source-free, immutable and release/version checked. The 30% root headroom gate catches regressions.
+4. **Measure grounding quality separately from deterministic validity.** Review false-positive stems, one-sided variants and sense-specific epithets with bilingual gold sets per book. Expand negative, morphology, alignment and edition-change cases. Keep editorial inference separate from primary text; do not connect genuine weak components just to improve a graph metric.
+
+
+---
+# Scalability sprint and measured growth
+# Priority-zero scalability sprint — 22 December 2026
+
+This refactor does not ingest another verse or change a verified doctrinal claim. It starts from the verified Tiṃsatinipāta release: **21,408 links, 832 semantic claim receipts, 11,839 exact bilingual receipts, 74 physical packs, 12 canonical books**. The report SHA-256 is unchanged: `b38b03cf55999e607c0ae5112a3c54cb33b35fa36e03c1f3c8602749f4e4c6cf`.
+
+## Startup transport
+
+| Asset | Previous gzip bytes | Partitioned gzip bytes | Unchanged ceiling | Root headroom |
+|---|---:|---:|---:|---:|
+| Web core | 64,197 | 16,972 | 65,536 | 74.1% |
+| MCP core | 92,095 | 10,211 | 98,304 | 89.6% |
+| Worker (immutable DhammaAtlas asset origin) | 986,162 | 985,266 | 1,150,000 | 14.3% |
+
+New web root raw 81,992 bytes; MCP root raw 50,985 bytes. The Worker is measured separately with the final pinned public asset URL; it no longer carries data bodies. CI retains the existing raw and gzip caps and rejects either startup index below 30% gzip headroom. No raised limit, dropped source receipt or new evidence.
+
+- Root: stable entity catalogue, per-collection counts/coverage, compact heading ranges (only ownership coordinates), immutable manifest.
+- Browser: existing `data/titles/<pack>.json` holds exact heading + semantic overview, and `data/collections/<pack>.json` holds the entire book shard. Default Galaxy can render book/hub/attestation summaries before loading any corpus rows. User-driven scope, concept, path, guided journey and title search load only relevant versioned overviews; explicit passages/full-verse mode load complete collection shards. The same exact edge IDs and receipts survive merge.
+- MCP: compact exact membership bitmaps and multilingual stable entity search in the root. Scoped tools touch one physical shard. Global comparison, directed traversal and browsing fetch **16 fixed hashed incident adjacency partitions** on demand; their lossless tuple encoding preserves predicates, edge order and native locators. A semantic-only directed traversal need not retain structural data. Public source text and quote fields remain absent.
+
+## Isolated 1× / 2× / 5× / 10× growth benchmarks
+
+Run `node --expose-gc --max-old-space-size=4096 scripts/benchmark-core-growth.mjs` and `node --expose-gc --max-old-space-size=3072 mcp/benchmark-scale.mjs`. These in-memory synthetic fixtures never pass into the verifier, published assets, queue, or semantic corpus. The first concentrates the expansion in one physical book and grows chapter, verse, and semantic records; the second spreads receipt/edge volume across a synthetic 74-pack catalogue.
+
+| Synthetic multiplier | Receipt rows | Nodes | Semantic claims | Web root gzip | MCP root gzip | Largest concentrated MCP partition raw |
+|---|---:|---:|---:|---:|---:|---:|
+| 1× | 11,839 | 11,875 | 845 | 855 | 551 | 2,380,914 |
+| 2× | 23,678 | 23,744 | 1,691 | 859 | 554 | 4,880,923 |
+| 5× | 59,195 | 59,349 | 4,228 | 863 | 553 | 12,403,418 |
+| 10× | 118,390 | 118,692 | 8,456 | 864 | 555 | 25,349,407 |
+
+The 74-pack MCP distribution benchmark (21,408 to 214,080 synthetic edges) held the root **42,351 raw bytes exactly constant**, gzip 3,839/3,841/3,839/3,841; the largest lazy partition at 10× was 3,275,318 raw bytes. These show near-flat startup roots as receipt and semantic volume grows with a fixed catalogue. Adding physical manifests and ontology entities introduces modest summary overhead, so releases must continue checking headroom. A single unusually large book can approach the 32 MiB asset ceiling; subdivide physical chapters rather than raise it. Browser all-book full view and worst-case cross-book browsing still need device/latency profiling. A bounded request count alone does not prove unlimited memory scaling.
+
+## Documentation and rotation
+
+`python scripts/sync_docs.py` produces report-derived current-candidate stats in README, architecture snapshot and queue, leaving verified release evidence and pending/completed leaves untouched. CI `--check` rejects drift. [Engineering rotation](ENGINEERING_ROTATION.json) defines the next bounded run and advances only after successful checks and deployment. No extra schedule.
+
+Release verification: all 429 unit/web/MCP/sharding tests, 255/255 local and live MCP grounding cases (714 receipt occurrences), and all 240 public route hashes passed. Code feature, PR and main CI passed; final asset-only tree mirrored on code main. Public asset root tree `cfe731bdea7e46f7ef8ad779128f441a3164871c`; immutable public commit `5a0554e58806cb6cddd4797ff2b9db81e7ccca57`. No corpus leaf was completed during this architecture sprint.
+
+## 22 December follow-up: Worker bundle guard and Cattāḷīsanipāta
+
+Exact production worker gzip 836,198 bytes (previous 985,266; −149,068, 27.29% headroom against unchanged 1,150,000 cap). Composition audit found front-end JS/CSS and fonts, no embedded corpus rows; only four public OFL font binaries and two exact licence notices moved to checked static asset routes. No app or corpus data was removed or reclassified. Web core gzip 17,078 and MCP core 10,262. All 249 live assets, including fonts/licences, SHA256/length/MIME verified; 258/258 live MCP cases, 730 receipt occurrences. Main CI 51144947544 passed; 437 unit/web/MCP/sharding tests. The new jat-17 leaf includes 245 exact bilingual receipts, 385 verified edges (117 mentions,18 semantic,250 structural), 255 quarantined candidates; 21,793 total verified edges, 850 semantic, 12,084 receipts. Worker-size flatness across jat-18 remains to be measured; no premature claim. See the queue's verified release record.
+
+
+---
+# Full engineering run history
+# Run history
+
+- **21 December 2026, v57**: Site and mirrored main verified. Galaxy hub labels kept to at most 14 before interaction, ring tested through 32 books, and the Nibbāna journey covered eight of eight indexed canonical books. Cūḷavagga gained ten verified semantic edges. Exact CI: [50760824482](https://github.com/chamarairesh1982/tipitaka-knowledge-grap/actions/runs/50760824482).
+- **Following scheduled pass**: preserved explicit URL and saved language preferences, with Sinhala as the first-visit fallback. The corpus queue order and release gates remain unchanged.
+
+- **Mañjeṭṭhakavagga candidate**: 168 exact pairs, 114 verified mentions and 13 distinct semantic claims; 209 uncertain matches retained for review. The scoped-transport update reduces the web core to 65,292 bytes and MCP core to 91,359 bytes gzip while adding a collection. This entry records measured build results, not a deployment claim.
+
+- **Mahārathavagga candidate**: 14 poems, 190 exact bilingual receipts, 105 verified mentions and 12 distinct scoped claims. BJT 1042–1043 share one Sinhala paragraph. Lossless catalog and attestation packing keeps the web core at 65,200 gzip bytes with the original limit unchanged. This records candidate metrics, not a deployment claim.
+
+- Pāyāsivagga candidate: all 66 paired verses (BJT 1049–1114, ten poems), 45 verified mentions and 8 distinct scoped relations. The 110 uncertain candidates remain quarantined. Queue completion and live verification are tracked separately.
+
+- Sunikkhittavagga candidate: 173 exact bilingual receipts across 11 poems and 177 numbered verses; four preserve two Pāli rows with one Sinhala passage. Added 96 verified mentions and 10 distinct scoped claims. The final book colophon is not an indexed verse, and the Kanthaka narrative is not asserted as independent historical evidence. This records candidate coverage, not deployment.
+
+- Petavatthu Uragavagga candidate: native BJT verses 1–94, 12 poems, 27 Sinhala speaker labels excluded, 46 verified mentions and 9 scoped semantic links. The three later chapters are distinct ordered queue units. Viewer-only wire encoding preserves every old edge and locator.
+
+- Buddhavaṃsa opening candidate: The Jewelled Walk and The Story of Sumedha add 267 bilingual receipts for 268 numbered verses. Sumedha 4–5 retain the single Sinhala paragraph; the Sinhala-only editorial note is not a receipt. The complete 64-target lexicon returned 182 verified mentions; nine directed semantic claims passed, and 228 one-language candidates stayed in review. Coverage is limited to those two chapters; this is a candidate record, not a deployment claim.
+
+- Buddhavaṃsa 4–6 candidate: 128 exact bilingual receipts, 55 verified mentions and 8 distinct scoped semantic links. The verification report records 120 quarantined candidates and 14,790 verified links across all collections. The queue records promotion and live status separately.
+
+- Buddhavaṃsa 7–9 candidate: 127 exact 1:1 bilingual receipts, 38 verified mentions and eight scoped links. Seven apparent bilingual hits are held as name/title overlaps. This is a candidate record; the queue separately tracks CI and verified live delivery.
+
+- Buddhavaṃsa 10–12 candidate: 134 exact bilingual pairs, 30 verified mentions and eight scoped semantic links. Seven bilingual proper-name/title matches were held back. Main and public release status are tracked in the queue, not inferred from this entry.
+
+- Buddhavaṃsa 13–15 candidate: 114 exact bilingual pairs, 31 verified mentions, eight scoped semantic claims, and 119 quarantined mentions (14 exact name/title matches). Lossless same-node front coding preserves the English, Sinhala and Pāli strings while keeping the browser core inside budget. Queue completion and live delivery are verified separately.
+
+- Buddhavaṃsa 16–18 candidate: 112 exact bilingual receipts covering 113 numbered Pāli verses; Tissa 1–2 share one Sinhala paragraph. Added 27 verified mentions and eight scoped relations; 107 candidates remain in review. A lossless catalog deduplicates repeated publisher source pins. Queue completion and public deployment are verified separately.
+
+- 2026-12-22: audited all 35 numbered Cariyāpiṭaka narratives; kept five asymmetric Sinhala translations intact, and separated source numbering gaps and recitation text from the verified narrative scope. Added lossless browser node-column packaging to keep the existing startup limit.
+
+- 2026-12-22: Jātaka Ekakanipāta candidate joins 150 exact paired native stanzas and 15 vaggas, with ten reviewed semantic links and 56 verified lexical mentions; distinguishes trailing BJT headings from verse rows and defers high-cardinality Sutta title indexes. Candidate only until the queue records exact CI and public deployment.
+- 2026-12-22: Dukanipāta candidate: 100 native story headings, 207 numbered stanzas, 206 exact bilingual receipts, including the unsplit 249–250 range; checked 11 scoped semantic claims. Native heading punctuation exception 48-11 explicitly validated. See queue and verification report for release status.
+
+- 2026-12-22: Jātakapāli Tikanipāta candidate: 50 source-numbered stories, 150 exact 1:1 bilingual passages (358–507), 40 verified lexical mentions and ten scoped semantic claims. Non-numbered recitation verses excluded; no commentary equivalence asserted. Deferred Udāna and Itivuttaka exact title catalogs to retain both startup budgets. Queue tracks promotion and verified live release separately.
+
+- 2026-12-22: Jātakapāli Catukkanipāta candidate: 50 source-numbered stories across five vaggas, 200 exact 1:1 passages (508–707), 73 bilingual mentions, 11 scoped semantic claims and 179 quarantined candidates. Native missing punctuation at 90-3 is preserved; six unnumbered summaries excluded. Queue records exact CI and verified deployment separately.
+
+- 2026-12-22: Jātakapāli Pañcakanipāta candidate: 25 native story headings in three vaggas, 140 exact 1:1 paired stanzas 708–847. Preserved seven variable-length stories in the publisher file; three unnumbered recitations excluded. Added 51 verified lexical mentions and 11 scoped semantic links, 148 quarantined. Queue records exact deployment separately.
+
+- 2026-12-22: Jātakapāli Chakkanipāta candidate: 20 trailing story headings in two vaggas, 140 exact 1:1 bilingual numbered stanzas 848–987. Seven variable-length stories (including the 18-stanza Sirikālakaṇṇi) retained; three unnumbered recitations excluded. 44 verified lexical mentions and 13 scoped semantic claims, 130 quarantined. All 63 prior pack reports unchanged. Queue records final CI and deployment separately.
+
+- 2026-12-22: Jātakapāli Sattanipāta candidate: 21 trailing story headings across two vaggas (10 and 11 stories), 159 exact 1:1 bilingual numbered stanzas 988–1146. Five variable-length stories, including 12 stanzas in Kummāsapiṇḍa, preserved; three recitations excluded. 52 verified lexical mentions, 15 scoped semantic claims across 14 verses, 182 quarantined. All 64 prior collection report records unchanged; final CI and deployment tracked in queue.
+
+- Sattanipāta follow-up: fixed native Vagga routing and stale-mirror test blindness after final CI flagged an arbitrary count threshold. Exact graph receipts and public data unchanged; regenerate and test the same corpus before rolling out the viewer repair.
+
+- 2026-12-22: Jātakapāli Aṭṭhakanipāta candidate: ten trailing story headings, one trailing Kaccānivagga heading, 95 exact native numbered bilingual pairs 1147–1241. Preserved varied stanza lengths; one unnumbered recitation excluded. Added 46 verified lexical mentions and 12 scoped semantic claims across 11 supporting verses, 79 quarantined; all 65 prior collection records unchanged. Queue records final CI and deployment separately.
+
+- 2026-12-22: Jātakapāli Navakanipāta candidate: twelve trailing story headings, one trailing Gijjhavagga heading, 113 exact native bilingual number pairs 1242–1354, variable lengths (9–11), one recitation excluded. Added 64 verified lexical mentions, 11 scoped semantic claims across eight supporting verses, 132 quarantined. All 66 prior collection records unchanged. Queue records final CI and deployment separately.
+
+- 2026-12-22: Jātakapāli Dasakanipāta candidate: 16 trailing story headings and 177 exact native 1:1 pairs (1355–1531) under the native nipāta heading, not an invented vagga title. Variable lengths 9–15 preserved; one recitation excluded. 105 bilingual mentions and 12 scoped semantic claims across 11 stanzas; 240 candidates quarantined. All 67 prior collection report records unchanged. Queue tracks final CI and deployment separately.
+
+- 2026-12-22: Jātakapāli Ekādasakanipāta candidate: 9 trailing story headings, 118 exact native 1:1 stanzas (1532–1649); 12–22 or 11–13 stanza lengths preserved as printed. Sinhala row 1612 has a missing period and 1637 has no space after its period; only those numbered locators are parsed specially without changing actual receipts. One recitation excluded. 53 bilingual mentions, 11 scoped semantic claims across 10 stanzas, 123 quarantined. All 68 prior collection records unchanged. Queue tracks final CI and deployment separately.
+
+- 2026-12-22: Jātakapāli Dvādasakanipāta candidate: ten trailing story headings under the native nipāta heading, 132 exact native 1:1 verse pairs (1650–1781), variable lengths 12–21. Sinhala verse 1703 lacks the space after its period; only its numbered locator is interpreted specially, not its quoted text. One recitation excluded. Added 64 verified mentions, 11 scoped semantic claims across ten supporting stanzas, and 134 quarantined candidates. All 69 prior collection report records unchanged.
+
+- 2026-12-22: Jātakapāli Terasakanipāta candidate: 151 native 1:1 bilingual stanzas 1782–1932, ten trailing story headings (13–21 stanzas), one unnumbered recitation excluded. Added 56 bilingual mentions and eleven scoped semantic claims across ten supporting verses; 150 quarantined. Previous 70 pack reports unchanged. Versioned MCP locator-column packing reuses the browser codec with v1–v3 backward compatibility, preserving exact range coordinates and comparison examples.
+
+- 2026-12-22: Jātakapāli Pakiṇṇakanipāta candidate: thirteen trailing story headings, 286 native numbered stanzas (1933–2218), 285 exact receipts; preserve the shared Sinhala translation for 2155–2156 and native missing period at 2082 without modifying source text. One recitation excluded. Added 116 verified mentions and 14 scoped semantic claims across thirteen supporting passages; 255 quarantined. All previous 71 pack reports unchanged. Release state and exact CI/deployment proof remain in the queue.
+
+- 2026-12-22: Jātakapāli Vīsatinipāta candidate (native heading 15): 14 opening story headings and closing markers, 385 native numbered stanzas (2328–2712), 384 exact bilingual receipts, one intact shared Sinhala translation 2578–2579; volume II starts at 2328 while preceding pinned volume ends 2218. This source numbering discontinuity (2219–2327) is recorded, not filled or treated as proof of a missing text. One recitation excluded. 208 verified mentions, 14 scoped semantic claims across 11 receipts, 458 quarantined. All prior 72 pack reports unchanged.
+
+- 2026-12-22: Tiṃsatinipāta candidate (native Jātakapāli heading 16): 368 exact numbered bilingual stanzas 2713–3080, ten opening and closing story markers, zero shared ranges or guessed splits. Excludes the unnumbered recitation. 155 verified mentions, 12 scoped semantic claims across ten receipts, 386 quarantined. Full 64 canonical targets. Versioned v5 MCP comparison-example page-delta packing retains every source anchor/range and reads older formats. Release state remains pending until exact CI, deployment and main mirror verification.
+
+- 2026-12-22 20:10 UK: 74-concept ontology verified live, PR #4 and exact main 90bd57a; 159 new bilingual mentions, 9 scoped semantic claims, 21,961 verified edges, 859 semantic claims, 12,084 receipts, 102 cross-text hubs. 442 automated checks, 266/266 local and live grounding (736 receipt occurrences); 249/249 live asset hashes, lengths and MIME matched. Worker gzip 837,532 bytes (+1,334), web core 17,445, MCP core 10,511. No new corpus. Next: Taṇhā Explorer. Exact deployment and provenance in INGESTION_QUEUE.json.
+
+
+---
+# Continuous improvements and UI/UX
+# Continuous improvement
+
+Read `main`, the current release mirror and the verifier output before comparing any counts. The ingestion queue records complete leaf releases; historical architecture snapshots are not the live baseline.
+
+When there is room after the exact receipt gates, make one small, tested improvement. Rotate among bilingual recall/precision with negative examples, explicit semantic scope and direction, meaningful cross-text readings, accessible exploration, and measured startup or rendering costs. Preserve existing identifiers, provenance, and no-redistribution constraints. Add the measured change and deferred risks to the run history.
+
+### Pāyāsivagga core transport
+
+With Pāyāsivagga included, the unmodified core format exceeded the existing web gzip limit at 66,047 bytes. The lossless v3 wire format uses signed edge-index differences, an implicit verified status, and trimmed trailing optional nulls. Browser and MCP restore full records and can still read both older formats. Re-encoding the same candidate produces 64,152 web gzip bytes; the MCP core is 93,037 bytes. Shard schemas, coverage, source checks, order and budgets are unchanged.
+
+- Petavatthu’s opening increased the baseline viewer payload beyond the existing gzip cap. Sinhala and Sinhala-script Pāli labels now use a lossless printable wire alphabet in viewer core only. Runtime labels, search strings, individual shards and MCP data retain their original Unicode; older core encodings still decode.
+
+- Ubbarīvagga keeps 297 numbered entries in 282 bilingual passages, including twelve shared Sinhala translations. The public MCP core now uses the same lossless Sinhala-label wire alphabet as the viewer, with no change to runtime names, aliases, relations or receipts.
+
+- Cūḷavagga retains four exact many-to-one alignments; 130 receipts, 59 bilingual mentions and nine passage-scoped semantic claims were added. Viewer catalog v2 uses dense lossless count encoding to stay within the fixed startup cap and still reads previously published v1 catalogs.
+
+- Mahāvagga closes Petavatthu’s numbered BJT coverage with 298 exact bilingual pairs, 173 verified mentions and 11 scoped semantic claims. Lossless column-packed core edges and per-book MCP example dictionaries retain older decoders and all runtime fields. On the prior corpus, compression changed Web from 65,061 to 63,913 gzip bytes and MCP from 98,027 to 91,761. With this chapter included, Web is 65,096 and MCP 93,966 gzip bytes, within the existing 65,536 and 98,304 limits.
+
+- Buddhavaṃsa opening: Reversible dictionaries compress repeated editorial conditions and selected manifest strings. On the prior corpus, gzip sizes drop from 65,096 to 63,630 bytes (Web) and 93,966 to 92,992 bytes (MCP) without changing runtime values. The new candidate is 64,485 Web / 94,772 MCP gzip bytes. No budget was raised.
+
+- Buddhavaṃsa chapters 4–6: front coding of adjacent wire labels and a reversible marker for editorial conditions that repeat their scope keep the new web core at 64,114 rather than 65,671 gzip bytes. The MCP core is 95,083 gzip bytes. Browsers and MCP restore every original field and still read older wire payloads. The fixed startup budgets are unchanged; future books may require structural index partitioning rather than further text compression.
+
+### 2026-12-22 · Compact MCP comparison receipt dictionaries
+
+Version 3 stores common prefixes of adjacent receipt IDs in the already ordered comparison dictionaries. It does not reorder or remove any examples, source anchors, range metadata, or predicates. Older v1 and v2 cores remain readable, while malformed v3 prefix locators fail closed. With Buddhavaṃsa 22–24 included, the MCP core fell from 97,837 to 94,288 gzip bytes against the unchanged 98,304-byte limit. The browser core is 65,248 of 65,536 gzip bytes; browser headroom remains narrow. These are bundle sizes, not measured network or render latency.
+
+### 2026-12-22 · Compact browser receipt indexes
+
+The browser locator wire format preserves receipt order, range metadata and external publisher paths. It stores shared prefixes of adjacent receipt IDs and signed deltas for local coordinates, while retaining older decoders. This reduced the closing-shard prototype from 65,931 to 64,799 gzip bytes after also quarantining two scope mismatches. The prior published browser core was 65,248 bytes. The limit stays at 65,536; MCP and Worker remain below their existing limits. These are bundle sizes, not measured load latency.
+
+- Cariyāpiṭaka: fixed the verifier’s structural-edge assumption that each discourse begins at segment 01. Membership now binds to the ingestion manifest’s exact first receipt, including books that preserve continuous source verse numbering. Browser node columns compress the existing labels; they do not change graph contents.
+
+- Jātaka Ekakanipāta candidate: 150 native 1:1 pairs and ten reviewed semantic claims. The growing title catalogue otherwise exceeded both startup limits (Web 68,177; MCP 102,669 gzip bytes). Opt-in title sharding moves 270 real Sutta nodes (Theragāthā and Jātaka Ekakanipāta) from the core to their original collection shards, with versioned title-only search indexes. MCP reuses the browser's lossless column transport. Web 64,370 and MCP 95,779 gzip bytes, no raised budgets; full-source receipt and graph identity unchanged.
+- Dukanipāta candidate: 207 native stanzas yield 206 exact bilingual receipts (one explicit shared translation), 99 mentions and 11 distinct reviewed claims. Prior per-pack verification reports are byte-equivalent as JSON values. Deferred story titles keep startup gzip at Web 65,309/65,536 and MCP 97,523/98,304 bytes, leaving only 227 and 781 bytes. Next addition must compact or defer more title metadata before publishing; do not increase the budget. Canonical Jātaka remains one galaxy.
+
+- Tikanipāta candidate: preserve all 150 exact aligned stanzas and 50 native trailing headings; six unnumbered recitations remain out of the verse index. Ten scoped claims, 40 verified mentions and 142 quarantined candidates (64 canonical targets). The inverse description of craving cessation was rejected by the existing integrity audit. Existing Udāna and Itivuttaka title catalogs are now deferred losslessly, preserving exact names and canonical identities. Browser core decreases from 65,309 to 63,104 gzip bytes; MCP core from 97,523 to 94,850 bytes. Budgets unchanged; these are transfer sizes, not measured latency.
+
+- Catukkanipāta candidate: 64 canonical lexical targets, 200 exact native paired receipts, 73 verified mentions, 11 scoped claims and 179 quarantined candidates. Previous 61 pack records are identical as JSON values. Web core 63,852/65,536 gzip bytes, MCP core 96,216/98,304; Worker 964,658/1,150,000 gzip bytes with no raised limits. These are transfer sizes, not latency measurements.
+
+- Pañcakanipāta candidate: 64 canonical targets, 140 exact receipts and 11 reviewed relations; all 62 previous per-pack report records unchanged. Native verse counts vary from five to ten, with a five-story closing vagga, and the next nipāta begins at page 14 of the separately pinned file. Web core 64,636/65,536 and MCP core 97,396/98,304 gzip bytes; Worker 966,228/1,150,000. Both startup budgets now have less than 1 KiB headroom. Defer further exact title catalogs before scaling rather than raising limits.
+
+- Chakkanipāta candidate: 64 canonical targets; 140 exact native pairs and 13 scoped semantic relations. Explicitly checked the shared source's next-nipāta boundary and all variable story lengths. Deferred title catalogs for Sn 3–5, Therīgāthā 8–11, Vimānavatthu opening and Petavatthu Ubbarīvagga without deleting nodes or altering prior pack metrics. Browser core 63,816/65,536 and MCP core 96,685/98,304 gzip bytes; Worker 968,034/1,150,000. No raised budgets. Transfer sizes, not measured latency.
+
+- Sattanipāta candidate: 64 canonical targets and 159 paired receipts. The second vagga has 11 numbered stories; the parser cannot assume groups of exactly ten. Fifteen reviewed semantic claims, 14 supporting verses. Exact title catalog deferral for Thag 2–3 and Vv 2–3 retains old evidence while keeping core gzip sizes at Web 63,717/65,536 and MCP 96,775/98,304; Worker 969,868/1,150,000. No budget changes; transfer sizes, not latency.
+
+- 2026-12-22 Sattanipāta post-release CI correction: final mirror CI 51037220833 exposed two issues concealed by candidate tests loading the previous mirror: an obsolete eager-heading floor (>500) and 39 unrendered real structural headings (11 Itivuttaka vaggas, the Khuddakapāṭha book root, 27 Jātaka vaggas). Route native hierarchy IDs to the correct physical pack, keep citation anchors and graph receipts unchanged. The replacement regression asserts exact membership and position of every core heading, one initial core read, a populated constellation for every canonical book, and exact lazy title-catalog inventory against each collection shard. Test both checked-in mirror and freshly generated candidates; guided-journey test uses the current candidate when present. No corpus, graph edge, asset digest or budget changes.
+
+- Aṭṭhakanipāta candidate: full 64 canonical targets; 95 exact 1:1 pairs, 12 scoped semantic rules and zero integrity errors. Single trailing vagga title checked directly rather than assuming an initial heading. Core budgets Web 64,362/65,536 gzip bytes, MCP 97,821/98,304; Worker 971,223/1,150,000 gzip bytes locally. Defer another title catalog before scaling if necessary; never raise budgets. No historical identity or cross-edition story equivalence inferred.
+
+- Navakanipāta candidate: all 64 canonical targets and 113 exact native pairs; 11 scoped semantic claims. Deferred Vimānavatthu Vaggas 4–7 exact title catalogs, without changing previous corpus records. Web core: 221182/524288 raw bytes; 63973/65536 gzip bytes; MCP core: 378044/786432 raw bytes; 97651/98304 gzip bytes; Worker: 1550563/2000000 raw bytes; 973055/1150000 gzip bytes.. Transfer sizes, not latency estimates; no raised budgets.
+
+- Dasakanipāta candidate: source adapter now validates the terminal file boundary and native nipāta title, including the publisher's spelling in the closing colophon. Full 64 canonical targets. Deferred exact title catalogs for Petavatthu 1, 3, 4 and Theragāthā 4 to keep startup size budgets: Web 63,642/65,536 gzip bytes, MCP 97,654/98,304, Worker 974,934/1,150,000 (local). Existing receipt identities and per-pack reports are unchanged.
+
+- Ekādasakanipāta candidate: new pinned 74-page BJT source file, exact next-nipāta boundary, two explicit native Sinhala number delimiter exceptions; full 64 canonical targets. Deferred exact title catalogs of Khuddakapāṭha, Theragāthā 5–6 and Therīgāthā 3–4. Web core 63,680/65,536 gzip bytes; MCP core 97,895/98,304; Worker 976,873/1,150,000 (local). No prior corpus record or budget relaxed.
+
+- Dvādasakanipāta candidate: 64 canonical targets, exact 132 native paired rows, 11 reviewed semantic claims, no integrity errors. Deferred exact titles for Theragāthā 7–10 and Therīgāthā opening. Web core 63,757/65,536 gzip bytes, MCP core 98,254/98,304 (only 50-byte headroom), Worker 978,455/1,150,000 (local). Before further expansion, defer more exact title catalogs or use lossless core-index compression, maintaining existing budgets and source metadata.
+
+- Terasakanipāta candidate: prior published MCP core had only 50 gzip bytes headroom. Reuse validated signed-delta page/index column codec for MCP record metadata in an opt-in scoped-locators-v4 format; read older v1–v3 unchanged and preserve order, comparison dictionary and exact range tails. On prior wire data the isolated encoding estimate reduced 98,254 to 96,756 gzip bytes without omitting metadata. New candidate Web core 64,250 / 65,536; MCP 97,775 / 98,304; Worker 979,759 / 1,150,000 gzip bytes with 151 additional receipts. Future scaling still needs lossless compression or more exact deferred catalogs, not raised budgets.
+
+- Pakiṇṇakanipāta candidate: full 64 canonical targets, 285 receipts including one intact 2-to-1 translation, fourteen distinct grounded semantic claims and zero integrity errors. Defer exact title catalogs for Cariyāpiṭaka and Therīgāthā 5–6 (all remain individually searchable and navigable). MCP core would have exceeded its gzip budget (99,445 bytes); deferred titles reduce it to 97,932/98,304. Web 64,037/65,536, Worker 981,692/1,150,000 gzip bytes locally; no limit increased.
+
+- Vīsatinipāta candidate: all 64 canonical targets and exact new 108-page pinned volume; opening and closing native story boundaries, 384 exact receipts, one unsplit range, 14 distinct semantic claims. MCP core initially 99,869 gzip bytes; deferring remaining exact Sutta title catalogs (including Sutta Nipāta 1–2, remaining Theragāthā/ Therīgāthā and Buddhavaṃsa) brings MCP to 98,031/98,304, Web 63,561/65,536 and local Worker 984,663/1,150,000. Every title remains in its versioned shard; no source evidence or budget dropped. All remaining non-Dhp title catalogs are now deferred, so the next expansion needs a lossless index optimization, not budget inflation. Native verse-number discontinuity documented separately from corpus coverage.
+
+- Tiṃsatinipāta candidate: 368 exact paired receipts, 12 distinct semantic claims and full 64-target lexical inventory. Lossless scoped-locators-v5 MCP example dictionaries replace repeated local publisher page coordinates with signed page deltas while preserving order, external paths and range tails. On the preceding release, isolated packing reduces 98,031 to 90,803 gzip bytes; new candidate Web core 64,197/65,536, MCP 92,095/98,304, Worker 985,166/1,150,000 locally before final localized UI rebuild. All existing limits unchanged.
+
+
+---
+# Research and engineering backlog
+# Research and engineering backlog
+
+1. Complete the next native BJT leaf from `INGESTION_QUEUE.json`. Index genuine publisher ranges; never expand absent abbreviated wording.
+2. Audit quarantines by category before broadening morphological matches; add bilingual false-positive and false-negative examples.
+3. Ground “Explore the Teaching” in exact directed edges, provenance, and contextual qualifiers. Never promote co-occurrence or reverse predicates.
+4. Measure initial requests and frame time at representative mobile widths before the long Nikāyas. The bounded 32-book ring is a tested layout, not proof of performance at millions of nodes.
+5. Only after the live queue is complete, design additional corpus packs around independently checked source structure and rights.
+
+**Capacity warning:** After Mañjeṭṭhakavagga, the web core has 244 gzip bytes of headroom. Scoped locator tuples and compact MCP comparison rows preserve exact receipts; next, profile lossless manifest or topic partitioning without raising the budget.
+
+- Viewer core: the Mahārathavagga candidate has only 336 gzip bytes of remaining headroom. Plan a measured lazy split for growing editorial metadata; preserve exact locators, qualitative scope and attestation counts when evaluating it.
+
+- Pāyāsivagga raises browser gzip headroom to 1,384 bytes via reversible core transport. This is not evidence that future long books fit; measure on expansion and partition editorial startup data if needed.
+
+- Sunikkhittavagga leaves 362 bytes of browser gzip headroom and 3,400 bytes of MCP gzip headroom under the existing budgets. Profile startup editorial scope and further lossless packing before the next canonical book. Do not raise limits solely to accommodate it.
+
+- Before the next Buddhavaṃsa group, reserve explicit mutually exclusive chapter-to-pack routing for the shared publisher file; keep opening references stable. Opening-candidate web headroom is 1,051 gzip bytes. Recheck alignment, licensing and bundle budgets independently for each later group.
+
+- Before Buddhavaṃsa 13–15, measure gzip budgets against the 10–12 build: web core 65,197 of 65,536 bytes, MCP core 96,726 of 98,304. If the next pack overflows, move repeated or non-startup metadata out of the core with a lossless round-trip test. Do not raise budgets or remove citations.
+
+- Cariyāpiṭaka closing recitations: independently examine the printed BJT folios for digital numbers 163–166, 268–270, and the unmatched Sinhala summary v.372. Do not project text from another recension onto the published BJT receipts.
+
+- Jātaka remaining nipātas: audit bilingual row groups and any shared/omitted translations before applying the Ekakanipāta route; the opening adapter is deliberately not an automatic multi-stanza/commentary parser. For future larger title catalogs, measure search shard latency and cache memory, and partition title-only indexes further if necessary.
+
+- Next Jātaka unit: native Cattāḷīsanipāta in the same pinned volume, pages 82–107. Verify its complete opening/closing story boundaries and numbering before adding the scoped pack. Continue to monitor Web core headroom; MCP v5 lossless packing buys measurable space, not permission to omit evidence.
+
