@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {decodeViewerCore} from './core-transport.mjs';
+import {searchKeys,searchTerms} from './search-aliases.mjs';
+const verified=decodeViewerCore(JSON.parse(readFileSync(new URL('../public/data/core_graph.json',import.meta.url))));
+const expected=[
+ ['rupa','rūpa','රූපය'],['sanna','saññā','සංඥාව'],
+ ['consciousness','viññāṇa','විඥානය'],['name_form','nāmarūpa','නාමරූප'],
+ ['sense_bases','saḷāyatana','ෂඩායතන'],['clinging','upādāna','උපාදානය'],
+ ['energy','viriya','වීර්යය'],['upekkha','upekkhā','උපේක්ෂාව'],
+ ['kamacchanda','kāmacchanda','කාමච්ඡන්දය'],['ill_will','vyāpāda','ව්‍යාපාදය'],
+];
+test('promoted and added canonical headwords remain searchable in all scripts',()=>{
+ for(const [id,roman,sinhala] of expected){
+  const node=verified.nodes.find(n=>n.id===id);
+  assert.equal(node.node_tier,'canonical',id);
+  assert.equal(node.name_sinhala,sinhala,id);
+  assert.match(node.name_pali,/[\u0d80-\u0dff]/,id);
+  for(const term of [roman,sinhala,node.name_pali,node.name_en]){
+   assert.ok(searchTerms(term).some(q=>searchKeys(node).includes(q)),id+' missing '+term);
+  }
+ }
+});

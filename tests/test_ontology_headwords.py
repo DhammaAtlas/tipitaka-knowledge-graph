@@ -1,0 +1,65 @@
+"""No guessed doctrinal edges, no duplicate promoted entity IDs, no invented synonyms."""
+import json
+from pathlib import Path
+import sys
+import unittest
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from extract_graph import CANONICAL_TERMS, TERMS, mention_sides
+from ontology_headwords import EXACT_FORMS, NEW_LABELS, SENSE_OVERLAP
+from packs import PACKS, CANONICAL_PROMOTIONS
+
+class OntologyHeadwordTest(unittest.TestCase):
+    def test_exact_forms_every_pack_even_legacy_dhp(self):
+        for pack in PACKS:
+            for key in EXACT_FORMS:
+                a,b=EXACT_FORMS[key]
+                self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':b[0]},key),(True,True))
+                self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':''},key),(True,False))
+                self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':'','sinhala':b[0]},key),(False,True))
+        self.assertEqual(len(CANONICAL_TERMS),74)
+        self.assertEqual(set(NEW_LABELS),{'rupa','sanna','upekkha','kamacchanda'})
+        self.assertEqual(set(EXACT_FORMS)-set(NEW_LABELS),{'consciousness','name_form','sense_bases','clinging','energy','ill_will'})
+        self.assertTrue(all(key in CANONICAL_PROMOTIONS for key in set(EXACT_FORMS)-set(NEW_LABELS)))
+
+    def test_exact_headwords_do_not_match_unreviewed_compounds_or_glosses(self):
+        for pack in PACKS:
+            for key,pa,si,expected in [
+              ('kamacchanda','කාම','කාමච්ඡන්දය',(False,True)),
+              ('kamacchanda','අභිජ්ඣා','කාමච්ඡන්දය',(False,True)),
+              ('sanna','අසඤ්ඤී','සංඥාව',(False,True)),
+              ('rupa','නාමරූපං','රූපය',(False,True)),
+              ('upekkha','උපෙක්ඛති','උපේක්ෂාව',(False,True)),
+              ('ill_will','බ්යාපාදස්ස','ව්‍යාපාදය',(True,True)),
+              ('energy','විරියං','වීර්‍ය්‍යය',(True,True)),
+            ]:
+                self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':pa,'sinhala':si},key),expected,(pack.id,key))
+
+    def test_real_receipts_and_quarantine(self):
+        graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        held=json.loads((ROOT/'graph/needs_review.json').read_text())
+        candidates={('dhp148','rupa'),('ud8.9#s04','sanna'),('ud1.1#s02','consciousness'),('ud1.1#s02','name_form'),('ud1.1#s02','sense_bases'),('ud1.1#s02','clinging'),('dhp112','energy'),('snp1.3#s39','upekkha'),('snp5.14#s02','kamacchanda'),('ud4.1#s16','ill_will')}
+        accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
+        self.assertLessEqual(candidates,accepted)
+        self.assertTrue(all(key not in accepted for key in SENSE_OVERLAP))
+        self.assertEqual({(e['sutta_ref'],e['target_id']):e['review_reason'] for e in held if (e['sutta_ref'],e['target_id']) in SENSE_OVERLAP},SENSE_OVERLAP)
+        self.assertNotIn(('iti111#s04','kamacchanda'),accepted)
+        self.assertNotIn(('ud8.9#s04','rupa'),accepted)
+        self.assertEqual({graph['record_metadata'][ref]['collection'] for ref,term in accepted if term=='sense_bases'},{'ud'})
+        self.assertEqual(report['integrity_audit']['status'],'passed')
+        self.assertEqual(report['total_exact_receipts'],12084)
+        self.assertEqual(report['node_tiers']['canonical'],74)
+        for pack in PACKS:
+            self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
+
+    def test_per_pack_coverage_total_and_zero_preserved(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        terms=report['ontology_headword_coverage']['targets']
+        self.assertEqual(set(terms),set(EXACT_FORMS))
+        for key,entry in terms.items():
+            self.assertEqual(set(entry['by_collection']),{p.id for p in PACKS})
+            for status in ('verified','quarantined'):
+                self.assertEqual(entry[status+'_mentions'],sum(row[status] for row in entry['by_collection'].values()))
+        self.assertEqual(terms['sense_bases']['verified_mentions'],4)
+        self.assertEqual(terms['sense_bases']['by_collection']['jat-17']['verified'],0)

@@ -5,6 +5,9 @@ const romanAliases=Object.freeze({
   samadhi:['samadhi'],tanha:['trsna','trishna'],kamma:['karma'],dukkha:['duhkha'],
   sati:['smrti'], sankhara:['samskara'], name_form:['namarupa','nama rupa'],
   sense_bases:['salayatana','sadayatana'],
+  consciousness:['vinnana'],clinging:['upadana'],energy:['viriya','vīriya'],
+  rupa:['rupa'],sanna:['sanna'],upekkha:['upekkha'],kamacchanda:['kamacchanda'],
+  ill_will:['vyapada','byapada','ව්‍යාපාද','බ්‍යාපාද'],
 });
 export const searchKeys=node=>[node.id,node.name_en,node.name_pali,node.name_sinhala,...(Array.isArray(node.aliases)?node.aliases:[]),...(romanAliases[node.id]??[])].flatMap(value=>[key(value),compact(value)]);
 export const searchTerms=query=>[key(query),compact(query)].filter(Boolean);

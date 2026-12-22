@@ -5,6 +5,7 @@ from ingest_bjt import INDEX, INPUTS, PIN, COLLECTIONS, build_corpus, dump, rece
 from udana_graph import contextual_epithet
 from packs import PACKS, ENTITY_TYPES, EDITORIAL_CONDITIONS
 from reviewed_lexicon import diagnostics, canonical_sides
+from ontology_headwords import SENSE_OVERLAP, EXACT_FORMS
 from reviewed_semantics import fingerprint, summary
 from report_context import build_context
 from integrity_audit import audit_verified_graph
@@ -148,6 +149,8 @@ def verify(index,nodes,candidates):
         elif r=='mentions' and s==ref and t in TERMS[pack.adapter]:
             if (ref,t) in BV_NAME_OVERLAP:
                 reason='reviewed_name_or_title_overlap'
+            elif (ref,t) in SENSE_OVERLAP:
+                reason=SENSE_OVERLAP[ref,t]
             elif not all(mention_sides(pack.adapter,row,t)):
                 reason='bilingual_mention_not_matched'
         elif key in FINGERPRINT_RULES[pack.adapter]:
@@ -482,7 +485,7 @@ if __name__=='__main__':
     report['telemetry_notes']={
         'common_candidate':'A vetted Pāli or Sinhala side match under the canonical inventory or a preserved book-specific rule. A verified mention requires both, with exact pinned receipts.',
         'legacy_only':'Historical Dhammapada discovery hints are retained separately and do not enter the common-candidate totals.',
-        'denominator':'Eligible paired records × enabled lexical targets; the 64 canonical targets are scanned in every pack; legacy extras and verse/segment granularity can differ.',
+        'denominator':f'Eligible paired records × enabled lexical targets; all {len(CANONICAL_TERMS)} canonical targets are scanned in every pack; legacy extras and verse/segment granularity can differ.',
         'matched_target_probe':'This separate probe uses identical lexical targets and matcher across books; its sample units differ and its hits do not authorize graph links.',
         'interpretation':'Verification yield is not measured precision or recall: there is no exhaustively labelled benchmark.',
     }
@@ -492,6 +495,22 @@ if __name__=='__main__':
     report['ontology_balance']=dict(canonical=canonical,contextual_phrase=contextual,
         canonical_to_contextual_ratio=round(canonical/contextual,6) if contextual else None,
         warning='Contextual phrases outnumber canonical entities; review label scope without changing evidence to meet a quota.' if contextual>canonical else None)
+    # Count-only, explicit per-headword attestation and quarantine coverage.
+    # Zero counts remain visible rather than implying every headword occurs in every pack.
+    coverage={term:{'verified_mentions':0,'quarantined_mentions':0,
+                    'by_collection':{book:{'verified':0,'quarantined':0} for book in COLLECTIONS}}
+              for term in EXACT_FORMS}
+    for status,edges in (('verified',ok),('quarantined',review)):
+        for edge in edges:
+            term=edge['target_id']
+            if edge['relation_type']!='mentions' or term not in coverage:
+                continue
+            entry=coverage[term]
+            entry[status+'_mentions']+=1
+            entry['by_collection'][metadata[edge['sutta_ref']]['collection']][status]+=1
+    report['ontology_headword_coverage']=dict(
+        scope='Exact lexical candidate attestation only, not doctrinal identity or exhaustive recall.',
+        targets=coverage)
     report['semantic_edges_with_editorial_conditions']=sum('editorial_conditions' in e for e in ok)
     approved_claims={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']) for e in ok}
     if not EDITORIAL_CONDITIONS.keys() <= approved_claims:

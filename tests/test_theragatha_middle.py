@@ -31,7 +31,7 @@ class TheragathaMiddleTest(unittest.TestCase):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         ids=('thag-11','thag-12','thag-13')
         rows=[report['collections'][x] for x in ids]
-        self.assertTrue(all(r['mention_telemetry']['canonical_targets_scanned']>=64 for r in rows))
+        self.assertTrue(all(r['mention_telemetry']['canonical_targets_scanned']>=74 for r in rows))
         self.assertGreaterEqual(sum(r['semantic']['edges_with_receipts'] for r in rows),8)
     def test_fourteen_native_numbering_and_crosswalk_gap(self):
         raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
@@ -47,7 +47,7 @@ class TheragathaMiddleTest(unittest.TestCase):
     def test_fourteen_full_lexical_and_semantic_gate(self):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         pack=report['collections']['thag-14']
-        self.assertGreaterEqual(pack['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertGreaterEqual(pack['mention_telemetry']['canonical_targets_scanned'],74)
         self.assertEqual(pack['semantic']['edges_with_receipts'],8)
 
     def test_sixteen_uses_native_identity_not_cst_chapter_numbers(self):
@@ -64,7 +64,7 @@ class TheragathaMiddleTest(unittest.TestCase):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         p=report['collections']['thag-16']
         self.assertEqual(p['semantic']['edges_with_receipts'],10)
-        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],74)
 
     def test_twenty_transmission_excludes_only_known_unpaired_cues(self):
         raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
@@ -80,8 +80,8 @@ class TheragathaMiddleTest(unittest.TestCase):
     def test_twenty_curated_claims_and_full_inventory(self):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         p=report['collections']['thag-20']
-        self.assertEqual(p['semantic']['edges_with_receipts'],10)
-        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertEqual(p['semantic']['edges_with_receipts'],11)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],74)
 
     def test_thirty_poems_use_bjt_starts_even_with_sparse_alternate_crosswalk(self):
         raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
@@ -100,8 +100,8 @@ class TheragathaMiddleTest(unittest.TestCase):
     def test_thirty_curated_claims_and_full_inventory(self):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         p=report['collections']['thag-30']
-        self.assertEqual(p['semantic']['edges_with_receipts'],10)
-        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertEqual(p['semantic']['edges_with_receipts'],12)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],74)
 
     def test_forty_keeps_transposed_witnesses_in_one_exact_range(self):
         raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
@@ -124,7 +124,7 @@ class TheragathaMiddleTest(unittest.TestCase):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         p=report['collections']['thag-40']
         self.assertEqual(p['semantic']['edges_with_receipts'],9)
-        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],74)
 
     def test_fifty_keeps_all_55_stanzas_and_the_native_punctuation(self):
         raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
@@ -144,7 +144,7 @@ class TheragathaMiddleTest(unittest.TestCase):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         p=report['collections']['thag-50']
         self.assertEqual(p['semantic']['edges_with_receipts'],12)
-        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],74)
 
     def test_sixty_indexes_printed_sequence_not_summary_count(self):
         raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
@@ -162,7 +162,7 @@ class TheragathaMiddleTest(unittest.TestCase):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         p=report['collections']['thag-60']
         self.assertEqual(p['semantic']['distinct_directed_triples'],9)
-        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertEqual(p['mention_telemetry']['canonical_targets_scanned'],74)
 
     def test_great_chapter_indexes_printed_sequence_and_excludes_book_summary(self):
         raw,tsv=read_raw('kn-thag-11.json'),read_raw('anchors.tsv')
@@ -179,5 +179,5 @@ class TheragathaMiddleTest(unittest.TestCase):
     def test_great_chapter_scans_all_canonical_terms_and_has_distinct_claims(self):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         book=report['collections']['thag-70']
-        self.assertEqual(book['mention_telemetry']['canonical_targets_scanned'],64)
+        self.assertEqual(book['mention_telemetry']['canonical_targets_scanned'],74)
         self.assertEqual(book['semantic']['distinct_directed_triples'],11)

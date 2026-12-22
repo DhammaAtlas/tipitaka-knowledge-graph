@@ -1,6 +1,7 @@
 """Extract explicit, bounded assertions plus bilingual concept mentions."""
 import json
 from lexicon import entries, match
+from ontology_headwords import NEW_LABELS, EXACT_FORMS
 from reviewed_lexicon import sides, baseline_pairs, canonical_sides
 from reviewed_semantics import V3, LABELS_V3
 from packs import PACKS, ENTITY_TYPES, CANONICAL_PROMOTIONS
@@ -65,6 +66,12 @@ for k,labels,pa,si,typ in entries():
     LEX[k]=(pa,si)
     CONCEPT_TYPES[k]=typ
 
+for k,labels in NEW_LABELS.items():
+    if k in LABELS:
+        raise ValueError(f'Duplicate new ontology headword: {k}')
+    LABELS[k]=labels
+    LEX[k]=EXACT_FORMS[k]
+
 VAGGA_EN=('Pairs','Heedfulness','Mind','Flowers','Fools','The Wise','Arahants','Thousands','Evil','Violence','Ageing','Self','The World','The Buddha','Happiness','The Dear','Anger','Impurities','The Just','The Path','Miscellaneous','Hell','The Elephant','Craving','The Monk','The Brahmin')
 
 def node(id,type,pali,si,en,description):
@@ -74,6 +81,8 @@ def node(id,type,pali,si,en,description):
     return obj
 
 def mention_sides(adapter,row,key):
+    if key in EXACT_FORMS:
+        return canonical_sides(row,key,CANONICAL_TERMS)
     if adapter=='dhp':
         if contextual_epithet(row,key):
             return True,True
@@ -93,7 +102,7 @@ def mention_candidates(pack,rows,prior):
         ref=row['id']
         for k,forms in terms.items():
             if any(mention_sides(pack.adapter,row,k)) or (
-                pack.adapter=='dhp' and ((ref,k) in prior or match(row['pali'],forms[0]) or match(row['sinhala'],forms[1])
+                pack.adapter=='dhp' and k not in EXACT_FORMS and ((ref,k) in prior or match(row['pali'],forms[0]) or match(row['sinhala'],forms[1])
                 or (k in BASELINE_LEX and any(any(x in row[lang] for x in BASELINE_LEX[k][i])
                                               for i,lang in enumerate(('pali','sinhala')))))):
                 yield edge(row,ref,k,'mentions')
@@ -110,6 +119,7 @@ PROMOTED_TERMS={
     'feeling':(('වෙදනා',),('වේදනා','වෙදනා')),
     'ignorance':(('අවිජ්ජා',),('අවිද්‍යා','අවිජ්ජා')),
     'lust':(('රාග',),('රාග',)),
+    **{k:pair for k,pair in EXACT_FORMS.items() if k not in NEW_LABELS},
 }
 if set(PROMOTED_TERMS)!=set(CANONICAL_PROMOTIONS):
     raise ValueError('Promoted ontology headwords and lexical inventory differ')
@@ -216,11 +226,12 @@ SEGMENT_TEXT['vv-7']=SEGMENT_TEXT['vv-6']=SEGMENT_TEXT['vv-5']=SEGMENT_TEXT['vv-
 SEGMENT_TEXT['vv']=('විමානවත්ථු','විමානවස්තු කොටස')
 
 def extract_nodes(index):
-    nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,'BJT pilot concept') for k,labels in LABELS.items()]
+    nodes=[node(k,CONCEPT_TYPES.get(k,'Concept'),*labels,('Canonical doctrinal headword; lexical attestations are not doctrinal equivalences' if k in NEW_LABELS else 'BJT pilot concept')) for k,labels in LABELS.items()]
     for pack in PACKS:
         section=pack.section(index)
         nodes.extend(node(k,'Concept',pa,si,k.replace('_',' ').title(),
-                          'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote')
+                          ('Canonical doctrinal headword; lexical attestations and semantic claims retain separate receipts'
+                           if k in CANONICAL_PROMOTIONS else 'Verse-scoped analytic label with an editorial Pāli rendering; not a verbatim source quote'))
                      for k,(si,pa) in PHRASE_LABELS.get(pack.adapter,{}).items())
         for c in section['chapters']:
             if pack.record_kind=='verse':

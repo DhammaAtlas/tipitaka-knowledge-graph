@@ -11,7 +11,7 @@ from reviewed_lexicon import canonical_sides
 
 class FullCanonicalLexiconTest(unittest.TestCase):
     def test_all_packs_cover_entire_inventory(self):
-        self.assertEqual(len(CANONICAL_TERMS),64)
+        self.assertEqual(len(CANONICAL_TERMS),74)
         for pack in PACKS:
             self.assertGreaterEqual(set(TERMS[pack.adapter]),set(CANONICAL_TERMS))
             row={'id':'synthetic','pali':'අවිජ්ජා','sinhala':'අවිද්‍යා'}

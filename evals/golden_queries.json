@@ -302,6 +302,14 @@
     {"id":"path-jat-timsati-heedfulness","tool":"find_sutta_path","args":{"from_concept":"appamada","to_concept":"nibbana","directed":true,"collection":"jat-16"},"expect":{"kind":"path","first":["appamada","leads_to","nibbana","jat16.10#s3043"],"direction":"forward"}},
     {"id":"receipt-jat-cattalisa-first","tool":"get_verse_receipt","args":{"ref":"jat17.1#s3081","collection":"jat-17"},"expect":{"kind":"receipt","ref":"jat17.1#s3081","anchor":"kn-jat-15/82-2"}},
     {"id":"receipt-jat-cattalisa-last","tool":"get_verse_receipt","args":{"ref":"jat17.5#s3325","collection":"jat-17"},"expect":{"kind":"receipt","ref":"jat17.5#s3325","anchor":"kn-jat-15/107-7"}},
-    {"id":"path-jat-cattalisa-craving","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"bad_destiny","directed":true,"collection":"jat-17"},"expect":{"kind":"path","first":["tanha","leads_to","bad_destiny","jat17.5#s3305"],"direction":"forward"}}
+    {"id":"path-jat-cattalisa-craving","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"bad_destiny","directed":true,"collection":"jat-17"},"expect":{"kind":"path","first":["tanha","leads_to","bad_destiny","jat17.5#s3305"],"direction":"forward"}},
+    {"id":"ontology-search-vinnana","tool":"search_concepts","args":{"query":"viññāṇa"},"expect":{"kind":"search","first":"consciousness"}},
+    {"id":"ontology-search-vyapada","tool":"search_concepts","args":{"query":"vyapada"},"expect":{"kind":"search","first":"ill_will"}},
+    {"id":"ontology-search-sinhala-sanna","tool":"search_concepts","args":{"query":"සංඥාව"},"expect":{"kind":"search","first":"sanna"}},
+    {"id":"ontology-search-kamacchanda","tool":"search_concepts","args":{"query":"kāmacchanda"},"expect":{"kind":"search","first":"kamacchanda"}},
+    {"id":"ontology-path-clinging-becoming","tool":"find_sutta_path","args":{"from_concept":"clinging","to_concept":"becoming","directed":true,"collection":"snp-3"},"expect":{"kind":"path","first":["clinging","conditions","becoming","snp3.12#s31"],"direction":"forward"}},
+    {"id":"ontology-path-metta-ill-will","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"ill_will","directed":true,"collection":"ud"},"expect":{"kind":"path","first":["metta","quells","ill_will","ud4.1#s16"],"direction":"forward"}},
+    {"id":"ontology-sense-bases-ud-only","tool":"compare_concept_across_texts","args":{"concept_id":"sense_bases","collection":"ud","limit":50},"expect":{"kind":"compare","books":["ud"],"examples":{"ud":["ud1.1#s02"]}}},
+    {"id":"ontology-sense-bases-jat-empty-scope","tool":"compare_concept_across_texts","args":{"concept_id":"sense_bases","collection":"jat-17"},"expect":{"kind":"compare","books":[],"no_match":true}}
   ]
 }

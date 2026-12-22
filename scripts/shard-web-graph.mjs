@@ -80,7 +80,7 @@ export function publicGraph(ordinary) {
       // source text. The public inspector/search use the localized names.
       if(!node.node_tier){delete fields.description;return fields;}
       const roman=romanizePali(node.name_pali);
-      return roman?{...fields,aliases:[roman]}:fields;
+      return roman?{...fields,aliases:[...new Set([roman,...(node.id==='ill_will'?['vyāpāda']:node.id==='energy'?['vīriya']:[])])]}:fields;
     }),
     edges:ordinary.edges.map(edge=>{
       if (edge.status!=='verified' || !ordinary.anchors[edge.sutta_ref] ||

@@ -20,6 +20,16 @@ const aliases={
   buddha:['Buddha','බුදුන්','බුදුරජාණන් වහන්සේ'],
   dhamma:['Dharma','ධර්මය','ධම්මය'],
   kodha:['ක්‍රෝධය','කෝපය'],
+  rupa:['rūpa','Form'],
+  sanna:['saññā','Perception','Recognition'],
+  consciousness:['viññāṇa'],
+  name_form:['nāmarūpa','nāma-rūpa'],
+  sense_bases:['saḷāyatana','six sense bases'],
+  clinging:['upādāna'],
+  energy:['viriya','vīriya'],
+  upekkha:['upekkhā'],
+  kamacchanda:['kāmacchanda','Sensual desire hindrance'],
+  ill_will:['vyāpāda','byāpāda','ව්‍යාපාද','බ්‍යාපාද'],
 };
 export const key=x=>String(x??'').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
 const phrase=x=>key(x).replace(/[-_\p{Pd}\s]+/gu,' ').trim();

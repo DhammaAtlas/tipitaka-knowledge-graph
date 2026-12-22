@@ -114,6 +114,9 @@ class GroundingOracle:
             expected_books = {scope} if scope else self.collections
             check(set(data['texts']) == expected_books, 'Wrong comparison collection set')
             required = set(expect.get('books', []))
+            if expect.get('no_match'):
+                check(data.get('reason')=='no_match' and cited==0 and all(entry['verified_edges']==0 for entry in data['texts'].values()), 'Known concept fabricated an attestation in unobserved collection')
+                check(set(data.get('indexed_collections', [])) == self.collections and data.get('coverage_note'), 'No-match comparison omitted coverage')
             check(required <= expected_books, 'Golden comparison named an unindexed collection')
             for book, entry in data['texts'].items():
                 graph_edges = self.hubs[opts['concept_id']][book]
@@ -176,7 +179,7 @@ def main():
             p.error('--endpoint must be an HTTPS URL without credentials')
     config = ROOT/'evals'/'golden_queries.json'
     cases = load(config)['cases']
-    check(len(cases) == len({c['id'] for c in cases}) == 258, 'Expected exactly 258 uniquely named golden queries')
+    check(len(cases) == len({c['id'] for c in cases}) == 266, 'Expected exactly 266 uniquely named golden queries')
     graph = args.graph.resolve()
     oracle = GroundingOracle(load(graph), bool(args.endpoint))
     argv = ['node', str(ROOT/'mcp'/'eval-client.mjs'), str(config), str(graph)]
