@@ -2,10 +2,13 @@ import {bookOf,isContextual,isSemantic} from './logic.mjs';
 import {canonicalGroups,canonicalId,scopePacks} from './canonical-books.mjs';
 
 const TAU=2*Math.PI,GOLDEN=Math.PI*(3-Math.sqrt(5));
-const HERITAGE_COLORS=['#D4AF37','#5E9C87','#C85A38','#A8B978','#D9A46D','#8B9AA4','#B08056','#C2A1B0','#8AB3AC','#A18FBD','#D3C394','#B96857'];
+const HERITAGE_COLORS=['#E9B75C','#55C6B3','#D87963','#A5C672','#71C5ED','#C8A0DB','#E29B71','#EEA7B6','#80D2CE','#B8A1F1','#E7D395','#E39978'];
 export const DEFAULT_HUB_LABEL_LIMIT=10;
+export const CORE_HUB_ORDER=Object.freeze(['nibbana','tanha','dukkha','citta','panna','sati','sila','metta','kamma','appamada']);
 export const isFlagshipHub=id=>id==='nibbana'||id==='tanha';
-export const GALAXY_CLEARANCE_RADIUS=116;
+const coreRank=id=>CORE_HUB_ORDER.includes(id)?CORE_HUB_ORDER.indexOf(id):999;
+export const GALAXY_CLEARANCE_RADIUS=153;
+export const OVERVIEW_ARCS_PER_BOOK=2;
 // These stars are a renderer-only visual encoding of verified receipt and
 // sutta totals, never navigable records, graph edges or source evidence.
 const cap=(value,min,max)=>Math.min(max,Math.max(min,value));
@@ -15,7 +18,7 @@ export function galaxyDecoration(group,counts,allowed){
  const receipts=rows.reduce((n,c)=>n+numeric(c.receipts),0);
  const suttas=rows.reduce((n,c)=>n+numeric(c.suttas),0);
  const scale=Math.log2(1+receipts+suttas);
- return {receipts,suttas,count:scale?Math.round(cap(30+scale*11,30,165)):0,radius:scale?cap(45+scale*5.8,45,104):0};
+ return {receipts,suttas,count:scale?Math.round(cap(30+scale*11,30,165)):0,radius:scale?cap(70+scale*5.4,70,133):0};
 }
 export function spiralStars(id,decoration,angle=0){
  if(!decoration?.count)return [];
@@ -43,8 +46,8 @@ export function displayedGalaxyLinks(view){
 export function galaxyFrame(count){
  // A book's spiral lies within 1.1 × 105 world units of its center.
  // The minor axis is a lower bound on the distance in the stretched ring.
- const ry=count<2?0:Math.max(210,(GALAXY_CLEARANCE_RADIUS*2+20)/(2*Math.sin(Math.PI/count)));
- return {rx:Math.max(count<2?0:335,ry*1.32),ry};
+ const ry=count<2?0:Math.max(255,(GALAXY_CLEARANCE_RADIUS*2+20)/(2*Math.sin(Math.PI/count)));
+ return {rx:Math.max(count<2?0:335,ry*1.56),ry};
 }
 export function defaultGalaxyLabels(graph){
  const count=canonicalGroups(graph.books).length;
@@ -56,7 +59,7 @@ export function defaultGalaxyLabels(graph){
    for(const pack of packs){books.add(canonicalId(graph.books,pack));degree+=graph.entityAttestations?.get(n.id)?.get(pack)??0;}
    return {id:n.id,all:books.size===count,degree,bookCount:books.size};
  });
- labels.sort((a,b)=>Number(b.bookCount>=2&&isFlagshipHub(b.id))-Number(a.bookCount>=2&&isFlagshipHub(a.id))||Number(b.all)-Number(a.all)||b.degree-a.degree||b.bookCount-a.bookCount||a.id.localeCompare(b.id,'en'));
+ labels.sort((a,b)=>(a.bookCount>=2?coreRank(a.id):999)-(b.bookCount>=2?coreRank(b.id):999)||Number(b.all)-Number(a.all)||b.degree-a.degree||b.bookCount-a.bookCount||a.id.localeCompare(b.id,'en'));
  return new Set(labels.slice(0,rootCount?DEFAULT_HUB_LABEL_LIMIT:0).map(n=>n.id));
 }
 export const showGalaxyNodeLabel=({heading,focused,hovered,ranked,canonical,topic,zoom})=>
@@ -80,9 +83,17 @@ export function galaxyOverview(graph,showContext=false){
  const center=hubs.filter(n=>supports.get(n.id).size>=2).sort((a,b)=>a.id.localeCompare(b.id));
  const point=(x,y,z)=>({x,y,z});
  const body=(n,p,g)=>{nodes.set(n.id,{...n,galaxy:g?.id,galaxyColor:g?.color});positions.set(n.id,p);};
- center.forEach((n,i)=>{
-   const r=16+Math.sqrt(i)*14,j=i*GOLDEN;
-   body(n,point(r*Math.cos(j),r*Math.sin(j),16*Math.sin(j)));
+ const core=center.filter(n=>coreRank(n.id)<999).sort((a,b)=>coreRank(a.id)-coreRank(b.id));
+ const peripheral=center.filter(n=>coreRank(n.id)===999);
+ core.forEach((n,i)=>{
+   const angle=(i-1)*TAU/Math.max(1,core.length-1)-Math.PI/2;
+   const r=i===0?0:145+(i%2)*22;
+   body(n,point(r*Math.cos(angle),r*Math.sin(angle),i===0?28:30*Math.sin(angle)));
+   nodes.get(n.id).galaxyHub=true;
+ });
+ peripheral.forEach((n,i)=>{
+   const r=35+Math.sqrt(i)*23,j=(i+.35)*GOLDEN;
+   body(n,point(r*Math.cos(j),r*Math.sin(j),40*Math.sin(j)*Math.sqrt(r/260)));
    nodes.get(n.id).galaxyHub=true;
  });
  const frame=galaxyFrame(shownGroups.length);
@@ -101,14 +112,18 @@ export function galaxyOverview(graph,showContext=false){
     return supports.get(n.id)?.size===1&&supports.get(n.id).has(g.id);
    }).sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));
    const bands=members.length;
-   const extent=Math.min(105,54+Math.sqrt(bands)*2.2);
+   const extent=Math.min(127,72+Math.sqrt(bands)*2.4);
    members.forEach((n,j)=>{
       const f=(j+.8)/(bands||1), t=GOLDEN*j, r=extent*Math.sqrt(f);
-      const dx=1.1*r*Math.cos(t),dy=.48*r*Math.sin(t);
-      body(n,point(x+dx*Math.cos(a)-dy*Math.sin(a),y+dx*Math.sin(a)+dy*Math.cos(a),z+19*Math.sin(t)*Math.sqrt(f)),g);
+      const singleEntity=shownGroups.length===1&&['Concept','Person'].includes(n.type);
+      const radius=singleEntity?100+Math.sqrt(j+1)*22:r;
+      const dx=1.1*radius*Math.cos(t),dy=(singleEntity?.82:.54)*radius*Math.sin(t);
+      body(n,point(x+dx*Math.cos(a)-dy*Math.sin(a),y+dx*Math.sin(a)+dy*Math.cos(a),z+(singleEntity?36:23)*Math.sin(t)*Math.sqrt(f)),g);
    });
-   const seen=center.filter(n=>supports.get(n.id).has(g.id)).sort((a,b)=>supports.get(b.id).get(g.id)-supports.get(a.id).get(g.id)||a.id.localeCompare(b.id)).slice(0,12);
-   for(const n of seen)filaments.push({id:'attestation:'+g.id+':'+n.id,source_id:n.id,target_id:id,color:g.color,count:supports.get(n.id).get(g.id)});
+   const seen=center.filter(n=>supports.get(n.id).has(g.id)).sort((a,b)=>Number(b.id==='nibbana')-Number(a.id==='nibbana')||supports.get(b.id).get(g.id)-supports.get(a.id).get(g.id)||a.id.localeCompare(b.id)).slice(0,OVERVIEW_ARCS_PER_BOOK);
+   // Only representative concept/book attestation aggregates are drawn in the idle overview.
+   // The actual per-concept receipt count and complete verified graph remain unchanged.
+   for(const [index,n] of seen.entries())filaments.push({id:'attestation:'+g.id+':'+n.id,source_id:n.id,target_id:id,color:index===0?'#DDB75E':g.color,count:supports.get(n.id).get(g.id),arcIndex:index});
  });
  const edges=graph.edges.filter(e=>isSemantic(e,graph)&&nodes.has(e.source_id)&&nodes.has(e.target_id));
  return {...graph,nodes,edges,positions,filaments,decorations,galaxyFrame:frame};

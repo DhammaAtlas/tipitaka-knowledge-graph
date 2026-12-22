@@ -22,7 +22,7 @@ export function EditorialNote({edge,language='sinhala',showOriginal=false}){
   const hasLocal=note.visibleScope||note.visibleConditions.length;
   const originalScope=showOriginal&&language!=='en'?edge?.editorial_scope:note.originalScope;
   const originalConditions=showOriginal&&language!=='en'?(edge?.editorial_conditions??[]):note.originalConditions;
-  const hasOriginal=originalScope||originalConditions.length;
+  const hasOriginal=Boolean(originalScope||originalConditions.length);
   if(!hasLocal&&!hasOriginal)return null;
   return <div className="reader-editorial">
     <strong>{t(language,'editorialNote')}</strong>

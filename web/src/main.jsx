@@ -361,6 +361,7 @@ function App() {
     <div className="language-buttons" role="group" aria-label={l('labels')}>{[['en','EN','languageEnglish'],['sinhala','සිං','languageSinhala'],['pali','පාලි','languagePali']].map(([id,short,name])=><button type="button" key={id} aria-label={l(name)} title={l(name)} aria-pressed={language===id} onClick={()=>chooseLanguage(id)}>{short}</button>)}</div>
     <button ref={filterButton} type="button" className="filter-launch" aria-expanded={filtersOpen} aria-controls="heritage-filter-drawer" disabled={!data} aria-label={l('filterDrawer')+' · '+l('activeFilters',{count:activeFilterCount})} onClick={()=>{if(!filtersOpen)closeInspector(false);toggleFilters(!filtersOpen);}}>{l('filterDrawer')}{activeFilterCount>0&&<span className="filter-badge" aria-hidden="true">{activeFilterCount}</span>}</button>
     <button type="button" ref={menuButton} className="menu-launch" aria-expanded={menuOpen} aria-controls="heritage-menu-drawer" disabled={!data} onClick={()=>toggleMenu(!menuOpen)}>{l('menu')}</button>
+    <div className="header-mcp"><McpDialog language={language}/></div>
     <button className="icon-button inspector-toggle" type="button" ref={inspectorButton} aria-label={l(inspecting?'closeInspector':'openInspector')} aria-expanded={inspecting} aria-controls="graph-inspector" onClick={()=>{toggleFilters(false,false);toggleMenu(false,false);inspecting?closeInspector(false):openInspector(true);}} title={l('inspector')}>☰</button>
    </div>
   </header>
@@ -398,7 +399,7 @@ function App() {
    </aside>
    {!commandOpen&&(loadingParts>0||partError)&&<div className="scene-state glass" role={partError?'alert':'status'} style={{zIndex:4}}>{partError?<><p>{l(partError.mismatch?'dataMismatch':'collectionLoadError')}</p><button type="button" onClick={()=>partError.mismatch?location.reload():(partError.overview?fetchOverview(partError.selection):fetchPart(partError.selection,partError.byCollection))}>{l(partError.mismatch?'reloadData':'retry')}</button></>:l('loadingCollection')}</div>}
    <section className="legend heritage-hud" aria-label={l('worldStats')}>
-     <span>{l('displayedLinks',{count:number(displayed.total)})}</span><span aria-hidden="true">·</span><span>{l('verifiedLinks',{count:number(totalEdges??scoped.edges.length)})}</span>
+     <span>{displayed.filaments?l('summaryArcCount',{count:number(displayed.filaments)}):l('displayedLinks',{count:number(displayed.edges)})}</span>{displayed.filaments>0&&displayed.edges>0&&<><span aria-hidden="true">·</span><span>{l('displayedLinks',{count:number(displayed.edges)})}</span></>}<span aria-hidden="true">·</span><span>{l('verifiedLinks',{count:number(totalEdges??scoped.edges.length)})}</span>
      {visible.renderLimited&&<span className="subtle">{l('renderLimit')}</span>}
    </section>
   </>}

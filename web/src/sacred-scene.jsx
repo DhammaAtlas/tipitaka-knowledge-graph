@@ -6,7 +6,7 @@ import {defaultGalaxyLabels,showGalaxyNodeLabel,spiralStars,isFlagshipHub} from 
 import {layoutLabels} from './label-layout.mjs';
 import './scene-labels.css';
 
-const GOLD='#D4AF37',TEAL='#5E9C87',AMBER='#D9A46D',LAVENDER='#A18FBD',TERRACOTTA='#C85A38';
+const GOLD='#E9C36B',TEAL='#6BC8A9',AMBER='#E4A865',LAVENDER='#A18FBD',TERRACOTTA='#C85A38';
 const causal=new Set(['causes','conditions','leads_to','hinders','defiles']);
 const liberating=new Set(['quells','quelled_by','restrains','counters','releases_from','realizes','transcends']);
 const sufferingTerms=new Set(['dukkha','tanha','jati','jara','marana','samsara','dosa','lobha','moha','kodha','akusala','ignorance','lust','fear','grief','bad_destiny','niraya','avijja','upadana','ill_will','sensual_desire']);
@@ -32,14 +32,15 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
  useEffect(()=>{
   let alive=true,g,observer,timer,frame,fade,settled=false,ticks=0,baseline=0,dirty=true,oldCamera='',last=0;
   let previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
-  const filamentMaterials=[],parts=[],spheres=new Map(),labelEls=new Map(),hubs=hubLabels(data),galaxyLabels=mode==='galaxy'?defaultGalaxyLabels(data):new Set();
+  const filamentMaterials=[],orbitMaterials=[],parts=[],spheres=new Map(),labelEls=new Map(),hubs=hubLabels(data),galaxyLabels=mode==='galaxy'?defaultGalaxyLabels(data):new Set();
+  const compactGalaxyLabels=new Set([...galaxyLabels].slice(0,4));
   const cluster=mode==='full'&&data.collection!=='all'?mainCluster(data):null;
   const mark=()=>{dirty=true;};
   const medium=window.matchMedia('(prefers-reduced-motion: reduce)');
   const updateMotion=()=>{if(g){g.controls().autoRotate=live.current.orbiting&&!medium.matches&&!focusSet.active;g.linkDirectionalParticleWidth(medium.matches?0:1.3);}mark();};
   const fit=(duration=450,all=false)=>{
     if(!g)return;
-    const pad=mode==='galaxy'?Math.round(Math.max(28,Math.min(64,Math.min(width,height)*.075))):Math.round(Math.max(37,Math.min(138,Math.min(width,height)*.15)));
+    const pad=mode==='galaxy'?Math.round(Math.max(12,Math.min(35,Math.min(width,height)*.04))):Math.round(Math.max(37,Math.min(138,Math.min(width,height)*.15)));
     if(mode==='galaxy'){
       // Restore an oblique view of the XY book ring; then fit along the tilted camera direction.
       const target=g.controls().target,dist=Math.max(100,g.camera().position.distanceTo(target));
@@ -47,7 +48,11 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       g.controls().update();g.camera().lookAt(g.controls().target);g.camera().updateMatrixWorld(true);
       host.current.dataset.galaxyTilt='38';
     }
-    g.zoomToFit(during(duration),pad,!all&&cluster?.size?n=>cluster.has(n.id):undefined);
+    if(mode==='galaxy'&&width>=1000&&!live.current.inspecting&&!focusSet.active){
+      g.zoomToFit(0,pad);
+      const target=g.controls().target,offset=g.camera().position.clone().sub(target);
+      if(offset.length()>0){offset.multiplyScalar(.89);g.cameraPosition(target.clone().add(offset),target,during(duration));}
+    }else g.zoomToFit(during(duration),pad,!all&&cluster?.size?n=>cluster.has(n.id):undefined);
     if(all||!baseline){clearTimeout(timer);timer=setTimeout(()=>{if(alive){baseline=g.camera().position.distanceTo(g.controls().target);mark();}},during(duration)+80);}
   };
   api.current={fit,mark,orbit:updateMotion};
@@ -69,14 +74,34 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     const nodeById=new Map(nodes.map(n=>[n.id,n])),linkById=new Map(links.map(e=>[e.id,e]));
     const dimMats=new Map(),brightMats=new Map();
     const geometry=new THREE.SphereGeometry(1,32,32),distantGeometry=new THREE.SphereGeometry(1,14,11);
-    const ringGeometry=new THREE.TorusGeometry(1,.03,12,48);
+    const ringGeometry=new THREE.TorusGeometry(1,.025,12,48);
     const ringMat=new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.78,depthWrite:false});
     const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
     const haloCtx=canvas.getContext('2d');const glow=haloCtx.createRadialGradient(32,32,0,32,32,32);
-    glow.addColorStop(0,'rgba(255,255,255,.7)');glow.addColorStop(.35,'rgba(255,255,255,.35)');glow.addColorStop(1,'rgba(255,255,255,0)');
+    glow.addColorStop(0,'rgba(255,255,255,1)');glow.addColorStop(.12,'rgba(255,255,255,.66)');glow.addColorStop(.38,'rgba(255,255,255,.19)');glow.addColorStop(1,'rgba(255,255,255,0)');
     haloCtx.fillStyle=glow;haloCtx.fillRect(0,0,64,64);
     const haloTexture=new THREE.CanvasTexture(canvas);const haloMat=new THREE.SpriteMaterial({map:haloTexture,color:GOLD,transparent:true,opacity:.56,depthWrite:false,blending:THREE.AdditiveBlending});
     parts.push(geometry,distantGeometry,ringGeometry,ringMat,haloTexture,haloMat);
+    // Decorative, deterministic galaxy light texture. It encodes no additional text,
+    // concept, node or link. Point objects still represent the bounded real catalog.
+    const disk=document.createElement('canvas');disk.width=512;disk.height=512;
+    const dc=disk.getContext('2d');dc.clearRect(0,0,512,512);dc.globalCompositeOperation='lighter';
+    const dust=document.createElement('canvas');dust.width=64;dust.height=64;
+    const dustCtx=dust.getContext('2d'),brush=dustCtx.createRadialGradient(32,32,0,32,32,32);
+    brush.addColorStop(0,'rgba(255,255,255,.7)');brush.addColorStop(.28,'rgba(255,255,255,.26)');brush.addColorStop(1,'rgba(255,255,255,0)');dustCtx.fillStyle=brush;dustCtx.fillRect(0,0,64,64);
+    let spiralSeed=8169;const prng=()=>{spiralSeed=(Math.imul(spiralSeed,1664525)+1013904223)>>>0;return spiralSeed/4294967296;};
+    // Three broad, winding dust arms, plus finer star filaments.
+    for(let arm=0;arm<3;arm++)for(let i=0;i<210;i++){
+      const f=(i+1)/211,r=10+216*f,a=arm*Math.PI*2/3+f*6.7+.40*Math.sin(f*2);
+      const size=45+20*Math.sin(Math.PI*f),x=256+r*Math.cos(a),y=256+r*Math.sin(a);
+      dc.globalAlpha=.068*(1-f*.67);dc.drawImage(dust,x-size/2,y-size/2,size,size);
+      for(let j=0;j<6;j++){const t=a+(prng()-.5)*(.17+.45*f),rr=r+(prng()-.5)*32*(.65+f),px=256+rr*Math.cos(t),py=256+rr*Math.sin(t);
+        const ss=.35+prng()*1.7;dc.globalAlpha=(.25+prng()*.75)*(1-f*.6);dc.fillStyle='#fff';dc.beginPath();dc.arc(px,py,ss,0,Math.PI*2);dc.fill();}
+    }
+    const coreGlow=dc.createRadialGradient(256,256,0,256,256,105);
+    coreGlow.addColorStop(0,'rgba(255,255,255,1)');coreGlow.addColorStop(.055,'rgba(255,255,255,.92)');coreGlow.addColorStop(.18,'rgba(255,255,255,.35)');coreGlow.addColorStop(.50,'rgba(255,255,255,.08)');coreGlow.addColorStop(1,'rgba(255,255,255,0)');dc.globalAlpha=1;dc.fillStyle=coreGlow;dc.fillRect(151,151,210,210);
+    const diskTexture=new THREE.CanvasTexture(disk);diskTexture.colorSpace=THREE.SRGBColorSpace;
+    const planeGeometry=new THREE.PlaneGeometry(1,1);parts.push(diskTexture,planeGeometry);
     const material=(color,dim)=>{
       const palette=dim?dimMats:brightMats;
       if(!palette.has(color)){
@@ -87,29 +112,50 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     };
     const ambient=new THREE.HemisphereLight('#f0e7d8','#251b12',1.1),keyLight=new THREE.DirectionalLight('#fff3cf',1.65),fill=new THREE.DirectionalLight('#c4a676',.62);
     keyLight.position.set(-14,20,26);fill.position.set(12,-9,-16);g.scene().add(ambient,keyLight,fill);
-    const stars=new Float32Array(1050),starColors=new Float32Array(stars.length);
+    const stars=new Float32Array(2250),starColors=new Float32Array(stars.length);
     let seed=7303;const next=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
     for(let i=0;i<stars.length;i+=3){const z=next()*2-1,p=next()*Math.PI*2,r=1500+next()*1200;stars[i]=r*Math.sqrt(1-z*z)*Math.cos(p);stars[i+1]=r*Math.sqrt(1-z*z)*Math.sin(p);stars[i+2]=r*z;const b=.25+next()*.42;starColors[i]=b;starColors[i+1]=b*.89;starColors[i+2]=b*.70;}
     const sky=new THREE.BufferGeometry();sky.setAttribute('position',new THREE.BufferAttribute(stars,3));sky.setAttribute('color',new THREE.BufferAttribute(starColors,3));
-    const starlight=new THREE.PointsMaterial({size:1.2,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.6,depthWrite:false});
+    const starlight=new THREE.PointsMaterial({size:1.2,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.56,depthWrite:false});
     parts.push(sky,starlight);g.scene().add(new THREE.Points(sky,starlight));
     if(mode==='galaxy'){
+      const {rx=0,ry=0}=data.galaxyFrame??{};
+      if(rx>0&&ry>0){
+        // Guide orbits are decorative geometry, not graph nodes or claims.
+        for(const [fraction,opacity] of [[.43,.12],[.72,.16],[1,.25]]){
+          const points=Array.from({length:180},(_,i)=>{const a=i/180*Math.PI*2;return new THREE.Vector3(rx*fraction*Math.cos(a),ry*fraction*Math.sin(a),-25);});
+          const geo=new THREE.BufferGeometry().setFromPoints(points),mat=new THREE.LineBasicMaterial({color:'#D7B16A',transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending});
+          parts.push(geo,mat);orbitMaterials.push({mat,opacity});const line=new THREE.LineLoop(geo,mat);line.raycast=()=>{};g.scene().add(line);
+        }
+        const centerMat=haloMat.clone();centerMat.color.set('#DFAB42');centerMat.opacity=.48;parts.push(centerMat);const centralGlow=new THREE.Sprite(centerMat);centralGlow.scale.set(470,360,1);centralGlow.position.set(0,0,-35);centralGlow.raycast=()=>{};g.scene().add(centralGlow);
+        orbitMaterials.push({mat:centerMat,opacity:.48});
+        const nucleusMat=haloMat.clone();nucleusMat.color.set('#F0BD58');nucleusMat.opacity=.36;parts.push(nucleusMat);const nucleus=new THREE.Sprite(nucleusMat);nucleus.scale.setScalar(178);nucleus.position.set(0,0,-19);nucleus.raycast=()=>{};g.scene().add(nucleus);orbitMaterials.push({mat:nucleusMat,opacity:.36});
+      }
       for(const e of data.filaments??[]){
         const a=data.positions.get(e.source_id),b=data.positions.get(e.target_id);
         if(!a||!b)continue;
-        const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(a.x,a.y,a.z),new THREE.Vector3((a.x+b.x)*.44,(a.y+b.y)*.58,26+(a.z+b.z)*.5),new THREE.Vector3(b.x,b.y,b.z));
-        const geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(18));
-        const mat=new THREE.LineBasicMaterial({color:e.color??GOLD,transparent:true,opacity:.52,depthWrite:false,blending:THREE.AdditiveBlending});
-        parts.push(geo,mat);filamentMaterials.push(mat);g.scene().add(new THREE.Line(geo,mat));
+        const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,side=e.arcIndex===0?1:-.75;
+        const offset=Math.min(230,d*.33)*side;
+        const curve=new THREE.CubicBezierCurve3(new THREE.Vector3(a.x,a.y,a.z),
+          new THREE.Vector3(a.x+dx*.22-dy/d*offset,a.y+dy*.22+dx/d*offset,a.z+80),
+          new THREE.Vector3(a.x+dx*.76-dy/d*offset*.62,a.y+dy*.76+dx/d*offset*.62,b.z+45),
+          new THREE.Vector3(b.x,b.y,b.z));
+        // One narrow light filament and one broad, dimmer glow around the exact same
+        // evidence summary. The halo is visual decoration, not a duplicate edge.
+        const color=e.color??GOLD,geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(40));
+        const mat=new THREE.LineBasicMaterial({color,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending});
+        const line=new THREE.Line(geo,mat);line.raycast=()=>{};parts.push(geo,mat);filamentMaterials.push({mat,opacity:.85});g.scene().add(line);
+        const tubeGeo=new THREE.TubeGeometry(curve,40,e.arcIndex===0?2.5:1.7,5,false),tubeMat=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending});
+        const tube=new THREE.Mesh(tubeGeo,tubeMat);tube.raycast=()=>{};parts.push(tubeGeo,tubeMat);filamentMaterials.push({mat:tubeMat,opacity:.12});g.scene().add(tube);
       }
     }
-    const spiralMaterials=new Map();
+    const spiralMaterials=new Map(),diskMaterials=new Map();
     const glowColors=new Map();
     const glowMaterial=color=>{
       if(!glowColors.has(color)){const m=haloMat.clone();m.color.set(color);m.opacity=.49;glowColors.set(color,m);parts.push(m);}
       return glowColors.get(color);
     };
-    const radius=n=>mode==='galaxy'&&n.type==='Collection'?9:mode==='galaxy'&&n.type==='Sutta'?2.35:mode==='galaxy'&&n.type==='Vagga'?3.6:isContextual(n)?3.15:bridge(n,data)?6.4:n.type==='Vagga'?5.2:['Verse','Segment'].includes(n.type)?2.25:4.2;
+    const radius=n=>mode==='galaxy'&&n.type==='Collection'?10:mode==='galaxy'&&n.galaxyHub?(n.id==='nibbana'?11:galaxyLabels.has(n.id)?7.5:3.15):mode==='galaxy'&&entity(n)?4.2:mode==='galaxy'&&n.type==='Sutta'?2.35:mode==='galaxy'&&n.type==='Vagga'?3.6:isContextual(n)?3.15:bridge(n,data)?6.4:n.type==='Vagga'?5.2:['Verse','Segment'].includes(n.type)?2.25:4.2;
     const updateProjection=()=>{
       const camera=g.camera(),view=camera.view;
       if(!live.current.inspecting){if(view?.enabled)camera.clearViewOffset();return;}
@@ -134,7 +180,14 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         ids=[...ids,...focusSet.neighbors];
       const group=ids.map(id=>nodeById.get(id)).filter(finite);
       if(!group.length){if(force)fit();return;}
-      if(group.length>1){const subset=new Set(group.map(n=>n.id));g.zoomToFit(during(flying?1120:520),Math.max(48,Math.min(118,width*.19)),n=>subset.has(n.id));return;}
+      if(group.length>1){
+        if(mode==='galaxy'&&!flying&&!path&&selected?.kind==='node'){
+          const target=group.reduce((v,n)=>v.add(new THREE.Vector3(n.x,n.y,n.z)),new THREE.Vector3()).multiplyScalar(1/group.length);
+          const extent=Math.max(...group.map(n=>target.distanceTo(new THREE.Vector3(n.x,n.y,n.z))));
+          const offset=g.camera().position.clone().sub(controls.target).normalize();
+          const distance=Math.max(130,extent*3.2+60);g.cameraPosition(target.clone().add(offset.multiplyScalar(distance)),target,during(520));return;
+        }
+        const subset=new Set(group.map(n=>n.id));g.zoomToFit(during(flying?1120:520),Math.max(48,Math.min(118,width*.19)),n=>subset.has(n.id));return;}
       const [target]=group,delta=g.camera().position.clone().sub(target),scale=delta.length()||1;
       const distance=Math.max(90,Math.min(212,width*.30));
       g.cameraPosition({x:target.x+delta.x/scale*distance,y:target.y+delta.y/scale*distance,z:target.z+(delta.z||1)/scale*distance},target,during(490));
@@ -152,14 +205,16 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         const dec=data.decorations?.get(n.id);
         const known=[...data.entityAttestations?.get(n.id)?.values()??[]].reduce((sum,value)=>sum+value,0);
         count.textContent=dec?t(lang,'bookReceiptSummary',{receipts:dec.receipts,suttas:dec.suttas}):known?t(lang,'indexedAttestations',{count:known}):t(lang,'verifiedLinks',{count:data.links.get(n.id)?.length??0});
-        card.append(count);return card;
+        card.append(count);
+        if(dec){const arcs=(data.filaments??[]).filter(f=>f.target_id===n.id);if(arcs.length){const arcCount=document.createElement('footer');arcCount.textContent=t(lang,'arcAttestations',{count:arcs.reduce((sum,f)=>sum+f.count,0)});card.append(arcCount);}}
+        return card;
       })
       .linkLabel(e=>safe(relationLabel(e.relation_type,live.current.language)+' · '+e.sutta_ref))
       .nodeThreeObject(n=>{
         const group=new THREE.Group(),r=radius(n),focused=focusSet.nodeIds.has(n.id),dim=focusSet.active&&!focused;
         const ball=new THREE.Mesh((mode==='full'||mode==='galaxy'&&n.type==='Sutta')&&!focused&&!bridge(n,data)?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
         ball.scale.setScalar(r);group.add(ball);let ring,halo;
-        if(bridge(n,data)){halo=new THREE.Sprite(haloMat);halo.scale.setScalar(r*4.3);group.add(halo);ring=new THREE.Mesh(ringGeometry,ringMat);ring.scale.setScalar(r*1.21);ring.rotation.set(.38,.45,.18);group.add(ring);ring.visible=halo.visible=!dim;}
+        if(bridge(n,data)){halo=new THREE.Sprite(haloMat);halo.scale.setScalar(r*4.3);group.add(halo);ring=new THREE.Mesh(ringGeometry,ringMat);ring.scale.setScalar(r*1.21);ring.rotation.set(.38,.45,.18);group.add(ring);ring.visible=halo.visible=!dim&&(mode!=='galaxy'||galaxyLabels.has(n.id)||focused);}
         if(!halo&&mode==='galaxy'&&(n.galaxyColor||n.galaxyHub)){halo=new THREE.Sprite(glowMaterial(sacredColor(n,data)));halo.scale.setScalar(r*(n.type==='Collection'?7:4.5));group.add(halo);halo.visible=!dim;}
         if(mode==='galaxy'&&n.type==='Collection'){
           const decor=data.decorations?.get(n.id),stars=spiralStars(n.id,decor,decor?.angle);
@@ -170,10 +225,12 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
             const starGeometry=new THREE.BufferGeometry();
             starGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
             starGeometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
-            const starMaterial=new THREE.PointsMaterial({map:haloTexture,size:4.7,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:dim?.16:.94,depthWrite:false,blending:THREE.AdditiveBlending});
+            const starMaterial=new THREE.PointsMaterial({map:haloTexture,size:5.2,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:dim?.16:.94,depthWrite:false,blending:THREE.AdditiveBlending});
             parts.push(starGeometry,starMaterial);group.add(new THREE.Points(starGeometry,starMaterial));spiralMaterials.set(n.id,starMaterial);
-            const dust=new THREE.Sprite(glowMaterial(sacredColor(n,data)));dust.scale.set(decor.radius*1.9,decor.radius*1.1,1);dust.visible=!dim;group.add(dust);
-            if(halo)group.remove(halo);halo=dust;
+            const diskMat=new THREE.MeshBasicMaterial({map:diskTexture,color:sacredColor(n,data),transparent:true,opacity:dim?.22:1,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+            const diskMesh=new THREE.Mesh(planeGeometry,diskMat);diskMesh.scale.set(decor.radius*2.7,decor.radius*2.1,1);diskMesh.rotation.z=decor.angle;diskMesh.position.z=-4;diskMesh.raycast=()=>{};group.add(diskMesh);parts.push(diskMat);diskMaterials.set(n.id,diskMat);host.current.dataset.luminousGalaxies=String(diskMaterials.size);
+            const nucleus=new THREE.Sprite(glowMaterial('#fff3d2'));nucleus.scale.setScalar(decor.radius*.72);nucleus.visible=!dim;nucleus.raycast=()=>{};group.add(nucleus);
+            if(halo)group.remove(halo);halo=nucleus;
           }
         }
         spheres.set(n.id,{ball,ring,halo,node:n});return group;
@@ -204,10 +261,14 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         const focused=focusSet.nodeIds.has(id),dim=focusSet.active&&!focused;
         ball.geometry=(mode==='full'||mode==='galaxy'&&node.type==='Sutta')&&!focused&&!bridge(node,data)?distantGeometry:geometry;
         ball.material=material((focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim);
-        if(ring)ring.visible=!dim;if(halo)halo.visible=!dim;
-        if(spiralMaterials.has(id))spiralMaterials.get(id).opacity=dim?.16:.94;
+        ball.scale.setScalar(radius(node)*(mode==='galaxy'&&focused&&!node.galaxyHub&&entity(node)?1.35:1));
+        const lit=!dim&&(mode!=='galaxy'||!node.galaxyHub||galaxyLabels.has(id)||focused);
+        if(ring)ring.visible=lit;if(halo)halo.visible=lit;
+        if(spiralMaterials.has(id))spiralMaterials.get(id).opacity=dim?.28:.94;
+        if(diskMaterials.has(id))diskMaterials.get(id).opacity=dim?.26:1;
       }
-      for(const mat of filamentMaterials)mat.opacity=focusSet.flight?.025:.52;
+      for(const {mat,opacity} of filamentMaterials)mat.opacity=focusSet.active?opacity*.21:opacity;
+      for(const {mat,opacity} of orbitMaterials)mat.opacity=focusSet.active?opacity*.65:opacity;
       g.linkColor(e=>focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(94,156,135,0.14)':e.relation_type==='part_of'?AMBER:relationColor(e))
        .linkCurvature(e=>isSemantic(e,data)?(e.relation_type==='contrasts_with'?-.14:.18):0)
        .linkWidth(e=>focusSet.flight&&e.id===live.current.flyEdgeId?2.25:focusSet.focusEdges.has(e.id)?1.45:focusSet.active?.07:mode==='galaxy'?.45:.17)
@@ -262,7 +323,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         const hovered=hoveredId===id;
         if(focusSet.active&&!focused&&!hovered)continue;
         const canonical=entity(node)&&!isContextual(node),contextual=isContextual(node),vagga=node.type==='Vagga',galaxyTitle=mode==='galaxy'&&node.type==='Collection';
-        if(mode==='galaxy'&&!showGalaxyNodeLabel({heading:galaxyTitle,focused,hovered,ranked:galaxyLabels.has(id),canonical,topic,zoom}))continue;
+        if(mode==='galaxy'&&!showGalaxyNodeLabel({heading:galaxyTitle,focused,hovered,ranked:(width<640?compactGalaxyLabels:galaxyLabels).has(id),canonical,topic,zoom}))continue;
         if(mode!=='galaxy'&&!focused&&!hovered&&!isBridge){
           if(mode==='full'&&zoom<1.2)continue;
           if(mode==='canonical'&&!(showAllLabels&&canonical)&&!hubs.has(id))continue;
@@ -271,7 +332,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         const screen=projection(node.x,node.y,node.z);if(!screen){if(focused)offscreenFocused++;continue;}
         const isLocal=Math.hypot(screen.x-x0,screen.y-y0)<Math.min(width,height)*.32;
         if(!focused&&mode==='full'&&!isBridge&&!isLocal&&zoom<1.65)continue;
-        const font=selected||galaxyTitle?15:focused||isBridge?12:11;
+        const font=selected||galaxyTitle?16:focused||isBridge?13:11;
         candidates.push({id:'node:'+id,nodeId:id,lang,font,...screen,...measure(label(node,language),font),selected,endpoint,neighbor,path,hovered,bridge:isBridge||galaxyTitle,galaxyTitle,flagship:mode==='galaxy'&&galaxyLabels.has(id)&&isFlagshipHub(id),canonical,contextual,vagga,local:isLocal,radius:Math.min(20,radius(node)*Math.max(1.25,zoom)),degree:data.links.get(id)?.length??0,kind:'node',emphasis:selected||endpoint||path?'focus':galaxyTitle?'book':isBridge?'bridge':'plain'});
       }
       for(const id of focusSet.pillEdges){

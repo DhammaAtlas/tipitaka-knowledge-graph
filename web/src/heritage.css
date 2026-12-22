@@ -96,3 +96,48 @@ a{color:#a6ccbb}a:hover{color:#d1f2e2}
 .sacred[data-label-language=en] :is(.scene-label,.sacred-tooltip):not([lang=en]),
 .sacred[data-label-language=sinhala] :is(.scene-label,.sacred-tooltip):not([lang=si]),
 .sacred[data-label-language=pali] :is(.scene-label,.sacred-tooltip):not([lang="pi-Sinh"]){visibility:hidden}
+
+/* Warm manuscript reading mode: the entire inspector becomes a cohesive ivory
+   leaf, not just quotations. Source text remains byte-for-byte unchanged. */
+.sacred .inspector.inspector-panel[data-reading-theme=parchment]{
+ --parchment:#36291D;--quiet:#705841;--border:#C3A36F;--gold:#875D26;--teal:#306654;
+ background:linear-gradient(155deg,#FBF4E5,#F2E5CA 78%);border:1px solid #CBA467;color:#35291D;
+ box-shadow:0 10px 38px #05040388,inset 0 0 3rem #C5934010;scrollbar-color:#B18D54 #EFE0C2
+}
+.sacred .inspector[data-reading-theme=parchment] .inspector-head{background:#F0E2C7;border-color:#BE9B66;color:#563A21}
+.sacred .inspector[data-reading-theme=parchment] .inspector-head h2{font-size:1.17rem;font-weight:700;letter-spacing:.015em}
+.sacred .inspector[data-reading-theme=parchment] .inspector-identity{background:linear-gradient(120deg,#EBD8B475,#FBF3E300);border-color:#C8A879}
+.sacred .inspector[data-reading-theme=parchment] :is(.inspector-identity h3,h3,h4,.concept-explorer h3,.concept-explorer h4,.fly-path h4){color:#603D1F}
+.sacred .inspector[data-reading-theme=parchment] :is(.concept-kicker,.cross-text-kicker,.connected-group h4>span:first-child){color:#245D4C}
+.sacred .inspector[data-reading-theme=parchment] :is(.subtle,.concept-claim-meta,.cross-text-meta small,.cross-text-count,.cross-text-editorial,.cross-text-note,.fly-original,.reading-timeline>header p,.reading-step-meta,.reader-source-state,.reader-reverse,.inspector-receipt-page,.inspector-secondary-names,.inspector-names-details summary){color:#684E37}
+.sacred .inspector[data-reading-theme=parchment] :is(button,select,input,.connected-item,.connected-ref,.inspector-reference-chip){
+ background:#F9F0DB;color:#4B3320;border-color:#C5A578;box-shadow:none
+}
+.sacred .inspector[data-reading-theme=parchment] :is(button,select,summary,a):focus-visible{outline:2px solid #38654B;outline-offset:2px}
+.sacred .inspector[data-reading-theme=parchment] button:hover:not(:disabled){background:#EAD6AE;color:#3F2A17}
+.sacred .inspector[data-reading-theme=parchment] :is(button[aria-pressed=true],.inspector-reference-chip[aria-current=true]){background:#D9B777;color:#352414;border-color:#AD8544}
+.sacred .inspector[data-reading-theme=parchment] :is(.tag,.inspector-bridge,.cross-text-badge,.reading-relation){background:#EBDAB7;color:#69461F;border:1px solid #C4A06C}
+.sacred .inspector[data-reading-theme=parchment] :is(.concept-explorer,.concept-group,.fly-evidence,.inspector-path,.inspector-reading-tools){border-color:#CFB58C}
+.sacred .inspector[data-reading-theme=parchment] :is(.concept-claim,.cross-text-card,.cross-text,.fly-path,.receipt-drawer,.inspector-verse-lens){
+ background:#FCF5E6;color:#34271A;border-color:#CDB28A;box-shadow:0 1px 3px #9B753117
+}
+.sacred .inspector[data-reading-theme=parchment] .concept-claim{padding:.78rem .82rem;border-radius:8px}
+.sacred .inspector[data-reading-theme=parchment] :is(.concept-number,.reading-step-number){background:#C6A05E;color:#382414;border-color:#AB8448}
+.sacred .inspector[data-reading-theme=parchment] :is(.concept-predicate span,.fly-predicate,.fly-progress,.cross-text-predicate span){color:#7C5124}
+.sacred .inspector[data-reading-theme=parchment] :is(.fly-predicate strong,.reading-step button,.cross-text-meta span,.cross-text-concept){color:#36291D}
+.sacred .inspector[data-reading-theme=parchment] :is(.connected-item small,.connected-ref,.cross-text-meta span){color:#315B45}
+.sacred .inspector[data-reading-theme=parchment] a{color:#225D4A;text-decoration-color:#538271;text-underline-offset:.16em}
+.sacred .inspector[data-reading-theme=parchment] a:hover{color:#123E31}
+.sacred .inspector[data-reading-theme=parchment] .cross-text-tabs{background:#E9D8B6}
+.sacred .inspector[data-reading-theme=parchment] .cross-text-tabs button[aria-selected=true]{background:#D4B57B;border-color:#A77D3C;color:#352414}
+.sacred .inspector[data-reading-theme=parchment] :is(.fly-path>button,.inspector-path-actions .primary){background:linear-gradient(110deg,#D4AE62,#E5C688);border:1px solid #9F793A;color:#342211;font-weight:700}
+.sacred .inspector[data-reading-theme=parchment] .reading-receipt,.sacred .inspector[data-reading-theme=parchment] .reader-editorial{background:#F7ECD4;color:#2E241C}
+.sacred .inspector[data-reading-theme=parchment] .reader-originals a,.sacred .inspector[data-reading-theme=parchment] .reader-editorial summary{color:#543728}
+.sacred .inspector[data-reading-theme=parchment] .reading-step button[aria-current=step]{background:#EBDAB7;color:#593918}
+.sacred .inspector[data-reading-theme=parchment] .reading-step button:disabled{color:#826F59}
+.sacred .inspector[data-reading-theme=parchment] .reader-editorial{border-inline-start:3px solid #AC8244}
+.sacred .cosmos-floor{background-color:#080706;background-image:radial-gradient(ellipse at 49% 50%,#5038203D,transparent 68%),radial-gradient(circle at 84% 22%,#2F3D3542,transparent 42%),radial-gradient(circle at 12% 74%,#4A231C24,transparent 45%);background-size:100% 100%,100% 100%,100% 100%;background-repeat:no-repeat}
+.sacred[data-view-mode=galaxy] .scene-label[data-emphasis=book]{font-family:"Cormorant Garamond","Noto Sans Sinhala",serif;font-weight:700;font-size:16px;color:#FFF2D4;text-shadow:0 1px 3px #030201,0 2px 8px #000}
+.sacred[data-view-mode=galaxy] .scene-label[data-emphasis=bridge]{color:#FFF3CD}
+.sacred[data-view-mode=galaxy] .scene-label[lang=si],.sacred[data-view-mode=galaxy] .scene-label[lang="pi-Sinh"]{font-family:"Noto Sans Sinhala",system-ui,sans-serif}
+@media(max-width:640px){.masthead .header-mcp{display:none}}
