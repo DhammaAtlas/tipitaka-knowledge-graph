@@ -310,6 +310,9 @@
     {"id":"ontology-path-clinging-becoming","tool":"find_sutta_path","args":{"from_concept":"clinging","to_concept":"becoming","directed":true,"collection":"snp-3"},"expect":{"kind":"path","first":["clinging","conditions","becoming","snp3.12#s31"],"direction":"forward"}},
     {"id":"ontology-path-metta-ill-will","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"ill_will","directed":true,"collection":"ud"},"expect":{"kind":"path","first":["metta","quells","ill_will","ud4.1#s16"],"direction":"forward"}},
     {"id":"ontology-sense-bases-ud-only","tool":"compare_concept_across_texts","args":{"concept_id":"sense_bases","collection":"ud","limit":50},"expect":{"kind":"compare","books":["ud"],"examples":{"ud":["ud1.1#s02"]}}},
-    {"id":"ontology-sense-bases-jat-empty-scope","tool":"compare_concept_across_texts","args":{"concept_id":"sense_bases","collection":"jat-17"},"expect":{"kind":"compare","books":[],"no_match":true}}
+    {"id":"ontology-sense-bases-jat-empty-scope","tool":"compare_concept_across_texts","args":{"concept_id":"sense_bases","collection":"jat-17"},"expect":{"kind":"compare","books":[],"no_match":true}},
+    {"id":"receipt-jat-pannasa-first","tool":"get_verse_receipt","args":{"ref":"jat18.1#s3326","collection":"jat-18"},"expect":{"kind":"receipt","ref":"jat18.1#s3326","anchor":"kn-jat-18/0-2"}},
+    {"id":"receipt-jat-pannasa-last","tool":"get_verse_receipt","args":{"ref":"jat18.3#s3507","collection":"jat-18"},"expect":{"kind":"receipt","ref":"jat18.3#s3507","anchor":"kn-jat-18/20-5"}},
+    {"id":"path-jat-pannasa-wisdom-welfare","tool":"find_sutta_path","args":{"from_concept":"panna","to_concept":"welfare","directed":true,"collection":"jat-18"},"expect":{"kind":"path","first":["panna","leads_to","welfare","jat18.2#s3437"],"direction":"forward"}}
   ]
 }

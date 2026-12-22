@@ -386,4 +386,41 @@ class JatakaTest(unittest.TestCase):
         self.assertEqual(bucket['semantic']['distinct_supporting_verses'],15)
         self.assertEqual(bucket['verified_edges'],385)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],12084)
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],12266)
+
+    def test_pannasa_exact_three_story_native_stanzas(self):
+        from ingest_jataka import build_jataka_pannasa
+        raw=read_raw('kn-jat-18.json');b=json.loads(raw);x=build_jataka_pannasa(raw)
+        self.assertEqual((len(x['chapters']),len(x['suttas']),len(x['segments'])),(1,3,182))
+        self.assertEqual([s['segment_count'] for s in x['suttas']],[56,67,59])
+        self.assertEqual((x['segments'][0]['id'],x['segments'][0]['bjt_anchor']),('jat18.1#s3326','kn-jat-18/0-2'))
+        self.assertEqual((x['segments'][-1]['id'],x['segments'][-1]['bjt_anchor']),('jat18.3#s3507','kn-jat-18/20-5'))
+        self.assertEqual(x['range_receipts'],0)
+        self.assertEqual([r['native_verse_number'] for r in x['segments']],list(range(3326,3508)))
+        for r in x['segments']:
+            p,i=r['source_page'],r['source_entry']
+            self.assertEqual(r['pali'],b['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(r['sinhala'],b['pages'][p]['sinh']['entries'][i]['text'])
+            self.assertNotIn('source_entries',r)
+
+    def test_pannasa_rejects_heading_mismatch_or_adjacent_chapter(self):
+        from ingest_jataka import build_jataka_pannasa
+        for lang,p,i in [('sinh',0,2),('pali',0,0),('sinh',6,6),('pali',20,7),('pali',14,3),('sinh',21,0)]:
+            b=json.loads(read_raw('kn-jat-18.json'));b['pages'][p][lang]['entries'][i]['text']='9999. wrong'
+            with self.assertRaises(ValueError):build_jataka_pannasa(json.dumps(b,ensure_ascii=False).encode())
+
+    def test_pannasa_verified_scope_and_full_74_target_scan(self):
+        root=Path(__file__).resolve().parents[1]
+        report=json.loads((root/'graph/verification_report.json').read_text(encoding='utf-8'))
+        bucket=report['collections']['jat-18']
+        self.assertEqual(bucket['receipt_count'],182)
+        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],74)
+        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],74*182)
+        self.assertEqual(bucket['lexical_mentions'],116)
+        self.assertEqual(bucket['semantic']['edges_with_receipts'],16)
+        self.assertEqual(bucket['semantic']['distinct_directed_triples'],9)
+        self.assertEqual(bucket['semantic']['distinct_supporting_verses'],16)
+        self.assertEqual(bucket['verified_edges'],317)
+        self.assertEqual(bucket['needs_review_edges'],197)
+        self.assertEqual(report['integrity_audit']['status'],'passed')
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],12266)
