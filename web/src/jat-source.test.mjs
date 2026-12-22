@@ -88,3 +88,21 @@ test('Tikanipāta inline receipt respects scoped native locator',async()=>{
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,bjt_anchor:'kn-jat/61-3'}),/does not match/);
 });
+
+import {buildJatakaCatukkaMap} from './jat-source.mjs';
+test('Catukkanipāta validates 200 numbered pairs, trailing heading, and excludes all recitations',()=>{
+ const map=buildJatakaCatukkaMap(JSON.parse(raw)),book=JSON.parse(raw);
+ assert.equal(map.size,200);assert.equal(map.get('jat4.1#s508').bjt_anchor,'kn-jat/80-2');assert.equal(map.get('jat4.50#s707').bjt_anchor,'kn-jat/101-5');
+ for(const pair of map.values()){const [p,i]=pair.bjt_anchor.split('/')[1].split('-').map(Number);assert.equal(pair.pali,book.pages[p].pali.entries[i].text);assert.equal(pair.sinhala,book.pages[p].sinh.entries[i].text);assert(!pair.source_entries);}
+ for(const i of [2,6]){const bad=JSON.parse(raw);bad.pages[80].sinh.entries[i].text='9. wrong';assert.throws(()=>buildJatakaCatukkaMap(bad),/alignment/);}
+});
+test('Catukkanipāta inline receipt respects scoped native locator',async()=>{
+ const tika=JSON.parse(readFileSync(new URL('../../packs/jat-4.json',import.meta.url)));
+ const source={...tika.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat.json',reader:'jat-4',page_count:102};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-tika-test',manifest:{collections:{jat:{...pack,source:{...source,reader:'jat'}},'jat-4':{...tika,source}}}});
+ const row=buildJatakaCatukkaMap(JSON.parse(raw)).get('jat4.1#s508');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(raw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-4'}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,bjt_anchor:'kn-jat/80-3'}),/does not match/);
+});

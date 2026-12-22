@@ -409,6 +409,17 @@ export const backfillConditionsSi=Object.freeze({
   "Nandaka urges the king to take refuge; the BJT Sinhala explicitly glosses the Deathless as Nibbāna.": "නන්දක රජුට සරණ යෑමට කියයි. අමෘතපදය නිවන ලෙස බුද්ධ ජයන්ති සිංහලය පැහැදිලි කරයි.",
   "The group meant here is specifically the four practising for the paths and the four established in the fruits.": "මෙහි අදහස් වන්නේ මාර්ගයන්ට පිළිපන් සිවුදෙනා සහ ඵලයන්හි පිහිටි සිවුදෙනා ය.",
   "The Sinhala version explicitly says that the fruit is not the identical object given; this is the narrative’s exhortation to give, not a material promise.": "දුන් දෙයම විපාකය ලෙස නොලැබෙන බව සිංහල පරිවර්තනය පැහැදිලි කරයි. මෙය දානයට කරන කතාවේ උනන්දු කිරීමකි; භෞතික ප්‍රතිලාභයක පොරොන්දුවක් නොවේ.",
+  "The speaker contrasts the gods’ praise of truth with the false statement he attributes to Sakka; it is a narrative exchange.": "දෙවියන් සත්‍යය උතුම් කොට සලකන බවත් ශක්‍රයා පැවසූ බව කියන බොරුවත් කථිකයා සසඳයි. මෙය ජාතක කථාවේ සංවාදයකි.",
+  "The wise person bears the youthful child’s insults or blows patiently in the parental advice of this stanza.": "මෙම උපදේශයේ නුවණැත්තා දරුවාගේ බැණීම හෝ පහර දීම ඉවසා සිටින බව දැක්වේ.",
+  "The speakers attribute their prolonged distress to the evil actions they previously committed; the relation concerns their narrated predicament.": "කථිකයෝ කලින් කළ පාපකර්ම තම දිගු දුකට හේතුව ලෙස දක්වති. මෙය කතාවේ ඔවුන්ගේ තත්ත්වයට අදාළය.",
+  "Only a mind not inclining to evil action, with conduct not engaged in it, is described as avoiding fault in this verse.": "පාප ක්‍රියාවට නොනැමෙන සිතක් සහ එහි නොයෙදෙන පැවැත්මක් ඇති අය පාපයෙන් වැළකෙන බව මෙහි දැක්වේ.",
+  "The fools described here make heedlessness paramount and depend on others’ reports without understanding for themselves.": "මෙහි බාලයෝ ප්‍රමාදය පරම කොට තමන් නොදැන අනුන්ගේ බස් හදහති.",
+  "The wise described in this verse are endowed with virtue and delight in pacification through wisdom; the characterization is scoped to these practitioners.": "මෙහි දැක්වෙන පණ්ඩිතයෝ සීලයෙන් යුක්තව ප්‍රඥාවෙන් කෙලෙස් සන්සිඳවීමෙහි ඇලෙති. මෙය එම පිළිපදින පිරිසට අදාළය.",
+  "Pleasure is explicitly included among the impermanent eight worldly conditions; not a claim about Nibbāna.": "සැපය අනිත්‍ය අටලෝ දහම් අතර පැහැදිලිව දක්වයි. මෙය නිවන ගැන ප්‍රකාශයක් නොවේ.",
+  "Pain is explicitly included among the impermanent eight worldly conditions; the passage counsels against grieving.": "දුක අනිත්‍ය අටලෝ දහම් අතර පැහැදිලිව දක්වන අතර ශෝක නොකරන ලෙස උපදෙස් දෙයි.",
+  "The royal-advice stanza makes a ruler’s righteous conduct the condition for the people’s well-being; not a guarantee of personal pleasure in every circumstance.": "රජුගේ දැහැමි හැසිරීම රටවැසියන්ගේ සැපයට ප්‍රත්‍යය ලෙස මෙම රාජෝවාද ගාථාව දක්වයි. සැම අවස්ථාවකම පෞද්ගලික සැප සහතික කිරීමක් නොවේ.",
+  "The speaker resolves not to be heedless in giving even after becoming impoverished, giving what is available.": "දිළිඳු වූ පසුවද ඇති පමණින් දන් දෙමින් දානයෙහි නොපමා වීමට කථිකයා අදිටන් කරයි.",
+  "In the king’s speech, the friendship of the wise is restored but the friendship of fools is not; a scoped contrast within the bird story.": "රජුගේ කථනයෙහි ප්‍රාඥයන්ගේ මිත්‍රත්වය නැවත ඇති වන නමුත් බාලයන්ගේ මිත්‍රත්වය එසේ නොවන බව දැක්වේ. මෙය පක්ෂි කථාවට අදාළය.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

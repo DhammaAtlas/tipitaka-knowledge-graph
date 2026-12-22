@@ -88,3 +88,29 @@ export function buildJatakaTikaMap(book){
  }
  if(pending.length||group!==5||closed!==5||story!==50||next!==508||map.size!==150||summaries!==6)bad();return map;
 }
+
+// Catukkanipāta: all 200 numbered stanzas are one-to-one bilingual pairs.
+export function buildJatakaCatukkaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Catukkanipāta alignment.');};
+ if(book?.filename!=='kn-jat'||book.pages?.length!==102||book.pages[80]?.pali?.entries?.[0]?.text!=='4. චතුක්කනිපාතො')bad();
+ const map=new Map(),summary=new Set(['84-12','88-14','92-12','96-12','101-9','101-12']);
+ let group=0,closed=0,next=508,story=0,pending=[],summaries=0;
+ for(let page=80;page<=101;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],n=numbered.exec(y.text);let m=numbered.exec(x.text);if(page===90&&i===3&&x.text.startsWith('601 '))m=numbered.exec('601. '+x.text.slice(4));
+   if(x.type==='heading'&&x.level===2){
+    if(pending.length||!m||!n||+m[1]!==group+1||m[1]!==n[1]||y.type!=='heading'||closed!==group)bad();group++;
+   }else if(x.type==='gatha'&&m){
+    const v=+m[1];if(!group||closed===group||v!==next||!n||m[1]!==n[1]||y.type!=='paragraph')bad();
+    pending.push({v,pair:{bjt_anchor:'kn-jat/'+page+'-'+i,pali:x.text,sinhala:y.text}});next++;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(pending.length!==4||!m||!n||m[1]!==n[1]||+m[1]!==((story-1)%10)+1||y.type!=='heading'||group!==Math.floor((story-1)/10)+1)bad();
+    for(const {v,pair} of pending){const sutta_ref='jat4.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];
+   }else if(x.type==='centered'&&x.level===1&&group&&closed<group){if(pending.length||story!==group*10||y.type!=='centered')bad();closed++;}
+   else if(x.type==='gatha'){if(pending.length||closed!==group||!summary.has(page+'-'+i)||y.type!=='paragraph')bad();summaries++;}
+  }
+ }
+ if(pending.length||group!==5||closed!==5||story!==50||next!==708||map.size!==200||summaries!==6)bad();return map;
+}

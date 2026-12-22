@@ -260,6 +260,9 @@
     {"id":"path-jat-duka-nonanger","tool":"find_sutta_path","args":{"from_concept":"akkodha","to_concept":"kodha","directed":true,"collection":"jat-2"},"expect":{"kind":"path","first":["akkodha","quells","kodha","jat2.1#s152"],"direction":"forward"}},
     {"id":"receipt-jat-tika-first","tool":"get_verse_receipt","args":{"ref":"jat3.1#s358","collection":"jat-3"},"expect":{"kind":"receipt","ref":"jat3.1#s358","anchor":"kn-jat/61-2"}},
     {"id":"receipt-jat-tika-last","tool":"get_verse_receipt","args":{"ref":"jat3.50#s507","collection":"jat-3"},"expect":{"kind":"receipt","ref":"jat3.50#s507","anchor":"kn-jat/79-4"}},
-    {"id":"path-jat-tika-unwise-mind","tool":"find_sutta_path","args":{"from_concept":"citta","to_concept":"dukkha","directed":true,"collection":"jat-3"},"expect":{"kind":"path","first":["citta","causes","dukkha","jat3.1#s360"],"direction":"forward"}}
+    {"id":"path-jat-tika-unwise-mind","tool":"find_sutta_path","args":{"from_concept":"citta","to_concept":"dukkha","directed":true,"collection":"jat-3"},"expect":{"kind":"path","first":["citta","causes","dukkha","jat3.1#s360"],"direction":"forward"}},
+    {"id":"receipt-jat-catukka-first","tool":"get_verse_receipt","args":{"ref":"jat4.1#s508","collection":"jat-4"},"expect":{"kind":"receipt","ref":"jat4.1#s508","anchor":"kn-jat/80-2"}},
+    {"id":"receipt-jat-catukka-last","tool":"get_verse_receipt","args":{"ref":"jat4.50#s707","collection":"jat-4"},"expect":{"kind":"receipt","ref":"jat4.50#s707","anchor":"kn-jat/101-5"}},
+    {"id":"path-jat-catukka-impermanent-happiness","tool":"find_sutta_path","args":{"from_concept":"sukha","to_concept":"anicca","directed":true,"collection":"jat-4"},"expect":{"kind":"path","first":["sukha","described_as","anicca","jat4.29#s621"],"direction":"forward"}}
   ]
 }
