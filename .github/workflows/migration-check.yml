@@ -1,0 +1,80 @@
+name: Validate and sync the verified jat16 release
+on:
+  push:
+    branches: [migration/verify-jat16]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: chamarairesh1982/tipitaka-knowledge-grap
+          ref: 0e2cba618d02c5207abea5aa9c80a06a4818468d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            mcp/package-lock.json
+            web/package-lock.json
+      - name: Rebuild from pinned BJT source
+        run: |
+          python -m json.tool docs/INGESTION_QUEUE.json > /dev/null
+          python scripts/ingest_bjt.py --fetch
+          python scripts/extract_graph.py
+          python scripts/verify_graph.py
+      - name: Reject stale verification report
+        run: git diff --exit-code -- graph/verification_report.json
+      - name: Check verifier, ASCII IDs and Sinhala-script Pāli labels
+        run: python -m unittest discover -s tests -v
+      - name: Install and test MCP
+        run: |
+          npm --prefix mcp ci
+          TIPITAKA_TEST_GRAPH="$PWD/graph/verified_graph.json" npm --prefix mcp test
+      - name: Run all MCP grounding evals
+        run: python scripts/run_evals.py --out out/eval-summary.json
+      - name: Test and build the web app
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
+          npm --prefix web test
+      - name: Verify sharded web assets and public worker
+        run: |
+          node --test tests/web-shards.test.mjs
+          TIPITAKA_GRAPH_ASSET_DIR="$PWD/out/graph-assets" node mcp/build-worker.mjs web/dist out/worker.mjs graph/verified_graph.json
+          node scripts/check-worker-budget.mjs out/worker.mjs
+          node scripts/check-graph-budget.mjs web/dist/data/core_graph.json out/graph-assets/data/mcp_core_index.json
+      - name: Upload quote-free eval summary
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tipitaka-grounding-eval
+          path: out/eval-summary.json
+          if-no-files-found: ignore
+
+  sync:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fast-forward to the tested release only
+        run: |
+          set -eu
+          test "$GITHUB_REPOSITORY" = DhammaAtlas/tipitaka-knowledge-graph
+          test "$(git rev-parse HEAD)" = e28a81c7d96c92c771a302e7088d4f6c4009cb4b
+          git fetch --no-tags https://github.com/chamarairesh1982/tipitaka-knowledge-grap.git refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = 0e2cba618d02c5207abea5aa9c80a06a4818468d
+          git merge-base --is-ancestor HEAD 0e2cba618d02c5207abea5aa9c80a06a4818468d
+          git push origin 0e2cba618d02c5207abea5aa9c80a06a4818468d:refs/heads/main
