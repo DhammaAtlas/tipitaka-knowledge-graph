@@ -420,6 +420,17 @@ export const backfillConditionsSi=Object.freeze({
   "The royal-advice stanza makes a ruler’s righteous conduct the condition for the people’s well-being; not a guarantee of personal pleasure in every circumstance.": "රජුගේ දැහැමි හැසිරීම රටවැසියන්ගේ සැපයට ප්‍රත්‍යය ලෙස මෙම රාජෝවාද ගාථාව දක්වයි. සැම අවස්ථාවකම පෞද්ගලික සැප සහතික කිරීමක් නොවේ.",
   "The speaker resolves not to be heedless in giving even after becoming impoverished, giving what is available.": "දිළිඳු වූ පසුවද ඇති පමණින් දන් දෙමින් දානයෙහි නොපමා වීමට කථිකයා අදිටන් කරයි.",
   "In the king’s speech, the friendship of the wise is restored but the friendship of fools is not; a scoped contrast within the bird story.": "රජුගේ කථනයෙහි ප්‍රාඥයන්ගේ මිත්‍රත්වය නැවත ඇති වන නමුත් බාලයන්ගේ මිත්‍රත්වය එසේ නොවන බව දැක්වේ. මෙය පක්ෂි කථාවට අදාළය.",
+  "The wise who have compassion are portrayed turning others away from grief, with Sujāta and his father as the example.": "අනුකම්පාව ඇති නුවණැත්තන් ශෝකයෙන් අනුන් වළක්වන බව සුජාත සහ ඔහුගේ පියා ඇසුරින් දක්වයි.",
+  "The address to Brahmadatta says safety, abundance and bodily ease will not remain constant; the scope is worldly comfort.": "බ්‍රහ්මදත්ත රජුට කළ ප්‍රකාශයෙහි නිරුපද්‍රිත බව, සම්පත් හා කායික සැප ස්ථිර නොවන බව දක්වයි. මෙය ලෞකික සැපයට අදාළය.",
+  "The teacher Pārāsariya advises against evil action that would afterward torment its doer.": "පාරාසරිය ආචාර්යවරයා පසුව තමා තවන පාප ක්‍රියාව නොකරන ලෙස උපදෙස් දෙයි.",
+  "The king recalls the harm he caused beneath the tree and says the same suffering has returned to him; a narrative example of consequences.": "රජු ගස යට කළ හිංසාව සිහි කර එම දුක තමා වෙත නැවත පැමිණි බව කියයි. මෙය කතාවේ කර්ම විපාක විස්තරයකි.",
+  "Physical strength in a fool is said to lead to harm; the warning concerns the elephant’s misuse of power, not every action of an unwise person.": "අනුවණයාගේ කාය බලය හිංසාවට හේතු වන බව කියයි. මෙය හස්තියාගේ බලය අයථා ලෙස යොදාගැනීම පිළිබඳ අනතුරු ඇඟවීමකි.",
+  "The bird-and-elephant story depicts mutual hostility culminating in harm, and the verse explicitly advises not cultivating enmity.": "පක්ෂියා හා හස්තියාගේ කතාවේ වෛරය හිංසාවෙන් කෙළවර වන බව දක්වා කිසිවකු කෙරෙහි වෛර නොබඳින ලෙස උපදෙස් දෙයි.",
+  "Believing another person’s false words as true is the stated condition for the breakdown of friendship and generation of hostility.": "අනුන්ගේ මිථ්‍යා වචන සත්‍ය ලෙස පිළිගැනීම මිත්‍රත්වය බිඳීමට සහ වෛරය උපදවීමට ප්‍රත්‍යය ලෙස දක්වයි.",
+  "The verse contrasts inherited status, relatives and Vedic learning with one’s own purified conduct, which brings happiness beyond this life.": "ජාතිය, නෑයෝ හා වේද දැනුමට වෙනස්ව තමාගේ පිරිසිදු සීලය පරලොව සැප ගෙන දෙන බව දක්වයි.",
+  "In the poison simile, those who examine wisely and avoid the poison remain well amidst the afflicted; the claim is scoped to that prudent avoidance.": "විෂ උපමාවේ නුවණින් විමසා විෂ වර්ජනය කළ අය පීඩිතයන් අතරේ සුවපත් වෙති. මෙය එම විචක්ෂණ වර්ජනයට අදාළය.",
+  "The verse says the evil of hostility towards a blameless person returns to the fool who acts with that hostility, like dust thrown against the wind.": "නිරපරාධ පුද්ගලයකුට ද්වේෂ කරන අනුවණයා වෙත පාපය උඩුසුළඟට දැමූ දූලි මෙන් පෙරළා එන බව කියයි.",
+  "The Dīghītikosala verse explicitly distinguishes non-hostility from retaliation as the means by which hostility settles.": "දීඝිතිකෝසල ගාථාවෙන් වෛරය වෛරයෙන් නොව අවෛරයෙන් සන්සිඳෙන බව පැහැදිලිව දක්වයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

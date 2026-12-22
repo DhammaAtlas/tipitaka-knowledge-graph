@@ -184,3 +184,40 @@ def build_jataka_catukka(raw,_crosswalk=None):
                 summaries+=1
     if pending or group!=5 or closed!=5 or story!=50 or next_number!=708 or len(segments)!=200 or summaries!=6:raise ValueError('Incomplete Catukkanipāta scope')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=200,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=6)
+
+
+def build_jataka_panca(raw,_crosswalk=None):
+    """Pañcakanipāta: 25 trailing headings, 140 exactly numbered 1:1 pairs."""
+    book=json.loads(raw);pages=book['pages']
+    if book.get('filename')!='kn-jat-5' or len(pages)!=91 or pages[0]['pali']['entries'][0]['text']!='5. පඤ්චකනිපාතො' or pages[14]['pali']['entries'][0]['text']!='6. ඡක්කනිපාතො':
+        raise ValueError('Unexpected BJT Pañcakanipāta boundaries')
+    chapters=[];suttas=[];segments=[];pending=[];group=closed=story=0;next_number=708;summaries=0
+    for p in range(14):
+        page=pages[p];a,b=(page[l]['entries'] for l in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Pañcakanipāta lanes')
+        for i,(x,y) in enumerate(zip(a,b)):
+            typ,level=x['type'],x.get('level')
+            m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if typ=='heading' and level==2:
+                if pending or not m or not n or int(m[1])!=group+1 or n[1]!=m[1] or y['type']!='heading' or closed!=group:raise ValueError('Unexpected Pañcakanipāta vagga')
+                group+=1
+                chapters.append(dict(id=f'jat5-vagga-{group:02d}',number=group,pali=title(m[2]),sinhala=title(n[2]),english=roman(title(m[2]))))
+            elif typ=='gatha' and m:
+                if not group or closed==group or int(m[1])!=next_number or not n or n[1]!=m[1] or y['type']!='paragraph':raise ValueError(f'Unaligned Pañcakanipāta stanza {p}-{i}')
+                pending.append(dict(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor('kn-jat-5',(p,i)),source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=next_number))
+                next_number+=1
+            elif typ=='heading' and level==1:
+                story+=1
+                if len(pending)!={2:8,4:10,8:6,21:6,22:7,24:7,25:6}.get(story,5) or not m or not n or m[1]!=n[1] or int(m[1])!=(story-1)%10+1 or y['type']!='heading' or group!=(story-1)//10+1:raise ValueError(f'Pañcakanipāta trailing heading mismatch {p}-{i}')
+                ref=f'jat5.{story}';cid=chapters[-1]['id'];first=pending[0];rid=f"{ref}#s{first['native_verse_number']:02d}"
+                suttas.append(dict(id=ref,chapter_id=cid,pali=title(m[2]),sinhala=title(n[2]),english=roman(title(m[2])),heading_anchor=native_anchor('kn-jat-5',(p,i)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=rid,bjt_anchor=first['bjt_anchor']))
+                for row in pending:segments.append(dict(id=f"{ref}#s{row['native_verse_number']:02d}",sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**row))
+                pending=[]
+            elif typ=='centered' and level==1 and group and closed<group:
+                if pending or story!=min(group*10,25) or y['type']!='centered':raise ValueError('Pañcakanipāta closing mismatch')
+                closed+=1
+            elif typ=='gatha':
+                if pending or closed!=group or (p,i) not in {(5,14),(13,12),(13,15)} or y['type']!='paragraph':raise ValueError('Unexpected unnumbered Pañcakanipāta row')
+                summaries+=1
+    if pending or group!=3 or closed!=3 or story!=25 or next_number!=848 or len(segments)!=140 or summaries!=3:raise ValueError('Incomplete Pañcakanipāta scope')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=140,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=3)

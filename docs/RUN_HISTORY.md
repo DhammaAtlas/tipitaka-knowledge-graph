@@ -33,3 +33,5 @@
 - 2026-12-22: Jātakapāli Tikanipāta candidate: 50 source-numbered stories, 150 exact 1:1 bilingual passages (358–507), 40 verified lexical mentions and ten scoped semantic claims. Non-numbered recitation verses excluded; no commentary equivalence asserted. Deferred Udāna and Itivuttaka exact title catalogs to retain both startup budgets. Queue tracks promotion and verified live release separately.
 
 - 2026-12-22: Jātakapāli Catukkanipāta candidate: 50 source-numbered stories across five vaggas, 200 exact 1:1 passages (508–707), 73 bilingual mentions, 11 scoped semantic claims and 179 quarantined candidates. Native missing punctuation at 90-3 is preserved; six unnumbered summaries excluded. Queue records exact CI and verified deployment separately.
+
+- 2026-12-22: Jātakapāli Pañcakanipāta candidate: 25 native story headings in three vaggas, 140 exact 1:1 paired stanzas 708–847. Preserved seven variable-length stories in the publisher file; three unnumbered recitations excluded. Added 51 verified lexical mentions and 11 scoped semantic links, 148 quarantined. Queue records exact deployment separately.
