@@ -54,7 +54,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertNotIn(('ud8.9#s04','rupa'),accepted)
         self.assertEqual({graph['record_metadata'][ref]['collection'] for ref,term in accepted if term=='sense_bases'},{'ud'})
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['total_exact_receipts'],12266)
+        self.assertEqual(report['total_exact_receipts'],12399)
         self.assertEqual(report['node_tiers']['canonical'],84)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))

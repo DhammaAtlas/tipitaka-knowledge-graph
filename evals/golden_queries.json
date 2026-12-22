@@ -317,6 +317,9 @@
     {"id":"ontology2-search-eightfold","tool":"search_concepts","args":{"query":"ariyo atthangiko maggo"},"expect":{"kind":"search","first":"eightfold_path"}},
     {"id":"ontology2-search-hindrance","tool":"search_concepts","args":{"query":"uddhaccakukkucca"},"expect":{"kind":"search","first":"restlessness_remorse"}},
     {"id":"ontology2-path-right-view","tool":"find_sutta_path","args":{"from_concept":"right_view","to_concept":"good_destiny","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["right_view","leads_to","good_destiny","dhp319"],"direction":"forward"}},
-    {"id":"ontology2-path-fetters","tool":"find_sutta_path","args":{"from_concept":"appamada","to_concept":"fetters","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["appamada","quells","fetters","dhp31"],"direction":"forward"}}
+    {"id":"ontology2-path-fetters","tool":"find_sutta_path","args":{"from_concept":"appamada","to_concept":"fetters","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["appamada","quells","fetters","dhp31"],"direction":"forward"}},
+    {"id":"receipt-jat-satthi-first","tool":"get_verse_receipt","args":{"ref":"jat19.1#s3508","collection":"jat-19"},"expect":{"kind":"receipt","ref":"jat19.1#s3508","anchor":"kn-jat-18/21-2"}},
+    {"id":"receipt-jat-satthi-last","tool":"get_verse_receipt","args":{"ref":"jat19.2#s3640","collection":"jat-19"},"expect":{"kind":"receipt","ref":"jat19.2#s3640","anchor":"kn-jat-18/33-6"}},
+    {"id":"path-jat-satthi-kamma-suffering","tool":"find_sutta_path","args":{"from_concept":"kamma","to_concept":"dukkha","directed":true,"collection":"jat-19"},"expect":{"kind":"path","first":["kamma","leads_to","dukkha","jat19.2#s3618"],"direction":"forward"}}
   ]
 }

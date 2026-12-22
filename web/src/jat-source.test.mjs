@@ -375,3 +375,23 @@ test('Paññāsanipāta source loader checks exact new-volume locator and scope'
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,bjt_anchor:'kn-jat-18/21-2'}),/does not match/);
 });
+
+
+import {buildJatakaSatthiMap} from './jat-source.mjs';
+const satthiRaw=readFileSync(new URL('../../data/raw/kn-jat-18.json',import.meta.url));
+test('Saṭṭhinipāta: all 133 native bilingual rows and adjacent book boundary',()=>{
+ const book=JSON.parse(satthiRaw),map=buildJatakaSatthiMap(book);
+ assert.equal(map.size,133);assert.equal(map.get('jat19.1#s3508').bjt_anchor,'kn-jat-18/21-2');assert.equal(map.get('jat19.2#s3640').bjt_anchor,'kn-jat-18/33-6');
+ for(const pair of map.values()){const [p,i]=pair.bjt_anchor.split('/')[1].split('-').map(Number);assert.equal(pair.pali,book.pages[p].pali.entries[i].text);assert.equal(pair.sinhala,book.pages[p].sinh.entries[i].text);assert(!pair.source_entries);}
+ for(const [lang,p,i] of [['sinh',21,2],['sinh',27,3],['pali',21,0],['pali',33,8],['pali',33,7],['sinh',34,0]]){const bad=JSON.parse(satthiRaw);bad.pages[p][lang].entries[i].text='9999. wrong';assert.throws(()=>buildJatakaSatthiMap(bad),/alignment/);}
+});
+test('Saṭṭhinipāta source loader checks exact new-volume locator and scope',async()=>{
+ const v=JSON.parse(readFileSync(new URL('../../packs/jat-19.json',import.meta.url)));
+ const source={...v.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat-18.json',reader:'jat-19',page_count:112};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-satthi-test',manifest:{collections:{jat:{...pack,source:{...pack.source,url:source.url.replace('kn-jat-18.json','kn-jat.json'),reader:'jat',page_count:102}},'jat-19':{...v,source}}}});
+ const row=buildJatakaSatthiMap(JSON.parse(satthiRaw)).get('jat19.2#s3618');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(satthiRaw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-19'}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,bjt_anchor:'kn-jat-18/34-2'}),/does not match/);
+});
