@@ -2463,7 +2463,7 @@
             {
               "id": "kn-ja-nipata-7",
               "title": "Jātaka nipāta 7",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-jat-5.json"
               ],
@@ -2472,7 +2472,36 @@
                 47
               ],
               "source_sha256": "0fea1d86cb9f13370c577c850fbfe587afc0aea9fbd0096f4a3afd2034a87995",
-              "scope_note": "Source heading partition; exact bilingual alignment and sub-splitting to be validated before release."
+              "scope_note": "Source heading partition; exact bilingual alignment and sub-splitting to be validated before release.",
+              "completed_at": "2026-12-22T10:43:07.363442+00:00",
+              "collection": "jat-7",
+              "canonical_book": "jat",
+              "sutta_count": 21,
+              "receipt_count": 159,
+              "range_receipt_count": 0,
+              "verified_edge_count": 247,
+              "verified_mention_count": 52,
+              "semantic_receipt_count": 15,
+              "distinct_semantic_receipts": 14,
+              "canonical_targets": 64,
+              "total_verified_edges": 18506,
+              "total_exact_receipts": 10016,
+              "canonical_cross_text_hubs": 93,
+              "code_commit": "1efe746690dc2a649d1fbca3d4533e172e2b9dbf",
+              "asset_commit": "74be8c275c236c78f8deb3a849f3b55aa02221dc",
+              "asset_tree": "8ee822def87bc93a183afcde61085b990495c2ce",
+              "ci_run_id": 51036136880,
+              "feature_ci_run_id": 51035455439,
+              "pull_request_ci_run_id": 51035480492,
+              "unit_tests_passed": 378,
+              "grounding": {
+                "local_passed": 228,
+                "live_passed": 228,
+                "total": 228,
+                "receipt_occurrences_checked": 618
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_5f18ee0fdd3c81918dafa355377d11ca",
+              "site_deployment": "appgdep_6b2a53fb2a508191913d9197a643562e"
             },
             {
               "id": "kn-ja-nipata-8",
@@ -3042,15 +3071,15 @@
     }
   ],
   "latest_release": {
-    "collection": "jat-6",
-    "unit": "kn-ja-nipata-6",
-    "verified_edges": 18259,
+    "collection": "jat-7",
+    "unit": "kn-ja-nipata-7",
+    "verified_edges": 18506,
     "cross_text_hubs": 93,
     "hubs_in_all_released_canonical_books": 12,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 9857,
+    "exact_receipts": 10016,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-22T10:05:28.213711+00:00"
+    "completed_at": "2026-12-22T10:43:07.363442+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
