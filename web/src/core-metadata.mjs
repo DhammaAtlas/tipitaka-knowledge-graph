@@ -2,7 +2,8 @@
 const legacyEncoding='scoped-locators-v1';
 const dictionaryEncoding='scoped-locators-v2';
 export const coreMetadataEncoding='scoped-locators-v3';
-export const packedMcpMetadataEncoding='scoped-locators-v4';
+const priorPackedMcpMetadataEncoding='scoped-locators-v4';
+export const packedMcpMetadataEncoding='scoped-locators-v5';
 export const browserLocatorEncoding='browser-locators-v1';
 const knownKinds=['verse','segment'];
 const filePattern=/^[a-z][a-z0-9-]{1,34}$/;
@@ -130,32 +131,43 @@ export function compactCoreMetadata(raw,{packMcpLocators=false}={}){
   const index=indexes.get(book), width=exampleWidth(index.size);
   row[3]=row[3].map(ex=>index.get(JSON.stringify(ex)).toString(36).padStart(width,'0')).join('');
  }
- const frontcoded=entries(example_dictionary,([book,list])=>[book,packReferencePrefixes(list)]);
+ const frontcoded=entries(example_dictionary,([book,list])=>[book,packReferencePrefixes(list,packMcpLocators)]);
  return {...raw,record_metadata:packMcpLocators?packBrowserLocatorRows(record_metadata):record_metadata,compare_summary,example_dictionary:frontcoded,metadata_encoding:packMcpLocators?packedMcpMetadataEncoding:coreMetadataEncoding};
 }
 
 // Dictionary examples are already deterministically ordered. Preserve that order,
  // but store the repeated portion of each scoped reference only once.
-function packReferencePrefixes(list){
- let previous='';
- return list.map(([ref,...rest])=>{
-  let n=0;
-  while(n<ref.length&&ref[n]===previous[n])n++;
-  previous=ref;
-  return [n,ref.slice(n),...rest];
+function packReferencePrefixes(list,deltaAnchors=false){
+ let previous='',page=0;
+ return list.map(([ref,anchor,...tail])=>{
+  const n=packCommonLength(previous,ref);previous=ref;
+  if(deltaAnchors){
+   if(posPattern.test(anchor)){
+    const [p,i]=anchor.split('-').map(Number);
+    anchor=encodeLocatorInt(zig(p-page))+encodeLocatorInt(i);page=p;
+   }else{anchorParts(anchor);anchor='!'+anchor;}
+  }
+  return [n,ref.slice(n),anchor,...tail];
  });
 }
-function unpackReferencePrefixes(list){
+function unpackReferencePrefixes(list,deltaAnchors=false){
  if(!Array.isArray(list))fail();
- let previous='';
+ let previous='',page=0;
  return list.map(row=>{
   if(!Array.isArray(row)||row.length<3||row.length>5)fail();
-  const [n,suffix,...rest]=row;
-  if(!count(n)||n>previous.length||typeof suffix!=='string')fail();
+  const [n,suffix,wire,...tail]=row;
+  if(!count(n)||n>previous.length||typeof suffix!=='string'||typeof wire!=='string')fail();
   const ref=previous.slice(0,n)+suffix;
   if(!ref||packCommonLength(previous,ref)!==n)fail();
-  previous=ref;
-  return [ref,...rest];
+  previous=ref;let anchor=wire;
+  if(deltaAnchors){
+   if(wire.startsWith('!')){anchor=wire.slice(1);anchorParts(anchor);}
+   else{
+    const [delta,i]=decodeLocatorInts(wire,2);page+=unzig(delta);
+    anchor=page+'-'+i;if(!count(page)||!posPattern.test(anchor))fail();
+   }
+  }
+  return [ref,anchor,...tail];
  });
 }
 function packCommonLength(a,b){
@@ -175,10 +187,11 @@ function unpackExamples(text,pool){
 export function restoreCoreMetadata(raw){
  if(!Object.hasOwn(raw??{},'metadata_encoding'))return raw;
  const browser=raw.metadata_encoding===browserLocatorEncoding;
- const packedMcp=raw.metadata_encoding===packedMcpMetadataEncoding;
+ const deltaExamples=raw.metadata_encoding===packedMcpMetadataEncoding;
+ const packedMcp=deltaExamples||raw.metadata_encoding===priorPackedMcpMetadataEncoding;
  const frontcoded=packedMcp||raw.metadata_encoding===coreMetadataEncoding;
  const dictionary=frontcoded||raw.metadata_encoding===dictionaryEncoding;
- if(![legacyEncoding,dictionaryEncoding,coreMetadataEncoding,packedMcpMetadataEncoding,browserLocatorEncoding].includes(raw.metadata_encoding)||!object(raw.collections)||
+ if(![legacyEncoding,dictionaryEncoding,coreMetadataEncoding,priorPackedMcpMetadataEncoding,packedMcpMetadataEncoding,browserLocatorEncoding].includes(raw.metadata_encoding)||!object(raw.collections)||
     (dictionary?(!object(raw.example_dictionary)||!object(raw.compare_summary)):Object.hasOwn(raw,'example_dictionary')))fail();
  const collections=raw.collections, books=Object.keys(collections);
  const record_metadata=entries((browser||packedMcp)?unpackBrowserLocatorRows(raw.record_metadata):raw.record_metadata,([ref,row])=>{
@@ -189,7 +202,7 @@ export function restoreCoreMetadata(raw){
   return [ref,{collection,kind,sutta_id:sid??prefix(ref),bjt_anchor:expandAnchor(a,file),
      ...(row.length===6?{source_entries,bjt_anchor_end:expandAnchor(end,file)}:{})}];
  });
- const pool=frontcoded?entries(raw.example_dictionary,([book,list])=>[book,unpackReferencePrefixes(list)]):raw.example_dictionary;
+ const pool=frontcoded?entries(raw.example_dictionary,([book,list])=>[book,unpackReferencePrefixes(list,deltaExamples)]):raw.example_dictionary;
  const compare_summary=Object.hasOwn(raw,'compare_summary')?entries(raw.compare_summary,([concept,perBook])=>[concept,entries(perBook,([b,row])=>{
   if(!Array.isArray(row)||row.length!==4)fail();
   const [verified_edges,distinct,relation_counts,exampleWire]=row,file=filename(collections,b);

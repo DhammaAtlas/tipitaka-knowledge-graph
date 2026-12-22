@@ -67,13 +67,27 @@ test('browser locator transport preserves record-index order, external anchors a
  }
 });
 
-test('v4 MCP locator columns preserve exact ordered metadata, comparison examples and v3 compatibility',()=>{
+test('v5 MCP locator columns preserve exact ordered metadata, comparison examples and v3 compatibility',()=>{
  const packed=compactCoreMetadata(fixture,{packMcpLocators:true});
- assert.equal(packed.metadata_encoding,'scoped-locators-v4');
+ assert.equal(packed.metadata_encoding,'scoped-locators-v5');
  assert.ok(Array.isArray(packed.record_metadata));
  assert.deepEqual(restoreCoreMetadata(JSON.parse(JSON.stringify(packed))),fixture);
  assert.deepEqual(restoreCoreMetadata(compactCoreMetadata(fixture)),fixture);
  assert.deepEqual(Object.keys(restoreCoreMetadata(packed).record_metadata),Object.keys(fixture.record_metadata));
  const bad=structuredClone(packed);bad.record_metadata[0][2]='a!../../bad';
  assert.throws(()=>restoreCoreMetadata(bad),/Invalid packed/);
+});
+
+test('v5 example anchor deltas preserve ranges, backward page movement and external anchors; v4 still reads',()=>{
+ const input=structuredClone(fixture);
+ input.compare_summary.dana['vv-3'].examples.push(['vv3.1#s02','kn-vv/2-0'],['vv3.1#s03','kn-other/3-20'],['vv3.1#s04','kn-vv/55-9']);
+ const wire=compactCoreMetadata(input,{packMcpLocators:true});
+ assert.deepEqual(restoreCoreMetadata(wire),input);
+ const legacy=compactCoreMetadata(input);
+ const v4={...wire,metadata_encoding:'scoped-locators-v4',example_dictionary:legacy.example_dictionary};
+ assert.deepEqual(restoreCoreMetadata(v4),input);
+ for(const value of ['0','zzzz','!../../raw','0!9','zz0']){
+   const bad=structuredClone(wire);bad.example_dictionary['vv-3'][0][2]=value;
+   assert.throws(()=>restoreCoreMetadata(bad),/Invalid packed/);
+ }
 });
