@@ -10,7 +10,7 @@ The hosted explorer defaults to Sinhala on a first visit (saved and explicit Eng
 
 ## Verified release files
 
-[`release-assets/`](release-assets/) mirrors the latest verified public graph and MCP indexes on `main`. This snapshot contains generated assets only, not raw BJT files or verbatim Sinhala receipts. The live site uses an immutable commit on `cosmos-release-assets` so published versions can still be verified and rolled back. Follow the [ingestion queue](docs/INGESTION_QUEUE.json) for the exact deployed asset commit.
+[`release-assets/`](release-assets/) mirrors the latest verified public graph and MCP indexes on `main`. This snapshot contains generated assets only, not raw BJT files or verbatim Sinhala receipts. The live site uses an immutable, quote-free commit in [DhammaAtlas/tipitaka-release-assets](https://github.com/DhammaAtlas/tipitaka-release-assets), while the code repository retains the identical `cosmos-release-assets` tree for reproducibility and rollback. Follow the [ingestion queue](docs/INGESTION_QUEUE.json) and [deployment migration record](docs/DEPLOYMENT_MIGRATION.md) for the exact deployed asset and code identities.
 
 All indexed physical shards scan the same **64 canonical targets**; Itivuttaka retains two extra legacy targets. The preceding Galaxy backfill added **1,829 verified mentions** and **94 receipt-verified semantic links** across Sutta Nipāta, Khuddakapāṭha, and Theragāthā. Editorial conditions delimit the claims; parallel passages may support the same relation and do not count as different doctrines. Uncertain or one-sided lexical matches remain unpublished. See the [verification report](graph/verification_report.json) for counts and audit details.
 
@@ -87,7 +87,7 @@ Alternatively, put the seven pinned source files (`kn-dhp.json`, `kn-ud.json`, `
 
 ## Use the report for research
 
-[Read the current machine-readable verification report](https://raw.githubusercontent.com/chamarairesh1982/tipitaka-knowledge-grap/main/graph/verification_report.json). The `research_context` section records the source edition and pinned inputs, how to interpret each evidence class, a citation index of the verified semantic readings, and cross-text hubs with per-collection counts and example receipts. Use the receipt ID to open both primary-source links or call `get_verse_receipt` via MCP. Public MCP returns IDs and links; local MCP returns the bilingual text. The report does not substitute for reading a passage, and a graph path is not a doctrinal inference.
+[Read the current machine-readable verification report](graph/verification_report.json). The `research_context` section records the source edition and pinned inputs, how to interpret each evidence class, a citation index of the verified semantic readings, and cross-text hubs with per-collection counts and example receipts. Use the receipt ID to open both primary-source links or call `get_verse_receipt` via MCP. Public MCP returns IDs and links; local MCP returns the bilingual text. The report does not substitute for reading a passage, and a graph path is not a doctrinal inference.
 
 Regenerate and commit `graph/verification_report.json` with every change to sources, ingestion or graph rules. After regeneration, run `git diff --exit-code -- graph/verification_report.json` to check that the committed report is current. Builds stay pinned to reviewed source revisions rather than silently accepting upstream edits.
 
