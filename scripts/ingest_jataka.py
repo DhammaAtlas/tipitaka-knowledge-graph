@@ -667,3 +667,47 @@ def build_jataka_timsati(raw,_crosswalk=None):
             else:raise ValueError(f'Unexpected Tiṃsatinipāta row {p}-{i}')
     if heading or pending or not closed or story!=10 or next_number!=3081 or len(segments)!=368 or summaries!=1:raise ValueError('Incomplete Tiṃsatinipāta scope')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=368,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=1)
+
+
+def build_jataka_cattalisa(raw,_crosswalk=None):
+    """Cattāḷīsanipāta: volume II pages 82–107, five opening headings, 245 numbered stanzas."""
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-15'
+    if book.get('filename')!=file or len(pages)!=108 or pages[82]['pali']['entries'][0]['text']!='17. චත්තාළීසනිපාතො' or pages[82]['sinh']['entries'][0]['text']!='17. චත්තාළීස නිපාතය' or pages[107]['pali']['entries'][9]['text']!='චත්තාළීසනිපාතො නිට්ඨිතො.' or pages[107]['sinh']['entries'][9]['text']!='චත්තාළීස නිපාතය නිමියේ යි.':raise ValueError('Unexpected Cattāḷīsanipāta boundaries')
+    counts=[49,45,48,52,51]
+    ends=[(86,4),(91,9),(95,12),(102,1),(107,8)]
+    closures=[('තෙසකුණජාතකං.', 'තෙසකුණ ජාතක යි.'), ('සරභඞ්ගජාතකං.', 'සරභඞ්ග ජාතකය'), ('අලම්බුසාජාතකං.', 'අලම්බුසා ජාතක යි.'), ('සඞ්ඛපාල ජාතකං.', 'සංඛපාල ජාතක යි.'), ('චුල්ලසුතසොමජාතකං.', 'චුල්ලසුතසෝම ජාතක යි.')]
+    cid='jat17-vagga-01';chapters=[dict(id=cid,number=1,pali='චත්තාළීසනිපාතො',sinhala='චත්තාළීස නිපාතය',english='Cattāḷīsanipāta')]
+    suttas=[];segments=[];pending=[];heading=None;story=0;next_number=3081;closed=False;summaries=0
+    for p in range(82,108):
+        page=pages[p];a,b=(page[l]['entries'] for l in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Cattāḷīsanipāta lanes')
+        for i,(x,y) in enumerate(zip(a,b)):
+            typ,level=x['type'],x.get('level');m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if (p,i)==(82,0):
+                if x['type']!=y['type'] or x['type']!='heading' or x.get('level')!=3 or y.get('level')!=3:raise ValueError('Cattāḷīsanipāta heading type mismatch')
+                continue
+            if typ=='heading' and level==1:
+                story+=1
+                if closed or pending or heading or story>5 or not m or not n or m[1]!=n[1] or int(m[1])!=story or y['type']!='heading':raise ValueError('Cattāḷīsanipāta opening heading mismatch')
+                heading=(p,i,title(m[2]),title(n[2]))
+            elif typ=='gatha' and m:
+                v=int(m[1])
+                if closed or not heading or v!=next_number or y['type']!='paragraph':raise ValueError(f'Unaligned Cattāḷīsanipāta stanza {p}-{i}')
+                fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=v)
+                if not n or n[1]!=m[1]:raise ValueError("Wrong Cattāḷīsanipāta translation")
+                fields.update(pali=x["text"],sinhala=y["text"],bjt_anchor=native_anchor(file,(p,i)));next_number+=1
+                pending.append(fields)
+            elif (p,i) in ends:
+                if not heading or story!=ends.index((p,i))+1 or typ!=y['type'] or typ!='centered' or level!=1 or (x['text'],y['text'])!=closures[story-1] or sum(r.get('native_verse_end',r['native_verse_number'])-r['native_verse_number']+1 for r in pending)!=counts[story-1]:raise ValueError('Cattāḷīsanipāta closure mismatch')
+                hp,hi,pa,si=heading;ref=f'jat17.{story}';first=pending[0];rid=f"{ref}#s{first['native_verse_number']:02d}"
+                suttas.append(dict(id=ref,chapter_id=cid,pali=pa,sinhala=si,english=roman(pa),heading_anchor=native_anchor(file,(hp,hi)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=rid,bjt_anchor=first['bjt_anchor']))
+                for row in pending:segments.append(dict(id=f"{ref}#s{row['native_verse_number']:02d}",sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**row))
+                pending=[];heading=None
+            elif (p,i)==(107,9):
+                if heading or pending or story!=5 or typ!=y['type'] or typ!='centered' or x['text']!='චත්තාළීසනිපාතො නිට්ඨිතො.' or y['text']!='චත්තාළීස නිපාතය නිමියේ යි.':raise ValueError('Cattāḷīsanipāta closing mismatch')
+                closed=True
+            elif (p,i)==(107,10) and typ==y['type']=='unindented' and closed:pass
+            elif (p,i)==(107,11) and closed and typ=='gatha' and y['type']=='paragraph' and not m and not n:summaries+=1
+            else:raise ValueError(f'Unexpected Cattāḷīsanipāta row {p}-{i}')
+    if heading or pending or not closed or story!=5 or next_number!=3326 or len(segments)!=245 or summaries!=1:raise ValueError('Incomplete Cattāḷīsanipāta scope')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=245,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=1)

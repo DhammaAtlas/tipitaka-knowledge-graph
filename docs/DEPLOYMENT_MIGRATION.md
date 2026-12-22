@@ -21,3 +21,7 @@ node mcp/build-worker.mjs web/dist out/worker.mjs graph/verified_graph.json
 ```
 
 Recheck Worker and core budgets and exact artifact hashes. Deploy only after exact feature/PR/main CI. Verify live assets and the pinned-source MCP grounding suite, then atomically finalize the queue and mirror the exact asset tree on code main. Never write back to personal repositories, weaken licensing constraints, or change the public Site audience.
+
+## Worker font partition
+
+The release manifest also allowlists the **already deployed** Noto Sans Sinhala (400, Sinhala subset) and Cormorant Garamond (600, Latin subset) WOFF and WOFF2 files, built from the exact lockfile Fontsource dependencies. The two original SIL Open Font Licence notices under `/licenses/` accompany those four binaries. Static font/license URLs and browser WOFF fallbacks stay identical. The Worker serves their exact pinned bytes with the original MIME types after validating length and SHA-256; it never accepts arbitrary external assets, redirects, or public application JavaScript/CSS. These are the only non-JSON entries. Publish the manifest by copying raw bytes without UTF-8 conversion or JSON parsing for those six assets; preserve their exact paths and hashes. Run `node scripts/check-worker-assets.mjs out/worker.mjs out/graph-assets web/dist` before promotion. Previous immutable release commits remain unchanged and retain their original inline-font Worker rollback.

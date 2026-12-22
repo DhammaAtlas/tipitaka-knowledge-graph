@@ -49,6 +49,7 @@ jobs:
           node scripts/benchmark-core-growth.mjs --quick
           TIPITAKA_GRAPH_ASSET_DIR="$PWD/out/graph-assets" node mcp/build-worker.mjs web/dist out/worker.mjs graph/verified_graph.json
           node scripts/check-worker-budget.mjs out/worker.mjs
+          node scripts/check-worker-assets.mjs out/worker.mjs out/graph-assets web/dist
           node scripts/check-graph-budget.mjs web/dist/data/core_graph.json out/graph-assets/data/mcp_core_index.json
       - name: Upload quote-free eval summary
         if: ${{ !cancelled() }}

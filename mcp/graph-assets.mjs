@@ -1,4 +1,5 @@
 /** Worker-safe immutable asset reader; paths are only from a build-generated manifest. */
+import {releaseAssetType} from "./release-asset-types.mjs";
 const maximum=32*1024*1024;
 const cacheCeiling=16*1024*1024;
 const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -26,7 +27,7 @@ export function createGraphAssetReader(manifest,{origin='',fetchImpl=fetch}={}){
  const cache=new Map(),pending=new Map();
  let total=0;
  for(const [route,info] of entries){
-  if(!/^\/data\/(?:core_graph|mcp_core_index|(?:(?:mcp_)?collections|titles)\/[a-z][a-z0-9_-]*)\.json$/.test(route)||
+  if(!releaseAssetType(route)||
     !Number.isSafeInteger(info?.size)||info.size<=0||info.size>maximum||!/^[a-f0-9]{64}$/.test(info?.sha256??''))
    throw Error('Invalid graph asset manifest entry.');
  }
@@ -49,7 +50,7 @@ export function createGraphAssetReader(manifest,{origin='',fetchImpl=fetch}={}){
      const url=new URL(route.slice(1),remote);
      // Sites' current Worker compatibility profile does not support
      // redirect:'error'. Manual mode still fails closed on every non-2xx.
-     response=await fetchImpl(url,{redirect:'manual',signal:AbortSignal.timeout(12000),headers:{accept:'application/json'}});
+     response=await fetchImpl(url,{redirect:'manual',signal:AbortSignal.timeout(12000),headers:{accept:releaseAssetType(route).split(';')[0]}});
    }else if(env?.ASSETS){
      response=await env.ASSETS.fetch(new Request('https://graph-assets.invalid'+route));
    }else throw Error('No graph asset binding or origin.');
@@ -67,5 +68,8 @@ export function createGraphAssetReader(manifest,{origin='',fetchImpl=fetch}={}){
   pending.set(route,task);
   return task;
  }
- return {has:route=>entries.has(route),bytes,json:async(route,env)=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await bytes(route,env)))};
+ return {has:route=>entries.has(route),type:route=>entries.has(route)?releaseAssetType(route):null,bytes,json:async(route,env)=>{
+  if(releaseAssetType(route)!=='application/json; charset=utf-8')throw Error('Not a graph JSON route.');
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await bytes(route,env)));
+ }};
 }

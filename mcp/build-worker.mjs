@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {build} from 'esbuild';
 import {buildMcpShards,CORE_ROUTE,shardRoute} from './shard-index.mjs';
+import {releaseAssetType} from './release-asset-types.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url));
 const args=process.argv.slice(2),assetsOnly=args.includes('--assets-only');
@@ -24,8 +25,10 @@ const graph=JSON.parse(await readFile(localGraph,'utf8'));
 const {mcpCore,mcpShards,viewerCore,viewerShards,titleShards}=buildMcpShards(graph);
 const manifest={};
 async function stage(route,data,verifyBuild=false){
- const bytes=Buffer.from(JSON.stringify(data),'utf8');
- if(/evidence_quote_(?:pali|sinhala)/.test(bytes))throw Error('Quote key in a public graph asset.');
+ const type=releaseAssetType(route);
+ if(!type)throw Error("Unauthorized release asset: "+route);
+ const bytes=Buffer.isBuffer(data)?data:Buffer.from(JSON.stringify(data),'utf8');
+ if(type.startsWith("application/json")&&/evidence_quote_(?:pali|sinhala)/.test(bytes))throw Error('Quote key in a public graph asset.');
  if(verifyBuild&&!bytes.equals(await readFile(resolve(staticDir,'.'+route))))throw Error('Public web asset differs from verified source: '+route);
  const path=resolve(external,'.'+route);
  await mkdir(dirname(path),{recursive:true});await writeFile(path,bytes);
@@ -36,19 +39,40 @@ for(const [book,shard] of viewerShards)await stage('/data/collections/'+book+'.j
 for(const [book,shard] of titleShards)await stage('/data/titles/'+book+'.json',shard,true);
 await stage(CORE_ROUTE,mcpCore);
 for(const [book,shard] of mcpShards)await stage(shardRoute(book),shard);
+// Fonts and their original license notices are already public in web/dist.
+// Stage exact binaries (never application code) alongside verified graph data.
+const externalFonts=[];
+for(const base of ['assets','licenses']){
+ const dir=resolve(staticDir,base);
+ for(const e of (await readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){
+  const route='/'+base+'/'+e.name,type=releaseAssetType(route);
+  if(!type)continue;
+  if(!e.isFile())throw Error('Unexpected release asset type: '+route);
+  const bytes=await readFile(resolve(dir,e.name));
+  await stage(route,bytes,true);
+  externalFonts.push(route);
+ }
+}
+for(const family of ['noto-sans-sinhala','cormorant-garamond']){
+ for(const extension of ['.woff','.woff2']){
+  if(externalFonts.filter(route=>route.startsWith('/assets/'+family+'-')&&route.endsWith(extension)).length!==1)throw Error('Missing/duplicate public font: '+family+extension);
+ }
+ if(!externalFonts.includes('/licenses/'+family+'-OFL.txt'))throw Error('Missing public font license: '+family);
+}
 await writeFile(resolve(external,'asset-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
-console.log('Staged '+Object.keys(manifest).length+' quote-free immutable graph assets at '+external);
+console.log('Staged '+Object.keys(manifest).length+' immutable graph/font assets at '+external);
 if(!assetsOnly){
  const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'};
- const packed={};
- const add=(route,contentType,bytes)=>{packed[route]={type:contentType,gz:gzipSync(bytes,{level:9}).toString('base64')};};
+ const packed={},composition=[];
+ const add=(route,contentType,bytes)=>{const gz=gzipSync(bytes,{level:9});packed[route]={type:contentType,gz:gz.toString('base64')};composition.push({route,raw:bytes.length,gzip:gz.length,base64:packed[route].gz.length});};
  add('/index.html',types['.html'],await readFile(resolve(staticDir,'index.html')));
  for(const base of ['assets','licenses']){
   const entries=await readdir(resolve(staticDir,base),{withFileTypes:true});
   for(const e of entries.sort((a,b)=>a.name.localeCompare(b.name))){
    const type=types[extname(e.name)];
    if(!e.isFile()||!type||!(/^[a-zA-Z0-9._-]+$/.test(e.name)))throw Error('Unexpected path in static build: '+e.name);
-   add('/'+base+'/'+e.name,type,await readFile(resolve(staticDir,base,e.name)));
+   const route='/'+base+'/'+e.name;
+   if(!externalFonts.includes(route))add(route,type,await readFile(resolve(staticDir,base,e.name)));
   }
  }
  const entry=`
@@ -74,7 +98,7 @@ export default { async fetch(request,env) {
  const asset=Object.hasOwn(assets,route)?assets[route]:null;
  if(!asset&&!graph.has(route))return new Response('Not found',{status:404});
  if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{allow:'GET, HEAD'}});
- const headers={'content-type':asset?.type??'application/json; charset=utf-8','x-content-type-options':'nosniff','referrer-policy':'no-referrer',
+ const headers={'content-type':asset?.type??graph.type(route),'x-content-type-options':'nosniff','referrer-policy':'no-referrer',
    'cache-control':route.startsWith('/assets/')?'public, max-age=31536000, immutable':'public, max-age=0, must-revalidate'};
  if(!asset){
   try{return new Response(request.method==='HEAD'?null:await graph.bytes(route,env),{headers});}
@@ -90,7 +114,15 @@ export default { async fetch(request,env) {
 }};
 `;
  await mkdir(dirname(output),{recursive:true});
- await build({stdin:{contents:entry,resolveDir:here,sourcefile:'tipitaka-worker-entry.js'},bundle:true,outfile:output,
-  platform:'browser',format:'esm',target:'es2022',minify:true,legalComments:'inline',logLevel:'warning'});
- console.log('Packaged Worker UI and fixed graph asset digests (no graph payload): '+output);
+ const result=await build({stdin:{contents:entry,resolveDir:here,sourcefile:'tipitaka-worker-entry.js'},bundle:true,outfile:output,
+  platform:'browser',format:'esm',target:'es2022',minify:true,legalComments:'inline',logLevel:'warning',metafile:true});
+ const body=await readFile(output);
+ const outputMeta=Object.values(result.metafile.outputs)[0];
+ const report={worker_raw:body.length,worker_gzip:gzipSync(body,{level:9}).length,
+  packed_static:composition,external_static:externalFonts.map(route=>({route,...manifest[route]})),
+  manifest_entries:Object.keys(manifest).length,manifest_json_bytes:Buffer.byteLength(JSON.stringify(manifest)),
+  module_inputs:Object.entries(outputMeta.inputs).map(([path,info])=>({path,bytesInOutput:info.bytesInOutput})).sort((a,b)=>b.bytesInOutput-a.bytesInOutput)};
+ await writeFile(resolve(dirname(output),'worker-composition.json'),JSON.stringify(report,null,2)+'\n');
+ console.log('Packaged Worker UI and fixed graph/font asset digests (no graph payload): '+output);
+ console.log('Worker composition: '+report.worker_raw+' raw; '+report.worker_gzip+' gzip; '+report.manifest_json_bytes+' manifest JSON bytes.');
 }

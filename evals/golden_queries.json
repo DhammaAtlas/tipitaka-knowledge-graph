@@ -299,6 +299,9 @@
     {"id":"path-jat-visati-dhamma-happiness","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"sukha","directed":true,"collection":"jat-15"},"expect":{"kind":"path","first":["dhamma","leads_to","sukha","jat15.14#s2711"],"direction":"forward"}},
     {"id":"receipt-jat-timsati-first","tool":"get_verse_receipt","args":{"ref":"jat16.1#s2713","collection":"jat-16"},"expect":{"kind":"receipt","ref":"jat16.1#s2713","anchor":"kn-jat-15/43-2"}},
     {"id":"receipt-jat-timsati-last","tool":"get_verse_receipt","args":{"ref":"jat16.10#s3080","collection":"jat-16"},"expect":{"kind":"receipt","ref":"jat16.10#s3080","anchor":"kn-jat-15/81-6"}},
-    {"id":"path-jat-timsati-heedfulness","tool":"find_sutta_path","args":{"from_concept":"appamada","to_concept":"nibbana","directed":true,"collection":"jat-16"},"expect":{"kind":"path","first":["appamada","leads_to","nibbana","jat16.10#s3043"],"direction":"forward"}}
+    {"id":"path-jat-timsati-heedfulness","tool":"find_sutta_path","args":{"from_concept":"appamada","to_concept":"nibbana","directed":true,"collection":"jat-16"},"expect":{"kind":"path","first":["appamada","leads_to","nibbana","jat16.10#s3043"],"direction":"forward"}},
+    {"id":"receipt-jat-cattalisa-first","tool":"get_verse_receipt","args":{"ref":"jat17.1#s3081","collection":"jat-17"},"expect":{"kind":"receipt","ref":"jat17.1#s3081","anchor":"kn-jat-15/82-2"}},
+    {"id":"receipt-jat-cattalisa-last","tool":"get_verse_receipt","args":{"ref":"jat17.5#s3325","collection":"jat-17"},"expect":{"kind":"receipt","ref":"jat17.5#s3325","anchor":"kn-jat-15/107-7"}},
+    {"id":"path-jat-cattalisa-craving","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"bad_destiny","directed":true,"collection":"jat-17"},"expect":{"kind":"path","first":["tanha","leads_to","bad_destiny","jat17.5#s3305"],"direction":"forward"}}
   ]
 }
