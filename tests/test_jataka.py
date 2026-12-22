@@ -39,3 +39,26 @@ class JatakaTest(unittest.TestCase):
         for p,i,text in [(45,2,'249. wrong'),(45,3,'250. wrong'),(48,11,'9. wrong')]:
             b=json.loads(read_raw('kn-jat.json'));b['pages'][p]['sinh']['entries'][i]['text']=text
             with self.assertRaises(ValueError):build_jataka_duka(json.dumps(b,ensure_ascii=False).encode())
+
+    def test_tika_preserves_exact_numbered_pairs_and_excludes_summaries(self):
+        from ingest_jataka import build_jataka_tika
+        source=read_raw('kn-jat.json');b=json.loads(source);x=build_jataka_tika(source)
+        self.assertEqual((len(x['chapters']),len(x['suttas']),len(x['segments'])),(5,50,150))
+        self.assertEqual([r['native_verse_number'] for r in x['segments']],list(range(358,508)))
+        self.assertEqual(x['segments'][0]['id'],'jat3.1#s358')
+        self.assertEqual(x['segments'][0]['bjt_anchor'],'kn-jat/61-2')
+        self.assertEqual(x['segments'][-1]['id'],'jat3.50#s507')
+        self.assertEqual(x['segments'][-1]['bjt_anchor'],'kn-jat/79-4')
+        self.assertEqual(x['recitation_markers_excluded'],6)
+        for row in x['segments']:
+            p,i=row['source_page'],row['source_entry']
+            self.assertEqual(row['pali'],b['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(row['sinhala'],b['pages'][p]['sinh']['entries'][i]['text'])
+            self.assertNotIn('source_entries',row)
+
+    def test_tika_reject_wrong_translation_and_trailing_heading(self):
+        from ingest_jataka import build_jataka_tika
+        for p,i,text in [(61,2,'359. wrong'),(61,5,'2. wrong'),(79,11,'508. wrong')]:
+            b=json.loads(read_raw('kn-jat.json'));b['pages'][p]['sinh']['entries'][i]['text']=text
+            if (p,i)==(79,11):b['pages'][p]['pali']['entries'][i]['text']='508. wrong'
+            with self.assertRaises(ValueError):build_jataka_tika(json.dumps(b,ensure_ascii=False).encode())

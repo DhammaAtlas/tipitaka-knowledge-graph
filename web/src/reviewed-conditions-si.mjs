@@ -1,5 +1,15 @@
 // Sinhala renderings of editorial qualifiers only; no BJT passages.
 export const backfillConditionsSi=Object.freeze({
+  "The speaker attributes his own suffering to unwise cultivation of the mind; the preceding arrow imagery is figurative.": "පෙර ගාථාවේ ඊය උපමාවකි; මෙහි කථිකයා අනුවණ ලෙස සිත වැඩීමෙන් තමාම දුක පමුණුවා ගත් බව දක්වයි.",
+  "The wise person understands the limited gratification and painful consequences of sensual pleasures, which even a rain of coins cannot satisfy.": "කාමයන්ගේ ආස්වාදය අල්ප බවත් දුකට හේතු වන බවත් නුවණැත්තා දනී; ධන වැස්සකින්වත් කාම තෘප්තිය නොලැබේ.",
+  "The wise protect themselves against companions whose association diminishes well-being; BJT specifies bodily and mental happiness.": "කායචිත්ත සුඛය පිරිහීමට හේතු වන පාපමිත්‍ර ඇසුරෙන් නුවණැත්තා ආරක්ෂා වෙයි.",
+  "The speaker recalls food given to fish and the offering of its merit dedicated to her; the story does not promise worldly wealth for every gift.": "මසුන්ට ආහාර දීමෙන් ලැබූ පින තමා වෙත අනුමෝදන් කිරීම කථිකාව සිහි කරයි; සැම දානයකින්ම ලෞකික ධනය ලැබෙන බව මෙයින් නොකියයි.",
+  "The verse explicitly concerns a corrupt mind and the wrongdoing of cheating a brother of inherited property, not mind in general.": "ගාථාව සාමාන්‍ය සිත ගැන නොව දූෂිත සිත හා පියාගේ වස්තුව සොහොයුරාට වංචා කිරීමෙන් දියුණුව නොලැබීම ගැනයි.",
+  "In the snake example, virtue is the stated reason that even the venomous creature is not harmed; this is a scoped narrative example, not guaranteed immunity.": "දරුණු විෂ ඇති නයාට පවා සිල්වත් බැවින් හිංසා නොකරන බව මෙම කතාවේ දක්වයි; සියලු හානිවලින් ආරක්ෂාව සහතික කිරීමක් නොවේ.",
+  "The stanza praises the virtuous person’s relationships and post-mortem good destination; BJT specifies heavenly rebirth.": "සිල්වතා ඥාතීන්ට ප්‍රිය බවත් මිතුරන් අතර බබළන බවත් මරණින් මතු සුගතියෙහි උපදින බවත් දක්වයි.",
+  "The pot simile attributes the fool’s subsequent distress to heedless conduct combined with intoxication and pride.": "සුරාමදය හා උඩඟුකම සමඟ ප්‍රමාදයෙන් කළය බිඳගත් බාලයාගේ පසු දුක මෙහි උපමාවෙන් දැක්වේ.",
+  "Those heedless and infatuated with the diseased body neglect the path to a good destination; the context is favourable rebirth, not necessarily the eightfold path.": "රෝගී සිරුරෙහි මුසපත් වූ ප්‍රමාදීහු සුගතියට මඟ පිරිහෙළති; මෙහි අදාළ වන්නේ සුගති උපතයි.",
+  "The character says the loved one’s anger torments him more than his bodily plight; this is the speaker’s expressed distress, not a universal comparison.": "කථිකයා තම සිරුරේ දුකට වඩා ප්‍රියාවගේ ක්‍රෝධයෙන් තැවෙන බව කියයි; මෙය සියලු දුක් සසඳන පොදු ප්‍රකාශයක් නොවේ.",
   "The royal conduct stanza says to conquer anger by non-anger; BJT glosses non-anger as loving-kindness.": "රාජ චර්යාව පිළිබඳ ගාථාව ක්‍රෝධ නොකිරීමෙන් ක්‍රෝධය ජයගැනීම දක්වයි; බුද්ධ ජයන්ති සිංහල අර්ථය එය මෛත්‍රිය ලෙස දක්වයි.",
   "The same stanza recommends overcoming stinginess by giving, not a claim that every act of giving removes all greed.": "මෙම ගාථාව මසුරුකම දීමෙන් ජයගැනීම දක්වයි; හැම දානයකින්ම සියලු ලෝභය නැසෙන බවක් නොකියයි.",
   "In the list of contrasting royal virtues, truthful speech overcomes false speech.": "රාජ ගුණ විස්තරයේ සත්‍ය වචනයෙන් බොරු වචනය ජයගැනීම දක්වයි.",

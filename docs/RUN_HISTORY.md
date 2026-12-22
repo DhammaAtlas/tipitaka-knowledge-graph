@@ -29,3 +29,5 @@
 
 - 2026-12-22: Jātaka Ekakanipāta candidate joins 150 exact paired native stanzas and 15 vaggas, with ten reviewed semantic links and 56 verified lexical mentions; distinguishes trailing BJT headings from verse rows and defers high-cardinality Sutta title indexes. Candidate only until the queue records exact CI and public deployment.
 - 2026-12-22: Dukanipāta candidate: 100 native story headings, 207 numbered stanzas, 206 exact bilingual receipts, including the unsplit 249–250 range; checked 11 scoped semantic claims. Native heading punctuation exception 48-11 explicitly validated. See queue and verification report for release status.
+
+- 2026-12-22: Jātakapāli Tikanipāta candidate: 50 source-numbered stories, 150 exact 1:1 bilingual passages (358–507), 40 verified lexical mentions and ten scoped semantic claims. Non-numbered recitation verses excluded; no commentary equivalence asserted. Deferred Udāna and Itivuttaka exact title catalogs to retain both startup budgets. Queue tracks promotion and verified live release separately.

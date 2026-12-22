@@ -70,3 +70,21 @@ test('Dukanipāta inline range requires exact coordinates and native continuatio
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,record:{...locator.record,bjt_anchor_end:'kn-jat/45-4'}}),/does not match/);
 });
+
+import {buildJatakaTikaMap} from './jat-source.mjs';
+test('Tikanipāta validates 150 numbered pairs, trailing heading, and excludes all recitations',()=>{
+ const map=buildJatakaTikaMap(JSON.parse(raw)),book=JSON.parse(raw);
+ assert.equal(map.size,150);assert.equal(map.get('jat3.1#s358').bjt_anchor,'kn-jat/61-2');assert.equal(map.get('jat3.50#s507').bjt_anchor,'kn-jat/79-4');
+ for(const pair of map.values()){const [p,i]=pair.bjt_anchor.split('/')[1].split('-').map(Number);assert.equal(pair.pali,book.pages[p].pali.entries[i].text);assert.equal(pair.sinhala,book.pages[p].sinh.entries[i].text);assert(!pair.source_entries);}
+ for(const i of [2,5]){const bad=JSON.parse(raw);bad.pages[61].sinh.entries[i].text='9. wrong';assert.throws(()=>buildJatakaTikaMap(bad),/alignment/);}
+});
+test('Tikanipāta inline receipt respects scoped native locator',async()=>{
+ const tika=JSON.parse(readFileSync(new URL('../../packs/jat-3.json',import.meta.url)));
+ const source={...tika.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat.json',reader:'jat-3',page_count:102};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-tika-test',manifest:{collections:{jat:{...pack,source:{...source,reader:'jat'}},'jat-3':{...tika,source}}}});
+ const row=buildJatakaTikaMap(JSON.parse(raw)).get('jat3.1#s358');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(raw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-3'}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,bjt_anchor:'kn-jat/61-3'}),/does not match/);
+});

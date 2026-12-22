@@ -62,3 +62,29 @@ export function buildJatakaDukaMap(book){
  if(pending.length||group!==10||closed!==10||story!==100||next!==358||map.size!==206||ranges!==1)bad();
  return map;
 }
+
+// Tikanipāta: all 150 numbered stanzas are one-to-one bilingual pairs.
+export function buildJatakaTikaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Tikanipāta alignment.');};
+ if(book?.filename!=='kn-jat'||book.pages?.length!==102||book.pages[61]?.pali?.entries?.[0]?.text!=='3. තිකනිපාතො'||book.pages[80]?.pali?.entries?.[0]?.text!=='4. චතුක්කනිපාතො')bad();
+ const map=new Map(),summary=new Set(['64-9','67-14','71-10','75-12','79-8','79-11']);
+ let group=0,closed=0,next=358,story=0,pending=[],summaries=0;
+ for(let page=61;page<=79;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],m=numbered.exec(x.text),n=numbered.exec(y.text);
+   if(x.type==='heading'&&x.level===2){
+    if(pending.length||!m||!n||+m[1]!==group+1||m[1]!==n[1]||y.type!=='heading'||closed!==group)bad();group++;
+   }else if(x.type==='gatha'&&m){
+    const v=+m[1];if(!group||closed===group||v!==next||!n||m[1]!==n[1]||y.type!=='paragraph')bad();
+    pending.push({v,pair:{bjt_anchor:'kn-jat/'+page+'-'+i,pali:x.text,sinhala:y.text}});next++;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(pending.length!==3||!m||!n||m[1]!==n[1]||+m[1]!==((story-1)%10)+1||y.type!=='heading'||group!==Math.floor((story-1)/10)+1)bad();
+    for(const {v,pair} of pending){const sutta_ref='jat3.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];
+   }else if(x.type==='centered'&&x.level===1&&group&&closed<group){if(pending.length||story!==group*10||y.type!=='centered')bad();closed++;}
+   else if(x.type==='gatha'){if(pending.length||closed!==group||!summary.has(page+'-'+i)||y.type!=='paragraph')bad();summaries++;}
+  }
+ }
+ if(pending.length||group!==5||closed!==5||story!==50||next!==508||map.size!==150||summaries!==6)bad();return map;
+}

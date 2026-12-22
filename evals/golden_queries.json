@@ -257,6 +257,9 @@
     {"id":"path-jat-conditioned-impermanence","tool":"find_sutta_path","args":{"from_concept":"sankhara","to_concept":"anicca","directed":true,"collection":"jat"},"expect":{"kind":"path","first":["sankhara","described_as","anicca","jat1.95#s95"],"direction":"forward"}},
     {"id":"receipt-jat-duka-first","tool":"get_verse_receipt","args":{"ref":"jat2.1#s151","collection":"jat-2"},"expect":{"kind":"receipt","ref":"jat2.1#s151","anchor":"kn-jat/30-2"}},
     {"id":"receipt-jat-duka-range","tool":"get_verse_receipt","args":{"ref":"jat2.49#s249","collection":"jat-2"},"expect":{"kind":"receipt","ref":"jat2.49#s249","anchor":"kn-jat/45-2","anchor_end":"kn-jat/45-3"}},
-    {"id":"path-jat-duka-nonanger","tool":"find_sutta_path","args":{"from_concept":"akkodha","to_concept":"kodha","directed":true,"collection":"jat-2"},"expect":{"kind":"path","first":["akkodha","quells","kodha","jat2.1#s152"],"direction":"forward"}}
+    {"id":"path-jat-duka-nonanger","tool":"find_sutta_path","args":{"from_concept":"akkodha","to_concept":"kodha","directed":true,"collection":"jat-2"},"expect":{"kind":"path","first":["akkodha","quells","kodha","jat2.1#s152"],"direction":"forward"}},
+    {"id":"receipt-jat-tika-first","tool":"get_verse_receipt","args":{"ref":"jat3.1#s358","collection":"jat-3"},"expect":{"kind":"receipt","ref":"jat3.1#s358","anchor":"kn-jat/61-2"}},
+    {"id":"receipt-jat-tika-last","tool":"get_verse_receipt","args":{"ref":"jat3.50#s507","collection":"jat-3"},"expect":{"kind":"receipt","ref":"jat3.50#s507","anchor":"kn-jat/79-4"}},
+    {"id":"path-jat-tika-unwise-mind","tool":"find_sutta_path","args":{"from_concept":"citta","to_concept":"dukkha","directed":true,"collection":"jat-3"},"expect":{"kind":"path","first":["citta","causes","dukkha","jat3.1#s360"],"direction":"forward"}}
   ]
 }

@@ -25,14 +25,14 @@ class PacksAndOntologyTest(unittest.TestCase):
         return json.loads((ROOT/'graph'/name).read_text(encoding='utf-8'))
 
     def test_manifest_dispatch_and_record_map(self):
-        self.assertEqual([p.id for p in PACKS],['dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10','thag-11','thag-12','thag-13','thag-14','thag-16','thag-20','thag-30','thag-40','thag-50','thag-60','thag-70','thig','thig-3-4','thig-5','thig-6','thig-7','thig-8-11','vv','vv-2','vv-3','vv-4','vv-5','vv-6','vv-7','pv','pv-2','pv-3','pv-4','bv','bv-1-3','bv-4-6','bv-7-9','bv-10-12','bv-13-15','bv-16-18','bv-19-21','bv-22-24','bv-closing','cp','jat','jat-2'])
-        self.assertEqual([len(p.rows(self.index)) for p in PACKS],[423,618,815,262,205,459,210,171,96,240,146,64,59,72,98,40,27,10,77,12,24,14,30,34,254,110,40,56,70,73,66,37,72,55,24,337,154,115,144,168,190,66,173,94,282,130,298,267,116,128,127,134,114,112,123,131,55,350,150,206])
+        self.assertEqual([p.id for p in PACKS],['dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10','thag-11','thag-12','thag-13','thag-14','thag-16','thag-20','thag-30','thag-40','thag-50','thag-60','thag-70','thig','thig-3-4','thig-5','thig-6','thig-7','thig-8-11','vv','vv-2','vv-3','vv-4','vv-5','vv-6','vv-7','pv','pv-2','pv-3','pv-4','bv','bv-1-3','bv-4-6','bv-7-9','bv-10-12','bv-13-15','bv-16-18','bv-19-21','bv-22-24','bv-closing','cp','jat','jat-2','jat-3'])
+        self.assertEqual([len(p.rows(self.index)) for p in PACKS],[423,618,815,262,205,459,210,171,96,240,146,64,59,72,98,40,27,10,77,12,24,14,30,34,254,110,40,56,70,73,66,37,72,55,24,337,154,115,144,168,190,66,173,94,282,130,298,267,116,128,127,134,114,112,123,131,55,350,150,206,150])
         self.assertEqual(set(receipt_index(self.index)),set(self.graph['anchors']))
 
     def test_candidate_telemetry_closes_for_every_pack(self):
         self.assertGreaterEqual(sum(self.report['collections'][k]['verified_edges'] for k in ('dhp','ud','iti')),3245)
         self.assertGreaterEqual(self.report['semantic_summary']['edges_with_receipts'],151)
-        self.assertEqual(self.report['total_exact_receipts'],9227)
+        self.assertEqual(self.report['total_exact_receipts'],9377)
         self.assertEqual(sum(p['candidate_edges'] for p in self.report['collections'].values()),self.report['total_edges_extracted'])
         for pack in PACKS:
             book=self.report['collections'][pack.id]
