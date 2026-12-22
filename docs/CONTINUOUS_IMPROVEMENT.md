@@ -23,3 +23,7 @@ With Pāyāsivagga included, the unmodified core format exceeded the existing we
 ### 2026-12-22 · Compact MCP comparison receipt dictionaries
 
 Version 3 stores common prefixes of adjacent receipt IDs in the already ordered comparison dictionaries. It does not reorder or remove any examples, source anchors, range metadata, or predicates. Older v1 and v2 cores remain readable, while malformed v3 prefix locators fail closed. With Buddhavaṃsa 22–24 included, the MCP core fell from 97,837 to 94,288 gzip bytes against the unchanged 98,304-byte limit. The browser core is 65,248 of 65,536 gzip bytes; browser headroom remains narrow. These are bundle sizes, not measured network or render latency.
+
+### 2026-12-22 · Compact browser receipt indexes
+
+The browser locator wire format preserves receipt order, range metadata and external publisher paths. It stores shared prefixes of adjacent receipt IDs and signed deltas for local coordinates, while retaining older decoders. This reduced the closing-shard prototype from 65,931 to 64,799 gzip bytes after also quarantining two scope mismatches. The prior published browser core was 65,248 bytes. The limit stays at 65,536; MCP and Worker remain below their existing limits. These are bundle sizes, not measured load latency.

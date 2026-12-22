@@ -2,6 +2,7 @@
 const legacyEncoding='scoped-locators-v1';
 const dictionaryEncoding='scoped-locators-v2';
 export const coreMetadataEncoding='scoped-locators-v3';
+export const browserLocatorEncoding='browser-locators-v1';
 const knownKinds=['verse','segment'];
 const filePattern=/^[a-z][a-z0-9-]{1,34}$/;
 const posPattern=/^(0|[1-9][0-9]{0,4})-(0|[1-9][0-9]{0,4})$/;
@@ -22,6 +23,69 @@ const anchorParts=(a)=>{
 const indexed=(list,i)=>count(i)&&i<list.length?list[i]:fail();
 const compactAnchor=(a,f)=>{const [from,pos]=anchorParts(a);return f===from?pos:a;};
 const expandAnchor=(a,f)=>{if(typeof a==='string'&&posPattern.test(a))return f+'/'+a;anchorParts(a);return a;};
+
+// Preserve insertion order used by the edge columns. Local publisher
+// coordinates use signed page deltas; other publisher paths stay explicit.
+const locatorDigits='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const zig=n=>n>=0?2*n:-2*n-1;
+const unzig=n=>n%2?-(n+1)/2:n/2;
+function encodeLocatorInt(n){
+ if(!count(n))fail();
+ let out='';
+ while(n>=31){out+=locatorDigits[31+n%31];n=Math.floor(n/31);}
+ return out+locatorDigits[n];
+}
+function decodeLocatorInts(value,fields){
+ if(typeof value!=='string'||value.length<fields||value.length>fields*11)fail();
+ let n=0,place=1;
+ const out=[];
+ for(const ch of value){
+  const digit=locatorDigits.indexOf(ch);
+  if(digit<0||out.length===fields)fail();
+  n+=(digit%31)*place;
+  if(!count(n))fail();
+  if(digit>=31){place*=31;if(!count(place))fail();}
+  else{if(place>1&&digit===0)fail();out.push(n);n=0;place=1;}
+ }
+ if(place!==1||out.length!==fields)fail();
+ return out;
+}
+function packBrowserLocatorRows(meta){
+ let previous='',oldBook=0,oldPage=0;
+ return Object.entries(meta).map(([ref,[book,kind,anchor,...tail]])=>{
+  const n=packCommonLength(previous,ref),start=encodeLocatorInt(zig(book-oldBook))+encodeLocatorInt(kind);
+  previous=ref;oldBook=book;
+  if(!posPattern.test(anchor))return [n,ref.slice(n),start+'!'+anchor,...tail];
+  const [page,entry]=anchor.split('-').map(Number);
+  const wire=start+encodeLocatorInt(zig(page-oldPage))+encodeLocatorInt(entry);
+  oldPage=page;
+  return [n,ref.slice(n),wire,...tail];
+ });
+}
+function unpackBrowserLocatorRows(list){
+ if(!Array.isArray(list))fail();
+ let previous='',book=0,page=0;const seen=new Set();
+ return Object.fromEntries(list.map(row=>{
+  if(!Array.isArray(row)||![3,4,6].includes(row.length))fail();
+  const [n,suffix,wire,...tail]=row;
+  if(!count(n)||n>previous.length||typeof suffix!=='string'||typeof wire!=='string')fail();
+  const ref=previous.slice(0,n)+suffix;
+  if(!ref||seen.has(ref)||packCommonLength(previous,ref)!==n)fail();
+  seen.add(ref);previous=ref;
+  const parts=wire.split('!');
+  if(parts.length>2)fail();
+  const [delta,k,p,i]=decodeLocatorInts(parts[0],parts.length===1?4:2);
+  book+=unzig(delta);if(!count(book))fail();
+  let anchor;
+  if(parts.length===1){
+   page+=unzig(p);anchor=page+'-'+i;
+   if(!posPattern.test(anchor))fail();
+  }else{
+   anchor=parts[1];anchorParts(anchor);
+  }
+  return [ref,[book,k,anchor,...tail]];
+ }));
+}
 
 export function compactCoreMetadata(raw){
  if(Object.hasOwn(raw,'metadata_encoding'))fail();
@@ -50,7 +114,7 @@ export function compactCoreMetadata(raw){
   if(Object.keys(unknown).length||!count(verified_edges)||!count(distinct_receipts)||!object(relation_counts))fail();
   return [b,[verified_edges,verified_edges===distinct_receipts?null:distinct_receipts,relation_counts,packExamples(examples,filename(collections,b))]];
  })]):undefined;
- if(!compare_summary)return {...raw,record_metadata,metadata_encoding:legacyEncoding};
+ if(!compare_summary)return {...raw,record_metadata:packBrowserLocatorRows(record_metadata),metadata_encoding:browserLocatorEncoding};
  const byBook=new Map();
  for(const perBook of Object.values(compare_summary))for(const [book,row] of Object.entries(perBook)){
   if(!byBook.has(book))byBook.set(book,new Map());
@@ -109,12 +173,13 @@ function unpackExamples(text,pool){
 
 export function restoreCoreMetadata(raw){
  if(!Object.hasOwn(raw??{},'metadata_encoding'))return raw;
+ const browser=raw.metadata_encoding===browserLocatorEncoding;
  const frontcoded=raw.metadata_encoding===coreMetadataEncoding;
  const dictionary=frontcoded||raw.metadata_encoding===dictionaryEncoding;
- if(![legacyEncoding,dictionaryEncoding,coreMetadataEncoding].includes(raw.metadata_encoding)||!object(raw.collections)||
+ if(![legacyEncoding,dictionaryEncoding,coreMetadataEncoding,browserLocatorEncoding].includes(raw.metadata_encoding)||!object(raw.collections)||
     (dictionary?(!object(raw.example_dictionary)||!object(raw.compare_summary)):Object.hasOwn(raw,'example_dictionary')))fail();
  const collections=raw.collections, books=Object.keys(collections);
- const record_metadata=entries(raw.record_metadata,([ref,row])=>{
+ const record_metadata=entries(browser?unpackBrowserLocatorRows(raw.record_metadata):raw.record_metadata,([ref,row])=>{
   if(!Array.isArray(row)||![3,4,6].includes(row.length))fail();
   const [i,k,a,sid,source_entries,end]=row, collection=indexed(books,i),kind=indexed(knownKinds,k),file=filename(collections,collection);
   if(sid!==undefined&&sid!==null&&(typeof sid!=='string'||!sid.trim()))fail();

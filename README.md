@@ -1,6 +1,6 @@
 # Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, Sutta Nipāta, Khuddakapāṭha, Theragāthā, Therīgāthā, complete Vimānavatthu, and complete Petavatthu**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
+A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, Sutta Nipāta, Khuddakapāṭha, Theragāthā, Therīgāthā, complete Vimānavatthu, complete Petavatthu, and Buddhavaṃsa**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
 
 ## Hosted explorer
 

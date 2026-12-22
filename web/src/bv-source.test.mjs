@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
-import {buildBvTwentyTwoToTwentyFourMap,buildBvNineteenToTwentyOneMap,buildBvSixteenToEighteenMap,buildBvThirteenToFifteenMap,buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
+import {buildBvClosingMap,buildBvTwentyTwoToTwentyFourMap,buildBvNineteenToTwentyOneMap,buildBvSixteenToEighteenMap,buildBvThirteenToFifteenMap,buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
 import {normalizeManifest} from './manifest.mjs';
 import {createInlineReceiptLoader} from './inline-source.mjs';
 
@@ -194,4 +194,23 @@ test('Buddhavaṃsa 22–24 replays 131 exact pairs and excludes Gotama', {skip:
  }
  book.pages[116].pali.entries[0].text='26. Incorrect next chapter';
  assert.throws(()=>buildBvTwentyTwoToTwentyFourMap(book),/Unexpected Buddhavaṃsa/);
+});
+
+test('Buddhavaṃsa closing reproduces all 55 exact pairs but never quotes the colophon as a verse',{skip:!raw},async()=>{
+ const book=JSON.parse(raw),map=buildBvClosingMap(book);
+ assert.equal(map.size,55);
+ assert.equal(map.get('bv25.25#s01').bjt_anchor,'kn-bv/116-1');
+ assert.equal(map.get('bv25.27#s13').bjt_anchor,'kn-bv/122-3');
+ assert(!map.has('bv25.27#s14'));
+ const manifest=normalizeManifest({schema_version:2,build_id:'bv-closing-test',manifest:{collections:{bv:meta,
+   'bv-closing':{...meta,ref_prefix:'bv25.',source:{...meta.source,reader:'bv-closing'}}}}});
+ const load=createInlineReceiptLoader({digest:bytes=>webcrypto.subtle.digest('SHA-256',bytes),fetchSource:async()=>new Response(raw)});
+ for(const r of map.values()){
+  const [p,i]=r.bjt_anchor.split('/')[1].split('-').map(Number);
+  assert.equal(r.pali,book.pages[p].pali.entries[i].text);
+  assert.equal(r.sinhala,book.pages[p].sinh.entries[i].text);
+  assert.deepEqual(await load({manifest,sutta_ref:r.sutta_ref,bjt_anchor:r.bjt_anchor,record:{collection:'bv-closing'}}),r);
+ }
+ book.pages[122].pali.entries[5].text='Different book colophon';
+ assert.throws(()=>buildBvClosingMap(book),/Unexpected Buddhavaṃsa/);
 });

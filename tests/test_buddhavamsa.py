@@ -164,3 +164,18 @@ class BuddhavamsaTests(unittest.TestCase):
         book['pages'][116]['sinh']['entries'][0]['text']='26. Wrong next heading'
         with self.assertRaises(ValueError):
             build_buddhavamsa_twenty_two_to_twenty_four(json.dumps(book),None)
+
+    def test_closing_scopes_all_55_pairs_and_excludes_book_colophon(self):
+        from ingest_buddhavamsa import build_buddhavamsa_closing
+        out=build_buddhavamsa_closing(self.raw,None)
+        self.assertEqual([r['segment_count'] for r in out['suttas']],[24,18,13])
+        self.assertEqual(out['range_receipts'],0)
+        self.assertEqual(out['segments'][-1]['bjt_anchor'],'kn-bv/122-3')
+        book=json.loads(self.raw)
+        for r in out['segments']:
+            p,i=r['source_page'],r['source_entry']
+            self.assertEqual(r['pali'],book['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(r['sinhala'],book['pages'][p]['sinh']['entries'][i]['text'])
+        book['pages'][122]['pali']['entries'][5]['text']='Different book colophon'
+        with self.assertRaises(ValueError):
+            build_buddhavamsa_closing(json.dumps(book),None)

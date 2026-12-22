@@ -52,3 +52,17 @@ test('v3 preserves similarly prefixed receipt IDs and rejects corrupt prefix loc
   assert.throws(()=>restoreCoreMetadata(x),/Invalid packed/);
  }
 });
+
+test('browser locator transport preserves record-index order, external anchors and range tails',()=>{
+ const {compare_summary,...input}=structuredClone(fixture);
+ input.record_metadata['vv3.1#s12']={...input.record_metadata[range],bjt_anchor:'kn-other/2-9'};
+ input.record_metadata['vv4.1#s02']={...input.record_metadata[simple],bjt_anchor:'kn-vv/2-1'};
+ const wire=compactCoreMetadata(input);
+ assert.equal(wire.metadata_encoding,'browser-locators-v1');
+ assert.deepEqual(restoreCoreMetadata(wire),input);
+ assert.deepEqual(Object.keys(restoreCoreMetadata(wire).record_metadata),Object.keys(input.record_metadata));
+ for(const change of [x=>x[1][0]=999,x=>x[2][2]='a!../../raw',x=>x.pop()&&x[0].push(null,null)]){
+  const rows=structuredClone(wire.record_metadata);change(rows);
+  assert.throws(()=>restoreCoreMetadata({...wire,record_metadata:rows}),/Invalid packed/);
+ }
+});

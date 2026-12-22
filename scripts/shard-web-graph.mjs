@@ -4,7 +4,7 @@ import {compactCoreEditorial,coreEditorialEncoding} from '../web/src/core-editor
 import {coreScriptEncoding,compactViewerScript} from '../web/src/core-script.mjs';
 import {coreCatalogEncoding,compactViewerCatalog} from '../web/src/core-catalog.mjs';
 import {coreAnchorEncoding,compactCoreAnchors} from '../web/src/core-anchors.mjs';
-import {coreMetadataEncoding,compactCoreMetadata} from '../web/src/core-metadata.mjs';
+import {coreMetadataEncoding,browserLocatorEncoding,compactCoreMetadata} from '../web/src/core-metadata.mjs';
 // Generate disposable viewer assets. Public bundles deliberately carry no BJT
 // passages: Path Nirvana does not grant redistribution of the Sinhala text.
 import {mkdir,readFile,writeFile,readdir,rm} from 'node:fs/promises';
@@ -88,7 +88,7 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
     return [book,'data/collections/'+book+'.json'];
   }));
   const manifest=makeManifest(old,{allowFixtures});
-  const manifestBytes=JSON.stringify({schemaVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,coreCatalogEncoding,coreScriptEncoding,coreEditorialEncoding,manifest,old,includeQuotes});
+  const manifestBytes=JSON.stringify({schemaVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,browserLocatorEncoding,coreCatalogEncoding,coreScriptEncoding,coreEditorialEncoding,manifest,old,includeQuotes});
   const build_id=createHash('sha256').update(manifestBytes).digest('hex');
   const bucket=collection=>({collection,schema_version:schemaVersion,build_id,nodes:[],edges:[],anchors:{},record_metadata:{},receipts:{}});
   const shards=new Map(Object.keys(web_shards).map(book=>[book,bucket(book)]));

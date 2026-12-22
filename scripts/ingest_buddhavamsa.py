@@ -187,3 +187,53 @@ TWENTY_TWO_TO_TWENTY_FOUR=((22,103,106,5,39,'Kakusandha'),(23,107,110,6,41,'Ko�
 
 def build_buddhavamsa_twenty_two_to_twenty_four(raw, _crosswalk):
     return _build_biographies(raw,TWENTY_TWO_TO_TWENTY_FOUR,116,25,'bv22.',None,131)
+
+
+CLOSING=(
+ (25,116,118,3,24,'Gotama Buddhavaṃsa','25. ගොතම බුද්ධවංසො','ගොතම බුද්ධවංසො පඤ්චවීසතිමො.'),
+ (26,119,120,7,18,'Buddhapakiṇṇaka · Miscellany','බුද්ධපකිණ්ණක කණ්ඩො','බුද්ධපකිණ්ණකකණ්ඩො නිට්ඨිතො.'),
+ (27,121,122,4,13,'Dhātubhājanīya · Relic Distribution','ධාතුභාජනීය කථා','ධාතුභාජනීයකථා නිට්ඨිතා.'),
+)
+
+def build_buddhavamsa_closing(raw, _crosswalk):
+    book=json.loads(raw)
+    pages=book['pages']
+    if book.get('filename')!=FILE or len(pages)!=123:
+        raise ValueError('Unexpected Buddhavaṃsa closing source')
+    def lanes(p):
+        a,b=(pages[p][lane]['entries'] for lane in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unequal Buddhavaṃsa closing lanes')
+        return a,b
+    def boundary(p,i,kind,level,exact):
+        x,y=(l[i] for l in lanes(p))
+        if any(r['type']!=kind or r.get('level')!=level or not r['text'].strip() for r in (x,y)) or x['text']!=exact:
+            raise ValueError('Invalid Buddhavaṃsa closing boundary')
+        return x['text'].removeprefix('25. '),y['text'].removeprefix('25. ')
+    boundary(122,5,'centered',2,'බුද්ධවංසො නිට්ඨිතො.')
+    chapters=[];suttas=[];segments=[]
+    for k,first,last,end,count,en,h,c in CLOSING:
+        ptxt,stxt=boundary(first,0,'heading',2,h)
+        boundary(last,end,'centered',1,c)
+        if len(lanes(last)[0])!=end+1+(k==27):
+            raise ValueError('Unexpected rows after Buddhavaṃsa closing')
+        sid=f'bv25.{k}'
+        # Historical ordinals already used by the twenty-four biography records stop at 26.
+        ch=dict(id=f'bv-vagga-{k+2:02d}',number=k+2,pali=ptxt,sinhala=stxt,english=en)
+        chapters.append(ch);part=[]
+        for p in range(first,last+1):
+            a,b=lanes(p)
+            for i in range(int(p==first),end if p==last else len(a)):
+                x,y=a[i],b[i];n=len(part)+1;prefix=f'{n}. '
+                if x['type']!='gatha' or y['type']!='paragraph' or any(not r['text'].startswith(prefix)
+                      or not r['text'][len(prefix):].strip() for r in (x,y)):
+                    raise ValueError(f'Unexpected Buddhavaṃsa closing verse {p}-{i}')
+                part.append(dict(id=f'{sid}#s{n:02d}',chapter_id=ch['id'],sutta_id=sid,type='gatha',
+                    source_page=p,source_entry=i,printed_page=pages[p]['pageNum'],native_verse_number=n,
+                    pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(FILE,(p,i)),anchor_origin='native_bjt_paired_row'))
+        if len(part)!=count:raise ValueError('Unexpected Buddhavaṃsa closing extent')
+        suttas.append(dict(id=sid,chapter_id=ch['id'],pali=ptxt,sinhala=stxt,english=en,
+            heading_anchor=native_anchor(FILE,(first,0)),first_segment_ref=part[0]['id'],
+            bjt_anchor=part[0]['bjt_anchor'],anchor_origin='bjt_heading_fallback',segment_count=len(part)))
+        segments.extend(part)
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=55,prose_rows=0,
+                range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)

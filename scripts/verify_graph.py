@@ -15,6 +15,9 @@ EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_p
 # Bilingual spellings in these exact new receipts name people, a monastery,
 # or a royal title; they do not attest the canonical concept.
 BV_NAME_OVERLAP={
+    ('bv25.25#s19','bhikkhu'),('bv25.27#s07','wheel'),
+    ('bv25.25#s19','citta'),('bv25.26#s01','tanha'),
+    ('bv25.26#s12','dhamma'),('bv25.26#s18','dhamma'),
     ('bv22.22#s18','citta'),('bv22.23#s20','citta'),('bv22.24#s24','citta'),
     ('bv22.24#s01','dhamma'),('bv22.24#s11','dhamma'),('bv22.24#s11','kusala'),
     ('bv19.19#s21','citta'),('bv19.20#s20','citta'),
@@ -403,6 +406,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv_closing=index['buddhavamsa_closing']
+    by_book['bv-closing'].update(scope='BJT Buddhavaṃsa closing sections: Gotama (24), Miscellany (18), Relic Distribution (13). Source-array pages 116–122; 55 exact one-to-one pairs. Headings, section closings and book colophon excluded.',
+        suttas=len(bv_closing['suttas']),segments=len(bv_closing['segments']),book_groups=len(bv_closing['chapters']),numbered_pali_entries=55,range_receipts=0)
     bv_eighth=index['buddhavamsa_twenty_two_to_twenty_four']
     by_book['bv-22-24'].update(scope='BJT Buddhavaṃsa chapters 22–24: Kakusandha, Koṇāgamana and Kassapa. Source-array pages 103–115 contain 131 numbered Pāli rows with 131 exact 1:1 Sinhala translations; headings and closings excluded.',
         suttas=len(bv_eighth['suttas']),segments=len(bv_eighth['segments']),book_groups=len(bv_eighth['chapters']),numbered_pali_entries=131,range_receipts=0)

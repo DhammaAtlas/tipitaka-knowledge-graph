@@ -122,3 +122,39 @@ export function buildBvNineteenToTwentyOneMap(book){
 export function buildBvTwentyTwoToTwentyFourMap(book){
  return buildBvBiographyMap(book,[[22,103,106,5,39],[23,107,110,6,41],[24,111,115,5,51]],116,25,'bv22.',null,131);
 }
+
+export function buildBvClosingMap(book){
+ const fail=()=>{throw Error('Unexpected Buddhavaṃsa closing layout.');};
+ if(book?.filename!=='kn-bv'||book.pages?.length!==123)fail();
+ const lanes=p=>{
+  const x=['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries);
+  if(!Array.isArray(x[0])||!Array.isArray(x[1])||x[0].length!==x[1].length)fail();
+  return x;
+ };
+ const boundary=(p,i,kind,level,expected)=>{
+  const a=lanes(p).map(x=>x[i]);
+  if(!a.every(r=>r?.type===kind&&r.level===level&&r.text?.trim())||a[0].text!==expected)fail();
+ };
+ boundary(122,5,'centered',2,'බුද්ධවංසො නිට්ඨිතො.');
+ const map=new Map();
+ for(const [n,first,last,end,total,h,c] of [
+  [25,116,118,3,24,'25. ගොතම බුද්ධවංසො','ගොතම බුද්ධවංසො පඤ්චවීසතිමො.'],
+  [26,119,120,7,18,'බුද්ධපකිණ්ණක කණ්ඩො','බුද්ධපකිණ්ණකකණ්ඩො නිට්ඨිතො.'],
+  [27,121,122,4,13,'ධාතුභාජනීය කථා','ධාතුභාජනීයකථා නිට්ඨිතා.'],
+ ]){
+  boundary(first,0,'heading',2,h);boundary(last,end,'centered',1,c);
+  if(lanes(last)[0].length!==end+1+Number(n===27))fail();
+  let v=1;
+  for(let p=first;p<=last;p++){
+   const [a,b]=lanes(p);
+   for(let i=Number(p===first);i<(p===last?end:a.length);i++,v++){
+    const x=a[i],y=b[i],prefix=v+'. ';
+    if(x?.type!=='gatha'||y?.type!=='paragraph'||![x,y].every(q=>q.text?.startsWith(prefix)&&q.text.slice(prefix.length).trim()))fail();
+    const sutta_ref='bv25.'+n+'#s'+String(v).padStart(2,'0');
+    map.set(sutta_ref,Object.freeze({sutta_ref,bjt_anchor:'kn-bv/'+p+'-'+i,pali:x.text,sinhala:y.text}));
+   }
+  }
+  if(v!==total+1)fail();
+ }
+ return map;
+}
