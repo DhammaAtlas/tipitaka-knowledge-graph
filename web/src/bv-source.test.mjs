@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
-import {buildBvNineteenToTwentyOneMap,buildBvSixteenToEighteenMap,buildBvThirteenToFifteenMap,buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
+import {buildBvTwentyTwoToTwentyFourMap,buildBvNineteenToTwentyOneMap,buildBvSixteenToEighteenMap,buildBvThirteenToFifteenMap,buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
 import {normalizeManifest} from './manifest.mjs';
 import {createInlineReceiptLoader} from './inline-source.mjs';
 
@@ -175,4 +175,23 @@ test('Buddhavaṃsa 19–21 replays every exact pair and excludes Kakusandha', {
  }
  book.pages[99].sinh.entries[1].text='2. Wrong verse number';
  assert.throws(()=>buildBvNineteenToTwentyOneMap(book),/Unexpected Buddhavaṃsa/);
+});
+
+test('Buddhavaṃsa 22–24 replays 131 exact pairs and excludes Gotama', {skip:!raw},async()=>{
+ const book=JSON.parse(raw),map=buildBvTwentyTwoToTwentyFourMap(book);
+ assert.equal(map.size,131);
+ assert.equal(map.get('bv22.22#s01').bjt_anchor,'kn-bv/103-1');
+ assert.equal(map.get('bv22.24#s51').bjt_anchor,'kn-bv/115-4');
+ assert(!map.has('bv22.25#s01'));
+ const manifest=normalizeManifest({schema_version:2,build_id:'bv2224-test',manifest:{collections:{bv:meta,
+   'bv-22-24':{...meta,ref_prefix:'bv22.',source:{...meta.source,reader:'bv-22-24'}}}}});
+ const load=createInlineReceiptLoader({digest:bytes=>webcrypto.subtle.digest('SHA-256',bytes),fetchSource:async()=>new Response(raw)});
+ for(const r of map.values()){
+  const [p,i]=r.bjt_anchor.split('/')[1].split('-').map(Number);
+  assert.equal(r.pali,book.pages[p].pali.entries[i].text);
+  assert.equal(r.sinhala,book.pages[p].sinh.entries[i].text);
+  assert.deepEqual(await load({manifest,sutta_ref:r.sutta_ref,bjt_anchor:r.bjt_anchor,record:{collection:'bv-22-24'}}),r);
+ }
+ book.pages[116].pali.entries[0].text='26. Incorrect next chapter';
+ assert.throws(()=>buildBvTwentyTwoToTwentyFourMap(book),/Unexpected Buddhavaṃsa/);
 });

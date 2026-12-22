@@ -118,3 +118,7 @@ export function buildBvSixteenToEighteenMap(book){
 export function buildBvNineteenToTwentyOneMap(book){
  return buildBvBiographyMap(book,[[19,91,94,7,41],[20,95,98,6,40],[21,99,102,10,42]],103,22,'bv19.',null,123);
 }
+
+export function buildBvTwentyTwoToTwentyFourMap(book){
+ return buildBvBiographyMap(book,[[22,103,106,5,39],[23,107,110,6,41],[24,111,115,5,51]],116,25,'bv22.',null,131);
+}

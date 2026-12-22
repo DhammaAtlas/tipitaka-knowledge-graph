@@ -1,6 +1,7 @@
 // Versioned, lossless packing of source-free core locators and MCP comparison rows.
 const legacyEncoding='scoped-locators-v1';
-export const coreMetadataEncoding='scoped-locators-v2';
+const dictionaryEncoding='scoped-locators-v2';
+export const coreMetadataEncoding='scoped-locators-v3';
 const knownKinds=['verse','segment'];
 const filePattern=/^[a-z][a-z0-9-]{1,34}$/;
 const posPattern=/^(0|[1-9][0-9]{0,4})-(0|[1-9][0-9]{0,4})$/;
@@ -64,9 +65,39 @@ export function compactCoreMetadata(raw){
   const index=indexes.get(book), width=exampleWidth(index.size);
   row[3]=row[3].map(ex=>index.get(JSON.stringify(ex)).toString(36).padStart(width,'0')).join('');
  }
- return {...raw,record_metadata,compare_summary,example_dictionary,metadata_encoding:coreMetadataEncoding};
+ const frontcoded=entries(example_dictionary,([book,list])=>[book,packReferencePrefixes(list)]);
+ return {...raw,record_metadata,compare_summary,example_dictionary:frontcoded,metadata_encoding:coreMetadataEncoding};
 }
 
+// Dictionary examples are already deterministically ordered. Preserve that order,
+ // but store the repeated portion of each scoped reference only once.
+function packReferencePrefixes(list){
+ let previous='';
+ return list.map(([ref,...rest])=>{
+  let n=0;
+  while(n<ref.length&&ref[n]===previous[n])n++;
+  previous=ref;
+  return [n,ref.slice(n),...rest];
+ });
+}
+function unpackReferencePrefixes(list){
+ if(!Array.isArray(list))fail();
+ let previous='';
+ return list.map(row=>{
+  if(!Array.isArray(row)||row.length<3||row.length>5)fail();
+  const [n,suffix,...rest]=row;
+  if(!count(n)||n>previous.length||typeof suffix!=='string')fail();
+  const ref=previous.slice(0,n)+suffix;
+  if(!ref||packCommonLength(previous,ref)!==n)fail();
+  previous=ref;
+  return [ref,...rest];
+ });
+}
+function packCommonLength(a,b){
+ let n=0;
+ while(n<b.length&&b[n]===a[n])n++;
+ return n;
+}
 const exampleWidth=size=>Math.max(1,Math.max(0,size-1).toString(36).length);
 function unpackExamples(text,pool){
  if(typeof text!=='string'||!Array.isArray(pool)||!/^[0-9a-z]*$/.test(text))fail();
@@ -78,8 +109,9 @@ function unpackExamples(text,pool){
 
 export function restoreCoreMetadata(raw){
  if(!Object.hasOwn(raw??{},'metadata_encoding'))return raw;
- const dictionary=raw.metadata_encoding===coreMetadataEncoding;
- if(![legacyEncoding,coreMetadataEncoding].includes(raw.metadata_encoding)||!object(raw.collections)||
+ const frontcoded=raw.metadata_encoding===coreMetadataEncoding;
+ const dictionary=frontcoded||raw.metadata_encoding===dictionaryEncoding;
+ if(![legacyEncoding,dictionaryEncoding,coreMetadataEncoding].includes(raw.metadata_encoding)||!object(raw.collections)||
     (dictionary?(!object(raw.example_dictionary)||!object(raw.compare_summary)):Object.hasOwn(raw,'example_dictionary')))fail();
  const collections=raw.collections, books=Object.keys(collections);
  const record_metadata=entries(raw.record_metadata,([ref,row])=>{
@@ -90,10 +122,11 @@ export function restoreCoreMetadata(raw){
   return [ref,{collection,kind,sutta_id:sid??prefix(ref),bjt_anchor:expandAnchor(a,file),
      ...(row.length===6?{source_entries,bjt_anchor_end:expandAnchor(end,file)}:{})}];
  });
+ const pool=frontcoded?entries(raw.example_dictionary,([book,list])=>[book,unpackReferencePrefixes(list)]):raw.example_dictionary;
  const compare_summary=Object.hasOwn(raw,'compare_summary')?entries(raw.compare_summary,([concept,perBook])=>[concept,entries(perBook,([b,row])=>{
   if(!Array.isArray(row)||row.length!==4)fail();
   const [verified_edges,distinct,relation_counts,exampleWire]=row,file=filename(collections,b);
-  const exampleRows=dictionary?unpackExamples(exampleWire,get(raw.example_dictionary,b)):exampleWire;
+  const exampleRows=dictionary?unpackExamples(exampleWire,get(pool,b)):exampleWire;
   if(!count(verified_edges)||(distinct!==null&&!count(distinct))||!object(relation_counts)||!Array.isArray(exampleRows))fail();
   const examples=exampleRows.map(ex=>{
    if(!Array.isArray(ex)||ex.length<2||ex.length>4||typeof ex[0]!=='string')fail();

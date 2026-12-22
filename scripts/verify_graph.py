@@ -15,6 +15,8 @@ EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_p
 # Bilingual spellings in these exact new receipts name people, a monastery,
 # or a royal title; they do not attest the canonical concept.
 BV_NAME_OVERLAP={
+    ('bv22.22#s18','citta'),('bv22.23#s20','citta'),('bv22.24#s24','citta'),
+    ('bv22.24#s01','dhamma'),('bv22.24#s11','dhamma'),('bv22.24#s11','kusala'),
     ('bv19.19#s21','citta'),('bv19.20#s20','citta'),
     ('bv19.20#s34','citta'),('bv19.21#s23','citta'),
     ('bv16.16#s01','dhamma'),('bv16.17#s21','citta'),
@@ -401,6 +403,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv_eighth=index['buddhavamsa_twenty_two_to_twenty_four']
+    by_book['bv-22-24'].update(scope='BJT Buddhavaṃsa chapters 22–24: Kakusandha, Koṇāgamana and Kassapa. Source-array pages 103–115 contain 131 numbered Pāli rows with 131 exact 1:1 Sinhala translations; headings and closings excluded.',
+        suttas=len(bv_eighth['suttas']),segments=len(bv_eighth['segments']),book_groups=len(bv_eighth['chapters']),numbered_pali_entries=131,range_receipts=0)
     bv_seventh=index['buddhavamsa_nineteen_to_twenty_one']
     by_book['bv-19-21'].update(scope='BJT Buddhavaṃsa chapters 19–21: Vipassī, Sikhī and Vessabhū. Source-array pages 91–102 contain 123 numbered Pāli rows with 123 exact one-to-one Sinhala translations. Headings and closing markers are excluded.',
         suttas=len(bv_seventh['suttas']),segments=len(bv_seventh['segments']),book_groups=len(bv_seventh['chapters']),numbered_pali_entries=123,range_receipts=0)

@@ -181,3 +181,9 @@ NINETEEN_TO_TWENTY_ONE=((19,91,94,7,41,'Vipassī'),(20,95,98,6,40,'Sikhī'),(21,
 
 def build_buddhavamsa_nineteen_to_twenty_one(raw, _crosswalk):
     return _build_biographies(raw,NINETEEN_TO_TWENTY_ONE,103,22,'bv19.',None,123)
+
+
+TWENTY_TWO_TO_TWENTY_FOUR=((22,103,106,5,39,'Kakusandha'),(23,107,110,6,41,'Koṇāgamana'),(24,111,115,5,51,'Kassapa'))
+
+def build_buddhavamsa_twenty_two_to_twenty_four(raw, _crosswalk):
+    return _build_biographies(raw,TWENTY_TWO_TO_TWENTY_FOUR,116,25,'bv22.',None,131)

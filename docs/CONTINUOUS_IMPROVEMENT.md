@@ -19,3 +19,7 @@ With Pāyāsivagga included, the unmodified core format exceeded the existing we
 - Buddhavaṃsa opening: Reversible dictionaries compress repeated editorial conditions and selected manifest strings. On the prior corpus, gzip sizes drop from 65,096 to 63,630 bytes (Web) and 93,966 to 92,992 bytes (MCP) without changing runtime values. The new candidate is 64,485 Web / 94,772 MCP gzip bytes. No budget was raised.
 
 - Buddhavaṃsa chapters 4–6: front coding of adjacent wire labels and a reversible marker for editorial conditions that repeat their scope keep the new web core at 64,114 rather than 65,671 gzip bytes. The MCP core is 95,083 gzip bytes. Browsers and MCP restore every original field and still read older wire payloads. The fixed startup budgets are unchanged; future books may require structural index partitioning rather than further text compression.
+
+### 2026-12-22 · Compact MCP comparison receipt dictionaries
+
+Version 3 stores common prefixes of adjacent receipt IDs in the already ordered comparison dictionaries. It does not reorder or remove any examples, source anchors, range metadata, or predicates. Older v1 and v2 cores remain readable, while malformed v3 prefix locators fail closed. With Buddhavaṃsa 22–24 included, the MCP core fell from 97,837 to 94,288 gzip bytes against the unchanged 98,304-byte limit. The browser core is 65,248 of 65,536 gzip bytes; browser headroom remains narrow. These are bundle sizes, not measured network or render latency.

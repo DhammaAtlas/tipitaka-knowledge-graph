@@ -148,3 +148,19 @@ class BuddhavamsaTests(unittest.TestCase):
         book['pages'][103]['pali']['entries'][0]['text']='23. Unexpected chapter'
         with self.assertRaises(ValueError):
             build_buddhavamsa_nineteen_to_twenty_one(json.dumps(book),None)
+
+    def test_twenty_two_to_twenty_four_exact_pairs_and_gotama_boundary(self):
+        from ingest_buddhavamsa import build_buddhavamsa_twenty_two_to_twenty_four
+        out=build_buddhavamsa_twenty_two_to_twenty_four(self.raw,None)
+        self.assertEqual([s['segment_count'] for s in out['suttas']],[39,41,51])
+        self.assertEqual(out['range_receipts'],0)
+        self.assertEqual(out['segments'][0]['bjt_anchor'],'kn-bv/103-1')
+        self.assertEqual(out['segments'][-1]['bjt_anchor'],'kn-bv/115-4')
+        book=json.loads(self.raw)
+        for r in out['segments']:
+            p,i=r['source_page'],r['source_entry']
+            self.assertEqual(r['pali'],book['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(r['sinhala'],book['pages'][p]['sinh']['entries'][i]['text'])
+        book['pages'][116]['sinh']['entries'][0]['text']='26. Wrong next heading'
+        with self.assertRaises(ValueError):
+            build_buddhavamsa_twenty_two_to_twenty_four(json.dumps(book),None)
