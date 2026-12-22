@@ -327,3 +327,29 @@ export function buildJatakaDvadasaMap(book){
  }
  if(pending.length||!closed||story!==10||next!==1782||map.size!==132||summaries!==1)bad();return map;
 }
+
+// Terasakanipāta: ten stories, 151 exact native pairs.
+export function buildJatakaTerasaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Terasakanipāta alignment.');};
+ if(book?.filename!=='kn-jat-11'||book.pages?.length!==74||book.pages[27]?.pali?.entries?.[0]?.text!=='13. තෙරසකනිපාතො'||book.pages[27]?.sinh?.entries?.[0]?.text!=='13. තේරසක නිපාතය'||book.pages[44]?.pali?.entries?.[0]?.text!=='14. පකිණ්ණකනිපාතො'||book.pages[44]?.sinh?.entries?.[0]?.text!=='14. පකිණ්ණක නිපාතය')bad();
+ const map=new Map();let closed=false,next=1782,story=0,pending=[],summaries=0;
+ for(let page=27;page<44;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],m=numbered.exec(x.text);let n=numbered.exec(y.text);
+   if(page===27&&i===0)continue;
+   if(x.type==='gatha'&&m){
+    const v=+m[1];if(closed||v!==next||!n||m[1]!==n[1]||y.type!=='paragraph')bad();
+    pending.push({v,pair:{bjt_anchor:'kn-jat-11/'+page+'-'+i,pali:x.text,sinhala:y.text}});next++;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(closed||story>10||pending.length!==[13, 13, 13, 14, 13, 16, 21, 13, 17, 18][story-1]||!m||!n||m[1]!==n[1]||+m[1]!==story||y.type!=='heading')bad();
+    for(const {v,pair} of pending){const sutta_ref='jat13.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];
+   }else if(page===43&&i===7){if(pending.length||story!==10||x.type!=='centered'||y.type!=='centered'||x.text!=='තෙරසකනිපාතං නිට්ඨිතං.'||y.text!=='තේරසක නිපාතය නිමියේ ය.')bad();closed=true;}
+   else if(page===43&&i===9){if(!closed||x.type!=='gatha'||y.type!=='paragraph')bad();summaries++;}
+   else if(page===43&&i===8&&x.type==='unindented'&&y.type==='unindented'){}
+   else bad();
+  }
+ }
+ if(pending.length||!closed||story!==10||next!==1933||map.size!==151||summaries!==1)bad();return map;
+}

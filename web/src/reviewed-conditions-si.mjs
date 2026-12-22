@@ -516,6 +516,17 @@ export const backfillConditionsSi=Object.freeze({
   "Stinginess together with abusive speech toward ascetics and brahmins is said to lead to hell after death; the combined condition is explicit.": "මසුරුකම හා මහණ බමුණන්ට පිරිහෙළා කථා කිරීම යන දෙකම සමඟ මරණින් මතු නිරයට යන බව කියයි.",
   "The passage specifies ethical restraint and generosity together, with the aspiration to a good destination; BJT glosses restraint as the ten precepts.": "සුගතිය පතමින් දශශීල සංවරය හා දාන සංවිභාගය යන දෙකෙහිම සිටීම සඳහන් කරයි.",
   "Sharing is one of the combined ethical conditions stated for a good destination after death; restraint is also specified.": "මරණින් පසු සුගතියට යෑම සඳහා දාන සංවිභාගය සමඟ සංවරයත් සඳහන් වන බව දක්වයි.",
+  "The apprentice is said to destroy his hard-won livelihood and knowledge through false speech; this is the specific narrated consequence.": "බොරු බස් කීමෙන් මහන්සියෙන් ලද ශිල්පය හා දිවිපැවැත්ම විනාශ කරගත් බව කතාවේ දක්වයි.",
+  "The hostility of the tree in the animal allegory brings suffering to bears, including generations not yet born.": "සත්ව උපමා කතාවේ ගසෙන් හටගත් වෛරය උපන් හා නූපන් වලසුන්ට දුක ගෙන දුන් බව සඳහන් වේ.",
+  "The exhortation concerns delight in concord and standing in wholesome Dhamma together; BJT glosses security from bondage as non-decline from Nibbāna.": "සමගියෙහි ඇලී සුචරිත ධර්මයෙහි පිහිටීම යන දෙකම සඳහන් වේ; සිංහල අර්ථය නිර්වාණ සම්පතින් නොපිරිහීම ලෙස දක්වයි.",
+  "The messenger dialogue recommends sharing distress with a person who can relieve that particular suffering by righteous means.": "හටගත් දුක දැහැමින් දුරු කිරීමට හැකි කෙනෙකුට එය කියන ලෙස දූත සංවාදයේ උපදෙස් දෙයි.",
+  "Akitti explicitly describes renewed becoming as suffering when explaining his reason for austere practice.": "අකිත්තී තවුසා තම තපස් රැකීමේ හේතුව ලෙස පුනර්භවය දුකක් බව පැහැදිලිව දක්වයි.",
+  "The same stanza describes breakup of the body and death with delusion as suffering.": "එම ගාථාවෙන් ශරීර භේදනය හා සම්මෝහ මරණය දුක ලෙස දක්වයි.",
+  "The ascetic wishes to avoid aversion arising over possessions that brings decline; BJT renders the aversion as anger.": "වත්කම් සම්බන්ධයෙන් හටගන්නා පිරිහීමට හේතුවන ද්වේෂය හෙවත් ක්‍රෝධය නොඋපදීවා යි තවුසා පතයි.",
+  "The warning describes association with an undiscerning companion who leads others away from welfare and rejects good counsel.": "ආශ්‍රිතයන් අනභිවෘද්ධියට පමුණුවන, මනා උපදෙස් නොපිළිගන්නා බාලයාගේ ඇසුර ගැන අනතුරු අඟවයි.",
+  "The wise companion is commended for guiding associates toward welfare and accepting good counsel without anger.": "ආශ්‍රිතයන් අභිවෘද්ධියට පමුණුවන, යහපත් උපදෙස්වලට නොකිපෙන නැණවතාගේ ඇසුර අගය කරයි.",
+  "The ascetic explicitly wishes for a clear and joyful mind while giving and no regret afterwards; the relation is his aspiration, not a guarantee for every donor.": "දන් දෙන විට සිත පහදවා ගැනීමටත් පසුව නොතැවීමටත් තවුසා පතයි; සැම දායකයකුටම එය සහතික නොකරයි.",
+  "The final royal blessing combines giving according to means, absence of anger, a clear mind and hospitality with heavenly destination.": "අවසන් රාජ ආශිර්වාදයේ හැකි පමණ දීම, නොකිපීම, පහන් සිත හා අමුත්තන්ට සලකීම සමඟ දෙව්ලොවට පැමිණීම සඳහන් කරයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

@@ -66,3 +66,14 @@ test('browser locator transport preserves record-index order, external anchors a
   assert.throws(()=>restoreCoreMetadata({...wire,record_metadata:rows}),/Invalid packed/);
  }
 });
+
+test('v4 MCP locator columns preserve exact ordered metadata, comparison examples and v3 compatibility',()=>{
+ const packed=compactCoreMetadata(fixture,{packMcpLocators:true});
+ assert.equal(packed.metadata_encoding,'scoped-locators-v4');
+ assert.ok(Array.isArray(packed.record_metadata));
+ assert.deepEqual(restoreCoreMetadata(JSON.parse(JSON.stringify(packed))),fixture);
+ assert.deepEqual(restoreCoreMetadata(compactCoreMetadata(fixture)),fixture);
+ assert.deepEqual(Object.keys(restoreCoreMetadata(packed).record_metadata),Object.keys(fixture.record_metadata));
+ const bad=structuredClone(packed);bad.record_metadata[0][2]='a!../../bad';
+ assert.throws(()=>restoreCoreMetadata(bad),/Invalid packed/);
+});

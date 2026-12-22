@@ -2,6 +2,7 @@
 const legacyEncoding='scoped-locators-v1';
 const dictionaryEncoding='scoped-locators-v2';
 export const coreMetadataEncoding='scoped-locators-v3';
+export const packedMcpMetadataEncoding='scoped-locators-v4';
 export const browserLocatorEncoding='browser-locators-v1';
 const knownKinds=['verse','segment'];
 const filePattern=/^[a-z][a-z0-9-]{1,34}$/;
@@ -87,7 +88,7 @@ function unpackBrowserLocatorRows(list){
  }));
 }
 
-export function compactCoreMetadata(raw){
+export function compactCoreMetadata(raw,{packMcpLocators=false}={}){
  if(Object.hasOwn(raw,'metadata_encoding'))fail();
  // Empty/synthetic cores may omit the registered collections and stay in object form.
  if(!object(raw.collections)||!Object.keys(raw.record_metadata??{}).length)return raw;
@@ -130,7 +131,7 @@ export function compactCoreMetadata(raw){
   row[3]=row[3].map(ex=>index.get(JSON.stringify(ex)).toString(36).padStart(width,'0')).join('');
  }
  const frontcoded=entries(example_dictionary,([book,list])=>[book,packReferencePrefixes(list)]);
- return {...raw,record_metadata,compare_summary,example_dictionary:frontcoded,metadata_encoding:coreMetadataEncoding};
+ return {...raw,record_metadata:packMcpLocators?packBrowserLocatorRows(record_metadata):record_metadata,compare_summary,example_dictionary:frontcoded,metadata_encoding:packMcpLocators?packedMcpMetadataEncoding:coreMetadataEncoding};
 }
 
 // Dictionary examples are already deterministically ordered. Preserve that order,
@@ -174,12 +175,13 @@ function unpackExamples(text,pool){
 export function restoreCoreMetadata(raw){
  if(!Object.hasOwn(raw??{},'metadata_encoding'))return raw;
  const browser=raw.metadata_encoding===browserLocatorEncoding;
- const frontcoded=raw.metadata_encoding===coreMetadataEncoding;
+ const packedMcp=raw.metadata_encoding===packedMcpMetadataEncoding;
+ const frontcoded=packedMcp||raw.metadata_encoding===coreMetadataEncoding;
  const dictionary=frontcoded||raw.metadata_encoding===dictionaryEncoding;
- if(![legacyEncoding,dictionaryEncoding,coreMetadataEncoding,browserLocatorEncoding].includes(raw.metadata_encoding)||!object(raw.collections)||
+ if(![legacyEncoding,dictionaryEncoding,coreMetadataEncoding,packedMcpMetadataEncoding,browserLocatorEncoding].includes(raw.metadata_encoding)||!object(raw.collections)||
     (dictionary?(!object(raw.example_dictionary)||!object(raw.compare_summary)):Object.hasOwn(raw,'example_dictionary')))fail();
  const collections=raw.collections, books=Object.keys(collections);
- const record_metadata=entries(browser?unpackBrowserLocatorRows(raw.record_metadata):raw.record_metadata,([ref,row])=>{
+ const record_metadata=entries((browser||packedMcp)?unpackBrowserLocatorRows(raw.record_metadata):raw.record_metadata,([ref,row])=>{
   if(!Array.isArray(row)||![3,4,6].includes(row.length))fail();
   const [i,k,a,sid,source_entries,end]=row, collection=indexed(books,i),kind=indexed(knownKinds,k),file=filename(collections,collection);
   if(sid!==undefined&&sid!==null&&(typeof sid!=='string'||!sid.trim()))fail();

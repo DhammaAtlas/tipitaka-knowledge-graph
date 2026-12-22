@@ -44,5 +44,5 @@ export function buildMcpShards(ordinary){
  const mcpShards=new Map(Array.from(shards,([book,{collection,nodes,edges,anchors,record_metadata}])=>[
     book,{collection,nodes,edges,anchors,record_metadata:anchorRows(record_metadata)},
  ]));
- return {mcpCore:compactCoreNodeColumns(compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(mcpCore))))))),mcpShards,viewerCore:encodePublicViewerCore(core),viewerShards:shards,titleShards,legacy:old};
+ return {mcpCore:compactCoreNodeColumns(compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(mcpCore)),{packMcpLocators:true}))))),mcpShards,viewerCore:encodePublicViewerCore(core),viewerShards:shards,titleShards,legacy:old};
 }

@@ -252,3 +252,21 @@ test('Dvadasakanipāta inline locator resolves only the new pinned source file',
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,bjt_anchor:'kn-jat-11/12-2'}),/does not match/);
 });
+
+import {buildJatakaTerasaMap} from './jat-source.mjs';
+test('Terasakanipāta validates 151 native pairs, variable story lengths and native nipāta heading',()=>{
+ const map=buildJatakaTerasaMap(JSON.parse(ekaRaw)),book=JSON.parse(ekaRaw);
+ assert.equal(map.size,151);assert.equal(map.get('jat13.1#s1782').bjt_anchor,'kn-jat-11/27-1');assert.equal(map.get('jat13.10#s1932').bjt_anchor,'kn-jat-11/43-5');
+ for(const pair of map.values()){const [p,i]=pair.bjt_anchor.split('/')[1].split('-').map(Number);assert.equal(pair.pali,book.pages[p].pali.entries[i].text);assert.equal(pair.sinhala,book.pages[p].sinh.entries[i].text);assert(!pair.source_entries);}
+ for(const [lang,p,i] of [['sinh',27,1],['sinh',28,6],['pali',44,0],['pali',43,9]]){const bad=JSON.parse(ekaRaw);bad.pages[p][lang].entries[i].text='1933. wrong';assert.throws(()=>buildJatakaTerasaMap(bad),/alignment/);}
+});
+test('Terasakanipāta inline locator resolves only the new pinned source file',async()=>{
+ const panca=JSON.parse(readFileSync(new URL('../../packs/jat-13.json',import.meta.url)));
+ const source={...panca.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat-11.json',reader:'jat-13',page_count:74};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-terasa-test',manifest:{collections:{jat:{...pack,source:{...pack.source,url:source.url.replace('kn-jat-11.json','kn-jat.json'),reader:'jat',page_count:102}},'jat-13':{...panca,source}}}});
+ const row=buildJatakaTerasaMap(JSON.parse(ekaRaw)).get('jat13.1#s1782');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(ekaRaw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-13'}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,bjt_anchor:'kn-jat-11/27-2'}),/does not match/);
+});
