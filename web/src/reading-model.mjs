@@ -1,3 +1,4 @@
+import {tanhaScopesSi} from './tanha-editorial-si.mjs';
 import {inferPack,nativeAnchor} from './manifest.mjs';
 import {backfillConditionsSi,culavaggaScopesSi} from './reviewed-conditions-si.mjs';
 // Presentation only: canonical references and paired source strings are immutable.
@@ -123,6 +124,7 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  ...tanhaScopesSi,
   ...backfillConditionsSi,
   "Saṅkha reasons that withholding a gift from someone worthy of it would cost him merit.": "දක්ෂිණාර්හයකු දැකත් දන් නොදුනහොත් පිනෙන් පිරිහෙන බව සංඛ සිතයි.",
   "The elephant narrator says he would not become angry even under attack, for fear of breaking his ethical commitment.": "හිංසා කළත් තම සිල් බිඳෙතැයි බියෙන් නොකිපෙන බව ඇත්රජ කියයි.",

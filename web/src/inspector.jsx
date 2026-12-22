@@ -3,6 +3,7 @@ import {collectionLabel,relationLabel,t} from './i18n.mjs';
 import {isContextual,label} from './logic.mjs';
 import {EditorialNote,ReceiptBody,ReadingTimeline} from './reading.jsx';
 import ConnectedConcepts from './connections.jsx';
+import ConceptExplorer from './concept-explorer.jsx';
 import CrossTextComparison from './cross-text.jsx';
 import {conceptNames,receiptWindow} from './inspector-model.mjs';
 import './inspector.css';
@@ -97,12 +98,13 @@ function PathPanel({controls,language,focusRef}){
 
 export default function InspectorPanel({
  language='sinhala',inspecting,fontSize='normal',onFontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,
- data,books,loader,scoped,node,edge,shown,selected,citations=[],unloadedFocusBooks=[],fetchPart,followConnection,onSelectReceipt,
+ data,books,loader,scoped,node,edge,shown,selected,citations=[],unloadedFocusBooks=[],fetchPart,fetchOverview,followConnection,onSelectReceipt,
  verseLens,journey,pathControls,
 }){
  const tx=(key,vars)=>t(language,key,vars);
  const record=shown&&data.records.get(shown.sutta_ref);
  const sourceVersion=record?.source_commit??data.manifest?.source_commit;
+ const isTanha=node?.id==='tanha'&&node.node_tier==='canonical';
  const memberships=node?.id?data.entityAttestations?.get(node.id)?.size??data.memberships.get(node.id)?.size??0:0;
  return <aside id="graph-inspector" className="inspector glass inspector-panel" data-reading-size={fontSize}
    aria-label={tx('inspector')} aria-hidden={!inspecting} inert={!inspecting}>
@@ -111,6 +113,7 @@ export default function InspectorPanel({
        aria-label={tx('closeInspector')} title={tx('closeInspector')}>×</button></header>
    <div className="inspector-scroll" ref={inspectorScroll}>
      <ConceptHeader {...{node,edge,data,books,language}}/>
+     {isTanha&&<ConceptExplorer key={node.id} focus={node} {...{data,scoped,language,loader,fetchOverview,fetchPart,onSelectReceipt}}/>}
      {node&&<ConnectedConcepts graph={scoped} focus={node.id} language={language} openConnection={followConnection}/>}
      <section ref={drawer} className="receipt receipt-drawer inspector-passage" tabIndex={0} aria-label={tx('citationReceipt')}>
        <div className="inspector-passage-head"><h3>{tx('citationReceipt')}</h3><ReadingSize {...{language,fontSize,onFontSize}}/></div>
@@ -134,7 +137,7 @@ export default function InspectorPanel({
          onStep={journey.onStep} language={language}/>
        <div className="journey-actions"><button type="button" onClick={journey.onClose}>{tx('closeJourney')}</button></div>
      </section>}
-     {node&&memberships>=2&&<section className="comparison-panel">
+     {node&&!isTanha&&memberships>=2&&<section className="comparison-panel">
        <CrossTextComparison key={node.id} focus={node} data={data} language={language} onRequestBook={fetchPart} onSelectReceipt={onSelectReceipt}/>
      </section>}
      <PathPanel controls={pathControls} language={language} focusRef={pathFocus}/>
