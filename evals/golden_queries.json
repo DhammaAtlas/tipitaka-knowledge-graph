@@ -266,6 +266,9 @@
     {"id":"path-jat-catukka-impermanent-happiness","tool":"find_sutta_path","args":{"from_concept":"sukha","to_concept":"anicca","directed":true,"collection":"jat-4"},"expect":{"kind":"path","first":["sukha","described_as","anicca","jat4.29#s621"],"direction":"forward"}},
     {"id":"receipt-jat-panca-first","tool":"get_verse_receipt","args":{"ref":"jat5.1#s708","collection":"jat-5"},"expect":{"kind":"receipt","ref":"jat5.1#s708","anchor":"kn-jat-5/0-2"}},
     {"id":"receipt-jat-panca-last","tool":"get_verse_receipt","args":{"ref":"jat5.25#s847","collection":"jat-5"},"expect":{"kind":"receipt","ref":"jat5.25#s847","anchor":"kn-jat-5/13-8"}},
-    {"id":"path-jat-panca-nonhostility","tool":"find_sutta_path","args":{"from_concept":"avera","to_concept":"vera","directed":true,"collection":"jat-5"},"expect":{"kind":"path","first":["avera","quells","vera","jat5.21#s822"],"direction":"forward"}}
+    {"id":"path-jat-panca-nonhostility","tool":"find_sutta_path","args":{"from_concept":"avera","to_concept":"vera","directed":true,"collection":"jat-5"},"expect":{"kind":"path","first":["avera","quells","vera","jat5.21#s822"],"direction":"forward"}},
+    {"id":"receipt-jat-chakka-first","tool":"get_verse_receipt","args":{"ref":"jat6.1#s848","collection":"jat-6"},"expect":{"kind":"receipt","ref":"jat6.1#s848","anchor":"kn-jat-5/14-2"}},
+    {"id":"receipt-jat-chakka-last","tool":"get_verse_receipt","args":{"ref":"jat6.20#s987","collection":"jat-6"},"expect":{"kind":"receipt","ref":"jat6.20#s987","anchor":"kn-jat-5/28-5"}},
+    {"id":"path-jat-chakka-sensual-fear","tool":"find_sutta_path","args":{"from_concept":"sensual_desire","to_concept":"fear","directed":true,"collection":"jat-6"},"expect":{"kind":"path","first":["sensual_desire","causes","fear","jat6.3#s861"],"direction":"forward"}}
   ]
 }

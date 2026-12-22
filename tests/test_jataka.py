@@ -106,3 +106,24 @@ class JatakaTest(unittest.TestCase):
         for lang,p,i,text in [('sinh',0,2,'709. wrong'),('sinh',0,7,'2. wrong'),('pali',14,0,'7. wrong'),('pali',13,15,'848. wrong')]:
             b=json.loads(read_raw('kn-jat-5.json'));b['pages'][p][lang]['entries'][i]['text']=text
             with self.assertRaises(ValueError):build_jataka_panca(json.dumps(b,ensure_ascii=False).encode())
+
+    def test_chakka_preserves_variable_native_verse_counts(self):
+        from ingest_jataka import build_jataka_chakka
+        raw=read_raw('kn-jat-5.json');b=json.loads(raw);x=build_jataka_chakka(raw)
+        self.assertEqual((len(x['chapters']),len(x['suttas']),len(x['segments'])),(2,20,140))
+        self.assertEqual([r['native_verse_number'] for r in x['segments']],list(range(848,988)))
+        self.assertEqual([s['segment_count'] for s in x['suttas']],[7,6,6,6,8,6,18,7,6,6,6,6,6,8,6,7,7,6,6,6])
+        self.assertEqual((x['segments'][0]['id'],x['segments'][0]['bjt_anchor']),('jat6.1#s848','kn-jat-5/14-2'))
+        self.assertEqual((x['segments'][-1]['id'],x['segments'][-1]['bjt_anchor']),('jat6.20#s987','kn-jat-5/28-5'))
+        self.assertEqual(x['recitation_markers_excluded'],3)
+        for row in x['segments']:
+            p,i=row['source_page'],row['source_entry']
+            self.assertEqual(row['pali'],b['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(row['sinhala'],b['pages'][p]['sinh']['entries'][i]['text'])
+            self.assertNotIn('source_entries',row)
+
+    def test_chakka_reject_shifted_translation_heading_and_next_boundary(self):
+        from ingest_jataka import build_jataka_chakka
+        for lang,p,i,text in [('sinh',14,2,'849. wrong'),('sinh',14,9,'2. wrong'),('pali',29,0,'8. wrong'),('pali',28,12,'988. wrong')]:
+            b=json.loads(read_raw('kn-jat-5.json'));b['pages'][p][lang]['entries'][i]['text']=text
+            with self.assertRaises(ValueError):build_jataka_chakka(json.dumps(b,ensure_ascii=False).encode())
