@@ -509,5 +509,95 @@
     "full_canonical_targets_per_pack": 84,
     "contextual_phrases": 86,
     "worker_note": "Measured like-for-like pinned Worker gzip +1,221 bytes; within unchanged budget."
+  },
+  "cinematic_orbital_locale_release": {
+    "collection": "jat-18",
+    "unit": "kn-ja-nipata-18",
+    "completion_kind": "ui_bilingual_quality",
+    "verified_edges": 22373,
+    "semantic_claims": 878,
+    "cross_text_hubs": 110,
+    "hubs_in_all_released_canonical_books": 12,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 12266,
+    "canonical_lexical_targets": 84,
+    "physical_shards": 76,
+    "canonical_books": 12,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "completed_at": "2026-12-22T23:30:40.235Z",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "public_asset_commit": "52c61877339eeeac882e545bc86f35aede96faa9",
+    "asset_commit": "f5a32effd715a570dc8c200c8ad51c221fa7cb63",
+    "asset_tree": "f3142d00d29e8897546802597c0ede1522a199d8",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_6a977eee61988191b810c2ccff8d69be",
+    "site_deployment": "appgdep_6b2b074139808191a5485dc1941280e5",
+    "site_source_commit": "229c658fabf5965777c066be103c7d08483a6270",
+    "worker_gzip_bytes": 861133,
+    "worker_raw_bytes": 1400744,
+    "worker_gzip_delta": 9780,
+    "code_commit": "b3647d512a86bd9ab1ce897305472c2e000c5aca",
+    "code_tree": "055afbe60816874d3344063d97d534db0df055bd",
+    "manifest_sha256": "9be1bd67980bf703ee844eb3d6fedcea53e3cf37caeb526c1cfb75ac8efc149f",
+    "report_sha256": "732d5600e0c65d2bbc7ac9dc84cdde1b6595b86577045ce8e538e666664f16ea",
+    "worker_sha256": "6ebc19934677e9897595e9a82089cab664eef4de40605218ae1b587bfdd637f5",
+    "gzip_bytes": {
+      "web_core": 18111,
+      "mcp_core": 11111,
+      "worker": 861133
+    },
+    "headroom": {
+      "web_core": 0.7236480712890625,
+      "mcp_core": 0.8869730631510416,
+      "worker": 0.25118869565217394
+    },
+    "feature_ci_run_id": 51195609499,
+    "pull_request_ci_run_id": 51195620559,
+    "ci_run_id": 51196491288,
+    "unit_tests_passed": 462,
+    "grounding": {
+      "local_passed": 273,
+      "live_passed": 273,
+      "total": 273,
+      "receipt_occurrences_checked": 748
+    },
+    "live_asset_count": 252,
+    "last_ingestion_completed_at": "2026-12-22T21:38:20.473Z",
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_fallback": "passed; actual English/Pāli switch, 12 books, 24 evidence-summary arcs and 22,373 verified links",
+      "public_native_3d": "not independently executed: direct Chromium transport ERR_EMPTY_RESPONSE, managed browser unavailable WebGL; exact compiled Worker and all public graph assets verified",
+      "candidate_native_screenshots": "private comparison screenshots retained; not presented as live screenshots"
+    },
+    "source_prs": [
+      10,
+      11
+    ],
+    "no_corpus_changes": true,
+    "displayed_summary_arcs": 24,
+    "desktop_labels": 22,
+    "mobile_priority_bridge_labels": 4,
+    "worker_gzip_growth_pct": 1.148759680179667,
+    "main_ci_repair_history": [
+      {
+        "head": "ec7c44a7df8ebd2d38eab11872a8210dd04b3ec9",
+        "issue": "native CI viewport label bounds",
+        "status": "fixed by 9133fc3"
+      },
+      {
+        "head": "9133fc3c579ca582ad1b6ee1ed2ad02547b1e851",
+        "issue": "main CI stale Pāli crowding hint",
+        "status": "fixed by b3647d5"
+      }
+    ]
   }
 }
