@@ -1,5 +1,17 @@
 // Sinhala renderings of editorial qualifiers only; no BJT passages.
 export const backfillConditionsSi=Object.freeze({
+  "The royal conduct stanza says to conquer anger by non-anger; BJT glosses non-anger as loving-kindness.": "රාජ චර්යාව පිළිබඳ ගාථාව ක්‍රෝධ නොකිරීමෙන් ක්‍රෝධය ජයගැනීම දක්වයි; බුද්ධ ජයන්ති සිංහල අර්ථය එය මෛත්‍රිය ලෙස දක්වයි.",
+  "The same stanza recommends overcoming stinginess by giving, not a claim that every act of giving removes all greed.": "මෙම ගාථාව මසුරුකම දීමෙන් ජයගැනීම දක්වයි; හැම දානයකින්ම සියලු ලෝභය නැසෙන බවක් නොකියයි.",
+  "In the list of contrasting royal virtues, truthful speech overcomes false speech.": "රාජ ගුණ විස්තරයේ සත්‍ය වචනයෙන් බොරු වචනය ජයගැනීම දක්වයි.",
+  "The hot-food simile concerns the distress caused by one’s own hurried, unexamined actions; not all action is described as suffering.": "උණු ආහාර උපමාවෙන් විමසා නොබලා හදිසියේ කරන තම ක්‍රියාවෙන් ඇතිවන පීඩාව පෙන්වයි; සියලු ක්‍රියා දුක් ලෙස නොදක්වයි.",
+  "The boundless well-developed loving-kindness mind is said to leave no limited action remaining there; BJT specifically explains absorption-level loving-kindness overriding limited sense-sphere wholesome action, not erasing all kamma.": "මනා ලෙස වැඩූ අප්‍රමාණ මෛත්‍රී සිතේ ප්‍රමාණවත් කර්මය නොපවතින බව කියයි; බුද්ධ ජයන්ති අර්ථය අර්පණාප්‍රාප්ත මෛත්‍රිය කාමාවචර කුසල කර්ම යටපත් කරන බවයි, සියලු කර්ම නැසෙන බව නොවේ.",
+  "The verse says someone who abandons right conduct and lives contrary to Dhamma does not rejoice even in gain; BJT specifies livelihood purity.": "ආජීව පාරිශුද්ධි ශීලය අත්හැර අධර්මයෙන් ජීවත් වන්නා ලැබෙන ලාභයෙන් පවා සතුටු නොවන බව ගාථාව දක්වයි.",
+  "As in clear water, an unclouded mind sees one’s own welfare and that of others; BJT describes it as free of lust and similar defilements.": "පැහැදිලි දිය උපමාවෙන් නොකැළඹුණු සිත තම හා අනුන්ගේ යහපත දකින බවත්, එම සිත රාගාදී කෙලෙස්වලින් තොර බවත් සිංහල අර්ථය පෙන්වයි.",
+  "The wise are portrayed cutting the strong bondage described in the preceding stanza and going forth without longing, having left sensual pleasure.": "පෙර ගාථාවේ විස්තර කළ දැඩි බැඳීම සිඳ, කාමසුව අත්හැර අපේක්ෂා රහිතව යන නුවණැත්තන් මෙහි දැක්වේ.",
+  "The verse contrasts the greatness of a wise person even when young with a fool’s merely large body; wisdom rather than physical size is the criterion.": "වයසින් බාල නමුත් නුවණැති පුද්ගලයාගේ මහත්කම, සිරුරින් මහත් අඥානයා සමඟ සසඳයි; මිනුම නුවණයි, සිරුර නොවේ.",
+  "The Asitābhū verse explicitly says excessive greed and its intoxication cause loss of one’s sought benefit.": "අසිතාභූ ගාථාවෙන් අධික ලෝභය හා එහි මදය නිසා අපේක්ෂිත අර්ථයෙන් පිරිහෙන බව පැහැදිලි කරයි.",
+  "The Kiṃsukopama comparison describes people who have not understood the relevant dhammas as doubting them; BJT specifies insight into the contact bases and related phenomena.": "කිංසුකෝපම උපමාව අදාළ ධර්ම නොදන්නවුන් ඒවා ගැන සැක කරන බව දක්වයි; බුද්ධ ජයන්ති සිංහල අර්ථය ස්පර්ශායතනාදී ධර්ම විදර්ශනා ඥානයෙන් නොදැනීම ගැන කියයි.",
+
   "The stanza identifies birth and arising as suffering, in the context of recognizing the consequences of taking life.": "ජීවිත හානි කිරීමේ ප්‍රතිඵල ගැන සලකා උපත හා හට ගැනීම දුක සමඟ සම්බන්ධ කරයි.",
   "The wise do not seek release in the manner of the fool whose apparent release is bondage.": "බාලයාගේ බැඳීමක් වන මිදීමට වෙනස්ව නුවණැත්තා එසේ මිදෙන්නේ නැත.",
   "Wholesome cultivation aims at security from bondage, identified in BJT Sinhala as Nibbāna; the stanza includes an unflagging mind and gradual ending of fetters.": "නොපසුබට සිතින් කුසලය වැඩීම සහ පිළිවෙළින් සංයෝජන ක්ෂය වීම නිවන අරමුණු කරයි.",

@@ -58,3 +58,54 @@ def build_jataka(raw,_crosswalk=None):
                 closed+=1
     if pending or group!=15 or closed!=15 or next_number!=151:raise ValueError('Incomplete Ekakanipāta scope')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=150,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)
+
+def build_jataka_duka(raw,_crosswalk=None):
+    """Dukanipāta: 100 trailing story headings; 207 numbered stanzas, one 1:N pair."""
+    from source_ranges import build_multirow_receipt
+    book=json.loads(raw);pages=book['pages']
+    if book.get('filename')!=FILE or len(pages)!=102 or pages[30]['pali']['entries'][0]['text']!='2. දුකනිපාතො' or pages[61]['pali']['entries'][0]['text']!='3. තිකනිපාතො':
+        raise ValueError('Unexpected BJT Dukanipāta boundaries')
+    chapters=[];suttas=[];segments=[];pending=[];group=closed=0;next_number=151;story=0;ranges=0
+    expected_extra={9:4,53:6,90:3}
+    for p in range(30,61):
+        page=pages[p];a,b=(page[l]['entries'] for l in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Dukanipāta lanes')
+        for i,(x,y) in enumerate(zip(a,b)):
+            typ,level=x['type'],x.get('level')
+            m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if (p,i)==(48,11) and x['text']=='10 කන්දගළකජාතකං.':m=NUMBER.fullmatch('10. '+x['text'][3:])
+            if typ=='heading' and level==2:
+                if pending or not m or not n or int(m[1])!=group+1 or n[1]!=m[1] or y['type']!='heading' or closed!=group:
+                    raise ValueError('Unexpected Dukanipāta vagga')
+                group+=1;chapters.append(dict(id=f'jat2-vagga-{group:02d}',number=group,pali=title(m[2]),sinhala=title(n[2]),english=roman(title(m[2]))))
+            elif typ=='gatha' and m:
+                v=int(m[1])
+                if (p,i)==(45,3):
+                    if v!=250 or next_number!=251 or y['type']!='paragraph' or y['text']!='':raise ValueError('Unexpected Dukanipāta range continuation')
+                    continue
+                if not group or closed==group or v!=next_number or y['type']!='paragraph':raise ValueError(f'Unaligned Dukanipāta stanza {p}-{i}')
+                fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=v)
+                if (p,i)==(45,2):
+                    if v!=249 or not y['text'].startswith('249-250. ') or a[i+1]['type']!='gatha' or not a[i+1]['text'].startswith('250. ') or b[i+1]['text']!='':raise ValueError('Unexpected Dukanipāta range')
+                    coord=lambda j:dict(page_idx=p,entry_idx=j)
+                    fields.update(build_multirow_receipt(book,dict(pali=[coord(i),coord(i+1)],sinhala=[coord(i)])),native_verse_end=250)
+                    next_number+=2;ranges+=1
+                else:
+                    if not n or n[1]!=m[1]:raise ValueError(f'Wrong Dukanipāta translation {p}-{i}')
+                    fields.update(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(FILE,(p,i)));next_number+=1
+                pending.append(fields)
+            elif typ=='heading' and level==1:
+                story+=1
+                if (not pending or not m or not n or m[1]!=n[1] or int(m[1])!=(story-1)%10+1 or y['type']!='heading' or group!=(story-1)//10+1
+                    or sum(r.get('native_verse_end',r['native_verse_number'])-r['native_verse_number']+1 for r in pending)!=expected_extra.get(story,2)):
+                    raise ValueError(f'Dukanipāta trailing heading mismatch {p}-{i}')
+                ref=f'jat2.{story}';cid=chapters[-1]['id'];first=pending[0];rid=f"{ref}#s{first['native_verse_number']:02d}"
+                suttas.append(dict(id=ref,chapter_id=cid,pali=title(m[2]),sinhala=title(n[2]),english=roman(title(m[2])),heading_anchor=native_anchor(FILE,(p,i)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=rid,bjt_anchor=first['bjt_anchor']))
+                for row in pending:
+                    segments.append(dict(id=f"{ref}#s{row['native_verse_number']:02d}",sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**row))
+                pending=[]
+            elif typ=='centered' and level==1 and group and closed<group:
+                if pending or story!=group*10 or y['type']!='centered':raise ValueError('Dukanipāta closing mismatch')
+                closed+=1
+    if pending or group!=10 or closed!=10 or story!=100 or next_number!=358 or len(segments)!=206 or ranges!=1:raise ValueError('Incomplete Dukanipāta scope')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=207,prose_rows=0,range_receipts=1,editorial_labels_excluded=0,recitation_markers_excluded=0)

@@ -28,3 +28,4 @@
 - 2026-12-22: audited all 35 numbered Cariyāpiṭaka narratives; kept five asymmetric Sinhala translations intact, and separated source numbering gaps and recitation text from the verified narrative scope. Added lossless browser node-column packaging to keep the existing startup limit.
 
 - 2026-12-22: Jātaka Ekakanipāta candidate joins 150 exact paired native stanzas and 15 vaggas, with ten reviewed semantic links and 56 verified lexical mentions; distinguishes trailing BJT headings from verse rows and defers high-cardinality Sutta title indexes. Candidate only until the queue records exact CI and public deployment.
+- 2026-12-22: Dukanipāta candidate: 100 native story headings, 207 numbered stanzas, 206 exact bilingual receipts, including the unsplit 249–250 range; checked 11 scoped semantic claims. Native heading punctuation exception 48-11 explicitly validated. See queue and verification report for release status.

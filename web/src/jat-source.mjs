@@ -26,3 +26,39 @@ export function buildJatakaMap(book){
  if(pending||group!==15||closed!==15||next!==151)fail();
  return map;
 }
+
+// Dukanipāta: trailing story headings, variable verse counts, one shared Sinhala paragraph.
+export function buildJatakaDukaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Dukanipāta alignment.');};
+ if(book?.filename!=='kn-jat'||book.pages?.length!==102||book.pages[30]?.pali?.entries?.[0]?.text!=='2. දුකනිපාතො'||book.pages[61]?.pali?.entries?.[0]?.text!=='3. තිකනිපාතො')bad();
+ const map=new Map(),extra={9:4,53:6,90:3};let group=0,closed=0,next=151,story=0,pending=[],ranges=0;
+ for(let page=30;page<=60;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i];let m=numbered.exec(x.text);const n=numbered.exec(y.text);
+   if(page===48&&i===11&&x.text==='10 කන්දගළකජාතකං.')m=numbered.exec('10. '+x.text.slice(3));
+   if(x.type==='heading'&&x.level===2){
+    if(pending.length||!m||!n||+m[1]!==group+1||m[1]!==n[1]||y.type!=='heading'||closed!==group)bad();group++;
+   }else if(x.type==='gatha'&&m){
+    const v=+m[1];
+    if(page===45&&i===3){if(v!==250||next!==251||y.type!=='paragraph'||y.text!=='')bad();continue;}
+    if(!group||closed===group||v!==next||y.type!=='paragraph')bad();
+    const pair={bjt_anchor:'kn-jat/'+page+'-'+i,pali:x.text,sinhala:y.text};
+    let span=1;
+    if(page===45&&i===2){
+     if(v!==249||!y.text.startsWith('249-250. ')||a[i+1]?.type!=='gatha'||!a[i+1].text.startsWith('250. ')||b[i+1]?.text!=='')bad();
+     const coord=j=>({page_idx:page,entry_idx:j});pair.source_entries={pali:[coord(i),coord(i+1)],sinhala:[coord(i)]};
+     pair.bjt_anchor_end='kn-jat/'+page+'-'+(i+1);pair.pali+='\n'+a[i+1].text;span=2;ranges++;
+    }else if(!n||m[1]!==n[1])bad();
+    pending.push({v,span,pair});next+=span;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(!pending.length||!m||!n||m[1]!==n[1]||+m[1]!==((story-1)%10)+1||y.type!=='heading'||group!==Math.floor((story-1)/10)+1||pending.reduce((a,x)=>a+x.span,0)!==(extra[story]??2))bad();
+    for(const {v,pair} of pending){const sutta_ref='jat2.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}
+    pending=[];
+   }else if(x.type==='centered'&&x.level===1&&group&&closed<group){if(pending.length||story!==group*10||y.type!=='centered')bad();closed++;}
+  }
+ }
+ if(pending.length||group!==10||closed!==10||story!==100||next!==358||map.size!==206||ranges!==1)bad();
+ return map;
+}

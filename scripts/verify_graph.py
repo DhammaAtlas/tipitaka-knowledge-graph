@@ -407,6 +407,7 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    by_book['jat-2'].update(scope='BJT Jātakapāli Dukanipāta only, pages 30–60: 100 stories, 207 numbered stanzas, 206 exact aligned receipts including the shared Sinhala translation 249–250; no commentary or cross-edition identity.')
     by_book['jat'].update(scope='BJT Jātakapāli Ekakanipāta only: 150 numbered stanzas and their trailing story headings across 15 vaggas, pages 0–29; exact paired translations, no commentary narrative or cross-edition story-number equivalence.')
     by_book['cp'].update(scope='Cariyāpiṭaka: 35 numbered narratives in three source vaggas; 350 exact bilingual passages, including five shared Sinhala ranges. Numbering jumps 162→167 and 267→271 are recorded as they appear; no synthetic segments. Colophons and recitation summaries are excluded. Sinhala 372 has no Pāli partner in the pinned digital edition.') 
     bv_closing=index['buddhavamsa_closing']

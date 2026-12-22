@@ -44,3 +44,29 @@ test('deferred title search keeps the initial core small and loads exact title a
  assert(merged.nodes.has('jat1.1#s01'));
  assert.deepEqual(requested,['data/core_graph.json','data/titles/jat.json','data/collections/jat.json']);
 });
+
+import {buildJatakaDukaMap} from './jat-source.mjs';
+test('Dukanipāta native 207 stanzas resolve to 206 exact paired receipts, including 249–250',()=>{
+ const book=JSON.parse(raw),map=buildJatakaDukaMap(book);
+ assert.equal(map.size,206);
+ assert.equal(map.get('jat2.1#s151').bjt_anchor,'kn-jat/30-2');
+ assert.equal(map.get('jat2.100#s357').bjt_anchor,'kn-jat/60-6');
+ const row=map.get('jat2.49#s249');
+ assert.equal(row.bjt_anchor_end,'kn-jat/45-3');
+ assert.equal(row.sinhala,book.pages[45].sinh.entries[2].text);
+ assert.equal(row.pali,book.pages[45].pali.entries[2].text+'\n'+book.pages[45].pali.entries[3].text);
+ assert(!map.has('jat2.49#s250'));
+ for(const [p,i,text] of [[45,2,'249. wrong'],[45,3,'250. wrong'],[48,11,'9. wrong']]){
+  const bad=JSON.parse(raw);bad.pages[p].sinh.entries[i].text=text;assert.throws(()=>buildJatakaDukaMap(bad),/alignment/);
+ }
+});
+test('Dukanipāta inline range requires exact coordinates and native continuation identity',async()=>{
+ const duka=JSON.parse(readFileSync(new URL('../../packs/jat-2.json',import.meta.url)));
+ const source={...duka.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat.json',reader:'jat-2',page_count:102};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-duka-test',manifest:{collections:{jat:{...pack,source:{...source,reader:'jat'}},'jat-2':{...duka,source}}}});
+ const row=buildJatakaDukaMap(JSON.parse(raw)).get('jat2.49#s249');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(raw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-2',bjt_anchor_end:row.bjt_anchor_end,source_entries:row.source_entries}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,record:{...locator.record,bjt_anchor_end:'kn-jat/45-4'}}),/does not match/);
+});

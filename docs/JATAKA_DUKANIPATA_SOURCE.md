@@ -1,0 +1,7 @@
+# BJT Jātakapāli: Dukanipāta source audit
+
+- Same pinned `kn-jat.json` (commit `0e53332d94648a5a9a57c2cf54fa3dfd22556486`, SHA-256 `a68dc796fc570013bfb013701ec8b5f21670baa32d8fedbe57e2afe634e77bba`). Native array pages 30–60; the Tikanipāta starts at page 61. Ten vaggas, 100 trailing story headings, 207 numbered Pāli verses (151–357).
+- 206 exact bilingual receipts: the source explicitly joins verses 249–250 in one Sinhala paragraph at 45-2 with the continuation row empty. The receipt keeps both Pāli rows, Sinhala once, and ends at 45-3. No fabricated second Sinhala receipt.
+- Native Jātaka heading numbering is local to each vagga; graph story numbers 1–100 are sequential within Dukanipāta. Verse suffixes preserve BJT numbered stanzas. The pinned heading at 48-11 lacks its dot in Pāli; the parser permits only this exact spelling and still demands the Sinhala heading number. Three stories have 4, 6, and 3 stanzas respectively (9, 53, 90); not every Dukanipāta item has exactly two numbered rows.
+- The full 64-target bilingual canonical lexicon is enabled. Semantic claims are individually fingerprinted, qualified and translated. Verse-based statements and editorial conditions are separate from the unindexed commentary narrative; no cross-edition story identity is asserted.
+- Sutta title sidecar keeps the new shard's 100 titles searchable without adding them to startup data. The canonical Jātaka galaxy remains one book.
