@@ -1,5 +1,24 @@
 /** UI text only. Do not pass source excerpts or editorial metadata to t(). */
 const copy={
+ conceptExplorerKicker:['සාක්ෂි සහිත ගවේෂණය','Evidence-led exploration'],
+ conceptExplorerTitle:['තණ්හා ගවේෂකය','Taṇhā explorer'],
+ conceptExplorerDescription:['තහවුරු කළ පාඨවල සබඳතා දිශාව අනුව සසඳන්න. මෙම දත්ත සමස්ත ධර්මය නොවේ.','Compare source-verified relationships by direction. This is indexed evidence, not an exhaustive account of doctrine.'],
+ conceptScopeCoverage:['තෝරාගත් ග්‍රන්ථ කොටස් {total} න් {loaded} ක්; තහවුරු පාඨ {attestedReceipts}.','Selected scope: {loaded} of {total} attesting packs loaded; {attestedReceipts} indexed receipts.'],
+ conceptGlobalCoverage:['සියලු ග්‍රන්ථ: {canonicalBooks} ග්‍රන්ථ, {attestedReceipts} පාඨ, කොටස් {total} න් {loaded} ක් පූරණය කර ඇත.','All indexed books: {canonicalBooks} canonical books, {attestedReceipts} receipts; {loaded} of {total} attesting packs loaded.'],
+ conceptPartialCoverage:['තවම පූරණය නොකළ දත්ත ඇත.','Some attesting summaries are not yet loaded.'],
+ conceptLoading:['පූරණය වෙමින්…','Loading…'],conceptLoadSummaries:['අමතර සබඳතා පූරණය කරන්න','Load remaining semantic summaries'],
+ conceptCauses:['තණ්හාවට හේතු හා ප්‍රත්‍ය','Conditions of craving'],
+ conceptOutcomes:['තණ්හාවේ ප්‍රතිඵල','Consequences of craving'],
+ conceptRestraints:['තණ්හාව සංවර කරන හෝ දුරු කරන කරුණු','What restrains or quells craving'],
+ conceptCausesDescription:['තණ්හාව දෙසට යොමු වූ හේතු/ප්‍රත්‍ය සබඳතා.','Incoming causes or conditions only.'],
+ conceptOutcomesDescription:['තණ්හාවෙන් පිටතට යොමු වූ හේතු, ප්‍රත්‍ය හා මඟ පාදන සබඳතා.','Outgoing causes, conditions or leads-to links only.'],
+ conceptRestraintsDescription:['තණ්හාව දෙසට යොමු වූ සංවර හෝ දුරු කිරීමේ සබඳතා.','Incoming verified restraint or quelling links only.'],
+ conceptNoEvidence:['පූරණය කළ සූචිගත දත්ත තුළ මෙවැනි සබඳතාවක් නැත.','No relationship of this kind in the indexed scope.'],
+ conceptAwaitingEvidence:['සාරාංශ සියල්ල පූරණය කර නැත.','Not all attesting summaries have loaded.'],
+ conceptShowMore:['තවත් {count} පෙන්වන්න','Show more ({count} remaining)'],
+ conceptOpenReceipt:['පාඨ සාක්ෂිය අරින්න','Open exact receipt'],conceptCloseReceipt:['පාඨ සාක්ෂිය වසන්න','Close receipt'],
+ conceptComparison:['ග්‍රන්ථ අතර සැසඳීම','Across canonical books'],
+
  mcpLaunch:['AI සම්බන්ධ කරන්න (MCP)','Connect AI (MCP)'],
  collectionCount:['ග්‍රන්ථ {count}','{count} canonical books'],
  galaxyMode:['ග්‍රන්ථ මන්දාකිණි','Galaxy Cosmos'],conceptMode:['සංකල්ප ජාලය','Concept Web'],fullMode:['සියලු පාඨ','Full Verses'],viewMode:['දර්ශන ආකාරය','View mode'],allBookChapters:['සියලු පරිච්ඡේද','All chapters'],attestedLinks:['පාඨ සඳහන්වීම්','Text attestations'],
@@ -189,6 +208,8 @@ const collections={
 export const chromeLanguage=lang=>lang==='en'||lang==='english'?'en':'si';
 const at=(options,lang)=>options?.[chromeLanguage(lang)==='en'?1:0];
 const paliChrome={
+ conceptExplorerTitle:'තණ්හා විචයො',conceptCauses:'තණ්හාය පච්චයා',conceptOutcomes:'තණ්හාය විපාකා',conceptRestraints:'තණ්හාය සංවරො පහානඤ්ච',conceptComparison:'ගන්ථානං උපමා',
+
  siteTitle:'තිපිටක ධම්මචිත්තං', mcpLaunch:'AI (MCP)', collectionCount:'ගන්ථා {count}', galaxyMode:'ගන්ථමණ්ඩලානි',conceptMode:'ධම්මජාලං',fullMode:'සබ්බපාඨා',viewMode:'දස්සනං',allBookChapters:'සබ්බවග්ගා',attestedLinks:'පාඨනිද්දෙසා',
  commandSearch:'තිපිටකං විචිනථ', commandTitle:'තිපිටකවිචයො',
  commandPlaceholder:'ධම්මං, සුත්තං වා ගාථං විචිනථ…',

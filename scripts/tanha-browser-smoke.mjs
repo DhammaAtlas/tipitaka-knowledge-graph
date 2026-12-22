@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const root=new URL('../',import.meta.url);
+const base=process.env.TIPITAKA_URL??'http://127.0.0.1:4173/';
+const debug=process.env.TIPITAKA_CDP??'http://127.0.0.1:9222/';
+const pin=JSON.parse(await readFile(new URL('packs/source.json',root))).pin;
+const pack=JSON.parse(await readFile(new URL('packs/ud.json',root)));
+const fixture=await readFile(new URL('data/raw/kn-ud.json',root));
+assert.equal(createHash('sha256').update(fixture).digest('hex'),pack.source.sha256);
+const expected=JSON.parse(await readFile(new URL('graph/verified_graph.json',root))).edges.find(e=>e.source_id==='feeling'&&e.target_id==='tanha'&&e.sutta_ref==='ud1.1#s02'&&e.status==='verified');assert.ok(expected);
+const tabs=await(await fetch(new URL('json',debug))).json();
+const socket=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>socket.addEventListener('open',r,{once:true}));
+let seq=0;
+function command(method,params={}){return new Promise((resolve,reject)=>{const id=++seq,listen=e=>{const p=JSON.parse(e.data);if(p.id!==id)return;socket.removeEventListener('message',listen);p.error?reject(Error(p.error.message)):resolve(p.result);};socket.addEventListener('message',listen);socket.send(JSON.stringify({id,method,params}));});}
+async function evaluate(expression){const r=await command('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;}
+async function wait(p){for(let i=0;i<140;i++){if(await evaluate(p))return;await new Promise(r=>setTimeout(r,180));}throw Error('Timed out: '+p);}
+const prefix='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+pin+'/public/static/text/';
+let requests=0,errors=[];
+socket.addEventListener('message',async e=>{const m=JSON.parse(e.data);if(m.method!=='Fetch.requestPaused')return;const q=m.params;try{if(q.request.url===prefix+'kn-ud.json'&&q.request.method==='GET'){requests++;await command('Fetch.fulfillRequest',{requestId:q.requestId,responseCode:200,responseHeaders:[{name:'content-type',value:'application/json'},{name:'access-control-allow-origin',value:'*'}],body:fixture.toString('base64')});}else await command('Fetch.continueRequest',{requestId:q.requestId});}catch(e){errors.push(String(e));}});
+await command('Page.enable');await command('Fetch.enable',{patterns:[{urlPattern:prefix+'*'}]});
+await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+await command('Page.navigate',{url:new URL('?node=tanha&collection=ud&lang=en',base).href});
+await wait("document.querySelector('[data-concept-group=conditions] .concept-claim')?.dataset.conceptEdge.includes('ud1.1#s02')");
+assert.equal(await evaluate("document.querySelectorAll('[data-concept-group]').length"),4);
+for(const [key,n] of [['conditions','1'],['outcomes','1'],['restraints','0']])assert.equal(await evaluate("document.querySelector('[data-concept-group="+key+"] .concept-number').textContent"),n);
+assert.ok(await evaluate("document.querySelector('[data-concept-group=comparison]').textContent.includes('All indexed books')"));
+assert.equal(await evaluate("document.querySelectorAll('.concept-inline-receipt').length"),0);
+await evaluate("document.querySelector('[data-concept-group=conditions] .concept-claim-actions button').click()");
+await wait("document.querySelector('.concept-inline-receipt blockquote[lang=si]')?.textContent");
+assert.equal(await evaluate("document.querySelector('.concept-inline-receipt blockquote[lang=si]').textContent"),expected.evidence_quote_sinhala);
+assert.equal(await evaluate("document.querySelector('.concept-inline-receipt blockquote[lang=pi-Sinh]').textContent"),expected.evidence_quote_pali);
+const overflow=()=>evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && document.querySelector('.inspector-scroll').scrollWidth<=document.querySelector('.inspector-scroll').clientWidth+1");
+assert.ok(await overflow());
+await evaluate("document.querySelectorAll('.language-buttons button')[1].click()");await wait("document.documentElement.lang==='si'");
+assert.equal(await evaluate("document.querySelector('.concept-inline-receipt .reading-pair').dataset.firstLanguage"),'sinhala');
+await evaluate("document.querySelectorAll('.language-buttons button')[2].click()");await wait("document.documentElement.lang==='pi-Sinh'");
+assert.equal(await evaluate("document.querySelector('.concept-inline-receipt .reading-pair').dataset.firstLanguage"),'pali');
+await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await wait("window.innerWidth===390");
+assert.ok(await overflow());assert.deepEqual(errors,[]);assert.ok(requests>0);
+console.log(JSON.stringify({desktop:1440,mobile:390,directedGroups:true,exactBilingual:true,threeLanguages:true,lazyReceipt:true,comparison:true,noOverflow:true,requests}));socket.close();

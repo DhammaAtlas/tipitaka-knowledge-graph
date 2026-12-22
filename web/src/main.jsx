@@ -363,7 +363,7 @@ function App() {
     <div>{journeys.map(j=><button type="button" key={j.id} aria-pressed={journeyId===j.id} onClick={()=>launchJourney(j.id)}>{localizedJourney(j,language).title}</button>)}</div>
    </nav>
   </>}
-  {data&&<InspectorPanel {...{language,inspecting,fontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,data,books,loader,scoped,node,edge,shown,selected,citations,unloadedFocusBooks,fetchPart,followConnection,verseLens,pathControls}}
+  {data&&<InspectorPanel {...{language,inspecting,fontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,data,books,loader,scoped,node,edge,shown,selected,citations,unloadedFocusBooks,fetchPart,fetchOverview,followConnection,verseLens,pathControls}}
    onFontSize={setFontSize} onSelectReceipt={setActiveReceipt} journey={inspectorJourney}/>}
 
  </div>;

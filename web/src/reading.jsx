@@ -17,18 +17,20 @@ function SourceLinks({passageRef,anchor,language='sinhala',ordered=readingOrder(
   </nav>;
 }
 
-export function EditorialNote({edge,language='sinhala'}){
+export function EditorialNote({edge,language='sinhala',showOriginal=false}){
   const note=editorialDisplay(edge,language);
   const hasLocal=note.visibleScope||note.visibleConditions.length;
-  const hasOriginal=note.originalScope||note.originalConditions.length;
+  const originalScope=showOriginal&&language!=='en'?edge?.editorial_scope:note.originalScope;
+  const originalConditions=showOriginal&&language!=='en'?(edge?.editorial_conditions??[]):note.originalConditions;
+  const hasOriginal=originalScope||originalConditions.length;
   if(!hasLocal&&!hasOriginal)return null;
   return <div className="reader-editorial">
     <strong>{t(language,'editorialNote')}</strong>
     {note.visibleScope&&<p>{note.visibleScope}</p>}
     {!!note.visibleConditions.length&&<><p>{t(language,'editorialConditions')}</p><ul>{note.visibleConditions.map((s,i)=><li key={i}>{s}</li>)}</ul></>}
     {hasOriginal&&<details><summary>{t(language,'editorialOriginalEnglish')}</summary>
-      {note.originalScope&&<p lang="en">{note.originalScope}</p>}
-      {!!note.originalConditions.length&&<ul lang="en">{note.originalConditions.map((s,i)=><li key={i}>{s}</li>)}</ul>}
+      {originalScope&&<p lang="en">{originalScope}</p>}
+      {!!originalConditions.length&&<ul lang="en">{originalConditions.map((s,i)=><li key={i}>{s}</li>)}</ul>}
     </details>}
   </div>;
 }
