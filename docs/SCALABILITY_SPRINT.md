@@ -8,7 +8,7 @@ This refactor does not ingest another verse or change a verified doctrinal claim
 |---|---:|---:|---:|---:|
 | Web core | 64,197 | 16,972 | 65,536 | 74.1% |
 | MCP core | 92,095 | 10,211 | 98,304 | 89.6% |
-| Worker (previous pinned origin; candidate before pin) | 986,162 | 985,208 | 1,150,000 | 14.3% |
+| Worker (immutable DhammaAtlas asset origin) | 986,162 | 985,266 | 1,150,000 | 14.3% |
 
 New web root raw 81,992 bytes; MCP root raw 50,985 bytes. The Worker is measured separately with the final pinned public asset URL; it no longer carries data bodies. CI retains the existing raw and gzip caps and rejects either startup index below 30% gzip headroom. No raised limit, dropped source receipt or new evidence.
 
@@ -32,3 +32,5 @@ The 74-pack MCP distribution benchmark (21,408 to 214,080 synthetic edges) held 
 ## Documentation and rotation
 
 `python scripts/sync_docs.py` produces report-derived current-candidate stats in README, architecture snapshot and queue, leaving verified release evidence and pending/completed leaves untouched. CI `--check` rejects drift. [Engineering rotation](ENGINEERING_ROTATION.json) defines the next bounded run and advances only after successful checks and deployment. No extra schedule.
+
+Release verification: all 429 unit/web/MCP/sharding tests, 255/255 local and live MCP grounding cases (714 receipt occurrences), and all 240 public route hashes passed. Code feature, PR and main CI passed; final asset-only tree mirrored on code main. Public asset root tree `cfe731bdea7e46f7ef8ad779128f441a3164871c`; immutable public commit `5a0554e58806cb6cddd4797ff2b9db81e7ccca57`. No corpus leaf was completed during this architecture sprint.

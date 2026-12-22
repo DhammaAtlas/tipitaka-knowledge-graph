@@ -3364,10 +3364,11 @@
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
     "completed_at": "2026-12-22T17:36:41.681Z",
     "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
-    "public_asset_commit": "4ad06b9c9520f22aed76902440ce810e5ad84f41",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_485f6ada5ca8819182aef93a949d928a",
-    "site_deployment": "appgdep_6b2abac107c481919f49463843f3a059",
-    "deployment_migration_at": "2026-12-22T18:01:39.534Z"
+    "public_asset_commit": "5a0554e58806cb6cddd4797ff2b9db81e7ccca57",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_de6488f5d134819182ed6f87a6bfad5a",
+    "site_deployment": "appgdep_6b2ac1c84d9481918e99b0a0a4b46473",
+    "deployment_migration_at": "2026-12-22T18:01:39.534Z",
+    "architecture_upgrade_at": "2026-12-22T18:32:38.591Z"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
@@ -3935,5 +3936,58 @@
         "needs_review_edges": 386
       }
     }
+  },
+  "latest_scalability_release": {
+    "completed_at": "2026-12-22T18:32:38.591Z",
+    "adding_corpus_units": false,
+    "prior_release": {
+      "collection": "jat-16",
+      "unit": "kn-ja-nipata-16",
+      "verified_edges": 21408,
+      "cross_text_hubs": 94,
+      "hubs_in_all_released_canonical_books": 12,
+      "hubs_in_all_released_physical_shards": 0,
+      "exact_receipts": 11839,
+      "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+      "completed_at": "2026-12-22T17:36:41.681Z",
+      "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+      "public_asset_commit": "4ad06b9c9520f22aed76902440ce810e5ad84f41",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_485f6ada5ca8819182aef93a949d928a",
+      "site_deployment": "appgdep_6b2abac107c481919f49463843f3a059",
+      "deployment_migration_at": "2026-12-22T18:01:39.534Z"
+    },
+    "code_commit": "8d5e44b50e74fac8371416bdac546c3b7efdc366",
+    "asset_commit": "64bcc02f347f5493cd1b355fa96aa4c40ef01f89",
+    "asset_tree": "cfe731bdea7e46f7ef8ad779128f441a3164871c",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "public_asset_commit": "5a0554e58806cb6cddd4797ff2b9db81e7ccca57",
+    "manifest_sha256": "fc0d90f5fb3eefc16fd8c52873e8ca3dedef7fdef1123ff84e9ef8c92cade47f",
+    "worker_sha256": "1a8ecd20d900744a8ebd6385cfc286ca42dfbae3642bcf990c085ee27c9b0f62",
+    "gzip_bytes": {
+      "web_core": 16972,
+      "mcp_core": 10211,
+      "worker": 985266
+    },
+    "headroom": {
+      "web_core": 0.741,
+      "mcp_core": 0.896,
+      "worker": 0.143
+    },
+    "verified_edges": 21408,
+    "semantic_claims": 832,
+    "exact_receipts": 11839,
+    "unit_tests_passed": 429,
+    "feature_ci_run_id": 51134864484,
+    "pull_request_ci_run_id": 51134909522,
+    "ci_run_id": 51135731397,
+    "grounding": {
+      "local_passed": 255,
+      "live_passed": 255,
+      "total": 255,
+      "receipt_occurrences_checked": 714
+    },
+    "live_asset_count": 240,
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_de6488f5d134819182ed6f87a6bfad5a",
+    "site_deployment": "appgdep_6b2ac1c84d9481918e99b0a0a4b46473"
   }
 }
