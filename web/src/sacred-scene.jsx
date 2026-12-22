@@ -24,7 +24,6 @@ const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').mat
 const during=ms=>reduceMotion()?0:ms;
 const entity=n=>n.type==='Concept'||n.type==='Person';
 const finite=n=>n&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z);
-const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EMPTY=[];
 export default function Cosmos({data,pick,path,selected,language,mode,topic='all',onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,filtersOpen=false,journeyEdgeIds=EMPTY,flyEdgeId=null}) {
  const host=useRef(null), layer=useRef(null), crowding=useRef(null), live=useRef({}), api=useRef({}), [failed,fail]=useState(false),[orbiting,setOrbiting]=useState(false);
@@ -42,6 +41,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     for(const el of labelEls.values())el.remove();
     labelEls.clear();previous=new Map();mark();
     if(layer.current){delete layer.current.dataset.layoutWidth;delete layer.current.dataset.layoutHeight;delete layer.current.dataset.layoutLocale;}
+    if(crowding.current)crowding.current.hidden=true;
   };
   const medium=window.matchMedia('(prefers-reduced-motion: reduce)');
   const updateMotion=()=>{if(g){g.controls().autoRotate=live.current.orbiting&&!medium.matches&&!focusSet.active;g.linkDirectionalParticleWidth(medium.matches?0:1.3);}mark();};
@@ -216,7 +216,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         if(dec){const arcs=(data.filaments??[]).filter(f=>f.target_id===n.id);if(arcs.length){const arcCount=document.createElement('footer');arcCount.textContent=t(lang,'arcAttestations',{count:arcs.reduce((sum,f)=>sum+f.count,0)});card.append(arcCount);}}
         return card;
       })
-      .linkLabel(e=>safe(relationLabel(e.relation_type,live.current.language)+' · '+e.sutta_ref))
+      .linkLabel(e=>{const language=live.current.language,caption=document.createElement('span');caption.className='scene-link-tooltip';caption.lang=language==='pali'?'pi-Sinh':language==='sinhala'?'si':'en';caption.textContent=relationLabel(e.relation_type,language)+' · '+e.sutta_ref;return caption;})
       .nodeThreeObject(n=>{
         const group=new THREE.Group(),r=radius(n),focused=focusSet.nodeIds.has(n.id),dim=focusSet.active&&!focused;
         const ball=new THREE.Mesh((mode==='full'||mode==='galaxy'&&n.type==='Sutta')&&!focused&&!bridge(n,data)?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
@@ -396,7 +396,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       labels.dataset.hiddenMandatory=hidden;
       if(crowding.current){
         crowding.current.hidden=hidden===0;
-        if(hidden>0){const message=t(language,'labelCrowding');if(crowding.current.textContent!==message)crowding.current.textContent=message;}
+        // Text and language are declarative React content, never stale imperative translations.
       }
       labels.dataset.focusNodes=focusSet.nodeIds.size;
     };
@@ -417,7 +417,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
  useEffect(()=>{api.current.orbit?.();},[orbiting]);
  useEffect(()=>{api.current.mark?.();const after=setTimeout(()=>api.current.mark?.(),280);return()=>clearTimeout(after);},[language,showAllLabels,inspecting,topic,filtersOpen]);
  const labelToggle=mode==='canonical'&&onShowAllLabels&&<button type="button" className="all-label-toggle" aria-pressed={showAllLabels} onClick={()=>onShowAllLabels(!showAllLabels)}>{t(language,'showAllLabels')}</button>;
- return <div className="canvas" aria-label={t(language,'graphRegion')}><div className="scene" ref={host}/><div className="scene-label-layer" aria-hidden="true" ref={layer}/><span className="scene-label-hint" ref={crowding} hidden/>{failed&&(mode==='galaxy'?<GalaxyMap data={data} language={language} pick={pick}/>:<GraphFallback data={data} language={language} pick={pick}/>)}
+ return <div className="canvas" aria-label={t(language,'graphRegion')}><div className="scene" ref={host}/><div className="scene-label-layer" aria-hidden="true" ref={layer}/><span className="scene-label-hint" ref={crowding} hidden lang={language==='pali'?'pi-Sinh':language==='sinhala'?'si':'en'}>{t(language,'labelCrowding')}</span>{failed&&(mode==='galaxy'?<GalaxyMap data={data} language={language} pick={pick}/>:<GraphFallback data={data} language={language} pick={pick}/>)}
  {failed?<div className="canvas-note glass webgl-fallback"><p>{t(language,'webglUnavailable')}</p><button type="button" onClick={onInspect}>{t(language,'openInspector')}</button>{labelToggle}</div>:<div className="camera-tools glass" role="group" aria-label={t(language,'cameraControls')}>
   <button type="button" aria-label={t(language,'zoomIn')} title={t(language,'zoomIn')} onClick={()=>api.current.zoom?.(-1)}>+</button>
   <button type="button" aria-label={t(language,'zoomOut')} title={t(language,'zoomOut')} onClick={()=>api.current.zoom?.(1)}>−</button>

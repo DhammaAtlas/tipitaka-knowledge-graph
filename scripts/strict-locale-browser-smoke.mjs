@@ -67,6 +67,8 @@ try{
   for(const [language,htmlLang,index] of langs){
    await evaluate("document.querySelectorAll('.language-buttons button')["+index+"].click()");await wait("document.documentElement.lang==="+JSON.stringify(htmlLang));
    assert.equal(await evaluate("document.querySelector('.inspector-head h2').textContent"),t(language,'inspector'));if(language==='en')assert.deepEqual(await englishLeak(),[]);
+   assert.equal(await evaluate("document.querySelector('.scene-label-hint').textContent"),t(language,'labelCrowding'));
+   assert.equal(await evaluate("document.querySelector('.scene-label-hint').lang"),htmlLang);
    assert.equal(await evaluate("document.querySelector('.concept-inline-receipt .reading-pair').dataset.firstLanguage"),language==='sinhala'?'sinhala':'pali');
    assert.ok(await noOverflow());
   }

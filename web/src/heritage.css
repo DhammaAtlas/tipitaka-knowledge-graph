@@ -93,9 +93,9 @@ a{color:#a6ccbb}a:hover{color:#d1f2e2}
 .masthead .menu-launch{background:#211b15;border:1px solid var(--border);border-radius:7px;color:var(--parchment);padding:.45rem .65rem;min-height:36px}.filter-badge{display:inline-grid;place-items:center;background:var(--gold);color:#17110a;border-radius:999px;min-width:1.45em;height:1.45em;font-size:.78em;margin-inline-start:.25rem;font-weight:700}.menu-drawer .mcp-dialog{max-width:min(100vw - 2rem,620px)}@media(max-width:640px){.masthead .menu-launch{font-size:.63rem;min-height:30px;padding:.18rem .3rem;max-width:52px;white-space:normal;line-height:1.2}}
 /* Locale changes are React-synchronous; imperative scene captions update on
    the next render frame. Hide stale-language captions/tooltips during that frame. */
-.sacred[data-label-language=en] :is(.scene-label,.sacred-tooltip):not([lang=en]),
-.sacred[data-label-language=sinhala] :is(.scene-label,.sacred-tooltip):not([lang=si]),
-.sacred[data-label-language=pali] :is(.scene-label,.sacred-tooltip):not([lang="pi-Sinh"]){visibility:hidden}
+.sacred[data-label-language=en] :is(.scene-label,.sacred-tooltip,.scene-link-tooltip,.scene-label-hint):not([lang=en]),
+.sacred[data-label-language=sinhala] :is(.scene-label,.sacred-tooltip,.scene-link-tooltip,.scene-label-hint):not([lang=si]),
+.sacred[data-label-language=pali] :is(.scene-label,.sacred-tooltip,.scene-link-tooltip,.scene-label-hint):not([lang="pi-Sinh"]){visibility:hidden}
 
 /* Warm manuscript reading mode: the entire inspector becomes a cohesive ivory
    leaf, not just quotations. Source text remains byte-for-byte unchanged. */
