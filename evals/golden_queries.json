@@ -284,6 +284,9 @@
     {"id":"path-jat-dasa-anger","tool":"find_sutta_path","args":{"from_concept":"kodha","to_concept":"dosa","directed":true,"collection":"jat-10"},"expect":{"kind":"path","first":["kodha","causes","dosa","jat10.2#s1370"],"direction":"forward"}},
     {"id":"receipt-jat-ekadasa-1612","tool":"get_verse_receipt","args":{"ref":"jat11.6#s1612","collection":"jat-11"},"expect":{"kind":"receipt","ref":"jat11.6#s1612","anchor":"kn-jat-11/8-3"}},
     {"id":"receipt-jat-ekadasa-1637","tool":"get_verse_receipt","args":{"ref":"jat11.9#s1637","collection":"jat-11"},"expect":{"kind":"receipt","ref":"jat11.9#s1637","anchor":"kn-jat-11/10-5"}},
-    {"id":"path-jat-ekadasa-marana","tool":"find_sutta_path","args":{"from_concept":"marana","to_concept":"fear","directed":true,"collection":"jat-11"},"expect":{"kind":"path","first":["marana","causes","fear","jat11.7#s1617"],"direction":"forward"}}
+    {"id":"path-jat-ekadasa-marana","tool":"find_sutta_path","args":{"from_concept":"marana","to_concept":"fear","directed":true,"collection":"jat-11"},"expect":{"kind":"path","first":["marana","causes","fear","jat11.7#s1617"],"direction":"forward"}},
+    {"id":"receipt-jat-dvadasa-first","tool":"get_verse_receipt","args":{"ref":"jat12.1#s1650","collection":"jat-12"},"expect":{"kind":"receipt","ref":"jat12.1#s1650","anchor":"kn-jat-11/12-1"}},
+    {"id":"receipt-jat-dvadasa-1703","tool":"get_verse_receipt","args":{"ref":"jat12.5#s1703","collection":"jat-12"},"expect":{"kind":"receipt","ref":"jat12.5#s1703","anchor":"kn-jat-11/17-12"}},
+    {"id":"path-jat-dvadasa-craving","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"jat-12"},"expect":{"kind":"path","first":["tanha","causes","dukkha","jat12.4#s1697"],"direction":"forward"}}
   ]
 }

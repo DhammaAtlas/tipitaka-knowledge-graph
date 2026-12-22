@@ -505,6 +505,17 @@ export const backfillConditionsSi=Object.freeze({
   "The ripe-fruit simile depicts the continuing fear of death faced by those who have been born.": "ඉදුණු පල වැටීමේ උපමාවෙන් උපන් මනුෂ්‍යයන්ට මරණය නිසා ඇතිවන බිය දක්වයි.",
   "The learned wise person is compared to someone extinguishing a fire or wind dispersing cotton when setting aside arisen grief.": "උපන් ශෝකය දුරු කරන බහුශ්‍රුත පණ්ඩිතයා ගින්න නිවන අයෙකුට හා පුළුන් පහ කරන සුළඟට උපමා කරයි.",
   "The stanza says great grief does not torment the learned person who understands Dhamma and clearly sees this world and the next.": "මෙලොව පරලොව හා ධර්මය දැන සිටින බහුශ්‍රුත නුවණැත්තා මහත් ශෝකයෙන් පවා නොතැවෙන බව කියයි.",
+  "The merchants who prepared for future danger illustrate the discerning person who understands future welfare and acts accordingly.": "අනාගත අනතුරට පෙර සූදානම් වූ වෙළෙන්දන් මඟින් අනාගත අභිවෘද්ධිය දැන ඒ අනුව ක්‍රියා කරන නුවණැත්තා පෙන්වයි.",
+  "Those deluded by immediate gratification, attached to tastes and heedless of future welfare are compared with the merchants who perish.": "රසයට ගිජුව වර්තමාන සැපයෙන් මුළා වී අනාගත අභිවෘද්ධිය නොසලකන අය සයුර මැද විපතට පත් වෙළෙන්දන්ට උපමා කරයි.",
+  "The stanza says obtaining the sensual objects one desires is followed by longing for further objects, like thirst in hot weather.": "පැතූ වස්තුකාමය ලැබීමෙන් තවත් කාමවස්තූන්ට ආශාව ඇතිවන බව ග්‍රීෂ්මයේ පිපාසය උපමාවෙන් දක්වයි.",
+  "The growth of craving and thirst is described in the uncomprehending fool; BJT compares this growth to cattle horns.": "කිසිත් නොදත් මෝඩ පුද්ගලයාගේ ආශාව වර්ධනය වන බව ගවයාගේ අඟ වැඩීමෙන් උපමා කරයි.",
+  "Craving is said not to overpower the person satisfied by wisdom, contrasted with satisfaction through sensual pleasures.": "ප්‍රඥාවෙන් තෘප්ත වූ පුද්ගලයා තෘෂ්ණාව වසඟ නොකරන බව කාම තෘප්තියට සසඳා කියයි.",
+  "In the cobbler simile happiness is gained to the extent that sensual pleasures are relinquished; the passage concerns relinquishment rather than condemning all pleasant experience.": "සම්කරුවාගේ උපමාවෙන් කාමයන් අත්හැරීමේ ප්‍රමාණයට සැප ලැබෙන බව දක්වයි; සියලු ප්‍රිය අත්දැකීම් හෙළා දැකීමක් නොවේ.",
+  "The wise young man is praised for understanding craving as the producer of suffering.": "දුක් උපදවන තෘෂ්ණාව මනාව දැනගත් නුවණැති මාණවකයාට ප්‍රශංසා කරයි.",
+  "The Kosiya advice commends giving and also eating, contrasting shared enjoyment with eating alone without happiness.": "කෝසිය සිටාණන්ට දන් දී තමාත් වළඳන්නට උපදෙස් දෙයි; එකලා වැ බුදින්නා සුව නොලබන බව කියයි.",
+  "Stinginess together with abusive speech toward ascetics and brahmins is said to lead to hell after death; the combined condition is explicit.": "මසුරුකම හා මහණ බමුණන්ට පිරිහෙළා කථා කිරීම යන දෙකම සමඟ මරණින් මතු නිරයට යන බව කියයි.",
+  "The passage specifies ethical restraint and generosity together, with the aspiration to a good destination; BJT glosses restraint as the ten precepts.": "සුගතිය පතමින් දශශීල සංවරය හා දාන සංවිභාගය යන දෙකෙහිම සිටීම සඳහන් කරයි.",
+  "Sharing is one of the combined ethical conditions stated for a good destination after death; restraint is also specified.": "මරණින් පසු සුගතියට යෑම සඳහා දාන සංවිභාගය සමඟ සංවරයත් සඳහන් වන බව දක්වයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

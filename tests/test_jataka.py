@@ -232,3 +232,24 @@ class JatakaTest(unittest.TestCase):
         for lang,p,i,text in [('sinh',0,1,'1533. wrong'),('sinh',8,3,'1613 wrong'),('sinh',10,5,'1638.wrong'),('sinh',0,13,'2. wrong'),('pali',12,0,'13. wrong'),('pali',11,8,'1650. wrong')]:
             b=json.loads(read_raw('kn-jat-11.json'));b['pages'][p][lang]['entries'][i]['text']=text
             with self.assertRaises(ValueError):build_jataka_ekadasa(json.dumps(b,ensure_ascii=False).encode())
+
+    def test_dvadasa_preserves_variable_native_verse_counts(self):
+        from ingest_jataka import build_jataka_dvadasa
+        raw=read_raw('kn-jat-11.json');b=json.loads(raw);x=build_jataka_dvadasa(raw)
+        self.assertEqual((len(x['chapters']),len(x['suttas']),len(x['segments'])),(1,10,132))
+        self.assertEqual([r['native_verse_number'] for r in x['segments']],list(range(1650,1782)))
+        self.assertEqual([s['segment_count'] for s in x['suttas']],[12, 12, 12, 12, 12, 12, 21, 12, 15, 12])
+        self.assertEqual((x['segments'][0]['id'],x['segments'][0]['bjt_anchor']),('jat12.1#s1650','kn-jat-11/12-1'))
+        self.assertEqual((x['segments'][-1]['id'],x['segments'][-1]['bjt_anchor']),('jat12.10#s1781','kn-jat-11/26-1'))
+        self.assertEqual(x['recitation_markers_excluded'],1)
+        for row in x['segments']:
+            p,i=row['source_page'],row['source_entry']
+            self.assertEqual(row['pali'],b['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(row['sinhala'],b['pages'][p]['sinh']['entries'][i]['text'])
+            self.assertNotIn('source_entries',row)
+
+    def test_dvadasa_reject_shifted_translation_heading_and_next_boundary(self):
+        from ingest_jataka import build_jataka_dvadasa
+        for lang,p,i,text in [('sinh',12,1,'1651. wrong'),('sinh',17,12,'1704.wrong'),('sinh',13,4,'2. wrong'),('pali',27,0,'14. wrong'),('pali',26,5,'1782. wrong')]:
+            b=json.loads(read_raw('kn-jat-11.json'));b['pages'][p][lang]['entries'][i]['text']=text
+            with self.assertRaises(ValueError):build_jataka_dvadasa(json.dumps(b,ensure_ascii=False).encode())

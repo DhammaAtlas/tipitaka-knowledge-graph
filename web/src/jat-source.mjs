@@ -300,3 +300,30 @@ export function buildJatakaEkadasaMap(book){
  }
  if(pending.length||!closed||story!==9||next!==1650||map.size!==118||summaries!==1)bad();return map;
 }
+
+// Dvādasakanipāta: ten stories, 132 exact pairs; one native delimiter exception.
+export function buildJatakaDvadasaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Dvādasakanipāta alignment.');};
+ if(book?.filename!=='kn-jat-11'||book.pages?.length!==74||book.pages[12]?.pali?.entries?.[0]?.text!=='12. ද්වාදසකනිපාතො'||book.pages[12]?.sinh?.entries?.[0]?.text!=='12. ද්වාදසක නිපාතය'||book.pages[27]?.pali?.entries?.[0]?.text!=='13. තෙරසකනිපාතො'||book.pages[27]?.sinh?.entries?.[0]?.text!=='13. තේරසක නිපාතය')bad();
+ const map=new Map();let closed=false,next=1650,story=0,pending=[],summaries=0;
+ for(let page=12;page<27;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],m=numbered.exec(x.text);let n=numbered.exec(y.text);
+   if(page===17&&i===12&&y.text.startsWith('1703.')&&!y.text.startsWith('1703. '))n=numbered.exec('1703. '+y.text.slice(5));
+   if(page===12&&i===0)continue;
+   if(x.type==='gatha'&&m){
+    const v=+m[1];if(closed||v!==next||!n||m[1]!==n[1]||y.type!=='paragraph')bad();
+    pending.push({v,pair:{bjt_anchor:'kn-jat-11/'+page+'-'+i,pali:x.text,sinhala:y.text}});next++;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(closed||story>10||pending.length!==[12, 12, 12, 12, 12, 12, 21, 12, 15, 12][story-1]||!m||!n||m[1]!==n[1]||+m[1]!==story||y.type!=='heading')bad();
+    for(const {v,pair} of pending){const sutta_ref='jat12.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];
+   }else if(page===26&&i===3){if(pending.length||story!==10||x.type!=='centered'||y.type!=='centered'||x.text!=='ද්වාදසකනිපාතො නිට්ඨිතො'||y.text!=='දොළොස්වැනි නිපාතය නිමි.')bad();closed=true;}
+   else if(page===26&&i===5){if(!closed||x.type!=='gatha'||y.type!=='paragraph')bad();summaries++;}
+   else if(page===26&&i===4&&x.type==='unindented'&&y.type==='unindented'){}
+   else bad();
+  }
+ }
+ if(pending.length||!closed||story!==10||next!==1782||map.size!==132||summaries!==1)bad();return map;
+}
