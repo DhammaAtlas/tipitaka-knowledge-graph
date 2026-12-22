@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
-import {buildBvThirteenToFifteenMap,buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
+import {buildBvSixteenToEighteenMap,buildBvThirteenToFifteenMap,buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
 import {normalizeManifest} from './manifest.mjs';
 import {createInlineReceiptLoader} from './inline-source.mjs';
 
@@ -131,4 +131,29 @@ test('Buddhavaṃsa 13–15 resolves all 114 native paired receipts without cros
  }
  book.pages[81].sinh.entries[0].text='15. Wrong boundary';
  assert.throws(()=>buildBvThirteenToFifteenMap(book),/Unexpected Buddhavaṃsa/);
+});
+
+test('Buddhavaṃsa 16–18 retains the native 2:1 Tissa range in both graph and browser', {skip:!raw},async()=>{
+ const book=JSON.parse(raw),map=buildBvSixteenToEighteenMap(book);
+ assert.equal(map.size,112);
+ assert(!map.has('bv16.17#s02'));
+ const manifest=normalizeManifest({schema_version:2,build_id:'bv1618-test',manifest:{collections:{bv:meta,
+   'bv-16-18':{...meta,ref_prefix:'bv16.',source:{...meta.source,reader:'bv-16-18'}}}}});
+ const load=createInlineReceiptLoader({digest:bytes=>webcrypto.subtle.digest('SHA-256',bytes),fetchSource:async()=>new Response(raw)});
+ for(const pair of map.values()){
+  const [page,row]=pair.bjt_anchor.split('/')[1].split('-').map(Number);
+  const [pali,si]=['pali','sinh'].map(k=>book.pages[page][k].entries);
+  assert.equal(pair.pali,pair.bjt_anchor_end?[pali[row].text,pali[row+1].text].join('\n'):pali[row].text);
+  assert.equal(pair.sinhala,si[row].text);
+  const opts={manifest,sutta_ref:pair.sutta_ref,bjt_anchor:pair.bjt_anchor,record:{collection:'bv-16-18',
+   ...(pair.bjt_anchor_end?{source_entries:pair.source_entries,bjt_anchor_end:pair.bjt_anchor_end}:{})}};
+  const {source_entries,...visible}=pair;
+  assert.deepEqual(await load(opts),visible);
+  if(source_entries)assert.deepEqual(source_entries,{pali:[{page_idx:84,entry_idx:1},{page_idx:84,entry_idx:2}],sinhala:[{page_idx:84,entry_idx:1}]});
+ }
+ const range=map.get('bv16.17#s01');
+ assert.equal(range.bjt_anchor_end,'kn-bv/84-2');
+ assert.equal(map.get('bv16.18#s37').bjt_anchor,'kn-bv/90-12');
+ book.pages[84].sinh.entries[2].text='Unexpected continuation';
+ assert.throws(()=>buildBvSixteenToEighteenMap(book),/Unexpected Buddhavaṃsa/);
 });

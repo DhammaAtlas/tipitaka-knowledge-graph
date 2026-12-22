@@ -110,6 +110,11 @@ THIRTEEN_TO_FIFTEEN=((13,72,74,14,39,'Piyadassī'),(14,75,77,14,38,'Atthadassī'
 def build_buddhavamsa_thirteen_to_fifteen(raw, _crosswalk):
     return _build_biographies(raw,THIRTEEN_TO_FIFTEEN,81,16,'bv13.',None,114)
 
+SIXTEEN_TO_EIGHTEEN=((16,81,83,11,36,'Siddhattha'),(17,84,87,5,40,'Tissa'),(18,88,90,13,37,'Phussa'))
+
+def build_buddhavamsa_sixteen_to_eighteen(raw, _crosswalk):
+    return _build_biographies(raw,SIXTEEN_TO_EIGHTEEN,91,19,'bv16.',(84,1,1),112)
+
 def _build_biographies(raw, layout, next_page, next_chapter, prefix, shared, expected):
     book=json.loads(raw)
     pages=book['pages']
@@ -126,6 +131,8 @@ def _build_biographies(raw, layout, next_page, next_chapter, prefix, shared, exp
                    (prefix is None or r['text'].startswith(prefix)) for r in rows):
             raise ValueError(f'Unexpected Buddhavaṃsa boundary: {p}-{i}')
         return rows
+    if shared and len(shared)==2:
+        shared=(*shared,23)
     boundary(next_page,0,'heading',2,f'{next_chapter}. ')
     chapters=[];suttas=[];segments=[]
     for k,first,last,end,size,en in layout:
@@ -142,23 +149,23 @@ def _build_biographies(raw, layout, next_page, next_chapter, prefix, shared, exp
             a,b=lanes(p)
             i=int(p==first)
             while i<(end if p==last else len(a)):
-                pos=(p,i);x,y=a[i],b[i];merged=pos==shared
-                px=f'{n}. ';sy='23-24. ' if merged else px
+                pos=(p,i);x,y=a[i],b[i];merged=shared is not None and pos==shared[:2]
+                px=f'{n}. ';sy=f'{n}-{n+1}. ' if merged else px
                 if x['type']!='gatha' or y['type']!='paragraph' or not x['text'].startswith(px) or not y['text'].startswith(sy) or not x['text'][len(px):].strip() or not y['text'][len(sy):].strip():
                     raise ValueError(f'Unexpected Buddhavaṃsa pair {pos}: verse {n}')
                 if merged:
-                    if n!=23 or a[i+1]['type']!='gatha' or not a[i+1]['text'].startswith('24. ') or b[i+1]['type']!='paragraph' or b[i+1]['text']!='':
-                        raise ValueError('Unexpected Dīpaṅkara shared Sinhala alignment')
+                    if n!=shared[2] or a[i+1]['type']!='gatha' or not a[i+1]['text'].startswith(f'{n+1}. ') or not a[i+1]['text'][len(f'{n+1}. '):].strip() or b[i+1]['type']!='paragraph' or b[i+1]['text']!='':
+                        raise ValueError('Unexpected Buddhavaṃsa shared Sinhala alignment')
                     data=build_multirow_receipt(book,dict(pali=[dict(page_idx=p,entry_idx=j) for j in [i,i+1]],
                                                           sinhala=[dict(page_idx=p,entry_idx=i)]))
-                    data.update(native_verse_end=24,anchor_origin='native_bjt_aligned_range')
+                    data.update(native_verse_end=n+1,anchor_origin='native_bjt_aligned_range')
                 else:
                     data=dict(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(FILE,pos),anchor_origin='native_bjt_paired_row')
                 part.append(dict(id=f'{sid}#s{n:02d}',chapter_id=ch['id'],sutta_id=sid,type='gatha',
                                  source_page=p,source_entry=i,printed_page=pages[p]['pageNum'],native_verse_number=n,**data))
                 step=2 if merged else 1
                 n+=step;i+=step
-        if n!=size+1 or len(part)!=size-int(shared is not None and k==1):
+        if n!=size+1 or len(part)!=size-int(shared is not None and first<=shared[0]<=last):
             raise ValueError(f'Unexpected Buddhavaṃsa extent {sid}')
         suttas.append(dict(id=sid,chapter_id=ch['id'],pali=ch['pali'],sinhala=ch['sinhala'],english=ch['english'],
                            heading_anchor=native_anchor(FILE,(first,0)),first_segment_ref=part[0]['id'],

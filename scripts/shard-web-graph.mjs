@@ -1,3 +1,4 @@
+import {packPublisherSources} from '../web/src/core-publisher.mjs';
 import {compactCoreFrontcode} from '../web/src/core-frontcode.mjs';
 import {compactCoreEditorial,coreEditorialEncoding} from '../web/src/core-editorial.mjs';
 import {coreScriptEncoding,compactViewerScript} from '../web/src/core-script.mjs';
@@ -21,7 +22,7 @@ const edgeKeys=['source_id','target_id','relation_type','sutta_ref','status','ed
 const recordKeys=['collection','kind','sutta_id','bjt_anchor','source_commit','anchor_origin','source_entries','bjt_anchor_end'];
 const pick=(object,fields)=>Object.fromEntries(fields.filter(key=>Object.hasOwn(object,key)).map(key=>[key,object[key]]));
 export const schemaVersion=2;
-export const encodePublicViewerCore=core=>compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactViewerCatalog(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(core)))))));
+export const encodePublicViewerCore=core=>packPublisherSources(compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactViewerCatalog(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(core))))))));
 const packDir=resolve(root,'packs');
 const readPack=name=>JSON.parse(readFileSync(resolve(packDir,name),'utf8'));
 

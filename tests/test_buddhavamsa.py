@@ -113,3 +113,22 @@ class BuddhavamsaTests(unittest.TestCase):
         book['pages'][76]['sinh']['entries'][1]['text']='11. Incorrect verse numbering'
         with self.assertRaises(ValueError):
             build_buddhavamsa_thirteen_to_fifteen(json.dumps(book),None)
+    def test_sixteen_to_eighteen_keeps_tissa_shared_translation_once(self):
+        from ingest_buddhavamsa import build_buddhavamsa_sixteen_to_eighteen
+        out=build_buddhavamsa_sixteen_to_eighteen(self.raw,None)
+        self.assertEqual([s['segment_count'] for s in out['suttas']],[36,39,37])
+        rows={r['id']:r for r in out['segments']}
+        self.assertEqual(len(rows),112)
+        self.assertEqual(out['range_receipts'],1)
+        self.assertNotIn('bv16.17#s02',rows)
+        merged=rows['bv16.17#s01']
+        self.assertEqual((merged['bjt_anchor'],merged['bjt_anchor_end']),('kn-bv/84-1','kn-bv/84-2'))
+        self.assertEqual((merged['native_verse_number'],merged['native_verse_end']),(1,2))
+        book=json.loads(self.raw)
+        verify_source_ranges(book,rows.values())
+        self.assertEqual(merged['pali'],'\n'.join(r['text'] for r in book['pages'][84]['pali']['entries'][1:3]))
+        self.assertEqual(merged['sinhala'],book['pages'][84]['sinh']['entries'][1]['text'])
+        self.assertEqual(rows['bv16.18#s37']['bjt_anchor'],'kn-bv/90-12')
+        book['pages'][84]['sinh']['entries'][2]['text']='Unexpected continuation'
+        with self.assertRaises(ValueError):
+            build_buddhavamsa_sixteen_to_eighteen(json.dumps(book),None)

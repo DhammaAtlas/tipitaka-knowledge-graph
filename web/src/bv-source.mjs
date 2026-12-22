@@ -65,6 +65,7 @@ export function buildBvTenToTwelveMap(book){
 }
 
 function buildBvBiographyMap(book,layout,nextPage,nextChapter,prefix,shared,expected){
+ if(typeof shared==='string')shared={key:shared,verse:23};
  const fail=where=>{throw Error('Unexpected Buddhavaṃsa biography layout: '+where);};
  if(book?.filename!=='kn-bv'||book.pages?.length!==123)fail('file');
  const lanes=p=>['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries);
@@ -81,20 +82,21 @@ function buildBvBiographyMap(book,layout,nextPage,nextChapter,prefix,shared,expe
    const [a,b]=lanes(page);
    if(!a?.length||a.length!==b?.length||(page===last&&a.length!==end+1))fail(page);
    for(let i=Number(page===first);i<(page===last?end:a.length);i++){
-    const p=a[i],s=b[i],key=page+'-'+i,merged=key===shared;
-    const xp=verse+'. ',yp=merged?'23-24. ':xp;
+    const p=a[i],s=b[i],key=page+'-'+i,merged=key===shared?.key;
+    const xp=verse+'. ',yp=merged?verse+'-'+(verse+1)+'. ':xp;
     if(p?.type!=='gatha'||s?.type!=='paragraph'||!p.text?.startsWith(xp)||!s.text?.startsWith(yp)||
       !p.text.slice(xp.length).trim()||!s.text.slice(yp.length).trim())fail(key);
     const sutta_ref=prefix+chapter+'#s'+String(verse).padStart(2,'0');
     const pair={sutta_ref,bjt_anchor:'kn-bv/'+key,pali:p.text,sinhala:s.text};
     if(merged){
      const next=a[++i],blank=b[i];
-     if(verse!==23||next?.type!=='gatha'||!next.text?.startsWith('24. ')||!next.text.slice(4).trim()||
+     const continuation=(verse+1)+'. ';
+     if(verse!==shared.verse||next?.type!=='gatha'||!next.text?.startsWith(continuation)||!next.text.slice(continuation.length).trim()||
        blank?.type!=='paragraph'||blank.text!=='')fail(key);
      const start={page_idx:page,entry_idx:i-1};
      pair.pali+='\n'+next.text;
      pair.source_entries={pali:[start,{page_idx:page,entry_idx:i}],sinhala:[start]};
-     pair.bjt_anchor_end='kn-bv/28-1';verse++;
+     pair.bjt_anchor_end='kn-bv/'+page+'-'+i;verse++;
     }
     map.set(sutta_ref,Object.freeze(pair));verse++;
    }
@@ -107,4 +109,8 @@ function buildBvBiographyMap(book,layout,nextPage,nextChapter,prefix,shared,expe
 
 export function buildBvThirteenToFifteenMap(book){
  return buildBvBiographyMap(book,[[13,72,74,14,39],[14,75,77,14,38],[15,78,80,12,37]],81,16,'bv13.',null,114);
+}
+
+export function buildBvSixteenToEighteenMap(book){
+ return buildBvBiographyMap(book,[[16,81,83,11,36],[17,84,87,5,40],[18,88,90,13,37]],91,19,'bv16.',{key:'84-1',verse:1},112);
 }

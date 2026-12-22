@@ -15,6 +15,8 @@ EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_p
 # Bilingual spellings in these exact new receipts name people, a monastery,
 # or a royal title; they do not attest the canonical concept.
 BV_NAME_OVERLAP={
+    ('bv16.16#s01','dhamma'),('bv16.17#s21','citta'),
+    ('bv16.18#s17','citta'),('bv16.18#s31','dhamma'),
     ('bv13.13#s20','citta'),('bv13.14#s19','citta'),('bv13.15#s18','citta'),
     ('bv13.13#s33','dhamma'),('bv13.13#s34','dhamma'),('bv13.14#s32','dhamma'),
     ('bv13.15#s01','dhamma'),('bv13.15#s03','dhamma'),('bv13.15#s06','dhamma'),
@@ -397,6 +399,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv_sixth=index['buddhavamsa_sixteen_to_eighteen']
+    by_book['bv-16-18'].update(scope='BJT Buddhavaṃsa chapters 16–18: Siddhattha, Tissa and Phussa. Pages 81–90 have 113 numbered Pāli verses and 112 exact bilingual receipts. Tissa 1–2 share one complete Sinhala paragraph. Headings and closing markers are excluded.',
+        suttas=len(bv_sixth['suttas']),segments=len(bv_sixth['segments']),book_groups=len(bv_sixth['chapters']),numbered_pali_entries=113,range_receipts=1)
     bv_fifth=index['buddhavamsa_thirteen_to_fifteen']
     by_book['bv-13-15'].update(scope='BJT Buddhavaṃsa chapters 13–15: Piyadassī, Atthadassī and Dhammadassī. All 114 numbered rows in source-array pages 72–80 have a 1:1 Sinhala translation. Headings and closing markers are excluded.',
         suttas=len(bv_fifth['suttas']),segments=len(bv_fifth['segments']),book_groups=len(bv_fifth['chapters']),numbered_pali_entries=114,range_receipts=0)

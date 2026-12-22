@@ -1,3 +1,4 @@
+import {restorePublisherSources} from './core-publisher.mjs';
 import {restoreCoreFrontcode} from './core-frontcode.mjs';
 import {restoreCoreEditorial} from './core-editorial.mjs';
 // Lossless, versioned transport for the browser and public MCP core indexes.
@@ -78,7 +79,7 @@ export function encodeViewerCore(core){
 }
 
 export function decodeViewerCore(core){
- core=restoreCoreMetadata(restoreViewerCatalog(restoreViewerScript(restoreCoreEditorial(restoreCoreFrontcode(core)))));
+ core=restoreCoreMetadata(restoreViewerCatalog(restoreViewerScript(restoreCoreEditorial(restoreCoreFrontcode(restorePublisherSources(core))))));
  if(!Object.hasOwn(core??{},'record_encoding'))return core;
  const format=core.record_encoding;
  if(![legacyEncoding,indexedEncoding,deltaEncoding,coreRecordEncoding].includes(format)||!Array.isArray(core.edges)||!Array.isArray(core.nodes))

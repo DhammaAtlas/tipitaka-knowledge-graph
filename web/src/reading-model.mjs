@@ -20,6 +20,14 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "Siddhattha’s teaching is pictured as rain while he guides beings across. BJT Sinhala makes saṃsāra explicit.": "සිද්ධත්ථ බුදුන් සත්ත්වයන් එතෙර කරවන දහම වැස්සකට උපමා කරයි. සිංහල පාඨයේ සසර පැහැදිලිව සඳහන් වේ.",
+  "Siddhattha teaches at Vebhāra; the text describes an occasion of understanding, not a guarantee for every listener.": "සිද්ධත්ථ බුදුන් වේභාරයේ දහම් දෙසති. මෙය ධර්මාවබෝධය වූ අවස්ථාවක් මිස සෑම අසන්නකුටම දෙන සහතිකයක් නොවේ.",
+  "Siddhattha’s assembly of those whose taints have ended is described as having peaceful minds.": "සිද්ධත්ථ බුදුන්ගේ ක්ෂීණාස්‍රව ශ්‍රාවක සන්නිපාතය සන්සුන් සිත් ඇති පිරිසක් ලෙස දක්වයි.",
+  "The narrator, as the ascetic Maṅgala, offers fruit from the jambū tree to Siddhattha.": "මඞ්ගල තවුසා ලෙස කථකයා දඹ ඵල සිද්ධත්ථ බුදුන්ට පූජා කරයි.",
+  "The narrator holds flowers over Tissa in the presence of the fourfold assembly.": "සිව්පිරිස මැද කථකයා තිස්ස බුදුන්ගේ හිස මත්තෙහි කුසුම් දරයි.",
+  "The account describes Tissa’s final extinguishment with his disciples after shining like a mass of fire; it does not date first realization.": "තිස්ස බුදුන් ගිනිකඳක් මෙන් දිලිහී ශ්‍රාවකයන් සමඟ පිරිනිවන් පෑ බව කියයි. මෙය පළමු නිවන් අවබෝධය පිළිබඳ ප්‍රකාශයක් නොවේ.",
+  "BJT Sinhala identifies the darkness dispelled by Phussa as ignorance; the Pāli uses the darkness image.": "ඵුස්ස බුදුන් දුරු කළ අඳුර සිංහල පාඨයේ අවිද්‍යා අන්ධකාරය ලෙස දක්වයි. පාලියේ අඳුරේ රූපකය යෙදේ.",
+  "BJT Sinhala explains the unravelling of the great tangle as Phussa abandoning craving, not as a universal promise for listeners.": "මහා අවුල ලිහීම සිංහල පාඨයේ ඵුස්ස බුදුන් තෘෂ්ණාව හැරීම ලෙස දක්වයි. එය සියලු අසන්නන් පිළිබඳ සහතිකයක් නොවේ.",
   "Piyadassī dispels darkness before turning the Dhamma wheel; BJT Sinhala identifies the darkness as delusion.": "පියදස්සී බුදුන් දම්සක් පැවැත්වීමට පෙර දුරු කළ අඳුර සිංහල පාඨය මෝහය ලෙස දක්වයි.",
   "Piyadassī teaches the Dhamma to dispel the wrong view of the deity Sudassana.": "පියදස්සී බුදුන් සුදස්සන දෙව්රජුගේ මිථ්‍යාදෘෂ්ටිය දුරු කරමින් දහම් දෙසති.",
   "In this account, hearing Piyadassī’s Dhamma inspires confidence (pasāda) in the brahmin Kassapa.": "මෙම කථාවේ කාශ්‍යප බමුණා පියදස්සී බුදුන්ගේ දහම අසා පැහැදෙයි. මෙහි ප්‍රසාදය යන්න විශ්වාසයේ ප්‍රකාශයකි.",
