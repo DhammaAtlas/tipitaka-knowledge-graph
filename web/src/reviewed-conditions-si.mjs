@@ -527,6 +527,20 @@ export const backfillConditionsSi=Object.freeze({
   "The wise companion is commended for guiding associates toward welfare and accepting good counsel without anger.": "ආශ්‍රිතයන් අභිවෘද්ධියට පමුණුවන, යහපත් උපදෙස්වලට නොකිපෙන නැණවතාගේ ඇසුර අගය කරයි.",
   "The ascetic explicitly wishes for a clear and joyful mind while giving and no regret afterwards; the relation is his aspiration, not a guarantee for every donor.": "දන් දෙන විට සිත පහදවා ගැනීමටත් පසුව නොතැවීමටත් තවුසා පතයි; සැම දායකයකුටම එය සහතික නොකරයි.",
   "The final royal blessing combines giving according to means, absence of anger, a clear mind and hospitality with heavenly destination.": "අවසන් රාජ ආශිර්වාදයේ හැකි පමණ දීම, නොකිපීම, පහන් සිත හා අමුත්තන්ට සලකීම සමඟ දෙව්ලොවට පැමිණීම සඳහන් කරයි.",
+  "The parrot gives food to weak birds expressly seeking merit; the wise describe this as a lasting deposit.": "ගිරවා දුබල පක්ෂීන්ට ආහාර දෙන්නේ පින් අපේක්ෂාවෙනි; එය අනුගාමික නිධානයක් ලෙස නුවණැත්තෝ දක්වති.",
+  "The reply says that learning alone cannot free one from suffering when one does evil deeds and lacks ethical practice.": "පව් කරමින් කුසල් පිළිවෙත නොඅනුගමනය කරන අයෙකුට උගත්කම පමණින් දුකින් මිදිය නොහැකි බව පිළිතුරේ දැක්වේ.",
+  "The reply distinguishes fame from Vedic learning and peace attained by disciplined conduct; the Sinhala BJT identifies that peace as Nibbāna.": "වේද ඉගෙනීමෙන් කීර්තියත් සංයමවත් චරණයෙන් ශාන්තියත් ලැබෙන බව වෙන් කරයි; සිංහල පරිවර්තනය එම ශාන්තිය නිවන ලෙස දක්වයි.",
+  "In the pigeon narrative, observing uposatha is explicitly undertaken with the wish that passion not recur after the pain of separation.": "වෙන්වීමේ වේදනාවෙන් පසු රාගය යළි නොඋපදිනු පිණිස පෙහෙවස් රකින බව පරෙවියාගේ කතාවේ දක්වයි.",
+  "In this animal narrative anger motivates the snake bite and the bull dies; this is the narrated causal sequence, not a universal immediate outcome.": "මෙම සත්ත්ව කතාවේ කෝපයෙන් නයා දෂ්ට කරන අතර ගවයා මිය යයි; මෙය එම සිදුවීමේ හේතු අනුක්‍රමයයි.",
+  "The snake observes uposatha wishing not to experience anger again; the verse expresses the purpose of its practice.": "කෝපය යළි නොඋපදිනු පිණිස නයා පෙහෙවස් රකියි; එය පිළිවෙතේ අරමුණයි.",
+  "The jackal undertakes uposatha to prevent the recurrence of greed after its ordeal; the relation describes its expressed intention.": "විපතෙන් ගැලවුණු හිවලා ලෝභය යළි නොඋපදිනු පිණිස පෙහෙවස් රකින බව කියයි.",
+  "The peacock explicitly combines abstention from killing and offering safety to all beings with praise now and heavenly rebirth after death.": "ප්‍රාණඝාතයෙන් වැළකීම හා සියලු සතුන්ට අභය දීම මෙලොව ප්‍රශංසාවටත් මරණින් පසු සුගතියටත් සම්බන්ධ කරයි.",
+  "The closing advice directs the wise person who sees their own welfare not to submit to greed after the merchants’ disaster.": "වෙළෙන්දන්ගේ විපතෙන් පසු තමාගේ යහපත දකින නුවණැත්තා ලෝභයට වසඟ නොවිය යුතු බව අවවාද කරයි.",
+  "The concluding verse explicitly identifies craving as the origin of suffering and commends a mindful mendicant free from it.": "අවසන් ගාථාව තණ්හාව දුකේ හටගැනීමට හේතුව ලෙස දක්වා එයින් මිදුණු සිහිවත් පැවිද්දා අගය කරයි.",
+  "Sakka attributes Sādhīna’s experienced celestial pleasure to the limited stock of his merit in the story.": "කතාවේ සාධීන රජු විඳි දෙව්සැප සීමිත පුණ්‍ය කර්මයට සම්බන්ධ බව ශක්‍රයා කියයි.",
+  "Sādhīna resolves to perform wholesome deeds through giving, righteous conduct and restraint, bringing happiness without subsequent regret.": "සාධීන රජු පසුතැවීම රහිත සුවයට දානය, දැහැමි හැසිරීම සහ සංයමය සහිත කුසල් කිරීමට අදිටන් කරයි.",
+  "Giving is explicitly one of the wholesome practices the king resolves to undertake, alongside righteous conduct and restraint.": "දැහැමි හැසිරීම සහ සංයමය සමඟ දානය ද රජු කිරීමට අදිටන් කරන කුසල් අතර දක්වයි.",
+  "The king seeks ethically disciplined, learned and celibate recipients for his intended rewarding gift; the shared translation covers stanzas 2155–2156, and the condition concerns recipient choice.": "රජු මහත් පල ඇති දානය සඳහා සිල්වත් බහුශ්‍රැත මෙවුන්දම් නොසේවන ප්‍රතිග්‍රාහකයන් සොයයි; 2155–2156 එක් සිංහල ඡේදය ප්‍රතිග්‍රාහක තේරීම ගැනයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

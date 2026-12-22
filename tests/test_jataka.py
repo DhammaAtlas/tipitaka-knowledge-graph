@@ -274,3 +274,31 @@ class JatakaTest(unittest.TestCase):
         for lang,p,i,text in [('sinh',27,1,'1783. wrong'),('sinh',28,6,'2. wrong'),('pali',44,0,'15. wrong'),('pali',43,9,'1933. wrong')]:
             b=json.loads(read_raw('kn-jat-11.json'));b['pages'][p][lang]['entries'][i]['text']=text
             with self.assertRaises(ValueError):build_jataka_terasa(json.dumps(b,ensure_ascii=False).encode())
+
+    def test_pakinnaka_preserves_native_range_and_missing_punctuation(self):
+        from ingest_jataka import build_jataka_pakinnaka
+        raw=read_raw('kn-jat-11.json');b=json.loads(raw);x=build_jataka_pakinnaka(raw)
+        self.assertEqual((len(x['chapters']),len(x['suttas']),len(x['segments'])),(1,13,285))
+        self.assertEqual([s['segment_count'] for s in x['suttas']],[17,26,18,16,24,25,16,17,20,23,20,43,20])
+        self.assertEqual((x['segments'][0]['id'],x['segments'][0]['bjt_anchor']),('jat14.1#s1933','kn-jat-11/44-1'))
+        self.assertEqual((x['segments'][-1]['id'],x['segments'][-1]['bjt_anchor']),('jat14.13#s2218','kn-jat-11/73-8'))
+        self.assertEqual(x['range_receipts'],1)
+        numbers=[]
+        for row in x['segments']:
+            p,i=row['source_page'],row['source_entry']
+            numbers.extend(range(row['native_verse_number'],row.get('native_verse_end',row['native_verse_number'])+1))
+            self.assertEqual(row['sinhala'],b['pages'][p]['sinh']['entries'][i]['text'])
+            if row['native_verse_number']==2155:
+                self.assertEqual(row['source_entries'],{'pali':[{'page_idx':68,'entry_idx':0},{'page_idx':68,'entry_idx':1}],'sinhala':[{'page_idx':68,'entry_idx':0}]})
+                self.assertEqual(row['bjt_anchor_end'],'kn-jat-11/68-1')
+                self.assertEqual(row['pali'],'\n'.join(z['text'] for z in b['pages'][68]['pali']['entries'][:2]))
+            else:
+                self.assertEqual(row['pali'],b['pages'][p]['pali']['entries'][i]['text'])
+                self.assertNotIn('source_entries',row)
+        self.assertEqual(numbers,list(range(1933,2219)))
+
+    def test_pakinnaka_rejects_split_range_shifted_numbers_and_wrong_headings(self):
+        from ingest_jataka import build_jataka_pakinnaka
+        for lang,p,i in [('sinh',68,0),('sinh',68,1),('sinh',61,0),('sinh',45,6),('pali',73,10),('pali',44,0)]:
+            b=json.loads(read_raw('kn-jat-11.json'));b['pages'][p][lang]['entries'][i]['text']='1933. wrong'
+            with self.assertRaises(ValueError):build_jataka_pakinnaka(json.dumps(b,ensure_ascii=False).encode())

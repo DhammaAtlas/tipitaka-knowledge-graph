@@ -270,3 +270,27 @@ test('Terasakanipāta inline locator resolves only the new pinned source file',a
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,bjt_anchor:'kn-jat-11/27-2'}),/does not match/);
 });
+
+import {buildJatakaPakinnakaMap} from './jat-source.mjs';
+test('Pakiṇṇakanipāta preserves 285 bilingual receipts, one shared translation and native punctuation',()=>{
+ const map=buildJatakaPakinnakaMap(JSON.parse(ekaRaw)),book=JSON.parse(ekaRaw);
+ assert.equal(map.size,285);assert.equal(map.get('jat14.1#s1933').bjt_anchor,'kn-jat-11/44-1');assert.equal(map.get('jat14.13#s2218').bjt_anchor,'kn-jat-11/73-8');
+ assert(!map.has('jat14.12#s2156'));
+ for(const pair of map.values()){const [p,i]=pair.bjt_anchor.split('/')[1].split('-').map(Number);
+  if(pair.source_entries){assert.equal(pair.bjt_anchor_end,'kn-jat-11/68-1');assert.deepEqual(pair.source_entries,{pali:[{page_idx:68,entry_idx:0},{page_idx:68,entry_idx:1}],sinhala:[{page_idx:68,entry_idx:0}]});assert.equal(pair.pali,book.pages[68].pali.entries.slice(0,2).map(z=>z.text).join('\n'));}
+  else assert.equal(pair.pali,book.pages[p].pali.entries[i].text);
+  assert.equal(pair.sinhala,book.pages[p].sinh.entries[i].text);
+ }
+ assert(map.get('jat14.8#s2082').sinhala.startsWith('2082 '));
+ for(const [lang,p,i] of [['sinh',68,0],['sinh',68,1],['sinh',61,0],['sinh',45,6],['pali',73,10],['pali',44,0]]){const bad=JSON.parse(ekaRaw);bad.pages[p][lang].entries[i].text='9999. wrong';assert.throws(()=>buildJatakaPakinnakaMap(bad),/alignment/);}
+});
+test('Pakiṇṇakanipāta inline locator requires the intact 2-to-1 receipt',async()=>{
+ const paki=JSON.parse(readFileSync(new URL('../../packs/jat-14.json',import.meta.url)));
+ const source={...paki.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat-11.json',reader:'jat-14',page_count:74};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-paki-test',manifest:{collections:{jat:{...pack,source:{...pack.source,url:source.url.replace('kn-jat-11.json','kn-jat.json'),reader:'jat',page_count:102}},'jat-14':{...paki,source}}}});
+ const row=buildJatakaPakinnakaMap(JSON.parse(ekaRaw)).get('jat14.12#s2155');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(ekaRaw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-14',bjt_anchor_end:row.bjt_anchor_end,source_entries:row.source_entries}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,record:{collection:'jat-14'}}),/does not match/);
+});

@@ -522,3 +522,54 @@ def build_jataka_terasa(raw,_crosswalk=None):
             else:raise ValueError(f'Unexpected Terasakanipāta row {p}-{i}')
     if pending or not closed or story!=10 or next_number!=1933 or len(segments)!=151 or summaries!=1:raise ValueError('Incomplete Terasakanipāta scope')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=151,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=1)
+
+def build_jataka_pakinnaka(raw,_crosswalk=None):
+    """Pakiṇṇakanipāta: 286 native stanzas, 285 receipts, thirteen trailing stories, native nipāta heading."""
+    book=json.loads(raw);pages=book['pages']
+    from source_ranges import build_multirow_receipt
+    if book.get('filename')!='kn-jat-11' or len(pages)!=74 or pages[44]['pali']['entries'][0]['text']!='14. පකිණ්ණකනිපාතො' or pages[44]['sinh']['entries'][0]['text']!='14. පකිණ්ණක නිපාතය':
+        raise ValueError('Unexpected BJT Pakiṇṇakanipāta boundaries')
+    cid='jat14-vagga-01'
+    chapters=[dict(id=cid,number=1,pali='පකිණ්ණකනිපාතො',sinhala='පකිණ්ණක නිපාතය',english='Pakiṇṇakanipāta')]
+    suttas=[];segments=[];pending=[];story=0;next_number=1933;closed=False;summaries=0
+    for p in range(44,74):
+        page=pages[p];a,b=(page[l]['entries'] for l in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Pakiṇṇakanipāta lanes')
+        for i,(x,y) in enumerate(zip(a,b)):
+            typ,level=x['type'],x.get('level')
+            m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if (p,i)==(44,0):continue
+            if typ=='gatha' and m:
+                v=int(m[1])
+                if (p,i)==(68,1):
+                    if v!=2156 or next_number!=2157 or y['type']!='paragraph' or y['text']!='':raise ValueError('Unexpected Pakiṇṇaka range continuation')
+                    continue
+                if closed or v!=next_number or y['type']!='paragraph':raise ValueError(f'Unaligned Pakiṇṇakanipāta stanza {p}-{i}')
+                fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=v)
+                if (p,i)==(68,0):
+                    if v!=2155 or not y['text'].startswith('2155-2156. ') or a[i+1]['type']!='gatha' or not a[i+1]['text'].startswith('2156. ') or b[i+1]['text']!='':raise ValueError('Unexpected Pakiṇṇaka range')
+                    coord=lambda j:dict(page_idx=p,entry_idx=j)
+                    fields.update(build_multirow_receipt(book,dict(pali=[coord(i),coord(i+1)],sinhala=[coord(i)])),native_verse_end=2156)
+                    next_number+=2
+                else:
+                    if (p,i)==(61,0) and y['text'].startswith('2082 '):n=NUMBER.fullmatch('2082. '+y['text'][5:])
+                    if not n or n[1]!=m[1]:raise ValueError(f'Wrong Pakiṇṇaka translation {p}-{i}')
+                    fields.update(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor('kn-jat-11',(p,i)));next_number+=1
+                pending.append(fields)
+            elif typ=='heading' and level==1:
+                story+=1
+                if closed or story>13 or sum(r.get('native_verse_end',r['native_verse_number'])-r['native_verse_number']+1 for r in pending)!=[17,26,18,16,24,25,16,17,20,23,20,44,20][story-1] or not m or not n or m[1]!=n[1] or int(m[1])!=story or y['type']!='heading':raise ValueError(f'Pakiṇṇakanipāta trailing heading mismatch {p}-{i}')
+                ref=f'jat14.{story}';first=pending[0];rid=f"{ref}#s{first['native_verse_number']:02d}"
+                suttas.append(dict(id=ref,chapter_id=cid,pali=title(m[2]),sinhala=title(n[2]),english=roman(title(m[2])),heading_anchor=native_anchor('kn-jat-11',(p,i)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=rid,bjt_anchor=first['bjt_anchor']))
+                for row in pending:segments.append(dict(id=f"{ref}#s{row['native_verse_number']:02d}",sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**row))
+                pending=[]
+            elif (p,i)==(73,10):
+                if pending or story!=13 or typ!='centered' or y['type']!='centered' or x['text']!='පකිණ්ණකනිපාතං නිට්ඨිතං' or y['text']!='පකිණ්ණක නිපාතය නිමි.':raise ValueError('Pakiṇṇakanipāta closing mismatch')
+                closed=True
+            elif (p,i)==(73,12):
+                if not closed or typ!='gatha' or y['type']!='paragraph' or m or n:raise ValueError('Unexpected Pakiṇṇakanipāta summary')
+                summaries+=1
+            elif (p,i)==(73,11) and typ==y['type']=='unindented':pass
+            else:raise ValueError(f'Unexpected Pakiṇṇakanipāta row {p}-{i}')
+    if pending or not closed or story!=13 or next_number!=2219 or len(segments)!=285 or summaries!=1:raise ValueError('Incomplete Pakiṇṇakanipāta scope')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=286,prose_rows=0,range_receipts=1,editorial_labels_excluded=0,recitation_markers_excluded=1)

@@ -290,6 +290,9 @@
     {"id":"path-jat-dvadasa-craving","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"jat-12"},"expect":{"kind":"path","first":["tanha","causes","dukkha","jat12.4#s1697"],"direction":"forward"}},
     {"id":"receipt-jat-terasa-first","tool":"get_verse_receipt","args":{"ref":"jat13.1#s1782","collection":"jat-13"},"expect":{"kind":"receipt","ref":"jat13.1#s1782","anchor":"kn-jat-11/27-1"}},
     {"id":"receipt-jat-terasa-last","tool":"get_verse_receipt","args":{"ref":"jat13.10#s1932","collection":"jat-13"},"expect":{"kind":"receipt","ref":"jat13.10#s1932","anchor":"kn-jat-11/43-5"}},
-    {"id":"path-jat-terasa-hostility","tool":"find_sutta_path","args":{"from_concept":"vera","to_concept":"dukkha","directed":true,"collection":"jat-13"},"expect":{"kind":"path","first":["vera","causes","dukkha","jat13.2#s1803"],"direction":"forward"}}
+    {"id":"path-jat-terasa-hostility","tool":"find_sutta_path","args":{"from_concept":"vera","to_concept":"dukkha","directed":true,"collection":"jat-13"},"expect":{"kind":"path","first":["vera","causes","dukkha","jat13.2#s1803"],"direction":"forward"}},
+    {"id":"receipt-jat-paki-first","tool":"get_verse_receipt","args":{"ref":"jat14.1#s1933","collection":"jat-14"},"expect":{"kind":"receipt","ref":"jat14.1#s1933","anchor":"kn-jat-11/44-1"}},
+    {"id":"receipt-jat-paki-range","tool":"get_verse_receipt","args":{"ref":"jat14.12#s2155","collection":"jat-14"},"expect":{"kind":"receipt","ref":"jat14.12#s2155","anchor":"kn-jat-11/68-0","anchor_end":"kn-jat-11/68-1"}},
+    {"id":"path-jat-paki-craving","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"jat-14"},"expect":{"kind":"path","first":["tanha","causes","dukkha","jat14.10#s2134"],"direction":"forward"}}
   ]
 }

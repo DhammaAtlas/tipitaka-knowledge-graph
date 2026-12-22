@@ -353,3 +353,39 @@ export function buildJatakaTerasaMap(book){
  }
  if(pending.length||!closed||story!==10||next!==1933||map.size!==151||summaries!==1)bad();return map;
 }
+
+// Pakiṇṇakanipāta: thirteen stories, 285 exact receipts.
+export function buildJatakaPakinnakaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Pakiṇṇakanipāta alignment.');};
+ if(book?.filename!=='kn-jat-11'||book.pages?.length!==74||book.pages[44]?.pali?.entries?.[0]?.text!=='14. පකිණ්ණකනිපාතො'||book.pages[44]?.sinh?.entries?.[0]?.text!=='14. පකිණ්ණක නිපාතය')bad();
+ const map=new Map();let closed=false,next=1933,story=0,pending=[],summaries=0;
+ for(let page=44;page<74;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],m=numbered.exec(x.text);let n=numbered.exec(y.text);
+   if(page===44&&i===0)continue;
+   if(x.type==='gatha'&&m){
+    const v=+m[1];if(page===68&&i===1){if(v!==2156||next!==2157||y.type!=='paragraph'||y.text!=='')bad();continue;}
+    if(closed||v!==next||y.type!=='paragraph')bad();
+    const pair={bjt_anchor:'kn-jat-11/'+page+'-'+i,pali:x.text,sinhala:y.text};let span=1;
+    if(page===68&&i===0){
+      if(v!==2155||!y.text.startsWith('2155-2156. ')||a[i+1]?.type!=='gatha'||!a[i+1].text.startsWith('2156. ')||b[i+1]?.text!=='')bad();
+      const coord=j=>({page_idx:page,entry_idx:j});pair.source_entries={pali:[coord(i),coord(i+1)],sinhala:[coord(i)]};
+      pair.bjt_anchor_end='kn-jat-11/'+page+'-'+(i+1);pair.pali+='\n'+a[i+1].text;span=2;
+    }else{
+      if(page===61&&i===0&&y.text.startsWith('2082 '))n=numbered.exec('2082. '+y.text.slice(5));
+      if(!n||m[1]!==n[1])bad();
+    }
+    pending.push({v,pair});next+=span;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(closed||story>13||pending.reduce((n,r)=>n+(r.pair.source_entries?2:1),0)!==[17,26,18,16,24,25,16,17,20,23,20,44,20][story-1]||!m||!n||m[1]!==n[1]||+m[1]!==story||y.type!=='heading')bad();
+    for(const {v,pair} of pending){const sutta_ref='jat14.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];
+   }else if(page===73&&i===10){if(pending.length||story!==13||x.type!=='centered'||y.type!=='centered'||x.text!=='පකිණ්ණකනිපාතං නිට්ඨිතං'||y.text!=='පකිණ්ණක නිපාතය නිමි.')bad();closed=true;}
+   else if(page===73&&i===12){if(!closed||x.type!=='gatha'||y.type!=='paragraph'||m||n)bad();summaries++;}
+   else if(page===73&&i===11&&x.type==='unindented'&&y.type==='unindented'){}
+   else bad();
+  }
+ }
+ if(pending.length||!closed||story!==13||next!==2219||map.size!==285||summaries!==1)bad();return map;
+}
