@@ -1721,7 +1721,7 @@
         {
           "id": "kn-bv",
           "title": "Buddhavaṃsa",
-          "status": "pending",
+          "status": "done",
           "source_files": [
             "kn-bv.json"
           ],
@@ -2107,16 +2107,47 @@
             {
               "id": "kn-bv-closing",
               "title": "Gotama, miscellaneous account and relic distribution",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-bv.json"
               ],
               "source_page_idx_range": [
                 116,
                 122
-              ]
+              ],
+              "completed_at": "2026-12-22T03:03:44.788880+00:00",
+              "collection": "bv-closing",
+              "canonical_book": "bv",
+              "source_sha256": "4031b4cb350c22f1a82d782b2fa4e6632e8adaeab3f56d4ed2791a24206960b9",
+              "sutta_count": 3,
+              "receipt_count": 55,
+              "range_receipt_count": 0,
+              "verified_edge_count": 86,
+              "verified_mention_count": 20,
+              "semantic_receipt_count": 8,
+              "distinct_semantic_receipts": 7,
+              "canonical_targets": 64,
+              "total_verified_edges": 15919,
+              "total_exact_receipts": 8521,
+              "canonical_cross_text_hubs": 87,
+              "code_commit": "83a3eb8b70550c3c858fe3d43c09e77d75e3fb5b",
+              "asset_commit": "f7637def77f362c0c6c084d1907bdf1e4eeb65e4",
+              "asset_tree": "3d26a43fef7d873621b636aa95b62911f892a001",
+              "ci_run_id": 50959148387,
+              "feature_ci_run_id": 50955525260,
+              "pull_request_ci_run_id": 50955535092,
+              "unit_tests_passed": 343,
+              "grounding": {
+                "local_passed": 204,
+                "live_passed": 204,
+                "total": 204,
+                "receipt_occurrences_checked": 539
+              },
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_2657698f6f3881918487c84cb6d64676",
+              "site_deployment": "appgdep_6b29e87b223081919314e49e4e5ca75c"
             }
-          ]
+          ],
+          "completed_at": "2026-12-22T03:03:44.788880+00:00"
         },
         {
           "id": "kn-cp",
@@ -2469,15 +2500,15 @@
     }
   ],
   "latest_release": {
-    "collection": "bv-10-12",
-    "unit": "kn-bv-10-12",
-    "verified_edges": 15141,
+    "collection": "bv-closing",
+    "unit": "kn-bv-closing",
+    "verified_edges": 15919,
     "cross_text_hubs": 87,
-    "hubs_in_all_released_canonical_books": 16,
+    "hubs_in_all_released_canonical_books": 17,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 7986,
+    "exact_receipts": 8521,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-21T22:34:03.773223+00:00"
+    "completed_at": "2026-12-22T03:03:44.788880+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
