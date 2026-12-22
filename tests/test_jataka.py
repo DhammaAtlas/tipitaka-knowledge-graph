@@ -190,3 +190,24 @@ class JatakaTest(unittest.TestCase):
         for lang,p,i,text in [('sinh',59,1,'1243. wrong'),('sinh',59,10,'2. wrong'),('pali',71,0,'11. wrong'),('pali',70,10,'1355. wrong')]:
             b=json.loads(read_raw('kn-jat-5.json'));b['pages'][p][lang]['entries'][i]['text']=text
             with self.assertRaises(ValueError):build_jataka_nava(json.dumps(b,ensure_ascii=False).encode())
+
+    def test_dasa_preserves_variable_native_verse_counts(self):
+        from ingest_jataka import build_jataka_dasa
+        raw=read_raw('kn-jat-5.json');b=json.loads(raw);x=build_jataka_dasa(raw)
+        self.assertEqual((len(x['chapters']),len(x['suttas']),len(x['segments'])),(1,16,177))
+        self.assertEqual([r['native_verse_number'] for r in x['segments']],list(range(1355,1532)))
+        self.assertEqual([s['segment_count'] for s in x['suttas']],[9, 13, 14, 10, 13, 10, 10, 10, 12, 11, 10, 10, 10, 10, 10, 15])
+        self.assertEqual((x['segments'][0]['id'],x['segments'][0]['bjt_anchor']),('jat10.1#s1355','kn-jat-5/71-1'))
+        self.assertEqual((x['segments'][-1]['id'],x['segments'][-1]['bjt_anchor']),('jat10.16#s1531','kn-jat-5/90-9'))
+        self.assertEqual(x['recitation_markers_excluded'],1)
+        for row in x['segments']:
+            p,i=row['source_page'],row['source_entry']
+            self.assertEqual(row['pali'],b['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(row['sinhala'],b['pages'][p]['sinh']['entries'][i]['text'])
+            self.assertNotIn('source_entries',row)
+
+    def test_dasa_reject_shifted_translation_heading_and_next_boundary(self):
+        from ingest_jataka import build_jataka_dasa
+        for lang,p,i,text in [('sinh',71,1,'1356. wrong'),('sinh',71,10,'2. wrong'),('pali',71,0,'11. wrong'),('pali',90,13,'1532. wrong')]:
+            b=json.loads(read_raw('kn-jat-5.json'));b['pages'][p][lang]['entries'][i]['text']=text
+            with self.assertRaises(ValueError):build_jataka_dasa(json.dumps(b,ensure_ascii=False).encode())

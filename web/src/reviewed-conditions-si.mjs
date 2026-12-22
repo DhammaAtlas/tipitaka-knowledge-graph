@@ -482,6 +482,18 @@ export const backfillConditionsSi=Object.freeze({
   "The same confession specifies sensual desire as a condition of the particular deed; this is not a claim that every desire is unwholesome.": "එම පාපක්‍රියාවට කාමය හේතු වූ බව කියයි; සියලු ආශා අකුසල් බවක් නොකියයි.",
   "The bird dialogue links bodily strength and appearance to eating even a little food acquired without coercion or harming others; not a guarantee of health.": "හිංසා හෝ සැහැසිකම් නැතිව ලැබූ මඳ ආහාරයෙන් ශරීර ශක්තිය හා වර්ණය ගැන කුරුලු සංවාදය කියයි; සෞඛ්‍යය සහතික කිරීමක් නොවේ.",
   "The father specifically warns that associating with fools brings suffering; the relation concerns association, not inherent harm from a person.": "මූඪයන් ඇසුරු කිරීම දුක් ගෙන දෙන බව පියා අවවාද කරයි; මෙය ආශ්‍රය ගැන මිස පුද්ගලයකුගේ අනිවාර්ය හානිය ගැන නොවේ.",
+  "The Kaṇha dialogue explicitly describes aversion arising from anger, escalating from harsh speech to physical aggression.": "කණ්හ සංවාදයේ ක්‍රෝධයෙන් ද්වේෂය හටගෙන රළු වචනයේ සිට ශාරීරික ප්‍රහාර දක්වා වර්ධනය වන බව විස්තර කරයි.",
+  "The dialogue identifies robbery, coercive taking and deception as misconduct observed when greed is present.": "ලෝභය ඇති විට පැහැරගැනීම, බලහත්කාරයෙන් ගැනීම හා වංචාව වැනි පාප ක්‍රියා සිදුවන බව සංවාදය දක්වයි.",
+  "The interlocutors praise the wise answerer for cutting their uncertainty by understanding the question with wisdom, likened to sawing ivory.": "ප්‍රශ්නය නුවණින් දැන සැකය සිඳ දැමූ ප්‍රාඥයාට ප්‍රශංසා කරයි; ඇත්දළ කැපීම එහි උපමාවයි.",
+  "The royal dialogue says one overcome by anger abandons wholesome conduct and forsakes considerable welfare.": "ක්‍රෝධයෙන් මඩනා ලද කෙනා කුසල ක්‍රියා අත්හරින බවත් දියුණුව පිරිහෙන බවත් රාජ සංවාදය කියයි.",
+  "Well-practised wholesome Dhamma is said to bring happiness; the claim is about actual practice, not mere affiliation.": "මනා ලෙස පුරුදු කළ කුසලය සුව ගෙන දෙන බව පවසයි; නාමික සම්බන්ධතාවක් නොව ක්‍රියාත්මක ප්‍රතිපත්තිය අදාළය.",
+  "The verse explicitly names stinginess as a reason giving is withheld.": "මසුරුකම නිසා දන් නොදෙන බව ගාථාව පැහැදිලිව සඳහන් කරයි.",
+  "The verse also names heedlessness as a reason giving is withheld.": "ප්‍රමාදය හෙවත් නොසැලකිල්ල ද දන් නොදීමට හේතුවක් බව ගාථාව සඳහන් කරයි.",
+  "The advice is to overcome stinginess and give; the verse praises merits as support in the next world.": "මසුරුකම දුරු කොට දන් දීමට උපදෙස් දෙයි; කළ පින් පරලොවදී පිහිටක් බව ගාථාව ප්‍රශංසා කරයි.",
+  "In the bird dialogue the person who bears loving-kindness toward all beings and does not harm or cause others to harm is described as having no enemy hostility.": "සත්ත්වයන්ට මෙත් කරන, නොනසන හා නොනස්වන පුද්ගලයාට කිසිවෙක් වෛර නොකරන බව පක්ෂි සංවාදය දක්වයි.",
+  "The wise do not perform evil actions for their own happiness and do not abandon Dhamma through desire or aversion even when afflicted.": "පණ්ඩිතයෝ තම සැප සඳහා පාප ක්‍රියා නොකරති; දුකට පත් වූවත් ඡන්දයෙන් හෝ ද්වේෂයෙන් දහම අත් නොහරිති.",
+  "Giving food, drink and other offerings with faith, a clear mind and appreciative joy is called a heavenly blessing.": "සැදැහැති පහන් සිතින් සතුටු වෙමින් ආහාර පාන ආදිය දීම ස්වර්ගගාමී මඟුලක් ලෙස දක්වයි.",
+  "The compassionate wise turn people away from grief, illustrated by Ghata addressing his elder brother; not a guarantee of immediate relief.": "අනුකම්පා සහිත ප්‍රාඥයන් ජනයා සොවින් දුරු කරන බව ඝත සිය දෙටු සොහොයුරාට කළ උපකාරයෙන් දක්වයි; වහාම සුවය සහතික නොකරයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({
