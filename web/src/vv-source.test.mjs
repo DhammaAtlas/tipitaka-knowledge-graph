@@ -24,7 +24,7 @@ test('browser opens the new galaxy and fetches only its selected shard and exact
   return new Response(await readFile(new URL('../public'+u.pathname,import.meta.url)));
  }});
  const core=await loader.loadCore();
- assert.equal(canonicalGroups(core.books).length,11);
+ assert.equal(canonicalGroups(core.books).length,12);
  assert.ok(canonicalGroups(core.books).some(x=>x.id==='vv'));
  assert.deepEqual(seen,['/data/core_graph.json']);
  const receipt=await loader.loadReceipt('vv1.15#s06','kn-vv/13-1');
@@ -64,7 +64,7 @@ test('Cittalatāvagga is a lazy child of the existing Vimānavatthu galaxy',{ski
   seen.push(u.pathname);return new Response(await readFile(new URL('../public'+u.pathname,import.meta.url)));
  }});
  const core=await loader.loadCore(),groups=canonicalGroups(core.books);
- assert.equal(groups.length,11);
+ assert.equal(groups.length,12);
  assert.deepEqual(groups.find(x=>x.id==='vv').packs,['vv','vv-2','vv-3','vv-4','vv-5','vv-6','vv-7']);
  const r=await loader.loadReceipt(ref,anchor);
  assert.deepEqual(seen,['/data/core_graph.json','/data/collections/vv-2.json']);

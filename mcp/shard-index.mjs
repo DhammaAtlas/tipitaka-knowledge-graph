@@ -1,3 +1,4 @@
+import {compactCoreNodeColumns} from '../web/src/core-node-columns.mjs';
 import {compactCoreFrontcode} from '../web/src/core-frontcode.mjs';
 import {compactCoreEditorial} from '../web/src/core-editorial.mjs';
 import {compactViewerScript} from '../web/src/core-script.mjs';
@@ -12,7 +13,7 @@ export const CORE_ROUTE='/data/mcp_core_index.json';
 export const shardRoute=book=>'/data/mcp_collections/'+book+'.json';
 
 export function buildMcpShards(ordinary){
- const {old,core,shards}=shardGraph(ordinary);
+ const {old,core,shards,titleShards}=shardGraph(ordinary);
  const publicIndex=indexGraph(old,{sourceFree:true});
  const collections=core.collections, anchorRows=(records)=>Object.fromEntries(Object.entries(records).map(([ref,m])=>[
    ref,{...m,...receiptRange(ordinary.record_metadata?.[ref]??{},lookupCollection(old,ref,m)?.allowed)},
@@ -43,5 +44,5 @@ export function buildMcpShards(ordinary){
  const mcpShards=new Map(Array.from(shards,([book,{collection,nodes,edges,anchors,record_metadata}])=>[
     book,{collection,nodes,edges,anchors,record_metadata:anchorRows(record_metadata)},
  ]));
- return {mcpCore:compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(mcpCore)))))),mcpShards,viewerCore:encodePublicViewerCore(core),viewerShards:shards,legacy:old};
+ return {mcpCore:compactCoreNodeColumns(compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(mcpCore))))))),mcpShards,viewerCore:encodePublicViewerCore(core),viewerShards:shards,titleShards,legacy:old};
 }

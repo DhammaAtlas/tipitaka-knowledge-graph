@@ -71,7 +71,7 @@ function verifyPublishedData(combined,core,manifest){
 }
 export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=globalThis.fetch,linked=true}={}){
  let core,manifest,coreUnpack,corePromise,lastGraph,revision=0,lastGraphRevision=-1;
- const shards=new Map(),pending=new Map();
+ const shards=new Map(),pending=new Map(),titleCache=new Map();
  const snapshot=()=>{
    if(!core)return null;
    if(lastGraph&&revision===lastGraphRevision)return lastGraph;
@@ -138,6 +138,30 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    pending.set(book,promise);
    return promise;
  };
+ const loadTitleIndex=async scope=>{
+   await loadCore();
+   const books=booksInScope(scope,manifest?.collections).filter(book=>manifest.collections[book]?.defer_suttas);
+   const fetchTitles=book=>{
+     if(titleCache.has(book))return titleCache.get(book);
+     const path='data/titles/'+book+'.json',url=graphAsset(base,path);
+     const mismatch=raw=>raw?.schema_version!==2||manifestRelease(raw)!==manifest.release;
+     const promise=read(fetcher,url).then(raw=>mismatch(raw)?read(fetcher,url,undefined,'reload'):raw).then(raw=>{
+       if(mismatch(raw))throw new ManifestMismatch();
+       if(raw.collection!==book||!Array.isArray(raw.nodes)||raw.nodes.length>5000)throw Error('Invalid deferred title index.');
+       const seen=new Set();
+       for(const n of raw.nodes){
+         if(n?.type!=='Sutta'||bookForReference(n.id,manifest.collections)!==book||seen.has(n.id)||
+           !['name_pali','name_sinhala','name_en'].every(k=>nonempty(n[k])))throw Error('Invalid deferred title node.');
+         seen.add(n.id);
+       }
+       return raw.nodes;
+     }).catch(err=>{titleCache.delete(book);throw err;});
+     titleCache.set(book,promise);return promise;
+   };
+   const nodes=[];
+   for(let i=0;i<books.length;i+=4)nodes.push(...(await Promise.all(books.slice(i,i+4).map(fetchTitles))).flat());
+   return nodes;
+ };
  const loadScope=async scope=>{
    await loadCore();
    const books=booksInScope(scope,manifest?.collections);
@@ -157,5 +181,5 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    if(!linked&&(!nonempty(pali)||!nonempty(sinhala)))throw Error('A private collection receipt is not bilingual.');
    return {anchor,pali:linked?undefined:pali,sinhala:linked?undefined:sinhala,record:part.record_metadata[ref],manifest};
  };
- return {loadCore,loadShard,loadScope,loadReceipt,snapshot,hasBook:book=>shards.has(book)};
+ return {loadCore,loadShard,loadScope,loadTitleIndex,loadReceipt,snapshot,hasBook:book=>shards.has(book)};
 }

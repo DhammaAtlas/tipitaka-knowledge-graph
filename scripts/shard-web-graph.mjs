@@ -38,12 +38,12 @@ export function makeManifest(graph,{allowFixtures=false}={}){
       if(!allowFixtures||err?.code!=='ENOENT')throw err;
       return [id,{...graph.collections[id],id,title:{si:id,pi:id,en:id},color:'#aaaaaa'}];
     }
-    const {title,color,source,page_count,max_source_bytes,source_reader,filename,record_kind,ref_prefix,canonical_book}=pack;
+    const {title,color,source,page_count,max_source_bytes,source_reader,filename,record_kind,ref_prefix,canonical_book,defer_suttas}=pack;
     if(pack.id!==id||typeof title?.si!=='string'||typeof title.pi!=='string'||typeof title.en!=='string'||
         !/^#[a-f0-9]{6}$/i.test(color)||!/^public\/static\/text\/[a-z0-9-]+\.json$/.test(source?.path)||
         !/^[a-f0-9]{64}$/.test(source.sha256)||!Number.isSafeInteger(page_count)||page_count<1||!Number.isSafeInteger(max_source_bytes))
       throw Error('Invalid collection metadata for '+id);
-    return [id,{id,title,filename,color,record_kind,...(ref_prefix?{ref_prefix}:{}),...(canonical_book?{canonical_book}:{}),
+    return [id,{id,title,filename,color,record_kind,...(ref_prefix?{ref_prefix}:{}),...(canonical_book?{canonical_book}:{}),...(defer_suttas?{defer_suttas:true}:{}),
       source:{url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+pin+'/'+source.path,
         sha256:source.sha256,page_count,reader:source_reader,max_bytes:max_source_bytes}}];
   });
@@ -96,10 +96,11 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
   const core={...bucket('all'),collections,manifest,web_shards,entity_attestations:{},collection_counts:{},
     graph_counts:{nodes:nodes.length,edges:edges.length,receipts:Object.keys(anchors).length}};
   const endpoints=new Map(nodes.map(n=>[n.id,n]));
+  const suttaBooks=new Map(Object.values(records).map(r=>[r.sutta_id,r.collection]));
   const attested=new Map();
   for(const n of nodes){
-    if(['Verse','Segment'].includes(n.type)){
-      const target=shards.get(records[n.id]?.collection);
+    if(['Verse','Segment'].includes(n.type)||(n.type==='Sutta'&&manifest.collections[suttaBooks.get(n.id)]?.defer_suttas)){
+      const target=shards.get(records[n.id]?.collection??suttaBooks.get(n.id));
       if(!target) throw Error('Missing collection for receipt node '+n.id);
       target.nodes.push(n);
     } else core.nodes.push(n);
@@ -149,16 +150,22 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
   }
   for(const [id,books] of attested)
     core.entity_attestations[id]=Object.fromEntries([...books].map(([book,refs])=>[book,refs.size]));
-  return {old,core,shards};
+  const titleShards=new Map([...shards].filter(([book])=>manifest.collections[book]?.defer_suttas)
+    .map(([book,shard])=>[book,{collection:book,build_id,schema_version:schemaVersion,nodes:shard.nodes.filter(n=>n.type==='Sutta')}]));
+  return {old,core,shards,titleShards};
 }
 export async function writeWebShards(ordinary,dest,{includeQuotes=false}={}){
-  const {old,core,shards}=shardGraph(ordinary,{includeQuotes});
+  const {old,core,shards,titleShards}=shardGraph(ordinary,{includeQuotes});
   await mkdir(resolve(dest,'collections'),{recursive:true});
   // Remove stale first-party JSON shards only; never retain withdrawn coverage.
   for(const entry of await readdir(resolve(dest,'collections'),{withFileTypes:true})){
     if(entry.isFile()&&/^[a-z][a-z0-9_-]*\.json$/.test(entry.name)&&!shards.has(entry.name.slice(0,-5)))
       await rm(resolve(dest,'collections',entry.name));
   }
+  await mkdir(resolve(dest,'titles'),{recursive:true});
+  for(const entry of await readdir(resolve(dest,'titles'),{withFileTypes:true}))
+    if(entry.isFile()&&/^[a-z][a-z0-9_-]*\.json$/.test(entry.name)&&!titleShards.has(entry.name.slice(0,-5)))await rm(resolve(dest,'titles',entry.name));
+  for(const [name,shard] of titleShards)await writeFile(resolve(dest,'titles',name+'.json'),JSON.stringify(shard));
   const data=JSON.stringify(encodePublicViewerCore(core));
   await writeFile(resolve(dest,'core_graph.json'),data);
   const sizes={before:byteStats(JSON.stringify(old)),initial:byteStats(data),collections:{}};

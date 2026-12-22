@@ -1,5 +1,16 @@
 // Sinhala renderings of editorial qualifiers only; no BJT passages.
 export const backfillConditionsSi=Object.freeze({
+  "The stanza identifies birth and arising as suffering, in the context of recognizing the consequences of taking life.": "ජීවිත හානි කිරීමේ ප්‍රතිඵල ගැන සලකා උපත හා හට ගැනීම දුක සමඟ සම්බන්ධ කරයි.",
+  "The wise do not seek release in the manner of the fool whose apparent release is bondage.": "බාලයාගේ බැඳීමක් වන මිදීමට වෙනස්ව නුවණැත්තා එසේ මිදෙන්නේ නැත.",
+  "Wholesome cultivation aims at security from bondage, identified in BJT Sinhala as Nibbāna; the stanza includes an unflagging mind and gradual ending of fetters.": "නොපසුබට සිතින් කුසලය වැඩීම සහ පිළිවෙළින් සංයෝජන ක්ෂය වීම නිවන අරමුණු කරයි.",
+  "Ethical conduct is one of six gateways to welfare, alongside the other factors listed in this stanza.": "ශීලය ගාථාවේ සඳහන් දියුණුවට මඟ පාදන කරුණු හයෙන් එකකි.",
+  "The poison-fruit simile concerns pursuit of sensual pleasures without recognizing their future danger; BJT Sinhala explicitly describes painful consequences.": "විස පල උපමාව අදාළ වන්නේ අනාගත අනතුර නොදැන කාමයන් සේවනය කිරීමෙන් ඇති වන දුකටයි.",
+  "The stanza directly characterizes conditioned formations as impermanent, arising and ceasing.": "සංස්කාර හටගෙන නැතිවන අනිත්‍ය දේ ලෙස දක්වා ඇත.",
+  "The Pāli calls the settling of formations happiness; BJT Sinhala identifies this settling as Nibbāna. This is not ordinary pleasant feeling.": "සංස්කාර සන්සිඳීම සුඛය ලෙස පාලිය දක්වයි. සිංහල පරිවර්තනය එය නිවන ලෙස හඳුන්වයි.",
+  "Living among hostile people is said to be painful; the wise are advised not to reside there.": "වෛරීන් අතර වාසය කිරීම දුකට ප්‍රත්‍ය වන බවත් නුවණැත්තා එහි නොවසන ලෙසත් දක්වයි.",
+  "Excessive greed is called bad in the golden goose example; the recommendation is contentment with what is obtained.": "රන් හංසයාගේ උපමාවෙන් අධික ලෝභය ලාමක බවත් ලද දෙයින් සතුටු වීමත් දක්වයි.",
+  "Association with bad people is the explicitly stated condition under which lasting happiness is not attained.": "පාපජනයා ඇසුරු කිරීම සුව නොලැබීමට අදාළ ප්‍රත්‍යය ලෙස දක්වයි.",
+
   "The verse concerns those who have penetrated the noble truths; the bound is an eighth becoming, not the immediate end of all rebirth.": "මේ ගාථාව අදාළ වන්නේ ආර්ය සත්‍ය අවබෝධ කළ අයටයි. මෙහි කියවෙන්නේ අටවැනි භවයක් නොගන්නා බව මිස යළි ඉපදීම එසැණින් මුළුමනින් අවසන් වන බව නොවේ.",
   "The subject is the excellent teaching named in this verse, not every phenomenon denoted by dhamma.": "මෙහි ධම්ම යන්නෙන් අදහස් වන්නේ ගාථාවේ සඳහන් උතුම් දේශනාවයි. ධම්ම යන වචනයෙන් හැඳින්වෙන සියලු සංසිද්ධි නොවේ.",
   "This is a simile about how the benefit reaches the departed, not a literal description of giving.": "මෙය මියගිය ඥාතීන්ට දානයේ ප්‍රයෝජනය සැලසෙන අයුරු දැක්වෙන උපමාවකි. දීම පිළිබඳ වචනාර්ථ විස්තරයක් නොවේ.",

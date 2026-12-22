@@ -19,3 +19,5 @@
 - Before Buddhavaṃsa 13–15, measure gzip budgets against the 10–12 build: web core 65,197 of 65,536 bytes, MCP core 96,726 of 98,304. If the next pack overflows, move repeated or non-startup metadata out of the core with a lossless round-trip test. Do not raise budgets or remove citations.
 
 - Cariyāpiṭaka closing recitations: independently examine the printed BJT folios for digital numbers 163–166, 268–270, and the unmatched Sinhala summary v.372. Do not project text from another recension onto the published BJT receipts.
+
+- Jātaka remaining nipātas: audit bilingual row groups and any shared/omitted translations before applying the Ekakanipāta route; the opening adapter is deliberately not an automatic multi-stanza/commentary parser. For future larger title catalogs, measure search shard latency and cache memory, and partition title-only indexes further if necessary.

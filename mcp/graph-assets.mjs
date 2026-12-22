@@ -26,7 +26,7 @@ export function createGraphAssetReader(manifest,{origin='',fetchImpl=fetch}={}){
  const cache=new Map(),pending=new Map();
  let total=0;
  for(const [route,info] of entries){
-  if(!/^\/data\/(?:core_graph|mcp_core_index|(?:mcp_)?collections\/[a-z][a-z0-9_-]*)\.json$/.test(route)||
+  if(!/^\/data\/(?:core_graph|mcp_core_index|(?:(?:mcp_)?collections|titles)\/[a-z][a-z0-9_-]*)\.json$/.test(route)||
     !Number.isSafeInteger(info?.size)||info.size<=0||info.size>maximum||!/^[a-f0-9]{64}$/.test(info?.sha256??''))
    throw Error('Invalid graph asset manifest entry.');
  }

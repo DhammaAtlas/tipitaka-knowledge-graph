@@ -21,7 +21,7 @@ if(origin){
     (url.hostname==='raw.githubusercontent.com'&&!/^\/[^/]+\/[^/]+\/[a-f0-9]{40}\//.test(url.pathname)))throw Error('Use a fixed HTTPS asset prefix; pin GitHub URLs to a full commit SHA.');
 }
 const graph=JSON.parse(await readFile(localGraph,'utf8'));
-const {mcpCore,mcpShards,viewerCore,viewerShards}=buildMcpShards(graph);
+const {mcpCore,mcpShards,viewerCore,viewerShards,titleShards}=buildMcpShards(graph);
 const manifest={};
 async function stage(route,data,verifyBuild=false){
  const bytes=Buffer.from(JSON.stringify(data),'utf8');
@@ -33,6 +33,7 @@ async function stage(route,data,verifyBuild=false){
 }
 await stage('/data/core_graph.json',viewerCore,true);
 for(const [book,shard] of viewerShards)await stage('/data/collections/'+book+'.json',shard,true);
+for(const [book,shard] of titleShards)await stage('/data/titles/'+book+'.json',shard,true);
 await stage(CORE_ROUTE,mcpCore);
 for(const [book,shard] of mcpShards)await stage(shardRoute(book),shard);
 await writeFile(resolve(external,'asset-manifest.json'),JSON.stringify(manifest,null,2)+'\n');

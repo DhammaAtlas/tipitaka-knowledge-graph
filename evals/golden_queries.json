@@ -251,6 +251,9 @@
     {"id": "path-bv25-four-truths", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "sacca", "directed": true, "collection": "bv-closing"}, "expect": {"kind": "path", "first": ["buddha", "teaches", "sacca", "bv25.25#s07"], "direction": "forward"}},
     {"id":"receipt-cp-first","tool":"get_verse_receipt","args":{"ref":"cp1.1#s01","collection":"cp"},"expect":{"kind":"receipt","ref":"cp1.1#s01","anchor":"kn-cp/0-4"}},
     {"id":"receipt-cp-sinhala-range","tool":"get_verse_receipt","args":{"ref":"cp1.3#s21","collection":"cp"},"expect":{"kind":"receipt","ref":"cp1.3#s21","anchor":"kn-cp/2-2","anchor_end":"kn-cp/2-3"}},
-    {"id":"path-cp-loving-kindness-and-fear","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"fear","directed":true,"collection":"cp"},"expect":{"kind":"path","first":["metta","quells","fear","cp3.13#s353"],"direction":"forward"}}
+    {"id":"path-cp-loving-kindness-and-fear","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"fear","directed":true,"collection":"cp"},"expect":{"kind":"path","first":["metta","quells","fear","cp3.13#s353"],"direction":"forward"}},
+    {"id":"receipt-jat-first","tool":"get_verse_receipt","args":{"ref":"jat1.1#s01","collection":"jat"},"expect":{"kind":"receipt","ref":"jat1.1#s01","anchor":"kn-jat/0-7"}},
+    {"id":"receipt-jat-last","tool":"get_verse_receipt","args":{"ref":"jat1.150#s150","collection":"jat"},"expect":{"kind":"receipt","ref":"jat1.150#s150","anchor":"kn-jat/29-6"}},
+    {"id":"path-jat-conditioned-impermanence","tool":"find_sutta_path","args":{"from_concept":"sankhara","to_concept":"anicca","directed":true,"collection":"jat"},"expect":{"kind":"path","first":["sankhara","described_as","anicca","jat1.95#s95"],"direction":"forward"}}
   ]
 }

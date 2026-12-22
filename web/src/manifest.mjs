@@ -2,7 +2,7 @@ import {restorePublisherSources} from './core-publisher.mjs';
 const idPattern=/^[a-z]{2,12}[a-z0-9_-]{0,12}$/;
 const releasePattern=/^[A-Za-z0-9_.-]{1,125}$/;
 const rawSource=/^https:\/\/raw\.githubusercontent\.com\/pathnirvana\/tipitaka\.lk\/[a-f0-9]{40}\/public\/static\/text\/(kn-[a-z0-9-]+|[a-z0-9-]+)\.json$/;
-const readers=new Set(['cp','bv-closing','bv-22-24','bv-19-21','bv-16-18','bv-13-15','bv-10-12','bv-7-9','bv-4-6','bv-1-3','bv','pv','pv-2','pv-3','pv-4','vv','vv-2','vv-3','vv-4','vv-5','vv-6','vv-7','dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10','thag-11','thag-12','thag-13','thag-14','thag-16','thag-20','thag-30','thag-40','thag-50','thag-60','thag-70','thig','thig-3-4','thig-5','thig-6','thig-7','thig-8-11','nikaya','range']);
+const readers=new Set(['jat','cp','bv-closing','bv-22-24','bv-19-21','bv-16-18','bv-13-15','bv-10-12','bv-7-9','bv-4-6','bv-1-3','bv','pv','pv-2','pv-3','pv-4','vv','vv-2','vv-3','vv-4','vv-5','vv-6','vv-7','dhp','ud','iti','snp','snp-2','snp-3','snp-4','snp-5','khp','thag','thag-2','thag-3','thag-4','thag-5','thag-6','thag-7','thag-8','thag-9','thag-10','thag-11','thag-12','thag-13','thag-14','thag-16','thag-20','thag-30','thag-40','thag-50','thag-60','thag-70','thig','thig-3-4','thig-5','thig-6','thig-7','thig-8-11','nikaya','range']);
 export const validPackId=x=>typeof x==='string'&&idPattern.test(x);
 export const manifestRelease=x=>{const r=x?.build_id??x?.manifest_version??x?.manifest?.version??x?.manifest?.release??x?.version;return typeof r==='string'&&releasePattern.test(r)?r:null;};
 export class ManifestMismatch extends Error{constructor(){super('The graph data and this release do not match. Reload and try again.');this.name='ManifestMismatch';}}
@@ -17,6 +17,7 @@ function normalizeSource(input,book){
  if(reader==='snp-3'&&(book!=='snp-3'||file!=='kn-snp-3'||pages!==60||input.ref_prefix!=='snp3.'))throw Error('The Mahāvagga reader supports only the pinned BJT Sutta Nipāta Mahāvagga file.');
  if(reader==='snp-4'&&(book!=='snp-4'||file!=='kn-snp-4'||pages!==32||input.ref_prefix!=='snp4.'))throw Error('The Aṭṭhakavagga reader supports only the pinned BJT Sutta Nipāta Aṭṭhakavagga file.');
  if(reader==='snp-5'&&(book!=='snp-5'||file!=='kn-snp-5'||pages!==24||input.ref_prefix!=='snp5.'))throw Error('The Pārāyanavagga reader supports only the pinned BJT Sutta Nipāta Pārāyanavagga file.');
+ if(reader==='jat'&&(book!=='jat'||file!=='kn-jat'||pages!==102||input.ref_prefix!=='jat1.'||input.canonical_book!=='jat'))throw Error('Invalid pinned Jātaka Ekakanipāta source.');
  if(reader==='cp'&&(book!=='cp'||file!=='kn-cp'||pages!==39||input.canonical_book||input.ref_prefix))throw Error('Invalid pinned Cariyāpiṭaka source.');
  if(reader==='bv-closing'&&(book!==reader||file!=='kn-bv'||pages!==123||input.ref_prefix!=='bv25.'||input.canonical_book!=='bv'))throw Error('Invalid pinned Buddhavaṃsa closing source.');
  if(reader==='bv-22-24'&&(book!==reader||file!=='kn-bv'||pages!==123||input.ref_prefix!=='bv22.'||input.canonical_book!=='bv'))throw Error('Invalid pinned Buddhavaṃsa chapters 22–24 source.');
@@ -72,9 +73,10 @@ export function normalizeManifest(raw){
    const titles=pack.titles??pack.title;
    if(!validPackId(id)||!titles||['si','pi','en'].some(lang=>typeof titles[lang]!=='string'||!titles[lang].trim()||titles[lang].length>160)||typeof pack.color!=='string'||!/^#[0-9a-f]{6}$/i.test(pack.color))throw Error('Invalid collection metadata.');
    const source=normalizeSource(pack,id);
-   const {ref_prefix,canonical_book}=pack;
+   const {ref_prefix,canonical_book,defer_suttas}=pack;
+   if(defer_suttas!==undefined&&defer_suttas!==true)throw Error("Invalid deferred title flag.");
    if((ref_prefix!==undefined&&!/^[a-z]{2,12}[1-9]\d*\.$/.test(ref_prefix))||(canonical_book!==undefined&&!Object.hasOwn(collections,canonical_book)))throw Error('Invalid native route or canonical book.');
-   return [id,Object.freeze({id,titles,source,filename:source.file,label:titles.en,color:pack.color,ref_prefix,canonical_book})];
+   return [id,Object.freeze({id,titles,source,filename:source.file,label:titles.en,color:pack.color,ref_prefix,canonical_book,defer_suttas})];
  });
  // Bound request fan-out by physical shard and guard canonical fan-out independently.
  // The separate raw/gzip CI budgets continue to govern startup transfer size.

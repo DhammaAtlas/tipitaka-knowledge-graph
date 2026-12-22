@@ -1,6 +1,6 @@
 # Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, Sutta Nipāta, Khuddakapāṭha, Theragāthā, Therīgāthā, complete Vimānavatthu, complete Petavatthu, Buddhavaṃsa, and the numbered conduct narratives of Cariyāpiṭaka**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
+A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, Sutta Nipāta, Khuddakapāṭha, Theragāthā, Therīgāthā, complete Vimānavatthu, complete Petavatthu, Buddhavaṃsa, the numbered conduct narratives of Cariyāpiṭaka, and Jātaka Ekakanipāta (150 native BJT stanzas only)**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [Jātaka source audit](docs/JATAKA_EKAKANIPATA_SOURCE.md) and the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
 
 ## Hosted explorer
 

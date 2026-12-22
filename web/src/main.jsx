@@ -28,6 +28,7 @@ function App() {
  const [mode,setMode]=useState(initial.mode),[collection,setCollection]=useState(initial.collection);
  const [topic,setTopic]=useState(()=>validTopic(new URLSearchParams(location.search).get('topic')));
  const [initialVerses]=useState(()=>new URLSearchParams(location.search).get('verses'));
+ const [lazyTitles,setLazyTitles]=useState([]);
  const [commandOpen,setCommandOpen]=useState(false),[commandBusy,setCommandBusy]=useState(false),[commandError,setCommandError]=useState('');
  const [verseLocal,setVerseLocal]=useState({enabled:false,book:''});
  const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,retry]=useState(0),[language,lang]=useState(()=>initialLanguage(location.search)),[query,search]=useState(''),[selected,select]=useState(initial.node?{kind:'node',id:initial.node}:null),[receipt,receiptId]=useState(''),[receiptOverride,setReceiptOverride]=useState(null),[a,setA]=useState(initial.from),[b,setB]=useState(initial.to),[computed,setComputed]=useState(null);
@@ -132,15 +133,28 @@ function App() {
  useEffect(()=>{if(mode==='full'&&data&&scopeIds.some(id=>!data.loadedBooks.has(id)))fetchPart(collection,false);},[mode,collection,Boolean(data),fetchPart]);
  const nodes=useMemo(()=>scoped?[...scoped.nodes.values()]:[],[scoped]);
  const options=useMemo(()=>nodes.filter(n=>n.type==='Concept').sort((a,b)=>label(a,language).localeCompare(label(b,language))),[nodes,language]);
- const commands=useMemo(()=>commandOptions({query,nodes,books,counts:data?.collectionCounts,scope:collection,language,journeys}),[query,nodes,books,data?.collectionCounts,collection,language,journeys]);
+ useEffect(()=>{
+   if(!data||!commandOpen||query.trim().length<2)return;
+   let active=true;
+   loader.loadTitleIndex(collection).then(found=>{if(active)setLazyTitles(found);}).catch(error=>{if(active)setCommandError(error.name==='ManifestMismatch'?l('reloadData'):l('collectionLoadError'));});
+   return()=>{active=false;};
+ },[loader,Boolean(data),commandOpen,collection,query,language]);
+ useEffect(()=>{
+   if(!data||mode!=='galaxy'||collection==='all')return;
+   const missing=scopeIds.filter(id=>books[id]?.defer_suttas&&!data.loadedBooks.has(id));
+   if(missing.length)fetchPart(collection,false);
+ },[mode,collection,Boolean(data),fetchPart]);
+ const commandNodes=useMemo(()=>[...nodes,...lazyTitles.filter(n=>!data?.nodes.has(n.id)&&scopeIds.includes(bookForReference(n.id,books)))],[nodes,lazyTitles,data,scopeIds,books]);
+ const commands=useMemo(()=>commandOptions({query,nodes:commandNodes,books,counts:data?.collectionCounts,scope:collection,language,journeys}),[query,commandNodes,books,data?.collectionCounts,collection,language,journeys]);
  const chooseCommand=async item=>{
    if(commandBusy)return;
    if(item.kind==='guide'){closeCommand();launchJourney(item.id);return;}
-   if(item.node){closeCommand();pick('node',item.id);return;}
-   if(!item.book)return;
+   if(item.node&&data?.nodes.has(item.id)){closeCommand();pick('node',item.id);return;}
+   const selectedBook=item.book??bookForReference(item.id,books);
+   if(!selectedBook)return;
    const generation=++commandEpoch.current;
    setCommandBusy(true);setCommandError('');
-   const graph=await fetchPart(item.book);
+   const graph=await fetchPart(selectedBook);
    if(generation!==commandEpoch.current)return;
    setCommandBusy(false);
    if(!graph?.nodes.has(item.id)){setCommandError(item.id);return;}

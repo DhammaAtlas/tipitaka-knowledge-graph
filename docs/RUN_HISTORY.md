@@ -26,3 +26,5 @@
 - Buddhavaṃsa 16–18 candidate: 112 exact bilingual receipts covering 113 numbered Pāli verses; Tissa 1–2 share one Sinhala paragraph. Added 27 verified mentions and eight scoped relations; 107 candidates remain in review. A lossless catalog deduplicates repeated publisher source pins. Queue completion and public deployment are verified separately.
 
 - 2026-12-22: audited all 35 numbered Cariyāpiṭaka narratives; kept five asymmetric Sinhala translations intact, and separated source numbering gaps and recitation text from the verified narrative scope. Added lossless browser node-column packaging to keep the existing startup limit.
+
+- 2026-12-22: Jātaka Ekakanipāta candidate joins 150 exact paired native stanzas and 15 vaggas, with ten reviewed semantic links and 56 verified lexical mentions; distinguishes trailing BJT headings from verse rows and defers high-cardinality Sutta title indexes. Candidate only until the queue records exact CI and public deployment.
