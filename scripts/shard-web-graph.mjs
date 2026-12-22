@@ -1,3 +1,4 @@
+import {compactCoreNodeColumns,coreNodeColumnEncoding} from '../web/src/core-node-columns.mjs';
 import {packPublisherSources} from '../web/src/core-publisher.mjs';
 import {compactCoreFrontcode} from '../web/src/core-frontcode.mjs';
 import {compactCoreEditorial,coreEditorialEncoding} from '../web/src/core-editorial.mjs';
@@ -22,7 +23,7 @@ const edgeKeys=['source_id','target_id','relation_type','sutta_ref','status','ed
 const recordKeys=['collection','kind','sutta_id','bjt_anchor','source_commit','anchor_origin','source_entries','bjt_anchor_end'];
 const pick=(object,fields)=>Object.fromEntries(fields.filter(key=>Object.hasOwn(object,key)).map(key=>[key,object[key]]));
 export const schemaVersion=2;
-export const encodePublicViewerCore=core=>packPublisherSources(compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactViewerCatalog(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(core))))))));
+export const encodePublicViewerCore=core=>compactCoreNodeColumns(packPublisherSources(compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactViewerCatalog(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(core)))))))));
 const packDir=resolve(root,'packs');
 const readPack=name=>JSON.parse(readFileSync(resolve(packDir,name),'utf8'));
 
@@ -88,7 +89,7 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
     return [book,'data/collections/'+book+'.json'];
   }));
   const manifest=makeManifest(old,{allowFixtures});
-  const manifestBytes=JSON.stringify({schemaVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,browserLocatorEncoding,coreCatalogEncoding,coreScriptEncoding,coreEditorialEncoding,manifest,old,includeQuotes});
+  const manifestBytes=JSON.stringify({schemaVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,browserLocatorEncoding,coreCatalogEncoding,coreScriptEncoding,coreEditorialEncoding,coreNodeColumnEncoding,manifest,old,includeQuotes});
   const build_id=createHash('sha256').update(manifestBytes).digest('hex');
   const bucket=collection=>({collection,schema_version:schemaVersion,build_id,nodes:[],edges:[],anchors:{},record_metadata:{},receipts:{}});
   const shards=new Map(Object.keys(web_shards).map(book=>[book,bucket(book)]));

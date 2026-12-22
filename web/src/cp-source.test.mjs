@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildCariyapitakaMap} from './cp-source.mjs';
+import {createInlineReceiptLoader} from './inline-source.mjs';
+import {normalizeManifest} from './manifest.mjs';
+const raw=readFileSync(new URL('../../data/raw/kn-cp.json',import.meta.url));
+const pack=JSON.parse(readFileSync(new URL('../../packs/cp.json',import.meta.url)));
+const manifest=normalizeManifest({schema_version:2,build_id:'cp-test',manifest:{collections:{cp:{...pack,source:{...pack.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-cp.json',reader:'cp',page_count:39}}}}});
+test('Cariyāpiṭaka map retains exact shared translation, numbering gaps and last narrative verse',()=>{
+ const map=buildCariyapitakaMap(JSON.parse(raw));
+ assert.equal(map.size,350);
+ const pair=map.get('cp1.3#s21');
+ assert.equal(pair.bjt_anchor_end,'kn-cp/2-3');
+ assert.equal(pair.source_entries.pali.length,2);
+ assert.equal(pair.source_entries.sinhala.length,1);
+ assert(!map.has('cp1.3#s22'));
+ assert(!map.has('cp3.15#s372'));
+ assert.equal(map.get('cp3.15#s362').bjt_anchor,'kn-cp/37-5');
+ const bad=JSON.parse(raw);bad.pages[2].sinh.entries[3].text='22. Not a second translation';
+ assert.throws(()=>buildCariyapitakaMap(bad),/Unexpected pinned/);
+});
+test('Cariyāpiṭaka receipt rejects changed anchor and asymmetric range coordinates',async()=>{
+ const map=buildCariyapitakaMap(JSON.parse(raw));
+ const {sutta_ref,bjt_anchor,bjt_anchor_end,source_entries,pali,sinhala}=map.get('cp1.3#s21');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(raw)});
+ const record={collection:'cp',bjt_anchor_end,source_entries};
+ const receipt=await load({manifest,sutta_ref,bjt_anchor,record});
+ assert.equal(receipt.pali,pali);assert.equal(receipt.sinhala,sinhala);
+ await assert.rejects(load({manifest,sutta_ref,bjt_anchor:'kn-cp/2-1',record}),/does not match/);
+ await assert.rejects(load({manifest,sutta_ref,bjt_anchor,record:{...record,source_entries:{...source_entries,sinhala:[{page_idx:2,entry_idx:3}]}}}),/does not match/);
+});

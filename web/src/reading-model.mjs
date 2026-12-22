@@ -20,6 +20,15 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "Only within Saṅkha’s reasoning, on seeing a recipient worthy of offerings.": "මෙය දක්ෂිණාර්හයකු දැක සංඛ කළ විමසීමට අදාළයි.",
+  "The narrator’s prospective conduct under provocation; not a claim that everyone with precepts is free of anger.": "මෙය හිංසාව හමුවේ කථකයා අනුගමනය කරන බව කියන පිළිවෙතයි. සිල් රකින සියල්ලන් කෝපයෙන් තොර බවක් නොවේ.",
+  "Only when he lets his mind govern him in the context of the trial.": "මෙය අදාළ පරීක්ෂාවට මුහුණ දුන් විට සිතට වසඟ වීම ගැනයි.",
+  "An already-arisen episode of anger, checked through recollection.": "දැනටමත් උපන් කෝපය සිහි කිරීමෙන් මැඩූ අවස්ථාවකි.",
+  "The comparison is between retained wisdom and public appearance, not a change in Temiya’s understanding.": "සසඳන්නේ රැකගත් නැණ සහ අන් අයට පෙනෙන ස්වභාවයයි. තේමියගේ අවබෝධය වෙනස් වූ බවක් නොවේ.",
+  "Narrative attribution concerning Maṇḍavya; not a general inference about a sufferer’s past actions.": "මෙය මාණ්ඩව්‍ය ගැන කතාවෙහි දැක්වෙන හේතුවයි. දුක් විඳින ඕනෑම කෙනෙකුගේ පෙර කර්ම ගැන නිගමනයක් නොවේ.",
+  "Only in Sāma’s forest account; not an assurance of physical safety.": "සාමගේ වනවාස කතාවට අදාළය. ශාරීරික ආරක්ෂාව පිළිබඳ සහතිකයක් නොවේ.",
+  "Opposite experiences treated with equanimity; neither is asserted to cause the other.": "උපේක්ෂාවෙන් සලකන විරුද්ධ අත්දැකීම් දෙකකි; එකක් අනෙකට හේතු වන බව නොකියයි.",
+
   "Vipass\u012b is said to break through all ignorance on attaining awakening.": "විපස්සී බුදුරජාණන් වහන්සේ සම්බෝධිය ලබන විට සියලු අවිද්‍යාව බිඳ දැමූ බව මෙහි කියයි.",
   "Vipass\u012b makes truth known; the Sinhala translation spells this out as the four truths.": "විපස්සී බුදුරජාණන් වහන්සේ සත්‍යය පැහැදිලි කළහ. සිංහල පරිවර්තනය එය සිව්සස් ලෙස දක්වයි.",
   "The account of Sikh\u012b depicts him overcoming M\u0101ra\u2019s army before awakening; the object is the army, not an assertion that M\u0101ra is destroyed.": "සිඛී බුදුරජාණන් වහන්සේ සම්බෝධියට පෙර මාර සේනාව මැඩූ බව කියයි. මෙහි කියන්නේ සේනාව ගැන මිස මාරයා විනාශ කළ බව නොවේ.",
@@ -114,6 +123,15 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  "Saṅkha reasons that withholding a gift from someone worthy of it would cost him merit.": "දක්ෂිණාර්හයකු දැකත් දන් නොදුනහොත් පිනෙන් පිරිහෙන බව සංඛ සිතයි.",
+  "The elephant narrator says he would not become angry even under attack, for fear of breaking his ethical commitment.": "හිංසා කළත් තම සිල් බිඳෙතැයි බියෙන් නොකිපෙන බව ඇත්රජ කියයි.",
+  "Campeyya says that submitting to his mind in this situation would undermine his ethical conduct.": "එම අවස්ථාවේ සිතට වසඟ වුවහොත් තමා ශීලයෙන් පිරිහෙන බව චම්පෙය්‍ය කියයි.",
+  "When anger arises, Cūḷabodhi recollects his ethical commitment and subdues the anger before it grows.": "කෝපය උපන් විට චුල්ලබෝධි ශීලව්‍රතය සිහි කර කෝපය වැඩෙන්නට පෙර මැඩ ගනී.",
+  "Temiya is advised to keep his wisdom but let others take him for a fool.": "තම පණ්ඩිත බව නොහැර අන් අයට බාලයකු ලෙස පෙනී සිටින්නැයි තේමියට උපදෙස් දෙයි.",
+  "The account attributes Maṇḍavya’s painful punishment to a former deed.": "මාණ්ඩව්‍යගේ වේදනාකාරී දඬුවම පෙර කළ කර්මයකට කතාව සම්බන්ධ කරයි.",
+  "Sāma describes being unafraid in the forest while sustained by the strength of loving-kindness.": "මෙත් බලයෙන් යුතුව වනයේ බියෙන් තොරව විසූ බව සාම කියයි.",
+  "The Mahālomahaṃsa account describes meeting pain and pleasure evenly, alongside fame and disrepute.": "මහාලෝමහංස චරියාව සුවදුක හා යසඅයස හමුවේ සමව සිටීම විස්තර කරයි.",
+
   "Padumuttara guides many across; BJT Sinhala names what they cross as saṃsāra.": "පියුමතුරා බුදුන් බොහෝ දෙනා එතෙර කරවති. සිංහල බුද්ධ ජයන්ති පාඨය එය සසරින් එතෙර කිරීමක් ලෙස දක්වයි.",
   "Jaṭila gives robes with food to the Saṅgha headed by Padumuttara.": "ජටිල තෙම පියුමතුරා බුදුන් ප්‍රමුඛ සංඝයාට ආහාර සහ සිවුරු පූජා කරයි.",
   "Padumuttara establishes visiting ascetics in the five precepts.": "පියුමතුරා බුදුන් පැමිණි තීර්ථකයන් පන්සිල්හි පිහිටුවති.",

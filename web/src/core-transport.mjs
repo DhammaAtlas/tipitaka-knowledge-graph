@@ -1,3 +1,4 @@
+import {restoreCoreNodeColumns} from './core-node-columns.mjs';
 import {restorePublisherSources} from './core-publisher.mjs';
 import {restoreCoreFrontcode} from './core-frontcode.mjs';
 import {restoreCoreEditorial} from './core-editorial.mjs';
@@ -105,7 +106,7 @@ export function encodeViewerCore(core){
 }
 
 export function decodeViewerCore(core){
- core=restoreCoreMetadata(restoreViewerCatalog(restoreViewerScript(restoreCoreEditorial(restoreCoreFrontcode(restorePublisherSources(core))))));
+ core=restoreCoreMetadata(restoreViewerCatalog(restoreViewerScript(restoreCoreEditorial(restoreCoreFrontcode(restorePublisherSources(restoreCoreNodeColumns(core)))))));
  if(!Object.hasOwn(core??{},'record_encoding'))return core;
  const format=core.record_encoding;
  if(![legacyEncoding,indexedEncoding,deltaEncoding,fixedColumnEncoding,coreRecordEncoding].includes(format)||!Array.isArray(core.edges)||!Array.isArray(core.nodes))

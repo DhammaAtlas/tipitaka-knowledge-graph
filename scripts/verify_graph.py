@@ -47,13 +47,13 @@ EXPLICIT_SCOPES={
  ('dhp279','dhamma','anatta','described_as'):'The Pāli and BJT Sinhala render the scope differently; verify the bilingual gate before using this reading.',
 }
 
-def structural_match(row,s,t,nodes,record_kind):
+def structural_match(row,s,t,nodes,record_kind,first_segment_refs):
     st,tt=nodes[s]['type'],nodes[t]['type']
     if record_kind=='verse':
         return st=='Verse' and tt=='Vagga' and s==row['id'] and t==row['chapter_id']
     if st=='Segment':
         return s==row['id'] and t==row['sutta_id'] and tt=='Sutta'
-    return st=='Sutta' and tt=='Vagga' and s==row['sutta_id'] and row['id']==f'{s}#s01' and t==row['chapter_id']
+    return st=='Sutta' and tt=='Vagga' and s==row['sutta_id'] and row['id']==first_segment_refs.get(s) and t==row['chapter_id']
 
 def semantic_metadata(adapter,key):
     rule=FINGERPRINT_RULES[adapter].get(key)
@@ -120,6 +120,7 @@ def verify(index,nodes,candidates):
         raise ValueError('Missing expected pilot nodes')
     verses=receipt_index(index)
     by_ref={row['id']:pack for pack in PACKS for row in pack.rows(index)}
+    first_segment_refs={s['id']:s['first_segment_ref'] for pack in PACKS for s in pack.section(index).get('suttas',())}
     verified, review, reasons = [],[],Counter()
     seen=set()
     for e in candidates:
@@ -142,7 +143,7 @@ def verify(index,nodes,candidates):
         elif (qp,qs)!=(row['pali'],row['sinhala']):
             reason='bilingual_verbatim_receipt_mismatch'
         elif r=='part_of':
-            if not structural_match(row,s,t,known,pack.record_kind):
+            if not structural_match(row,s,t,known,pack.record_kind,first_segment_refs):
                 reason='chapter_membership_mismatch'
         elif r=='mentions' and s==ref and t in TERMS[pack.adapter]:
             if (ref,t) in BV_NAME_OVERLAP:
@@ -406,6 +407,7 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    by_book['cp'].update(scope='Cariyāpiṭaka: 35 numbered narratives in three source vaggas; 350 exact bilingual passages, including five shared Sinhala ranges. Numbering jumps 162→167 and 267→271 are recorded as they appear; no synthetic segments. Colophons and recitation summaries are excluded. Sinhala 372 has no Pāli partner in the pinned digital edition.') 
     bv_closing=index['buddhavamsa_closing']
     by_book['bv-closing'].update(scope='BJT Buddhavaṃsa closing sections: Gotama (24), Miscellany (18), Relic Distribution (13). Source-array pages 116–122; 55 exact one-to-one pairs. Headings, section closings and book colophon excluded.',
         suttas=len(bv_closing['suttas']),segments=len(bv_closing['segments']),book_groups=len(bv_closing['chapters']),numbered_pali_entries=55,range_receipts=0)

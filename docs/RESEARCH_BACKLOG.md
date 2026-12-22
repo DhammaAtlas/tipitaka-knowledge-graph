@@ -17,3 +17,5 @@
 - Before the next Buddhavaṃsa group, reserve explicit mutually exclusive chapter-to-pack routing for the shared publisher file; keep opening references stable. Opening-candidate web headroom is 1,051 gzip bytes. Recheck alignment, licensing and bundle budgets independently for each later group.
 
 - Before Buddhavaṃsa 13–15, measure gzip budgets against the 10–12 build: web core 65,197 of 65,536 bytes, MCP core 96,726 of 98,304. If the next pack overflows, move repeated or non-startup metadata out of the core with a lossless round-trip test. Do not raise budgets or remove citations.
+
+- Cariyāpiṭaka closing recitations: independently examine the printed BJT folios for digital numbers 163–166, 268–270, and the unmatched Sinhala summary v.372. Do not project text from another recension onto the published BJT receipts.

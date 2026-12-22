@@ -164,6 +164,7 @@ FINGERPRINT_RULES['thig-5']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startsw
 FINGERPRINT_RULES['thig-6']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig104.')}
 FINGERPRINT_RULES['thig-7']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig105.')}
 FINGERPRINT_RULES['thig-8-11']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig106.')}
+FINGERPRINT_RULES['cp']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith(('cp1.','cp2.','cp3.'))}
 FINGERPRINT_RULES['bv-closing']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('bv25.')}
 FINGERPRINT_RULES['bv-22-24']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('bv22.')}
 FINGERPRINT_RULES['bv-19-21']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('bv19.')}
@@ -190,6 +191,7 @@ SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉත�
 
 SEGMENT_TEXT['thig-3-4']=SEGMENT_TEXT['thig-5']=SEGMENT_TEXT['thig-6']=SEGMENT_TEXT['thig-7']=SEGMENT_TEXT['thig-8-11']=SEGMENT_TEXT['thig']
 
+SEGMENT_TEXT['cp']=('චරියාපිටක','චරියාපිටක කොටස')
 SEGMENT_TEXT['bv-closing']=SEGMENT_TEXT['bv-22-24']=SEGMENT_TEXT['bv-19-21']=SEGMENT_TEXT['bv-16-18']=SEGMENT_TEXT['bv-13-15']=SEGMENT_TEXT['bv-10-12']=SEGMENT_TEXT['bv-7-9']=SEGMENT_TEXT['bv-4-6']=SEGMENT_TEXT['bv-1-3']=SEGMENT_TEXT['bv']=('බුද්ධවංස','බුද්ධවංශ කොටස')
 SEGMENT_TEXT['pv-4']=SEGMENT_TEXT['pv-3']=SEGMENT_TEXT['pv-2']=SEGMENT_TEXT['pv']=('පෙතවත්ථු','ප්‍රේතවස්තු කොටස')
 SEGMENT_TEXT['vv-7']=SEGMENT_TEXT['vv-6']=SEGMENT_TEXT['vv-5']=SEGMENT_TEXT['vv-4']=SEGMENT_TEXT['vv-3']=SEGMENT_TEXT['vv-2']=('විමානවත්ථු','විමානවස්තු කොටස')

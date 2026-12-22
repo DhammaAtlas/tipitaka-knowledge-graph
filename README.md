@@ -1,6 +1,6 @@
 # Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, Sutta Nipāta, Khuddakapāṭha, Theragāthā, Therīgāthā, complete Vimānavatthu, complete Petavatthu, and Buddhavaṃsa**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
+A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, Sutta Nipāta, Khuddakapāṭha, Theragāthā, Therīgāthā, complete Vimānavatthu, complete Petavatthu, Buddhavaṃsa, and the numbered conduct narratives of Cariyāpiṭaka**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
 
 ## Hosted explorer
 
@@ -12,7 +12,7 @@ The hosted explorer defaults to Sinhala on a first visit (saved and explicit Eng
 
 [`release-assets/`](release-assets/) mirrors the latest verified public graph and MCP indexes on `main`. This snapshot contains generated assets only, not raw BJT files or verbatim Sinhala receipts. The live site uses an immutable commit on `cosmos-release-assets` so published versions can still be verified and rolled back. Follow the [ingestion queue](docs/INGESTION_QUEUE.json) for the exact deployed asset commit.
 
-All 22 physical shards scan the same **64 canonical targets**; Itivuttaka retains two extra legacy targets. The preceding Galaxy backfill added **1,829 verified mentions** and **94 receipt-verified semantic links** across Sutta Nipāta, Khuddakapāṭha, and Theragāthā. Editorial conditions delimit the claims; parallel passages may support the same relation and do not count as different doctrines. Uncertain or one-sided lexical matches remain unpublished. See the [verification report](graph/verification_report.json) for counts and audit details.
+All indexed physical shards scan the same **64 canonical targets**; Itivuttaka retains two extra legacy targets. The preceding Galaxy backfill added **1,829 verified mentions** and **94 receipt-verified semantic links** across Sutta Nipāta, Khuddakapāṭha, and Theragāthā. Editorial conditions delimit the claims; parallel passages may support the same relation and do not count as different doctrines. Uncertain or one-sided lexical matches remain unpublished. See the [verification report](graph/verification_report.json) for counts and audit details.
 
 ## Historical six-book checkpoint (earlier Theragāthā scope)
 

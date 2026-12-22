@@ -248,6 +248,9 @@
     {"id": "path-bv22-ending-becoming", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "becoming", "directed": true, "collection": "bv-22-24"}, "expect": {"kind": "path", "first": ["buddha", "quells", "becoming", "bv22.22#s02"], "direction": "forward"}},
     {"id": "receipt-bv25-first", "tool": "get_verse_receipt", "args": {"ref": "bv25.25#s01", "collection": "bv-closing"}, "expect": {"kind": "receipt", "ref": "bv25.25#s01", "anchor": "kn-bv/116-1"}},
     {"id": "receipt-bv27-last", "tool": "get_verse_receipt", "args": {"ref": "bv25.27#s13", "collection": "bv-closing"}, "expect": {"kind": "receipt", "ref": "bv25.27#s13", "anchor": "kn-bv/122-3"}},
-    {"id": "path-bv25-four-truths", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "sacca", "directed": true, "collection": "bv-closing"}, "expect": {"kind": "path", "first": ["buddha", "teaches", "sacca", "bv25.25#s07"], "direction": "forward"}}
+    {"id": "path-bv25-four-truths", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "sacca", "directed": true, "collection": "bv-closing"}, "expect": {"kind": "path", "first": ["buddha", "teaches", "sacca", "bv25.25#s07"], "direction": "forward"}},
+    {"id":"receipt-cp-first","tool":"get_verse_receipt","args":{"ref":"cp1.1#s01","collection":"cp"},"expect":{"kind":"receipt","ref":"cp1.1#s01","anchor":"kn-cp/0-4"}},
+    {"id":"receipt-cp-sinhala-range","tool":"get_verse_receipt","args":{"ref":"cp1.3#s21","collection":"cp"},"expect":{"kind":"receipt","ref":"cp1.3#s21","anchor":"kn-cp/2-2","anchor_end":"kn-cp/2-3"}},
+    {"id":"path-cp-loving-kindness-and-fear","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"fear","directed":true,"collection":"cp"},"expect":{"kind":"path","first":["metta","quells","fear","cp3.13#s353"],"direction":"forward"}}
   ]
 }

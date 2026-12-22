@@ -27,3 +27,5 @@ Version 3 stores common prefixes of adjacent receipt IDs in the already ordered 
 ### 2026-12-22 · Compact browser receipt indexes
 
 The browser locator wire format preserves receipt order, range metadata and external publisher paths. It stores shared prefixes of adjacent receipt IDs and signed deltas for local coordinates, while retaining older decoders. This reduced the closing-shard prototype from 65,931 to 64,799 gzip bytes after also quarantining two scope mismatches. The prior published browser core was 65,248 bytes. The limit stays at 65,536; MCP and Worker remain below their existing limits. These are bundle sizes, not measured load latency.
+
+- Cariyāpiṭaka: fixed the verifier’s structural-edge assumption that each discourse begins at segment 01. Membership now binds to the ingestion manifest’s exact first receipt, including books that preserve continuous source verse numbering. Browser node columns compress the existing labels; they do not change graph contents.

@@ -24,3 +24,5 @@
 - Buddhavaṃsa 13–15 candidate: 114 exact bilingual pairs, 31 verified mentions, eight scoped semantic claims, and 119 quarantined mentions (14 exact name/title matches). Lossless same-node front coding preserves the English, Sinhala and Pāli strings while keeping the browser core inside budget. Queue completion and live delivery are verified separately.
 
 - Buddhavaṃsa 16–18 candidate: 112 exact bilingual receipts covering 113 numbered Pāli verses; Tissa 1–2 share one Sinhala paragraph. Added 27 verified mentions and eight scoped relations; 107 candidates remain in review. A lossless catalog deduplicates repeated publisher source pins. Queue completion and public deployment are verified separately.
+
+- 2026-12-22: audited all 35 numbered Cariyāpiṭaka narratives; kept five asymmetric Sinhala translations intact, and separated source numbering gaps and recitation text from the verified narrative scope. Added lossless browser node-column packaging to keep the existing startup limit.
