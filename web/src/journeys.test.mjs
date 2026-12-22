@@ -65,7 +65,8 @@ test('actual graph resolves every journey in bilingual and hosted source-only mo
 });
 
 test('hosted Nibbāna journey adapts to canonical books using only anchored verified readings',async()=>{
- const base=new URL('../../release-assets/',import.meta.url);
+ const published=new URL('../../release-assets/',import.meta.url),generated=new URL('../public/',import.meta.url);
+ const base=fs.existsSync(new URL('data/core_graph.json',generated))?generated:published;
  const core=await createGraphLoader({base:'https://example.test/',fetcher:async u=>new Response(fs.readFileSync(new URL(u.pathname.slice(1),base)))}).loadCore();
  const result=resolveJourney(core,'nibbana-across-texts');
  assert.ok(result.steps.length>3);
@@ -77,7 +78,7 @@ test('hosted Nibbāna journey adapts to canonical books using only anchored veri
  const english=localizedJourney(result,'en');
  const sinhala=localizedJourney(result,'sinhala');
  assert.match(english.description,new RegExp('Verified readings in '+result.coverage.verified+' of '+result.coverage.total));
- // Explicitly test the new manifest title via current pack config; release-assets may legitimately be the older snapshot.
+ // Check the current candidate manifest and the canonical journey title.
  const def=JSON.parse(fs.readFileSync(new URL('../../packs/guided_journeys.json',import.meta.url))).find(x=>x.id==='nibbana-across-texts');
  assert.equal(localizedJourney(def,'en').title,'Nibbāna Across All Books');
  assert.equal(localizedJourney(def,'sinhala').title,'සියලු ග්‍රන්ථවල නිවන');

@@ -106,6 +106,15 @@ export function normalizeManifest(raw){
 }
 export function inferPack(ref,books){
  if(typeof ref!=='string'||!books||ref.length>150)return null;
+ // Native hierarchy IDs are schema-checked independently of passage numbers.
+ // A numeric ref_prefix can differ from the pack ID (jat7. vs jat-7).
+ if(ref==='khp-book'&&Object.hasOwn(books,'khp'))return 'khp';
+ if(/^iti-vagga-[1-4]-[1-9]$/.test(ref)&&Object.hasOwn(books,'iti'))return 'iti';
+ const chapterRoute=Object.entries(books).find(([id,pack])=>validPackId(id)&&
+   typeof pack.ref_prefix==='string'&&/^[a-z][a-z0-9-]*\.$/.test(pack.ref_prefix)&&
+   ref.startsWith(pack.ref_prefix.slice(0,-1)+'-vagga-')&&
+   /^[0-9]{1,4}$/.test(ref.slice((pack.ref_prefix.slice(0,-1)+'-vagga-').length)));
+ if(chapterRoute)return chapterRoute[0];
  const route=Object.entries(books).find(([,pack])=>pack.ref_prefix&&ref.startsWith(pack.ref_prefix)&&/^[1-9]\d*(?:#s(?:0[1-9]|[1-9]\d+))?$/.test(ref.slice(pack.ref_prefix.length)));
  if(route)return route[0];
  const ids=Object.keys(books).sort((a,b)=>b.length-a.length||a.localeCompare(b));

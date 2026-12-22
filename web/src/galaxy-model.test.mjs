@@ -1,24 +1,28 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import test from 'node:test';
 import {canonicalGroups,canonicalName,scopePacks} from './canonical-books.mjs';
 import {createGraphLoader} from './graph-loader.mjs';
 import {defaultGalaxyLabels,galaxyFrame,galaxyOverview,GALAXY_CLEARANCE_RADIUS,showGalaxyNodeLabel} from './galaxy-model.mjs';
-import {scopeGraph} from './logic.mjs';
+import {scopeGraph,bookOf} from './logic.mjs';
+import {inferPack} from './manifest.mjs';
 import {compareAcrossTexts} from './cross-text-model.mjs';
 import {parseUrlState,serializeUrlState} from './url-state.mjs';
 
 const baseline=new URL('../../release-assets/',import.meta.url);
-const load=()=>{
+const generated=new URL('../public/',import.meta.url);
+const fixtures=[['published mirror',baseline],...(existsSync(new URL('data/core_graph.json',generated))?[['freshly generated candidate',generated]]:[])];
+const load=(root=baseline)=>{
  const seen=[];
  const loader=createGraphLoader({base:'https://example.test/',fetcher:async u=>{
    const path=u.pathname.slice(1);seen.push(path);
-   return new Response(await readFile(new URL(path,baseline)));
+   return new Response(await readFile(new URL(path,root)));
  }});
  return {seen,loader};
 };
-test('default overview opens every indexed canonical book with one core read; cells are real headings',async()=>{
- const {seen,loader}=load(),g=await loader.loadCore(),v=galaxyOverview(g);
+for(const [fixture,root] of fixtures)test('default overview opens every indexed canonical book with one core read; cells are real headings ('+fixture+')',async()=>{
+ const {seen,loader}=load(root),g=await loader.loadCore(),v=galaxyOverview(g);
  assert.deepEqual(seen,['data/core_graph.json']);
  const roots=[...v.nodes.values()].filter(n=>n.type==='Collection');
  const renderedIds=roots.map(n=>n.id);
@@ -27,13 +31,54 @@ test('default overview opens every indexed canonical book with one core read; ce
  const established=['dhp','ud','iti','snp','khp','thag','thig'].map(id=>'galaxy:'+id);
  assert.deepEqual(renderedIds.filter(id=>established.includes(id)),established);
  assert.equal(new Set(roots.map(n=>n.galaxyColor)).size,roots.length);
- assert.ok([...v.nodes.values()].filter(n=>['Vagga','Sutta'].includes(n.type)).length>500);
+ // Deferral moves real sutta titles to exact lazy shards; a fixed count of
+ // eager headings no longer describes coverage. Require every actual core
+ // heading, correct routing, and a populated constellation for every book.
+ const headings=[...g.nodes.values()].filter(n=>['Vagga','Sutta'].includes(n.type));
+ const rendered=[...v.nodes.values()].filter(n=>['Vagga','Sutta'].includes(n.type));
+ assert.deepEqual(rendered.map(n=>n.id).sort(),headings.map(n=>n.id).sort());
+ for(const n of rendered){
+   const pack=bookOf(n.id,g.books);assert.ok(pack,n.id);
+   assert.equal(n.galaxy,g.books[pack].canonical_book??pack,n.id);
+   assert.ok(v.positions.has(n.id));
+ }
+ for(const root of roots)assert.ok(rendered.some(n=>n.galaxy===root.galaxy),root.id);
  assert.ok(Math.abs(v.positions.get('nibbana').x)<110);
  assert.equal(v.nodes.get('nibbana').galaxyHub,true);
  assert.ok(v.filaments.some(f=>f.target_id==='galaxy:thag'&&f.source_id==='nibbana'));
  for(const e of v.edges)assert.ok(g.edges.includes(e)&&g.anchors.has(e.sutta_ref));
  assert.ok(v.filaments.every(e=>!e.status&&!e.sutta_ref&&!e.relation_type));
 });
+for(const [fixture,root] of fixtures)test('deferred titles are exact, complete and lazy ('+fixture+')',async()=>{
+ const {seen,loader}=load(root),g=await loader.loadCore();
+ const deferred=Object.entries(g.books).filter(([,pack])=>pack.defer_suttas).map(([id])=>id);
+ assert.ok(deferred.length>0);
+ const expected=[];
+ for(const id of deferred){
+   const shard=JSON.parse(await readFile(new URL('data/collections/'+id+'.json',root)));
+   const titles=JSON.parse(await readFile(new URL('data/titles/'+id+'.json',root)));
+   const real=shard.nodes.filter(n=>n.type==='Sutta');
+   assert.equal(titles.build_id,shard.build_id);
+   assert.equal(real.length,g.collectionCounts[id].suttas,id);
+   assert.deepEqual(titles.nodes,real,id);
+   for(const n of real){assert.equal(bookOf(n.id,g.books),id);assert.ok(!g.nodes.has(n.id),n.id);}
+   expected.push(...real);
+ }
+ const loaded=await loader.loadTitleIndex('all');
+ assert.deepEqual(loaded.map(n=>n.id).sort(),expected.map(n=>n.id).sort());
+ assert.equal(new Set(loaded.map(n=>n.id)).size,loaded.length);
+ assert.deepEqual(seen.slice(1).sort(),deferred.map(id=>'data/titles/'+id+'.json').sort());
+ assert.equal(loader.snapshot().loadedBooks.size,0);
+});
+test('native hierarchy IDs resolve exact physical packs without inventing passage IDs',()=>{
+ const books={iti:{},khp:{},jat:{ref_prefix:'jat1.'},'jat-6':{ref_prefix:'jat6.'},'jat-7':{ref_prefix:'jat7.'}};
+ assert.equal(inferPack('iti-vagga-1-2',books),'iti');
+ assert.equal(inferPack('khp-book',books),'khp');
+ assert.equal(inferPack('jat6-vagga-02',books),'jat-6');
+ assert.equal(inferPack('jat7-vagga-01',books),'jat-7');
+ for(const ref of ['jat99-vagga-01','jat7-vagga-','iti-vagga-1-1-extra','khp-book#s01'])assert.equal(inferPack(ref,books),null);
+});
+
 test('canonical scopes preserve first shard selection, parse in URL and load only the selected book',async()=>{
  const {seen,loader}=load(),g=await loader.loadCore();
  const groups=canonicalGroups(g.books);

@@ -39,3 +39,5 @@
 - 2026-12-22: Jātakapāli Chakkanipāta candidate: 20 trailing story headings in two vaggas, 140 exact 1:1 bilingual numbered stanzas 848–987. Seven variable-length stories (including the 18-stanza Sirikālakaṇṇi) retained; three unnumbered recitations excluded. 44 verified lexical mentions and 13 scoped semantic claims, 130 quarantined. All 63 prior pack reports unchanged. Queue records final CI and deployment separately.
 
 - 2026-12-22: Jātakapāli Sattanipāta candidate: 21 trailing story headings across two vaggas (10 and 11 stories), 159 exact 1:1 bilingual numbered stanzas 988–1146. Five variable-length stories, including 12 stanzas in Kummāsapiṇḍa, preserved; three recitations excluded. 52 verified lexical mentions, 15 scoped semantic claims across 14 verses, 182 quarantined. All 64 prior collection report records unchanged; final CI and deployment tracked in queue.
+
+- Sattanipāta follow-up: fixed native Vagga routing and stale-mirror test blindness after final CI flagged an arbitrary count threshold. Exact graph receipts and public data unchanged; regenerate and test the same corpus before rolling out the viewer repair.
