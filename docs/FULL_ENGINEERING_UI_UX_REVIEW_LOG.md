@@ -1,3 +1,15 @@
+# Verified corpus release — jat-18 (2026-12-22 21:38 UTC)
+
+**Verified main and live Site v102.** [PR #8](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/8), exact source `aeb4d13492521a1a8d8f052a2dc9e95a20f60e81`, feature CI [51170851464](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51170851464), PR CI [51170911893](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51170911893), exact main [51171751483](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51171751483) all green. 458 automated tests; 269/269 local and live grounding (746 receipt occurrences) including jat18 first/last and directed verified path; all 252/252 live asset hashes/lengths/MIME matched. Both immutable repositories share tree `869bc4b9b3200c2cbd96cceaa1bf2b971a99bb63`, 253 files including manifest. Production [Site](https://dhammapada-cosmos.laceypigeon64.chatgpt.site/) deployed 2026-12-22T21:35:11.410782+00:00.
+
+- Paññāsanipāta 3 stories, 182 exact native bilingual rows 3326–3507, no split ranges, 317 verified links (116 lexical mentions,16 semantic receipts/9 distinct triples,185 structural), 197 one-sided lexical candidates quarantined. All 74 canonical targets scanned; all 75 prior packs unchanged. Explicitly exclude recitation and next Saṭṭhinipāta; no doctrinal claim invented from false-view dialogue.
+- Total 76 physical packs,12 books,13,965 nodes,22,278 verified edges,875 semantic claim receipts,12,266 exact receipts,102 cross-text hubs. Integrity passed. Worker gzip 850,132 vs 848,548 prior, +1,584 (+0.187%), not exactly flat but bounded and below 920,000 target. Web core 17,576 and MCP 10,535 gzip, both well within unchanged budgets. Four fonts and two OFL licences external, no corpus payload in Worker. UI unchanged; user mockup language-isolation and orbital improvements queued for next regular UX slot.
+- Next rotation: ontology and semantic depth. Next pending corpus jat-19 (same pinned BJT volume, next native group). Stage remains complete only after final mirror CI. No change to Jātaka Cosmos.
+
+---
+
+Earlier history follows (candidate statements explicitly historical).
+
 # Paññāsanipāta jat-18 — candidate engineering review (2026-12-22 21:00 UTC run)
 
 **Candidate only.** Heritage A/B verified live at Site v101 remains the previous release. The queue's jat-18 leaf remains pending until exact main, asset, Site, live MCP and release-record acceptance. One book group only; the next pending corpus leaf is jat-19 after this candidate is released. Keep the existing scheduled ontology/UI rotation; do not touch Jātaka Cosmos.
@@ -502,5 +514,6 @@ The browser locator wire format preserves receipt order, range metadata and exte
 - Jātaka remaining nipātas: audit bilingual row groups and any shared/omitted translations before applying the Ekakanipāta route; the opening adapter is deliberately not an automatic multi-stanza/commentary parser. For future larger title catalogs, measure search shard latency and cache memory, and partition title-only indexes further if necessary.
 
 - Next Jātaka unit: native Cattāḷīsanipāta in the same pinned volume, pages 82–107. Verify its complete opening/closing story boundaries and numbering before adding the scoped pack. Continue to monitor Web core headroom; MCP v5 lossless packing buys measurable space, not permission to omit evidence.
+
 
 
