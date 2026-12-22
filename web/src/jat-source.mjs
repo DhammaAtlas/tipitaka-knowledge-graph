@@ -425,3 +425,33 @@ export function buildJatakaVisatiMap(book){
  }
  if(heading||pending.length||!closed||story!==14||next!==2713||map.size!==384||summaries!==1)bad();return map;
 }
+
+export function buildJatakaTimsatiMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Tiṃsatinipāta alignment.');};
+ if(book?.filename!=='kn-jat-15'||book.pages?.length!==108||book.pages[43]?.pali?.entries?.[0]?.text!=='16. තිංසතිනිපාතො'||book.pages[43]?.sinh?.entries?.[0]?.text!=='16. තිංසති නිපාතය'||book.pages[82]?.pali?.entries?.[0]?.text!=='17. චත්තාළීසනිපාතො'||book.pages[82]?.sinh?.entries?.[0]?.text!=='17. චත්තාළීස නිපාතය')bad();
+ const counts=[32,31,33,41,40,45,34,39,35,38],ends=['45-9','49-6','53-8','58-6','62-7','66-7','69-8','73-9','77-6','81-7'];
+ const map=new Map();let closed=false,next=2713,story=0,pending=[],heading=false,summaries=0;
+ for(let page=43;page<82;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],m=numbered.exec(x.text),n=numbered.exec(y.text),pos=page+'-'+i;
+   if(pos==='43-0')continue;
+   if(x.type==='heading'&&x.level===1){
+    story++;if(closed||pending.length||heading||story>10||!m||!n||m[1]!==n[1]||+m[1]!==story||y.type!=='heading')bad();heading=true;
+   }else if(x.type==='gatha'&&m){
+    const v=+m[1];
+    if(closed||!heading||v!==next||y.type!=='paragraph')bad();
+    const pair={bjt_anchor:'kn-jat-15/'+pos,pali:x.text,sinhala:y.text};if(!n||m[1]!==n[1])bad();
+    pending.push({v,pair});next++;
+   }else if(ends.includes(pos)){
+    if(!heading||story!==ends.indexOf(pos)+1||x.type!==y.type||x.type!=='centered'||x.level!==1||pending.reduce((n,r)=>n+(r.pair.source_entries?2:1),0)!==counts[story-1])bad();
+    for(const {v,pair} of pending){const sutta_ref='jat16.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];heading=false;
+   }else if(pos==='81-8'){
+    if(heading||pending.length||story!==10||x.type!==y.type||x.type!=='centered'||x.text!=='තිංසති නිපාතො නිට්ඨිතො.'||y.text!=='තිංසති නිපාතය නිමි.')bad();closed=true;
+   }else if(pos==='81-9'&&closed&&x.type===y.type&&x.type==='unindented'){}
+   else if(pos==='81-10'&&closed&&x.type==='gatha'&&y.type==='paragraph'&&!m&&!n)summaries++;
+   else bad();
+  }
+ }
+ if(heading||pending.length||!closed||story!==10||next!==3081||map.size!==368||summaries!==1)bad();return map;
+}

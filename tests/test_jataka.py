@@ -330,3 +330,24 @@ class JatakaTest(unittest.TestCase):
         for lang,p,i in [('sinh',27,8),('sinh',27,9),('sinh',0,5),('pali',0,4),('pali',43,0),('pali',42,9)]:
             b=json.loads(read_raw('kn-jat-15.json'));b['pages'][p][lang]['entries'][i]['text']='9999. wrong'
             with self.assertRaises(ValueError):build_jataka_visati(json.dumps(b,ensure_ascii=False).encode())
+
+    def test_timsati_exact_opening_headings_and_native_stanzas(self):
+        from ingest_jataka import build_jataka_timsati
+        raw=read_raw('kn-jat-15.json');b=json.loads(raw);x=build_jataka_timsati(raw)
+        self.assertEqual((len(x['chapters']),len(x['suttas']),len(x['segments'])),(1,10,368))
+        self.assertEqual([s['segment_count'] for s in x['suttas']],[32,31,33,41,40,45,34,39,35,38])
+        self.assertEqual((x['segments'][0]['id'],x['segments'][0]['bjt_anchor']),('jat16.1#s2713','kn-jat-15/43-2'))
+        self.assertEqual((x['segments'][-1]['id'],x['segments'][-1]['bjt_anchor']),('jat16.10#s3080','kn-jat-15/81-6'))
+        self.assertEqual(x['range_receipts'],0)
+        self.assertEqual([r['native_verse_number'] for r in x['segments']],list(range(2713,3081)))
+        for r in x['segments']:
+            p,i=r['source_page'],r['source_entry']
+            self.assertEqual(r['pali'],b['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(r['sinhala'],b['pages'][p]['sinh']['entries'][i]['text'])
+            self.assertNotIn('source_entries',r)
+
+    def test_timsati_rejects_shifted_number_or_boundary(self):
+        from ingest_jataka import build_jataka_timsati
+        for lang,p,i in [('sinh',43,2),('pali',43,0),('sinh',43,1),('pali',82,0),('pali',81,8)]:
+            b=json.loads(read_raw('kn-jat-15.json'));b['pages'][p][lang]['entries'][i]['text']='9999. wrong'
+            with self.assertRaises(ValueError):build_jataka_timsati(json.dumps(b,ensure_ascii=False).encode())

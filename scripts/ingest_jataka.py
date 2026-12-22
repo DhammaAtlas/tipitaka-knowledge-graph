@@ -625,3 +625,45 @@ def build_jataka_visati(raw,_crosswalk=None):
             else:raise ValueError(f'Unexpected Vīsatinipāta row {p}-{i}')
     if heading or pending or not closed or story!=14 or next_number!=2713 or len(segments)!=384 or summaries!=1:raise ValueError('Incomplete Vīsatinipāta scope')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=385,prose_rows=0,range_receipts=1,editorial_labels_excluded=4,recitation_markers_excluded=1)
+
+
+def build_jataka_timsati(raw,_crosswalk=None):
+    """Tiṃsatinipāta: volume II pages 43–81, ten opening headings, 368 numbered stanzas."""
+    from source_ranges import build_multirow_receipt
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-15'
+    if book.get('filename')!=file or len(pages)!=108 or pages[43]['pali']['entries'][0]['text']!='16. තිංසතිනිපාතො' or pages[43]['sinh']['entries'][0]['text']!='16. තිංසති නිපාතය' or pages[82]['pali']['entries'][0]['text']!='17. චත්තාළීසනිපාතො' or pages[82]['sinh']['entries'][0]['text']!='17. චත්තාළීස නිපාතය':raise ValueError('Unexpected Tiṃsatinipāta boundaries')
+    counts=[32,31,33,41,40,45,34,39,35,38]
+    ends=[(45,9),(49,6),(53,8),(58,6),(62,7),(66,7),(69,8),(73,9),(77,6),(81,7)]
+    cid='jat16-vagga-01';chapters=[dict(id=cid,number=1,pali='තිංසතිනිපාතො',sinhala='තිංසති නිපාතය',english='Tiṃsatinipāta')]
+    suttas=[];segments=[];pending=[];heading=None;story=0;next_number=2713;closed=False;summaries=0
+    for p in range(43,82):
+        page=pages[p];a,b=(page[l]['entries'] for l in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Tiṃsatinipāta lanes')
+        for i,(x,y) in enumerate(zip(a,b)):
+            typ,level=x['type'],x.get('level');m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if (p,i)==(43,0):continue
+            if typ=='heading' and level==1:
+                story+=1
+                if closed or pending or heading or story>10 or not m or not n or m[1]!=n[1] or int(m[1])!=story or y['type']!='heading':raise ValueError('Tiṃsatinipāta opening heading mismatch')
+                heading=(p,i,title(m[2]),title(n[2]))
+            elif typ=='gatha' and m:
+                v=int(m[1])
+                if closed or not heading or v!=next_number or y['type']!='paragraph':raise ValueError(f'Unaligned Tiṃsatinipāta stanza {p}-{i}')
+                fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=v)
+                if not n or n[1]!=m[1]:raise ValueError("Wrong Tiṃsatinipāta translation")
+                fields.update(pali=x["text"],sinhala=y["text"],bjt_anchor=native_anchor(file,(p,i)));next_number+=1
+                pending.append(fields)
+            elif (p,i) in ends:
+                if not heading or story!=ends.index((p,i))+1 or typ!=y['type'] or typ!='centered' or level!=1 or sum(r.get('native_verse_end',r['native_verse_number'])-r['native_verse_number']+1 for r in pending)!=counts[story-1]:raise ValueError('Tiṃsatinipāta closure mismatch')
+                hp,hi,pa,si=heading;ref=f'jat16.{story}';first=pending[0];rid=f"{ref}#s{first['native_verse_number']:02d}"
+                suttas.append(dict(id=ref,chapter_id=cid,pali=pa,sinhala=si,english=roman(pa),heading_anchor=native_anchor(file,(hp,hi)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=rid,bjt_anchor=first['bjt_anchor']))
+                for row in pending:segments.append(dict(id=f"{ref}#s{row['native_verse_number']:02d}",sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**row))
+                pending=[];heading=None
+            elif (p,i)==(81,8):
+                if heading or pending or story!=10 or typ!=y['type'] or typ!='centered' or x['text']!='තිංසති නිපාතො නිට්ඨිතො.' or y['text']!='තිංසති නිපාතය නිමි.':raise ValueError('Tiṃsatinipāta closing mismatch')
+                closed=True
+            elif (p,i)==(81,9) and typ==y['type']=='unindented' and closed:pass
+            elif (p,i)==(81,10) and closed and typ=='gatha' and y['type']=='paragraph' and not m and not n:summaries+=1
+            else:raise ValueError(f'Unexpected Tiṃsatinipāta row {p}-{i}')
+    if heading or pending or not closed or story!=10 or next_number!=3081 or len(segments)!=368 or summaries!=1:raise ValueError('Incomplete Tiṃsatinipāta scope')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=368,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=1)
