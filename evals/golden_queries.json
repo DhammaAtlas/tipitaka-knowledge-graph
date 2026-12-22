@@ -272,6 +272,9 @@
     {"id":"path-jat-chakka-sensual-fear","tool":"find_sutta_path","args":{"from_concept":"sensual_desire","to_concept":"fear","directed":true,"collection":"jat-6"},"expect":{"kind":"path","first":["sensual_desire","causes","fear","jat6.3#s861"],"direction":"forward"}},
     {"id":"receipt-jat-satta-first","tool":"get_verse_receipt","args":{"ref":"jat7.1#s988","collection":"jat-7"},"expect":{"kind":"receipt","ref":"jat7.1#s988","anchor":"kn-jat-5/29-2"}},
     {"id":"receipt-jat-satta-last","tool":"get_verse_receipt","args":{"ref":"jat7.21#s1146","collection":"jat-7"},"expect":{"kind":"receipt","ref":"jat7.21#s1146","anchor":"kn-jat-5/47-1"}},
-    {"id":"path-jat-satta-hostility-suffering","tool":"find_sutta_path","args":{"from_concept":"vera","to_concept":"dukkha","directed":true,"collection":"jat-7"},"expect":{"kind":"path","first":["vera","causes","dukkha","jat7.9#s1047"],"direction":"forward"}}
+    {"id":"path-jat-satta-hostility-suffering","tool":"find_sutta_path","args":{"from_concept":"vera","to_concept":"dukkha","directed":true,"collection":"jat-7"},"expect":{"kind":"path","first":["vera","causes","dukkha","jat7.9#s1047"],"direction":"forward"}},
+    {"id":"receipt-jat-attha-first","tool":"get_verse_receipt","args":{"ref":"jat8.1#s1147","collection":"jat-8"},"expect":{"kind":"receipt","ref":"jat8.1#s1147","anchor":"kn-jat-5/48-1"}},
+    {"id":"receipt-jat-attha-last","tool":"get_verse_receipt","args":{"ref":"jat8.10#s1241","collection":"jat-8"},"expect":{"kind":"receipt","ref":"jat8.10#s1241","anchor":"kn-jat-5/58-3"}},
+    {"id":"path-jat-attha-anger-suffering","tool":"find_sutta_path","args":{"from_concept":"kodha","to_concept":"dukkha","directed":true,"collection":"jat-8"},"expect":{"kind":"path","first":["kodha","causes","dukkha","jat8.4#s1173"],"direction":"forward"}}
   ]
 }

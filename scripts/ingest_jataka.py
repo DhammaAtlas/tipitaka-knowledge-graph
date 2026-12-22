@@ -293,3 +293,41 @@ def build_jataka_satta(raw,_crosswalk=None):
                 summaries+=1
     if pending or group!=2 or closed!=2 or story!=21 or next_number!=1147 or len(segments)!=159 or summaries!=3:raise ValueError('Incomplete Sattanipāta scope')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=159,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=3)
+
+def build_jataka_attha(raw,_crosswalk=None):
+    """Aṭṭhakanipāta: 95 native numbered pairs, ten trailing stories, one trailing vagga."""
+    book=json.loads(raw);pages=book['pages']
+    if book.get('filename')!='kn-jat-5' or len(pages)!=91 or pages[48]['pali']['entries'][0]['text']!='8. අට්ඨකනිපාතො' or pages[59]['pali']['entries'][0]['text']!='9. නවකනිපාතො':
+        raise ValueError('Unexpected BJT Aṭṭhakanipāta boundaries')
+    cid='jat8-vagga-01'
+    chapters=[dict(id=cid,number=1,pali='කච්චානිවග්ගො',sinhala='කච්චානිවර්‍ගය',english='Kaccānivagga')]
+    suttas=[];segments=[];pending=[];story=0;next_number=1147;closed=False;summaries=0
+    for p in range(48,59):
+        page=pages[p];a,b=(page[l]['entries'] for l in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Aṭṭhakanipāta lanes')
+        for i,(x,y) in enumerate(zip(a,b)):
+            typ,level=x['type'],x.get('level')
+            m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if (p,i)==(48,0):continue
+            if typ=='gatha' and m:
+                if closed or int(m[1])!=next_number or not n or n[1]!=m[1] or y['type']!='paragraph':raise ValueError(f'Unaligned Aṭṭhakanipāta stanza {p}-{i}')
+                pending.append(dict(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor('kn-jat-5',(p,i)),source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=next_number))
+                next_number+=1
+            elif typ=='heading' and level==1:
+                story+=1
+                if closed or story>10 or len(pending)!=[9,8,9,9,9,15,9,8,11,8][story-1] or not m or not n or m[1]!=n[1] or int(m[1])!=story or y['type']!='heading':raise ValueError(f'Aṭṭhakanipāta trailing heading mismatch {p}-{i}')
+                ref=f'jat8.{story}';first=pending[0];rid=f"{ref}#s{first['native_verse_number']:02d}"
+                suttas.append(dict(id=ref,chapter_id=cid,pali=title(m[2]),sinhala=title(n[2]),english=roman(title(m[2])),heading_anchor=native_anchor('kn-jat-5',(p,i)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=rid,bjt_anchor=first['bjt_anchor']))
+                for row in pending:segments.append(dict(id=f"{ref}#s{row['native_verse_number']:02d}",sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**row))
+                pending=[]
+            elif (p,i)==(58,5):
+                if pending or story!=10 or typ!='centered' or y['type']!='centered' or x['text']!='කච්චානිවග්ගො පඨමො.' or y['text']!='පළමුවන කච්චානිවර්‍ග යි.':raise ValueError('Aṭṭhakanipāta closing mismatch')
+                closed=True
+            elif (p,i)==(58,7):
+                if not closed or typ!='gatha' or y['type']!='paragraph':raise ValueError('Unexpected Aṭṭhakanipāta summary')
+                summaries+=1
+            elif (p,i)==(58,6) and typ==y['type']=='unindented':pass
+            elif (p,i)==(58,8) and typ==y['type']=='centered' and x['text']=='අට්ඨකනිපාතං නිට්ඨිතං.':pass
+            else:raise ValueError(f'Unexpected Aṭṭhakanipāta row {p}-{i}')
+    if pending or not closed or story!=10 or next_number!=1242 or len(segments)!=95 or summaries!=1:raise ValueError('Incomplete Aṭṭhakanipāta scope')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=95,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=1)

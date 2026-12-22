@@ -459,6 +459,18 @@ export const backfillConditionsSi=Object.freeze({
   "The king attributes his specific worldly prosperity to the previous gift of a modest food portion; this is a narrated karmic outcome, not a guarantee of wealth for every gift.": "කුඩා ආහාර දානයක විපාක ලෙස තම රාජසම්පත කථික රජු දක්වයි; සියලු දානයෙන් ධනය ලැබෙන බවට සහතිකයක් නොවේ.",
   "The king attributes his own prosperous kingdom to the wholesome deed previously described as giving food with confidence.": "පහන් සිතින් ආහාර පූජා කළ පෙර කුසල කර්මයේ විපාකය තම රාජසම්පත බව රජු කියයි.",
   "The queen advises the ruler to give and enjoy what he has, without heedlessness in merit-making; BJT explicitly includes giving.": "දන් දෙමින් පරිභෝග කරන ලෙසත් දානාදි පින්කම්හි නොපමාව සිටින ලෙසත් රජුට උපදෙස් දෙයි.",
+  "The speaker who has seen the ending of birth declares that the round of renewed existence is exhausted; BJT explicitly renders the realization as Nibbāna.": "ඉපදීමේ කෙළවර දුටු කථිකයා නැවත භවය සඳහා සසර අවසන් වූ බව කියයි; සිංහල පරිවර්තනය නිවන දැකීම පැහැදිලි කරයි.",
+  "The speaker declares this the final womb-residence; the Sinhala translation identifies the realization as Nibbāna.": "කථිකයා මේ තමාගේ අවසන් මවුකුස වාසය බව කියයි; සිංහල පරිවර්තනය නිවන් දැකීම දක්වයි.",
+  "The warning is specifically against a ruler hastily imposing undeserved punishment while very angry, thereby causing another person suffering.": "අතිශයින් කෝප වූ පාලකයා හදිසියේ අයුතු දඬුවම් නියම කර අනුන්ට දුක් ඇති කිරීම ගැන අවවාදයයි.",
+  "The warning concerns rulers who recklessly impose penalties in haste while overwhelmed; the Sinhala translation specifies anger.": "විමසා නොබලා කෝපයෙන් මුසපත් වූ රජවරුන් හදිසි දඬුවම් නියම කිරීම පිළිබඳ අවවාදයයි.",
+  "Udaya attributes his own worldly prosperity to the result of a small deed; this is a particular narrated outcome.": "උදය තම මහඉසුර ස්වල්ප කර්මයක විපාකය ලෙස දක්වයි; මෙය විශේෂිත කථා පුවතකි.",
+  "The advice is that one with an uncorrupted mind should speak words connected with truth, not that every mental state produces truthful speech.": "දූෂිත නොවූ සිතැත්තා සත්‍යයට සම්බන්ධ වචන කිව යුතු බව කියයි; සියලු සිත් ගැන නොවේ.",
+  "The speaker warns Nārada against submission to the senses through sensual desire; BJT explains the drying up as sorrow from frustrated desire.": "කාමාශාවෙන් ඉඳුරන්ට වසඟ වීම ගැන නාරදට අවවාද කරයි; සිංහල පරිවර්තනය ඉච්ඡාවිඝාතයෙන් ශෝක වීම දක්වයි.",
+  "The contrast is specifically between sensual enjoyment followed by suffering and the opposite sequence of hardship followed by happiness; not a universal claim about all happiness.": "කාම සැපයට අනතුරු දුකත්, දුකට අනතුරු සැපත් යන විශේෂ අනුක්‍රමයයි; සියලු සැප ගැන නොවේ.",
+  "The gift is explicitly made from wealth obtained lawfully by effort; the verse describes reaching heavenly states.": "උත්සාහයෙන් දැහැමින් ලැබූ ධනයෙන් දන් දීමේදී දිව්‍ය සම්පතට පැමිණීම විස්තර කරයි.",
+  "A gift even if small, given with confidence, is said to bring happiness in the next world; the battle comparison is figurative.": "ශ්‍රද්ධාවෙන් දෙන ස්වල්ප දානයක් වුවද පරලොව සැප ලබාදෙන බව කියයි; යුද්ධය උපමාවකි.",
+  "The fear is moral concern about wrongdoing and reproach, not fear in general; the verse praises refraining from evil.": "මෙය සාමාන්‍ය බිය නොව පව් හා දොස් පිළිබඳ සදාචාරාත්මක බියයි; පවින් වැළකීම පසසයි.",
+  "The verse praises Dhamma above material giving and says wise good people of the past reached Nibbāna; it does not reduce the path to wisdom alone.": "ආමිස දානයට වඩා ධර්මය පසසා පෙර නුවණැති සත්පුරුෂයන් නිවනට පැමිණි බව කියයි; මාර්ගය ප්‍රඥාවට පමණක් සීමා නොවේ.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

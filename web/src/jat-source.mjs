@@ -192,3 +192,30 @@ export function buildJatakaSattaMap(book){
  }
  if(pending.length||group!==2||closed!==2||story!==21||next!==1147||map.size!==159||summaries!==3)bad();return map;
 }
+
+// Aṭṭhakanipāta: one trailing vagga heading, ten stories, 95 native pairs.
+export function buildJatakaAtthaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Aṭṭhakanipāta alignment.');};
+ if(book?.filename!=='kn-jat-5'||book.pages?.length!==91||book.pages[48]?.pali?.entries?.[0]?.text!=='8. අට්ඨකනිපාතො'||book.pages[59]?.pali?.entries?.[0]?.text!=='9. නවකනිපාතො')bad();
+ const map=new Map();let closed=false,next=1147,story=0,pending=[],summaries=0;
+ for(let page=48;page<59;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],n=numbered.exec(y.text),m=numbered.exec(x.text);
+   if(page===48&&i===0)continue;
+   if(x.type==='gatha'&&m){
+    const v=+m[1];if(closed||v!==next||!n||m[1]!==n[1]||y.type!=='paragraph')bad();
+    pending.push({v,pair:{bjt_anchor:'kn-jat-5/'+page+'-'+i,pali:x.text,sinhala:y.text}});next++;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(closed||story>10||pending.length!==[9,8,9,9,9,15,9,8,11,8][story-1]||!m||!n||m[1]!==n[1]||+m[1]!==story||y.type!=='heading')bad();
+    for(const {v,pair} of pending){const sutta_ref='jat8.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];
+   }else if(page===58&&i===5){if(pending.length||story!==10||x.type!=='centered'||y.type!=='centered'||x.text!=='කච්චානිවග්ගො පඨමො.'||y.text!=='පළමුවන කච්චානිවර්‍ග යි.')bad();closed=true;}
+   else if(page===58&&i===7){if(!closed||x.type!=='gatha'||y.type!=='paragraph')bad();summaries++;}
+   else if(page===58&&i===6&&x.type==='unindented'&&y.type==='unindented'){}
+   else if(page===58&&i===8&&x.type==='centered'&&y.type==='centered'&&x.text==='අට්ඨකනිපාතං නිට්ඨිතං.'){}
+   else bad();
+  }
+ }
+ if(pending.length||!closed||story!==10||next!==1242||map.size!==95||summaries!==1)bad();return map;
+}
