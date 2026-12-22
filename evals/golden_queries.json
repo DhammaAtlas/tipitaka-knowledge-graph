@@ -269,6 +269,9 @@
     {"id":"path-jat-panca-nonhostility","tool":"find_sutta_path","args":{"from_concept":"avera","to_concept":"vera","directed":true,"collection":"jat-5"},"expect":{"kind":"path","first":["avera","quells","vera","jat5.21#s822"],"direction":"forward"}},
     {"id":"receipt-jat-chakka-first","tool":"get_verse_receipt","args":{"ref":"jat6.1#s848","collection":"jat-6"},"expect":{"kind":"receipt","ref":"jat6.1#s848","anchor":"kn-jat-5/14-2"}},
     {"id":"receipt-jat-chakka-last","tool":"get_verse_receipt","args":{"ref":"jat6.20#s987","collection":"jat-6"},"expect":{"kind":"receipt","ref":"jat6.20#s987","anchor":"kn-jat-5/28-5"}},
-    {"id":"path-jat-chakka-sensual-fear","tool":"find_sutta_path","args":{"from_concept":"sensual_desire","to_concept":"fear","directed":true,"collection":"jat-6"},"expect":{"kind":"path","first":["sensual_desire","causes","fear","jat6.3#s861"],"direction":"forward"}}
+    {"id":"path-jat-chakka-sensual-fear","tool":"find_sutta_path","args":{"from_concept":"sensual_desire","to_concept":"fear","directed":true,"collection":"jat-6"},"expect":{"kind":"path","first":["sensual_desire","causes","fear","jat6.3#s861"],"direction":"forward"}},
+    {"id":"receipt-jat-satta-first","tool":"get_verse_receipt","args":{"ref":"jat7.1#s988","collection":"jat-7"},"expect":{"kind":"receipt","ref":"jat7.1#s988","anchor":"kn-jat-5/29-2"}},
+    {"id":"receipt-jat-satta-last","tool":"get_verse_receipt","args":{"ref":"jat7.21#s1146","collection":"jat-7"},"expect":{"kind":"receipt","ref":"jat7.21#s1146","anchor":"kn-jat-5/47-1"}},
+    {"id":"path-jat-satta-hostility-suffering","tool":"find_sutta_path","args":{"from_concept":"vera","to_concept":"dukkha","directed":true,"collection":"jat-7"},"expect":{"kind":"path","first":["vera","causes","dukkha","jat7.9#s1047"],"direction":"forward"}}
   ]
 }

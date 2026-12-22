@@ -166,3 +166,29 @@ export function buildJatakaChakkaMap(book){
  }
  if(pending.length||group!==2||closed!==2||story!==20||next!==988||map.size!==140||summaries!==3)bad();return map;
 }
+
+// Sattanipāta exact native paired verses.
+export function buildJatakaSattaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Sattanipāta alignment.');};
+ if(book?.filename!=='kn-jat-5'||book.pages?.length!==91||book.pages[29]?.pali?.entries?.[0]?.text!=='7. සත්තකනිපාතං'||book.pages[48]?.pali?.entries?.[0]?.text!=='8. අට්ඨකනිපාතො')bad();
+ const map=new Map(),summary=new Set(['37-5','47-5','47-8']);
+ let group=0,closed=0,next=988,story=0,pending=[],summaries=0;
+ for(let page=29;page<48;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],n=numbered.exec(y.text),m=numbered.exec(x.text);
+   if(x.type==='heading'&&x.level===2){
+    if(pending.length||!m||!n||+m[1]!==group+1||m[1]!==n[1]||y.type!=='heading'||closed!==group)bad();group++;
+   }else if(x.type==='gatha'&&m){
+    const v=+m[1];if(!group||closed===group||v!==next||!n||m[1]!==n[1]||y.type!=='paragraph')bad();
+    pending.push({v,pair:{bjt_anchor:'kn-jat-5/'+page+'-'+i,pali:x.text,sinhala:y.text}});next++;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(pending.length!==({5:10,10:8,13:8,15:9,20:12}[story]??7)||!m||!n||m[1]!==n[1]||+m[1]!==(story<=10?story:story-10)||y.type!=='heading'||group!==(story<=10?1:2))bad();
+    for(const {v,pair} of pending){const sutta_ref='jat7.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];
+   }else if(x.type==='centered'&&x.level===1&&group&&closed<group){if(pending.length||story!==(group===1?10:21)||y.type!=='centered')bad();closed++;}
+   else if(x.type==='gatha'){if(pending.length||closed!==group||!summary.has(page+'-'+i)||y.type!=='paragraph')bad();summaries++;}
+  }
+ }
+ if(pending.length||group!==2||closed!==2||story!==21||next!==1147||map.size!==159||summaries!==3)bad();return map;
+}
