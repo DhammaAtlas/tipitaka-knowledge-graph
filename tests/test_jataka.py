@@ -211,3 +211,24 @@ class JatakaTest(unittest.TestCase):
         for lang,p,i,text in [('sinh',71,1,'1356. wrong'),('sinh',71,10,'2. wrong'),('pali',71,0,'11. wrong'),('pali',90,13,'1532. wrong')]:
             b=json.loads(read_raw('kn-jat-5.json'));b['pages'][p][lang]['entries'][i]['text']=text
             with self.assertRaises(ValueError):build_jataka_dasa(json.dumps(b,ensure_ascii=False).encode())
+
+    def test_ekadasa_preserves_variable_native_verse_counts(self):
+        from ingest_jataka import build_jataka_ekadasa
+        raw=read_raw('kn-jat-11.json');b=json.loads(raw);x=build_jataka_ekadasa(raw)
+        self.assertEqual((len(x['chapters']),len(x['suttas']),len(x['segments'])),(1,9,118))
+        self.assertEqual([r['native_verse_number'] for r in x['segments']],list(range(1532,1650)))
+        self.assertEqual([s['segment_count'] for s in x['suttas']],[12, 13, 11, 22, 12, 11, 13, 11, 13])
+        self.assertEqual((x['segments'][0]['id'],x['segments'][0]['bjt_anchor']),('jat11.1#s1532','kn-jat-11/0-1'))
+        self.assertEqual((x['segments'][-1]['id'],x['segments'][-1]['bjt_anchor']),('jat11.9#s1649','kn-jat-11/11-4'))
+        self.assertEqual(x['recitation_markers_excluded'],1)
+        for row in x['segments']:
+            p,i=row['source_page'],row['source_entry']
+            self.assertEqual(row['pali'],b['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(row['sinhala'],b['pages'][p]['sinh']['entries'][i]['text'])
+            self.assertNotIn('source_entries',row)
+
+    def test_ekadasa_reject_shifted_translation_heading_and_next_boundary(self):
+        from ingest_jataka import build_jataka_ekadasa
+        for lang,p,i,text in [('sinh',0,1,'1533. wrong'),('sinh',8,3,'1613 wrong'),('sinh',10,5,'1638.wrong'),('sinh',0,13,'2. wrong'),('pali',12,0,'13. wrong'),('pali',11,8,'1650. wrong')]:
+            b=json.loads(read_raw('kn-jat-11.json'));b['pages'][p][lang]['entries'][i]['text']=text
+            with self.assertRaises(ValueError):build_jataka_ekadasa(json.dumps(b,ensure_ascii=False).encode())

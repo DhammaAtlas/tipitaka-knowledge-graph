@@ -281,6 +281,9 @@
     {"id":"path-jat-nava-nonhostility","tool":"find_sutta_path","args":{"from_concept":"avera","to_concept":"vera","directed":true,"collection":"jat-9"},"expect":{"kind":"path","first":["avera","quells","vera","jat9.2#s1255"],"direction":"forward"}},
     {"id":"receipt-jat-dasa-first","tool":"get_verse_receipt","args":{"ref":"jat10.1#s1355","collection":"jat-10"},"expect":{"kind":"receipt","ref":"jat10.1#s1355","anchor":"kn-jat-5/71-1"}},
     {"id":"receipt-jat-dasa-last","tool":"get_verse_receipt","args":{"ref":"jat10.16#s1531","collection":"jat-10"},"expect":{"kind":"receipt","ref":"jat10.16#s1531","anchor":"kn-jat-5/90-9"}},
-    {"id":"path-jat-dasa-anger","tool":"find_sutta_path","args":{"from_concept":"kodha","to_concept":"dosa","directed":true,"collection":"jat-10"},"expect":{"kind":"path","first":["kodha","causes","dosa","jat10.2#s1370"],"direction":"forward"}}
+    {"id":"path-jat-dasa-anger","tool":"find_sutta_path","args":{"from_concept":"kodha","to_concept":"dosa","directed":true,"collection":"jat-10"},"expect":{"kind":"path","first":["kodha","causes","dosa","jat10.2#s1370"],"direction":"forward"}},
+    {"id":"receipt-jat-ekadasa-1612","tool":"get_verse_receipt","args":{"ref":"jat11.6#s1612","collection":"jat-11"},"expect":{"kind":"receipt","ref":"jat11.6#s1612","anchor":"kn-jat-11/8-3"}},
+    {"id":"receipt-jat-ekadasa-1637","tool":"get_verse_receipt","args":{"ref":"jat11.9#s1637","collection":"jat-11"},"expect":{"kind":"receipt","ref":"jat11.9#s1637","anchor":"kn-jat-11/10-5"}},
+    {"id":"path-jat-ekadasa-marana","tool":"find_sutta_path","args":{"from_concept":"marana","to_concept":"fear","directed":true,"collection":"jat-11"},"expect":{"kind":"path","first":["marana","causes","fear","jat11.7#s1617"],"direction":"forward"}}
   ]
 }

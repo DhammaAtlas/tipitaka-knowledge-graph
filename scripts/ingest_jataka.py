@@ -406,3 +406,43 @@ def build_jataka_dasa(raw,_crosswalk=None):
             else:raise ValueError(f'Unexpected Dasakanipāta row {p}-{i}')
     if pending or not closed or story!=16 or next_number!=1532 or len(segments)!=177 or summaries!=1:raise ValueError('Incomplete Dasakanipāta scope')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=177,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=1)
+
+def build_jataka_ekadasa(raw,_crosswalk=None):
+    """Ekādasakanipāta: 118 native numbered pairs, nine trailing stories, native nipāta heading."""
+    book=json.loads(raw);pages=book['pages']
+    if book.get('filename')!='kn-jat-11' or len(pages)!=74 or pages[0]['pali']['entries'][0]['text']!='11. එකාදසකනිපාතො' or pages[0]['sinh']['entries'][0]['text']!='11. ඒකාදසක නිපාතය' or pages[12]['pali']['entries'][0]['text']!='12. ද්වාදසකනිපාතො':
+        raise ValueError('Unexpected BJT Ekādasakanipāta boundaries')
+    cid='jat11-vagga-01'
+    chapters=[dict(id=cid,number=1,pali='එකාදසකනිපාතො',sinhala='ඒකාදසක නිපාතය',english='Ekādasakanipāta')]
+    suttas=[];segments=[];pending=[];story=0;next_number=1532;closed=False;summaries=0
+    for p in range(12):
+        page=pages[p];a,b=(page[l]['entries'] for l in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Ekādasakanipāta lanes')
+        for i,(x,y) in enumerate(zip(a,b)):
+            typ,level=x['type'],x.get('level')
+            m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            # Only these two pinned native Sinhala number delimiters differ. Never alter the receipt.
+            if (p,i)==(8,3) and y['text'].startswith('1612 '):n=NUMBER.fullmatch('1612. '+y['text'][5:])
+            if (p,i)==(10,5) and y['text'].startswith('1637.') and not y['text'].startswith('1637. '):n=NUMBER.fullmatch('1637. '+y['text'][5:])
+            if (p,i)==(0,0):continue
+            if typ=='gatha' and m:
+                if closed or int(m[1])!=next_number or not n or n[1]!=m[1] or y['type']!='paragraph':raise ValueError(f'Unaligned Ekādasakanipāta stanza {p}-{i}')
+                pending.append(dict(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor('kn-jat-11',(p,i)),source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=next_number))
+                next_number+=1
+            elif typ=='heading' and level==1:
+                story+=1
+                if closed or story>9 or len(pending)!=[12, 13, 11, 22, 12, 11, 13, 11, 13][story-1] or not m or not n or m[1]!=n[1] or int(m[1])!=story or y['type']!='heading':raise ValueError(f'Ekādasakanipāta trailing heading mismatch {p}-{i}')
+                ref=f'jat11.{story}';first=pending[0];rid=f"{ref}#s{first['native_verse_number']:02d}"
+                suttas.append(dict(id=ref,chapter_id=cid,pali=title(m[2]),sinhala=title(n[2]),english=roman(title(m[2])),heading_anchor=native_anchor('kn-jat-11',(p,i)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=rid,bjt_anchor=first['bjt_anchor']))
+                for row in pending:segments.append(dict(id=f"{ref}#s{row['native_verse_number']:02d}",sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**row))
+                pending=[]
+            elif (p,i)==(11,6):
+                if pending or story!=9 or typ!='centered' or y['type']!='centered' or x['text']!='එකාදසකනිපාතං නිට්ඨිතං.' or y['text']!='එකොළොස් වැනි නිපාතය නිමි.':raise ValueError('Ekādasakanipāta closing mismatch')
+                closed=True
+            elif (p,i)==(11,8):
+                if not closed or typ!='gatha' or y['type']!='paragraph':raise ValueError('Unexpected Ekādasakanipāta summary')
+                summaries+=1
+            elif (p,i)==(11,7) and typ==y['type']=='unindented':pass
+            else:raise ValueError(f'Unexpected Ekādasakanipāta row {p}-{i}')
+    if pending or not closed or story!=9 or next_number!=1650 or len(segments)!=118 or summaries!=1:raise ValueError('Incomplete Ekādasakanipāta scope')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=118,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=1)

@@ -272,3 +272,31 @@ export function buildJatakaDasaMap(book){
  }
  if(pending.length||!closed||story!==16||next!==1532||map.size!==177||summaries!==1)bad();return map;
 }
+
+// Ekādasakanipāta: nine stories, 118 exact pairs; two native Sinhala delimiter exceptions.
+export function buildJatakaEkadasaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Ekādasakanipāta alignment.');};
+ if(book?.filename!=='kn-jat-11'||book.pages?.length!==74||book.pages[0]?.pali?.entries?.[0]?.text!=='11. එකාදසකනිපාතො'||book.pages[0]?.sinh?.entries?.[0]?.text!=='11. ඒකාදසක නිපාතය'||book.pages[12]?.pali?.entries?.[0]?.text!=='12. ද්වාදසකනිපාතො')bad();
+ const map=new Map();let closed=false,next=1532,story=0,pending=[],summaries=0;
+ for(let page=0;page<12;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],m=numbered.exec(x.text);let n=numbered.exec(y.text);
+   if(page===8&&i===3&&y.text.startsWith('1612 '))n=numbered.exec('1612. '+y.text.slice(5));
+   if(page===10&&i===5&&y.text.startsWith('1637.')&&!y.text.startsWith('1637. '))n=numbered.exec('1637. '+y.text.slice(5));
+   if(page===0&&i===0)continue;
+   if(x.type==='gatha'&&m){
+    const v=+m[1];if(closed||v!==next||!n||m[1]!==n[1]||y.type!=='paragraph')bad();
+    pending.push({v,pair:{bjt_anchor:'kn-jat-11/'+page+'-'+i,pali:x.text,sinhala:y.text}});next++;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(closed||story>9||pending.length!==[12, 13, 11, 22, 12, 11, 13, 11, 13][story-1]||!m||!n||m[1]!==n[1]||+m[1]!==story||y.type!=='heading')bad();
+    for(const {v,pair} of pending){const sutta_ref='jat11.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];
+   }else if(page===11&&i===6){if(pending.length||story!==9||x.type!=='centered'||y.type!=='centered'||x.text!=='එකාදසකනිපාතං නිට්ඨිතං.'||y.text!=='එකොළොස් වැනි නිපාතය නිමි.')bad();closed=true;}
+   else if(page===11&&i===8){if(!closed||x.type!=='gatha'||y.type!=='paragraph')bad();summaries++;}
+   else if(page===11&&i===7&&x.type==='unindented'&&y.type==='unindented'){}
+   else bad();
+  }
+ }
+ if(pending.length||!closed||story!==9||next!==1650||map.size!==118||summaries!==1)bad();return map;
+}

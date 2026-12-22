@@ -494,6 +494,17 @@ export const backfillConditionsSi=Object.freeze({
   "The wise do not perform evil actions for their own happiness and do not abandon Dhamma through desire or aversion even when afflicted.": "පණ්ඩිතයෝ තම සැප සඳහා පාප ක්‍රියා නොකරති; දුකට පත් වූවත් ඡන්දයෙන් හෝ ද්වේෂයෙන් දහම අත් නොහරිති.",
   "Giving food, drink and other offerings with faith, a clear mind and appreciative joy is called a heavenly blessing.": "සැදැහැති පහන් සිතින් සතුටු වෙමින් ආහාර පාන ආදිය දීම ස්වර්ගගාමී මඟුලක් ලෙස දක්වයි.",
   "The compassionate wise turn people away from grief, illustrated by Ghata addressing his elder brother; not a guarantee of immediate relief.": "අනුකම්පා සහිත ප්‍රාඥයන් ජනයා සොවින් දුරු කරන බව ඝත සිය දෙටු සොහොයුරාට කළ උපකාරයෙන් දක්වයි; වහාම සුවය සහතික නොකරයි.",
+  "In the allegory the deva Dhamma, whose strength is patience, prevails over the personified Adhamma; this is a narrative contrast, not a claim of physical combat as practice.": "උපමා කතාවේ ක්ෂාන්තිය බලය කරගත් ධර්ම දිව්‍යපුත්‍රයා අධර්මය නිරූපණය කරන දිව්‍යපුත්‍රයා ජය ගනී; මෙය සටන් කිරීමේ උපදෙසක් නොවේ.",
+  "The layperson who restrains speech, mind and bodily misconduct, with faith, generosity and other listed virtues, is said not to fear the next world.": "වචනය සිත හා කාය ක්‍රියා සංවර කොට සැදැහැ දාන ආදී සඳහන් ගුණයන් සමඟ වසන ගිහියා පරලොවට බිය නොවන බව කියයි.",
+  "The Udaya dialogue invokes the swift passing of age and the decaying body to urge heedfulness and practice of Dhamma.": "උදය සංවාදය වයස ඉක්මනින් ගෙවීම හා සිරුර දිරීම දක්වා අප්‍රමාදයෙන් ධර්මයෙහි හැසිරීමට උපදෙස් දෙයි.",
+  "The recognition of the impermanent body and fleeting life grounds the exhortation to practise wholesome conduct, glossed as ten meritorious deeds.": "සිරුර හා දිවියේ අස්ථිර බව දැන කුසලයෙහි හැසිරීමට කියයි; සිංහල අර්ථය දස පුණ්‍යක්‍රියා සඳහන් කරයි.",
+  "The stanza says residence in good and bad destinations within the round of rebirth is brief; it urges heedful ethical conduct.": "සසරේ සුගති දුගතීන්හි වාසය කෙටි කලක් බව දැන අප්‍රමාදව කුසලයෙහි හැසිරීමට උපදෙස් දෙයි.",
+  "The speaker recognizes short human life as bound up with suffering in saṃsāra and resolves to renounce; this is her response in the story.": "කථිකාව මනුෂ්‍ය ජීවිතය අල්ප බවත් සසර දුක හා යෙදී ඇති බවත් දැන පැවිදි වීමට තීරණය කරයි.",
+  "The speaker says sensual pleasures did not yield happiness comparable to the stainless meditative happiness; BJT specifies jhāna happiness.": "කාම සම්පත් විඳීමෙන් නිකෙලෙස් ධ්‍යාන සුවය වැනි සැපයක් නොලැබුණු බව කථිකයා පවසයි.",
+  "The speaker in the Pānīya dialogue uses painful similes to say sensual pleasures yield greater suffering; it is a warning, not physical instruction.": "පානීය සංවාදයේ කාමයන් නිසා ලැබෙන දුක පෙන්වීමට වේදනාකාරී උපමා යොදයි; මෙය භෞතික ක්‍රියාවකට උපදෙසක් නොවේ.",
+  "The ripe-fruit simile depicts the continuing fear of death faced by those who have been born.": "ඉදුණු පල වැටීමේ උපමාවෙන් උපන් මනුෂ්‍යයන්ට මරණය නිසා ඇතිවන බිය දක්වයි.",
+  "The learned wise person is compared to someone extinguishing a fire or wind dispersing cotton when setting aside arisen grief.": "උපන් ශෝකය දුරු කරන බහුශ්‍රුත පණ්ඩිතයා ගින්න නිවන අයෙකුට හා පුළුන් පහ කරන සුළඟට උපමා කරයි.",
+  "The stanza says great grief does not torment the learned person who understands Dhamma and clearly sees this world and the next.": "මෙලොව පරලොව හා ධර්මය දැන සිටින බහුශ්‍රුත නුවණැත්තා මහත් ශෝකයෙන් පවා නොතැවෙන බව කියයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

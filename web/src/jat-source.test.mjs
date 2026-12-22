@@ -215,3 +215,22 @@ test('Dasakanipāta inline locator resolves only the new pinned source file',asy
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,bjt_anchor:'kn-jat-5/71-2'}),/does not match/);
 });
+
+import {buildJatakaEkadasaMap} from './jat-source.mjs';
+const ekaRaw=readFileSync(new URL('../../data/raw/kn-jat-11.json',import.meta.url));
+test('Ekadasakanipāta validates 118 native pairs, variable story lengths and native nipāta heading',()=>{
+ const map=buildJatakaEkadasaMap(JSON.parse(ekaRaw)),book=JSON.parse(ekaRaw);
+ assert.equal(map.size,118);assert.equal(map.get('jat11.1#s1532').bjt_anchor,'kn-jat-11/0-1');assert.equal(map.get('jat11.9#s1649').bjt_anchor,'kn-jat-11/11-4');
+ for(const pair of map.values()){const [p,i]=pair.bjt_anchor.split('/')[1].split('-').map(Number);assert.equal(pair.pali,book.pages[p].pali.entries[i].text);assert.equal(pair.sinhala,book.pages[p].sinh.entries[i].text);assert(!pair.source_entries);}
+ for(const [lang,p,i] of [['sinh',0,1],['sinh',0,13],['sinh',8,3],['sinh',10,5],['pali',12,0],['pali',11,8]]){const bad=JSON.parse(ekaRaw);bad.pages[p][lang].entries[i].text='1650. wrong';assert.throws(()=>buildJatakaEkadasaMap(bad),/alignment/);}
+});
+test('Ekadasakanipāta inline locator resolves only the new pinned source file',async()=>{
+ const panca=JSON.parse(readFileSync(new URL('../../packs/jat-11.json',import.meta.url)));
+ const source={...panca.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat-11.json',reader:'jat-11',page_count:74};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-ekadasa-test',manifest:{collections:{jat:{...pack,source:{...pack.source,url:source.url.replace('kn-jat-11.json','kn-jat.json'),reader:'jat',page_count:102}},'jat-11':{...panca,source}}}});
+ const row=buildJatakaEkadasaMap(JSON.parse(ekaRaw)).get('jat11.1#s1532');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(ekaRaw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-11'}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,bjt_anchor:'kn-jat-11/0-2'}),/does not match/);
+});
