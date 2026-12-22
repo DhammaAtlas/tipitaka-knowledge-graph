@@ -1,5 +1,9 @@
+import {paliInterface} from './pali-interface.mjs';
 /** UI text only. Do not pass source excerpts or editorial metadata to t(). */
 const copy={
+ menu:['මෙනුව','Menu'],closeMenu:['මෙනුව වසන්න','Close menu'],activeFilters:['සක්‍රිය පෙරහන් {count}','{count} active filters'],
+ resetFilters:['පෙරහන් යළි සකසන්න','Reset filters'],relationFilters:['සබඳතා වර්ග','Relation families'],relationAll:['සියලු සබඳතා','All relations'],relationCausal:['හේතු හා ප්‍රත්‍ය','Causal & conditional'],relationRelease:['දුරු කිරීම හා විමුක්තිය','Restraint & release'],relationContrast:['සැසඳීම් හා විස්තර','Comparison & description'],relationLexical:['පාඨ සඳහන්වීම්','Text attestations'],relationScopeNote:['දර්ශනයේ සබඳතා පමණක් පෙරහන් කරයි; මූලාශ්‍ර සහ මඟ වෙනස් නොවේ.','Filters displayed links only; receipts and path rules stay unchanged.'],nikayaDn:['දීඝ නිකාය','Dīgha Nikāya'],nikayaMn:['මජ්ඣිම නිකාය','Majjhima Nikāya'],nikayaSn:['සංයුත්ත නිකාය','Saṃyutta Nikāya'],nikayaAn:['අංගුත්තර නිකාය','Aṅguttara Nikāya'],nikayaKn:['ඛුද්දක නිකාය','Khuddaka Nikāya'],toolsMenu:['ගවේෂණ මෙවලම්','Exploration tools'],flyMenu:['මඟ ඔස්සේ ගමන් කරන්න','Fly Path'],reportMenu:['තහවුරු කිරීමේ වාර්තාව','Verification report'],menuCompare:['ග්‍රන්ථ අතර සැසඳීම','Cross-book comparison'],
+ otherNames:['වෙනත් භාෂාවල නම්','Names in other languages'],
  filterDrawer:['පෙරහන්','Filters'],closeFilters:['පෙරහන් වසන්න','Close filters'],
  displayedLinks:['දර්ශනය වන සබඳතා {count}','{count} displayed links'],
  displayedBreakdown:['සෘජු තහවුරු සබඳතා {edges} · පාඨ සාක්ෂි සාරාංශ සම්බන්ධක {filaments}. සාරාංශ සම්බන්ධක තනි පාඨ සාක්ෂියක් නොවේ.','{edges} displayed verified edges · {filaments} text-attestation summaries. Summary threads represent groups of receipts, not individual citations.'],
@@ -102,7 +106,7 @@ const copy={
  allCollections:['සියලු ග්‍රන්ථ','All collections'],
  labels:['නාම පෙන්වන භාෂාව','Label language'],
  languageSinhala:['සිංහල','Sinhala'], languagePali:['පාළි','Pāli'], languageEnglish:['ඉංග්‍රීසි','English'],
- paliLabelsNote:['නාම හා සබඳතා පාළියෙන් පෙන්වයි. පාලක සහ උපදෙස් සිංහලෙන් පවතී.','Node and relation labels use Pāli. Controls and guidance remain in Sinhala.'],
+ paliLabelsNote:['පාළි අතුරුමුහුණත','Pāli interface'],
  share:['බෙදාගන්න','Share'], shareView:['මේ දර්ශනය බෙදාගන්න','Share this view'],
  copy:['පිටපත් කරන්න','Copy'], copied:['පිටපත් කළා','Copied'], copyFailed:['පිටපත් කළ නොහැක. සබැඳිය අතින් පිටපත් කරන්න.','Could not copy. Copy the link manually.'],
  linkCopied:['දර්ශනයේ සබැඳිය පිටපත් කළා.','View link copied.'], copyLink:['සබැඳිය පිටපත් කරන්න','Copy link'],
@@ -211,9 +215,12 @@ const relations={
 const collections={
  all:copy.allCollections,dhp:['ධම්මපදය','Dhammapada'],ud:['උදානය','Udāna'],iti:['ඉතිවුත්තකය','Itivuttaka'],
 };
-export const chromeLanguage=lang=>lang==='en'||lang==='english'?'en':'si';
+export const chromeLanguage=lang=>['en','english'].includes(lang)?'en':['pi','pali'].includes(lang)?'pi':'si';
 const at=(options,lang)=>options?.[chromeLanguage(lang)==='en'?1:0];
 const paliChrome={
+ menu:'උපකරණානි',closeMenu:'උපකරණානි සංවරථ',activeFilters:'පවත්තවිභාගා {count}',
+ resetFilters:'පුන පඨමවිභාගා',relationFilters:'සම්බන්ධවිභාගා',relationAll:'සබ්බසම්බන්ධා',relationCausal:'හෙතූ පච්චයා ච',relationRelease:'සංවරො විමුත්ති ච',relationContrast:'උපමා නිද්දෙසා ච',relationLexical:'පාඨනිද්දෙසා',relationScopeNote:'දිස්සමානා සම්බන්ධා විභජීයන්ති; මූලපාඨමග්ගා න පරිවත්තන්ති.',nikayaDn:'දීඝනිකායො',nikayaMn:'මජ්ඣිමනිකායො',nikayaSn:'සංයුත්තනිකායො',nikayaAn:'අඞ්ගුත්තරනිකායො',nikayaKn:'ඛුද්දකනිකායො',toolsMenu:'විචයූපකරණානි',flyMenu:'මග්ගගමනං',reportMenu:'පමාණිතගණනා',menuCompare:'නානාගන්ථූපපරික්ඛා',
+ ...paliInterface,otherNames:'අඤ්ඤභාසානාමානි',
  filterDrawer:'විභාගා',closeFilters:'විභාගෙ සංවරථ',
  displayedLinks:'දිස්සමානා සම්බන්ධා {count}',displayedBreakdown:'පමාණිතා සම්බන්ධා {edges} · පාඨසඞ්ඛෙපා {filaments}. සඞ්ඛෙපා න එකපාඨා.',
  causalArcs:'දුක්ඛහෙතුපච්චයා',topicFilters:'ධම්මවිභාගා',worldStats:'ගණනා',collection:'ගන්ථො',allCollections:'සබ්බගන්ථා',journeys:'අනුපුබ්බපාඨා',showContextual:'සන්ධිවචනානි දස්සෙථ',crossTextBridge:'නානාගන්ථසාධාරණා',canonical:'මූලධම්මා',contextual:'සන්ධිවචනානි',segments:'පාඨභාගා',sutta:'සුත්තං',verse:'ගාථා',share:'සංවිභජථ',copied:'පටිලිඛිතං',indexedAttestations:'පාඨනිද්දෙසා {count}',bookReceiptSummary:'පාඨා {receipts} · සුත්තානි {suttas}',
@@ -231,9 +238,11 @@ const paliChrome={
 export function t(lang,key,vars={}){
  const countCopy=key==='verifiedLinks'?['තහවුරු කළ සබඳතා {count}','{count} verified links']:
   key==='searchResults'?['සෙවුම් ප්‍රතිඵල {count}','{count} search results']:null;
- const value=((lang==='pali'||lang==='pi')&&key==='verifiedLinks'&&Object.hasOwn(vars,'count')?'පමාණිතා සම්බන්ධා {count}':(lang==='pali'||lang==='pi')&&Object.hasOwn(paliChrome,key)?paliChrome[key]:null)??(countCopy&&Object.hasOwn(vars,'count')?at(countCopy,lang):at(Object.hasOwn(copy,key)?copy[key]:null,lang))??key;
+ const code=chromeLanguage(lang);
+ const value=code==='pi'?(key==='verifiedLinks'&&Object.hasOwn(vars,'count')?'පමාණිතා සම්බන්ධා {count}':key==='searchResults'&&Object.hasOwn(vars,'count')?'විචයඵලානි {count}':paliChrome[key]??key):(countCopy&&Object.hasOwn(vars,'count')?at(countCopy,lang):at(Object.hasOwn(copy,key)?copy[key]:null,lang))??key;
  return value.replace(/\{(\w+)\}/g,(token,name)=>Object.hasOwn(vars,name)?String(vars[name]):token);
 }
+export const uiKeys=Object.freeze(Object.keys(copy));
 // Concise Pāli interface glosses (Sinhala script), not verbatim source quotes.
 const paliRelations={
  causes:'හෙතු හොති', leads_to:'සංවත්තති', conditions:'පච්චයො හොති',
@@ -250,7 +259,7 @@ export function relationLabel(relation,lang){
  return (pali&&Object.hasOwn(paliRelations,relation)?paliRelations[relation]:at(Object.hasOwn(relations,relation)?relations[relation]:null,lang))??String(relation??'');
 }
 export const collectionLabel=(book,lang,books)=>books?.[book]?.titles?.[({sinhala:'si',pali:'pi',si:'si',pi:'pi',en:'en'})[lang]??'si']
- ??at(Object.hasOwn(collections,book)?collections[book]:null,lang)??String(book??'');
+ ??(chromeLanguage(lang)==='pi'?({all:'සබ්බගන්ථා',dhp:'ධම්මපදං',ud:'උදානං',iti:'ඉතිවුත්තකං'})[book]:at(Object.hasOwn(collections,book)?collections[book]:null,lang))??String(book??'');
 
 export const JOURNEY_TRANSLATIONS={
  'dependent-origination':{
@@ -288,16 +297,26 @@ export const JOURNEY_TRANSLATIONS={
 export function localizedJourney(journey,lang){
  if(!journey)return journey;
  const code=({sinhala:'si',pali:'pi',si:'si',pi:'pi',en:'en'})[lang]??'si';
- const localization=journey.localizations?.[code]??(code==='pi'?journey.localizations?.si:null);
- const translated=localization??(code==='en'?{}:JOURNEY_TRANSLATIONS[journey.id]??{});
+ const localization=journey.localizations?.[code];
+ const translated=localization??(code==='en'?{}:code==='pi'?PALI_JOURNEYS[journey.id]??{}:JOURNEY_TRANSLATIONS[journey.id]??{});
  const coverage=journey.coverage;
- if(!coverage&&!localization&&(code==='en'||!Object.hasOwn(JOURNEY_TRANSLATIONS,journey.id)))return journey;
- let description=translated.description??journey.description;
+ if(!coverage&&!localization&&code==='en')return journey;
+ let description=translated.description??(code==='en'?journey.description:t(lang,'journeyUnavailable'));
  if(coverage)description+=' '+(code==='en'
   ?'Verified readings in '+coverage.verified+' of '+coverage.total+' indexed books.'+(coverage.verified<coverage.total?' A book without a reading here may still discuss Nibbāna.':'')
+  :code==='pi'?'පමාණපාඨා ගන්ථෙසු '+coverage.verified+'/'+coverage.total+'.'+(coverage.verified<coverage.total?' අඤ්ඤෙසුපි ගන්ථෙසු නිබ්බානකථා භවෙය්‍ය.':'')
   :'සූචිගත ග්‍රන්ථ '+coverage.total+' න් '+coverage.verified+' ක තහවුරු කළ පාඨ දක්වා ඇත.'+(coverage.verified<coverage.total?' මෙහි පාඨයක් නොදැක්වූ ග්‍රන්ථයකත් නිවන පිළිබඳ සාකච්ඡා තිබිය හැක.':''));
- return {...journey,title:translated.title??journey.title,description,
+ return {...journey,title:translated.title??(code==='en'?journey.title:journey.id),description,
   steps:journey.steps.map((step,index)=>({...step,title:step.bookNames
-    ?(step.bookNames[code==='si'?'sinhala':code==='pi'?'pali':'en']??step.bookNames.en)+' · '+step.sutta_ref
-    :typeof translated.steps?.[index]==='string'?translated.steps[index]:translated.steps?.[index]?.title??step.title}))};
+    ?(step.bookNames[code==='si'?'sinhala':code==='pi'?'pali':'en']??step.sutta_ref)+' · '+step.sutta_ref
+    :typeof translated.steps?.[index]==='string'?translated.steps[index]:translated.steps?.[index]?.title??(code==='en'?step.title:step.sutta_ref)}))};
 }
+
+// Modern Pāli reading captions; these are not textual quotations.
+const PALI_JOURNEYS={
+ 'dependent-origination':{title:'පටිච්චසමුප්පාදො · උදානං 1.1',description:'එකස්මිං පාඨෙ පච්චයානුපුබ්බී. ජාතියා ජරා ච මරණඤ්ච විසුං නිද්දිට්ඨා.',steps:['අවිජ්ජාපච්චයා සඞ්ඛාරා','සඞ්ඛාරපච්චයා විඤ්ඤාණං','විඤ්ඤාණපච්චයා නාමරූපං','නාමරූපපච්චයා සළායතනං','සළායතනපච්චයා ඵස්සො','ඵස්සපච්චයා වෙදනා','වෙදනාපච්චයා තණ්හා','තණ්හාපච්චයා උපාදානං','උපාදානපච්චයා භවො','භවපච්චයා ජාති','විසුං: ජාතිපච්චයා ජරා','විසුං: ජාතිපච්චයා මරණං']},
+ 'craving-suffering-liberation':{title:'තණ්හා → දුක්ඛං → විමුත්ති',description:'තිණි විසුං පාඨානි. පඨනානුක්කමො න හෙතුපරම්පරා.',steps:['තණ්හානුසයෙ අනුච්ඡින්නෙ දුක්ඛං පුන උප්පජ්ජති','තණ්හක්ඛයෙන දුක්ඛං ජිනාති','සන්තිමග්ගභාවනා නිබ්බානාය සංවත්තති']},
+ antidotes:{title:'කොධරාගමොහපහානං',description:'අකුසලපහානුපායෙ විසුං උපපරික්ඛථ. පාඨා න අඤ්ඤමඤ්ඤං පරිවත්තෙතබ්බා.',steps:['අක්කොධෙන කොධං ජිනාති','මෙත්තා දොසං වූපසමෙති','අසුභභාවනා රාගං වූපසමෙති','පඤ්ඤා මොහං වූපසමෙති']},
+ 'nibbana-across-texts':{title:'සබ්බගන්ථෙසු නිබ්බානං',description:'නිබ්බානපාඨෙ උපපරික්ඛථ. ඉමෙ න අනුපුබ්බට්ඨානානි.',steps:['ධම්මපදං: නිබ්බානං පරමං සුඛං','උදානං: අසඞ්ඛතනිද්දෙසො','ඉතිවුත්තකං: ද්වෙ නිබ්බානධාතුයො']},
+ 'tamed-mind':{title:'දන්තං චිත්තං',description:'චිත්තදමනං සංවරං සතිවිරියඤ්ච විසුං උපපරික්ඛථ.',steps:['දන්තං චිත්තං සුඛාවහං','චිත්තසංවරෙන මාරබන්ධනා මුච්චති','සතිවිරියෙන විතක්කා සංවරීයන්ති']},
+};

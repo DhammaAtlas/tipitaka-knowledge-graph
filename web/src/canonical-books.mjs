@@ -4,13 +4,13 @@ const names={
  vv:['Vimānavatthu','විමානවස්තුව','විමානවත්ථු'], khp:['Khuddakapāṭha','ඛුද්දකපාඨය','ඛුද්දකපාඨො'], thag:['Theragāthā','ථේරගාථා','ථෙරගාථා'], thig:['Therīgāthā','ථේරීගාථා','ථෙරීගාථා'],
 };
 export const canonicalId=(books,id)=>books[id]?.canonical_book??id;
-export const canonicalName=(group,language)=>group.names[language]??group.names.en;
+export const canonicalName=(group,language)=>group.names[({si:'sinhala',pi:'pali'})[language]??language]??group.id;
 export function canonicalGroups(books){
  const groups=new Map();
  for(const [pack,metadata] of Object.entries(books??{})){
   const id=canonicalId(books,pack), raw=books[id]??metadata;
   const parentTitle=label=>(label??id).split(' · ')[0];
-  const [en,sinhala,pali]=names[id]??[raw.titles?.en??raw.label,raw.titles?.si??raw.label,raw.titles?.pi??raw.label].map(parentTitle);
+  const [en,sinhala,pali]=names[id]??[raw.titles?.en??raw.label,raw.titles?.si,raw.titles?.pi].map(parentTitle);
   if(!groups.has(id))groups.set(id,{id,names:{en,sinhala,pali},color:raw.color,packs:[]});
   groups.get(id).packs.push(pack);
  }

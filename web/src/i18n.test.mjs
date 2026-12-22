@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {collectionLabel,chromeLanguage,localizedJourney,relationLabel,t} from './i18n.mjs';
+import {collectionLabel,chromeLanguage,localizedJourney,relationLabel,t,uiKeys} from './i18n.mjs';
 import {JOURNEYS} from './journeys.mjs';
 
-test('Sinhala is default, Pāli labels keep Sinhala chrome, English is complete',()=>{
-  assert.equal(chromeLanguage('pali'),'si');
-  assert.equal(chromeLanguage('pi'),'si');
+test('Pāli chrome never silently falls back to Sinhala',()=>{
+  assert.equal(chromeLanguage('pali'),'pi');
+  assert.equal(chromeLanguage('pi'),'pi');
   assert.equal(chromeLanguage('en'),'en');
   assert.equal(t(undefined,'receiptTitle'),'මූලාශ්‍ර සටහන');
   assert.equal(t('en','receiptTitle'),'Citation receipt');
-  assert.equal(t('pi','mcpCopied',{client:'Codex CLI'}),'Codex CLI විධානය පිටපත් කළා.');
+  assert.equal(t('pi','mcpCopied',{client:'Codex CLI'}),'Codex CLI ආණා පටිලිඛිතා.');
   assert.equal(t('si','verifiedLinks',{count:35}),'තහවුරු කළ සබඳතා 35');
   assert.equal(t('en','verifiedLinks'),'Verified links');
 });
@@ -24,6 +24,7 @@ test('literal UI lookups in the app and panels are all defined in both languages
       const key=m[1];
       assert.notEqual(t('si',key),key,file+' missing Sinhala '+key);
       assert.notEqual(t('en',key),key,file+' missing English '+key);
+      assert.notEqual(t('pi',key),key,file+' missing Pāli '+key);
     }
   }
 });
@@ -44,7 +45,8 @@ test('all 25 journey titles in Sinhala and exact graph fields preserved',()=>{
     const si=localizedJourney(verified,'si');
     assert.notEqual(si.title,j.title);
     assert.notEqual(si.description,j.description);
-    assert.deepEqual(si,localizedJourney(verified,'pi'));
+    const pi=localizedJourney(verified,'pi');assert.notEqual(si.title,pi.title);assert.notEqual(si.description,pi.description);
+    pi.steps.forEach((s,i)=>{assert.match(s.title,/\p{Script=Sinhala}/u);for(const k of ['source_id','target_id','sutta_ref','relation_type','edge','receipt'])assert.equal(s[k],verified.steps[i][k],k);});
     assert.equal(localizedJourney(verified,'en'),verified);
     si.steps.forEach((s,i)=>{
       assert.match(s.title,/\p{Script=Sinhala}/u);
@@ -64,3 +66,5 @@ test('heritage filter and HUD copy have distinct English, Sinhala and Pāli rend
  }
  assert.match(t('en','displayedBreakdown',{edges:0,filaments:144}),/144 text-attestation summaries/);
 });
+
+test('Every declared UI key has an explicit Pāli gloss retaining interpolation fields',()=>{for(const k of uiKeys){assert.notEqual(t('pi',k),k,k);const count=x=>[...x.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();assert.deepEqual(count(t('pi',k)),count(t('en',k)),k);}});

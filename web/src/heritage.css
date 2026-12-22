@@ -85,3 +85,14 @@ a{color:#a6ccbb}a:hover{color:#d1f2e2}
 .sacred .galaxy-fallback svg{filter:drop-shadow(0 0 4px #c5a77a55)}
 .sacred .graph-fallback svg{pointer-events:auto}
 @media(max-width:640px){.masthead .command-launch,.masthead .command-launch input{min-height:30px}.masthead{padding-block:.24rem}.camera-tools button{min-height:30px}.legend.heritage-hud{padding:.2rem .4rem}}
+
+/* Quiet book and bridge names, with collision layout still measuring every label. */
+.sacred[data-view-mode=galaxy] .scene-label[data-emphasis=book],.sacred[data-view-mode=galaxy] .scene-label[data-emphasis=bridge]{border-color:transparent;background:transparent;box-shadow:none;text-shadow:0 1px 5px #080603,0 1px 12px #080603,0 0 2px #080603;font-weight:680}
+.filter-drawer .menu-tools{display:grid;gap:.42rem}.menu-tools>a,.menu-tools>button{background:#211b15;border:1px solid var(--border);border-radius:7px;color:var(--parchment);padding:.6rem .75rem;text-align:start;text-decoration:none;min-width:0;white-space:normal}.inspector-names-details summary{font-size:.75rem;color:var(--parchment);cursor:pointer}
+
+.masthead .menu-launch{background:#211b15;border:1px solid var(--border);border-radius:7px;color:var(--parchment);padding:.45rem .65rem;min-height:36px}.filter-badge{display:inline-grid;place-items:center;background:var(--gold);color:#17110a;border-radius:999px;min-width:1.45em;height:1.45em;font-size:.78em;margin-inline-start:.25rem;font-weight:700}.menu-drawer .mcp-dialog{max-width:min(100vw - 2rem,620px)}@media(max-width:640px){.masthead .menu-launch{font-size:.63rem;min-height:30px;padding:.18rem .3rem;max-width:52px;white-space:normal;line-height:1.2}}
+/* Locale changes are React-synchronous; imperative scene captions update on
+   the next render frame. Hide stale-language captions/tooltips during that frame. */
+.sacred[data-label-language=en] :is(.scene-label,.sacred-tooltip):not([lang=en]),
+.sacred[data-label-language=sinhala] :is(.scene-label,.sacred-tooltip):not([lang=si]),
+.sacred[data-label-language=pali] :is(.scene-label,.sacred-tooltip):not([lang="pi-Sinh"]){visibility:hidden}

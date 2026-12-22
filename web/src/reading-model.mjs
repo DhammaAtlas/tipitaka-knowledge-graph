@@ -172,11 +172,11 @@ const scopesSi=Object.freeze({
 export function editorialDisplay(edge,language='sinhala'){
   const scope=typeof edge?.editorial_scope==='string'?edge.editorial_scope:'';
   const raw=Array.isArray(edge?.editorial_conditions)?edge.editorial_conditions.filter(x=>typeof x==='string'&&x.trim()):[];
-  const english=language==='en';
+  const english=language==='en',pali=['pali','pi'].includes(language);
   return {
-    visibleScope:english?scope:scopesSi[scope]??'',
-    visibleConditions:english?raw:raw.map(x=>conditionsSi[x]).filter(Boolean),
-    originalScope:english||scopesSi[scope]?'':scope,
-    originalConditions:english?[]:raw.filter(x=>!conditionsSi[x]),
+    visibleScope:english?scope:pali?'':scopesSi[scope]??'',
+    visibleConditions:english?raw:pali?[]:raw.map(x=>conditionsSi[x]).filter(Boolean),
+    originalScope:english||(!pali&&scopesSi[scope])?'':scope,
+    originalConditions:english?[]:pali?raw:raw.filter(x=>!conditionsSi[x]),
   };
 }

@@ -3,7 +3,7 @@ import {canonicalGroups,canonicalId,scopePacks} from './canonical-books.mjs';
 
 const TAU=2*Math.PI,GOLDEN=Math.PI*(3-Math.sqrt(5));
 const HERITAGE_COLORS=['#D4AF37','#5E9C87','#C85A38','#A8B978','#D9A46D','#8B9AA4','#B08056','#C2A1B0','#8AB3AC','#A18FBD','#D3C394','#B96857'];
-export const DEFAULT_HUB_LABEL_LIMIT=12;
+export const DEFAULT_HUB_LABEL_LIMIT=10;
 export const isFlagshipHub=id=>id==='nibbana'||id==='tanha';
 export const GALAXY_CLEARANCE_RADIUS=116;
 // These stars are a renderer-only visual encoding of verified receipt and

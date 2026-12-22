@@ -43,6 +43,18 @@ jobs:
           npm --prefix web ci
           npm --prefix web run build
           npm --prefix web test
+      - name: Verify native 3D browser and strict three-language UX
+        run: |
+          npm --prefix web run preview -- --port 4317 > /tmp/tipitaka-preview.log 2>&1 &
+          server=$!
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --remote-debugging-port=9317 --user-data-dir=/tmp/tipitaka-ci-browser --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader about:blank > /tmp/tipitaka-browser.log 2>&1 &
+          browser=$!
+          trap 'kill "$server" "$browser" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:9317/json >/dev/null && curl -fsS http://127.0.0.1:4317/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/strict-locale-browser-smoke.mjs
       - name: Verify sharded web assets and public worker
         run: |
           node --test tests/web-shards.test.mjs

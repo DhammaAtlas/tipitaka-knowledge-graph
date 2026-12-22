@@ -7,7 +7,7 @@ export const RECEIPTS_PER_PAGE=8;
 export function conceptNames(node,language){
  const active=({si:'sinhala',pi:'pali'})[language]??language;
  const name=k=>clean(node?.['name_'+k]);
- const first=[active,...localeOrder].find(k=>name(k));
+ const first=name(active)?active:null;
  const primary=first?{value:name(first),lang:langs[first]}:{value:node?.id??'',lang:null};
  return {primary,secondary:localeOrder.filter(k=>k!==first&&name(k)).map(k=>({value:name(k),lang:langs[k]}))};
 }

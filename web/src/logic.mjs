@@ -2,7 +2,7 @@ import {scopePacks} from './canonical-books.mjs';
 import {inferPack,nativeAnchor} from './manifest.mjs';
 export const key = x => String(x ?? '').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
 const usable = x => typeof x==='string' && !!x.trim() && !/^[-–—]+$/.test(x.trim());
-export const label = (n,lang) => [n?.['name_'+lang],n?.name_en,n?.name_sinhala,n?.id].find(usable) || '';
+export const label = (n,lang) => [n?.['name_'+(({si:'sinhala',pi:'pali',english:'en'})[lang]??lang)],n?.id].find(usable) || '';
 export const BOOKS={dhp:{label:'Dhammapada',filename:'kn-dhp',color:'#f0b85d'},ud:{label:'Udāna',filename:'kn-ud',color:'#82b0ff'},iti:{label:'Itivuttaka',filename:'kn-iti',color:'#ef82c2'}};
 export function bookOf(ref,books){
  if(books)return inferPack(ref,books);

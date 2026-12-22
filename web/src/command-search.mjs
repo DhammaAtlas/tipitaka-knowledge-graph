@@ -1,3 +1,4 @@
+import {localizedJourney} from './i18n.mjs';
 import {scopePacks} from './canonical-books.mjs';
 import {bookForReference} from './graph-loader.mjs';
 import {key,label} from './logic.mjs';
@@ -27,7 +28,7 @@ export function commandOptions({query,nodes,books,counts,scope='all',language='e
    groups.get(kind).push({id:normalized,kind,rank:0,book:recognized,title:normalized});
  }
  const guide=searchJourney(query,journeys);
- if(guide)groups.get('guide').push({id:guide.id,kind:'guide',rank:0,guide,title:guide.title});
+ if(guide)groups.get('guide').push({id:guide.id,kind:'guide',rank:0,guide,title:localizedJourney(guide,language).title});
  for(const kind of COMMAND_GROUPS){
    groups.set(kind,groups.get(kind).sort((a,b)=>Number(b.id===normalized)-Number(a.id===normalized)||a.rank-b.rank||(a.node?.node_tier==='contextual_phrase')-(b.node?.node_tier==='contextual_phrase')||a.title.localeCompare(b.title)).slice(0,8));
  }

@@ -19,7 +19,7 @@ function ConceptHeader({node,edge,data,books,language}){
      <h3 lang={names.primary.lang??undefined}>{names.primary.value}</h3>
      {memberships.length>1&&<span className="inspector-bridge" title={memberships.map(book=>collectionLabel(book,language,books)).join(' · ')}>{t(language,'crossTextBridge')}</span>}
    </div>
-   {names.secondary.length>0&&<ul className="inspector-secondary-names">{names.secondary.map(n=><li lang={n.lang} key={n.lang}>{n.value}</li>)}</ul>}
+   {names.secondary.length>0&&<details className="inspector-names-details"><summary>{t(language,'otherNames')}</summary><ul className="inspector-secondary-names">{names.secondary.map(n=><li lang={n.lang} key={n.lang}>{n.value}</li>)}</ul></details>}
    {isContextual(node)&&<p className="subtle">{t(language,'contextualNote')}</p>}
    </>:<h3 className="inspector-edge-name">{label(data.nodes.get(edge.source_id),language)} <span aria-hidden="true">→</span> {relationLabel(edge.relation_type,language)} <span aria-hidden="true">→</span> {label(data.nodes.get(edge.target_id),language)}</h3>}
  </section>;

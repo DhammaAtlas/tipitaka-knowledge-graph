@@ -6,8 +6,8 @@ export function initialLanguage(search='',storage){
  const params=new URLSearchParams(search);
  const explicit=internal(params.get('lang'))??internal(params.get('language'));
  if(explicit)return explicit;
- try {return internal((storage??globalThis.localStorage)?.getItem(STORE))??'sinhala';}
- catch{return 'sinhala';}
+ try {return internal((storage??globalThis.localStorage)?.getItem(STORE))??'en';}
+ catch{return 'en';}
 }
 
 export function persistLanguage(language,storage){

@@ -40,6 +40,13 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
   const fit=(duration=450,all=false)=>{
     if(!g)return;
     const pad=mode==='galaxy'?Math.round(Math.max(28,Math.min(64,Math.min(width,height)*.075))):Math.round(Math.max(37,Math.min(138,Math.min(width,height)*.15)));
+    if(mode==='galaxy'){
+      // Restore an oblique view of the XY book ring; then fit along the tilted camera direction.
+      const target=g.controls().target,dist=Math.max(100,g.camera().position.distanceTo(target));
+      const tilt=38*Math.PI/180;g.cameraPosition({x:target.x,y:target.y-dist*Math.sin(tilt),z:target.z+dist*Math.cos(tilt)},target,0);
+      g.controls().update();g.camera().lookAt(g.controls().target);g.camera().updateMatrixWorld(true);
+      host.current.dataset.galaxyTilt='38';
+    }
     g.zoomToFit(during(duration),pad,!all&&cluster?.size?n=>cluster.has(n.id):undefined);
     if(all||!baseline){clearTimeout(timer);timer=setTimeout(()=>{if(alive){baseline=g.camera().position.distanceTo(g.controls().target);mark();}},during(duration)+80);}
   };
@@ -92,7 +99,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         if(!a||!b)continue;
         const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(a.x,a.y,a.z),new THREE.Vector3((a.x+b.x)*.44,(a.y+b.y)*.58,26+(a.z+b.z)*.5),new THREE.Vector3(b.x,b.y,b.z));
         const geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(18));
-        const mat=new THREE.LineBasicMaterial({color:e.color??GOLD,transparent:true,opacity:.38,depthWrite:false,blending:THREE.AdditiveBlending});
+        const mat=new THREE.LineBasicMaterial({color:e.color??GOLD,transparent:true,opacity:.52,depthWrite:false,blending:THREE.AdditiveBlending});
         parts.push(geo,mat);filamentMaterials.push(mat);g.scene().add(new THREE.Line(geo,mat));
       }
     }
@@ -140,7 +147,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     g.graphData({nodes,links}).showNavInfo(false)
       .nodeLabel(n=>{
         const lang=live.current.language,card=document.createElement('div');card.className='sacred-tooltip';
-        const word=document.createElement('strong');word.lang=lang==='pali'?'pi-Sinh':lang==='sinhala'?'si':'en';word.textContent=label(n,lang);card.append(word);
+        const word=document.createElement('strong');word.lang=lang==='pali'?'pi-Sinh':lang==='sinhala'?'si':'en';word.textContent=label(n,lang);card.lang=word.lang;card.append(word);
         const count=document.createElement('footer');
         const dec=data.decorations?.get(n.id);
         const known=[...data.entityAttestations?.get(n.id)?.values()??[]].reduce((sum,value)=>sum+value,0);
@@ -200,8 +207,9 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         if(ring)ring.visible=!dim;if(halo)halo.visible=!dim;
         if(spiralMaterials.has(id))spiralMaterials.get(id).opacity=dim?.16:.94;
       }
-      for(const mat of filamentMaterials)mat.opacity=focusSet.flight?.025:.38;
+      for(const mat of filamentMaterials)mat.opacity=focusSet.flight?.025:.52;
       g.linkColor(e=>focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(94,156,135,0.14)':e.relation_type==='part_of'?AMBER:relationColor(e))
+       .linkCurvature(e=>isSemantic(e,data)?(e.relation_type==='contrasts_with'?-.14:.18):0)
        .linkWidth(e=>focusSet.flight&&e.id===live.current.flyEdgeId?2.25:focusSet.focusEdges.has(e.id)?1.45:focusSet.active?.07:mode==='galaxy'?.45:.17)
        .linkDirectionalArrowLength(e=>isSemantic(e,data)&&(!focusSet.active||focusSet.focusEdges.has(e.id))?2.55:0)
        .linkDirectionalArrowRelPos(.68)
@@ -237,6 +245,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         host.current.dataset.flyCameraTarget=[controls.target.x,controls.target.y,controls.target.z].map(v=>v.toFixed(3)).join(',');
         host.current.dataset.flyCameraPosition=[position.x,position.y,position.z].map(v=>v.toFixed(3)).join(',');
       }else{delete host.current.dataset.flyCameraTarget;delete host.current.dataset.flyCameraPosition;}
+      if(mode==='galaxy'&&!focusSet.active){const dist=position.distanceTo(controls.target);if(dist)host.current.dataset.cameraElevation=String(Math.abs(Math.asin((position.y-controls.target.y)/dist)*180/Math.PI).toFixed(2));}
       const cameraKey=[position.x,position.y,position.z,rotation.x,rotation.y,rotation.z,rotation.w].map(v=>Math.round(v*10000)).join();
       if(settled&&!dirty&&oldCamera===cameraKey)return;
       dirty=false;oldCamera=cameraKey;last=now;
@@ -268,7 +277,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       for(const id of focusSet.pillEdges){
         const e=linkById.get(id),a=e&&nodeById.get(e.source_id),b=e&&nodeById.get(e.target_id);
         if(!finite(a)||!finite(b))continue;
-        const screen=projection((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);if(!screen)continue;
+        const middle=e.__curve?.getPoint?.(.5);const screen=middle?projection(middle.x,middle.y,middle.z):projection((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);if(!screen)continue;
         const font=10;
         candidates.push({id:'edge:'+id,lang,font,...screen,...measure(relationLabel(e.relation_type,language),font),neighbor:true,local:true,radius:0,degree:-1,kind:'edge',emphasis:'edge'});
       }
@@ -332,6 +341,7 @@ function GalaxyMap({data,language,pick}){
     const [x,y]=show(e.source_id),[a,b]=show(e.target_id);
     return <path key={e.id} d={`M${x} ${y} Q${(x+a)*.46} ${(y+b)*.54} ${a} ${b}`} stroke={e.color} fill="none" opacity=".52"/>;
    })}
+   {data.edges.filter(e=>spot(e.source_id)&&spot(e.target_id)).map(e=>{const [x,y]=show(e.source_id),[a,b]=show(e.target_id);return <path key={e.id} d={`M${x} ${y} Q${(x+a)*.48+8} ${(y+b)*.48-8} ${a} ${b}`} stroke={relationColor(e)} fill="none" opacity=".56"/>;})}
    {headings.map(n=>{
     const [x,y]=show(n.id),decor=data.decorations?.get(n.id);
     return <g key={'decoration:'+n.id} aria-hidden="true" fill={sacredColor(n,data)}>
@@ -346,6 +356,7 @@ function GalaxyMap({data,language,pick}){
   </svg>
   <div className="galaxy-fallback-choices" aria-label={t(language,'collection')}>
    {headings.map(n=><button key={n.id} type="button" style={{borderColor:n.galaxyColor}} onClick={()=>pick('node',n.id)}>{label(n,language)}</button>)}
+   {[...defaultGalaxyLabels(data)].map(id=>data.nodes.get(id)).filter(Boolean).slice(0,10).map(n=><button type="button" key={n.id} onClick={()=>pick('node',n.id)}>{label(n,language)}</button>)}
   </div>
  </div>;
 }

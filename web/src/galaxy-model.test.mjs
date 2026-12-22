@@ -115,7 +115,7 @@ test('default hub labels prioritize all-book bridges, then descending degree, an
   links.set(id,[]);entityAttestations.set(id,new Map([['one',i]]));
  }
  const ranked=[...defaultGalaxyLabels({nodes,memberships,links,entityAttestations,books})];
- assert.equal(ranked.length,12);
+ assert.equal(ranked.length,10);
  assert.deepEqual(ranked.slice(0,3),['c01','c00','c22']);
  assert.equal(ranked.includes('c23'),false);
  const idle={topic:'all',zoom:1,canonical:true};

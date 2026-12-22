@@ -7,7 +7,7 @@ import {createGraphLoader} from './graph-loader.mjs';
 import {DEFAULT_URL_STATE,parseUrlState,serializeUrlState} from './url-state.mjs';
 
 test('Galaxy landing and lossless URL round-trip in browser-style query',()=>{
-  assert.deepEqual(parseUrlState(),{node:'',from:'',to:'',mode:'galaxy',collection:'all',language:'si',journey:''});
+  assert.deepEqual(parseUrlState(),{node:'',from:'',to:'',mode:'galaxy',collection:'all',language:'en',journey:''});
   const expected={node:'ud1.1#s02',from:'jāti',to:'marana',mode:'contextual',collection:'ud',language:'pi',journey:'dependent-origination'};
   const canonical=serializeUrlState(expected);
   assert.match(canonical,/node=ud1.1%23s02/);
