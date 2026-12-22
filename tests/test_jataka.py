@@ -302,3 +302,31 @@ class JatakaTest(unittest.TestCase):
         for lang,p,i in [('sinh',68,0),('sinh',68,1),('sinh',61,0),('sinh',45,6),('pali',73,10),('pali',44,0)]:
             b=json.loads(read_raw('kn-jat-11.json'));b['pages'][p][lang]['entries'][i]['text']='1933. wrong'
             with self.assertRaises(ValueError):build_jataka_pakinnaka(json.dumps(b,ensure_ascii=False).encode())
+
+    def test_visati_opening_headings_native_numbering_and_range(self):
+        from ingest_jataka import build_jataka_visati
+        raw=read_raw('kn-jat-15.json');b=json.loads(raw);x=build_jataka_visati(raw)
+        self.assertEqual((len(x['chapters']),len(x['suttas']),len(x['segments'])),(1,14,384))
+        self.assertEqual([s['segment_count'] for s in x['suttas']],[23,28,32,21,29,26,27,25,29,43,30,22,25,24])
+        self.assertEqual((x['segments'][0]['id'],x['segments'][0]['bjt_anchor']),('jat15.1#s2328','kn-jat-15/0-6'))
+        self.assertEqual(x['suttas'][0]['heading_anchor'],'kn-jat-15/0-5')
+        self.assertEqual((x['segments'][-1]['id'],x['segments'][-1]['bjt_anchor']),('jat15.14#s2712','kn-jat-15/42-7'))
+        self.assertEqual(x['range_receipts'],1)
+        numbers=[]
+        for row in x['segments']:
+            p,i=row['source_page'],row['source_entry']
+            numbers.extend(range(row['native_verse_number'],row.get('native_verse_end',row['native_verse_number'])+1))
+            self.assertEqual(row['sinhala'],b['pages'][p]['sinh']['entries'][i]['text'])
+            if row['native_verse_number']==2578:
+                self.assertEqual(row['source_entries'],{'pali':[{'page_idx':27,'entry_idx':8},{'page_idx':27,'entry_idx':9}],'sinhala':[{'page_idx':27,'entry_idx':8}]})
+                self.assertEqual(row['bjt_anchor_end'],'kn-jat-15/27-9')
+                self.assertEqual(row['pali'],'\n'.join(z['text'] for z in b['pages'][27]['pali']['entries'][8:10]))
+            else:
+                self.assertEqual(row['pali'],b['pages'][p]['pali']['entries'][i]['text']);self.assertNotIn('source_entries',row)
+        self.assertEqual(numbers,list(range(2328,2713)))
+
+    def test_visati_rejects_opening_shift_range_split_and_next_boundary(self):
+        from ingest_jataka import build_jataka_visati
+        for lang,p,i in [('sinh',27,8),('sinh',27,9),('sinh',0,5),('pali',0,4),('pali',43,0),('pali',42,9)]:
+            b=json.loads(read_raw('kn-jat-15.json'));b['pages'][p][lang]['entries'][i]['text']='9999. wrong'
+            with self.assertRaises(ValueError):build_jataka_visati(json.dumps(b,ensure_ascii=False).encode())

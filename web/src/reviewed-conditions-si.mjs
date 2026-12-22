@@ -541,6 +541,20 @@ export const backfillConditionsSi=Object.freeze({
   "Sādhīna resolves to perform wholesome deeds through giving, righteous conduct and restraint, bringing happiness without subsequent regret.": "සාධීන රජු පසුතැවීම රහිත සුවයට දානය, දැහැමි හැසිරීම සහ සංයමය සහිත කුසල් කිරීමට අදිටන් කරයි.",
   "Giving is explicitly one of the wholesome practices the king resolves to undertake, alongside righteous conduct and restraint.": "දැහැමි හැසිරීම සහ සංයමය සමඟ දානය ද රජු කිරීමට අදිටන් කරන කුසල් අතර දක්වයි.",
   "The king seeks ethically disciplined, learned and celibate recipients for his intended rewarding gift; the shared translation covers stanzas 2155–2156, and the condition concerns recipient choice.": "රජු මහත් පල ඇති දානය සඳහා සිල්වත් බහුශ්‍රැත මෙවුන්දම් නොසේවන ප්‍රතිග්‍රාහකයන් සොයයි; 2155–2156 එක් සිංහල ඡේදය ප්‍රතිග්‍රාහක තේරීම ගැනයි.",
+  "The appeal for forgiveness says that the wise do not take anger as their strength; restraint is the ethical point, not a historical claim about the speaker.": "වරදට සමාව ඉල්ලන කථිකයා නුවණැත්තන් කෝපය බලය කර නොගන්නා බව පවසයි.",
+  "The admonition explicitly warns against actions leading to rebirth in hell, in the context of brief life and ageing; it does not say that all action has this result.": "කෙටි ආයුෂ හා ජරාව ගැන සිහි කරමින් නිරයේ උපතට හේතුවන කර්ම නොකරන්නැයි අවවාද කරයි; සියලු කර්ම ගැන පොදු ප්‍රකාශයක් නොවේ.",
+  "The fool who sees only worldly prosperity and ignores the next world is said to commit evil deeds.": "මෙලොව සම්පත් පමණක් උතුම් යැයි සිතන අඥානයා පව් කරන බව දක්වයි.",
+  "The same argument describes the defeat in both worlds of the fool who commits evil deeds while seeing only this world.": "මෙලොව පමණක් දකින පව් කරන අඥානයා දෙලොවෙහිම පරාජය ලබන බව දක්වයි.",
+  "The person of little wisdom becomes bewildered on contact with suffering; the passage restricts this response to the undiscerning person.": "මඳ නුවණ ඇති අය දුකෙන් පහස ලැබූ විට මුළාවට යන බව පවසයි; සියලු දුක් විඳින්නන් ගැන නොවේ.",
+  "False speech for oneself or another is associated with public blame and a bad destination after death.": "තමා හෝ අන් අය වෙනුවෙන් මුසා බිණීම මේ ජීවිතයේ නින්දාවටත් පරලොව දුගතියටත් සම්බන්ධ කරයි.",
+  "The argument commends the wise person who does not speak falsehood for oneself or another; such truthfulness is associated with honour and a good destination.": "තමා හෝ අනුන් හේතුවෙන් බොරු නොකියන නුවණැත්තා ගෞරවයත් පරලොව සුගතියත් ලබන බව දක්වයි.",
+  "The boy warns that postponing necessary action from today to tomorrow results in decline, and urges not discarding an arisen wholesome intention.": "අද කළ යුතු දේ හෙටට කල් දැමීමෙන් පිරිහෙන බවත් උපන් කුසල් අදහස අත්නොහැරිය යුතු බවත් දක්වයි.",
+  "The speaker observes that people of every age fall at bodily dissolution, like fruit from a tree, and resolves to practise Dhamma.": "සියලු වයස්වල අය ශරීර භේදයෙන් ගස්ගෙඩි මෙන් වැටෙන බව සිතා ධර්මයෙහි හැසිරීමට අදිටන් කරයි.",
+  "The speaker reflects that lost youth does not return like waxing moonlight, and resolves to practise Dhamma in view of ageing.": "ගත වූ යෞවනය සඳ වැඩෙන්නා සේ නැවත නොඑන බව ජරාව ගැන සිතා ධර්මයෙහි හැසිරීමට අදිටන් කරයි.",
+  "The verse directly attributes happiness to Dhamma well practised, not merely spoken or known.": "ධර්මය මැනවින් පිළිපැදීමෙන් සැප ලැබෙන බව කියයි; දැන සිටීම හෝ කියවීම පමණක් ගැන නොවේ.",
+  "For the practitioner who has cultivated Dhamma well, the stated benefit includes not going to a bad destination.": "ධර්මය මැනවින් පිළිපදින අය දුගතියට නොයන බව අනුසසක් ලෙස දක්වයි.",
+  "The closing verse contrasts righteous with unrighteous conduct; adhamma is said to lead to hell. The endpoint is scoped to unrighteous conduct rather than every contextual use of akusala.": "අවසන් ගාථාවේ ධර්මයට ප්‍රතිවිරුද්ධ අධර්මය නිරයට පමුණුවන බව දක්වයි. මෙය අදැහැමි හැසිරීම ගැනයි.",
+  "The closing verse gives righteous conduct a different consequence from unrighteous conduct, namely a good destination.": "අදැහැමි හැසිරීමේ විපාකයෙන් වෙන්ව දැහැමි හැසිරීම සුගතියට පමුණුවන බව දක්වයි.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

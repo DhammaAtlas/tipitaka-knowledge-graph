@@ -294,3 +294,27 @@ test('Pakiṇṇakanipāta inline locator requires the intact 2-to-1 receipt',as
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,record:{collection:'jat-14'}}),/does not match/);
 });
+
+import {buildJatakaVisatiMap} from './jat-source.mjs';
+const visatiRaw=readFileSync(new URL('../../data/raw/kn-jat-15.json',import.meta.url));
+test('Vīsatinipāta opening headings, numbering and unsplit range',()=>{
+ const book=JSON.parse(visatiRaw),map=buildJatakaVisatiMap(book);
+ assert.equal(map.size,384);assert.equal(map.get('jat15.1#s2328').bjt_anchor,'kn-jat-15/0-6');assert.equal(map.get('jat15.14#s2712').bjt_anchor,'kn-jat-15/42-7');
+ assert(!map.has('jat15.10#s2579'));
+ for(const pair of map.values()){const [p,i]=pair.bjt_anchor.split('/')[1].split('-').map(Number);
+  if(pair.source_entries){assert.equal(pair.bjt_anchor_end,'kn-jat-15/27-9');assert.deepEqual(pair.source_entries,{pali:[{page_idx:27,entry_idx:8},{page_idx:27,entry_idx:9}],sinhala:[{page_idx:27,entry_idx:8}]});assert.equal(pair.pali,book.pages[27].pali.entries.slice(8,10).map(z=>z.text).join('\n'));}
+  else assert.equal(pair.pali,book.pages[p].pali.entries[i].text);
+  assert.equal(pair.sinhala,book.pages[p].sinh.entries[i].text);
+ }
+ for(const [lang,p,i] of [['sinh',27,8],['sinh',27,9],['sinh',0,5],['pali',0,4],['pali',43,0],['pali',42,9]]){const bad=JSON.parse(visatiRaw);bad.pages[p][lang].entries[i].text='9999. wrong';assert.throws(()=>buildJatakaVisatiMap(bad),/alignment/);}
+});
+test('Vīsatinipāta inline locator verifies the exact new source and range',async()=>{
+ const v=JSON.parse(readFileSync(new URL('../../packs/jat-15.json',import.meta.url)));
+ const source={...v.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat-15.json',reader:'jat-15',page_count:108};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-visati-test',manifest:{collections:{jat:{...pack,source:{...pack.source,url:source.url.replace('kn-jat-15.json','kn-jat.json'),reader:'jat',page_count:102}},'jat-15':{...v,source}}}});
+ const row=buildJatakaVisatiMap(JSON.parse(visatiRaw)).get('jat15.10#s2578');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(visatiRaw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-15',bjt_anchor_end:row.bjt_anchor_end,source_entries:row.source_entries}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,record:{collection:'jat-15'}}),/does not match/);
+});

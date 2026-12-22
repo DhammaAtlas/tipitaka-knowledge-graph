@@ -573,3 +573,55 @@ def build_jataka_pakinnaka(raw,_crosswalk=None):
             else:raise ValueError(f'Unexpected Pakiṇṇakanipāta row {p}-{i}')
     if pending or not closed or story!=13 or next_number!=2219 or len(segments)!=285 or summaries!=1:raise ValueError('Incomplete Pakiṇṇakanipāta scope')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=286,prose_rows=0,range_receipts=1,editorial_labels_excluded=0,recitation_markers_excluded=1)
+
+
+def build_jataka_visati(raw,_crosswalk=None):
+    """Vīsatinipāta: volume II opening, 14 opening headings, 385 numbered stanzas."""
+    from source_ranges import build_multirow_receipt
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-15'
+    if book.get('filename')!=file or len(pages)!=108 or pages[0]['pali']['entries'][4]['text']!='15. වීසතිනිපාතො' or pages[0]['sinh']['entries'][4]['text']!='15. වීසති නිපාතය' or pages[43]['pali']['entries'][0]['text']!='16. තිංසතිනිපාතො' or pages[43]['sinh']['entries'][0]['text']!='16. තිංසති නිපාතය':raise ValueError('Unexpected Vīsatinipāta boundaries')
+    counts=[23,28,32,21,29,26,27,25,29,44,30,22,25,24]
+    ends=[(3,1),(6,3),(9,3),(12,3),(15,2),(17,7),(20,3),(23,3),(26,6),(31,6),(34,4),(36,8),(39,8),(42,8)]
+    cid='jat15-vagga-01';chapters=[dict(id=cid,number=1,pali='වීසතිනිපාතො',sinhala='වීසති නිපාතය',english='Vīsatinipāta')]
+    suttas=[];segments=[];pending=[];heading=None;story=0;next_number=2328;closed=False;summaries=0
+    for p in range(43):
+        page=pages[p];a,b=(page[l]['entries'] for l in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Vīsatinipāta lanes')
+        for i,(x,y) in enumerate(zip(a,b)):
+            typ,level=x['type'],x.get('level');m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if p==0 and i<5:
+                if i<4 and not typ==y['type']=='centered':raise ValueError('Unexpected volume opening')
+                continue
+            if typ=='heading' and level==1:
+                story+=1
+                if closed or pending or heading or story>14 or not m or not n or m[1]!=n[1] or int(m[1])!=story or y['type']!='heading':raise ValueError('Vīsatinipāta opening heading mismatch')
+                heading=(p,i,title(m[2]),title(n[2]))
+            elif typ=='gatha' and m:
+                v=int(m[1])
+                if (p,i)==(27,9):
+                    if v!=2579 or next_number!=2580 or y['type']!='paragraph' or y['text']!='':raise ValueError('Unexpected range continuation')
+                    continue
+                if closed or not heading or v!=next_number or y['type']!='paragraph':raise ValueError(f'Unaligned Vīsatinipāta stanza {p}-{i}')
+                fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=v)
+                if (p,i)==(27,8):
+                    if v!=2578 or not y['text'].startswith('2578-2579. ') or a[i+1]['type']!='gatha' or not a[i+1]['text'].startswith('2579. ') or b[i+1]['text']!='':raise ValueError('Unexpected Vīsatinipāta range')
+                    coord=lambda j:dict(page_idx=p,entry_idx=j)
+                    fields.update(build_multirow_receipt(book,dict(pali=[coord(i),coord(i+1)],sinhala=[coord(i)])),native_verse_end=2579);next_number+=2
+                else:
+                    if not n or n[1]!=m[1]:raise ValueError('Wrong Vīsatinipāta translation')
+                    fields.update(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,(p,i)));next_number+=1
+                pending.append(fields)
+            elif (p,i) in ends:
+                if not heading or story!=ends.index((p,i))+1 or typ!=y['type'] or typ!='centered' or level!=1 or sum(r.get('native_verse_end',r['native_verse_number'])-r['native_verse_number']+1 for r in pending)!=counts[story-1]:raise ValueError('Vīsatinipāta closure mismatch')
+                hp,hi,pa,si=heading;ref=f'jat15.{story}';first=pending[0];rid=f"{ref}#s{first['native_verse_number']:02d}"
+                suttas.append(dict(id=ref,chapter_id=cid,pali=pa,sinhala=si,english=roman(pa),heading_anchor=native_anchor(file,(hp,hi)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=rid,bjt_anchor=first['bjt_anchor']))
+                for row in pending:segments.append(dict(id=f"{ref}#s{row['native_verse_number']:02d}",sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**row))
+                pending=[];heading=None
+            elif (p,i)==(42,9):
+                if heading or pending or story!=14 or typ!=y['type'] or typ!='centered' or x['text']!='වීසතිනිපාතො නිට්ඨිතො.' or y['text']!='විසිවැනි නිපාතය නිමියේ ය.':raise ValueError('Vīsatinipāta closing mismatch')
+                closed=True
+            elif (p,i)==(42,10) and typ==y['type']=='unindented' and closed:pass
+            elif (p,i)==(42,11) and closed and typ=='gatha' and y['type']=='paragraph' and not m and not n:summaries+=1
+            else:raise ValueError(f'Unexpected Vīsatinipāta row {p}-{i}')
+    if heading or pending or not closed or story!=14 or next_number!=2713 or len(segments)!=384 or summaries!=1:raise ValueError('Incomplete Vīsatinipāta scope')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=385,prose_rows=0,range_receipts=1,editorial_labels_excluded=4,recitation_markers_excluded=1)
