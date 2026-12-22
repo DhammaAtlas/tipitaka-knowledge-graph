@@ -8,6 +8,10 @@ A citation-first explorer of selected Buddha Jayanthi Tipiṭaka (BJT) collectio
 
 The hosted explorer defaults to English on a first visit (saved and explicit Sinhala/Pāli choices are honored) and **Galaxy Cosmos**: twelve procedural spiral book galaxies with shared, gold concept hubs in the centre. The warm Puskola-inspired masthead and accessible filter drawer leave the canvas open; the HUD separates displayed attestation summary threads from the total verified corpus edges. **Concept Web** isolates doctrinal links; **Full Verses** loads the selected book or chapter on demand. Filter by topic or canonical book and its nested chapters, or search in English, Sinhala, Sinhala-script Pāli and Romanized Pāli. Attestation filaments summarize verified references; they are not additional semantic claims. On browsers without WebGL, the 2D constellation keeps the same book structure and inspection controls. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
 
+## Evidence-led exploration
+
+Each canonical concept has a directional dossier, with explicit evidence scope, conditions, outcomes, restraints, and across-book comparison. Guided journeys and directed Sutta Paths support evidence-only Fly Path playback, with exact bilingual receipts and a reduced-motion/2D alternative. Choose warm parchment or dark ink for reading; no claim is created by the visualisation.
+
 ## Engineering and UI/UX review
 
 [Full engineering, UI/UX, data and deployment review log](docs/FULL_ENGINEERING_UI_UX_REVIEW_LOG.md) · [Run history](docs/RUN_HISTORY.md) · [Architecture snapshot](docs/ARCHITECT_SNAPSHOT.md) · [Quality metrics](docs/QUALITY_METRICS.json). Updated after each verified release; historical details remain explicitly labelled.

@@ -1,3 +1,16 @@
+# Heritage Cosmos PR B — verified engineering release (2026-12-22 20:57 UTC)
+
+**Verified main and live Site v101.** [PR #7](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/7), exact source `59c8413b5f4c678634b3d3584e08e98119506594`; [feature CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51165586431), [PR CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51165670207), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51166453388) all passed. 453 automated tests; 266/266 local/live MCP (736 receipt occurrences); 249/249 live asset bytes/hash/length/MIME exactly match. Public Site deployed 2026-12-22T20:53:59.829547+00:00. All graph/manifest/receipt counts unchanged (21,961 edges, 12,084 receipts, 74 canonical concepts/entities). Production Worker raw 1,383,678/gzip 848,548 (+2,681), web core 17,445 and MCP 10,511; below unchanged budgets.
+
+- Dossiers on every canonical headword/person (74) with 765 verified directional relationship occurrences. Preserve editorial conditions, honest empty scopes and exact BJT receipts.
+- Directed evidence-only Fly Path, glowing highlighted routes, 12 verified Dependent Origination steps, Prev/Pause/Play/Next, reduced-motion equivalent; no invented or reversed relationship. Native Chromium camera movement, renderer identity, collision and responsive tests passed. Live browser used 2D fallback but demonstrated playback and actual exact Ud1.1 bilingual receipts.
+- Parchment reading toggle persistent, 12.92:1 contrast in local browser. Actual live generic Feeling dossier EN/SI/PI and receipt ordering checked. No new corpus, source rewrites, graph asset additions or other project changes.
+- Manual Heritage A/B complete; resume original rotation at jat-18. Next regularly scheduled UX slot: visual-reference orbital tilt/curved filaments, strict single-language audit/regression, borderless labels and filters/menu improvements, preserve actual data and fixed budgets. This future feature is not yet released.
+
+The following contains earlier candidate descriptions and historical verification, retained for audit trail.
+
+---
+
 # Heritage Cosmos PR B — locally verified candidate (2026-12-22)
 
 **Candidate only, not yet live.** Based on final Heritage A Site v100 release mirror `df223c1d47a55c9c8f3b3dc26dfbeb7deb3af1e9`. Separate feature, pull-request, main and live CI/acceptance gates are required before recording release completion. No corpus ingestion, new ontology, graph change, raw BJT publication, asset-mirror change, rotation or Jātaka change.
@@ -477,4 +490,5 @@ The browser locator wire format preserves receipt order, range metadata and exte
 - Jātaka remaining nipātas: audit bilingual row groups and any shared/omitted translations before applying the Ekakanipāta route; the opening adapter is deliberately not an automatic multi-stanza/commentary parser. For future larger title catalogs, measure search shard latency and cache memory, and partition title-only indexes further if necessary.
 
 - Next Jātaka unit: native Cattāḷīsanipāta in the same pinned volume, pages 82–107. Verify its complete opening/closing story boundaries and numbering before adding the scoped pack. Continue to monitor Web core headroom; MCP v5 lossless packing buys measurable space, not permission to omit evidence.
+
 
