@@ -2152,10 +2152,40 @@
         {
           "id": "kn-cp",
           "title": "Cariyāpiṭaka",
-          "status": "pending",
+          "status": "done",
           "source_files": [
             "kn-cp.json"
-          ]
+          ],
+          "completed_at": "2026-12-22T04:04:32.071554+00:00",
+          "collection": "cp",
+          "canonical_book": "cp",
+          "source_sha256": "4f7a09b2887429ef06355ccc13ee267144735e4d942fc6b98548f28ababb00af",
+          "sutta_count": 35,
+          "receipt_count": 350,
+          "range_receipt_count": 5,
+          "verified_edge_count": 530,
+          "verified_mention_count": 137,
+          "semantic_receipt_count": 8,
+          "distinct_semantic_receipts": 8,
+          "canonical_targets": 64,
+          "total_verified_edges": 16449,
+          "total_exact_receipts": 8871,
+          "canonical_cross_text_hubs": 87,
+          "code_commit": "2c76292c8e32485c7a742891e869e319adc46e3a",
+          "asset_commit": "d91fbdbb934d0413871cbcdc817370affb8e83bf",
+          "asset_tree": "7aeae4c53a97b2cb25fd08bdf9a3ee177487a992",
+          "ci_run_id": 50968213341,
+          "feature_ci_run_id": 50964916888,
+          "pull_request_ci_run_id": 50964924070,
+          "unit_tests_passed": 349,
+          "grounding": {
+            "local_passed": 207,
+            "live_passed": 207,
+            "total": 207,
+            "receipt_occurrences_checked": 556
+          },
+          "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8e8d916bbde08191a7c58e638037f9f1",
+          "site_deployment": "appgdep_6b29f6c547c881918373b41d4d7e2a32"
         },
         {
           "id": "kn-ja",
@@ -2500,15 +2530,15 @@
     }
   ],
   "latest_release": {
-    "collection": "bv-closing",
-    "unit": "kn-bv-closing",
-    "verified_edges": 15919,
+    "collection": "cp",
+    "unit": "kn-cp",
+    "verified_edges": 16449,
     "cross_text_hubs": 87,
-    "hubs_in_all_released_canonical_books": 17,
+    "hubs_in_all_released_canonical_books": 12,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 8521,
+    "exact_receipts": 8871,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-22T03:03:44.788880+00:00"
+    "completed_at": "2026-12-22T04:04:32.071554+00:00"
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
