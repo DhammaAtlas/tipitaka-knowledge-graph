@@ -7,7 +7,7 @@
     "ontology_semantic_depth",
     "ui_bilingual_quality"
   ],
-  "next_index": 0,
+  "next_index": 2,
   "advance_rule": "Advance only after the selected bounded work has its full verified main/live release, or a documented read-only review was explicitly completed without changes. Resume unfinished or blocked work in the same slot; never skip failing gates.",
   "ingestion_rule": "One earliest pending independently releasable leaf. Full canonical inventory, native exact bilingual anchors and rich semantic claims.",
   "ontology_priorities": [
@@ -30,7 +30,12 @@
     "30 percent minimum gzip core headroom",
     "verified exact main CI and immutable live assets"
   ],
-  "last_completed": null,
+  "last_completed": {
+    "slot": "ingest_next_pending_leaf",
+    "unit": "jat-17",
+    "completed_at": "2026-12-22T19:34:20.445Z",
+    "code_commit": "d7a44092d15ea99030209ab0a2ec4df22b5fdd75"
+  },
   "manual_acceleration": {
     "requested_utc": "2026-12-22T18:49:45Z",
     "ordered_slots": [
@@ -39,7 +44,15 @@
       "ui_bilingual_quality",
       "ingest_next_pending_leaf:jat-18"
     ],
-    "completed_slots": [],
-    "note": "Manual acceleration changes order only; release gates and 2:1:1 balance remain. Resume next unfinished slot, never duplicate automated jobs. No changes to Jataka Cosmos."
+    "completed_slots": [
+      {
+        "slot": "ingest_next_pending_leaf:jat-17+worker_guard",
+        "completed_at": "2026-12-22T19:34:20.445Z",
+        "code_commit": "d7a44092d15ea99030209ab0a2ec4df22b5fdd75",
+        "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_2bc3d7740be88191b5d32c567d071e62"
+      }
+    ],
+    "note": "Manual acceleration changes order only; release gates and 2:1:1 balance remain. Resume next unfinished slot, never duplicate automated jobs. No changes to Jataka Cosmos.",
+    "next_slot": "ontology_semantic_depth"
   }
 }

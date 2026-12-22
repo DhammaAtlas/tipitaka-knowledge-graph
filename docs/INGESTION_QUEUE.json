@@ -2915,7 +2915,7 @@
             {
               "id": "kn-ja-nipata-17",
               "title": "Jātaka nipāta 17",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-jat-15.json"
               ],
@@ -2924,7 +2924,50 @@
                 107
               ],
               "source_sha256": "d87e255573269897cdde54e4350e951ea163f64145feae322d1eb86a6a6a0c26",
-              "scope_note": "Source heading partition; exact bilingual alignment and sub-splitting to be validated before release."
+              "scope_note": "Source heading partition; exact bilingual alignment and sub-splitting to be validated before release.",
+              "completed_at": "2026-12-22T19:34:20.445Z",
+              "collection": "jat-17",
+              "canonical_book": "jat",
+              "sutta_count": 5,
+              "receipt_count": 245,
+              "range_receipt_count": 0,
+              "verified_edge_count": 385,
+              "verified_mention_count": 117,
+              "semantic_receipt_count": 18,
+              "distinct_semantic_receipts": 15,
+              "distinct_semantic_triples": 14,
+              "canonical_targets": 64,
+              "total_verified_edges": 21793,
+              "total_exact_receipts": 12084,
+              "canonical_cross_text_hubs": 95,
+              "code_commit": "d7a44092d15ea99030209ab0a2ec4df22b5fdd75",
+              "asset_commit": "adf8968ea9a0f7483e2be8f749399615eed6d463",
+              "asset_tree": "9a31ffb61894b0338dae56efd8c48953d27417cb",
+              "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+              "public_asset_commit": "71ee9ca27e59d50c8003dc0f5ec207e4a5e0ed00",
+              "manifest_sha256": "1c48a3021db414b384f93217e24c5954a2451383bc740833d643d5a7b21d9f69",
+              "worker_sha256": "f66b0d3a7083ac37fed155cd0d5f5fb93a369893492387a7d4e93bc085a99760",
+              "gzip_bytes": {
+                "web_core": 17078,
+                "mcp_core": 10262,
+                "worker": 836198
+              },
+              "worker_gzip_delta": -149068,
+              "worker_budget_utilization": 0.7271286956521739,
+              "ci_run_id": 51144947544,
+              "feature_ci_run_id": 51143978913,
+              "pull_request_ci_run_id": 51144013551,
+              "unit_tests_passed": 437,
+              "grounding": {
+                "local_passed": 258,
+                "live_passed": 258,
+                "total": 258,
+                "receipt_occurrences_checked": 730
+              },
+              "anonymous_assets_verified": 249,
+              "live_assets_verified": 249,
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_2bc3d7740be88191b5d32c567d071e62",
+              "site_deployment": "appgdep_6b2acfed59588191a493fae37e73be82"
             },
             {
               "id": "kn-ja-nipata-18",
@@ -3354,21 +3397,24 @@
     }
   ],
   "latest_release": {
-    "collection": "jat-16",
-    "unit": "kn-ja-nipata-16",
-    "verified_edges": 21408,
-    "cross_text_hubs": 94,
+    "collection": "jat-17",
+    "unit": "kn-ja-nipata-17",
+    "verified_edges": 21793,
+    "semantic_claims": 850,
+    "cross_text_hubs": 95,
     "hubs_in_all_released_canonical_books": 12,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 11839,
+    "exact_receipts": 12084,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
-    "completed_at": "2026-12-22T17:36:41.681Z",
+    "completed_at": "2026-12-22T19:34:20.445Z",
     "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
-    "public_asset_commit": "5a0554e58806cb6cddd4797ff2b9db81e7ccca57",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_de6488f5d134819182ed6f87a6bfad5a",
-    "site_deployment": "appgdep_6b2ac1c84d9481918e99b0a0a4b46473",
-    "deployment_migration_at": "2026-12-22T18:01:39.534Z",
-    "architecture_upgrade_at": "2026-12-22T18:32:38.591Z"
+    "public_asset_commit": "71ee9ca27e59d50c8003dc0f5ec207e4a5e0ed00",
+    "asset_commit": "adf8968ea9a0f7483e2be8f749399615eed6d463",
+    "asset_tree": "9a31ffb61894b0338dae56efd8c48953d27417cb",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_2bc3d7740be88191b5d32c567d071e62",
+    "site_deployment": "appgdep_6b2acfed59588191a493fae37e73be82",
+    "worker_gzip_bytes": 836198,
+    "worker_gzip_delta": -149068
   },
   "latest_graph_upgrade": {
     "name": "Canonical lexical and semantic backfill with Galaxy Cosmos",
