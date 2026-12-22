@@ -471,6 +471,17 @@ export const backfillConditionsSi=Object.freeze({
   "A gift even if small, given with confidence, is said to bring happiness in the next world; the battle comparison is figurative.": "ශ්‍රද්ධාවෙන් දෙන ස්වල්ප දානයක් වුවද පරලොව සැප ලබාදෙන බව කියයි; යුද්ධය උපමාවකි.",
   "The fear is moral concern about wrongdoing and reproach, not fear in general; the verse praises refraining from evil.": "මෙය සාමාන්‍ය බිය නොව පව් හා දොස් පිළිබඳ සදාචාරාත්මක බියයි; පවින් වැළකීම පසසයි.",
   "The verse praises Dhamma above material giving and says wise good people of the past reached Nibbāna; it does not reduce the path to wisdom alone.": "ආමිස දානයට වඩා ධර්මය පසසා පෙර නුවණැති සත්පුරුෂයන් නිවනට පැමිණි බව කියයි; මාර්ගය ප්‍රඥාවට පමණක් සීමා නොවේ.",
+  "The Kosambaka stanza teaches that hostility subsides through non-hostility, explicitly not through retaliation.": "කෝසම්බික ගාථාව වෛරය වෛරයෙන් නොව අවෛරයෙන් සන්සිඳෙන බව කියයි.",
+  "The ascetic admits that he has gone astray while infatuated with deceptive sensual objects; this is his narrated confession.": "කාමගුණයන්හි මුළා වී වැරදි මඟට ගිය බව තවුසා පිළිගනී; මෙය ඔහුගේ කථා පුවතයි.",
+  "The question challenges the usefulness of wisdom if it cannot dispel lust that has arisen in the mind; it is an exhortation, not automatic eradication by intellectual knowledge.": "සිතේ උපන් රාගය දුරු නොකරන ප්‍රඥාවෙන් ඇති ප්‍රයෝජනය විමසයි; හුදු දැනුමෙන් ඉබේ රාගය දුරුවන බවක් නොවේ.",
+  "Lust is one of four powerful forces stated to obstruct the reach of wisdom.": "ප්‍රඥාව නොබැස ගන්නා ප්‍රබල ධර්ම සතරෙන් රාගය එකකි.",
+  "Aversion is one of four powerful forces stated to obstruct the reach of wisdom.": "ප්‍රඥාව නොබැස ගන්නා ප්‍රබල ධර්ම සතරෙන් ද්වේෂය එකකි.",
+  "Delusion is one of four powerful forces stated to obstruct the reach of wisdom.": "ප්‍රඥාව නොබැස ගන්නා ප්‍රබල ධර්ම සතරෙන් මෝහය එකකි.",
+  "Hārita describes sensual pleasures as blinding, painful and poisonous; he seeks their root and resolves to sever binding lust.": "හාරිත තවුසා කාමයන් නුවණ අඳුරු කරන, බොහෝ දුක් ඇති කරන විෂ වැනි බව කියා මුල සොයා රාගය සිඳීමට අදිටන් කරයි.",
+  "The ascetic identifies greed as a cause of his own unwholesome action in the narrated sacrifice episode, with bitter results.": "යාග කථාවේ තවුසා තමන් කළ පාපක්‍රියාවට ලෝභය හේතු වූ බවත් එහි විපාක කටුක බවත් දක්වයි.",
+  "The same confession specifies sensual desire as a condition of the particular deed; this is not a claim that every desire is unwholesome.": "එම පාපක්‍රියාවට කාමය හේතු වූ බව කියයි; සියලු ආශා අකුසල් බවක් නොකියයි.",
+  "The bird dialogue links bodily strength and appearance to eating even a little food acquired without coercion or harming others; not a guarantee of health.": "හිංසා හෝ සැහැසිකම් නැතිව ලැබූ මඳ ආහාරයෙන් ශරීර ශක්තිය හා වර්ණය ගැන කුරුලු සංවාදය කියයි; සෞඛ්‍යය සහතික කිරීමක් නොවේ.",
+  "The father specifically warns that associating with fools brings suffering; the relation concerns association, not inherent harm from a person.": "මූඪයන් ඇසුරු කිරීම දුක් ගෙන දෙන බව පියා අවවාද කරයි; මෙය ආශ්‍රය ගැන මිස පුද්ගලයකුගේ අනිවාර්ය හානිය ගැන නොවේ.",
 });
 
 export const culavaggaScopesSi=Object.freeze({

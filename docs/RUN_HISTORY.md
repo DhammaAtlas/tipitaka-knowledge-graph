@@ -43,3 +43,5 @@
 - Sattanipāta follow-up: fixed native Vagga routing and stale-mirror test blindness after final CI flagged an arbitrary count threshold. Exact graph receipts and public data unchanged; regenerate and test the same corpus before rolling out the viewer repair.
 
 - 2026-12-22: Jātakapāli Aṭṭhakanipāta candidate: ten trailing story headings, one trailing Kaccānivagga heading, 95 exact native numbered bilingual pairs 1147–1241. Preserved varied stanza lengths; one unnumbered recitation excluded. Added 46 verified lexical mentions and 12 scoped semantic claims across 11 supporting verses, 79 quarantined; all 65 prior collection records unchanged. Queue records final CI and deployment separately.
+
+- 2026-12-22: Jātakapāli Navakanipāta candidate: twelve trailing story headings, one trailing Gijjhavagga heading, 113 exact native bilingual number pairs 1242–1354, variable lengths (9–11), one recitation excluded. Added 64 verified lexical mentions, 11 scoped semantic claims across eight supporting verses, 132 quarantined. All 66 prior collection records unchanged. Queue records final CI and deployment separately.

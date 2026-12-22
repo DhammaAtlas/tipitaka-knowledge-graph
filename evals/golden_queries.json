@@ -275,6 +275,9 @@
     {"id":"path-jat-satta-hostility-suffering","tool":"find_sutta_path","args":{"from_concept":"vera","to_concept":"dukkha","directed":true,"collection":"jat-7"},"expect":{"kind":"path","first":["vera","causes","dukkha","jat7.9#s1047"],"direction":"forward"}},
     {"id":"receipt-jat-attha-first","tool":"get_verse_receipt","args":{"ref":"jat8.1#s1147","collection":"jat-8"},"expect":{"kind":"receipt","ref":"jat8.1#s1147","anchor":"kn-jat-5/48-1"}},
     {"id":"receipt-jat-attha-last","tool":"get_verse_receipt","args":{"ref":"jat8.10#s1241","collection":"jat-8"},"expect":{"kind":"receipt","ref":"jat8.10#s1241","anchor":"kn-jat-5/58-3"}},
-    {"id":"path-jat-attha-anger-suffering","tool":"find_sutta_path","args":{"from_concept":"kodha","to_concept":"dukkha","directed":true,"collection":"jat-8"},"expect":{"kind":"path","first":["kodha","causes","dukkha","jat8.4#s1173"],"direction":"forward"}}
+    {"id":"path-jat-attha-anger-suffering","tool":"find_sutta_path","args":{"from_concept":"kodha","to_concept":"dukkha","directed":true,"collection":"jat-8"},"expect":{"kind":"path","first":["kodha","causes","dukkha","jat8.4#s1173"],"direction":"forward"}},
+    {"id":"receipt-jat-nava-first","tool":"get_verse_receipt","args":{"ref":"jat9.1#s1242","collection":"jat-9"},"expect":{"kind":"receipt","ref":"jat9.1#s1242","anchor":"kn-jat-5/59-1"}},
+    {"id":"receipt-jat-nava-last","tool":"get_verse_receipt","args":{"ref":"jat9.12#s1354","collection":"jat-9"},"expect":{"kind":"receipt","ref":"jat9.12#s1354","anchor":"kn-jat-5/70-6"}},
+    {"id":"path-jat-nava-nonhostility","tool":"find_sutta_path","args":{"from_concept":"avera","to_concept":"vera","directed":true,"collection":"jat-9"},"expect":{"kind":"path","first":["avera","quells","vera","jat9.2#s1255"],"direction":"forward"}}
   ]
 }

@@ -219,3 +219,30 @@ export function buildJatakaAtthaMap(book){
  }
  if(pending.length||!closed||story!==10||next!==1242||map.size!==95||summaries!==1)bad();return map;
 }
+
+// Navakanipāta: one trailing vagga heading, twelve stories, 113 native pairs.
+export function buildJatakaNavaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Navakanipāta alignment.');};
+ if(book?.filename!=='kn-jat-5'||book.pages?.length!==91||book.pages[59]?.pali?.entries?.[0]?.text!=='9. නවකනිපාතො'||book.pages[71]?.pali?.entries?.[0]?.text!=='10. දසකනිපාතො')bad();
+ const map=new Map();let closed=false,next=1242,story=0,pending=[],summaries=0;
+ for(let page=59;page<71;page++){
+  const row=book.pages[page],a=row.pali.entries,b=row.sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],n=numbered.exec(y.text),m=numbered.exec(x.text);
+   if(page===59&&i===0)continue;
+   if(x.type==='gatha'&&m){
+    const v=+m[1];if(closed||v!==next||!n||m[1]!==n[1]||y.type!=='paragraph')bad();
+    pending.push({v,pair:{bjt_anchor:'kn-jat-5/'+page+'-'+i,pali:x.text,sinhala:y.text}});next++;
+   }else if(x.type==='heading'&&x.level===1){
+    story++;
+    if(closed||story>12||pending.length!==[9,10,10,10,9,11,9,9,9,9,9,9][story-1]||!m||!n||m[1]!==n[1]||+m[1]!==story||y.type!=='heading')bad();
+    for(const {v,pair} of pending){const sutta_ref='jat9.'+story+'#s'+String(v).padStart(2,'0');map.set(sutta_ref,{...pair,sutta_ref});}pending=[];
+   }else if(page===70&&i===8){if(pending.length||story!==12||x.type!=='centered'||y.type!=='centered'||x.text!=='ගිජ්ඣවග්ගො පඨමො.'||y.text!=='පළමුවන ගිජ්ඣ වර්‍ග යි.')bad();closed=true;}
+   else if(page===70&&i===10){if(!closed||x.type!=='gatha'||y.type!=='paragraph')bad();summaries++;}
+   else if(page===70&&i===9&&x.type==='unindented'&&y.type==='unindented'){}
+   else if(page===70&&i===11&&x.type==='centered'&&y.type==='centered'&&x.text==='නවකනිපාතං නිට්ඨිතං.'){}
+   else bad();
+  }
+ }
+ if(pending.length||!closed||story!==12||next!==1355||map.size!==113||summaries!==1)bad();return map;
+}
