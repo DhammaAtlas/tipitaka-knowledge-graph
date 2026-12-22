@@ -1,6 +1,7 @@
 import React,{useEffect,useId,useMemo,useState} from 'react';
 import {collectionLabel,relationLabel,t} from './i18n.mjs';
 import {isContextual,label} from './logic.mjs';
+import {canonicalName} from './canonical-books.mjs';
 import {EditorialNote,ReceiptBody,ReadingTimeline} from './reading.jsx';
 import ConnectedConcepts from './connections.jsx';
 import {dossierText} from './dossier-copy.mjs';
@@ -102,7 +103,7 @@ function PathPanel({controls,language,focusRef,data,loader,flyFocus,inspecting})
 export default function InspectorPanel({
  language='sinhala',inspecting,fontSize='normal',onFontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,
  data,books,loader,scoped,node,edge,shown,selected,citations=[],unloadedFocusBooks=[],fetchPart,fetchOverview,followConnection,onSelectReceipt,
- verseLens,journey,pathControls,flyFocus,
+ verseLens,journey,pathControls,flyFocus,galaxyDossier,selectedAttestation,backToCosmos,selectHeading,
 }){
  const tx=(key,vars)=>t(language,key,vars);
  const record=shown&&data.records.get(shown.sutta_ref);
@@ -118,6 +119,18 @@ export default function InspectorPanel({
        aria-label={tx('closeInspector')} title={tx('closeInspector')}>×</button></header>
    <div className="inspector-scroll" ref={inspectorScroll}>
      <ConceptHeader {...{node,edge,data,books,language}}/>
+     {(galaxyDossier||selectedAttestation)&&<button type="button" className="cosmos-breadcrumb" onClick={backToCosmos}>← {tx('backFullCosmos')}</button>}
+     {galaxyDossier&&<section className="book-dossier" data-book-dossier={galaxyDossier.group.id}>
+       <h3>{canonicalName(galaxyDossier.group,language)}</h3>
+       <p>{tx('bookReceiptSummary',{receipts:galaxyDossier.summary.receipts,suttas:galaxyDossier.summary.suttas})} · {tx('verifiedLinks',{count:galaxyDossier.summary.edges})}</p>
+       <h4>{tx('allBookChapters')}</h4>
+       <ul className="book-heading-list">{galaxyDossier.headings.map(n=><li key={n.id}><button type="button" onClick={()=>selectHeading(n.id)}>{label(n,language)} <bdi>{n.id}</bdi></button></li>)}</ul>
+     </section>}
+     {selectedAttestation&&<section className="book-dossier" data-attestation-summary={selectedAttestation.book} data-attestation-concept={selectedAttestation.concept} data-attestation-count={selectedAttestation.count}>
+       <h3>{tx('attestedLinks')}</h3><p>{tx('indexedAttestations',{count:selectedAttestation.count})}</p>
+       <p>{tx('displayedBreakdown',{edges:0,filaments:1})}</p>
+     </section>}
+
      <div className="inspector-reading-tools"><ReadingSize {...{language,fontSize,onFontSize}}/><button type="button" className="inspector-paper-toggle" aria-pressed={paper} onClick={()=>setPaper(!paper)}>{dossierText(language,'paper')}</button></div>
      {isCanonical&&<ConceptExplorer key={node.id} focus={node} {...{data,scoped,language,loader,fetchOverview,fetchPart,onSelectReceipt}}/>}
      {node&&<ConnectedConcepts graph={scoped} focus={node.id} language={language} openConnection={followConnection}/>}

@@ -3,6 +3,8 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {t,localizedJourney} from '../web/src/i18n.mjs';
 import {JOURNEYS} from '../web/src/journeys.mjs';
+import {bookOf} from '../web/src/logic.mjs';
+import {canonicalId} from '../web/src/canonical-books.mjs';
 const root=new URL('../',import.meta.url);
 const base=process.env.TIPITAKA_URL??'http://127.0.0.1:4317/';
 const debug=process.env.TIPITAKA_CDP??'http://127.0.0.1:9317/';
@@ -11,13 +13,17 @@ const pack=JSON.parse(await readFile(new URL('packs/ud.json',root)));
 const fixture=await readFile(new URL('data/raw/kn-ud.json',root));assert.equal(createHash('sha256').update(fixture).digest('hex'),pack.source.sha256);
 const core=JSON.parse(await readFile(new URL('web/dist/data/core_graph.json',root))),counts=core.collection_counts;
 const canonicalCount=new Set(Object.entries(core.manifest.collections).map(([id,c])=>c.canonical_book??id)).size;
-const expected=JSON.parse(await readFile(new URL('graph/verified_graph.json',root))).edges.find(e=>e.source_id==='feeling'&&e.target_id==='tanha'&&e.sutta_ref==='ud1.1#s02'&&e.status==='verified');assert.ok(expected);
+const verified=JSON.parse(await readFile(new URL('graph/verified_graph.json',root)));
+const expected=verified.edges.find(e=>e.source_id==='feeling'&&e.target_id==='tanha'&&e.sutta_ref==='ud1.1#s02'&&e.status==='verified');assert.ok(expected);
 const tabs=await(await fetch(new URL('json',debug))).json();const socket=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>socket.addEventListener('open',r,{once:true}));let seq=0;
 function command(method,params={}){return new Promise((resolve,reject)=>{const id=++seq,listen=e=>{const p=JSON.parse(e.data);if(p.id!==id)return;socket.removeEventListener('message',listen);p.error?reject(Error(p.error.message)):resolve(p.result);};socket.addEventListener('message',listen);socket.send(JSON.stringify({id,method,params}));});}
 async function evaluate(expression){const r=await command('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;}
-async function wait(p){for(let i=0;i<180;i++){if(await evaluate(p))return;await new Promise(r=>setTimeout(r,180));}throw Error('Timed out: '+p);}
+async function wait(p){for(let i=0;i<180;i++){if(await evaluate('Boolean('+p+')'))return;await new Promise(r=>setTimeout(r,180));}throw Error('Timed out: '+p+' | '+JSON.stringify(await evaluate('(()=>{const el=document.querySelector(\".scene\"),s=document.querySelector(\".sacred\");return {scene:el?{...el.dataset}:null,app:s?{...s.dataset}:null}})()')));}
 const prefix='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+pin+'/public/static/text/';let requests=0,errors=[];
-socket.addEventListener('message',async e=>{const m=JSON.parse(e.data);if(m.method!=='Fetch.requestPaused')return;const q=m.params;try{if(q.request.url===prefix+'kn-ud.json'&&q.request.method==='GET'){requests++;await command('Fetch.fulfillRequest',{requestId:q.requestId,responseCode:200,responseHeaders:[{name:'content-type',value:'application/json'},{name:'access-control-allow-origin',value:'*'}],body:fixture.toString('base64')});}else await command('Fetch.continueRequest',{requestId:q.requestId});}catch(e){errors.push(String(e));}});
+const fixtureSources=new Map();for(const [id,metadata] of Object.entries(core.manifest.collections)){const p=JSON.parse(await readFile(new URL('packs/'+id+'.json',root)));fixtureSources.set(p.filename+'.json',p.source.sha256);}
+const fixtureCache=new Map([['kn-ud.json',fixture]]);
+socket.addEventListener('message',async e=>{const m=JSON.parse(e.data);if(m.method!=='Fetch.requestPaused')return;const q=m.params;try{const file=q.request.url.startsWith(prefix)?q.request.url.slice(prefix.length):'';if(fixtureSources.has(file)&&q.request.method==='GET'){let bytes=fixtureCache.get(file);if(!bytes){bytes=await readFile(new URL('data/raw/'+file,root));assert.equal(createHash('sha256').update(bytes).digest('hex'),fixtureSources.get(file));fixtureCache.set(file,bytes);}requests++;await command('Fetch.fulfillRequest',{requestId:q.requestId,responseCode:200,responseHeaders:[{name:'content-type',value:'application/json'},{name:'access-control-allow-origin',value:'*'}],body:bytes.toString('base64')});}else await command('Fetch.continueRequest',{requestId:q.requestId});}catch(e){errors.push(String(e));}});
+
 await command('Page.enable');await command('Fetch.enable',{patterns:[{urlPattern:prefix+'*'}]});await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
 const noOverflow=()=>evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && [...document.querySelectorAll('.inspector-scroll,.filter-drawer:not([hidden])')].every(e=>e.scrollWidth<=e.clientWidth+1)");
 const englishLeak=()=>evaluate(`(()=>{const excluded='.language-buttons,blockquote[lang=si],blockquote[lang="pi-Sinh"],.inspector-secondary-names';const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';const found=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){const e=n.parentElement;if(e&&!e.closest(excluded)&&visible(e)&&/\\p{Script=Sinhala}/u.test(n.nodeValue))found.push(n.nodeValue.trim());}for(const e of document.querySelectorAll('[aria-label],[placeholder],[title],select option,select optgroup')){if(e.closest(excluded)||(!visible(e)&&!visible(e.closest('select')??e)))continue;for(const str of [e.getAttribute('aria-label'),e.getAttribute('placeholder'),e.getAttribute('title'),e.tagName==='OPTION'||e.tagName==='OPTGROUP'?e.label:null])if(str&&/\\p{Script=Sinhala}/u.test(str))found.push(str);}return found.slice(0,20)})()`);
@@ -33,7 +39,7 @@ try{
  await command('Page.navigate',{url:base});await wait("document.querySelector('.scene canvas')&&Number(document.querySelector('.scene')?.dataset.cameraElevation)>=35&&Number(document.querySelector('.scene')?.dataset.cameraElevation)<=40&&document.querySelectorAll('.scene-label-layer .scene-label').length>=3");
  assert.equal(await evaluate("document.documentElement.lang"),'en');
  assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))>0);
- assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))<=2*canonicalCount);
+ assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))<=13*canonicalCount);
  await wait("Number(document.querySelector('.scene').dataset.luminousGalaxies)==="+canonicalCount);
  for(const [width,height,mobile] of dimensions){
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await wait("window.innerWidth==="+width);
@@ -42,13 +48,13 @@ try{
    await wait(settledLayout(htmlLang));
    assert.equal(await evaluate("document.querySelector('.site-id h1').textContent"),t(language,'siteTitle'));
    assert.equal(await evaluate("document.querySelector('.command-launch input').placeholder"),t(language,'commandPlaceholder'));if(language==='en')assert.deepEqual(await englishLeak(),[]);
-   const lab=await labelState();assert.ok(lab.count>0);assert.ok(lab.nonoverlap);assert.ok(lab.inBounds,JSON.stringify({width,language,viewport:lab.viewport,offenders:lab.offenders}));assert.deepEqual(lab.langs,[htmlLang]);assert.ok(lab.bridge<=(mobile?4:10));
+   const lab=await labelState();assert.ok(lab.count>0);assert.ok(lab.nonoverlap);assert.ok(lab.inBounds,JSON.stringify({width,language,viewport:lab.viewport,offenders:lab.offenders}));assert.deepEqual(lab.langs,[htmlLang]);assert.ok(lab.bridge<=(mobile?4:12));
    await evaluate("document.querySelector('.filter-launch').click()");await wait("!document.querySelector('#heritage-filter-drawer').hidden");
    assert.equal(await evaluate("document.querySelector('.filter-heading h2').textContent"),t(language,'filterDrawer'));
    assert.ok(await evaluate("document.querySelector('.collection-filter optgroup').label.length>0"));
    assert.ok((await evaluate("document.querySelector('.collection-filter option[value=ud]').textContent")).includes(t(language,'verifiedLinks',{count:counts.ud.edges.toLocaleString('en-GB')})));if(language==='en')assert.deepEqual(await englishLeak(),[]);
    await evaluate("document.querySelector('.filter-heading button').click()");await evaluate("document.querySelector('.menu-launch').click()");await wait("!document.querySelector('#heritage-menu-drawer').hidden");
-   assert.equal(await evaluate("document.querySelector('#heritage-menu-heading').textContent"),t(language,'menu'));
+   assert.equal(await evaluate("document.querySelector('#heritage-menu-heading').textContent"),t(language,'menu'));assert.equal(await evaluate('getComputedStyle(document.querySelector(".heritage-hud")).display'),'none');
    assert.equal(await evaluate("document.querySelector('.journey-list button').textContent"),localizedJourney(JOURNEYS[0],language).title);if(language==='en')assert.deepEqual(await englishLeak(),[]);
    assert.ok(await noOverflow(),width+' '+language);
    await evaluate("document.querySelector('#heritage-menu-drawer .filter-heading button').click()");
@@ -56,6 +62,88 @@ try{
   }
  }
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ // Regression: use actual pointer coordinates, never HTMLElement.click(),
+ // for the new interactive 3D labels, camera controls, filters and arcs.
+ const physicalClick=async(selector)=>{
+   const q=JSON.stringify(selector);
+   await wait('Boolean(document.querySelector('+q+'))');
+   const doc=await command('DOM.getDocument');const {nodeId}=await command('DOM.querySelector',{nodeId:doc.root.nodeId,selector});if(nodeId)await command('DOM.scrollIntoViewIfNeeded',{nodeId});
+   const hitExpr='(()=>{const e=document.querySelector('+q+');if(!e)return null;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,hit=document.elementFromPoint(x,y);return {x,y,visible:r.width>0&&r.height>0,hit:Boolean(hit&&(hit===e||e.contains(hit))),actual:hit?.outerHTML.slice(0,280),target:e.outerHTML.slice(0,280)}})()';
+   let b;for(let i=0;i<25;i++){b=await evaluate(hitExpr);if(b?.visible&&b?.hit)break;await new Promise(r=>setTimeout(r,100));}
+   assert.ok(b?.visible&&b?.hit,JSON.stringify({selector,...b}));
+   await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:b.x,y:b.y});
+   await command('Input.dispatchMouseEvent',{type:'mousePressed',x:b.x,y:b.y,button:'left',buttons:1,clickCount:1});
+   await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:b.x,y:b.y,button:'left',buttons:0,clickCount:1});
+ };
+ const macroLabel='button.scene-label[data-label-id="node:tanha"]';
+ const openMacro=async()=>{await command('Page.navigate',{url:new URL('?lang=en',base).href});await wait('document.querySelector(".scene canvas")&&document.querySelector('+JSON.stringify(macroLabel)+')&&Number(document.querySelector(".sacred").dataset.visibleAttestations)>=120&&Number(document.querySelector(".sacred").dataset.visibleVerifiedEdges)>0');await wait(settledLayout('en'));await wait('document.querySelector(".scene").dataset.zoomTier==="macro"&&Number(document.querySelector(".scene").dataset.cameraDistance)>0');};
+ await openMacro();
+ await physicalClick('button.scene-label[data-label-id="node:tanha"]');
+ await wait('Boolean(document.querySelector("[data-concept-explorer=tanha]"))');
+ assert.ok(await evaluate('document.querySelector(".sacred").dataset.inspecting==="true"'));assert.equal(await evaluate('getComputedStyle(document.querySelector(".heritage-hud")).display'),'none');
+ await wait('Boolean(document.querySelector(".concept-claim-actions button"))&&Number(document.querySelector(".sacred").dataset.loadingParts)===0');
+ // The exact physical click must open the matching verified source, not a synthetic fixture.
+ const claim=JSON.parse(await evaluate('document.querySelector(".concept-claim").dataset.conceptEdge'));
+ const physicalExpected=verified.edges.find(e=>[e.source_id,e.relation_type,e.target_id,e.sutta_ref].every((x,i)=>x===claim[i])&&e.status==='verified');assert.ok(physicalExpected);
+ const claimSelector='.concept-claim[data-concept-edge='+JSON.stringify(JSON.stringify(claim))+'] .concept-claim-actions button';
+ await physicalClick(claimSelector);
+ await wait('Boolean(document.querySelector(".concept-inline-receipt"))');
+ await wait('Boolean(document.querySelector(".concept-inline-receipt blockquote[lang=si]"))');
+ assert.equal(await evaluate('document.querySelector(".concept-inline-receipt blockquote[lang=si]").textContent'),physicalExpected.evidence_quote_sinhala);
+ assert.equal(await evaluate('document.querySelector(".concept-inline-receipt blockquote[lang=pi-Sinh]").textContent'),physicalExpected.evidence_quote_pali);await wait('Number(document.querySelector(".sacred").dataset.visibleVerses)>0');console.log('physical concept, locally hydrated verse nodes and exact bilingual receipt PASS',physicalExpected.sutta_ref);
+ await openMacro();
+ await physicalClick('button.scene-label[data-label-id="node:galaxy:dhp"]');
+ await wait('document.querySelector("[data-book-dossier=dhp] .book-heading-list li")');
+ await wait('document.querySelector(".sacred").dataset.inspecting==="true"&&document.querySelector("[data-book-dossier=dhp] h3")?.textContent==="Dhammapada"');
+ await wait('(()=>{const e=document.querySelector("[data-book-dossier=dhp]");return e&&getComputedStyle(e).visibility==="visible"&&e.getBoundingClientRect().width>0})()');
+ console.log('physical book galaxy and real headings PASS',await evaluate('document.querySelector("[data-book-dossier=dhp] .book-heading-list").children.length'));
+ await physicalClick('.cosmos-breadcrumb');
+ await wait('document.querySelector('+JSON.stringify(macroLabel)+')');
+ await openMacro();
+ const before=Number(await evaluate('document.querySelector(".scene").dataset.cameraDistance'));
+ const macroConceptLabels=await evaluate('document.querySelectorAll("button.scene-label[data-emphasis=bridge]").length');
+ await physicalClick('.camera-tools button:first-child');
+ await wait('Number(document.querySelector(".scene").dataset.cameraDistance)<'+(before*.92));
+ await wait('document.querySelector(".scene").dataset.zoomTier==="meso"');
+ assert.ok(await evaluate('document.querySelectorAll("button.scene-label[data-emphasis=bridge],button.scene-label[data-emphasis=plain]").length')>macroConceptLabels);
+ const closer=Number(await evaluate('document.querySelector(".scene").dataset.cameraDistance'));
+ await command('Input.dispatchMouseEvent',{type:'mouseWheel',x:700,y:400,deltaX:0,deltaY:-320});
+ await wait('Number(document.querySelector(".scene").dataset.cameraDistance)<'+(closer*.95));
+ assert.ok(Number(await evaluate('document.querySelector(".scene").dataset.eligibleCanonical'))>=84);
+ assert.ok((await labelState()).nonoverlap);console.log('physical plus and wheel zoom, additional labels PASS');
+ const beforeMinus=Number(await evaluate('document.querySelector(".scene").dataset.cameraDistance'));
+ await physicalClick('.camera-tools button:nth-child(2)');
+ await wait('Number(document.querySelector(".scene").dataset.cameraDistance)>'+beforeMinus*1.10);
+ console.log('physical minus zoom PASS');
+ await openMacro();
+ await physicalClick('.filter-launch');
+ await wait('!document.querySelector("#heritage-filter-drawer").hidden');
+ assert.equal(await evaluate('getComputedStyle(document.querySelector(".heritage-hud")).display'),'none');
+ const ethicsSelector='.topic-pills[aria-label="'+t('en','topicFilters')+'"] button:nth-child(4)';
+ await physicalClick(ethicsSelector);
+ await wait('new URL(location.href).searchParams.get("topic")==="ethics"');
+ await wait('Number(document.querySelector(".scene").dataset.luminousGalaxies)==='+canonicalCount);
+ await physicalClick('#heritage-filter-drawer .filter-heading button');
+ await wait('document.querySelectorAll("button.scene-label[data-emphasis=book]").length==='+canonicalCount);
+ console.log('physical Filters ethics preserves all visible book titles and hides HUD PASS');
+ await openMacro();
+ // Find an actual visible on-curve sample not covered by a label or UI,
+ // and verify that its physical click opens attestation evidence.
+ const target=await evaluate('(()=>{const scene=document.querySelector(".scene");if(!scene)return null;return JSON.parse(scene.dataset.summaryHitTargets??"[]").find(p=>document.elementFromPoint(p.x,p.y)?.tagName==="CANVAS");})()');
+ assert.ok(target);
+ await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x,y:target.y});
+ await wait('!document.querySelector(".summary-tooltip").hidden');
+ const tip=await evaluate('(()=>{const e=document.querySelector(".summary-tooltip");return {id:e.dataset.summaryId,count:Number(e.dataset.summaryCount),text:e.textContent}})()');
+ assert.ok(tip.id?.startsWith('attestation:')&&tip.count>0&&tip.text.includes(String(tip.count)));
+ const [,book,concept]=tip.id.split(':');
+ const expectedCount=new Set(verified.edges.filter(e=>e.status==='verified'&&(e.source_id===concept||e.target_id===concept)&&canonicalId(core.manifest.collections,bookOf(e.sutta_ref,core.manifest.collections))===book).map(e=>e.sutta_ref)).size;
+ assert.equal(tip.count,expectedCount);
+ await command('Input.dispatchMouseEvent',{type:'mousePressed',x:target.x,y:target.y,button:'left',buttons:1,clickCount:1});
+ await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:target.x,y:target.y,button:'left',buttons:0,clickCount:1});
+ await wait('Boolean(document.querySelector("[data-attestation-summary]"))');
+ const evidence=await evaluate('(()=>{const e=document.querySelector("[data-attestation-summary]");return {book:e.dataset.attestationSummary,concept:e.dataset.attestationConcept,count:Number(e.dataset.attestationCount)}})()');
+ assert.deepEqual(evidence,{book,concept,count:expectedCount});
+ console.log('physical curved filament, tooltip and exact corpus attestation count PASS',evidence);
  await command('Page.navigate',{url:new URL('?node=feeling&collection=ud&lang=en',base).href});
  await wait("Boolean(document.querySelector('[data-concept-explorer=feeling] [data-concept-group=outcomes] .concept-claim'))");
  await evaluate("document.querySelector('[data-concept-group=outcomes] .concept-claim-actions button').click()");

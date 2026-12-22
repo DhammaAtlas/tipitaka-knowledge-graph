@@ -20,3 +20,9 @@
 
 @media (prefers-reduced-motion:no-preference){.scene-label{animation:scene-label-appear 160ms ease-out both}}
 @keyframes scene-label-appear{from{opacity:0}to{opacity:1}}
+
+.scene-label-layer button.scene-label{pointer-events:auto;cursor:pointer;min-height:0;min-width:0;padding-block:0;margin:0;touch-action:manipulation}.scene-label-layer button.scene-label:focus-visible{outline:2px solid #ffe6a8;outline-offset:2px}
+
+.summary-tooltip:not([hidden]){position:absolute;pointer-events:none;z-index:5;max-width:260px}.summary-tooltip[hidden]{display:none}
+
+.galaxy-fallback .interactive-svg-link{pointer-events:stroke;cursor:pointer;stroke-width:2}.galaxy-fallback .interactive-svg-link:hover,.galaxy-fallback .interactive-svg-link:focus{stroke-width:4;opacity:1}

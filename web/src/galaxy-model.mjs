@@ -3,12 +3,12 @@ import {canonicalGroups,canonicalId,scopePacks} from './canonical-books.mjs';
 
 const TAU=2*Math.PI,GOLDEN=Math.PI*(3-Math.sqrt(5));
 const HERITAGE_COLORS=['#E9B75C','#55C6B3','#D87963','#A5C672','#71C5ED','#C8A0DB','#E29B71','#EEA7B6','#80D2CE','#B8A1F1','#E7D395','#E39978'];
-export const DEFAULT_HUB_LABEL_LIMIT=10;
+export const DEFAULT_HUB_LABEL_LIMIT=12;
 export const CORE_HUB_ORDER=Object.freeze(['nibbana','tanha','dukkha','citta','panna','sati','sila','metta','kamma','appamada']);
 export const isFlagshipHub=id=>id==='nibbana'||id==='tanha';
 const coreRank=id=>CORE_HUB_ORDER.includes(id)?CORE_HUB_ORDER.indexOf(id):999;
 export const GALAXY_CLEARANCE_RADIUS=153;
-export const OVERVIEW_ARCS_PER_BOOK=2;
+export const OVERVIEW_ARCS_PER_BOOK=13;
 // These stars are a renderer-only visual encoding of verified receipt and
 // sutta totals, never navigable records, graph edges or source evidence.
 const cap=(value,min,max)=>Math.min(max,Math.max(min,value));
@@ -63,7 +63,7 @@ export function defaultGalaxyLabels(graph){
  return new Set(labels.slice(0,rootCount?DEFAULT_HUB_LABEL_LIMIT:0).map(n=>n.id));
 }
 export const showGalaxyNodeLabel=({heading,focused,hovered,ranked,canonical,topic,zoom})=>
- Boolean(heading||focused||hovered||ranked||(canonical&&(topic!=='all'||zoom>=1.18)));
+ Boolean(heading||focused||hovered||ranked||(canonical&&(topic!=='all'||zoom>=1.30)));
 
 export function galaxyOverview(graph,showContext=false){
  const groups=canonicalGroups(graph.books), allowed=new Set(scopePacks(graph.collection,graph.books));
@@ -76,7 +76,7 @@ export function galaxyOverview(graph,showContext=false){
   for(const pack of graph.memberships.get(h.id)??[]){
    if(!allowed.has(pack))continue;
    const b=canonicalId(graph.books,pack);
-   books.set(b,(books.get(b)??0)+(graph.entityAttestations?.get(h.id)?.get(pack)??1));
+   books.set(b,(books.get(b)??0)+(graph.entityAttestations?.get(h.id)?.get(pack)??0));
   }
   supports.set(h.id,books);
  }
@@ -120,10 +120,10 @@ export function galaxyOverview(graph,showContext=false){
       const dx=1.1*radius*Math.cos(t),dy=(singleEntity?.82:.54)*radius*Math.sin(t);
       body(n,point(x+dx*Math.cos(a)-dy*Math.sin(a),y+dx*Math.sin(a)+dy*Math.cos(a),z+(singleEntity?36:23)*Math.sin(t)*Math.sqrt(f)),g);
    });
-   const seen=center.filter(n=>supports.get(n.id).has(g.id)).sort((a,b)=>Number(b.id==='nibbana')-Number(a.id==='nibbana')||supports.get(b.id).get(g.id)-supports.get(a.id).get(g.id)||a.id.localeCompare(b.id)).slice(0,OVERVIEW_ARCS_PER_BOOK);
+   const seen=center.filter(n=>(supports.get(n.id).get(g.id)??0)>0).sort((a,b)=>Number(b.id==='nibbana')-Number(a.id==='nibbana')||supports.get(b.id).get(g.id)-supports.get(a.id).get(g.id)||a.id.localeCompare(b.id)).slice(0,OVERVIEW_ARCS_PER_BOOK);
    // Only representative concept/book attestation aggregates are drawn in the idle overview.
    // The actual per-concept receipt count and complete verified graph remain unchanged.
-   for(const [index,n] of seen.entries())filaments.push({id:'attestation:'+g.id+':'+n.id,source_id:n.id,target_id:id,color:index===0?'#DDB75E':g.color,count:supports.get(n.id).get(g.id),arcIndex:index});
+   for(const [index,n] of seen.entries())filaments.push({id:'attestation:'+g.id+':'+n.id,source_id:n.id,target_id:id,color:index===0?'#DDB75E':g.color,count:supports.get(n.id).get(g.id),arcIndex:index,book:g.id});
  });
  const edges=graph.edges.filter(e=>isSemantic(e,graph)&&nodes.has(e.source_id)&&nodes.has(e.target_id));
  return {...graph,nodes,edges,positions,filaments,decorations,galaxyFrame:frame};

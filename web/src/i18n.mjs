@@ -1,6 +1,7 @@
 import {paliInterface} from './pali-interface.mjs';
 /** UI text only. Do not pass source excerpts or editorial metadata to t(). */
 const copy={
+ backFullCosmos:['සම්පූර්ණ මන්දාකිණි දර්ශනයට ආපසු','Back to Full Cosmos'],
  summaryArcCount:['සාක්ෂි සාරාංශ රේඛා {count}','{count} evidence-summary arcs'],arcAttestations:['තෝරාගත් සාරාංශවල ද්විභාෂික සඳහන්වීම් {count}','Selected summary arcs: {count} concept–receipt attestations'],
  menu:['මෙනුව','Menu'],closeMenu:['මෙනුව වසන්න','Close menu'],activeFilters:['සක්‍රිය පෙරහන් {count}','{count} active filters'],
  resetFilters:['පෙරහන් යළි සකසන්න','Reset filters'],relationFilters:['සබඳතා වර්ග','Relation families'],relationAll:['සියලු සබඳතා','All relations'],relationCausal:['හේතු හා ප්‍රත්‍ය','Causal & conditional'],relationRelease:['දුරු කිරීම හා විමුක්තිය','Restraint & release'],relationContrast:['සැසඳීම් හා විස්තර','Comparison & description'],relationLexical:['පාඨ සඳහන්වීම්','Text attestations'],relationScopeNote:['දර්ශනයේ සබඳතා පමණක් පෙරහන් කරයි; මූලාශ්‍ර සහ මඟ වෙනස් නොවේ.','Filters displayed links only; receipts and path rules stay unchanged.'],nikayaDn:['දීඝ නිකාය','Dīgha Nikāya'],nikayaMn:['මජ්ඣිම නිකාය','Majjhima Nikāya'],nikayaSn:['සංයුත්ත නිකාය','Saṃyutta Nikāya'],nikayaAn:['අංගුත්තර නිකාය','Aṅguttara Nikāya'],nikayaKn:['ඛුද්දක නිකාය','Khuddaka Nikāya'],toolsMenu:['ගවේෂණ මෙවලම්','Exploration tools'],flyMenu:['මඟ ඔස්සේ ගමන් කරන්න','Fly Path'],reportMenu:['තහවුරු කිරීමේ වාර්තාව','Verification report'],menuCompare:['ග්‍රන්ථ අතර සැසඳීම','Cross-book comparison'],
@@ -219,6 +220,7 @@ const collections={
 export const chromeLanguage=lang=>['en','english'].includes(lang)?'en':['pi','pali'].includes(lang)?'pi':'si';
 const at=(options,lang)=>options?.[chromeLanguage(lang)==='en'?1:0];
 const paliChrome={
+ backFullCosmos:'පුන සබ්බගන්ථමණ්ඩලං',
  summaryArcCount:'පමාණසඞ්ඛෙපරෙඛා {count}',arcAttestations:'චිතසඞ්ඛෙපෙසු ධම්මපාඨනිද්දෙසා {count}',
  menu:'උපකරණානි',closeMenu:'උපකරණානි සංවරථ',activeFilters:'පවත්තවිභාගා {count}',
  resetFilters:'පුන පඨමවිභාගා',relationFilters:'සම්බන්ධවිභාගා',relationAll:'සබ්බසම්බන්ධා',relationCausal:'හෙතූ පච්චයා ච',relationRelease:'සංවරො විමුත්ති ච',relationContrast:'උපමා නිද්දෙසා ච',relationLexical:'පාඨනිද්දෙසා',relationScopeNote:'දිස්සමානා සම්බන්ධා විභජීයන්ති; මූලපාඨමග්ගා න පරිවත්තන්ති.',nikayaDn:'දීඝනිකායො',nikayaMn:'මජ්ඣිමනිකායො',nikayaSn:'සංයුත්තනිකායො',nikayaAn:'අඞ්ගුත්තරනිකායො',nikayaKn:'ඛුද්දකනිකායො',toolsMenu:'විචයූපකරණානි',flyMenu:'මග්ගගමනං',reportMenu:'පමාණිතගණනා',menuCompare:'නානාගන්ථූපපරික්ඛා',

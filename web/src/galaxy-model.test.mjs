@@ -54,7 +54,9 @@ for(const [fixture,root] of fixtures)test('default overview opens every indexed 
  assert.ok(v.filaments.some(f=>f.target_id==='galaxy:thag'&&f.source_id==='nibbana'));
  for(const e of v.edges)assert.ok(g.edges.includes(e)&&g.anchors.has(e.sutta_ref));
  assert.ok(v.filaments.every(e=>!e.status&&!e.sutta_ref&&!e.relation_type));
- assert.ok(v.filaments.length<=roots.length*2);
+ assert.ok(v.filaments.length<=roots.length*13);
+ assert.ok(v.filaments.length>=roots.length*10);
+ assert.equal(new Set(v.filaments.map(f=>f.id)).size,v.filaments.length);
  for(const f of v.filaments){
    const expected=[...(g.entityAttestations.get(f.source_id)??new Map())].filter(([pack])=>(g.books[pack].canonical_book??pack)===f.target_id.slice(7)).reduce((n,[,count])=>n+count,0);
    assert.equal(f.count,expected,f.id);assert.ok(f.count>0);
@@ -121,12 +123,12 @@ test('default hub labels prioritize all-book bridges, then descending degree, an
   links.set(id,[]);entityAttestations.set(id,new Map([['one',i]]));
  }
  const ranked=[...defaultGalaxyLabels({nodes,memberships,links,entityAttestations,books})];
- assert.equal(ranked.length,10);
+ assert.equal(ranked.length,12);
  assert.deepEqual(ranked.slice(0,3),['c01','c00','c22']);
  assert.equal(ranked.includes('c23'),false);
  const idle={topic:'all',zoom:1,canonical:true};
  assert.equal(showGalaxyNodeLabel(idle),false);
- for(const change of [{zoom:1.2},{topic:'mind'},{hovered:true},{focused:true},{heading:true},{ranked:true}])
+ for(const change of [{zoom:1.4},{topic:'mind'},{hovered:true},{focused:true},{heading:true},{ranked:true}])
   assert.equal(showGalaxyNodeLabel({...idle,...change}),true);
 });
 test('dynamic ring clears all neighboring cluster bounds for 20–32 books',()=>{

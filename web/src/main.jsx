@@ -1,5 +1,5 @@
 import {nikayaInventory,nikayaLabelKey,RELATION_FAMILIES,filterRelationView} from './filter-model.mjs';
-import {canonicalGroups,canonicalName,bookScope} from './canonical-books.mjs';
+import {canonicalGroups,canonicalName,bookScope,canonicalId} from './canonical-books.mjs';
 import {galaxyOverview,displayedGalaxyLinks} from './galaxy-model.mjs';
 import {parseUrlState,serializeUrlState} from './url-state.mjs';
 import {JOURNEYS,resolveJourney} from './journeys.mjs';
@@ -35,6 +35,7 @@ function App() {
  const [lazyTitles,setLazyTitles]=useState([]);
  const [commandOpen,setCommandOpen]=useState(false),[commandBusy,setCommandBusy]=useState(false),[commandError,setCommandError]=useState('');
  const [verseLocal,setVerseLocal]=useState({enabled:false,book:''});
+ const [selectedGalaxy,setSelectedGalaxy]=useState(''),[selectedAttestation,setSelectedAttestation]=useState(null);
  const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,retry]=useState(0),[language,lang]=useState(()=>initialLanguage(location.search)),[query,search]=useState(''),[selected,select]=useState(initial.node?{kind:'node',id:initial.node}:null),[receipt,receiptId]=useState(''),[receiptOverride,setReceiptOverride]=useState(null),[a,setA]=useState(initial.from),[b,setB]=useState(initial.to),[computed,setComputed]=useState(null);
  const [journeyId,chooseJourney]=useState(initial.journey??''),[shareStatus,setShareStatus]=useState('');
  const loader=useMemo(()=>createGraphLoader(),[attempt]);
@@ -97,13 +98,19 @@ function App() {
  };
  const showReceipt=()=>requestAnimationFrame(()=>drawer.current?.scrollIntoView({behavior:reduceMotion()?'instant':'smooth',block:'nearest'}));
  const drawer=useRef(null), initialApplied=useRef(false), shareInput=useRef(null);
- const clearSelection=()=>{setFlyEdgeId(null);select(null);receiptId('');setReceiptOverride(null);setJourneyStep(-1);setVerseLocal({enabled:false,book:''});};
- const pick=(kind,id)=>{
+ const clearSelection=()=>{setSelectedGalaxy('');setSelectedAttestation(null);setFlyEdgeId(null);select(null);receiptId('');setReceiptOverride(null);setJourneyStep(-1);setVerseLocal({enabled:false,book:''});};
+ const pick=(kind,id,{hydrate=true}={})=>{
+   setSelectedGalaxy('');setSelectedAttestation(null);
    requestEpoch.current++;setFlyEdgeId(null);
    chooseJourney('');setJourneyStep(-1);setVerseLocal({enabled:false,book:''});
    if(kind==='node'){
      if(isContextual(data?.nodes.get(id)))setMode('contextual');
      setComputed(null);setA('');setB('');
+     const chosen=data?.nodes.get(id);
+     if(hydrate&&mode==='galaxy'&&chosen?.node_tier==='canonical'){
+       const pack=[...data.entityAttestations.get(id)??[]].filter(([p,count])=>count>0&&scopeIds.includes(p)).sort((a,b)=>b[1]-a[1])[0]?.[0];
+       if(pack){setVerseLocal({enabled:true,book:pack});if(!loader.hasBook(pack))fetchPart(pack);}
+     }
    }else{
      const e=data?.edges.find(x=>x.id===id);
      if(e&&[e.source_id,e.target_id].some(id=>isContextual(data.nodes.get(id))))setMode('contextual');
@@ -181,6 +188,14 @@ function App() {
    const missing=[...new Set(journeyBooks)].filter(book=>!loader.hasOverview(book));
    if(missing.length)fetchOverview(missing);
  },[journeyId,Boolean(data),loader,fetchOverview]);
+ // Load one lightweight overview per canonical book only after first core render.
+ // This adds real semantic edges without bulk-fetching verse shards.
+ useEffect(()=>{if(!data||mode!=='galaxy'||collection!=='all')return;
+   const representative=groups.map(g=>g.packs[0]).filter(id=>id&&!loader.hasOverview(id));
+   if(!representative.length)return;
+   const timer=setTimeout(()=>fetchOverview(representative),350);
+   return()=>clearTimeout(timer);
+ },[Boolean(data),mode,collection,fetchOverview,loader]);
  const commandNodes=useMemo(()=>[...nodes,...lazyTitles.filter(n=>!data?.nodes.has(n.id)&&scopeIds.includes(bookForReference(n.id,books)))],[nodes,lazyTitles,data,scopeIds,books]);
  const commands=useMemo(()=>commandOptions({query,nodes:commandNodes,books,counts:data?.collectionCounts,scope:collection,language,journeys}),[query,commandNodes,books,data?.collectionCounts,collection,language,journeys]);
  const chooseCommand=async item=>{
@@ -228,13 +243,14 @@ function App() {
  // renderer's graph identity constant while stepping; changing the selected
  // receipt must not destroy the camera/scene and restart the simulation.
  const flyActive=Boolean(flyEdgeId&&(path?.edges?.includes(flyEdgeId)||journeyEdgeIds.includes(flyEdgeId)));
- const sceneSelection=flyActive?null:selected,sceneEdge=flyActive?null:edge;
+ const sceneSelection=useMemo(()=>flyActive?null:selectedGalaxy?{kind:'node',id:'galaxy:'+selectedGalaxy}:selected,[flyActive,selectedGalaxy,selected]),sceneEdge=flyActive?null:edge;
  const rawVisible=useMemo(()=>{
    if(!baseVisible||!scoped)return baseVisible;
    if(mode==='galaxy'&&topic==='all'&&!sceneSelection&&!path&&!journeyEdgeIds.length&&!verseEnabled)return baseVisible;
    const clean=mode==='canonical'?expandCanonicalFocus(baseVisible,scoped,{showAll:true}):baseVisible;
    const themed=applyTopic(scoped,topic);
-   const focused=mode==='galaxy'&&topic!=='all'?galaxyOverview({...scoped,nodes:new Map([...scoped.nodes].filter(([id,n])=>['Sutta','Vagga'].includes(n.type)||themed.nodes.has(id)))}):mode==='galaxy'?clean:applyTopic(clean,topic);
+   const matchingBooks=new Set([...themed.nodes.keys()].flatMap(id=>[...scoped.entityAttestations.get(id)??[]].filter(([,n])=>n>0).map(([pack])=>canonicalId(books,pack))));
+   const focused=mode==='galaxy'&&topic!=='all'?{...clean, nodes:new Map([...clean.nodes].map(([id,n])=>[id,{...n,topicDim:n.type==='Collection'?!matchingBooks.has(id.slice(7)):!['Vagga','Sutta'].includes(n.type)&&!themed.nodes.has(id)}])),filaments:clean.filaments.map(f=>({...f,dim:!themed.nodes.has(f.source_id)})),edges:clean.edges.filter(e=>themed.nodes.has(e.source_id)&&themed.nodes.has(e.target_id))}:mode==='galaxy'?clean:applyTopic(clean,topic);
    const nodeIds=[...(path?.nodes??[]),...(sceneSelection?.kind==='node'?[sceneSelection.id]:[])];
    if(sceneEdge)nodeIds.push(sceneEdge.source_id,sceneEdge.target_id);
    const edgeIds=[...(path?.edges??[]),...journeyEdgeIds,...(sceneEdge?[sceneEdge.id]:[])];
@@ -323,6 +339,36 @@ function App() {
    return [{book:group.id,title:packs.length===1&&collection!=='all'&&collection===packs[0]?collectionLabel(packs[0],language,books):canonicalName(group,language),count:total(group.id==='dhp'?'receipts':'suttas'),rows:total('receipts')}];
  });
  const setScope=value=>{requestEpoch.current++;setCollection(value);clearSelection();chooseJourney('');setComputed(null);setA('');setB('');};
+ const selectGalaxy=id=>{
+   const group=groups.find(g=>g.id===id);if(!group)return;
+   setScope(bookScope(id));setSelectedGalaxy(id);setMode('galaxy');
+   toggleFilters(false,false);toggleMenu(false,false);openInspector();inspectorTop();
+   const missing=group.packs.filter(pack=>!loader.hasOverview(pack));if(missing.length)fetchOverview(missing);
+ };
+ const selectAttestation=id=>{
+   const f=visible.filaments?.find(e=>e.id===id);if(!f)return;
+   const group=groups.find(g=>g.id===f.book);if(!group)return;
+   setScope(bookScope(group.id));pick('node',f.source_id,{hydrate:false});setSelectedAttestation({book:group.id,concept:f.source_id,count:f.count});
+   const packs=group.packs.filter(pack=>data.entityAttestations.get(f.source_id)?.get(pack)>0);
+   const missing=packs.filter(pack=>!loader.hasOverview(pack));if(missing.length)fetchOverview(missing);
+   // Exact lexical receipts are loaded only for one attesting pack, not the whole corpus.
+   const first=packs.sort((a,b)=>(data.entityAttestations.get(f.source_id)?.get(b)??0)-(data.entityAttestations.get(f.source_id)?.get(a)??0))[0];
+   if(first){setVerseLocal({enabled:true,book:first});if(!loader.hasBook(first))fetchPart(first);}
+ };
+ const handleZoomTier=(tier,id)=>{
+   if(tier!=='micro'||mode!=='galaxy'||verseLocal.enabled&&selected?.kind==='node')return;
+   const focus=selected?.kind==='node'?selected.id:id;
+   if(!focus||focus.startsWith('galaxy:'))return;
+   const n=data.nodes.get(focus);if(!n||!['Concept','Person'].includes(n.type))return;
+   if(selected?.id!==focus)pick('node',focus);
+   const packs=verseBooks(scoped,focus,collection);
+   const best=packs.sort((a,b)=>(data.entityAttestations.get(focus)?.get(b)??0)-(data.entityAttestations.get(focus)?.get(a)??0))[0];
+   if(best){setVerseLocal({enabled:true,book:best});if(!loader.hasBook(best))fetchPart(best);}
+ };
+ const galaxyGroup=groups.find(g=>g.id===selectedGalaxy);
+ const galaxyDossier=galaxyGroup?{group:galaxyGroup,summary:galaxyGroup.packs.reduce((tot,pack)=>{const cnt=data?.collectionCounts?.[pack]??{};return {edges:tot.edges+(cnt.edges??0),receipts:tot.receipts+(cnt.receipts??0),suttas:tot.suttas+(cnt.suttas??0)};},{edges:0,receipts:0,suttas:0}),headings:[...scoped.nodes.values()].filter(n=>['Vagga','Sutta'].includes(n.type))}:null;
+ const backToCosmos=()=>{setScope('all');setMode('galaxy');closeInspector(false);};
+ const selectHeading=id=>{const pack=bookForReference(id,books);if(pack&&!loader.hasBook(pack))fetchPart(pack);pick('node',id);};
  const resetFilters=()=>{setRelationFamily('all');setTopic('all');selectMode('galaxy');setScope('all');};
  const chooseRelation=family=>{setRelationFamily(family);clearSelection();chooseJourney('');setComputed(null);setA('');setB('');};
  const openPathMenu=()=>{toggleFilters(false,false);toggleMenu(false,false);openInspector(true);requestAnimationFrame(()=>{if(pathFocus.current){pathFocus.current.open=true;pathFocus.current.scrollIntoView({block:'start'});pathFocus.current.querySelector('summary')?.focus();}});};
@@ -348,11 +394,11 @@ function App() {
  const inspectorJourney=displayJourney?{title:displayJourney.title,description:displayJourney.description,steps:journeySteps,activeIndex:journeyStep,onStep:index=>openJourneyStep(journey.steps[index],index,false),onClose:closeJourney}:null;
  const pathControls={from:a,to:b,options,setFrom:value=>{requestEpoch.current++;setA(value);setComputed(null);},setTo:value=>{requestEpoch.current++;setB(value);setComputed(null);},computed,path,routeSteps,
   activeIndex:routeSteps.findIndex(step=>step.id===selected?.id),onStep:index=>{const step=routeSteps[index];if(step?.edge){select({kind:'edge',id:step.id});receiptId('');setReceiptOverride(null);}},onFind:()=>{clearSelection();showPath();},onClear:clearPath};
- return <div className="sacred" data-label-language={language} data-view-mode={mode} data-inspecting={inspecting} data-filter-open={filtersOpen} data-menu-open={menuOpen} data-active-filters={activeFilterCount} data-relation-family={relationFamily} data-visible-links={displayed.total} data-visible-verified-edges={displayed.edges} data-visible-attestations={displayed.filaments} data-visible-verses={visible?[...visible.nodes.values()].filter(isVerse).length:0}>
+ return <div className="sacred" data-label-language={language} data-view-mode={mode} data-inspecting={inspecting} data-filter-open={filtersOpen} data-menu-open={menuOpen} data-active-filters={activeFilterCount} data-loading-parts={loadingParts} data-relation-family={relationFamily} data-visible-links={displayed.total} data-visible-verified-edges={displayed.edges} data-visible-attestations={displayed.filaments} data-visible-verses={visible?[...visible.nodes.values()].filter(isVerse).length:0}>
   <main className="cosmos-floor" aria-label={l('graphRegion')}>
    {error?<div className="scene-state glass" role="alert"><h2>{l(error==='mismatch'?'dataMismatch':'loadError')}</h2><button type="button" onClick={()=>error==='mismatch'?location.reload():retry(n=>n+1)}>{l(error==='mismatch'?'reloadData':'retry')}</button></div>:
     !data?<div className="scene-state glass" role="status">{l('loading')}</div>:
-    visible.nodes.size?<Cosmos data={visible} flyEdgeId={flyActive?flyEdgeId:null} pick={(kind,id)=>{if(kind==='node'&&id.startsWith('galaxy:')){setScope(bookScope(id.slice(7)));return;}const pack=kind==='node'?bookForReference(id,books):null;if(pack&&!data.loadedBooks.has(pack))fetchPart(pack);pick(kind,id);}} path={path} selected={selected} language={language} mode={mode} topic={topic} inspecting={inspecting} filtersOpen={filtersOpen||menuOpen} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>{toggleFilters(false,false);toggleMenu(false,false);openInspector(true);}}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
+    visible.nodes.size?<Cosmos data={visible} flyEdgeId={flyActive?flyEdgeId:null} pick={(kind,id)=>{if(kind==='attestation'){selectAttestation(id);return;}if(kind==='node'&&id.startsWith('galaxy:')){selectGalaxy(id.slice(7));return;}const pack=kind==='node'?bookForReference(id,books):null;if(pack&&!data.loadedBooks.has(pack))fetchPart(pack);pick(kind,id);}} onZoomTier={handleZoomTier} path={path} selected={sceneSelection} language={language} mode={mode} topic={topic} inspecting={inspecting} filtersOpen={filtersOpen||menuOpen} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>{toggleFilters(false,false);toggleMenu(false,false);openInspector(true);}}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
   </main>
   <header className="masthead glass">
    <div className="site-id"><h1>{l('siteTitle')}</h1><span className="eyebrow">{l('collectionCount',{count:groups.length})}{data&&<> · {l('verifiedLinks',{count:number(data.corpusCounts?.edges??totalEdges??scoped.edges.length)})}</>}</span></div>
@@ -404,7 +450,7 @@ function App() {
    </section>
   </>}
   {data&&<InspectorPanel {...{language,inspecting,fontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,data,books,loader,scoped,node,edge,shown,selected,citations,unloadedFocusBooks,fetchPart,fetchOverview,followConnection,verseLens,pathControls}}
-   flyFocus={setFlyEdgeId} onFontSize={setFontSize} onSelectReceipt={setActiveReceipt} journey={inspectorJourney}/>}
+   galaxyDossier={galaxyDossier} selectedAttestation={selectedAttestation} backToCosmos={backToCosmos} selectHeading={selectHeading} flyFocus={setFlyEdgeId} onFontSize={setFontSize} onSelectReceipt={setActiveReceipt} journey={inspectorJourney}/>}
 
  </div>;
 }
