@@ -36,6 +36,13 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
   const compactGalaxyLabels=new Set([...galaxyLabels].slice(0,4));
   const cluster=mode==='full'&&data.collection!=='all'?mainCluster(data):null;
   const mark=()=>{dirty=true;};
+  const invalidateLabelLayout=()=>{
+    // The CSS viewport can change before the throttled projection frame.
+    // Never retain the old coordinate DOM while waiting for a new layout.
+    for(const el of labelEls.values())el.remove();
+    labelEls.clear();previous=new Map();mark();
+    if(layer.current){delete layer.current.dataset.layoutWidth;delete layer.current.dataset.layoutHeight;delete layer.current.dataset.layoutLocale;}
+  };
   const medium=window.matchMedia('(prefers-reduced-motion: reduce)');
   const updateMotion=()=>{if(g){g.controls().autoRotate=live.current.orbiting&&!medium.matches&&!focusSet.active;g.linkDirectionalParticleWidth(medium.matches?0:1.3);}mark();};
   const fit=(duration=450,all=false)=>{
@@ -296,9 +303,20 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       const result={caption:text,width:Math.max(22,Math.min(cap,Math.ceil(metrics.measureText(text).width)+13)),height:Math.ceil(font*1.32+7)};
       if(measurements.size>2400)measurements.clear();measurements.set(k,result);return result;
     };
+    const syncViewport=()=>{
+      const rect=host.current?.getBoundingClientRect();if(!rect)return false;
+      const w=Math.floor(rect.width),h=Math.floor(rect.height);
+      if(!w||!h||w===width&&h===height)return false;
+      invalidateLabelLayout();width=w;height=h;baseline=0;
+      updateMaxDistance();g.width(width).height(height);mark();
+      if(settled)focus(true);
+      return true;
+    };
     const refresh=(now)=>{
       if(!alive)return;
       frame=requestAnimationFrame(refresh);
+      // Observe actual host dimensions, even if ResizeObserver delivery lags.
+      syncViewport();
       const interval=mode==='full'?115:74;if(now-last<interval)return;
       updateProjection();
       const camera=g.camera(),position=camera.position,rotation=camera.quaternion;
@@ -358,7 +376,23 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         el.dataset.emphasis=n.emphasis;
         el.style.transform='translate3d('+n.left+'px,'+n.top+'px,0)';el.style.width=n.width+'px';el.style.height=n.height+'px';el.style.fontSize=n.font+'px';
       }
-      const hidden=result.hiddenMandatory.length+offscreenFocused;
+      // A final DOM geometry check is intentionally after every width/height/
+      // transform write: CSS fonts or browser rounding can differ from the
+      // projected rectangle. Remove (never clip) any invalid caption.
+      const layerBox=labels.getBoundingClientRect();
+      const left=Math.max(0,layerBox.left),top=Math.max(0,layerBox.top);
+      const right=Math.min(window.innerWidth,layerBox.right),bottom=Math.min(window.innerHeight,layerBox.bottom);
+      let clippedMandatory=0;
+      const actual=[...labelEls].map(([id,el])=>({id,el,box:el.getBoundingClientRect()}));
+      const positioned=new Map(result.labels.map(n=>[n.id,n]));
+      for(const {id,el,box} of actual){
+        if(box.left<left||box.top<top||box.right>right||box.bottom>bottom){
+          const n=positioned.get(id);if(n?.selected||n?.endpoint||n?.path||n?.neighbor)clippedMandatory++;
+          el.remove();labelEls.delete(id);previous.delete(id);
+        }
+      }
+      labels.dataset.layoutWidth=String(width);labels.dataset.layoutHeight=String(height);labels.dataset.layoutLocale=lang;
+      const hidden=result.hiddenMandatory.length+offscreenFocused+clippedMandatory;
       labels.dataset.hiddenMandatory=hidden;
       if(crowding.current){
         crowding.current.hidden=hidden===0;
@@ -367,15 +401,17 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       labels.dataset.focusNodes=focusSet.nodeIds.size;
     };
     const motionChange=()=>{style();};medium.addEventListener('change',motionChange);parts.push({dispose:()=>medium.removeEventListener('change',motionChange)});
-    observer=new ResizeObserver(([entry])=>{const r=entry.contentRect;if(r.width&&r.height){width=r.width;height=r.height;updateMaxDistance();g.width(width).height(height);mark();if(settled)focus(true);}});
-    observer.observe(host.current);
+    const onViewportResize=()=>{invalidateLabelLayout();syncViewport();};
+    window.addEventListener('resize',onViewportResize);parts.push({dispose:()=>window.removeEventListener('resize',onViewportResize)});
+    observer=new ResizeObserver(()=>{syncViewport();});
+    observer.observe(host.current);syncViewport();
     document.fonts?.load('650 12px "Noto Sans Sinhala"','සිංහල').then(()=>{if(alive){measurements.clear();mark();}}).catch(()=>{});
     style();frame=requestAnimationFrame(refresh);
    } catch {
     if(alive)fail(true);
    }
   })();
-  return()=>{alive=false;cancelAnimationFrame(frame);cancelAnimationFrame(fade);clearTimeout(timer);observer?.disconnect();for(const el of labelEls.values())el.remove();parts.forEach(item=>item.dispose());g?._destructor?.();api.current={};};
+  return()=>{alive=false;cancelAnimationFrame(frame);cancelAnimationFrame(fade);clearTimeout(timer);observer?.disconnect();invalidateLabelLayout();parts.forEach(item=>item.dispose());g?._destructor?.();api.current={};};
  },[data,mode]);
  useEffect(()=>{api.current.style?.();api.current.focus?.(true);},[path,selected,journeyEdgeIds,flyEdgeId]);
  useEffect(()=>{api.current.orbit?.();},[orbiting]);
