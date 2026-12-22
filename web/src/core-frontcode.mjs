@@ -5,7 +5,7 @@ const encoding='front-code-v2';
 const labelColumns=[0,2,3,4];
 const bad=()=>{throw Error('Invalid front-coded graph core.');};
 function transform(core,decode,localLabels=true){
- if(core.record_encoding!=='column-records-v4'||!Array.isArray(core.nodes)||
+ if(!['column-records-v4','varint-columns-v5'].includes(core.record_encoding)||!Array.isArray(core.nodes)||
     !Array.isArray(core.edges)||core.edges.length!==3||!Array.isArray(core.edges[2]))bad();
  const nodes=[];
  for(const raw of core.nodes){

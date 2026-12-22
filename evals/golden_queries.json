@@ -239,6 +239,9 @@
     {"id": "path-bv13-dispels-delusion", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "moha", "directed": true, "collection": "bv-13-15"}, "expect": {"kind": "path", "first": ["buddha", "quells", "moha", "bv13.13#s02"], "direction": "forward"}},
     {"id": "receipt-bv17-translation-range", "tool": "get_verse_receipt", "args": {"ref": "bv16.17#s01", "collection": "bv-16-18"}, "expect": {"kind": "receipt", "ref": "bv16.17#s01", "anchor": "kn-bv/84-1", "anchor_end": "kn-bv/84-2"}},
     {"id": "receipt-bv18-closing", "tool": "get_verse_receipt", "args": {"ref": "bv16.18#s37", "collection": "bv-16-18"}, "expect": {"kind": "receipt", "ref": "bv16.18#s37", "anchor": "kn-bv/90-12"}},
-    {"id": "path-bv18-dispels-ignorance", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "ignorance", "directed": true, "collection": "bv-16-18"}, "expect": {"kind": "path", "first": ["buddha", "quells", "ignorance", "bv16.18#s02"], "direction": "forward"}}
+    {"id": "path-bv18-dispels-ignorance", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "ignorance", "directed": true, "collection": "bv-16-18"}, "expect": {"kind": "path", "first": ["buddha", "quells", "ignorance", "bv16.18#s02"], "direction": "forward"}},
+    {"id": "receipt-bv19-first", "tool": "get_verse_receipt", "args": {"ref": "bv19.19#s01", "collection": "bv-19-21"}, "expect": {"kind": "receipt", "ref": "bv19.19#s01", "anchor": "kn-bv/91-1"}},
+    {"id": "receipt-bv21-last", "tool": "get_verse_receipt", "args": {"ref": "bv19.21#s42", "collection": "bv-19-21"}, "expect": {"kind": "receipt", "ref": "bv19.21#s42", "anchor": "kn-bv/102-9"}},
+    {"id": "path-bv19-ignorance", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "ignorance", "directed": true, "collection": "bv-19-21"}, "expect": {"kind": "path", "first": ["buddha", "quells", "ignorance", "bv19.19#s02"], "direction": "forward"}}
   ]
 }

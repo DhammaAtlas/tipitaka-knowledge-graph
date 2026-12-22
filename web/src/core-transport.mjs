@@ -13,7 +13,8 @@ const edgeFields=[...edgeRequired,'editorial_scope','editorial_conditions'];
 const legacyEncoding='record-tuples-v1';
 const indexedEncoding='indexed-records-v2';
 const deltaEncoding='delta-records-v3';
-export const coreRecordEncoding='column-records-v4';
+const fixedColumnEncoding='column-records-v4';
+export const coreRecordEncoding='varint-columns-v5';
 
 const nonempty=x=>typeof x==='string'&&Boolean(x.trim());
 const textOrNull=x=>x===null||typeof x==='string';
@@ -29,17 +30,42 @@ function encode(record,required,fields){
 const decode=(row,fields)=>Object.fromEntries(fields.flatMap((key,i)=>row[i]===null?[]:[[key,row[i]]]));
 
 const malformed=()=>{throw Error('Invalid encoded core columns.');};
-function packColumn(values){
- const strings=values.map(x=>x.toString(36));
- const width=strings.reduce((m,v)=>Math.max(m,v.length),1);
- return [width,strings.map(v=>v.padStart(width,'0')).join('')];
+// Base 31 little-endian digits: the upper half of the alphabet marks continuation.
+const digits='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function packColumn(values,delta){
+ let previous=0;
+ return values.map(value=>{
+  const diff=value-previous;previous=value;
+  let n=delta?(diff>=0?2*diff:-2*diff-1):value,text='';
+  while(n>=31){text+=digits[31+n%31];n=Math.floor(n/31);}
+  return text+digits[n];
+ }).join('');
 }
-function unpackColumns(columns){
+function unpackVariableColumn(data,n,delta){
+ if(typeof data!=='string'||data.length<n||data.length>n*11)malformed();
+ const values=[];
+ let value=0,place=1,previous=0;
+ for(const ch of data){
+  const digit=digits.indexOf(ch);
+  if(digit<0||values.length>=n)malformed();
+  value+=(digit%31)*place;
+  if(!Number.isSafeInteger(value))malformed();
+  if(digit>=31){place*=31;if(!Number.isSafeInteger(place))malformed();continue;}
+  if(place!==1&&digit===0)malformed(); // Nonminimal representations.
+  const next=delta?previous+(value%2?-(value+1)/2:value/2):value;
+  if(!Number.isSafeInteger(next)||next<0)malformed();
+  previous=next;values.push(next);value=0;place=1;
+ }
+ if(place!==1||values.length!==n)malformed();
+ return values;
+}
+function unpackColumns(columns,variable){
  if(!Array.isArray(columns)||columns.length!==3)malformed();
  const [indexColumns,gaps,editorial]=columns;
  if(!Array.isArray(indexColumns)||indexColumns.length!==4||!Array.isArray(gaps)||
     !Array.isArray(editorial)||editorial.length!==gaps.length)malformed();
- const indexes=indexColumns.map(col=>{
+ const indexes=indexColumns.map((col,i)=>{
+  if(variable)return unpackVariableColumn(col,gaps.length,i===3);
   if(!Array.isArray(col)||col.length!==2)malformed();
   const [width,data]=col;
   if(!Number.isInteger(width)||width<1||width>11||typeof data!=='string'||
@@ -73,7 +99,7 @@ export function encodeViewerCore(core){
  const node_type_dictionary=[...new Set(nodes.map(n=>n[1]))].sort();
  const nodeTypes=indexOf(node_type_dictionary);
  const nodeRows=nodes.map(([id,type,...rest])=>[id,nodeTypes.get(type),...rest]);
- const edgeColumns=[[0,1,2,3].map(i=>packColumn(edges.map(e=>e[i]))),
+ const edgeColumns=[[0,1,2,3].map(i=>packColumn(edges.map(e=>e[i]),i===3)),
   edges.map(e=>e[4]),edges.map(e=>e.slice(5))];
  return {...core,record_encoding:coreRecordEncoding,relation_dictionary,node_type_dictionary,nodes:nodeRows,edges:edgeColumns};
 }
@@ -82,9 +108,10 @@ export function decodeViewerCore(core){
  core=restoreCoreMetadata(restoreViewerCatalog(restoreViewerScript(restoreCoreEditorial(restoreCoreFrontcode(restorePublisherSources(core))))));
  if(!Object.hasOwn(core??{},'record_encoding'))return core;
  const format=core.record_encoding;
- if(![legacyEncoding,indexedEncoding,deltaEncoding,coreRecordEncoding].includes(format)||!Array.isArray(core.edges)||!Array.isArray(core.nodes))
+ if(![legacyEncoding,indexedEncoding,deltaEncoding,fixedColumnEncoding,coreRecordEncoding].includes(format)||!Array.isArray(core.edges)||!Array.isArray(core.nodes))
   throw Error('Unsupported core record encoding.');
- const columnar=format===coreRecordEncoding;
+ const variable=format===coreRecordEncoding;
+ const columnar=variable||format===fixedColumnEncoding;
  const delta=columnar||format===deltaEncoding;
  const types=core.node_type_dictionary;
  if(columnar&&(!Array.isArray(types)||!types.every(nonempty)||new Set(types).size!==types.length))malformed();
@@ -107,7 +134,7 @@ export function decodeViewerCore(core){
     new Set(relations).size!==relations.length||new Set(ids).size!==ids.length))
   throw Error('Invalid encoded core dictionaries.');
  let last=0;
- const edges=(columnar?unpackColumns(core.edges):core.edges).map(value=>{
+ const edges=(columnar?unpackColumns(core.edges,variable):core.edges).map(value=>{
   let row=value;
   if(delta){
    if(!Array.isArray(value)||value.length<5||value.length>7||!Number.isSafeInteger(value[4]))throw Error('Invalid encoded core edge delta.');

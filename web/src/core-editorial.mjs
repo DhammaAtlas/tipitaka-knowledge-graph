@@ -7,7 +7,7 @@ const ESC='^';
 const bad=()=>{throw Error('Invalid encoded core editorial text.');};
 function rows(core,fn){
  const tail=core.edges?.[2];
- if(core.record_encoding!=='column-records-v4'||!Array.isArray(tail)||core.edges.length!==3)bad();
+ if(!['column-records-v4','varint-columns-v5'].includes(core.record_encoding)||!Array.isArray(tail)||core.edges.length!==3)bad();
  return tail.map(row=>{
   if(!Array.isArray(row)||row.length>2)bad();
   return row.map((v,i)=>{

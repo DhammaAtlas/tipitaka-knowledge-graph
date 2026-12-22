@@ -114,3 +114,7 @@ export function buildBvThirteenToFifteenMap(book){
 export function buildBvSixteenToEighteenMap(book){
  return buildBvBiographyMap(book,[[16,81,83,11,36],[17,84,87,5,40],[18,88,90,13,37]],91,19,'bv16.',{key:'84-1',verse:1},112);
 }
+
+export function buildBvNineteenToTwentyOneMap(book){
+ return buildBvBiographyMap(book,[[19,91,94,7,41],[20,95,98,6,40],[21,99,102,10,42]],103,22,'bv19.',null,123);
+}

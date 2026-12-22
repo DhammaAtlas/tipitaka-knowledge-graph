@@ -13,7 +13,7 @@ const fixture={schema_version:2,build_id:'fixture',nodes:[node,entity],edges:[es
 test('browser and MCP core transport round trips records and preserves object bundles',()=>{
  assert.equal(decodeViewerCore(fixture),fixture);
  const {record_encoding,...rest}=decodeViewerCore(JSON.parse(JSON.stringify(encodeViewerCore(fixture))));
- assert.equal(record_encoding,'column-records-v4');
+ assert.equal(record_encoding,'varint-columns-v5');
  assert.deepEqual(rest,fixture);
 });
 
@@ -32,12 +32,12 @@ test('transport rejects malformed dictionaries, invalid offsets, and dropped met
  assert.throws(()=>decodeViewerCore({...encoded,nodes:[encoded.nodes[0].slice(1)]}),/Invalid encoded/);
  assert.throws(()=>decodeViewerCore({...encoded,edges:[encoded.edges[0].slice(1)]}),/Invalid encoded/);
  assert.throws(()=>decodeViewerCore({...encoded,relation_dictionary:['realizes','realizes']}),/Invalid encoded/);
- assert.throws(()=>decodeViewerCore({...encoded,edges:[[[2,'zzzz'],...encoded.edges[0].slice(1)],...encoded.edges.slice(1)]}),/edge index/);
+ assert.throws(()=>decodeViewerCore({...encoded,edges:[['99',...encoded.edges[0].slice(1)],...encoded.edges.slice(1)]}),/edge index/);
  assert.throws(()=>encodeViewerCore({...fixture,record_metadata:{}}),/no matching endpoint or source/);
  assert.throws(()=>encodeViewerCore({...fixture,edges:[{...qualified,new_field:'must not silently drop'}]}),/Unexpected/);
 });
 
-test('indexed v2 remains readable and v4 reversibly packs signed offsets and implicit status',()=>{
+test('indexed v2 remains readable and the current format reversibly packs signed offsets and implicit status',()=>{
  const legacy={...fixture,record_encoding:'indexed-records-v2',relation_dictionary:['realizes'],
   nodes:[['buddha','Person','බුද්ධ','බුදුන්','Buddha',null,null,null],['nibbana','Concept','නිබ්බාන','නිවන','Nibbāna','Gloss','canonical',['nibbana']]],
   edges:[[0,1,0,0,'verified',10,null,null],[0,1,0,0,'verified',11,'Scope',['Condition','සටහන']]]};
@@ -50,14 +50,30 @@ test('indexed v2 remains readable and v4 reversibly packs signed offsets and imp
  assert.throws(()=>encodeViewerCore({...fixture,edges:[{...essential,status:'needs_review'}]}),/Invalid verified core edge/);
 });
 
-test('delta v3 remains readable and v4 rejects malformed column payloads',()=>{
+test('delta v3 remains readable and the current format rejects malformed column payloads',()=>{
  const {nodes,relation_dictionary}=encodeViewerCore(fixture);
  const prior={...fixture,record_encoding:'delta-records-v3',relation_dictionary,
   nodes:nodes.map(([id,kind,...rest],i)=>[id,i?'Concept':'Person',...rest]),
   edges:[[0,1,0,0,10],[0,1,0,0,1,'Scope',['Condition','සටහන']]]};
  assert.deepEqual(decodeViewerCore(prior).edges,fixture.edges);
  const base=encodeViewerCore(fixture);
- for(const mutate of [x=>x.edges[0][0][1]='!',x=>x.edges[2]=[],x=>x.node_type_dictionary=[]]){
+ for(const mutate of [x=>x.edges[0][0]='!',x=>x.edges[2]=[],x=>x.node_type_dictionary=[]]){
   const x=structuredClone(base);mutate(x);assert.throws(()=>decodeViewerCore(x),/Invalid encoded/);
+ }
+});
+
+test('fixed-width v4 remains readable and v5 preserves changing source references',()=>{
+ const encoded=encodeViewerCore(fixture);
+ const fixed={...encoded,record_encoding:'column-records-v4',
+  edges:[[[1,'00'],[1,'11'],[1,'00'],[1,'00']],encoded.edges[1],encoded.edges[2]]};
+ assert.deepEqual(decodeViewerCore(fixed).edges,fixture.edges);
+ const additional=Object.fromEntries(Array.from({length:76},(_,i)=>['extra'+i,{}]));
+ const edge=(r,i)=>({...essential,sutta_ref:r,edge_index:i});
+ const graph={...fixture,record_metadata:{...fixture.record_metadata,...additional},
+  edges:[edge(ref,0),edge('extra75',1),edge('extra2',2),edge('extra34',3)]};
+ assert.deepEqual(decodeViewerCore(encodeViewerCore(graph)).edges,graph.edges);
+ for(const bad of ['v','v00','001','!1']){
+  const x=structuredClone(encoded); x.edges[0][0]=bad;
+  assert.throws(()=>decodeViewerCore(x),/Invalid encoded/);
  }
 });

@@ -132,3 +132,19 @@ class BuddhavamsaTests(unittest.TestCase):
         book['pages'][84]['sinh']['entries'][2]['text']='Unexpected continuation'
         with self.assertRaises(ValueError):
             build_buddhavamsa_sixteen_to_eighteen(json.dumps(book),None)
+
+    def test_nineteen_to_twenty_one_exact_native_bounds_and_pairing(self):
+        from ingest_buddhavamsa import build_buddhavamsa_nineteen_to_twenty_one
+        book=json.loads(self.raw)
+        out=build_buddhavamsa_nineteen_to_twenty_one(self.raw,None)
+        self.assertEqual([s['segment_count'] for s in out['suttas']],[41,40,42])
+        self.assertEqual(out['range_receipts'],0)
+        self.assertEqual(out['segments'][0]['bjt_anchor'],'kn-bv/91-1')
+        self.assertEqual(out['segments'][-1]['bjt_anchor'],'kn-bv/102-9')
+        for r in out['segments']:
+            p,i=r['source_page'],r['source_entry']
+            self.assertEqual(r['pali'],book['pages'][p]['pali']['entries'][i]['text'])
+            self.assertEqual(r['sinhala'],book['pages'][p]['sinh']['entries'][i]['text'])
+        book['pages'][103]['pali']['entries'][0]['text']='23. Unexpected chapter'
+        with self.assertRaises(ValueError):
+            build_buddhavamsa_nineteen_to_twenty_one(json.dumps(book),None)

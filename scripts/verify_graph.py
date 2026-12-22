@@ -15,6 +15,8 @@ EDGE_KEYS={'source_id','target_id','relation_type','sutta_ref','evidence_quote_p
 # Bilingual spellings in these exact new receipts name people, a monastery,
 # or a royal title; they do not attest the canonical concept.
 BV_NAME_OVERLAP={
+    ('bv19.19#s21','citta'),('bv19.20#s20','citta'),
+    ('bv19.20#s34','citta'),('bv19.21#s23','citta'),
     ('bv16.16#s01','dhamma'),('bv16.17#s21','citta'),
     ('bv16.18#s17','citta'),('bv16.18#s31','dhamma'),
     ('bv13.13#s20','citta'),('bv13.14#s19','citta'),('bv13.15#s18','citta'),
@@ -399,6 +401,9 @@ if __name__=='__main__':
         suttas=len(pv4['suttas']),segments=len(pv4['segments']),book_groups=1,numbered_pali_entries=298,
         numbered_gatha_rows=pv4['gatha_rows'],prose_rows=pv4['prose_rows'],range_receipts=pv4['range_receipts'],
         editorial_labels_excluded=pv4['editorial_labels_excluded'],recitation_markers_excluded=pv4['recitation_markers_excluded'])
+    bv_seventh=index['buddhavamsa_nineteen_to_twenty_one']
+    by_book['bv-19-21'].update(scope='BJT Buddhavaṃsa chapters 19–21: Vipassī, Sikhī and Vessabhū. Source-array pages 91–102 contain 123 numbered Pāli rows with 123 exact one-to-one Sinhala translations. Headings and closing markers are excluded.',
+        suttas=len(bv_seventh['suttas']),segments=len(bv_seventh['segments']),book_groups=len(bv_seventh['chapters']),numbered_pali_entries=123,range_receipts=0)
     bv_sixth=index['buddhavamsa_sixteen_to_eighteen']
     by_book['bv-16-18'].update(scope='BJT Buddhavaṃsa chapters 16–18: Siddhattha, Tissa and Phussa. Pages 81–90 have 113 numbered Pāli verses and 112 exact bilingual receipts. Tissa 1–2 share one complete Sinhala paragraph. Headings and closing markers are excluded.',
         suttas=len(bv_sixth['suttas']),segments=len(bv_sixth['segments']),book_groups=len(bv_sixth['chapters']),numbered_pali_entries=113,range_receipts=1)

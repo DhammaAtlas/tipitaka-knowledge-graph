@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
-import {buildBvSixteenToEighteenMap,buildBvThirteenToFifteenMap,buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
+import {buildBvNineteenToTwentyOneMap,buildBvSixteenToEighteenMap,buildBvThirteenToFifteenMap,buildBvTenToTwelveMap,buildBvSevenToNineMap,buildBvOpeningMap,buildBvFirstThreeMap,buildBvFourToSixMap} from './bv-source.mjs';
 import {normalizeManifest} from './manifest.mjs';
 import {createInlineReceiptLoader} from './inline-source.mjs';
 
@@ -156,4 +156,23 @@ test('Buddhavaṃsa 16–18 retains the native 2:1 Tissa range in both graph and
  assert.equal(map.get('bv16.18#s37').bjt_anchor,'kn-bv/90-12');
  book.pages[84].sinh.entries[2].text='Unexpected continuation';
  assert.throws(()=>buildBvSixteenToEighteenMap(book),/Unexpected Buddhavaṃsa/);
+});
+
+test('Buddhavaṃsa 19–21 replays every exact pair and excludes Kakusandha', {skip:!raw},async()=>{
+ const book=JSON.parse(raw),map=buildBvNineteenToTwentyOneMap(book);
+ assert.equal(map.size,123);
+ assert.equal(map.get('bv19.19#s01').bjt_anchor,'kn-bv/91-1');
+ assert.equal(map.get('bv19.21#s42').bjt_anchor,'kn-bv/102-9');
+ assert(!map.has('bv19.22#s01'));
+ const manifest=normalizeManifest({schema_version:2,build_id:'bv1921-test',manifest:{collections:{bv:meta,
+   'bv-19-21':{...meta,ref_prefix:'bv19.',source:{...meta.source,reader:'bv-19-21'}}}}});
+ const load=createInlineReceiptLoader({digest:bytes=>webcrypto.subtle.digest('SHA-256',bytes),fetchSource:async()=>new Response(raw)});
+ for(const r of map.values()){
+  const [p,i]=r.bjt_anchor.split('/')[1].split('-').map(Number);
+  assert.equal(r.pali,book.pages[p].pali.entries[i].text);
+  assert.equal(r.sinhala,book.pages[p].sinh.entries[i].text);
+  assert.deepEqual(await load({manifest,sutta_ref:r.sutta_ref,bjt_anchor:r.bjt_anchor,record:{collection:'bv-19-21'}}),r);
+ }
+ book.pages[99].sinh.entries[1].text='2. Wrong verse number';
+ assert.throws(()=>buildBvNineteenToTwentyOneMap(book),/Unexpected Buddhavaṃsa/);
 });

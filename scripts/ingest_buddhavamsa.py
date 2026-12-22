@@ -175,3 +175,9 @@ def _build_biographies(raw, layout, next_page, next_chapter, prefix, shared, exp
         raise ValueError('Unexpected Buddhavaṃsa coverage')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=expected,prose_rows=0,
                 range_receipts=int(shared is not None),editorial_labels_excluded=0,recitation_markers_excluded=0)
+
+
+NINETEEN_TO_TWENTY_ONE=((19,91,94,7,41,'Vipassī'),(20,95,98,6,40,'Sikhī'),(21,99,102,10,42,'Vessabhū'))
+
+def build_buddhavamsa_nineteen_to_twenty_one(raw, _crosswalk):
+    return _build_biographies(raw,NINETEEN_TO_TWENTY_ONE,103,22,'bv19.',None,123)

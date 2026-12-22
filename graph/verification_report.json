@@ -37,24 +37,24 @@
     "dhp332",
     "dhp333"
   ],
-  "total_nodes_extracted": 9270,
-  "total_edges_extracted": 26668,
-  "verified_edges": 15447,
-  "needs_review_edges": 11221,
+  "total_nodes_extracted": 9399,
+  "total_edges_extracted": 26985,
+  "verified_edges": 15632,
+  "needs_review_edges": 11353,
   "verified_by_relation": {
-    "part_of": 8979,
-    "mentions": 5860,
+    "part_of": 9105,
+    "mentions": 5911,
     "causes": 28,
-    "leads_to": 179,
-    "described_as": 103,
-    "quells": 84,
+    "leads_to": 180,
+    "described_as": 105,
+    "quells": 86,
     "approaches": 3,
     "straightens": 1,
     "guards": 7,
     "releases_from": 2,
     "hinders": 6,
     "counters": 2,
-    "likened_to": 13,
+    "likened_to": 14,
     "contrasts_with": 24,
     "restrains": 19,
     "enjoins": 2,
@@ -62,21 +62,21 @@
     "conditions": 82,
     "allows": 1,
     "realizes": 2,
-    "teaches": 25,
+    "teaches": 26,
     "defiles": 1,
     "transcends": 2,
     "precedes": 1,
-    "offered_to": 17,
+    "offered_to": 18,
     "performed_with": 1
   },
   "review_reasons": {
-    "bilingual_mention_not_matched": 11188,
+    "bilingual_mention_not_matched": 11316,
     "bilingual_semantic_rule_not_matched": 1,
-    "reviewed_name_or_title_overlap": 32
+    "reviewed_name_or_title_overlap": 36
   },
   "total_vaggas": 26,
   "curated_entity_nodes": 157,
-  "verified_connected_nodes": 9270,
+  "verified_connected_nodes": 9399,
   "fallback_anchor_count": 14,
   "fallback_anchor_source": "native BJT chapter heading and verse coordinates, not CST",
   "original_mention_cohort": {
@@ -229,21 +229,21 @@
     ]
   },
   "semantic_summary": {
-    "edges_with_receipts": 608,
-    "distinct_directed_triples": 381,
-    "distinct_supporting_verses": 531,
+    "edges_with_receipts": 616,
+    "distinct_directed_triples": 383,
+    "distinct_supporting_verses": 539,
     "relations": {
       "causes": 28,
-      "leads_to": 179,
-      "described_as": 103,
-      "quells": 84,
+      "leads_to": 180,
+      "described_as": 105,
+      "quells": 86,
       "approaches": 3,
       "straightens": 1,
       "guards": 7,
       "releases_from": 2,
       "hinders": 6,
       "counters": 2,
-      "likened_to": 13,
+      "likened_to": 14,
       "contrasts_with": 24,
       "restrains": 19,
       "enjoins": 2,
@@ -251,11 +251,11 @@
       "conditions": 82,
       "allows": 1,
       "realizes": 2,
-      "teaches": 25,
+      "teaches": 26,
       "defiles": 1,
       "transcends": 2,
       "precedes": 1,
-      "offered_to": 17,
+      "offered_to": 18,
       "performed_with": 1
     }
   },
@@ -3798,6 +3798,64 @@
       "book_groups": 3,
       "numbered_pali_entries": 113,
       "range_receipts": 1
+    },
+    "bv-19-21": {
+      "verified_edges": 185,
+      "needs_review_edges": 132,
+      "receipt_count": 123,
+      "lexical_mentions": 51,
+      "semantic": {
+        "edges_with_receipts": 8,
+        "distinct_directed_triples": 8,
+        "distinct_supporting_verses": 8,
+        "relations": {
+          "quells": 2,
+          "teaches": 1,
+          "described_as": 2,
+          "likened_to": 1,
+          "leads_to": 1,
+          "offered_to": 1
+        }
+      },
+      "candidate_edges": 317,
+      "review_reasons": {
+        "bilingual_mention_not_matched": 128,
+        "reviewed_name_or_title_overlap": 4
+      },
+      "mention_telemetry": {
+        "eligible_records": 123,
+        "enabled_lexical_targets": 64,
+        "canonical_targets_scanned": 64,
+        "canonical_record_target_pairs": 7872,
+        "eligible_record_target_pairs": 7872,
+        "common_candidates": 183,
+        "common_verified": 51,
+        "common_quarantined": 132,
+        "by_stage": {
+          "bilingual": {
+            "verified": 51,
+            "quarantined": 4
+          },
+          "pali_only": {
+            "verified": 0,
+            "quarantined": 22
+          },
+          "sinhala_only": {
+            "verified": 0,
+            "quarantined": 106
+          },
+          "legacy_only": {
+            "verified": 0,
+            "quarantined": 0
+          }
+        }
+      },
+      "scope": "BJT Buddhavaṃsa chapters 19–21: Vipassī, Sikhī and Vessabhū. Source-array pages 91–102 contain 123 numbered Pāli rows with 123 exact one-to-one Sinhala translations. Headings and closing markers are excluded.",
+      "suttas": 3,
+      "segments": 123,
+      "book_groups": 3,
+      "numbered_pali_entries": 123,
+      "range_receipts": 0
     }
   },
   "matched_target_probe": {
@@ -4300,6 +4358,14 @@
         "pali_only": 20,
         "sinhala_only": 83,
         "neither": 7034
+      },
+      "bv-19-21": {
+        "eligible_records": 123,
+        "eligible_record_target_pairs": 7872,
+        "bilingual": 55,
+        "pali_only": 22,
+        "sinhala_only": 106,
+        "neither": 7689
       }
     },
     "scope": "Diagnostic only: does not create or verify an edge. Dhammapada uses complete numbered verses; Udana and Itivuttaka use individual aligned BJT segments."
@@ -4321,8 +4387,8 @@
     "canonical_to_contextual_ratio": 0.688172,
     "warning": "Contextual phrases outnumber canonical entities; review label scope without changing evidence to meet a quota."
   },
-  "semantic_edges_with_editorial_conditions": 434,
-  "total_exact_receipts": 8212,
+  "semantic_edges_with_editorial_conditions": 442,
+  "total_exact_receipts": 8335,
   "contextual_epithets_verified": [
     {
       "sutta_ref": "dhp21",
@@ -4395,7 +4461,8 @@
         "bv-7-9": "Anomadassī, Paduma and Nārada",
         "bv-10-12": "Padumuttara, Sumedha and Sujāta",
         "bv-13-15": "Piyadassī, Atthadassī and Dhammadassī",
-        "bv-16-18": "Siddhattha, Tissa and Phussa"
+        "bv-16-18": "Siddhattha, Tissa and Phussa",
+        "bv-19-21": "Vipassī, Sikhī and Vessabhū"
       },
       "coverage": "Selected collections and curated relationships, not an exhaustive concordance of the Tipiṭaka.",
       "source_commit": "0e53332d94648a5a9a57c2cf54fa3dfd22556486",
@@ -4496,6 +4563,7 @@
         "bv-10-12": 143,
         "bv-13-15": 119,
         "bv-16-18": 107,
+        "bv-19-21": 132,
         "bv-4-6": 120,
         "bv-7-9": 130,
         "dhp": 1166,
@@ -5105,6 +5173,150 @@
         },
         "editorial_conditions": [
           "BJT Sinhala explains the unravelling of the great tangle as Phussa abandoning craving, not as a universal promise for listeners."
+        ]
+      },
+      {
+        "source_id": "buddha",
+        "target_id": "ignorance",
+        "relation_type": "quells",
+        "editorial_scope": "Vipassī is said to break through all ignorance on attaining awakening.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "bv19.19#s02",
+          "collection": "bv-19-21",
+          "sutta_id": "bv19.19",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-bv/91-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-bv/91-2/sinh"
+        },
+        "editorial_conditions": [
+          "Vipassī is said to break through all ignorance on attaining awakening."
+        ]
+      },
+      {
+        "source_id": "buddha",
+        "target_id": "sacca",
+        "relation_type": "teaches",
+        "editorial_scope": "Vipassī makes truth known; the Sinhala translation spells this out as the four truths.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "bv19.19#s04",
+          "collection": "bv-19-21",
+          "sutta_id": "bv19.19",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-bv/91-4/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-bv/91-4/sinh"
+        },
+        "editorial_conditions": [
+          "Vipassī makes truth known; the Sinhala translation spells this out as the four truths."
+        ]
+      },
+      {
+        "source_id": "buddha",
+        "target_id": "mara",
+        "relation_type": "quells",
+        "editorial_scope": "The account of Sikhī depicts him overcoming Māra’s army before awakening; the object is the army, not an assertion that Māra is destroyed.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "bv19.20#s02",
+          "collection": "bv-19-21",
+          "sutta_id": "bv19.20",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-bv/95-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-bv/95-2/sinh"
+        },
+        "editorial_conditions": [
+          "The account of Sikhī depicts him overcoming Māra’s army before awakening; the object is the army, not an assertion that Māra is destroyed."
+        ]
+      },
+      {
+        "source_id": "arahant",
+        "target_id": "citta",
+        "relation_type": "described_as",
+        "editorial_scope": "The arahants attending Sikhī’s assemblies are described as having peaceful minds.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "bv19.20#s06",
+          "collection": "bv-19-21",
+          "sutta_id": "bv19.20",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-bv/95-6/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-bv/95-6/sinh"
+        },
+        "editorial_conditions": [
+          "The arahants attending Sikhī’s assemblies are described as having peaceful minds."
+        ]
+      },
+      {
+        "source_id": "bhikkhu",
+        "target_id": "lotus",
+        "relation_type": "likened_to",
+        "editorial_scope": "Sikhī’s third monastic assembly is compared to a lotus unstained by water, not equated with a literal lotus.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "bv19.20#s08",
+          "collection": "bv-19-21",
+          "sutta_id": "bv19.20",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-bv/95-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-bv/95-8/sinh"
+        },
+        "editorial_conditions": [
+          "Sikhī’s third monastic assembly is compared to a lotus unstained by water, not equated with a literal lotus."
+        ]
+      },
+      {
+        "source_id": "dhamma",
+        "target_id": "nibbana",
+        "relation_type": "leads_to",
+        "editorial_scope": "The Dhamma is pictured as rain in Sikhī’s account of leading beings to safety, identified as Nibbāna in BJT Sinhala.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "bv19.20#s38",
+          "collection": "bv-19-21",
+          "sutta_id": "bv19.20",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-bv/98-3/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-bv/98-3/sinh"
+        },
+        "editorial_conditions": [
+          "The Dhamma is pictured as rain in Sikhī’s account of leading beings to safety, identified as Nibbāna in BJT Sinhala."
+        ]
+      },
+      {
+        "source_id": "dana",
+        "target_id": "buddha",
+        "relation_type": "offered_to",
+        "editorial_scope": "The narrator, as Sudassana, offers food, drink and clothing to Vessabhū together with the Saṅgha.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "bv19.21#s10",
+          "collection": "bv-19-21",
+          "sutta_id": "bv19.21",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-bv/99-10/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-bv/99-10/sinh"
+        },
+        "editorial_conditions": [
+          "The narrator, as Sudassana, offers food, drink and clothing to Vessabhū together with the Saṅgha."
+        ]
+      },
+      {
+        "source_id": "sankhara",
+        "target_id": "anicca",
+        "relation_type": "described_as",
+        "editorial_scope": "The disappearance of Vessabhū’s visible company and ways of dwelling illustrates the transience of conditioned things, not the transience of Nibbāna.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "bv19.21#s41",
+          "collection": "bv-19-21",
+          "sutta_id": "bv19.21",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-bv/102-8/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-bv/102-8/sinh"
+        },
+        "editorial_conditions": [
+          "The disappearance of Vessabhū’s visible company and ways of dwelling illustrates the transience of conditioned things, not the transience of Nibbāna."
         ]
       },
       {
@@ -16071,6 +16283,23 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.21#s41",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/102-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/102-8/sinh"
+              }
+            ]
+          },
           "bv-4-6": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -16981,6 +17210,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/81-6/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/81-6/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.20#s06",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-6/sinh"
               }
             ]
           },
@@ -18859,6 +19105,32 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 3,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "likened_to": 1,
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.20#s08",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-8/sinh"
+              },
+              {
+                "ref": "bv19.19#s09",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/91-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/91-9/sinh"
+              }
+            ]
+          },
           "bv-7-9": {
             "verified_edges": 2,
             "distinct_receipts": 2,
@@ -20273,6 +20545,42 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/85-0/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/85-0/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 28,
+            "distinct_receipts": 28,
+            "relation_counts": {
+              "mentions": 24,
+              "offered_to": 1,
+              "quells": 2,
+              "teaches": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.19#s02",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/91-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/91-2/sinh"
+              },
+              {
+                "ref": "bv19.19#s04",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/91-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/91-4/sinh"
+              },
+              {
+                "ref": "bv19.20#s02",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-2/sinh"
               }
             ]
           },
@@ -21987,6 +22295,40 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/86-3/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/86-3/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 5,
+            "distinct_receipts": 5,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 4
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.20#s06",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-6/sinh"
+              },
+              {
+                "ref": "bv19.19#s27",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/93-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/93-4/sinh"
+              },
+              {
+                "ref": "bv19.20#s11",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-11/sinh"
               }
             ]
           },
@@ -23998,6 +24340,23 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "offered_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.21#s10",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/99-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/99-10/sinh"
+              }
+            ]
+          },
           "bv-4-6": {
             "verified_edges": 3,
             "distinct_receipts": 2,
@@ -24929,6 +25288,40 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/84-4/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/84-4/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 6,
+            "distinct_receipts": 6,
+            "relation_counts": {
+              "leads_to": 1,
+              "mentions": 5
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.20#s38",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/98-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/98-3/sinh"
+              },
+              {
+                "ref": "bv19.19#s03",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/91-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/91-3/sinh"
+              },
+              {
+                "ref": "bv19.19#s06",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/91-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/91-6/sinh"
               }
             ]
           },
@@ -26281,6 +26674,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/31-9/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/31-9/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.21#s06",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/99-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/99-6/sinh"
               }
             ]
           },
@@ -28698,6 +29108,39 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 3,
+            "distinct_receipts": 3,
+            "relation_counts": {
+              "mentions": 3
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.20#s10",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-10/sinh"
+              },
+              {
+                "ref": "bv19.20#s11",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-11/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-11/sinh"
+              },
+              {
+                "ref": "bv19.20#s30",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/97-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/97-7/sinh"
+              }
+            ]
+          },
           "dhp": {
             "verified_edges": 3,
             "distinct_receipts": 3,
@@ -30494,6 +30937,23 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.19#s02",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/91-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/91-2/sinh"
+              }
+            ]
+          },
           "dhp": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -30869,6 +31329,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/9-7/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/9-7/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.21#s09",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/99-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/99-9/sinh"
               }
             ]
           },
@@ -34727,6 +35204,23 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "likened_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.20#s08",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-8/sinh"
+              }
+            ]
+          },
           "pv-3": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -34938,6 +35432,23 @@
         "appears_in_all_collections": false,
         "appears_in_all_canonical_texts": false,
         "by_collection": {
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.21#s02",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/99-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/99-2/sinh"
+              }
+            ]
+          },
           "dhp": {
             "verified_edges": 9,
             "distinct_receipts": 9,
@@ -35532,6 +36043,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/29-3/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/29-3/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.19#s38",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/94-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/94-3/sinh"
               }
             ]
           },
@@ -36415,6 +36943,23 @@
         "appears_in_all_collections": false,
         "appears_in_all_canonical_texts": false,
         "by_collection": {
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.20#s02",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-2/sinh"
+              }
+            ]
+          },
           "dhp": {
             "verified_edges": 9,
             "distinct_receipts": 9,
@@ -38845,6 +39390,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/87-2/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/87-2/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "leads_to": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.20#s38",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/98-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/98-3/sinh"
               }
             ]
           },
@@ -42273,6 +42835,31 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.19#s10",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/91-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/91-10/sinh"
+              },
+              {
+                "ref": "bv19.19#s40",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/94-5/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/94-5/sinh"
+              }
+            ]
+          },
           "bv-4-6": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -43096,6 +43683,23 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "teaches": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.19#s04",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/91-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/91-4/sinh"
+              }
+            ]
+          },
           "dhp": {
             "verified_edges": 9,
             "distinct_receipts": 8,
@@ -43733,6 +44337,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/72-10/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/72-10/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.21#s14",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/100-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/100-3/sinh"
               }
             ]
           },
@@ -44476,6 +45097,39 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/84-3/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/84-3/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 3,
+            "distinct_receipts": 3,
+            "relation_counts": {
+              "mentions": 3
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.19#s19",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/92-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/92-7/sinh"
+              },
+              {
+                "ref": "bv19.20#s18",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/96-6/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/96-6/sinh"
+              },
+              {
+                "ref": "bv19.21#s21",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/100-10/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/100-10/sinh"
               }
             ]
           },
@@ -45550,6 +46204,31 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.19#s13",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.19",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/92-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/92-1/sinh"
+              },
+              {
+                "ref": "bv19.20#s09",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.20",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/95-9/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/95-9/sinh"
+              }
+            ]
+          },
           "bv-7-9": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -46431,6 +47110,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-bv/77-12/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-bv/77-12/sinh"
+              }
+            ]
+          },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.21#s41",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/102-8/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/102-8/sinh"
               }
             ]
           },
@@ -50154,6 +50850,23 @@
               }
             ]
           },
+          "bv-19-21": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "bv19.21#s02",
+                "collection": "bv-19-21",
+                "sutta_id": "bv19.21",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-bv/99-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-bv/99-2/sinh"
+              }
+            ]
+          },
           "dhp": {
             "verified_edges": 21,
             "distinct_receipts": 18,
@@ -52875,18 +53588,18 @@
     "invalid_public_source_link_pairs": 0,
     "missing_public_claim_receipts": 0,
     "extra_or_repeated_public_claim_receipts": 0,
-    "nodes_checked": 9270,
-    "edges_checked": 15447,
+    "nodes_checked": 9399,
+    "edges_checked": 15632,
     "entities_checked": 157,
     "entities_with_complete_labels": 157,
     "catalog_entities_checked": 157,
     "catalog_entities_with_complete_labels": 157,
-    "receipt_anchors_checked": 8212,
-    "public_source_link_pairs_checked": 3488,
-    "valid_public_source_link_pairs": 3488,
+    "receipt_anchors_checked": 8335,
+    "public_source_link_pairs_checked": 3532,
+    "valid_public_source_link_pairs": 3532,
     "weak_components": 14,
     "weak_component_sizes": [
-      9241,
+      9370,
       4,
       3,
       2,

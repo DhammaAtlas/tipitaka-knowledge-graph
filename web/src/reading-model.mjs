@@ -20,6 +20,14 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "Vipass\u012b is said to break through all ignorance on attaining awakening.": "විපස්සී බුදුරජාණන් වහන්සේ සම්බෝධිය ලබන විට සියලු අවිද්‍යාව බිඳ දැමූ බව මෙහි කියයි.",
+  "Vipass\u012b makes truth known; the Sinhala translation spells this out as the four truths.": "විපස්සී බුදුරජාණන් වහන්සේ සත්‍යය පැහැදිලි කළහ. සිංහල පරිවර්තනය එය සිව්සස් ලෙස දක්වයි.",
+  "The account of Sikh\u012b depicts him overcoming M\u0101ra\u2019s army before awakening; the object is the army, not an assertion that M\u0101ra is destroyed.": "සිඛී බුදුරජාණන් වහන්සේ සම්බෝධියට පෙර මාර සේනාව මැඩූ බව කියයි. මෙහි කියන්නේ සේනාව ගැන මිස මාරයා විනාශ කළ බව නොවේ.",
+  "The arahants attending Sikh\u012b\u2019s assemblies are described as having peaceful minds.": "සිඛී බුදුරජාණන් වහන්සේගේ සන්නිපාතවලට එක්වූ රහතන් වහන්සේලා සන්සුන් සිත් ඇති අය ලෙස විස්තර වෙති.",
+  "Sikh\u012b\u2019s third monastic assembly is compared to a lotus unstained by water, not equated with a literal lotus.": "සිඛී බුදුරජාණන් වහන්සේගේ තුන්වැනි භික්ෂු සන්නිපාතය දියෙන් නොකිලිටි වූ නෙළුමකට උපමා කරයි.",
+  "The Dhamma is pictured as rain in Sikh\u012b\u2019s account of leading beings to safety, identified as Nibb\u0101na in BJT Sinhala.": "සිඛී බුදුරජාණන් වහන්සේ සත්ත්වයන් ක්ෂේමයට පමුණුවන දහම වැස්සකට උපමා කරයි. සිංහල පරිවර්තනය එය නිවන ලෙස හඳුන්වයි.",
+  "The narrator, as Sudassana, offers food, drink and clothing to Vessabh\u016b together with the Sa\u1e45gha.": "සුදස්සන ලෙස කථකයා වෙස්සභූ බුදුරජාණන් වහන්සේට සහ සංඝයාට ආහාරපාන හා වස්ත්‍ර පූජා කරයි.",
+  "The disappearance of Vessabh\u016b\u2019s visible company and ways of dwelling illustrates the transience of conditioned things, not the transience of Nibb\u0101na.": "වෙස්සභූ බුදුරජාණන් වහන්සේගේ ශ්‍රාවක පිරිස සහ විහරණය අතුරුදහන් වීමෙන් සංස්කාරවල අනිත්‍යතාව පෙන්වයි. එය නිවන ගැන කියමනක් නොවේ.",
   "Siddhattha’s teaching is pictured as rain while he guides beings across. BJT Sinhala makes saṃsāra explicit.": "සිද්ධත්ථ බුදුන් සත්ත්වයන් එතෙර කරවන දහම වැස්සකට උපමා කරයි. සිංහල පාඨයේ සසර පැහැදිලිව සඳහන් වේ.",
   "Siddhattha teaches at Vebhāra; the text describes an occasion of understanding, not a guarantee for every listener.": "සිද්ධත්ථ බුදුන් වේභාරයේ දහම් දෙසති. මෙය ධර්මාවබෝධය වූ අවස්ථාවක් මිස සෑම අසන්නකුටම දෙන සහතිකයක් නොවේ.",
   "Siddhattha’s assembly of those whose taints have ended is described as having peaceful minds.": "සිද්ධත්ථ බුදුන්ගේ ක්ෂීණාස්‍රව ශ්‍රාවක සන්නිපාතය සන්සුන් සිත් ඇති පිරිසක් ලෙස දක්වයි.",
