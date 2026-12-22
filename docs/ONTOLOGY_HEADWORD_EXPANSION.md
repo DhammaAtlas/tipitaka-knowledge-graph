@@ -1,4 +1,25 @@
-# Canonical headword expansion (candidate)
+# Second canonical expansion: doctrinal bundles and views (candidate)
+
+This release adds no BJT source, physical pack or receipt. All 76 existing packs are scanned with 84 canonical targets; nine distinct IDs are new and one existing stable contextual ID is promoted. The reviewed scope is deliberately narrow:
+
+| Stable ID | Romanized Pāli | Sinhala | Exact evidence example |
+|---|---|---|---|
+| doubt (promoted) | kaṅkhā / vicikicchā | සැකය | iti111#s04 |
+| sloth_torpor | thīnamiddha | ථීනමිද්ධය | iti111#s04 |
+| restlessness_remorse | uddhaccakukkucca | උද්ධච්චකුක්කුච්චය | iti111#s04 |
+| right_view | sammādiṭṭhi | සම්මා දිට්ඨිය | dhp319 |
+| wrong_view | micchādiṭṭhi | මිථ්‍යා දෘෂ්ටිය | dhp318 |
+| right_intention | sammāsaṅkappa | සම්මා සංකප්පය | dhp12 |
+| awakening_factors | satta bojjhaṅgā | සත් බොජ්ඣංග | khp4#s07 |
+| noble_truths | cattāri ariyasaccāni | චතුරාර්ය සත්‍යය | khp4#s04 |
+| eightfold_path | ariyo aṭṭhaṅgiko maggo | ආර්ය අෂ්ටාංගික මාර්ගය | khp4#s08 |
+| fetters | saṃyojana | සංයෝජන | dhp31 |
+
+Independent whole-token or contiguous phrase matching is required on both source languages. Generic rightness, bare number words, an eightfold adjective by itself or standalone agitation do not approve complete-group mentions. Compounds are reviewed individual variants, not arbitrary stems. The existing broad path, truth, energy, mindfulness, concentration, wisdom, and equanimity nodes keep their IDs. A Sinhala explanatory enumeration of individual path or awakening factors (khp4#s07–08) cannot by itself verify their individual Pāli mentions; no such links were manufactured. The hindrance restlessness/remorse compound is not licensed by bare uddhacca. A lexical fetter attestation does not prove the text enumerates ten fetters; no exact ten-fetter list node was asserted. Absence of match is not absence of a teaching. Terms for right livelihood/action and investigation of phenomena were not added merely because Sinhala glosses enumerate them.
+
+Three explicit directed semantic additions are scoped to dhp319, dhp318 and dhp31. The first two concern the stated views and respective destinations within their discernment context; the third concerns the heedfulness-loving monk's burning of subtle and gross fetters, not a guarantee from a single act. No relation is inferred simply from co-occurrence.
+
+# Prior canonical headword expansion (history)
 
 The 75 physical packs are scanned with the same 74 canonical lexical targets.
 This expands the 64-headword inventory without duplicating existing identities.

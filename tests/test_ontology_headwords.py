@@ -6,7 +6,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from extract_graph import CANONICAL_TERMS, TERMS, mention_sides
-from ontology_headwords import EXACT_FORMS, NEW_LABELS, SENSE_OVERLAP
+from ontology_headwords import EXACT_FORMS, NEW_LABELS, SENSE_OVERLAP, PHRASE_FORMS
 from packs import PACKS, CANONICAL_PROMOTIONS
 
 class OntologyHeadwordTest(unittest.TestCase):
@@ -14,12 +14,13 @@ class OntologyHeadwordTest(unittest.TestCase):
         for pack in PACKS:
             for key in EXACT_FORMS:
                 a,b=EXACT_FORMS[key]
+                if key in PHRASE_FORMS: a,b=tuple((' '.join(forms[0]),) for forms in PHRASE_FORMS[key])
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':b[0]},key),(True,True))
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':''},key),(True,False))
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':'','sinhala':b[0]},key),(False,True))
-        self.assertEqual(len(CANONICAL_TERMS),74)
-        self.assertEqual(set(NEW_LABELS),{'rupa','sanna','upekkha','kamacchanda'})
-        self.assertEqual(set(EXACT_FORMS)-set(NEW_LABELS),{'consciousness','name_form','sense_bases','clinging','energy','ill_will'})
+        self.assertEqual(len(CANONICAL_TERMS),84)
+        self.assertEqual(set(NEW_LABELS),{'rupa','sanna','upekkha','kamacchanda','sloth_torpor','restlessness_remorse','right_view','wrong_view','right_intention','awakening_factors','noble_truths','eightfold_path','fetters'})
+        self.assertEqual(set(EXACT_FORMS)-set(NEW_LABELS),{'consciousness','name_form','sense_bases','clinging','energy','ill_will','doubt'})
         self.assertTrue(all(key in CANONICAL_PROMOTIONS for key in set(EXACT_FORMS)-set(NEW_LABELS)))
 
     def test_exact_headwords_do_not_match_unreviewed_compounds_or_glosses(self):
@@ -32,6 +33,11 @@ class OntologyHeadwordTest(unittest.TestCase):
               ('upekkha','උපෙක්ඛති','උපේක්ෂාව',(False,True)),
               ('ill_will','බ්යාපාදස්ස','ව්‍යාපාදය',(True,True)),
               ('energy','විරියං','වීර්‍ය්‍යය',(True,True)),
+              ('restlessness_remorse','උද්ධච්චං','උද්ධච්චකුක්කුච්චය',(False,True)),
+              ('right_view','සම්මාදිට්ඨිකා','අවිපරීත',(True,False)),
+              ('noble_truths','චත්තාරි','සතර ආර්ය සත්යයෝ',(False,True)),
+              ('eightfold_path','අට්ඨඞ්ගිකො','අරීඅටඟි මඟ',(False,True)),
+              ('awakening_factors','බොජ්ඣඞ්ගා','බෝධ්යඞ්ග සත',(False,True)),
             ]:
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':pa,'sinhala':si},key),expected,(pack.id,key))
 
@@ -39,7 +45,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         held=json.loads((ROOT/'graph/needs_review.json').read_text())
-        candidates={('dhp148','rupa'),('ud8.9#s04','sanna'),('ud1.1#s02','consciousness'),('ud1.1#s02','name_form'),('ud1.1#s02','sense_bases'),('ud1.1#s02','clinging'),('dhp112','energy'),('snp1.3#s39','upekkha'),('snp5.14#s02','kamacchanda'),('ud4.1#s16','ill_will')}
+        candidates={('dhp148','rupa'),('ud8.9#s04','sanna'),('ud1.1#s02','consciousness'),('ud1.1#s02','name_form'),('ud1.1#s02','sense_bases'),('ud1.1#s02','clinging'),('dhp112','energy'),('snp1.3#s39','upekkha'),('snp5.14#s02','kamacchanda'),('ud4.1#s16','ill_will'),('iti111#s04','doubt'),('iti111#s04','sloth_torpor'),('iti111#s04','restlessness_remorse'),('dhp319','right_view'),('dhp318','wrong_view'),('dhp12','right_intention'),('khp4#s07','awakening_factors'),('khp4#s04','noble_truths'),('khp4#s08','eightfold_path'),('dhp31','fetters')}
         accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
         self.assertLessEqual(candidates,accepted)
         self.assertTrue(all(key not in accepted for key in SENSE_OVERLAP))
@@ -49,7 +55,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertEqual({graph['record_metadata'][ref]['collection'] for ref,term in accepted if term=='sense_bases'},{'ud'})
         self.assertEqual(report['integrity_audit']['status'],'passed')
         self.assertEqual(report['total_exact_receipts'],12266)
-        self.assertEqual(report['node_tiers']['canonical'],74)
+        self.assertEqual(report['node_tiers']['canonical'],84)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
 
@@ -63,3 +69,15 @@ class OntologyHeadwordTest(unittest.TestCase):
                 self.assertEqual(entry[status+'_mentions'],sum(row[status] for row in entry['by_collection'].values()))
         self.assertEqual(terms['sense_bases']['verified_mentions'],4)
         self.assertEqual(terms['sense_bases']['by_collection']['jat-17']['verified'],0)
+
+    def test_new_semantics_are_directed_and_bound_to_reviewed_receipts(self):
+        graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
+        edges={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e
+               for e in graph['edges']}
+        for key in [('dhp319','right_view','good_destiny','leads_to'),
+                    ('dhp318','wrong_view','bad_destiny','leads_to'),
+                    ('dhp31','appamada','fetters','quells')]:
+            edge=edges[key]
+            self.assertEqual(edge['evidence_gate'],'reviewed_bilingual_fingerprint')
+            self.assertTrue(edge['editorial_conditions'])
+            self.assertNotIn((key[0],key[2],key[1],key[3]),edges)

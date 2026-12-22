@@ -2,7 +2,7 @@
 from collections import Counter
 from pathlib import Path
 from lexicon import match, tokens
-from ontology_headwords import EXACT_FORMS
+from ontology_headwords import EXACT_FORMS, PHRASE_FORMS, phrase_match
 
 ROOT=Path(__file__).resolve().parents[1]
 # Extend aliases only where the Pali stem or traditional Sinhala rendering is
@@ -76,6 +76,8 @@ PORTABLE_EXACT={
 
 def canonical_sides(row,key,lexicon):
     """Portable bilingual evidence for newly enabled targets and shared probes."""
+    if key in PHRASE_FORMS:
+        return tuple(phrase_match(row[lang],allowed) for lang,allowed in zip(('pali','sinhala'),PHRASE_FORMS[key]))
     if key in EXACT_FORMS:
         return tuple(not set(tokens(row[lang])).isdisjoint(allowed)
                      for lang,allowed in zip(('pali','sinhala'),EXACT_FORMS[key]))

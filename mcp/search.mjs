@@ -29,6 +29,14 @@ const aliases={
   energy:['viriya','vīriya'],
   upekkha:['upekkhā'],
   kamacchanda:['kāmacchanda','Sensual desire hindrance'],
+  doubt:['kankha','kaṅkhā','vicikiccha','vicikicchā'],
+  sloth_torpor:['thinamiddha','thīnamiddha'],restlessness_remorse:['uddhaccakukkucca'],
+  right_view:['sammaditthi','sammādiṭṭhi'],wrong_view:['micchaditthi','micchādiṭṭhi'],
+  right_intention:['sammasankappa','sammāsaṅkappa'],
+  awakening_factors:['satta bojjhanga','satta bojjhaṅgā'],
+  noble_truths:['cattari ariyasaccani','cattāri ariyasaccāni'],
+  eightfold_path:['ariya atthangika magga','ariyo aṭṭhaṅgiko maggo'],
+  fetters:['samyojana','saṃyojana','sanyojana'],
   ill_will:['vyāpāda','byāpāda','ව්‍යාපාද','බ්‍යාපාද'],
 };
 export const key=x=>String(x??'').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();

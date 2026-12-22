@@ -1,5 +1,11 @@
 // Sinhala renderings of editorial qualifiers only; no BJT passages.
 export const backfillConditionsSi=Object.freeze({
+  "The stanza presents beings who adopt right view as going to a good destination.": "ගාථාව සම්මා දිට්ඨිය පිළිගත් සත්ත්වයන් සුගතියට යන බව දක්වයි.",
+  "Read together with discerning the blameworthy as blameworthy and the blameless as blameless; not an unconditional guarantee.": "සාවද්‍ය හා නිරවද්‍ය දේ නිවැරදිව දැනීමේ සන්දර්භය සමඟ කියවන්න. මෙය කොන්දේසි රහිත සහතිකයක් නොවේ.",
+  "The stanza presents beings who adopt wrong view as going to a bad destination.": "ගාථාව මිථ්‍යා දෘෂ්ටිය පිළිගත් සත්ත්වයන් දුගතියට යන බව දක්වයි.",
+  "The stanza describes reversing judgments of the blameworthy and blameless; not every disagreement is wrong view.": "සාවද්‍ය හා නිරවද්‍ය දේ ආපසු හරවා දකින සන්දර්භයයි. සියලු මතභේද මිථ්‍යා දෘෂ්ටිය නොවේ.",
+  "The heedfulness-loving monk is depicted burning subtle and gross fetters like fire.": "අප්‍රමාදයෙහි ඇලුණු මහණ සියුම් හා දළ සංයෝජන ගින්නක් මෙන් දවන බව විස්තර කරයි.",
+  "The image describes the heedfulness-loving monk who sees danger in heedlessness; no automatic removal by a single act.": "පමා බවේ බිය දකින අප්‍රමාදයෙහි ඇලුණු මහණ පිළිබඳ උපමාවකි. එක් ක්‍රියාවකින් ස්වයංක්‍රීයව ඉවත් වන බව නොකියයි.",
   "Bodily form in this verse, not every use of rūpa.": "මෙහි අදාළ වන්නේ ශාරීරික රූපයයි. රූප යන වචනයේ සෑම භාවිතයක්ම නොවේ.",
   "The Pāli depicts deterioration; it does not explicitly say anicca.": "පාලි පාඨය පිරිහීම විස්තර කරයි. අනිච්ච යන වචනය සෘජුව සඳහන් නොවේ.",
   "Energy acts together with confidence, virtue, concentration, discernment, knowledge/conduct and mindfulness; no sufficient-alone assertion.": "වීර්යය ශ්‍රද්ධාව, ශීලය, සමාධිය, ධර්ම විනිශ්චය, විද්‍යාචරණය සහ සිහිය සමඟ ක්‍රියා කරයි. වීර්යය පමණක් ප්‍රමාණවත් බව නොකියයි.",

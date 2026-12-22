@@ -10,6 +10,11 @@ const expected=[
  ['sense_bases','saḷāyatana','ෂඩායතන'],['clinging','upādāna','උපාදානය'],
  ['energy','viriya','වීර්යය'],['upekkha','upekkhā','උපේක්ෂාව'],
  ['kamacchanda','kāmacchanda','කාමච්ඡන්දය'],['ill_will','vyāpāda','ව්‍යාපාදය'],
+ ['doubt','vicikicchā','සැකය'],['sloth_torpor','thīnamiddha','ථීනමිද්ධය'],
+ ['restlessness_remorse','uddhaccakukkucca','උද්ධච්චකුක්කුච්චය'],['right_view','sammādiṭṭhi','සම්මා දිට්ඨිය'],
+ ['wrong_view','micchādiṭṭhi','මිථ්‍යා දෘෂ්ටිය'],['right_intention','sammāsaṅkappa','සම්මා සංකප්පය'],
+ ['awakening_factors','satta bojjhaṅgā','සත් බොජ්ඣංග'],['noble_truths','cattāri ariyasaccāni','චතුරාර්ය සත්‍යය'],
+ ['eightfold_path','ariyo aṭṭhaṅgiko maggo','ආර්ය අෂ්ටාංගික මාර්ගය'],['fetters','saṃyojana','සංයෝජන'],
 ];
 test('promoted and added canonical headwords remain searchable in all scripts',()=>{
  for(const [id,roman,sinhala] of expected){

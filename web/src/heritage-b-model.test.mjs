@@ -25,10 +25,10 @@ test('dossier and fly controls have all three presentation languages; no Taṇh�
  }
  assert.equal(dossierText('en','title',{name:'Nibbāna'}),'Concept dossier: Nibbāna');assert.doesNotMatch(dossierText('en','causes'),/craving/i);
 });
-test('all 74 canonical entities have a dossier with exactly source-grounded directional claims; single-book comparisons stay visible',async()=>{
+test('all canonical entities have a dossier with exactly source-grounded directional claims; single-book comparisons stay visible',async()=>{
  const loader=createGraphLoader({base:'https://local.example/',fetcher:async url=>({ok:true,json:async()=>JSON.parse(await fs.readFile(new URL('../public'+new URL(url).pathname,import.meta.url),'utf8'))})});
  let g=await loader.loadCore();g=await loader.loadOverviewBooks(Object.keys(g.books));
- const entities=[...g.nodes.values()].filter(n=>n.node_tier==='canonical');const report=JSON.parse(await fs.readFile(new URL('../../graph/verification_report.json',import.meta.url),'utf8'));assert.equal(entities.length,report.node_tiers.canonical);assert.ok(entities.length>=74);
+ const entities=[...g.nodes.values()].filter(n=>n.node_tier==='canonical');const report=JSON.parse(await fs.readFile(new URL('../../graph/verification_report.json',import.meta.url),'utf8'));assert.equal(entities.length,report.node_tiers.canonical);assert.ok(entities.length>=84);
  let all=0,withSingle=0;
  for(const n of entities){const m=conceptExplorer(g,n.id);all+=m.total;
   const expected=(g.links.get(n.id)??[]).filter(e=>e.status==='verified'&&e.source_id!==e.target_id&&(

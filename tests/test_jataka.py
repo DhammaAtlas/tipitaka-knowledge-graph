@@ -378,8 +378,8 @@ class JatakaTest(unittest.TestCase):
         report=json.loads((root/'graph/verification_report.json').read_text(encoding='utf-8'))
         bucket=report['collections']['jat-17']
         self.assertEqual(bucket['receipt_count'],245)
-        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],74)
-        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],74*245)
+        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],84)
+        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],84*245)
         self.assertEqual(bucket['lexical_mentions'],117)
         self.assertEqual(bucket['semantic']['edges_with_receipts'],18)
         self.assertEqual(bucket['semantic']['distinct_directed_triples'],14)
@@ -414,8 +414,8 @@ class JatakaTest(unittest.TestCase):
         report=json.loads((root/'graph/verification_report.json').read_text(encoding='utf-8'))
         bucket=report['collections']['jat-18']
         self.assertEqual(bucket['receipt_count'],182)
-        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],74)
-        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],74*182)
+        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],84)
+        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],84*182)
         self.assertEqual(bucket['lexical_mentions'],116)
         self.assertEqual(bucket['semantic']['edges_with_receipts'],16)
         self.assertEqual(bucket['semantic']['distinct_directed_triples'],9)
