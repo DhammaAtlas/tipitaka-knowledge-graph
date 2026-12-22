@@ -23,6 +23,7 @@ const edgeKeys=['source_id','target_id','relation_type','sutta_ref','status','ed
 const recordKeys=['collection','kind','sutta_id','bjt_anchor','source_commit','anchor_origin','source_entries','bjt_anchor_end'];
 const pick=(object,fields)=>Object.fromEntries(fields.filter(key=>Object.hasOwn(object,key)).map(key=>[key,object[key]]));
 export const schemaVersion=2;
+export const partitionVersion=1;
 export const encodePublicViewerCore=core=>compactCoreNodeColumns(packPublisherSources(compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactViewerCatalog(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(core)))))))));
 const packDir=resolve(root,'packs');
 const readPack=name=>JSON.parse(readFileSync(resolve(packDir,name),'utf8'));
@@ -31,6 +32,20 @@ export function makeManifest(graph,{allowFixtures=false}={}){
   const {pin}=readPack('source.json');
   if(!/^[a-f0-9]{40}$/.test(pin))throw Error('Invalid release source pin.');
   const ids=Object.keys(graph.collections);
+  // Exact compact hierarchy ranges, derived from verified structural edges.
+  // Some native headings (notably Buddhavaṃsa) use a canonical book prefix
+  // instead of the physical shard's passage prefix.
+  const headings=new Map(graph.nodes.filter(n=>n.type==='Vagga').map(n=>[n.id,/^([a-z][a-z0-9-]*-vagga-)([0-9]{1,5})$/.exec(n.id)]).filter(([,m])=>m));
+  const ranges=new Map();
+  for(const e of graph.edges)for(const id of [e.source_id,e.target_id]){
+    const m=headings.get(id),book=graph.record_metadata[e.sutta_ref]?.collection;if(!m||!book)continue;
+    if(!ranges.has(book))ranges.set(book,new Map());
+    const prefix=ranges.get(book);if(!prefix.has(m[1]))prefix.set(m[1],new Set());prefix.get(m[1]).add(+m[2]);
+  }
+  const headingRanges=book=>[...ranges.get(book)??[]].flatMap(([prefix,values])=>{
+    const spans=[];for(const n of [...values].sort((a,b)=>a-b))if(spans.at(-1)?.last===n-1)spans.at(-1).last=n;else spans.push({prefix,first:n,last:n});
+    return spans;
+  });
   const entries=ids.map(id=>{
     if(!/^[a-z][a-z0-9_-]*$/.test(id))throw Error('Invalid manifest collection slug.');
     let pack;
@@ -43,7 +58,7 @@ export function makeManifest(graph,{allowFixtures=false}={}){
         !/^#[a-f0-9]{6}$/i.test(color)||!/^public\/static\/text\/[a-z0-9-]+\.json$/.test(source?.path)||
         !/^[a-f0-9]{64}$/.test(source.sha256)||!Number.isSafeInteger(page_count)||page_count<1||!Number.isSafeInteger(max_source_bytes))
       throw Error('Invalid collection metadata for '+id);
-    return [id,{id,title,filename,color,record_kind,...(ref_prefix?{ref_prefix}:{}),...(canonical_book?{canonical_book}:{}),...(defer_suttas?{defer_suttas:true}:{}),
+    return [id,{id,title,filename,color,record_kind,...(ref_prefix?{ref_prefix}:{}),...(canonical_book?{canonical_book}:{}),...(defer_suttas?{defer_suttas:true}:{}),...(headingRanges(id).length?{heading_ranges:headingRanges(id)}:{}),
       source:{url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+pin+'/'+source.path,
         sha256:source.sha256,page_count,reader:source_reader,max_bytes:max_source_bytes}}];
   });
@@ -89,21 +104,33 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
     return [book,'data/collections/'+book+'.json'];
   }));
   const manifest=makeManifest(old,{allowFixtures});
-  const manifestBytes=JSON.stringify({schemaVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,browserLocatorEncoding,coreCatalogEncoding,coreScriptEncoding,coreEditorialEncoding,coreNodeColumnEncoding,manifest,old,includeQuotes});
+  const manifestBytes=JSON.stringify({schemaVersion,partitionVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,browserLocatorEncoding,coreCatalogEncoding,coreScriptEncoding,coreEditorialEncoding,coreNodeColumnEncoding,manifest,old,includeQuotes});
   const build_id=createHash('sha256').update(manifestBytes).digest('hex');
   const bucket=collection=>({collection,schema_version:schemaVersion,build_id,nodes:[],edges:[],anchors:{},record_metadata:{},receipts:{}});
   const shards=new Map(Object.keys(web_shards).map(book=>[book,bucket(book)]));
-  const core={...bucket('all'),collections,manifest,web_shards,entity_attestations:{},collection_counts:{},
+  const overview_shards=Object.fromEntries(Object.keys(collections).map(book=>[book,'data/titles/'+book+'.json']));
+  const core={...bucket('all'),partition_version:partitionVersion,collections,manifest,web_shards,overview_shards,entity_attestations:{},collection_counts:{},
     graph_counts:{nodes:nodes.length,edges:edges.length,receipts:Object.keys(anchors).length}};
   const endpoints=new Map(nodes.map(n=>[n.id,n]));
   const suttaBooks=new Map(Object.values(records).map(r=>[r.sutta_id,r.collection]));
+  const structuralBooks=new Map();
+  const isEntity=n=>n?.type==='Concept'||n?.type==='Person';
+  for(const e of edges)for(const id of [e.source_id,e.target_id]){
+    const n=endpoints.get(id),book=records[e.sutta_ref]?.collection;
+    if(n&&!isEntity(n)){
+      if(structuralBooks.has(id)&&structuralBooks.get(id)!==book)throw Error('Cross-shard structural endpoint: '+id);
+      structuralBooks.set(id,book);
+    }
+  }
   const attested=new Map();
   for(const n of nodes){
-    if(['Verse','Segment'].includes(n.type)||(n.type==='Sutta'&&manifest.collections[suttaBooks.get(n.id)]?.defer_suttas)){
-      const target=shards.get(records[n.id]?.collection??suttaBooks.get(n.id));
-      if(!target) throw Error('Missing collection for receipt node '+n.id);
+    if(isEntity(n))core.nodes.push(n);
+    else{
+      const book=records[n.id]?.collection??suttaBooks.get(n.id)??structuralBooks.get(n.id);
+      const target=shards.get(book);
+      if(!target) throw Error('Missing collection for receipt or heading node '+n.id);
       target.nodes.push(n);
-    } else core.nodes.push(n);
+    }
   }
   for(const [ref,anchor] of Object.entries(anchors)){
     const r=records[ref], target=shards.get(r?.collection);
@@ -115,13 +142,10 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
     const shard=shards.get(book);
     if(!shard) throw Error('Missing collection for edge '+ref);
     const edge={...e,edge_index};
-    const target=structure.has(e.relation_type)?shard:core;
+    const target=shard;
     const ends=[endpoints.get(e.source_id),endpoints.get(e.target_id)];
     if(ends.some(n=>!n)) throw Error('Broken edge '+edge_index);
-    if(target===core){
-      if(ends.some(n=>['Verse','Segment'].includes(n.type))) throw Error('Semantic edge refers to a shard-only node: '+ref);
-      core.anchors[ref]=anchors[ref]; core.record_metadata[ref]=record;
-    }
+    if(!structure.has(e.relation_type)&&ends.some(n=>!isEntity(n)))throw Error('Semantic edge refers to a shard-only node: '+ref);
     for(const n of ends){
       if(['Verse','Segment'].includes(n.type)&&records[n.id]?.collection!==book)
         throw Error('Cross-shard structural endpoint: '+n.id+' at '+ref);
@@ -142,7 +166,7 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
   }
   for(const [book,shard] of shards){
     const refs=Object.keys(shard.anchors);
-    const edges=core.edges.filter(e=>records[e.sutta_ref].collection===book).concat(shard.edges);
+    const edges=shard.edges;
     core.collection_counts[book]={
       nodes:new Set(edges.flatMap(e=>[e.source_id,e.target_id])).size,edges:edges.length,
       receipts:refs.length,suttas:new Set(refs.map(ref=>records[ref].sutta_id)).size,
@@ -150,8 +174,17 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
   }
   for(const [id,books] of attested)
     core.entity_attestations[id]=Object.fromEntries([...books].map(([book,refs])=>[book,refs.size]));
-  const titleShards=new Map([...shards].filter(([book])=>manifest.collections[book]?.defer_suttas)
-    .map(([book,shard])=>[book,{collection:book,build_id,schema_version:schemaVersion,nodes:shard.nodes.filter(n=>n.type==='Sutta')}]));
+  // Cold collection files carry the whole quote-free graph. Existing title URLs
+  // now also carry a small, exact semantic/heading partition for progressive browsing.
+  // No verses, lexical rows or duplicated source text cross this boundary.
+  const titleShards=new Map([...shards].map(([book,shard])=>{
+    const edges=shard.edges.filter(e=>!structure.has(e.relation_type));
+    const refs=[...new Set(edges.map(e=>e.sutta_ref))];
+    return [book,{collection:book,build_id,schema_version:schemaVersion,partition_version:partitionVersion,
+      nodes:shard.nodes.filter(n=>!['Verse','Segment'].includes(n.type)),edges,
+      anchors:Object.fromEntries(refs.map(ref=>[ref,shard.anchors[ref]])),
+      record_metadata:Object.fromEntries(refs.map(ref=>[ref,shard.record_metadata[ref]]))}];
+  }));
   return {old,core,shards,titleShards};
 }
 export async function writeWebShards(ordinary,dest,{includeQuotes=false}={}){

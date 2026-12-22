@@ -67,7 +67,9 @@ test('actual graph resolves every journey in bilingual and hosted source-only mo
 test('hosted Nibbāna journey adapts to canonical books using only anchored verified readings',async()=>{
  const published=new URL('../../release-assets/',import.meta.url),generated=new URL('../public/',import.meta.url);
  const base=fs.existsSync(new URL('data/core_graph.json',generated))?generated:published;
- const core=await createGraphLoader({base:'https://example.test/',fetcher:async u=>new Response(fs.readFileSync(new URL(u.pathname.slice(1),base)))}).loadCore();
+ const loader=createGraphLoader({base:'https://example.test/',fetcher:async u=>new Response(fs.readFileSync(new URL(u.pathname.slice(1),base)))});
+ const core=await loader.loadOverviewScope('all');
+ assert.equal(core.loadedBooks.size,0);
  const result=resolveJourney(core,'nibbana-across-texts');
  assert.ok(result.steps.length>3);
  assert.equal(result.coverage.total,new Set(Object.entries(core.books).map(([id,p])=>p.canonical_book??id)).size);

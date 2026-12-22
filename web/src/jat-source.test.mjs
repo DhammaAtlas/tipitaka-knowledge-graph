@@ -38,7 +38,9 @@ test('deferred title search keeps the initial core small and loads exact title a
  assert.equal(titles.length,150);assert.deepEqual(requested,['data/core_graph.json','data/titles/jat.json']);
  const groups=commandOptions({query:'Apaṇṇaka',nodes:titles,books:core.books,scope:'jat'});
  assert.equal(groups.get('sutta')[0].id,'jat1.1');
- assert.equal(loader.snapshot().nodes.has('jat1.1'),false);
+ assert.equal(loader.snapshot().nodes.has('jat1.1'),true);
+ assert.equal(loader.snapshot().nodes.has('jat1.1#s01'),false);
+ assert.equal(loader.snapshot().loadedBooks.size,0);
  const merged=await loader.loadShard('jat');
  assert.equal(merged.nodes.get('jat1.1').name_pali,titles[0].name_pali);
  assert(merged.nodes.has('jat1.1#s01'));

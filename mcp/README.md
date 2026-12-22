@@ -97,14 +97,21 @@ monolithic graph route now returns HTTP 410. An alternative to the HTTPS
 prefix is a host-managed `ASSETS` binding (same paths), or a read-only R2
 `GRAPH_ASSETS` binding with object keys `<asset sha256>/<relative path>`.
 
-MCP handshake and tool listing read no graph assets. Search, concept
-comparison, and directed semantic paths read only `mcp_core_index.json`.
-An exact/sutta receipt reads the shard identified from its reference ID.
-A scoped structural path uses that collection only; an unscoped path loads
-the collection adjacency needed by the traversal. Concurrent reads are
-deduplicated; fetched bytes are size- and digest-checked and retained in a
-bounded isolate cache. Missing or inconsistent assets fail rather than
-returning an invented receipt.
+MCP handshake and tool listing read no graph assets. Search reads only the
+small `mcp_core_index.json` entity catalogue, collection manifest and
+attestation membership (compact bitsets over sorted physical collection IDs); it contains no passages, examples or semantic edges.
+Scoped comparison, paths and exact/sutta receipt lookup read only the
+requested or resolved physical collection shard. Unscoped comparison opens
+the incident-edge partition of the requested entity; unscoped paths traverse
+only needed fixed-fanout adjacency partitions (`entity-00`–`entity-15`).
+The authoritative collection shards retain every original node and edge;
+adjacency indexes duplicate only incident edges, minimal structural endpoint
+IDs/types and verified locators to preserve deterministic shortest paths
+without fetching one shard per physical book. Both are quote-free, versioned
+compact tuples; query responses keep the established JSON contract.
+Concurrent reads are deduplicated; fetched bytes are size- and digest-checked
+and retained in a bounded isolate cache. Mixed-release, missing or
+inconsistent assets fail rather than returning an invented receipt.
 
 The viewer independently reads source text from Path Nirvana when a citation
 is opened. Public MCP fetches only its release-pinned quote-free graph assets.

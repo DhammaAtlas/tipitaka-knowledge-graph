@@ -1,6 +1,6 @@
 # Tipiṭaka Cosmos: Sinhala & Pāli Knowledge Graph
 
-A citation-first explorer of **Dhammapada, Udāna, Itivuttaka, Sutta Nipāta, Khuddakapāṭha, Theragāthā, Therīgāthā, complete Vimānavatthu, complete Petavatthu, Buddhavaṃsa, the numbered conduct narratives of Cariyāpiṭaka, and Jātaka Ekakanipāta and Dukanipāta (357 native BJT stanzas only)**. A cross-text hub links an entity to more than one canonical text through verified evidence. See the [Jātaka source audit](docs/JATAKA_EKAKANIPATA_SOURCE.md) and the [ordered corpus queue](docs/INGESTION_QUEUE.json) for remaining units.
+A citation-first explorer of selected Buddha Jayanthi Tipiṭaka (BJT) collections. A cross-text hub links an entity to more than one canonical text through verified evidence. The verified candidate's exact scope is generated below; see the [ordered corpus queue](docs/INGESTION_QUEUE.json) for completed public releases and remaining units.
 
 ## Hosted explorer
 
@@ -12,9 +12,120 @@ The hosted explorer defaults to Sinhala on a first visit (saved and explicit Eng
 
 [`release-assets/`](release-assets/) mirrors the latest verified public graph and MCP indexes on `main`. This snapshot contains generated assets only, not raw BJT files or verbatim Sinhala receipts. The live site uses an immutable, quote-free commit in [DhammaAtlas/tipitaka-release-assets](https://github.com/DhammaAtlas/tipitaka-release-assets), while the code repository retains the identical `cosmos-release-assets` tree for reproducibility and rollback. Follow the [ingestion queue](docs/INGESTION_QUEUE.json) and [deployment migration record](docs/DEPLOYMENT_MIGRATION.md) for the exact deployed asset and code identities.
 
-All indexed physical shards scan the same **64 canonical targets**; Itivuttaka retains two extra legacy targets. The preceding Galaxy backfill added **1,829 verified mentions** and **94 receipt-verified semantic links** across Sutta Nipāta, Khuddakapāṭha, and Theragāthā. Editorial conditions delimit the claims; parallel passages may support the same relation and do not count as different doctrines. Uncertain or one-sided lexical matches remain unpublished. See the [verification report](graph/verification_report.json) for counts and audit details.
+The verifier reports full canonical lexical-target coverage per collection. Editorial conditions delimit claims; parallel passages may support the same relation and do not count as different doctrines. Uncertain or one-sided lexical matches remain unpublished. See the [verification report](graph/verification_report.json) for audit and scope details.
 
-## Historical six-book checkpoint (earlier Theragāthā scope)
+## Current verification statistics
+
+<!-- BEGIN GENERATED VERIFICATION STATS -->
+
+Generated from the current verifier output by `python scripts/sync_docs.py`. These are **candidate** counts, not a deployment claim. The independently recorded public release remains in [`latest_release`](docs/INGESTION_QUEUE.json).
+
+| Metric | Current verified candidate |
+|---|---:|
+| Canonical books (partial scope is possible) | 12 |
+| Physical collection shards | 74 |
+| Verified connected nodes | 13,524 |
+| Verified edges | 21,408 |
+| Structural edges | 13,170 |
+| Lexical mentions | 7,406 |
+| Semantic claim receipts | 832 |
+| Distinct directed semantic triples | 506 |
+| Distinct semantic supporting receipts | 735 |
+| Exact bilingual receipts | 11,839 |
+| Quarantined candidates | 14,936 |
+| Canonical entities | 64 |
+| Contextual phrases | 93 |
+| Cross-text hubs | 94 |
+| Hubs in all indexed canonical books | 12 |
+| Hubs in all indexed physical collections | 0 |
+| Isolated exported nodes | 0 |
+| Integrity audit | Passed |
+
+<details>
+<summary>Current physical collection counts</summary>
+
+| Physical collection | Exact receipts | Verified edges | Semantic claim receipts | Lexical mentions | Quarantined |
+|---|---:|---:|---:|---:|---:|
+| Dhammapada (`dhp`) | 423 | 999 | 75 | 501 | 1,166 |
+| Udāna (`ud`) | 618 | 1,332 | 27 | 607 | 931 |
+| Itivuttaka (`iti`) | 815 | 1,632 | 31 | 674 | 1,394 |
+| Sutta Nipāta · Uragavagga (Sn 1) (`snp`) | 262 | 473 | 9 | 190 | 380 |
+| Sutta Nipāta · Cūḷavagga (Sn 2) (`snp-2`) | 205 | 416 | 11 | 186 | 351 |
+| Sutta Nipāta · Mahāvagga (Sn 3) (`snp-3`) | 459 | 871 | 18 | 382 | 639 |
+| Sutta Nipāta · Aṭṭhakavagga (Sn 4) (`snp-4`) | 210 | 371 | 10 | 135 | 418 |
+| Sutta Nipāta · Pārāyanavagga (Sn 5) (`snp-5`) | 171 | 352 | 13 | 149 | 285 |
+| Khuddakapāṭha (`khp`) | 96 | 188 | 11 | 72 | 180 |
+| Theragāthā · Ekakanipāta (One-Verse Chapter) (`thag`) | 240 | 489 | 10 | 119 | 208 |
+| Theragāthā · Dukanipāta (Two-Verse Chapter) (`thag-2`) | 146 | 280 | 3 | 82 | 142 |
+| Theragāthā · Tikanipāta (Three-Verse Chapter) (`thag-3`) | 64 | 135 | 9 | 46 | 70 |
+| Theragāthā · Catukkanipāta (Four-Verse Chapter) (`thag-4`) | 59 | 110 | 6 | 33 | 50 |
+| Theragāthā · Pañcakanipāta (Five-Verse Chapter) (`thag-5`) | 72 | 127 | 4 | 39 | 100 |
+| Theragāthā · Chakkanipāta (Six-Verse Chapter) (`thag-6`) | 98 | 190 | 9 | 69 | 87 |
+| Theragāthā · Sattakanipāta (Seven-Verse Chapter) (`thag-7`) | 40 | 69 | 1 | 23 | 24 |
+| Theragāthā · Aṭṭhakanipāta (Eight-Verse Chapter) (`thag-8`) | 27 | 54 | 1 | 23 | 25 |
+| Theragāthā · Navakanipāta (Nine-Verse Chapter) (`thag-9`) | 10 | 35 | 3 | 21 | 23 |
+| Theragāthā · Dasakanipāta (Ten-Verse Chapter) (`thag-10`) | 77 | 138 | 4 | 50 | 84 |
+| Theragāthā · Ekādasanipāta (Eleven-Verse Chapter) (`thag-11`) | 12 | 23 | 2 | 8 | 9 |
+| Theragāthā · Dvādasakanipāta (Twelve-Verse Chapter) (`thag-12`) | 24 | 47 | 4 | 17 | 29 |
+| Theragāthā · Terasanipāta (Thirteen-Verse Chapter) (`thag-13`) | 14 | 36 | 4 | 17 | 13 |
+| Theragāthā · Cuddasanipāta (Fourteen-Verse Chapter) (`thag-14`) | 30 | 72 | 8 | 32 | 21 |
+| Theragāthā · Soḷasanipāta (Sixteen-Verse Chapter) (`thag-16`) | 34 | 86 | 10 | 40 | 39 |
+| Theragāthā · Vīsatinipāta (Twenty-Verse Chapter) (`thag-20`) | 254 | 476 | 10 | 202 | 250 |
+| Theragāthā · Tiṃsanipāta (Thirty-Verse Chapter) (`thag-30`) | 110 | 228 | 10 | 105 | 114 |
+| Theragāthā · Cattālīsanipāta (Forty-Verse Chapter) (`thag-40`) | 40 | 83 | 9 | 33 | 49 |
+| Theragāthā · Paññāsanipāta (Fifty-Verse Chapter) (`thag-50`) | 56 | 137 | 12 | 68 | 74 |
+| Theragāthā · Saṭṭhinipāta (Sixty-Verse Chapter) (`thag-60`) | 70 | 145 | 9 | 65 | 85 |
+| Theragāthā · Mahānipāta (Great Chapter) (`thag-70`) | 73 | 145 | 11 | 60 | 101 |
+| Therīgāthā (`thig`) | 66 | 164 | 9 | 61 | 66 |
+| Therīgāthā · Tikanipāta and Catukkanipāta (`thig-3-4`) | 37 | 80 | 8 | 26 | 47 |
+| Therīgāthā · Pañcakanipāta (`thig-5`) | 72 | 133 | 10 | 39 | 58 |
+| Therīgāthā · Chakkanipāta (`thig-6`) | 55 | 97 | 8 | 26 | 68 |
+| Therīgāthā · Sattanipāta (`thig-7`) | 24 | 53 | 9 | 17 | 26 |
+| Therīgāthā · Chapters 8, 9, 11, 12, 16, 20, 30, 40 and Mahānipāta (`thig-8-11`) | 337 | 607 | 53 | 204 | 352 |
+| Vimānavatthu · Pīṭhavagga (Vv 1) (`vv`) | 154 | 278 | 9 | 98 | 256 |
+| Vimānavatthu · Cittalatāvagga (Vv 2) (`vv-2`) | 115 | 185 | 8 | 51 | 168 |
+| Vimānavatthu · Pāricchattakavagga (Vv 3) (`vv-3`) | 144 | 261 | 10 | 97 | 206 |
+| Vimānavatthu · Mañjeṭṭhakavagga (Vv 4) (`vv-4`) | 168 | 307 | 13 | 114 | 209 |
+| Vimānavatthu · Mahārathavagga (Vv 5) (`vv-5`) | 190 | 321 | 12 | 105 | 221 |
+| Vimānavatthu · Pāyāsivagga (Vv 6) (`vv-6`) | 66 | 129 | 8 | 45 | 110 |
+| Vimānavatthu · Sunikkhittavagga (Vv 7) (`vv-7`) | 173 | 290 | 10 | 96 | 216 |
+| Petavatthu · Uragavagga (Pv 1) (`pv`) | 94 | 161 | 9 | 46 | 100 |
+| Petavatthu · Ubbarīvagga (Pv 2) (`pv-2`) | 282 | 457 | 10 | 152 | 277 |
+| Petavatthu · Cūḷavagga (Pv 3) (`pv-3`) | 130 | 208 | 9 | 59 | 160 |
+| Petavatthu · Mahāvagga (Pv 4) (`pv-4`) | 298 | 498 | 11 | 173 | 378 |
+| Buddhavaṃsa (`bv`) | 267 | 460 | 9 | 182 | 228 |
+| Dīpaṅkara, Koṇḍañña and Maṅgala (`bv-1-3`) | 116 | 168 | 9 | 40 | 115 |
+| Sumana, Revata and Sobhita (`bv-4-6`) | 128 | 194 | 8 | 55 | 120 |
+| Anomadassī, Paduma and Nārada (`bv-7-9`) | 127 | 176 | 8 | 38 | 130 |
+| Padumuttara, Sumedha and Sujāta (`bv-10-12`) | 134 | 175 | 8 | 30 | 143 |
+| Piyadassī, Atthadassī and Dhammadassī (`bv-13-15`) | 114 | 156 | 8 | 31 | 119 |
+| Siddhattha, Tissa and Phussa (`bv-16-18`) | 112 | 150 | 8 | 27 | 107 |
+| Vipassī, Sikhī and Vessabhū (`bv-19-21`) | 123 | 185 | 8 | 51 | 132 |
+| Kakusandha, Koṇāgamana and Kassapa (`bv-22-24`) | 131 | 201 | 11 | 56 | 124 |
+| Gotama, Miscellany and Relic Distribution (`bv-closing`) | 55 | 86 | 8 | 20 | 54 |
+| Cariyāpiṭaka (`cp`) | 350 | 530 | 8 | 137 | 289 |
+| Jātaka (`jat`) | 150 | 366 | 10 | 56 | 193 |
+| Dukanipāta (`jat-2`) | 206 | 416 | 11 | 99 | 185 |
+| Tikanipāta (`jat-3`) | 150 | 250 | 10 | 40 | 142 |
+| Catukkanipāta (`jat-4`) | 200 | 334 | 11 | 73 | 179 |
+| Pañcakanipāta (`jat-5`) | 140 | 227 | 11 | 51 | 148 |
+| Chakkanipāta (`jat-6`) | 140 | 217 | 13 | 44 | 130 |
+| Sattanipāta (`jat-7`) | 159 | 247 | 15 | 52 | 182 |
+| Aṭṭhakanipāta (`jat-8`) | 95 | 163 | 12 | 46 | 79 |
+| Navakanipāta (`jat-9`) | 113 | 200 | 11 | 64 | 132 |
+| Dasakanipāta (`jat-10`) | 177 | 310 | 12 | 105 | 240 |
+| Ekādasakanipāta (`jat-11`) | 118 | 191 | 11 | 53 | 123 |
+| Dvādasakanipāta (`jat-12`) | 132 | 217 | 11 | 64 | 134 |
+| Terasakanipāta (`jat-13`) | 151 | 228 | 11 | 56 | 150 |
+| Pakiṇṇakanipāta (`jat-14`) | 285 | 428 | 14 | 116 | 255 |
+| Vīsatinipāta (`jat-15`) | 384 | 620 | 14 | 208 | 458 |
+| Tiṃsatinipāta (`jat-16`) | 368 | 545 | 12 | 155 | 386 |
+
+</details>
+
+<!-- END GENERATED VERIFICATION STATS -->
+
+## Historical six-book checkpoint (earlier Theragāthā scope; not current statistics)
 
 See the [current verifier output](graph/verification_report.json) and the [ingestion queue](docs/INGESTION_QUEUE.json) for live release scope and later additions.
 
@@ -56,7 +167,7 @@ Use ASCII entity IDs in links and MCP calls (for example, `jati` for jāti, birt
 
 Each manifest in [`packs/`](packs/) declares the collection's source pin and parser layout. The shared pipeline reconstructs receipt IDs and replays the bilingual verifier before exporting any edge. Layout adapters normalize the differences between numbered verses and prose segments; they do not define a weaker evidence gate for any book.
 
-The verification report distinguishes **64 canonical concepts and figures** from **93 contextual phrase nodes**. The Canonical Graph starts with canonical hubs; enable contextual phrases to see narrower analytic nodes. Search and cited paths retain contextual evidence behind explicit interaction. Editorial scope and conditions are metadata, not verbatim passage text or new evidence.
+The verification report distinguishes canonical concepts and figures from contextual phrase nodes. The Canonical Graph starts with canonical hubs; enable contextual phrases to see narrower analytic nodes. Search and cited paths retain contextual evidence behind explicit interaction. Editorial scope and conditions are metadata, not verbatim passage text or new evidence.
 
 Candidate counts are reported by collection, with the number of receipt–entity pairs searched and the same bilingual, Pāli-only and Sinhala-only candidate classifications. Quarantine counts include uncertainty, not errors in the BJT. The report records the common-matcher target list and per-collection probe counts for comparison. Candidate yield is not recall or precision; measuring those would require a separately labelled reference set.
 
@@ -70,10 +181,11 @@ Use Python 3.10+ (no third-party Python packages). Run from the repository root:
 python scripts/ingest_bjt.py --fetch
 python scripts/extract_graph.py
 python scripts/verify_graph.py
+python scripts/sync_docs.py
 python -m unittest discover -s tests -v
 ```
 
-Alternatively, put the seven pinned source files (`kn-dhp.json`, `kn-ud.json`, `kn-iti.json`, `kn-snp.json`, `kn-snp-2.json`, `kn-snp-3.json` and `anchors.tsv`) in `data/raw/` and omit `--fetch`. The verifier rebuilds the normalized index from the pinned, SHA-256-checked files before checking receipts.
+Alternatively, put the source files pinned by the current manifests in `packs/` in `data/raw/` and omit `--fetch`. The verifier rebuilds the normalized index from the pinned, SHA-256-checked files before checking receipts.
 
 | Path | Purpose |
 |---|---|
@@ -89,11 +201,11 @@ Alternatively, put the seven pinned source files (`kn-dhp.json`, `kn-ud.json`, `
 
 [Read the current machine-readable verification report](graph/verification_report.json). The `research_context` section records the source edition and pinned inputs, how to interpret each evidence class, a citation index of the verified semantic readings, and cross-text hubs with per-collection counts and example receipts. Use the receipt ID to open both primary-source links or call `get_verse_receipt` via MCP. Public MCP returns IDs and links; local MCP returns the bilingual text. The report does not substitute for reading a passage, and a graph path is not a doctrinal inference.
 
-Regenerate and commit `graph/verification_report.json` with every change to sources, ingestion or graph rules. After regeneration, run `git diff --exit-code -- graph/verification_report.json` to check that the committed report is current. Builds stay pinned to reviewed source revisions rather than silently accepting upstream edits.
+Regenerate the report and run `python scripts/sync_docs.py` with every change to sources, ingestion or graph rules, then commit the generated statistics. CI runs `python scripts/sync_docs.py --check` and refuses drift. This updates only `current_candidate` in the queue, leaving its published-release counts, deployment identities, completion dates and statuses intact. Run `git diff --exit-code -- graph/verification_report.json` to check that the committed report is current. Builds stay pinned to reviewed source revisions rather than silently accepting upstream edits.
 
 ## Grounding checks
 
-[The 84-case MCP suite](evals/) checks multilingual search, scope refusals, exact source receipts and directed paths through the official MCP client: `python scripts/run_evals.py` after installing MCP dependencies and generating the graph. CI regenerates the pinned report, tests the pipeline, runs the MCP and grounding checks, and builds the web app.
+[The MCP grounding suite](evals/) checks multilingual search, scope refusals, exact source receipts and directed paths through the official MCP client: `python scripts/run_evals.py` after installing MCP dependencies and generating the graph. CI regenerates the pinned report, tests the pipeline, runs the MCP and grounding checks, and builds the web app.
 
 ## Run the explorer locally
 
@@ -131,7 +243,7 @@ codex mcp add tipitaka -- node "/absolute/path/to/tipitaka-knowledge-grap/mcp/se
 claude mcp add --transport stdio --scope user tipitaka -- node "/absolute/path/to/tipitaka-knowledge-grap/mcp/server.mjs"
 ```
 
-Run only the command for your client. The server reads the local verified graph over stdio; it does not expose a network service or use the public Site as a source. The four tools search concepts, return verse or segment receipts, find a shortest verified path, and compare a concept across the three texts. For Windows paths, examples and how to run a real-graph protocol test, see [MCP setup](mcp/README.md).
+Run only the command for your client. The server reads the local verified graph over stdio; it does not expose a network service or use the public Site as a source. The four tools search concepts, return verse or segment receipts, find a shortest verified path, and compare a concept across indexed texts. For Windows paths, examples and how to run a real-graph protocol test, see [MCP setup](mcp/README.md).
 
 ## Connect to the public read-only MCP endpoint
 
@@ -146,7 +258,7 @@ Use Streamable HTTP, not the legacy SSE transport. The endpoint is public and st
 
 ## What “verified” means
 
-Every accepted connection cites an exact Dhammapada verse or an explicitly indexed Udāna or Itivuttaka sutta segment and verbatim Pāli and Sinhala from the same pinned source row. Bilingual lexicon rules accommodate curated stems, inflections and equivalents without rewriting the receipt. A mention attests a term, not a doctrinal relationship. Only reviewed compound forms and context-checked Classical Sinhala equivalents can extend the matcher. Semantic relations are narrower and require verse-specific rules for the relationship itself. Ambiguity stays in the review file.
+Every accepted connection cites an exact indexed verse or segment and verifies verbatim Pāli and Sinhala from the pinned source rows; genuine range receipts preserve their full extent. Bilingual lexicon rules accommodate curated stems, inflections and equivalents without rewriting the receipt. A mention attests a term, not a doctrinal relationship. Only reviewed compound forms and context-checked Classical Sinhala equivalents can extend the matcher. Semantic relations are narrower and require verse-specific rules for the relationship itself. Ambiguity stays in the review file.
 
 The 26 Dhammapada chapters use BJT structure for membership. Dhp 320–333 are absent from the upstream crosswalk, so their chapter range uses a labelled local fallback based on the numbered BJT source rows; native BJT citation locations remain authentic. No upstream CST coordinate is invented. The report counts fallback use separately. Udāna 6.5 and 6.6 likewise use marked native BJT heading fallbacks. The Udāna receipt ID suffix (such as `ud1.1#s02`) identifies an aligned source segment, not a newly asserted canonical verse number. The same distinction applies to Itivuttaka segment IDs such as `iti1#s01` and Uragavagga IDs such as `snp1.8#s08` (printed BJT verse 150, not verse 8). Uragavagga receipts use the native bilingual headings and exact row anchors; four CST links that land in the preceding sutta are logged and not used to infer boundaries. Sn 2 likewise uses its native heading sequence, rejects four mismatched CST rows and declares an explicit reference prefix for its physical shard. Sn 3 uses its own native bilingual anchors and rejects three CST rows pointing outside their named suttas; the BJT Nālaka receipt `snp3.11#s05` is printed verse 686. See the [three-text audit](docs/pipeline-v6.md).
 
@@ -160,7 +272,7 @@ Source: [Tipitaka.lk / Path Nirvana Foundation, Buddha Jayanthi Tripitaka](https
 
 The viewer reads its versioned collection and journey configuration from the core manifest, not React constants. A matching `build_id` and `schema_version` are required before a shard can merge; a version mismatch offers a reload. Exact upstream BJT source bytes are stored in browser IndexedDB, with per-source byte limits and cache keys based on SHA-256 and rechecked before use. If storage is unavailable, the reader still loads the source normally. Romanized Pāli labels are a search aid, never expanded verification rules. Dependent Origination is discoverable as a guided topic rather than a fabricated entity.
 
-The public Worker handles the UI and request routing, and pins the exact bytes of its graph files by digest. The viewer topology and MCP indexes are uploaded as **quote-free** external assets. The public MCP serves search, comparison and directed paths from `mcp_core_index.json`; receipt lookup and browsing load collection shards on demand. The optional collection scope keeps a browsing query inside that collection. Unscoped browsing can cross books where the graph actually connects them. The old `/graph/verified_graph.json` HTTP route is retired; local stdio still reads its private verified graph.
+The public Worker handles UI and request routing and pins the exact bytes of every graph file by digest. Both startup roots contain stable entity catalogues, collection manifests and coverage summaries only; neither embeds verse rows, sutta/chapter catalogues, semantic adjacency or citation examples. The viewer lazily opens a book's existing `data/titles/<pack>.json` lightweight heading/semantic overview, then `data/collections/<pack>.json` for actual verse and lexical records. The public MCP searches the multilingual entity catalogue from `mcp_core_index.json`; scoped tools load only the requested `mcp_collections/<pack>.json`. Unscoped comparison and paths fetch exact incident-edge data through fixed, hash-addressed adjacency partitions, without fetching every physical book. All these public assets are **quote-free**. The old `/graph/verified_graph.json` HTTP route is retired; local stdio still reads its private verified graph.
 
 ```sh
 npm --prefix web run build
@@ -175,4 +287,4 @@ TIPITAKA_GRAPH_ASSET_BASE="https://raw.githubusercontent.com/OWNER/REPO/FULL_COM
 node scripts/check-worker-budget.mjs out/worker.mjs
 ```
 
-CI enforces raw and compressed budgets for both core indexes and the Worker. Asset bodies do not count toward those bundle budgets. A larger corpus still needs cold-fetch, memory, latency and availability measurements; per-book files can be split further if those measurements require it. Optional receipt-range fields and the 1:N alignment rules are in [the pack guide](packs/README.md). The verification report includes a non-blocking canonical/contextual balance warning.
+CI enforces unchanged raw and gzip ceilings plus at least 30% compressed root headroom. The deterministic `scripts/sync_docs.py --check` gate rejects stale report-derived statistics. Run `python scripts/sync_docs.py` after verification. The isolated `node --expose-gc --max-old-space-size=4096 scripts/benchmark-core-growth.mjs` benchmark exercises 1×/2×/5×/10× receipt and claim growth without writing production data; the CI quick fixture protects the invariants. Asset bodies do not count toward Worker bundle budgets. See [scalability sprint results](docs/SCALABILITY_SPRINT.md) and the [ongoing engineering rotation](docs/ENGINEERING_ROTATION.json). A larger corpus still needs cold-fetch, memory, latency and availability measurements; per-book files can be split further if those measurements require it. Optional receipt-range fields and the 1:N alignment rules are in [the pack guide](packs/README.md). The verification report includes a non-blocking canonical/contextual balance warning.

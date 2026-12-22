@@ -1,48 +1,77 @@
-import {compactCoreNodeColumns} from '../web/src/core-node-columns.mjs';
-import {compactCoreFrontcode} from '../web/src/core-frontcode.mjs';
-import {compactCoreEditorial} from '../web/src/core-editorial.mjs';
-import {compactViewerScript} from '../web/src/core-script.mjs';
-import {compactCoreAnchors} from '../web/src/core-anchors.mjs';
-import {compactCoreMetadata} from '../web/src/core-metadata.mjs';
-/** Build-only, source-free MCP assets from the same trusted viewer export. */
+/** Build-only, source-free MCP assets from the same verified viewer export.
+ *
+ * The startup root has no passages, graph edges or example receipts. Ordinary
+ * collection shards contain all evidence for scoped queries. Fixed-fanout
+ * cross-collection adjacency shards index incident edges for each hashed
+ * endpoint, enabling exact global BFS/comparisons without opening every book.
+ */
 import {encodePublicViewerCore,shardGraph} from '../scripts/shard-web-graph.mjs';
-import {encodeViewerCore} from '../web/src/core-transport.mjs';
-import {indexGraph,lookupCollection,receiptRange} from './graph.mjs';
+import {lookupCollection,receiptRange} from './graph.mjs';
+import {encodeMcpPartition} from './partition-codec.mjs';
+import {MCP_PARTITION_VERSION,CORE_ROUTE,shardRoute,adjacencyIds,adjacencyId,entityType,membershipEncoding,encodeMembership} from './partitions.mjs';
+export {CORE_ROUTE,shardRoute} from './partitions.mjs';
 
-export const CORE_ROUTE='/data/mcp_core_index.json';
-export const shardRoute=book=>'/data/mcp_collections/'+book+'.json';
+const nodeFields=['id','type','name_pali','name_sinhala','name_en','node_tier','aliases'];
+const nodeSummary=node=>Object.fromEntries(nodeFields.filter(k=>Object.hasOwn(node,k)).map(k=>[k,node[k]]));
 
-export function buildMcpShards(ordinary){
- const {old,core,shards,titleShards}=shardGraph(ordinary);
- const publicIndex=indexGraph(old,{sourceFree:true});
- const collections=core.collections, anchorRows=(records)=>Object.fromEntries(Object.entries(records).map(([ref,m])=>[
-   ref,{...m,...receiptRange(ordinary.record_metadata?.[ref]??{},lookupCollection(old,ref,m)?.allowed)},
- ]));
- const compare_summary=Object.fromEntries(core.nodes
-   .filter(n=>n.type==='Concept'||n.type==='Person')
-   .map(n=>[n.id,Object.fromEntries(Object.entries(publicIndex.compare(n.id,{limit:50}).texts)
-      .filter(([,book])=>book.verified_edges>0).map(([id,{label,...summary}])=>[id,{...summary,
-       examples:summary.examples.map(({ref,sutta_id,source_entries,bjt_anchor_end})=>source_entries?[ref,old.anchors[ref],sutta_id===ref.split('#')[0]?null:sutta_id,{source_entries,bjt_anchor_end}]:[ref,old.anchors[ref],...(sutta_id===ref.split('#')[0]?[]:[sutta_id])]),
-      }]))])
-   .filter(([,summary])=>Object.keys(summary).length));
- const collection_paths=Object.fromEntries(Array.from(shards.keys(),book=>[book,shardRoute(book)]));
- const structural_books={};
- const structuralIds=new Set(core.nodes.filter(n=>n.type!=='Concept'&&n.type!=='Person').map(n=>n.id));
- for(const [book,shard] of shards) for(const e of shard.edges)for(const id of [e.source_id,e.target_id]){
-   if(structuralIds.has(id)){
-    structural_books[id]??=[];
-    if(!structural_books[id].includes(book))structural_books[id].push(book);
+export function buildMcpIndex(old,ordinary,release){
+ const {collections}=old, {build_id,schema_version}=release;
+ const collection_paths=Object.fromEntries(Object.keys(collections).map(book=>[book,shardRoute(book)]));
+ const adjacency_paths=Object.fromEntries(adjacencyIds.map(id=>[id,shardRoute(id)]));
+ const aliasById=new Map(ordinary.nodes.filter(n=>Array.isArray(n.aliases)).map(n=>[n.id,n.aliases.filter(a=>typeof a==='string'&&a.length<=120).slice(0,32)]));
+ const endpoints=new Map(old.nodes.map(n=>[n.id,n]));
+ const entities=old.nodes.filter(entityType).map(node=>nodeSummary(aliasById.has(node.id)?{...node,aliases:aliasById.get(node.id)}:node));
+ const entityBooks=new Map();
+ const version={schema_version,build_id,mcp_partition_version:MCP_PARTITION_VERSION};
+ const newBucket=(kind,id)=>({kind,...(kind==='collection'?{collection:id}:{partition:id}),...version,nodes:[],edges:[],anchors:{},record_metadata:{}});
+ const mcpShards=new Map([
+   ...Object.keys(collections).map(book=>[book,newBucket('collection',book)]),
+   ...adjacencyIds.map(id=>[id,newBucket('adjacency',id)]),
+ ]);
+ // No collision between physical book routes and fixed cross-collection index routes.
+ if(mcpShards.size!==Object.keys(collections).length+adjacencyIds.length)throw Error('MCP partition name collision.');
+ const nodeSets=new Map([...mcpShards.keys()].map(k=>[k,new Set()]));
+ function append(id,e,nodes,metadata,anchor){
+   const bucket=mcpShards.get(id),seen=nodeSets.get(id);
+   bucket.edges.push(e);
+   bucket.anchors[e.sutta_ref]=anchor;
+   bucket.record_metadata[e.sutta_ref]=metadata;
+   for(const n of nodes)if(!entityType(n)&&!seen.has(n.id)){
+     seen.add(n.id);bucket.nodes.push(bucket.kind==='collection'?nodeSummary(n):{id:n.id,type:n.type});
    }
  }
- const aliasById=new Map(ordinary.nodes.filter(n=>Array.isArray(n.aliases)).map(n=>[n.id,n.aliases.filter(a=>typeof a==='string'&&a.length<=120).slice(0,32)]));
- const topics=(core.manifest?.journeys??[]).filter(j=>Array.isArray(j.aliases)&&j.steps?.length).flatMap(j=>{
-  const ref=j.steps[0].sutta_ref, row=old.record_metadata[ref];
-  return row?[{kind:'guided_journey',id:j.id,label:j.title,ref:row.sutta_id??ref.split('#')[0],collection:row.collection,
-    aliases:j.aliases.filter(a=>typeof a==='string'&&a.length<=120).slice(0,32)}]:[];
+ for(const [edge_index,edge] of old.edges.entries()){
+   const ref=edge.sutta_ref,record=old.record_metadata[ref],book=record?.collection;
+   const anchor=old.anchors[ref],pack=lookupCollection(old,ref,record);
+   if(!pack||pack.collection!==book||!Object.hasOwn(collection_paths,book)||!anchor)throw Error('MCP edge missing its collection receipt: '+ref);
+   const expanded={...edge,edge_index};
+   const ns=[endpoints.get(edge.source_id),endpoints.get(edge.target_id)];
+   if(ns.some(n=>!n))throw Error('MCP edge missing an endpoint.');
+   const metadata={...record,...receiptRange(ordinary.record_metadata?.[ref]??{},pack.allowed)};
+   for(const n of ns)if(entityType(n)){
+     if(!entityBooks.has(n.id))entityBooks.set(n.id,new Set());
+     entityBooks.get(n.id).add(book);
+   }
+   append(book,expanded,ns,metadata,anchor);
+   const partitions=new Set(ns.map(n=>adjacencyId(n.id)));
+   for(const id of partitions)append(id,expanded,ns,metadata,anchor);
+ }
+ const topics=(release.manifest?.journeys??[]).filter(j=>Array.isArray(j.aliases)&&j.steps?.length).flatMap(j=>{
+   const ref=j.steps[0].sutta_ref,row=old.record_metadata[ref];
+   return row?[{kind:'guided_journey',id:j.id,label:j.title,ref:row.sutta_id??ref.split('#')[0],collection:row.collection,
+     aliases:j.aliases.filter(a=>typeof a==='string'&&a.length<=120).slice(0,32)}]:[];
  });
- const mcpCore={topics,structural_books,nodes:core.nodes.map(n=>aliasById.has(n.id)?{...n,aliases:aliasById.get(n.id)}:n),edges:core.edges,anchors:core.anchors,record_metadata:anchorRows(core.record_metadata),collections,collection_paths,compare_summary};
- const mcpShards=new Map(Array.from(shards,([book,{collection,nodes,edges,anchors,record_metadata}])=>[
-    book,{collection,nodes,edges,anchors,record_metadata:anchorRows(record_metadata)},
- ]));
- return {mcpCore:compactCoreNodeColumns(compactCoreFrontcode(compactCoreEditorial(compactViewerScript(compactCoreMetadata(compactCoreAnchors(encodeViewerCore(mcpCore)),{packMcpLocators:true}))))),mcpShards,viewerCore:encodePublicViewerCore(core),viewerShards:shards,titleShards,legacy:old};
+ // Collection-level coverage membership is intentionally the only graph-derived
+ // entity data in root. Its size depends on catalogue/collection count, never
+ // on how many distinct verse receipts or semantic edges a collection has.
+ const orderedBooks=Object.keys(collection_paths).sort();
+ const entity_books=Object.fromEntries([...entityBooks].map(([id,books])=>[id,encodeMembership(books,orderedBooks)]));
+ const mcpCore={...version,nodes:entities,collections,collection_paths,adjacency_paths,entity_books,membership_encoding:membershipEncoding,topics,
+   has_dependent_origination:Boolean(old.anchors['ud1.1#s02'])};
+ return {mcpCore,mcpShards:new Map([...mcpShards].map(([id,bucket])=>[id,encodeMcpPartition(bucket)]))};
+}
+export function buildMcpShards(ordinary){
+ const {old,core,shards,titleShards}=shardGraph(ordinary);
+ const {mcpCore,mcpShards}=buildMcpIndex(old,ordinary,core);
+ return {mcpCore,mcpShards,viewerCore:encodePublicViewerCore(core),viewerShards:shards,titleShards,legacy:old};
 }

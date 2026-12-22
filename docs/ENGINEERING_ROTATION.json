@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "DhammaAtlas/tipitaka-knowledge-graph only",
+  "rotation": [
+    "ingest_next_pending_leaf",
+    "ingest_next_pending_leaf",
+    "ontology_semantic_depth",
+    "ui_bilingual_quality"
+  ],
+  "next_index": 0,
+  "advance_rule": "Advance only after the selected bounded work has its full verified main/live release, or a documented read-only review was explicitly completed without changes. Resume unfinished or blocked work in the same slot; never skip failing gates.",
+  "ingestion_rule": "One earliest pending independently releasable leaf. Full canonical inventory, native exact bilingual anchors and rich semantic claims.",
+  "ontology_priorities": ["Four Noble Truths", "Noble Eightfold Path", "Five Aggregates", "Five Hindrances", "Seven Factors of Awakening", "Ten Fetters"],
+  "ui_priorities": ["Taṇhā intelligent concept explorer", "Bilingual quarantine precision and recall"],
+  "release_gates": ["zero integrity errors", "all unit/web/MCP tests", "all local/live grounding cases", "unchanged Worker byte ceilings", "30 percent minimum gzip core headroom", "verified exact main CI and immutable live assets"],
+  "last_completed": null
+}

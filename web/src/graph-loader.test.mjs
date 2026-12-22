@@ -92,11 +92,15 @@ test('generated public web assets are core-only on startup and merge to complete
  const core=await loader.loadCore();
  assert.deepEqual(calls,['core_graph.json']);
  assert.ok(core.nodes.size<core.corpusCounts.nodes);
- const same=core.edges[0].id;
+ assert.equal(core.edges.length,0);assert.equal(core.anchors.size,0);
+ const overview=await loader.loadOverview('dhp');
+ assert.equal(overview.loadedBooks.size,0);assert.ok(overview.loadedOverviews.has('dhp'));
+ assert.ok(overview.edges.length>0);assert.ok(overview.edges.every(e=>!['mentions','part_of'].includes(e.relation_type)));
+ const same=overview.edges[0].id;
  const merged=await loader.loadScope('all');
  assert.equal(merged.edges.length,core.corpusCounts.edges);
  assert.equal(merged.nodes.size,core.corpusCounts.nodes);
  assert.equal(merged.anchors.size,core.corpusCounts.receipts);
- assert.equal(merged.edges[0].id,same);
+ assert.ok(merged.edges.some(e=>e.id===same));
  assert.deepEqual([...merged.loadedBooks].sort(),Object.keys(core.books).sort());
 });

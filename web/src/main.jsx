@@ -60,6 +60,14 @@ function App() {
      setPartError({selection,byCollection,mismatch:error.name==='ManifestMismatch'});return null;
    }finally{setLoadingParts(n=>Math.max(0,n-1));}
  },[loader]);
+ const fetchOverview=useCallback(async(selection)=>{
+   setLoadingParts(n=>n+1);setPartError(null);
+   try{
+     const graph=Array.isArray(selection)?await loader.loadOverviewBooks(selection):await loader.loadOverviewScope(selection);
+     const latest=loader.snapshot()??graph;setData(latest);return latest;
+   }catch(error){setPartError({selection,overview:true,mismatch:error.name==='ManifestMismatch'});return null;}
+   finally{setLoadingParts(n=>Math.max(0,n-1));}
+ },[loader]);
  const [journeyStep,setJourneyStep]=useState(-1);
  const [showAllLabels,setShowAllLabels]=useState(false);
  const [inspecting,setInspecting]=useState(Boolean(initial.node||initial.journey||initial.from&&initial.to));
@@ -136,20 +144,37 @@ function App() {
  useEffect(()=>{
    if(!data||!commandOpen||query.trim().length<2)return;
    let active=true;
-   loader.loadTitleIndex(collection).then(found=>{if(active)setLazyTitles(found);}).catch(error=>{if(active)setCommandError(error.name==='ManifestMismatch'?l('reloadData'):l('collectionLoadError'));});
+   loader.loadTitleIndex(collection).then(found=>{if(active){setLazyTitles(found);const latest=loader.snapshot();if(latest)setData(latest);}}).catch(error=>{if(active)setCommandError(error.name==='ManifestMismatch'?l('reloadData'):l('collectionLoadError'));});
    return()=>{active=false;};
  },[loader,Boolean(data),commandOpen,collection,query,language]);
  useEffect(()=>{
-   if(!data||mode!=='galaxy'||collection==='all')return;
-   const missing=scopeIds.filter(id=>books[id]?.defer_suttas&&!data.loadedBooks.has(id));
-   if(missing.length)fetchPart(collection,false);
- },[mode,collection,Boolean(data),fetchPart]);
+   if(!data||mode==='full'||(mode==='galaxy'&&collection==='all'))return;
+   const missing=scopeIds.filter(id=>!loader.hasOverview(id));
+   if(missing.length)fetchOverview(missing);
+ },[mode,collection,Boolean(data),fetchOverview,loader]);
+ // Clicking a concept asks for its verified semantic neighborhood; only books
+ // known to attest it are hydrated, and only their lightweight overviews.
+ useEffect(()=>{
+   if(!data||selected?.kind!=='node'||mode==='full')return;
+   const chosen=data.nodes.get(selected.id);
+   if(!chosen||!['Concept','Person'].includes(chosen.type))return;
+   const missing=[...data.entityAttestations.get(chosen.id)?.keys()??[]].filter(book=>scopeIds.includes(book)&&!loader.hasOverview(book));
+   if(missing.length)fetchOverview(missing);
+ },[selected?.id,selected?.kind,collection,Boolean(data),fetchOverview,loader]);
+ // Guided journey exact receipts never require a full corpus download.
+ useEffect(()=>{
+   if(!data||!journeyId)return;
+   const journey=journeys.find(j=>j.id===journeyId);
+   const journeyBooks=journeyId==='nibbana-across-texts'?[...data.entityAttestations.get('nibbana')?.keys()??[]]:(journey?.steps??[]).map(step=>bookForReference(step.sutta_ref,books)).filter(Boolean);
+   const missing=[...new Set(journeyBooks)].filter(book=>!loader.hasOverview(book));
+   if(missing.length)fetchOverview(missing);
+ },[journeyId,Boolean(data),loader,fetchOverview]);
  const commandNodes=useMemo(()=>[...nodes,...lazyTitles.filter(n=>!data?.nodes.has(n.id)&&scopeIds.includes(bookForReference(n.id,books)))],[nodes,lazyTitles,data,scopeIds,books]);
  const commands=useMemo(()=>commandOptions({query,nodes:commandNodes,books,counts:data?.collectionCounts,scope:collection,language,journeys}),[query,commandNodes,books,data?.collectionCounts,collection,language,journeys]);
  const chooseCommand=async item=>{
    if(commandBusy)return;
    if(item.kind==='guide'){closeCommand();launchJourney(item.id);return;}
-   if(item.node&&data?.nodes.has(item.id)){closeCommand();pick('node',item.id);return;}
+   if(item.node&&data?.nodes.has(item.id)&&!['Sutta','Vagga'].includes(item.node.type)){closeCommand();pick('node',item.id);return;}
    const selectedBook=item.book??bookForReference(item.id,books);
    if(!selectedBook)return;
    const generation=++commandEpoch.current;
@@ -209,10 +234,12 @@ function App() {
  };
  const routeFor=async(from,to,scope,graph)=>{
    const request=++requestEpoch.current;
+   const booksToLoad=booksInScope(scope,graph.books).filter(book=>!loader.hasOverview(book));
+   if(booksToLoad.length){const filled=await fetchOverview(booksToLoad);if(!filled||request!==requestEpoch.current)return;graph=filled;}
    const current=scopeGraph(graph,scope);
    const semantic=preferredPath(current,from,to);
    if(semantic?.semanticOnly||booksInScope(scope,graph.books).every(book=>graph.loadedBooks.has(book))){
-     activateRoute(semantic);return;
+     activateRoute(semantic,false,graph);return;
    }
    if(scope==='all'){activateRoute(null,true);return;}
    const filled=await fetchPart(scope,false);
@@ -266,10 +293,10 @@ function App() {
    if(first>=0)openJourneyStep(chosen.steps[first],first);
  };
  useEffect(()=>{
-   if(!journey||journeyStep>=0||!initial.journey||journeyId!==initial.journey||initial.node||(initial.from&&initial.to))return;
+   if(!journey||journeyStep>=0||(initial.journey===journeyId&&(initial.node||(initial.from&&initial.to))))return;
    const first=journey.steps.findIndex(step=>step.available);
    if(first>=0)openJourneyStep(journey.steps[first],first,false);
- },[data]);
+ },[data,journeyId,journeyStep]);
  const summary=groups.flatMap(group=>{
    const packs=group.packs.filter(id=>scopeIds.includes(id));
    if(!packs.length)return [];
@@ -323,7 +350,7 @@ function App() {
      <span className="share-status" role="status">{shareStatus==='Link copied'?l('copied'):''}</span>{shareStatus==='Copy this link'&&<input ref={shareInput} readOnly value={location.href} aria-label={l('copyFailed')}/>}
     </div>
    </nav>
-   {!commandOpen&&(loadingParts>0||partError)&&<div className="scene-state glass" role={partError?'alert':'status'} style={{zIndex:4}}>{partError?<><p>{l(partError.mismatch?'dataMismatch':'collectionLoadError')}</p><button type="button" onClick={()=>partError.mismatch?location.reload():fetchPart(partError.selection,partError.byCollection)}>{l(partError.mismatch?'reloadData':'retry')}</button></>:l('loadingCollection')}</div>}
+   {!commandOpen&&(loadingParts>0||partError)&&<div className="scene-state glass" role={partError?'alert':'status'} style={{zIndex:4}}>{partError?<><p>{l(partError.mismatch?'dataMismatch':'collectionLoadError')}</p><button type="button" onClick={()=>partError.mismatch?location.reload():(partError.overview?fetchOverview(partError.selection):fetchPart(partError.selection,partError.byCollection))}>{l(partError.mismatch?'reloadData':'retry')}</button></>:l('loadingCollection')}</div>}
    <section className="legend glass" aria-label={l('worldStats')}>
     <div className="legend-keys">{legend.map(([clr,name])=><span key={name}><i style={{background:clr}}/>{l(name)}</span>)}</div>
     <details className="inventory"><summary>{l('visibleCounts',{nodes:visible.nodes.size,links:visible.edges.length})}</summary>

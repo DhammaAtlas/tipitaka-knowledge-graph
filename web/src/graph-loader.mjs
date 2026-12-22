@@ -67,16 +67,16 @@ function verifyPublishedData(combined,core,manifest){
    for(const [book,count] of Object.entries(counts))if(Object.hasOwn(graph.books,book)&&Number.isInteger(count)&&count>0){covered.add(book);known.set(book,count);}
    graph.memberships.set(id,covered);entityAttestations.set(id,known);
  }
- return {...graph,entityAttestations,webShards:core.web_shards??{},corpusCounts:core.graph_counts??{},collectionCounts:core.collection_counts??{},sourceMetadata:core.source_metadata??null};
+ return {...graph,partitioned:core.partition_version===1,entityAttestations,webShards:core.web_shards??{},corpusCounts:core.graph_counts??{},collectionCounts:core.collection_counts??{},sourceMetadata:core.source_metadata??null};
 }
 export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=globalThis.fetch,linked=true}={}){
  let core,manifest,coreUnpack,corePromise,lastGraph,revision=0,lastGraphRevision=-1;
- const shards=new Map(),pending=new Map(),titleCache=new Map();
+ const shards=new Map(),pending=new Map(),titleCache=new Map(),overviews=new Map(),overviewPending=new Map();
  const snapshot=()=>{
    if(!core)return null;
    if(lastGraph&&revision===lastGraphRevision)return lastGraph;
    const nodes=new Map(),edges=new Map(),anchors=new Map(),records=new Map();
-   for(const part of [coreUnpack,...shards.values()]){
+   for(const part of [coreUnpack,...overviews.values(),...shards.values()]){
      for(const n of part.nodes){
        if(!n||!nonempty(n.id))throw Error('Invalid node identifier.');
        const prior=nodes.get(n.id);
@@ -86,6 +86,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
      for(const e of part.edges){
        const id=edgeIdentity(e),previous=edges.get(id);
        if(previous&&(!linked&&(previous.evidence_quote_pali!==e.evidence_quote_pali||previous.evidence_quote_sinhala!==e.evidence_quote_sinhala)))throw Error('Conflicting verified evidence.');
+       if(previous&&['source_id','target_id','relation_type','sutta_ref','status','edge_index'].some(k=>previous[k]!==e[k]))throw Error('Conflicting verified edge identity.');
        if(!previous)edges.set(id,e);
      }
      for(const [id,a] of Object.entries(part.anchors)){
@@ -98,6 +99,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    }
    lastGraph=verifyPublishedData({nodes:[...nodes.values()],edges:[...edges.values()],anchors:Object.fromEntries(anchors),record_metadata:Object.fromEntries(records)},core,manifest);
    lastGraph.loadedBooks=new Set(shards.keys());
+   lastGraph.loadedOverviews=new Set([...overviews.keys(),...shards.keys()]);
    lastGraphRevision=revision;
    return lastGraph;
  };
@@ -110,10 +112,16 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
         const ids=Object.keys(manifest?.collections??BOOKS);
         if(!mapping||ids.some(key=>!own(mapping,key))||Object.keys(mapping).length!==ids.length)throw Error('The collection manifest is incomplete.');
         for(const key of ids)graphAsset(base,mapping[key]);
+        if(raw.partition_version===1){
+          const overview=raw.overview_shards;
+          if(!overview||ids.some(key=>!own(overview,key))||Object.keys(overview).length!==ids.length)throw Error('The overview manifest is incomplete.');
+          for(const key of ids)if(overview[key]!=='data/titles/'+key+'.json')throw Error('Invalid overview path.');
+          if(raw.nodes.some(n=>!['Concept','Person'].includes(n.type))||raw.edges.length||Object.keys(raw.anchors??{}).length)throw Error('Unexpected corpus records in partitioned core.');
+        }
         const unpacked=unpack(raw,{linked,manifest});
         if(unpacked.edges.some(e=>['mentions','part_of'].includes(e.relation_type)))throw Error('Structural edge in the core graph.');
         const verified=verifyPublishedData(unpacked,raw,manifest);
-        core=raw;coreUnpack=unpacked;lastGraph={...verified,loadedBooks:new Set()};lastGraphRevision=revision;
+        core=raw;coreUnpack=unpacked;lastGraph={...verified,loadedBooks:new Set(),loadedOverviews:new Set()};lastGraphRevision=revision;
         return lastGraph;
       }).catch(error=>{corePromise=null;throw error;});
    return corePromise;
@@ -132,15 +140,58 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
        const receipt=part.receipts.get(ref);
        if(!nonempty(receipt?.pali??receipt?.evidence_quote_pali)||!nonempty(receipt?.sinhala??receipt?.evidence_quote_sinhala))throw Error('A private collection receipt is not bilingual.');
      }
-     shards.set(book,part);revision++;
-     try{return snapshot();}catch(error){shards.delete(book);revision++;throw error;}
+     const prior=overviews.get(book);
+     if(prior){
+       const byEdge=new Map(part.edges.map(e=>[edgeIdentity(e),e])), byNode=new Map(part.nodes.map(n=>[n.id,n]));
+       if(prior.edges.some(e=>JSON.stringify(byEdge.get(edgeIdentity(e)))!==JSON.stringify(e))||prior.nodes.some(n=>JSON.stringify(byNode.get(n.id))!==JSON.stringify(n))||Object.entries(prior.anchors).some(([ref,a])=>part.anchors[ref]!==a))throw Error('Collection does not match its versioned overview.');
+     }
+     overviews.delete(book);shards.set(book,part);revision++;
+     try{return snapshot();}catch(error){shards.delete(book);if(prior)overviews.set(book,prior);revision++;throw error;}
    }).finally(()=>pending.delete(book));
    pending.set(book,promise);
    return promise;
  };
+ const loadOverview=async (book,{defer=false}={})=>{
+   await loadCore();
+   if(!Object.hasOwn(manifest?.collections??BOOKS,book))throw Error('Unknown graph collection.');
+   if(!core.overview_shards||!linked){return loadShard(book);}
+   if(shards.has(book)||overviews.has(book))return defer?null:snapshot();
+   if(overviewPending.has(book)){await overviewPending.get(book);return defer?null:snapshot();}
+   const url=graphAsset(base,core.overview_shards[book]);
+   const mismatch=raw=>raw?.schema_version!==2||raw.partition_version!==1||manifestRelease(raw)!==manifest.release;
+   const promise=read(fetcher,url).then(raw=>mismatch(raw)?read(fetcher,url,undefined,'reload'):raw).then(raw=>{
+     if(mismatch(raw))throw new ManifestMismatch();
+     if(raw.collection!==book||!Array.isArray(raw.nodes)||raw.nodes.length>50_000||raw.nodes.some(n=>!['Sutta','Vagga'].includes(n.type)||bookForReference(n.id,manifest.collections)!==book))throw Error('Invalid collection headings.');
+     const part=unpack(raw,{linked,collection:book,manifest});
+     if(part.edges.some(e=>['mentions','part_of'].includes(e.relation_type)))throw Error('Structural edge in overview.');
+     if(shards.has(book))return null;
+     // Validate the partition against only its stable entity endpoints and its
+     // own anchors before joining it to the current graph.
+     verifyPublishedData({nodes:[...coreUnpack.nodes,...part.nodes],edges:part.edges,anchors:part.anchors,record_metadata:part.record_metadata},core,manifest);
+     overviews.set(book,part);revision++;
+     return null;
+   }).finally(()=>overviewPending.delete(book));
+   overviewPending.set(book,promise);await promise;return defer?null:snapshot();
+ };
+ const loadOverviewBooks=async books=>{
+   await loadCore();
+   if(!core.overview_shards)return snapshot(); // legacy core already contains all semantics
+   const unique=[...new Set(books)];
+   for(const id of unique)if(!Object.hasOwn(manifest.collections,id))throw Error('Unknown graph collection.');
+   const prior=new Set(overviews.keys());
+   try{for(let i=0;i<unique.length;i+=4)await Promise.all(unique.slice(i,i+4).map(book=>loadOverview(book,{defer:true})));return snapshot();}
+   catch(error){for(const id of unique)if(!prior.has(id))overviews.delete(id);revision++;throw error;}
+ };
+ const loadOverviewScope=async scope=>{
+   await loadCore();
+   const books=booksInScope(scope,manifest?.collections);
+   if(!books.length)throw Error('Unknown graph collection.');
+   return loadOverviewBooks(books);
+ };
  const loadTitleIndex=async scope=>{
    await loadCore();
-   const books=booksInScope(scope,manifest?.collections).filter(book=>manifest.collections[book]?.defer_suttas);
+   const books=booksInScope(scope,manifest?.collections).filter(book=>core.overview_shards||manifest.collections[book]?.defer_suttas);
+   if(core.overview_shards){const graph=await loadOverviewBooks(books);return [...graph.nodes.values()].filter(n=>n.type==='Sutta'&&books.includes(bookForReference(n.id,manifest.collections)));}
    const fetchTitles=book=>{
      if(titleCache.has(book))return titleCache.get(book);
      const path='data/titles/'+book+'.json',url=graphAsset(base,path);
@@ -181,5 +232,5 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    if(!linked&&(!nonempty(pali)||!nonempty(sinhala)))throw Error('A private collection receipt is not bilingual.');
    return {anchor,pali:linked?undefined:pali,sinhala:linked?undefined:sinhala,record:part.record_metadata[ref],manifest};
  };
- return {loadCore,loadShard,loadScope,loadTitleIndex,loadReceipt,snapshot,hasBook:book=>shards.has(book)};
+ return {loadCore,loadShard,loadScope,loadOverview,loadOverviewScope,loadOverviewBooks,loadTitleIndex,loadReceipt,snapshot,hasBook:book=>shards.has(book),hasOverview:book=>shards.has(book)||overviews.has(book)};
 }

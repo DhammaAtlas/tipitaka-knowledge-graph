@@ -21,11 +21,14 @@ function graph(size=1){
 }
 
 test('core and collection partition preserve every node, verified edge and anchor without quoting',()=>{
- const {old,core,shards}=shardGraph(graph());
+ const {old,core,shards,titleShards}=shardGraph(graph());
  const iti=shards.get('iti');
  assert.deepEqual(core.nodes.concat(iti.nodes),old.nodes);
  assert.deepEqual(core.edges.concat(iti.edges).sort((a,b)=>a.edge_index-b.edge_index).map(({edge_index,...e})=>e),old.edges);
  assert.deepEqual(iti.anchors,old.anchors);
+ assert.equal(core.edges.length,0);assert.deepEqual(core.anchors,{});
+ assert.deepEqual(titleShards.get('iti').edges,iti.edges.filter(e=>e.relation_type==='conditions'));
+ assert.deepEqual(titleShards.get('iti').nodes,iti.nodes.filter(n=>n.type==='Vagga'));
  assert.equal(core.entity_attestations.example.iti,1);
  assert.equal(core.web_shards.iti,'data/collections/iti.json');
  assert.match(JSON.stringify(iti),/"mentions"/);
@@ -41,8 +44,9 @@ test('explicit private export keeps the exact bilingual pair only in its matchin
 test('50,003-node structural corpus leaves the initial corpus-independent graph under 2 kB',()=>{
  const {core,shards}=shardGraph(graph(50_000));
  assert.equal(core.graph_counts.nodes,50_003);
- assert.equal(shards.get('iti').nodes.length,50_000);
- assert.equal(core.edges.length,1);
+ assert.equal(shards.get('iti').nodes.length,50_001);
+ assert.equal(core.edges.length,0);
+ assert.deepEqual(core.record_metadata,{});
  assert.ok(Buffer.byteLength(JSON.stringify(core))<2_000);
 });
 
@@ -91,7 +95,7 @@ test('public indexes omit generic structural prose but retain names, entity desc
  source.nodes[2].name_en='Chapter';
  const {core,shards}=shardGraph(source);
  assert.equal(core.nodes.find(n=>n.id==='example').description,'Curated concept description');
- const chapter=core.nodes.find(n=>n.id==='iti-chapter');
+ const chapter=shards.get('iti').nodes.find(n=>n.id==='iti-chapter');
  assert.equal(chapter.name_en,'Chapter');
  assert.equal(Object.hasOwn(chapter,'description'),false);
  assert.equal(source.nodes[2].description,'Generated chapter caption');

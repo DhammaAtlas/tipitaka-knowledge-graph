@@ -11,4 +11,5 @@ for(const [kind,file,rawLimit,compressedLimit] of [
  const compressed=gzipSync(body,{level:9}).byteLength;
  console.log(`${kind}: ${body.byteLength}/${rawLimit} raw bytes; ${compressed}/${compressedLimit} gzip bytes`);
  if(body.byteLength>rawLimit||compressed>compressedLimit)throw Error(kind+' index budget exceeded; compact or partition it before publishing.');
+ if(compressed>Math.floor(compressedLimit*.70))throw Error(kind+' index has less than 30% compressed headroom; partition it before adding more corpus.');
 }

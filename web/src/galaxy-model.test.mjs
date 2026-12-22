@@ -42,7 +42,13 @@ for(const [fixture,root] of fixtures)test('default overview opens every indexed 
    assert.equal(n.galaxy,g.books[pack].canonical_book??pack,n.id);
    assert.ok(v.positions.has(n.id));
  }
- for(const root of roots)assert.ok(rendered.some(n=>n.galaxy===root.galaxy),root.id);
+ if(g.partitioned){
+   assert.equal(headings.length,0);assert.equal(g.edges.length,0);assert.equal(g.anchors.size,0);
+   assert.ok(roots.every(r=>v.filaments.some(f=>f.target_id===r.id)), 'every book has evidence-backed summary filaments');
+   const expanded=galaxyOverview(await loader.loadOverviewScope('all'));
+   for(const root of roots)assert.ok([...expanded.nodes.values()].some(n=>['Sutta','Vagga'].includes(n.type)&&n.galaxy===root.galaxy),root.id);
+   assert.equal(loader.snapshot().loadedBooks.size,0);
+ }else for(const root of roots)assert.ok(rendered.some(n=>n.galaxy===root.galaxy),root.id);
  assert.ok(Math.abs(v.positions.get('nibbana').x)<110);
  assert.equal(v.nodes.get('nibbana').galaxyHub,true);
  assert.ok(v.filaments.some(f=>f.target_id==='galaxy:thag'&&f.source_id==='nibbana'));
@@ -51,7 +57,7 @@ for(const [fixture,root] of fixtures)test('default overview opens every indexed 
 });
 for(const [fixture,root] of fixtures)test('deferred titles are exact, complete and lazy ('+fixture+')',async()=>{
  const {seen,loader}=load(root),g=await loader.loadCore();
- const deferred=Object.entries(g.books).filter(([,pack])=>pack.defer_suttas).map(([id])=>id);
+ const deferred=Object.entries(g.books).filter(([,pack])=>g.partitioned||pack.defer_suttas).map(([id])=>id);
  assert.ok(deferred.length>0);
  const expected=[];
  for(const id of deferred){
@@ -59,8 +65,12 @@ for(const [fixture,root] of fixtures)test('deferred titles are exact, complete a
    const titles=JSON.parse(await readFile(new URL('data/titles/'+id+'.json',root)));
    const real=shard.nodes.filter(n=>n.type==='Sutta');
    assert.equal(titles.build_id,shard.build_id);
-   assert.equal(real.length,g.collectionCounts[id].suttas,id);
-   assert.deepEqual(titles.nodes,real,id);
+   if(g.books[id].defer_suttas)assert.equal(real.length,g.collectionCounts[id].suttas,id);
+   assert.deepEqual(titles.nodes.filter(n=>n.type==='Sutta'),real,id);
+   if(g.partitioned){
+     assert.deepEqual(titles.nodes,shard.nodes.filter(n=>['Sutta','Vagga'].includes(n.type)),id);
+     assert.deepEqual(titles.edges,shard.edges.filter(e=>!['mentions','part_of'].includes(e.relation_type)),id);
+   }
    for(const n of real){assert.equal(bookOf(n.id,g.books),id);assert.ok(!g.nodes.has(n.id),n.id);}
    expected.push(...real);
  }

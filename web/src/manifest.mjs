@@ -83,15 +83,16 @@ export function normalizeManifest(raw){
  const release=manifestRelease(raw);
  if(!release||raw.schema_version!==2)throw new ManifestMismatch();
  const {collections,journeys=[]}=raw.manifest;
- if(!collections||typeof collections!=='object'||Array.isArray(collections)||!Object.keys(collections).length||Object.keys(collections).length>96||!Array.isArray(journeys))throw Error('Invalid graph manifest.');
+ if(!collections||typeof collections!=='object'||Array.isArray(collections)||!Object.keys(collections).length||Object.keys(collections).length>(raw.partition_version===1?1024:96)||!Array.isArray(journeys))throw Error('Invalid graph manifest.');
  const entries=Object.entries(collections).map(([id,pack])=>{
    const titles=pack.titles??pack.title;
    if(!validPackId(id)||!titles||['si','pi','en'].some(lang=>typeof titles[lang]!=='string'||!titles[lang].trim()||titles[lang].length>160)||typeof pack.color!=='string'||!/^#[0-9a-f]{6}$/i.test(pack.color))throw Error('Invalid collection metadata.');
    const source=normalizeSource(pack,id);
-   const {ref_prefix,canonical_book,defer_suttas}=pack;
+   const {ref_prefix,canonical_book,defer_suttas,heading_ranges}=pack;
+   if(heading_ranges!==undefined&&(!Array.isArray(heading_ranges)||heading_ranges.length>100||heading_ranges.some(r=>!/^[a-z][a-z0-9-]*-vagga-$/.test(r?.prefix)||!Number.isInteger(r.first)||!Number.isInteger(r.last)||r.first<0||r.last<r.first||r.last>99999)))throw Error('Invalid compact heading ranges.');
    if(defer_suttas!==undefined&&defer_suttas!==true)throw Error("Invalid deferred title flag.");
    if((ref_prefix!==undefined&&!/^[a-z]{2,12}[1-9]\d*\.$/.test(ref_prefix))||(canonical_book!==undefined&&!Object.hasOwn(collections,canonical_book)))throw Error('Invalid native route or canonical book.');
-   return [id,Object.freeze({id,titles,source,filename:source.file,label:titles.en,color:pack.color,ref_prefix,canonical_book,defer_suttas})];
+   return [id,Object.freeze({id,titles,source,filename:source.file,label:titles.en,color:pack.color,ref_prefix,canonical_book,defer_suttas,heading_ranges})];
  });
  // Bound request fan-out by physical shard and guard canonical fan-out independently.
  // The separate raw/gzip CI budgets continue to govern startup transfer size.
@@ -101,10 +102,12 @@ export function normalizeManifest(raw){
    const group=byId.get(parent);
    if(!group||(group.canonical_book!==undefined&&group.canonical_book!==parent))throw Error('Invalid canonical book hierarchy.');
    const count=1+(counts.get(parent)??0);
-   if(count>36)throw Error('Too many physical shards in a canonical book.');
+   if(count>(raw.partition_version===1?256:36))throw Error('Too many physical shards in a canonical book.');
    counts.set(parent,count);
  }
  if(counts.size>32)throw Error('Too many canonical books in one manifest.');
+ const allRanges=entries.flatMap(([id,p])=>(p.heading_ranges??[]).map(r=>({...r,id}))).sort((a,b)=>a.prefix.localeCompare(b.prefix)||a.first-b.first);
+ for(let i=1;i<allRanges.length;i++)if(allRanges[i].prefix===allRanges[i-1].prefix&&allRanges[i].first<=allRanges[i-1].last)throw Error('Overlapping native heading ranges.');
  const prefixes=entries.map(([,x])=>x.ref_prefix).filter(Boolean);
  if(new Set(prefixes).size!==prefixes.length)throw Error('Ambiguous native receipt route.');
  const ids=new Set();for(const j of journeys){
@@ -115,6 +118,12 @@ export function normalizeManifest(raw){
 }
 export function inferPack(ref,books){
  if(typeof ref!=='string'||!books||ref.length>150)return null;
+ // Explicit verified range ownership precedes heuristic legacy prefixes.
+ for(const [id,pack] of Object.entries(books))for(const range of pack.heading_ranges??[]){
+   if(ref.startsWith(range.prefix)&&/^[0-9]{1,5}$/.test(ref.slice(range.prefix.length))){
+     const n=+ref.slice(range.prefix.length);if(n>=range.first&&n<=range.last)return id;
+   }
+ }
  // Native hierarchy IDs are schema-checked independently of passage numbers.
  // A numeric ref_prefix can differ from the pack ID (jat7. vs jat-7).
  if(ref==='khp-book'&&Object.hasOwn(books,'khp'))return 'khp';
