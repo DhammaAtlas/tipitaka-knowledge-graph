@@ -4,7 +4,7 @@ import {existsSync} from 'node:fs';
 import test from 'node:test';
 import {canonicalGroups,canonicalName,scopePacks} from './canonical-books.mjs';
 import {createGraphLoader} from './graph-loader.mjs';
-import {defaultGalaxyLabels,galaxyFrame,galaxyOverview,GALAXY_CLEARANCE_RADIUS,showGalaxyNodeLabel} from './galaxy-model.mjs';
+import {defaultGalaxyLabels,galaxyFrame,galaxyOverview,GALAXY_CLEARANCE_RADIUS,showGalaxyNodeLabel,galaxyDecoration,spiralStars,displayedGalaxyLinks} from './galaxy-model.mjs';
 import {scopeGraph,bookOf} from './logic.mjs';
 import {inferPack} from './manifest.mjs';
 import {compareAcrossTexts} from './cross-text-model.mjs';
@@ -115,7 +115,7 @@ test('default hub labels prioritize all-book bridges, then descending degree, an
   links.set(id,[]);entityAttestations.set(id,new Map([['one',i]]));
  }
  const ranked=[...defaultGalaxyLabels({nodes,memberships,links,entityAttestations,books})];
- assert.equal(ranked.length,14);
+ assert.equal(ranked.length,12);
  assert.deepEqual(ranked.slice(0,3),['c01','c00','c22']);
  assert.equal(ranked.includes('c23'),false);
  const idle={topic:'all',zoom:1,canonical:true};
@@ -134,4 +134,30 @@ test('dynamic ring clears all neighboring cluster bounds for 20–32 books',()=>
   for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)
    assert.ok(Math.hypot(all[i].x-all[j].x,all[i].y-all[j].y)>=2*GALAXY_CLEARANCE_RADIUS+19);
  }
+});
+
+test('gallery lighting is bounded, reproducible and scaled by verified corpus totals',()=>{
+ const group={id:'jat',packs:['a','b']},counts={a:{receipts:50,suttas:5},b:{receipts:1800,suttas:70}};
+ const small=galaxyDecoration(group,counts,new Set(['a'])),large=galaxyDecoration(group,counts,new Set(['a','b']));
+ assert.deepEqual([small.receipts,large.receipts],[50,1850]);
+ assert.ok(large.count>small.count&&large.radius>small.radius);
+ const stars=spiralStars('galaxy:jat',large,.23);
+ assert.equal(stars.length,large.count);assert.deepEqual(stars,spiralStars('galaxy:jat',large,.23));
+ assert.ok(stars.every(x=>Math.hypot(x.x,x.y)<=large.radius&&Number.isFinite(x.z)));
+ assert.deepEqual(spiralStars('missing',galaxyDecoration(group,{},new Set(['a']))),[]);
+ assert.ok(galaxyDecoration(group,{a:{receipts:1e9}},new Set(['a'])).count<=165);
+});
+test('displayed links counts real semantic edges and only visible summary filaments',()=>{
+ const nodes=new Map([['a',{}],['b',{}]]);
+ const view={nodes,edges:[{id:'r',status:'verified'}],filaments:[{source_id:'a',target_id:'b'},{source_id:'a',target_id:'hidden'}]};
+ assert.deepEqual(displayedGalaxyLinks(view),{total:2,edges:1,filaments:1});
+ assert.deepEqual(displayedGalaxyLinks(null),{total:0,edges:0,filaments:0});
+});
+
+test('flagship names are given default label priority only when they are actual cross-text hubs',()=>{
+ const nodes=new Map([['galaxy:one',{type:'Collection'}],['nibbana',{id:'nibbana',type:'Concept',galaxyHub:true}],['tanha',{id:'tanha',type:'Concept',galaxyHub:true}],['other',{id:'other',type:'Concept',galaxyHub:true}]]);
+ const memberships=new Map([['nibbana',new Set(['one','two'])],['tanha',new Set(['one'])],['other',new Set(['one','two'])]]);
+ const entityAttestations=new Map([['other',new Map([['one',99]])]]);
+ const ranked=[...defaultGalaxyLabels({nodes,memberships,links:new Map(),entityAttestations,books:{one:{},two:{}}})];
+ assert.deepEqual(ranked,['nibbana','other','tanha']);
 });

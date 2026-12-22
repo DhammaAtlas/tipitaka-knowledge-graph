@@ -9,7 +9,7 @@ const finite=Number.isFinite;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const byId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
 const mandatory=n=>Boolean(n.selected||n.endpoint||n.path||n.neighbor);
-const priority=n=>n.selected?0:n.endpoint?1:n.path?2:n.neighbor?3:n.hovered?4:n.bridge?5:n.local?6:n.canonical?7:n.vagga?8:9;
+const priority=n=>n.selected?0:n.endpoint?1:n.path?2:n.neighbor?3:n.hovered?4:n.galaxyTitle?4.5:n.flagship?4.75:n.bridge?5:n.local?6:n.canonical?7:n.vagga?8:9;
 const rect=(left,top,width,height)=>({left,top,right:left+width,bottom:top+height,width,height});
 const overlap=(a,b,gap)=>a.left<b.right+gap&&a.right+gap>b.left&&a.top<b.bottom+gap&&a.bottom+gap>b.top;
 

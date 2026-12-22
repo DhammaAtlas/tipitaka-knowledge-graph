@@ -1,5 +1,11 @@
 /** UI text only. Do not pass source excerpts or editorial metadata to t(). */
 const copy={
+ filterDrawer:['පෙරහන්','Filters'],closeFilters:['පෙරහන් වසන්න','Close filters'],
+ displayedLinks:['දර්ශනය වන සබඳතා {count}','{count} displayed links'],
+ displayedBreakdown:['සෘජු තහවුරු සබඳතා {edges} · පාඨ සාක්ෂි සාරාංශ සම්බන්ධක {filaments}. සාරාංශ සම්බන්ධක තනි පාඨ සාක්ෂියක් නොවේ.','{edges} displayed verified edges · {filaments} text-attestation summaries. Summary threads represent groups of receipts, not individual citations.'],
+ causalArcs:['දුකට සම්බන්ධ හේතු හා ප්‍රත්‍ය','Suffering-related causal links'],
+ indexedAttestations:['සූචිගත පාඨ සාක්ෂි {count}','{count} indexed attestations'],
+ bookReceiptSummary:['පාඨ {receipts} · සූත්‍ර {suttas}','{receipts} receipts · {suttas} suttas'],
  conceptExplorerKicker:['සාක්ෂි සහිත ගවේෂණය','Evidence-led exploration'],
  conceptExplorerTitle:['තණ්හා ගවේෂකය','Taṇhā explorer'],
  conceptExplorerDescription:['තහවුරු කළ පාඨවල සබඳතා දිශාව අනුව සසඳන්න. මෙම දත්ත සමස්ත ධර්මය නොවේ.','Compare source-verified relationships by direction. This is indexed evidence, not an exhaustive account of doctrine.'],
@@ -208,6 +214,9 @@ const collections={
 export const chromeLanguage=lang=>lang==='en'||lang==='english'?'en':'si';
 const at=(options,lang)=>options?.[chromeLanguage(lang)==='en'?1:0];
 const paliChrome={
+ filterDrawer:'විභාගා',closeFilters:'විභාගෙ සංවරථ',
+ displayedLinks:'දිස්සමානා සම්බන්ධා {count}',displayedBreakdown:'පමාණිතා සම්බන්ධා {edges} · පාඨසඞ්ඛෙපා {filaments}. සඞ්ඛෙපා න එකපාඨා.',
+ causalArcs:'දුක්ඛහෙතුපච්චයා',topicFilters:'ධම්මවිභාගා',worldStats:'ගණනා',collection:'ගන්ථො',allCollections:'සබ්බගන්ථා',journeys:'අනුපුබ්බපාඨා',showContextual:'සන්ධිවචනානි දස්සෙථ',crossTextBridge:'නානාගන්ථසාධාරණා',canonical:'මූලධම්මා',contextual:'සන්ධිවචනානි',segments:'පාඨභාගා',sutta:'සුත්තං',verse:'ගාථා',share:'සංවිභජථ',copied:'පටිලිඛිතං',indexedAttestations:'පාඨනිද්දෙසා {count}',bookReceiptSummary:'පාඨා {receipts} · සුත්තානි {suttas}',
  conceptExplorerTitle:'තණ්හා විචයො',conceptCauses:'තණ්හාය පච්චයා',conceptOutcomes:'තණ්හාය විපාකා',conceptRestraints:'තණ්හාය සංවරො පහානඤ්ච',conceptComparison:'ගන්ථානං උපමා',
 
  siteTitle:'තිපිටක ධම්මචිත්තං', mcpLaunch:'AI (MCP)', collectionCount:'ගන්ථා {count}', galaxyMode:'ගන්ථමණ්ඩලානි',conceptMode:'ධම්මජාලං',fullMode:'සබ්බපාඨා',viewMode:'දස්සනං',allBookChapters:'සබ්බවග්ගා',attestedLinks:'පාඨනිද්දෙසා',
@@ -222,7 +231,7 @@ const paliChrome={
 export function t(lang,key,vars={}){
  const countCopy=key==='verifiedLinks'?['තහවුරු කළ සබඳතා {count}','{count} verified links']:
   key==='searchResults'?['සෙවුම් ප්‍රතිඵල {count}','{count} search results']:null;
- const value=((lang==='pali'||lang==='pi')&&Object.hasOwn(paliChrome,key)?paliChrome[key]:null)??(countCopy&&Object.hasOwn(vars,'count')?at(countCopy,lang):at(Object.hasOwn(copy,key)?copy[key]:null,lang))??key;
+ const value=((lang==='pali'||lang==='pi')&&key==='verifiedLinks'&&Object.hasOwn(vars,'count')?'පමාණිතා සම්බන්ධා {count}':(lang==='pali'||lang==='pi')&&Object.hasOwn(paliChrome,key)?paliChrome[key]:null)??(countCopy&&Object.hasOwn(vars,'count')?at(countCopy,lang):at(Object.hasOwn(copy,key)?copy[key]:null,lang))??key;
  return value.replace(/\{(\w+)\}/g,(token,name)=>Object.hasOwn(vars,name)?String(vars[name]):token);
 }
 // Concise Pāli interface glosses (Sinhala script), not verbatim source quotes.

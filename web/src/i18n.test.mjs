@@ -55,3 +55,12 @@ test('all 25 journey titles in Sinhala and exact graph fields preserved',()=>{
   }
   assert.equal(count,25);
 });
+
+test('heritage filter and HUD copy have distinct English, Sinhala and Pāli renderings',()=>{
+ for(const key of ['filterDrawer','closeFilters','displayedLinks','displayedBreakdown','causalArcs','bookReceiptSummary','indexedAttestations']){
+  const forms=['en','si','pi'].map(lang=>t(lang,key,{count:144,edges:0,filaments:144,receipts:423,suttas:26}));
+  assert.equal(new Set(forms).size,3,key);
+  for(const form of forms){assert.notEqual(form,key);assert.doesNotMatch(form,/\{\w+\}/);}
+ }
+ assert.match(t('en','displayedBreakdown',{edges:0,filaments:144}),/144 text-attestation summaries/);
+});

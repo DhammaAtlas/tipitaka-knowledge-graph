@@ -1,5 +1,5 @@
 import {canonicalGroups,canonicalName,bookScope} from './canonical-books.mjs';
-import {galaxyOverview} from './galaxy-model.mjs';
+import {galaxyOverview,displayedGalaxyLinks} from './galaxy-model.mjs';
 import {parseUrlState,serializeUrlState} from './url-state.mjs';
 import {JOURNEYS,resolveJourney} from './journeys.mjs';
 import McpDialog from './mcp-dialog.jsx';
@@ -8,6 +8,7 @@ import {createRoot} from 'react-dom/client';
 import {label,preferredPath,scopeGraph,BOOKS,isContextual,constellation} from './logic.mjs';
 import '@fontsource/noto-sans-sinhala/sinhala-400.css';
 import './style.css';
+import './heritage.css';
 import Cosmos from './sacred-scene.jsx';
 import {t,collectionLabel,localizedJourney} from './i18n.mjs';
 import {expandCanonicalFocus} from './connection-model.mjs';
@@ -23,6 +24,7 @@ import {TOPICS,applyTopic,includeVerifiedFocus,withLocalVerses,verseBooks,isVers
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LANG_CODE={sinhala:'si',pali:'pi',en:'en'};
 const validTopic=topic=>TOPICS.some(x=>x[0]===topic)?topic:'all';
+const number=n=>Number.isFinite(n)?n.toLocaleString('en-GB'):n;
 function App() {
  const [initial]=useState(()=>parseUrlState(location.search,{defer:true}));
  const [mode,setMode]=useState(initial.mode),[collection,setCollection]=useState(initial.collection);
@@ -36,13 +38,13 @@ function App() {
  const loader=useMemo(()=>createGraphLoader(),[attempt]);
  const books=data?.books??BOOKS;
  const groups=useMemo(()=>canonicalGroups(books),[books]);
- const exploreBar=useRef(null);
- useEffect(()=>{
-   const bar=exploreBar.current;if(!bar)return;
-   const measure=()=>bar.parentElement?.style.setProperty('--explore-bottom',(bar.offsetTop+bar.offsetHeight+8)+'px');
-   const observer=new ResizeObserver(measure);observer.observe(bar);measure();
-   return()=>observer.disconnect();
- },[Boolean(data)]);
+ const [filtersOpen,setFiltersOpen]=useState(false);
+ const filterButton=useRef(null),filterPanel=useRef(null),filterClose=useRef(null);
+ const toggleFilters=(next,restore=true)=>{
+   setFiltersOpen(next);
+   if(next)requestAnimationFrame(()=>filterClose.current?.focus({preventScroll:true}));
+   else if(restore)requestAnimationFrame(()=>filterButton.current?.focus({preventScroll:true}));
+ };
 
  const scopeIds=useMemo(()=>booksInScope(collection,books),[collection,books]);
  const journeys=data?.manifest?.journeys??JOURNEYS;
@@ -100,7 +102,7 @@ function App() {
      if(e&&[e.source_id,e.target_id].some(id=>isContextual(data.nodes.get(id))))setMode('contextual');
    }
    select({kind,id});receiptId('');setReceiptOverride(null);
-   openInspector();if(kind==='node')inspectorTop();else showReceipt();
+   toggleFilters(false,false);openInspector();if(kind==='node')inspectorTop();else showReceipt();
  };
  const closeCommand=()=>{commandEpoch.current++;setCommandBusy(false);setCommandOpen(false);setCommandError('');};
  const openCommand=()=>{setCommandError('');setCommandOpen(true);};
@@ -111,6 +113,7 @@ function App() {
      const shortcut=(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey)||((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key.toLowerCase()==='k');
      if(shortcut){e.preventDefault();setCommandError('');setCommandOpen(true);}
      if(e.key==='Escape'){
+       if(filterPanel.current&&!filterPanel.current.hidden){e.preventDefault();toggleFilters(false);return;}
        requestEpoch.current++;closeInspector();clearSelection();chooseJourney('');setComputed(null);setA('');setB('');
      }
    };
@@ -316,52 +319,61 @@ function App() {
    return {id,edge:link,reverse,available:true,anchor:data.anchors.get(link.sutta_ref),manifest:data.manifest,record:data.records.get(link.sutta_ref),title:label(data.nodes.get(path.nodes[index]),language)+(reverse?' ← ':' → ')+label(data.nodes.get(path.nodes[index+1]),language)};
  })??[];
  const journeySteps=journey?.steps.map((step,index)=>({...step,id:index,title:displayJourney?.steps?.[index]?.title??step.title,anchor:step.receipt?.anchor,edge:step.edge,manifest:data.manifest,record:data.records.get(step.sutta_ref),reverse:false}))??[];
- const legend=[...(mode==='galaxy'?[['#bc9aff','attestedLinks']]:[]),['#E5B567',Object.keys(books).length===3?'threeTexts':'crossTextBridge'],['#5EEAD4','canonical'],...((mode==='contextual'&&phraseCount)||[...(visible?.nodes.values()??[])].some(isContextual)?[['#A78BFA','contextual']]:[])];
+ const legend=[...(mode==='galaxy'?[['#D9A46D','attestedLinks']]:[]),['#D4AF37','crossTextBridge'],['#5E9C87','canonical'],['#C85A38','causalArcs'],...((mode==='contextual'&&phraseCount)||[...(visible?.nodes.values()??[])].some(isContextual)?[['#A18FBD','contextual']]:[])];
+ const displayed=displayedGalaxyLinks(visible);
  const closeJourney=()=>{chooseJourney('');clearSelection();};
  const clearPath=()=>{requestEpoch.current++;setComputed(null);setA('');setB('');};
  const setActiveReceipt=(ref,edge)=>{receiptId(ref);setReceiptOverride(edge?.sutta_ref===ref?edge:null);};
  const inspectorJourney=displayJourney?{title:displayJourney.title,description:displayJourney.description,steps:journeySteps,activeIndex:journeyStep,onStep:index=>openJourneyStep(journey.steps[index],index,false),onClose:closeJourney}:null;
  const pathControls={from:a,to:b,options,setFrom:value=>{requestEpoch.current++;setA(value);setComputed(null);},setTo:value=>{requestEpoch.current++;setB(value);setComputed(null);},computed,path,routeSteps,
   activeIndex:Math.max(0,routeSteps.findIndex(step=>step.id===selected?.id)),onStep:index=>{const step=routeSteps[index];if(step?.edge){select({kind:'edge',id:step.id});receiptId('');setReceiptOverride(null);}},onFind:()=>{clearSelection();showPath();},onClear:clearPath};
- return <div className="sacred" data-label-language={language} data-view-mode={mode} data-inspecting={inspecting} data-visible-verses={visible?[...visible.nodes.values()].filter(isVerse).length:0}>
+ return <div className="sacred" data-label-language={language} data-view-mode={mode} data-inspecting={inspecting} data-filter-open={filtersOpen} data-visible-links={displayed.total} data-visible-verified-edges={displayed.edges} data-visible-attestations={displayed.filaments} data-visible-verses={visible?[...visible.nodes.values()].filter(isVerse).length:0}>
   <main className="cosmos-floor" aria-label={l('graphRegion')}>
    {error?<div className="scene-state glass" role="alert"><h2>{l(error==='mismatch'?'dataMismatch':'loadError')}</h2><button type="button" onClick={()=>error==='mismatch'?location.reload():retry(n=>n+1)}>{l(error==='mismatch'?'reloadData':'retry')}</button></div>:
     !data?<div className="scene-state glass" role="status">{l('loading')}</div>:
-    visible.nodes.size?<Cosmos data={visible} pick={(kind,id)=>{if(kind==='node'&&id.startsWith('galaxy:')){setScope(bookScope(id.slice(7)));return;}const pack=kind==='node'?bookForReference(id,books):null;if(pack&&!data.loadedBooks.has(pack))fetchPart(pack);pick(kind,id);}} path={path} selected={selected} language={language} mode={mode} topic={topic} inspecting={inspecting} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>openInspector(true)}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
+    visible.nodes.size?<Cosmos data={visible} pick={(kind,id)=>{if(kind==='node'&&id.startsWith('galaxy:')){setScope(bookScope(id.slice(7)));return;}const pack=kind==='node'?bookForReference(id,books):null;if(pack&&!data.loadedBooks.has(pack))fetchPart(pack);pick(kind,id);}} path={path} selected={selected} language={language} mode={mode} topic={topic} inspecting={inspecting} filtersOpen={filtersOpen} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>{toggleFilters(false,false);openInspector(true);}}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
   </main>
   <header className="masthead glass">
-   <div className="site-id"><span className="eyebrow">{l('collectionCount',{count:groups.length})}</span><h1>{l('siteTitle')}</h1></div>
+   <div className="site-id"><h1>{l('siteTitle')}</h1><span className="eyebrow">{l('collectionCount',{count:groups.length})}{data&&<> · {l('verifiedLinks',{count:number(data.corpusCounts?.edges??totalEdges??scoped.edges.length)})}</>}</span></div>
    <div className="command-launch"><span className="command-icon" aria-hidden="true">⌕</span><input type="search" ref={launcher} aria-haspopup="dialog" aria-expanded={commandOpen} aria-label={l('commandSearch')} placeholder={l('commandPlaceholder')} value="" onClick={openCommand} onChange={e=>{search(e.target.value);openCommand();}} onKeyDown={e=>{if(e.key==='Enter'||e.key==='/'){e.preventDefault();openCommand();}}}/><kbd aria-hidden="true">/</kbd></div>
    <div className="header-controls">
     <div className="language-buttons" role="group" aria-label={l('labels')}>{[['en','EN','languageEnglish'],['sinhala','සිං','languageSinhala'],['pali','පාලි','languagePali']].map(([id,short,name])=><button type="button" key={id} aria-label={l(name)} title={l(name)} aria-pressed={language===id} onClick={()=>chooseLanguage(id)}>{short}</button>)}</div>
+    <button ref={filterButton} type="button" className="filter-launch" aria-expanded={filtersOpen} aria-controls="heritage-filter-drawer" disabled={!data} onClick={()=>{if(!filtersOpen)closeInspector(false);toggleFilters(!filtersOpen);}}>{l('filterDrawer')}</button>
+    <button className="icon-button inspector-toggle" type="button" ref={inspectorButton} aria-label={l(inspecting?'closeInspector':'openInspector')} aria-expanded={inspecting} aria-controls="graph-inspector" onClick={()=>{toggleFilters(false,false);inspecting?closeInspector(false):openInspector(true);}} title={l('inspector')}>☰</button>
     <McpDialog language={language}/>
    </div>
   </header>
   <CommandPalette language={language} launcher={launcher} open={commandOpen} onClose={closeCommand} query={query} onQuery={value=>{commandEpoch.current++;setCommandBusy(false);setCommandError('');search(value);}} groups={commands} onChoose={chooseCommand} busy={commandBusy} error={commandError}/>
   {data&&<>
-   <nav ref={exploreBar} className="view-controls explore-tools glass" aria-label={l('topicFilters')}>
+   <aside id="heritage-filter-drawer" ref={filterPanel} hidden={!filtersOpen} className="filter-drawer glass" aria-labelledby="heritage-filter-heading">
+    <div className="filter-heading"><h2 id="heritage-filter-heading">{l('filterDrawer')}</h2><button ref={filterClose} type="button" aria-label={l('closeFilters')} onClick={()=>toggleFilters(false)}>×</button></div>
+    <nav className="explore-tools" aria-label={l('topicFilters')}>
+    <h3>{l('topicFilters')}</h3>
     <div className="topic-pills" role="group" aria-label={l('topicFilters')}>{TOPICS.map(([id,name])=><button type="button" key={id} aria-pressed={topic===id} onClick={()=>{requestEpoch.current++;setTopic(id);clearSelection();chooseJourney('');setComputed(null);setA('');setB('');}}>{l(name)}</button>)}</div>
+    <h3>{l('viewMode')}</h3>
     <div className="secondary-controls">
      <label className="collection-filter"><span className="sr-only">{l('collection')}</span><select value={collection} onChange={e=>setScope(e.target.value)}><option value="all">{l('allCollections')}</option>{groups.map(group=>group.packs.length===1?<option key={group.id} value={group.packs[0]}>{canonicalName(group,language)}</option>:<optgroup key={group.id} label={canonicalName(group,language)}><option value={bookScope(group.id)}>{canonicalName(group,language)} · {l('allBookChapters')}</option>{group.packs.map(book=><option key={book} value={book}>{collectionLabel(book,language,books)}</option>)}</optgroup>)}</select></label>
      <div className="cosmos-switch" role="group" aria-label={l('viewMode')}>{[['galaxy','galaxyMode'],['canonical','conceptMode'],['full','fullMode']].map(([value,copy])=><button key={value} type="button" aria-pressed={mode===value||value==='canonical'&&mode==='contextual'} onClick={()=>selectMode(value)}>{l(copy)}</button>)}</div>
      {(mode==='canonical'||mode==='contextual')&&<button type="button" className="context-toggle" aria-pressed={mode==='contextual'} onClick={()=>selectMode(mode==='contextual'?'canonical':'contextual')}>{l('showContextual')}</button>}
      <button className="icon-button" type="button" onClick={copyLink} aria-label={l('share')} title={l('share')}><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d="M5 5h6v6M11 5 5 11"/><rect x="2" y="2" width="12" height="12" rx="3"/></svg></button>
-     <button className="icon-button inspector-toggle" type="button" ref={inspectorButton} aria-label={l(inspecting?'closeInspector':'openInspector')} aria-expanded={inspecting} aria-controls="graph-inspector" onClick={()=>inspecting?closeInspector(false):openInspector(true)} title={l('inspector')}>☰</button>
      <span className="share-status" role="status">{shareStatus==='Link copied'?l('copied'):''}</span>{shareStatus==='Copy this link'&&<input ref={shareInput} readOnly value={location.href} aria-label={l('copyFailed')}/>}
     </div>
    </nav>
-   {!commandOpen&&(loadingParts>0||partError)&&<div className="scene-state glass" role={partError?'alert':'status'} style={{zIndex:4}}>{partError?<><p>{l(partError.mismatch?'dataMismatch':'collectionLoadError')}</p><button type="button" onClick={()=>partError.mismatch?location.reload():(partError.overview?fetchOverview(partError.selection):fetchPart(partError.selection,partError.byCollection))}>{l(partError.mismatch?'reloadData':'retry')}</button></>:l('loadingCollection')}</div>}
-   <section className="legend glass" aria-label={l('worldStats')}>
-    <div className="legend-keys">{legend.map(([clr,name])=><span key={name}><i style={{background:clr}}/>{l(name)}</span>)}</div>
-    <details className="inventory"><summary>{l('visibleCounts',{nodes:visible.nodes.size,links:visible.edges.length})}</summary>
-     <div className="stats" aria-label={l('worldStats')}>{summary.map(({book,count,rows,title})=><span key={book}>{title} · {l(book==='dhp'?'verse':'sutta')} <strong>{count??'—'}</strong>{book!=='dhp'&&<> · {l('segments')} <strong>{rows??'—'}</strong></>}</span>)}<span>{l('verifiedLinks',{count:totalEdges??scoped.edges.length})}</span><span>{l('canonical')} <strong>{entities}</strong></span><span>{l('contextual')} <strong>{phraseCount}</strong></span></div>
-    </details>
-    {visible.renderLimited&&<p className="subtle">{l('renderLimit')}</p>}
-   </section>
-   <nav className="journey-bar glass" aria-label={l('journeys')}>
-    <span>{l('journeys')}</span>
-    <div>{journeys.map(j=><button type="button" key={j.id} aria-pressed={journeyId===j.id} onClick={()=>launchJourney(j.id)}>{localizedJourney(j,language).title}</button>)}</div>
+   <nav className="journey-list" aria-label={l('journeys')}>
+    <h3>{l('journeys')}</h3><div>{journeys.map(j=><button type="button" key={j.id} aria-pressed={journeyId===j.id} onClick={()=>{toggleFilters(false,false);launchJourney(j.id);}}>{localizedJourney(j,language).title}</button>)}</div>
    </nav>
+   <section className="filter-inventory" aria-label={l('worldStats')}>
+    <h3>{l('worldStats')}</h3>
+    <div className="legend-keys">{legend.map(([clr,name])=><span key={name}><i style={{background:clr}}/>{l(name)}</span>)}</div>
+    <p className="subtle">{l('displayedBreakdown',{edges:displayed.edges,filaments:displayed.filaments})}</p>
+    <div className="stats">{summary.map(({book,count,rows,title})=><span key={book}>{title} · {l(book==='dhp'?'verse':'sutta')} <strong>{count??'—'}</strong>{book!=='dhp'&&<> · {l('segments')} <strong>{rows??'—'}</strong></>}</span>)}<span>{l('verifiedLinks',{count:number(totalEdges??scoped.edges.length)})}</span><span>{l('canonical')} <strong>{entities}</strong></span><span>{l('contextual')} <strong>{phraseCount}</strong></span></div>
+   </section>
+   </aside>
+   {!commandOpen&&(loadingParts>0||partError)&&<div className="scene-state glass" role={partError?'alert':'status'} style={{zIndex:4}}>{partError?<><p>{l(partError.mismatch?'dataMismatch':'collectionLoadError')}</p><button type="button" onClick={()=>partError.mismatch?location.reload():(partError.overview?fetchOverview(partError.selection):fetchPart(partError.selection,partError.byCollection))}>{l(partError.mismatch?'reloadData':'retry')}</button></>:l('loadingCollection')}</div>}
+   <section className="legend heritage-hud" aria-label={l('worldStats')}>
+     <span>{l('displayedLinks',{count:number(displayed.total)})}</span><span aria-hidden="true">·</span><span>{l('verifiedLinks',{count:number(totalEdges??scoped.edges.length)})}</span>
+     {visible.renderLimited&&<span className="subtle">{l('renderLimit')}</span>}
+   </section>
   </>}
   {data&&<InspectorPanel {...{language,inspecting,fontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,data,books,loader,scoped,node,edge,shown,selected,citations,unloadedFocusBooks,fetchPart,fetchOverview,followConnection,verseLens,pathControls}}
    onFontSize={setFontSize} onSelectReceipt={setActiveReceipt} journey={inspectorJourney}/>}
