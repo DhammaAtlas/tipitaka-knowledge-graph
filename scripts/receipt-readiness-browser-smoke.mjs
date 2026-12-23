@@ -7,6 +7,8 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {t,collectionLabel} from '../web/src/i18n.mjs';
 import {decodeViewerCore} from '../web/src/core-transport.mjs';
+import {normalizeManifest} from '../web/src/manifest.mjs';
+import {receiptLinks} from '../web/src/reading-model.mjs';
 const root=new URL('../',import.meta.url);
 const base=process.env.TIPITAKA_URL??'http://127.0.0.1:4317/';
 const debug=process.env.TIPITAKA_CDP??'http://127.0.0.1:9317/';
@@ -18,6 +20,21 @@ const packId='snp-2',ref='snp2.1#s10';
 const edge=graph.edges.find(e=>e.target_id===focus&&e.sutta_ref===ref&&e.status==='verified');
 assert.ok(edge);
 const pack=JSON.parse(await readFile(new URL('packs/'+packId+'.json',root)));
+// The app uses normalized manifest.books (titles plural), not the wire pack
+// (title singular). Derive the independent expected label from the pinned
+// pack source and separately require exact agreement with app normalization.
+const normalizedManifest=normalizeManifest(core),normalizedBooks=normalizedManifest.collections;
+const record=graph.record_metadata[ref],anchor=graph.anchors[ref];
+assert.equal(record.collection,packId);
+assert.equal(record.bjt_anchor,anchor);
+assert.equal(anchor,'kn-snp-2/1-3','known exact native receipt anchor');
+assert.equal(record.source_entries,undefined,'this test receipt is a single native pair');
+const expectedLinks={pali:'https://tipitaka.lk/'+anchor+'/pali',sinhala:'https://tipitaka.lk/'+anchor+'/sinh'};
+assert.deepEqual(receiptLinks(ref,anchor,normalizedManifest,record),expectedLinks);
+for(const locale of ['en','si','pi']){
+ assert.equal(collectionLabel(packId,locale,normalizedBooks),pack.title[locale],'pinned localized collection title '+locale);
+ assert.notEqual(pack.title[locale],packId,'localized title must not fall back to physical pack ID');
+}
 const source=await readFile(new URL('data/raw/'+pack.filename+'.json',root));
 assert.equal(createHash('sha256').update(source).digest('hex'),pack.source.sha256);
 const prefix='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+core.manifest.source_commit+'/public/static/text/';
@@ -87,7 +104,8 @@ try{
   await evaluate("document.querySelectorAll('.language-buttons button')["+index+"].click()");
   await wait("document.documentElement.lang==="+JSON.stringify(htmlLang));
   assert.ok(await evaluate("document.querySelector('.inspector-availability').textContent.includes("+copy(locale,'receiptLoadFailed')+")"));
-  assert.ok(await evaluate("document.querySelector("+JSON.stringify(bookSelector+' button')+").textContent.includes("+copy(locale,'receiptRetryBook',{book:collectionLabel(packId,locale,core.manifest.collections)})+")"));
+  const actualRetry=await evaluate("document.querySelector("+JSON.stringify(bookSelector+' button')+").textContent");
+  assert.equal(actualRetry,t(locale,'receiptRetryBook',{book:pack.title[locale]}),'exact localized retry action '+locale);
   assert.ok(await noOverflow(),locale+' failure');
  }
  // Retry just that pack; exact native source will be hash-validated in the app.
@@ -96,13 +114,23 @@ try{
  await wait("document.querySelector('.inspector-passage blockquote[lang=si]') && document.querySelector('.inspector-passage blockquote[lang=\"pi-Sinh\"]')");
  assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.indexedReceipts"),'2');
  assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.availableReceipts"),'1');
- assert.equal(await evaluate("document.querySelector('.inspector-passage blockquote[lang=si]').textContent"),edge.evidence_quote_sinhala);
- assert.equal(await evaluate("document.querySelector('.inspector-passage blockquote[lang=\"pi-Sinh\"]').textContent"),edge.evidence_quote_pali);
- assert.ok(await evaluate("document.querySelector('.inspector-passage a[href*=\"/pali\"]') && document.querySelector('.inspector-passage a[href*=\"/sinhala\"]')"));
+ // SourceLinks uses the native /sinh route (not /sinhala). For each language
+ // require exact ordered hrefs, labels and original bilingual passage bytes.
+ for(const [index,locale,htmlLang] of [[0,'en','en'],[1,'si','si'],[2,'pi','pi-Sinh']]){
+  const order=locale==='si'?['sinhala','pali']:['pali','sinhala'];
+  await evaluate("document.querySelectorAll('.language-buttons button')["+index+"].click()");
+  await wait("document.documentElement.lang==="+JSON.stringify(htmlLang)+" && document.querySelector('.inspector-passage .reading-pair')?.dataset.firstLanguage==="+JSON.stringify(order[0]));
+  assert.equal(await evaluate("document.querySelector('[data-receipt-ref]')?.dataset.receiptRef"),ref);
+  assert.equal(await evaluate("document.querySelector('.inspector-passage blockquote[lang=si]').textContent"),edge.evidence_quote_sinhala);
+  assert.equal(await evaluate("document.querySelector('.inspector-passage blockquote[lang=\"pi-Sinh\"]').textContent"),edge.evidence_quote_pali);
+  const links=await evaluate("[...document.querySelectorAll('.inspector-passage .reading-receipt .reader-originals a')].map(a=>({href:a.href,text:a.textContent}))");
+  assert.deepEqual(links,order.map(kind=>({href:expectedLinks[kind],text:t(locale,kind==='pali'?'openPaliSource':'openSinhalaSource')})),'exact localized links '+locale);
+  assert.ok(await noOverflow(),locale+' ready receipt');
+ }
  assert.ok(rawRequests>=1);assert.ok(await noOverflow());
  assert.deepEqual([...new Set(fullRequests)],[new URL('data/collections/snp-2.json',base).pathname]);
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({records,actualChromiumDrawer:true,renderer:'intentional accessible SVG fallback; full native WebGL gate separate',explicitFailedAndRetriedPack:packId,exactReceipt:ref,allThreeFailureLocales:true,rawRequests,fullRequests,zeroOverflow:true}));
+ console.log(JSON.stringify({records,actualChromiumDrawer:true,renderer:'intentional accessible SVG fallback; full native WebGL gate separate',explicitFailedAndRetriedPack:packId,exactReceipt:ref,allThreeFailureLocales:true,allThreeReceiptLocales:true,exactNativeSourceLinks:true,rawRequests,fullRequests,zeroOverflow:true}));
 }finally{
  if(held)await command('Fetch.continueRequest',{requestId:held}).catch(()=>{});
  await command('Fetch.disable').catch(()=>{});
