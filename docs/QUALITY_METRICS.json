@@ -1192,5 +1192,170 @@
     "worker_budget_utilization": 0.7643991304347826,
     "anonymous_assets_verified": 262,
     "live_assets_verified": 261
+  },
+  "native_readiness_raster_cache_release": {
+    "name": "Atomic native readiness and decorative CPU raster cache",
+    "completion_kind": "engineering_maintenance",
+    "adding_corpus_units": false,
+    "rotation_advanced": false,
+    "source_data_changed": false,
+    "ontology_changed": false,
+    "queue_changed": false,
+    "thresholds_changed": false,
+    "optional_visible_area_framebuffer_published": false,
+    "code_commit": "e913c9b96d180dd89cb5224a6991920eff32315d",
+    "code_tree": "14e0153f940690a3c086c49b68355e5a6a9c1854",
+    "pull_request": 19,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_ee9d3b1de1588191949d4b1f77d7173f",
+    "site_deployment": "appgdep_6b2bd6c7d21c8191ba62cd45316d2408",
+    "site_source_commit": "0c585612bc95f59a0e55adbf7930a80d664f539c",
+    "site_deployed_at": "2026-12-23T14:12:37.385018Z",
+    "site_archive_bytes": 883900,
+    "site_archive_sha256": "aa44ed83f159dcf75ab8432bb5d519d3a070dd43d4ede942fb6e806f5dc2ef05",
+    "site_storage_sha256": "1189dc09f9c78d08680003f14d018e47c4c36d2d8f1449322699ab9222f472fa",
+    "verified_edges": 23406,
+    "semantic_claims": 916,
+    "exact_receipts": 12872,
+    "canonical_lexical_targets": 95,
+    "cross_text_hubs": 118,
+    "physical_shards": 79,
+    "canonical_books": 12,
+    "report_sha256": "e3309fcbf9e40cec9637b109c7878a39124f0196884bb6c98f370d8155fe827d",
+    "verified_graph_sha256": "a56ca1ae53ba433c4c21115e28322e5029c75a1f0811ab043ffddc877e92153b",
+    "queue_sha256": "49cca0b0f399f09dde616e316504a442bf7b070256630ff9f9f28c3058a165c4",
+    "manifest_sha256": "af4e7267ddc699ca5866bb0f2da0578a3bf127a56ddfd5d51e39d4f571bca120",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "public_asset_commit": "66c3e9b9ab0abccfacdf50a1ed26ab9bb78f7e56",
+    "mirror_files_exact": 262,
+    "worker_sha256": "d964a0469b43bc867fe7232a05e628104c01fc3469799b278bc0ffacbfd39c08",
+    "worker_raw_bytes": 1425324,
+    "worker_gzip_bytes": 879073,
+    "worker_gzip_delta": 14,
+    "gzip_bytes": {
+      "web_core": 18936,
+      "mcp_core": 11816,
+      "worker": 879073
+    },
+    "headroom": {
+      "web_core": 0.7110595703125,
+      "mcp_core": 0.8798014322916666,
+      "worker": 0.23558869565217389
+    },
+    "feature_ci": {
+      "run_id": 51346154222,
+      "job_id": 158629631857,
+      "conclusion": "success"
+    },
+    "pull_request_ci": {
+      "run_id": 51346188728,
+      "first_attempt": {
+        "job_id": 158629750054,
+        "conclusion": "failure",
+        "native_concept_click_median_ms": 250,
+        "median_bound_ms": 240
+      },
+      "exact_retry": {
+        "job_id": 158644573958,
+        "conclusion": "success",
+        "native_concept_click_median_ms": 149.95,
+        "native_concept_click_p95_ms": 366.7
+      }
+    },
+    "main_ci": {
+      "run_id": 51351536729,
+      "job_id": 158648151697,
+      "conclusion": "success"
+    },
+    "automated_checks": 512,
+    "test_counts": {
+      "python": 204,
+      "web": 271,
+      "mcp": 22,
+      "native_frame_and_readiness_helpers": 8,
+      "shards": 7
+    },
+    "grounding": {
+      "local_passed": 286,
+      "live_passed": 286,
+      "total": 286,
+      "receipt_occurrences_checked": 778
+    },
+    "live_http_assets": {
+      "mandatory_exact": 265,
+      "mandatory_total": 265,
+      "html_normalized_exact": 2,
+      "total_routes": 267,
+      "html_note": "329-byte exact application prefix plus one known 1114-byte host-injected Cloudflare detection script; raw dynamic HTML hashes differ by request."
+    },
+    "native_main_browser": {
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "metric": "requestAnimationFrame callback cadence on CI software-headless Chromium; not GPU paint or guaranteed FPS",
+      "macro_idle_1920": {
+        "median_ms": 50,
+        "p95_ms": 183.3
+      },
+      "macro_idle_1440": {
+        "median_ms": 83.2,
+        "p95_ms": 83.4
+      },
+      "macro_idle_390": {
+        "median_ms": 50,
+        "p95_ms": 83.4
+      },
+      "concept_click": {
+        "median_ms": 216.65,
+        "p95_ms": 633.3,
+        "react_commit_ms": 14.3,
+        "next_raf_callback_ms": 335.2
+      },
+      "portal_click": {
+        "median_ms": 33.3,
+        "p95_ms": 150
+      },
+      "portal_idle": {
+        "median_ms": 33.3,
+        "p95_ms": 50
+      },
+      "svg_semantic_edge_click": {
+        "median_ms": 16.7,
+        "p95_ms": 266.7
+      },
+      "no_threshold_relaxation": true
+    },
+    "public_browser_acceptance": {
+      "viewport": [
+        1363,
+        936
+      ],
+      "locale": "en",
+      "renderer": "accessible SVG fallback",
+      "tanha_summary_packs_loaded": 34,
+      "tanha_summary_packs_total": 34,
+      "attestations": 128,
+      "directional_headings": {
+        "conditioned_by": 5,
+        "conditions_leads_to": 19,
+        "quells_restrains": 8
+      },
+      "exact_receipt_anchor": "kn-bv/88-2",
+      "paired_passages_and_links_verified": true,
+      "horizontal_overflow": false,
+      "public_native_webgl_independently_measured": false
+    },
+    "limitations": [
+      "Native software-headless callback cadence varies by runner; first PR attempt failed strict median threshold and exact retry/main passed. No universal 60 FPS or GPU paint guarantee.",
+      "Optional visible-area framebuffer experiment was not published; production retains existing framebuffer policy.",
+      "Historical queue latest_release remains v110 corpus release; v111 is engineering maintenance with identical graph and asset mirror."
+    ]
   }
 }
