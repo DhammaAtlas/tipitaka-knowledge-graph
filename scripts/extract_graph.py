@@ -175,6 +175,7 @@ FINGERPRINT_RULES['thig-5']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startsw
 FINGERPRINT_RULES['thig-6']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig104.')}
 FINGERPRINT_RULES['thig-7']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig105.')}
 FINGERPRINT_RULES['thig-8-11']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig106.')}
+FINGERPRINT_RULES['jat-21-closing']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat210.')}
 FINGERPRINT_RULES['jat-21']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat21.')}
 FINGERPRINT_RULES['jat-20']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat20.')}
 FINGERPRINT_RULES['jat-19']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat19.')}
@@ -223,7 +224,7 @@ SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉත�
 
 SEGMENT_TEXT['thig-3-4']=SEGMENT_TEXT['thig-5']=SEGMENT_TEXT['thig-6']=SEGMENT_TEXT['thig-7']=SEGMENT_TEXT['thig-8-11']=SEGMENT_TEXT['thig']
 
-SEGMENT_TEXT['jat-21']=SEGMENT_TEXT['jat-20']=SEGMENT_TEXT['jat-19']=SEGMENT_TEXT['jat-18']=SEGMENT_TEXT['jat-17']=SEGMENT_TEXT['jat-16']=SEGMENT_TEXT['jat-15']=SEGMENT_TEXT['jat-14']=SEGMENT_TEXT['jat-13']=SEGMENT_TEXT['jat-12']=SEGMENT_TEXT['jat-11']=SEGMENT_TEXT['jat-10']=SEGMENT_TEXT['jat-9']=SEGMENT_TEXT['jat-8']=SEGMENT_TEXT['jat-7']=SEGMENT_TEXT['jat-6']=SEGMENT_TEXT['jat-5']=SEGMENT_TEXT['jat-4']=SEGMENT_TEXT['jat-3']=SEGMENT_TEXT['jat-2']=SEGMENT_TEXT['jat']=('ජාතක','ජාතක ගාථාව')
+SEGMENT_TEXT['jat-21-closing']=SEGMENT_TEXT['jat-21']=SEGMENT_TEXT['jat-20']=SEGMENT_TEXT['jat-19']=SEGMENT_TEXT['jat-18']=SEGMENT_TEXT['jat-17']=SEGMENT_TEXT['jat-16']=SEGMENT_TEXT['jat-15']=SEGMENT_TEXT['jat-14']=SEGMENT_TEXT['jat-13']=SEGMENT_TEXT['jat-12']=SEGMENT_TEXT['jat-11']=SEGMENT_TEXT['jat-10']=SEGMENT_TEXT['jat-9']=SEGMENT_TEXT['jat-8']=SEGMENT_TEXT['jat-7']=SEGMENT_TEXT['jat-6']=SEGMENT_TEXT['jat-5']=SEGMENT_TEXT['jat-4']=SEGMENT_TEXT['jat-3']=SEGMENT_TEXT['jat-2']=SEGMENT_TEXT['jat']=('ජාතක','ජාතක ගාථාව')
 SEGMENT_TEXT['cp']=('චරියාපිටක','චරියාපිටක කොටස')
 SEGMENT_TEXT['bv-closing']=SEGMENT_TEXT['bv-22-24']=SEGMENT_TEXT['bv-19-21']=SEGMENT_TEXT['bv-16-18']=SEGMENT_TEXT['bv-13-15']=SEGMENT_TEXT['bv-10-12']=SEGMENT_TEXT['bv-7-9']=SEGMENT_TEXT['bv-4-6']=SEGMENT_TEXT['bv-1-3']=SEGMENT_TEXT['bv']=('බුද්ධවංස','බුද්ධවංශ කොටස')
 SEGMENT_TEXT['pv-4']=SEGMENT_TEXT['pv-3']=SEGMENT_TEXT['pv-2']=SEGMENT_TEXT['pv']=('පෙතවත්ථු','ප්‍රේතවස්තු කොටස')

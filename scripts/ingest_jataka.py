@@ -890,3 +890,48 @@ def build_jataka_asiti_opening(raw,_crosswalk=None):
                 pending.append(dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=next_number,pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos)));next_number+=1
     if heading or pending or story!=3 or next_number!=4114 or len(segments)!=289:raise ValueError('Incomplete Asītinipāta stories 1–3')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=289,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)
+
+
+def build_jataka_asiti_closing(raw,_crosswalk=None):
+    """Asītinipāta 4–5; numbered stanzas and paired, unnumbered prose fragments."""
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-18'
+    def pair(p,i):return tuple(pages[p][lang]['entries'][i] for lang in ('pali','sinh'))
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x['text']==t for x,t in zip(pair(p,i),texts))
+    starts={(80,6):(4,'4. කුණාලජාතකං.','4. කුණාල ජාතකය'),(97,0):(5,'5. මහාසුතසොමජාතකං','5. මහාසුතසෝම ජාතකය')}
+    ends={(96,8):(4,'කුණාලජාතකං.','කුණාල ජාතක යි.'),(111,2):(5,'මහාසුතසොමජාතකං.','මහාසුතසෝම ජාතක යි.')}
+    if book.get('filename')!=file or len(pages)!=112 or not exact(52,0,'heading',3,('21. අසීතිනිපාතො','21. අසීති නිපාතය')) or not exact(111,3,'centered',2,('අසීතිනිපාතො නිට්ඨිතො.','අසීති නිපාතය නිමියේ යි.')):
+        raise ValueError('Unexpected Asītinipāta closing boundaries')
+    cid='jat210-vagga-01';chapters=[dict(id=cid,number=1,pali='අසීතිනිපාතො',sinhala='අසීති නිපාතය',english='Asītinipāta')]
+    prose={(80,7),(81,0),(82,0),(82,1),(83,0),(83,1),(84,0),(84,1),(84,3),(85,0),(85,4),(86,3),(86,5),(86,7),(87,1),(87,4),(88,0),(88,1),(91,5),(93,1),(94,3)}
+    segments=[];suttas=[];active=None;heading=None;pending=[];next_number=4114;prose_count=0
+    for p in range(80,112):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Asītinipāta closing lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if pos<(80,6) or pos>(111,2):continue
+            if pos in starts:
+                story,pa,si=starts[pos]
+                if active or pending or not exact(p,i,'heading',1,(pa,si)):raise ValueError('Asītinipāta closing heading mismatch')
+                active=story;heading=(p,i,title(NUMBER.fullmatch(pa)[2]),title(NUMBER.fullmatch(si)[2]));continue
+            if pos in ends:
+                story,pa,si=ends[pos]
+                if active!=story or len(pending)!={4:103,5:124}[story] or not exact(p,i,'centered',1,(pa,si)):raise ValueError('Asītinipāta story closure mismatch')
+                hp,hi,pa,si=heading;ref=f'jat210.{story}'
+                suttas.append(dict(id=ref,chapter_id=cid,pali=pa,sinhala=si,english=roman(pa),heading_anchor=native_anchor(file,(hp,hi)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=pending[0]['id'],bjt_anchor=pending[0]['bjt_anchor']))
+                segments.extend(pending);pending=[];active=None;continue
+            if not active or y['type']!='paragraph' or not x['text'].strip() or not y['text'].strip():raise ValueError(f'Unaligned closing row {p}-{i}')
+            fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos))
+            if pos in prose:
+                if x['type']!='paragraph' or NUMBER.fullmatch(x['text']) or NUMBER.fullmatch(y['text']):raise ValueError('Unexpected unnumbered prose fragment')
+                number=10000+p*100+i;kind='paragraph';prose_count+=1
+            else:
+                m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+                if x['type']!='gatha' or x.get('level')!=1 or not m or not n or m[1]!=n[1] or int(m[1])!=next_number:raise ValueError(f'Unaligned closing stanza {p}-{i}')
+                number=next_number;fields['native_verse_number']=number;next_number+=1;kind='gatha'
+            ref=f'jat210.{active}'
+            pending.append(dict(id=f'{ref}#s{number}',sutta_id=ref,chapter_id=cid,type=kind,anchor_origin='native_bjt_paired_row',**fields))
+    if active or pending or len(suttas)!=2 or next_number!=4320 or prose_count!=21 or len(segments)!=227:raise ValueError('Incomplete Asītinipāta closing scope')
+    if not exact(111,4,'unindented',None,('**තස්සුද්දානං: **','**එහි උද්දානය:**')) or pair(111,5)[0]['type']!='gatha' or pair(111,5)[1]['type']!='paragraph':raise ValueError('Unexpected final recapitulation')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=206,prose_rows=21,range_receipts=0,editorial_labels_excluded=1,recitation_markers_excluded=1)

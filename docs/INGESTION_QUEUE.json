@@ -3303,7 +3303,7 @@
             },
             {
               "id": "kn-ja-nipata-21-kunala",
-              "title": "Asītinipāta story 4: Kuṇāla and closing material",
+              "title": "Asītinipāta stories 4–5: Kuṇāla and Mahāsutasoma",
               "status": "pending",
               "source_files": [
                 "kn-jat-18.json"
@@ -3313,13 +3313,16 @@
                 111
               ],
               "source_sha256": "9c39f7fca2a87f56ae57bc7012338efb3c71235363c9943c75224656bd36f7fa",
-              "scope_note": "Starts at printed Kuṇāla heading 80:6; prose and numbered verse alignment and final colophon still require independent validation. No premature completion.",
+              "scope_note": "Candidate: exact two story boundaries, 206 numbered gāthā 4114–4319 and 21 unnumbered paired prose fragments; 227 receipts. Final colophon and unnumbered recapitulation excluded. Status remains pending until verified live.",
               "source_entry_bounds": [
                 [
                   80,
                   6
                 ],
-                null
+                [
+                  111,
+                  2
+                ]
               ]
             },
             {
@@ -3881,20 +3884,20 @@
   },
   "current_candidate": {
     "source": "graph/verification_report.json",
-    "report_sha256": "e3309fcbf9e40cec9637b109c7878a39124f0196884bb6c98f370d8155fe827d",
+    "report_sha256": "07cef36abacad1b36867498029a20e622f4d3780401fce0ac3524924ce41fee1",
     "source_commit": "0e53332d94648a5a9a57c2cf54fa3dfd22556486",
     "scope": "Current verifier output; not evidence of a public deployment.",
-    "physical_collections": 79,
+    "physical_collections": 80,
     "canonical_books": 12,
-    "verified_nodes": 14602,
-    "verified_edges": 23406,
-    "structural_edges": 14218,
-    "lexical_mentions": 8272,
-    "semantic_claim_receipts": 916,
-    "distinct_semantic_triples": 552,
-    "distinct_semantic_supporting_receipts": 805,
-    "exact_receipts": 12872,
-    "needs_review_edges": 16538,
+    "verified_nodes": 14832,
+    "verified_edges": 23763,
+    "structural_edges": 14447,
+    "lexical_mentions": 8389,
+    "semantic_claim_receipts": 927,
+    "distinct_semantic_triples": 556,
+    "distinct_semantic_supporting_receipts": 815,
+    "exact_receipts": 13099,
+    "needs_review_edges": 16804,
     "canonical_entities": 95,
     "contextual_phrases": 87,
     "cross_text_hubs": 118,
@@ -4455,6 +4458,13 @@
         "semantic_claim_receipts": 9,
         "lexical_mentions": 92,
         "needs_review_edges": 280
+      },
+      "jat-21-closing": {
+        "exact_receipts": 227,
+        "verified_edges": 357,
+        "semantic_claim_receipts": 11,
+        "lexical_mentions": 117,
+        "needs_review_edges": 266
       }
     }
   },

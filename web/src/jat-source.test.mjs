@@ -434,3 +434,21 @@ test('Asītinipāta source loader exact missing-period receipt and refusal outsi
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,bjt_anchor:'kn-jat-18/80-7'}),/does not match/);
 });
+
+import {buildJatakaAsitiClosingMap} from './jat-source.mjs';
+test('Asītinipāta closing asserts all 206 stanzas, 21 prose fragments and excluded closing summary',()=>{
+ const book=JSON.parse(sattatiRaw),map=buildJatakaAsitiClosingMap(book);
+ assert.equal(map.size,227);assert.equal(map.get('jat210.4#s18007').bjt_anchor,'kn-jat-18/80-7');assert.equal(map.get('jat210.5#s4319').bjt_anchor,'kn-jat-18/111-1');
+ for(const pair of map.values()){const [p,i]=pair.bjt_anchor.split('/')[1].split('-').map(Number);assert.equal(pair.pali,book.pages[p].pali.entries[i].text);assert.equal(pair.sinhala,book.pages[p].sinh.entries[i].text);}
+ for(const [l,p,i] of [['sinh',84,2],['pali',80,6],['sinh',96,8],['sinh',111,3]]){const bad=JSON.parse(sattatiRaw);bad.pages[p][l].entries[i].text='9999. wrong';assert.throws(()=>buildJatakaAsitiClosingMap(bad),/alignment/);}
+});
+test('Asītinipāta closing load preserves unnumbered prose and validates exact anchor',async()=>{
+ const v=JSON.parse(readFileSync(new URL('../../packs/jat-21-closing.json',import.meta.url)));
+ const source={...v.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat-18.json',reader:'jat-21-closing',page_count:112};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-asiti-closing-test',manifest:{collections:{jat:{...pack,source:{...pack.source,url:source.url.replace('kn-jat-18.json','kn-jat.json'),reader:'jat',page_count:102}},'jat-21-closing':{...v,source}}}});
+ const row=buildJatakaAsitiClosingMap(JSON.parse(sattatiRaw)).get('jat210.4#s18007');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(sattatiRaw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-21-closing'}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,bjt_anchor:'kn-jat-18/80-4'}),/does not match/);
+});
