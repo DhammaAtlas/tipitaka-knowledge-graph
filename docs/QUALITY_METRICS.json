@@ -709,5 +709,101 @@
       "hosting_html": "Actual compiled HTML exact329-byte prefix; host appended1114-byte Cloudflare challenge script. Exact built JS/CSS references and all4 static assets separately verified; no challenge bypass attempted."
     },
     "weighted_summary_links": 156
+  },
+  "jataka_sattati_release": {
+    "collection": "jat-20",
+    "unit": "kn-ja-nipata-20",
+    "completion_kind": "ingestion",
+    "verified_edges": 22831,
+    "semantic_claims": 902,
+    "cross_text_hubs": 110,
+    "hubs_in_all_released_canonical_books": 12,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 12583,
+    "canonical_lexical_targets": 84,
+    "physical_shards": 78,
+    "canonical_books": 12,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "completed_at": "2026-12-23T08:36:55.846381Z",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "public_asset_commit": "011a9bc0a21fd142ce2e5d21e3c6f488518bf723",
+    "asset_commit": "64f353360a73f9080faa8cc50174c4bf65eda7d5",
+    "asset_tree": "e32de3f55fd60ccf33ec501383ebf0ffde74295f",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_c350eaed09288191a2f055ce693b5a72",
+    "site_deployment": "appgdep_6b2b2d407cd481919d62cc3a7882806e",
+    "site_source_commit": "727df9b0b97a34138c1a48abedfffde5993b88ab",
+    "worker_gzip_bytes": 868135,
+    "worker_raw_bytes": 1410104,
+    "worker_gzip_delta": 2611,
+    "code_commit": "313730455cd9fa19f15e4f70a06cf65e48242e00",
+    "code_tree": "49df35cf62a8eaf79557b74c0ea8e36b37ce0e6a",
+    "manifest_sha256": "8792a09212845222de81b78af8b72278aca1268625d70f0e9b04c2254852e2bc",
+    "report_sha256": "8de6d96e71ba45bdb6af6daba3e2743ae7b58fde1983466021b8f46df3e25570",
+    "worker_sha256": "78f8da1f6a15f57152b7d304cd7f586384760e4a9a2652d0463b43eb4cc08151",
+    "gzip_bytes": {
+      "web_core": 18361,
+      "mcp_core": 11311,
+      "worker": 868135
+    },
+    "headroom": {
+      "web_core": 0.7198333740234375,
+      "mcp_core": 0.8849385579427084,
+      "worker": 0.24509999999999998
+    },
+    "feature_ci_run_id": 51220484170,
+    "pull_request_ci_run_id": 51220515380,
+    "ci_run_id": 51224360366,
+    "unit_tests_passed": 472,
+    "grounding": {
+      "local_passed": 279,
+      "live_passed": 279,
+      "total": 279,
+      "receipt_occurrences_checked": 766
+    },
+    "live_asset_count": 258,
+    "last_ingestion_completed_at": "2026-12-23T08:36:55.846381Z",
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Live managed-browser accessible 2D fallback: exact jat20.1#s3641 bilingual receipts and pinned kn-jat-18/34-2 Pāli and Sinhala links, matching source SHA-256; Sinhala and Pāli order and labels switched correctly, no horizontal overflow. Semantic-edge click did not change selection in that fallback and remains an open UX regression.",
+      "public_native_3d": "Managed public browser lacked WebGL; exact native main CI nine viewport/language combinations and physical interaction checks passed. Live native 3D not independently established.",
+      "hosting_html": "Exact compiled 329-byte HTML prefix plus known host-injected 1114-byte challenge script; four compiled JS/CSS files exact. All 258 asset routes independently verified SHA/length/MIME."
+    },
+    "native_stanzas": [
+      3641,
+      3824
+    ],
+    "new_receipts": 184,
+    "new_lexical_mentions": 57,
+    "new_semantic_claims": 13,
+    "new_structural": 186,
+    "new_quarantined": 154,
+    "prior_collection_records_unchanged": true,
+    "worker_gzip_growth_pct": 0.30166696706273033,
+    "browser_scope": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Live managed-browser accessible 2D fallback: exact jat20.1#s3641 bilingual receipts and pinned kn-jat-18/34-2 Pāli and Sinhala links, matching source SHA-256; Sinhala and Pāli order and labels switched correctly, no horizontal overflow. Semantic-edge click did not change selection in that fallback and remains an open UX regression.",
+      "public_native_3d": "Managed public browser lacked WebGL; exact native main CI nine viewport/language combinations and physical interaction checks passed. Live native 3D not independently established.",
+      "hosting_html": "Exact compiled 329-byte HTML prefix plus known host-injected 1114-byte challenge script; four compiled JS/CSS files exact. All 258 asset routes independently verified SHA/length/MIME."
+    }
   }
 }

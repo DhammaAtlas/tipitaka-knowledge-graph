@@ -18,6 +18,8 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
+**Latest verified live release (23 December 2026):** Sattatinipāta (jat-20), 184 new exact bilingual receipts, 57 lexical mentions, and 13 semantic claim receipts. 22,831 verified edges across 78 physical shards and 12 canonical books (partially indexed); 472 automated checks, 279/279 live grounding evaluations, and 258/258 public asset routes verified. [Release evidence and next queue item](docs/INGESTION_QUEUE.json).
+
 [`release-assets/`](release-assets/) mirrors the latest verified public graph and MCP indexes on `main`. This snapshot contains generated assets only, not raw BJT files or verbatim Sinhala receipts. The live site uses an immutable, quote-free commit in [DhammaAtlas/tipitaka-release-assets](https://github.com/DhammaAtlas/tipitaka-release-assets), while the code repository retains the identical `cosmos-release-assets` tree for reproducibility and rollback. Follow the [ingestion queue](docs/INGESTION_QUEUE.json) and [deployment migration record](docs/DEPLOYMENT_MIGRATION.md) for the exact deployed asset and code identities.
 
 The verifier reports full canonical lexical-target coverage per collection. Editorial conditions delimit claims; parallel passages may support the same relation and do not count as different doctrines. Uncertain or one-sided lexical matches remain unpublished. See the [verification report](graph/verification_report.json) for audit and scope details.
