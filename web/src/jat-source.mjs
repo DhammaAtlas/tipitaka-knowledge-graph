@@ -643,3 +643,22 @@ export function buildJatakaAsitiClosingMap(book){
  }
  if(active||n||next!==4320||proseCount!==21||map.size!==227)bad();return map;
 }
+
+
+export function buildJatakaMahaTemiyaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Mahānipāta Mūgapakkha alignment.');};
+ const pair=(p,i)=>['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries?.[i]);
+ const exact=(p,i,type,level,texts)=>pair(p,i).every((x,i)=>x?.type===type&&x?.level===level&&x?.text===texts[i]);
+ if(book?.filename!=='kn-jat-22'||book.pages?.length!==73||!exact(0,5,'heading',3,['මහානිපාතො','මහා නිපාතය'])||!exact(0,6,'heading',2,['1. මූගපක්ඛජාතකං','1. මූගපක්ඛ ජාතකය'])||!exact(10,11,'centered',1,['මූගපක්ඛජාතකං පඨමං.','පළමුවන මූගපක්ඛ ජාතක යි.'])||!exact(11,0,'heading',2,['2. මහාජනකජාතකං','2. මහාජනක ජාතකය']))bad();
+ const map=new Map();let next=4320;
+ for(let p=0;p<=10;p++){
+  const a=book.pages[p].pali.entries,b=book.pages[p].sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   if((p===0&&i<7)||(p===10&&i>10))continue;
+   const y=b[i],m=numbered.exec(x.text),n=numbered.exec(y.text);
+   if(x.type!=='gatha'||x.level!==1||y.type!=='paragraph'||!m||!n||m[1]!==n[1]||+m[1]!==next)bad();
+   const sutta_ref='jat22.1#s'+next++;map.set(sutta_ref,{sutta_ref,bjt_anchor:'kn-jat-22/'+p+'-'+i,pali:x.text,sinhala:y.text});
+  }
+ }
+ if(next!==4442||map.size!==122)bad();return map;
+}

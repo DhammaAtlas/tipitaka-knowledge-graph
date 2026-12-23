@@ -452,3 +452,20 @@ test('Asītinipāta closing load preserves unnumbered prose and validates exact 
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,bjt_anchor:'kn-jat-18/80-4'}),/does not match/);
 });
+
+import {buildJatakaMahaTemiyaMap} from './jat-source.mjs';
+test('Mahānipāta Mūgapakkha retains exactly 122 native paired passages; boundaries fail closed',async()=>{
+ const raw=readFileSync(new URL('../../data/raw/kn-jat-22.json',import.meta.url));
+ const sourceBook=JSON.parse(raw),map=buildJatakaMahaTemiyaMap(sourceBook);
+ assert.equal(map.size,122);assert.equal(map.get('jat22.1#s4320').bjt_anchor,'kn-jat-22/0-7');assert.equal(map.get('jat22.1#s4441').bjt_anchor,'kn-jat-22/10-10');assert(!map.has('jat22.2#s4442'));
+ for(const [page,entry] of [[0,5],[0,6],[0,7],[10,10],[10,11],[11,0]]){
+  const bad=JSON.parse(raw);bad.pages[page].sinh.entries[entry].text='Wrong';assert.throws(()=>buildJatakaMahaTemiyaMap(bad),/alignment/);
+ }
+ const v=JSON.parse(readFileSync(new URL('../../packs/jat-22.json',import.meta.url)));
+ const source={...v.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat-22.json',reader:'jat-22',page_count:73};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-maha-temiya-test',manifest:{collections:{jat:{...pack,source:{...pack.source,url:source.url.replace('kn-jat-22.json','kn-jat.json'),reader:'jat',page_count:102}},'jat-22':{...v,source}}}});
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(raw)});
+ const locator={manifest:m,sutta_ref:'jat22.1#s4441',bjt_anchor:'kn-jat-22/10-10',record:{collection:'jat-22'}};
+ const receipt=await load(locator);assert.equal(receipt.pali,sourceBook.pages[10].pali.entries[10].text);assert.equal(receipt.sinhala,sourceBook.pages[10].sinh.entries[10].text);
+ await assert.rejects(load({...locator,bjt_anchor:'kn-jat-22/10-11'}),/does not match/);
+});

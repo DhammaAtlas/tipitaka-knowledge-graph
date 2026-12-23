@@ -935,3 +935,27 @@ def build_jataka_asiti_closing(raw,_crosswalk=None):
     if active or pending or len(suttas)!=2 or next_number!=4320 or prose_count!=21 or len(segments)!=227:raise ValueError('Incomplete Asītinipāta closing scope')
     if not exact(111,4,'unindented',None,('**තස්සුද්දානං: **','**එහි උද්දානය:**')) or pair(111,5)[0]['type']!='gatha' or pair(111,5)[1]['type']!='paragraph':raise ValueError('Unexpected final recapitulation')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=206,prose_rows=21,range_receipts=0,editorial_labels_excluded=1,recitation_markers_excluded=1)
+
+
+def build_jataka_maha_temiya(raw,_crosswalk=None):
+    """Mahānipāta story 1 only: 122 exact paired native numbered stanzas."""
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22'
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x.get('text')==t for x,t in zip((pages[p][lang]['entries'][i] for lang in ('pali','sinh')),texts))
+    if book.get('filename')!=file or len(pages)!=73 or not exact(0,5,'heading',3,('මහානිපාතො','මහා නිපාතය')) or not exact(0,6,'heading',2,('1. මූගපක්ඛජාතකං','1. මූගපක්ඛ ජාතකය')) or not exact(10,11,'centered',1,('මූගපක්ඛජාතකං පඨමං.','පළමුවන මූගපක්ඛ ජාතක යි.')) or not exact(11,0,'heading',2,('2. මහාජනකජාතකං','2. මහාජනක ජාතකය')):
+        raise ValueError('Unexpected Mahānipāta Mūgapakkha story boundaries')
+    cid='jat22-vagga-01';ref='jat22.1';segments=[];number=4320
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p in range(11):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Mahānipāta lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            if (p,i)<(0,7) or (p,i)>(10,10):continue
+            m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m or not n or m[1]!=n[1] or int(m[1])!=number:
+                raise ValueError(f'Unaligned Mahānipāta Mūgapakkha stanza {p}-{i}')
+            segments.append(dict(id=f'{ref}#s{number}',sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=number,pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,(p,i))))
+            number+=1
+    if len(segments)!=122 or number!=4442:raise ValueError('Incomplete Mahānipāta Mūgapakkha scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='මූගපක්ඛජාතකං',sinhala='මූගපක්ඛ ජාතකය',english='Mūgapakkhajātakaṃ',heading_anchor=native_anchor(file,(0,6)),anchor_origin='bjt_heading_fallback',segment_count=122,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=122,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)

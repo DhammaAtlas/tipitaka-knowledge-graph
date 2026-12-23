@@ -48,3 +48,10 @@ test('Asītinipāta closing editorial scopes all localized in Sinhala',async()=>
  assert.equal(scopes.length,11);
  for(const scope of scopes){const localized=editorialDisplay({editorial_scope:scope},'si');assert.match(localized.visibleScope,/[\u0d80-\u0dff]/);assert.equal(localized.originalScope,'');assert.equal(editorialDisplay({editorial_scope:scope},'en').visibleScope,scope);}
 });
+
+test('Mahānipāta Mūgapakkha editorial scopes retain full Sinhala parity without modifying receipts',async()=>{
+ const text=await readFile(new URL('../../graph/suttanipata_semantic_rules.tsv',import.meta.url),'utf8');
+ const scopes=text.split('\n').filter(line=>line.startsWith('jat22.')).map(line=>line.split('\t')[4]);
+ assert.equal(scopes.length,8);
+ for(const scope of scopes){const localized=editorialDisplay({editorial_scope:scope},'si');assert.match(localized.visibleScope,/[\u0d80-\u0dff]/);assert.equal(localized.originalScope,'');assert.equal(editorialDisplay({editorial_scope:scope},'en').visibleScope,scope);}
+});
