@@ -192,10 +192,24 @@ try{
  // Select an unobscured point on a real verified SVG semantic edge, never
  // on a summary filament. CDP dispatches actual mouse actions, not .click().
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
- await wait("document.querySelector('.semantic-svg-hit[data-edge-id]')");
- const hit=await evaluate(`(()=>{for(const path of document.querySelectorAll('.semantic-svg-hit[data-edge-id]')){for(const fraction of [.35,.5,.65,.2,.8]){const p=path.getPointAtLength(path.getTotalLength()*fraction),point=new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM());if(document.elementFromPoint(point.x,point.y)===path)return {x:point.x,y:point.y,id:path.dataset.edgeId,ref:JSON.parse(path.dataset.edgeId)[3]};}}return null;})()`);
- assert.ok(hit,'at least one SVG semantic link must be physically clickable');
+ // Emulation changes the actual CSS viewport asynchronously, especially when
+ // returning from portrait. Do not use a hit coordinate sampled during reflow.
+ await wait("window.innerWidth===1440&&window.innerHeight===900&&document.querySelector('.semantic-svg-hit[data-edge-id]')&&document.querySelector('.sacred').dataset.loadingParts==='0'");
+ const targetPoint=`(()=>{for(const path of document.querySelectorAll('.semantic-svg-hit[data-edge-id]')){
+   for(const fraction of [.35,.5,.65,.2,.8]){const p=path.getPointAtLength(path.getTotalLength()*fraction),point=new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM()),x=Math.round(point.x),y=Math.round(point.y);
+     if(document.elementFromPoint(x,y)===path)return {x,y,id:path.dataset.edgeId,ref:JSON.parse(path.dataset.edgeId)[3]};}
+ }return null;})()`;
+ let hit=null,stable=0,prior=null;
+ // Three consecutive stable rendered hit samples before issuing a real click.
+ for(let attempt=0;attempt<30;attempt++){
+   const sample=await evaluate(targetPoint);
+   stable=sample&&prior&&sample.id===prior.id&&sample.x===prior.x&&sample.y===prior.y?stable+1:0;
+   prior=sample;if(stable>=2){hit=sample;break;}await new Promise(r=>setTimeout(r,100));
+ }
+ assert.ok(hit,'at least one SVG semantic link must have a stable physically clickable point');
  await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:hit.x,y:hit.y});
+ await new Promise(r=>setTimeout(r,150));
+ assert.equal(await evaluate(`document.elementFromPoint(${hit.x},${hit.y})?.dataset.edgeId`),hit.id,'hovered hit point must still belong to the exact verified edge before a physical click');
  await command('Input.dispatchMouseEvent',{type:'mousePressed',x:hit.x,y:hit.y,button:'left',clickCount:1});
  await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:hit.x,y:hit.y,button:'left',clickCount:1});
  await wait("document.querySelector('#graph-inspector')?.dataset.selectionId==="+JSON.stringify(hit.id));
