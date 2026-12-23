@@ -95,8 +95,10 @@ export function createBookGlass(THREE, geometry, radius, {portal=false}={}) {
   const uniforms={gold:{value:new THREE.Color(GOLD)},opacity:{value:1}};
   const material = new THREE.ShaderMaterial({
     uniforms, transparent:true, depthWrite:false, side:THREE.FrontSide,
-    vertexShader:`varying vec3 n; varying vec3 v; void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);n=normalize(normalMatrix*normal);v=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
-    fragmentShader:`uniform vec3 gold; uniform float opacity; varying vec3 n; varying vec3 v; void main(){float rim=pow(1.-abs(dot(normalize(n),normalize(v))),2.8);float glint=pow(max(0.,dot(normalize(n),normalize(vec3(-.5,.6,.8)))),10.);vec3 col=mix(gold,vec3(1.,.94,.73),clamp(rim*.4+glint*.9,0.,1.));gl_FragColor=vec4(col,(.055+rim*.61+glint*.20)*opacity);}`
+    // Evaluate rim and specular highlight per vertex; interpolation keeps
+    // the golden glass look without per-pixel normalization/powers.
+    vertexShader:`varying float rim; varying float glint; void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec3 v=normalize(-mv.xyz);float f=1.-clamp(abs(dot(n,v)),0.,1.);rim=f*f*f;float h=max(0.,dot(n,vec3(-.4472,.5367,.7155)));float h2=h*h;float h4=h2*h2;glint=h4*h4;gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`uniform vec3 gold; uniform float opacity; varying float rim; varying float glint; void main(){vec3 col=mix(gold,vec3(1.,.94,.73),clamp(rim*.4+glint*.9,0.,1.));gl_FragColor=vec4(col,(.055+rim*.61+glint*.20)*opacity);}`
   });
   const mesh = new THREE.Mesh(geometry,material);
   mesh.scale.setScalar(radius);

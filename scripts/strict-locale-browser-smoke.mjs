@@ -129,6 +129,10 @@ try{
  const macroLabel='button.scene-label[data-label-id="node:tanha"]';
  const openMacro=async()=>{await command('Page.navigate',{url:new URL('?lang=en',base).href});await wait('document.querySelector(".scene canvas")&&document.querySelector('+JSON.stringify(macroLabel)+')&&Number(document.querySelector(".sacred").dataset.visibleAttestations)>=120&&Number(document.querySelector(".sacred").dataset.visibleVerifiedEdges)>0');await wait(settledLayout('en'));await wait('document.querySelector(".scene").dataset.zoomTier==="macro"&&Number(document.querySelector(".scene").dataset.cameraDistance)>0');};
  await openMacro();
+ assert.ok(Number(await evaluate("document.querySelector('.scene').dataset.headingBatchInstances"))>500);
+ assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.headingBatchDrawObjects)"),2);
+ assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.filamentBatchDrawObjects)"),2);
+ assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.filamentBatchCurves)"),await evaluate("Number(document.querySelector('.sacred').dataset.visibleAttestations)"));
  await motion(false);
  await idleProbe('macro-idle-desktop-1440');
  await physicalClick('button.scene-label[data-label-id="node:tanha"]',{probe:{durationMs:2500,selectionId:'tanha'}});

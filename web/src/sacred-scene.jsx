@@ -1,3 +1,5 @@
+import {createHeadingBatch,createHeadingHitProxy} from './heading-batch.mjs';
+import {createFilamentBatch} from './filament-batch.mjs';
 import React,{useState,useEffect,useRef} from 'react';
 import {label,isSemantic,hubLabels,mainCluster,galaxyForce,isContextual,canonicalAttestationCount} from './logic.mjs';
 import {t,relationLabel} from './i18n.mjs';
@@ -5,6 +7,7 @@ import {sceneFocus} from './scene-focus.mjs';
 import {defaultGalaxyLabels,showGalaxyNodeLabel,spiralStars,isFlagshipHub} from './galaxy-model.mjs';
 import {createDecorativeStarBatch,createDecorativeDustBatch} from './decorative-stars.mjs';
 import {layoutLabels} from './label-layout.mjs';
+import {framebufferPolicy,MAX_FRAMEBUFFER_PIXELS} from './framebuffer-policy.mjs';
 import {ARMILLARY_PALETTE,centralRadius,portalRadius,orbitRadius,createArmillary,createBookGlass,advanceArmillary,createPortalOrbits} from './armillary-geometry.mjs';
 import './scene-labels.css';
 
@@ -74,8 +77,17 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
    try {
     const [{default:ForceGraph3D},THREE]=await Promise.all([import('3d-force-graph'),import('three')]);
     if(!alive)return;
-    g=new ForceGraph3D(host.current,{controlType:'orbit',rendererConfig:{alpha:true,antialias:true}});
-    g.backgroundColor('rgba(11,10,8,0)');g.renderer().setClearAlpha(0);g.renderer().setPixelRatio(Math.min(window.devicePixelRatio||1,mode==='full'?1.35:1.75));
+    g=new ForceGraph3D(host.current,{controlType:'orbit',rendererConfig:{alpha:true,antialias:false}});
+    g.backgroundColor('rgba(11,10,8,0)');g.renderer().setClearAlpha(0);
+    const updateFramebuffer=(w,h)=>{
+      const policy=framebufferPolicy(w,h,window.devicePixelRatio||1,mode);
+      const renderer=g.renderer();
+      if(renderer.getPixelRatio()!==policy.pixelRatio)renderer.setPixelRatio(policy.pixelRatio);
+      host.current.dataset.framebufferPixelRatio=String(policy.pixelRatio);
+      host.current.dataset.framebufferPixelBudget=String(MAX_FRAMEBUFFER_PIXELS);
+      return policy;
+    };
+    updateFramebuffer(host.current.clientWidth,host.current.clientHeight);
     const controls=g.controls();controls.autoRotateSpeed=.28;controls.minDistance=65;controls.enableDamping=true;controls.dampingFactor=.09;controls.zoomSpeed=.85;
     const manualStart=()=>{manualCamera=true;clearTimeout(timer);if(!baseline){baseline=g.camera().position.distanceTo(controls.target);cameraBaselines.current.set(mode+':'+data.collection+':'+width+'x'+height,baseline);}mark();};
     controls.addEventListener('start',manualStart);parts.push({dispose:()=>controls.removeEventListener('start',manualStart)});
@@ -103,7 +115,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     host.current.dataset.armillaryView=portal?'portal':mode==='galaxy'?'cosmos':'off';
     const dimMats=new Map(),brightMats=new Map();
     const geometry=new THREE.SphereGeometry(1,32,32),distantGeometry=new THREE.SphereGeometry(1,14,11);
-    const ringGeometry=new THREE.TorusGeometry(1,.025,12,48),glassGeometry=new THREE.SphereGeometry(1,32,20);
+    const ringGeometry=new THREE.TorusGeometry(1,.025,12,48),glassGeometry=new THREE.SphereGeometry(1,portal?32:20,portal?20:12);
     const ringMat=new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.78,depthWrite:false});
     const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
     const haloCtx=canvas.getContext('2d');const glow=haloCtx.createRadialGradient(32,32,0,32,32,32);
@@ -147,6 +159,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     const sky=new THREE.BufferGeometry();sky.setAttribute('position',new THREE.BufferAttribute(stars,3));sky.setAttribute('color',new THREE.BufferAttribute(starColors,3));
     const starlight=new THREE.PointsMaterial({size:1.2,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.56,depthWrite:false});
     parts.push(sky,starlight);const skyPoints=new THREE.Points(sky,starlight);skyPoints.raycast=()=>{};g.scene().add(skyPoints);
+    let filamentBatch=null;const filamentEntries=[];
     if(mode==='galaxy'){
       const {rx=0,ry=0}=data.galaxyFrame??{};
       const armRadius=portal?portalExtent:centralRadius(data.nodes,data.positions);
@@ -178,16 +191,14 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
           new THREE.Vector3(a.x+dx*.22-dy/d*offset,a.y+dy*.22+dx/d*offset,a.z+80),
           new THREE.Vector3(a.x+dx*.76-dy/d*offset*.62,a.y+dy*.76+dx/d*offset*.62,b.z+45),
           new THREE.Vector3(b.x,b.y,b.z));
-        // One narrow light filament and one broad, dimmer glow around the exact same
-        // evidence summary. The halo is visual decoration, not a duplicate edge.
-        const color=ARMILLARY_PALETTE.gold,geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(40));
         const weight=Math.min(1,Math.log2(1+e.count)/10),opacity=.28+weight*.48;
-        const mat=new THREE.LineBasicMaterial({color,transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending});
-        const line=new THREE.Line(geo,mat);line.raycast=()=>{};parts.push(geo,mat);filamentMaterials.push({mat,opacity,e,curve});g.scene().add(line);
-        const tubeGeo=new THREE.TubeGeometry(curve,40,1+weight*2,5,false),tubeMat=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending});
-        const tube=new THREE.Mesh(tubeGeo,tubeMat);tube.raycast=()=>{};parts.push(tubeGeo,tubeMat);filamentMaterials.push({mat:tubeMat,opacity:.12,e});g.scene().add(tube);
+        filamentEntries.push({e,curve,weight,opacity});
       }
+      filamentBatch=createFilamentBatch(THREE,filamentEntries,{color:ARMILLARY_PALETTE.gold});
+      if(filamentBatch){g.scene().add(filamentBatch.group);parts.push(filamentBatch);filamentMaterials.push(...filamentBatch.records);}
     }
+    host.current.dataset.filamentBatchDrawObjects=String(filamentBatch?2:0);
+    host.current.dataset.filamentBatchCurves=String(filamentBatch?.count??0);
     const decorativeGroups=mode==='galaxy'?nodes.filter(n=>n.type==='Collection'&&data.positions?.has(n.id)).map(n=>{
       const decor=data.decorations?.get(n.id);
       return {id:n.id,origin:data.positions.get(n.id),color:sacredColor(n,data),stars:spiralStars(n.id,decor,decor?.angle),radius:decor?.radius??0,angle:decor?.angle??0};
@@ -206,6 +217,10 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       return glowColors.get(color);
     };
     const radius=n=>mode==='galaxy'&&n.type==='Collection'?10:mode==='galaxy'&&n.galaxyHub?(n.id==='nibbana'?11:galaxyLabels.has(n.id)?7.5:3.15):mode==='galaxy'&&entity(n)?4.2:mode==='galaxy'&&n.type==='Sutta'?2.35:mode==='galaxy'&&n.type==='Vagga'?3.6:isContextual(n)?3.15:bridge(n,data)?6.4:n.type==='Vagga'?5.2:['Verse','Segment'].includes(n.type)?2.25:4.2;
+    const headingBatch=mode==='galaxy'?createHeadingBatch(THREE,nodes,{radius,color:n=>sacredColor(n,data)}):null;
+    if(headingBatch){g.scene().add(headingBatch.group);parts.push(headingBatch);}
+    host.current.dataset.headingBatchInstances=String(headingBatch?.count??0);
+    host.current.dataset.headingBatchDrawObjects=String(headingBatch?2:0);
     const updateProjection=()=>{
       const camera=g.camera(),view=camera.view;
       if(!live.current.inspecting){if(view?.enabled)camera.clearViewOffset();return;}
@@ -258,8 +273,8 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         const selectedId=live.current.selected?.kind==='node'?live.current.selected.id:null;
         const highlighted=e&&(e.source_id===selectedId||e.target_id===selectedId||e.source_id===hoveredId||e.target_id===hoveredId);
         mat.opacity=highlighted?Math.min(1,opacity*1.65):focusSet.active?opacity*.21:e?.dim?opacity*.18:opacity;
-      }};
-    g.graphData({nodes,links}).showNavInfo(false)
+      }filamentBatch?.commit();};
+    g.graphData({nodes,links}).showNavInfo(false).enableNodeDrag(mode!=='galaxy')
       .nodeLabel(n=>{
         const lang=live.current.language,card=document.createElement('div');card.className='sacred-tooltip';
         const word=document.createElement('strong');word.lang=lang==='pali'?'pi-Sinh':lang==='sinhala'?'si':'en';word.textContent=label(n,lang);card.lang=word.lang;card.append(word);
@@ -273,6 +288,9 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       })
       .linkLabel(e=>{const language=live.current.language,caption=document.createElement('span');caption.className='scene-link-tooltip';caption.lang=language==='pali'?'pi-Sinh':language==='sinhala'?'si':'en';caption.textContent=label(data.nodes.get(e.source_id),language)+' → '+relationLabel(e.relation_type,language)+' → '+label(data.nodes.get(e.target_id),language)+' · '+e.sutta_ref;return caption;})
       .nodeThreeObject(n=>{
+        if(headingBatch?.has(n.id)){
+          const proxy=createHeadingHitProxy(THREE,radius(n));spheres.set(n.id,{heading:true,proxy,node:n});return proxy;
+        }
         const group=new THREE.Group(),r=radius(n),focused=focusSet.nodeIds.has(n.id),dim=focusSet.active&&!focused;
         const ball=new THREE.Mesh((mode==='full'||mode==='galaxy'&&n.type==='Sutta')&&!focused&&!bridge(n,data)?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
         ball.scale.setScalar(r);group.add(ball);let ring,halo;
@@ -299,7 +317,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       .onNodeHover(n=>{const next=n?.id??null;if(next!==hoveredId){hoveredId=next;refreshFilaments();}live.current.onHover?.('node',n?.id);mark();})
       .onLinkClick(e=>live.current.pick('edge',e.id))
       .onLinkHover(e=>{const id=e?.id??null;if(id!==hoveredLink){hoveredLink=id;live.current.onHover?.('edge',id);style();}})
-      .cooldownTicks(140).onEngineTick(()=>{mark();if(++ticks===22||ticks===64)focus(true);}).onEngineStop(()=>{settled=true;focus(true);mark();});
+      .cooldownTicks(mode==='galaxy'?0:140).onEngineTick(()=>{mark();if(++ticks===22||ticks===64)focus(true);}).onEngineStop(()=>{settled=true;focus(true);mark();});
     if(!medium.matches&&enteringPortal){
       const p=data.positions.get(portalBook.id),d=portalExtent*5.0;
       g.cameraPosition({x:p.x,y:p.y-d*.62,z:p.z+d*.78},p,0);
@@ -307,8 +325,14 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       const p=data.positions?.get(priorView.rootId);
       if(p){const d=Math.max(250,priorView.extent*1.35);g.cameraPosition({x:p.x,y:p.y-d*.62,z:p.z+d*.78},p,0);}
     }
-    g.d3Force('charge')?.strength(mode==='galaxy'?-120:mode==='full'?-30:-90);
-    g.d3Force('link')?.distance(mode==='galaxy'?105:mode==='full'?47:77);
+    if(mode==='galaxy'){
+      // All galaxy positions are explicitly fixed. Keep the link force at
+      // zero strength so D3 still resolves source/target identifiers.
+      g.d3Force('charge',null);g.d3Force('center',null);g.d3Force('link')?.strength(0);
+    }else{
+      g.d3Force('charge')?.strength(mode==='full'?-30:-90);
+      g.d3Force('link')?.distance(mode==='full'?47:77);
+    }
     if(mode!=='galaxy'&&data.collection==='all'&&new Set(links.map(e=>e.book)).size>1)g.d3Force('book-galaxies',galaxyForce(data.memberships,mode,data.books));
     const idleParticles=new Set((mode==='canonical'||mode==='galaxy')?links.filter(e=>isSemantic(e,data)).filter((_,i)=>i%5===0).slice(0,14).map(e=>e.id):[]);
     const style=()=>{
@@ -323,9 +347,14 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       };
       if(medium.matches||mode==='full'){dimOpacity=target;for(const m of dimMats.values())m.opacity=target;}
       else fade=requestAnimationFrame(animate);
-      for(const [id,{ball,ring,halo,node}] of spheres){
+      for(const [id,{ball,ring,halo,node,heading,proxy}] of spheres){
         const selectedBook=live.current.selected?.kind==='node'&&live.current.selected.id.startsWith('galaxy:')?live.current.selected.id.slice(7):null;
         const focused=focusSet.nodeIds.has(id)||Boolean(selectedBook&&node.galaxy===selectedBook),dim=focusSet.active&&!focused||!!node.topicDim&&!focused;
+        if(heading){
+          const size=radius(node)*(focusSet.selectedNodes.has(id)?1.25:1);
+          headingBatch.setStyle(id,{size,color:(focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim});
+          proxy.userData.hitRadius=size;continue;
+        }
         ball.geometry=(mode==='full'||mode==='galaxy'&&node.type==='Sutta')&&!focused&&!bridge(node,data)?distantGeometry:geometry;
         ball.material=material((focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim);
         ball.scale.setScalar(radius(node)*(mode==='galaxy'&&focused&&!node.galaxyHub&&entity(node)?1.35:1));
@@ -335,7 +364,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         decorativeDust?.setOpacity(id,dim?.10:portal?.16:.40);
         glazes.get(id)?.setDim(dim);
       }
-      decorativeStars?.commit();decorativeDust?.commit();
+      headingBatch?.commit();decorativeStars?.commit();decorativeDust?.commit();
       refreshFilaments();
       for(const {mat,opacity} of orbitMaterials)mat.opacity=focusSet.active?opacity*.65:opacity;
       g.linkColor(e=>hoveredLink===e.id||focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(94,156,135,0.14)':e.relation_type==='part_of'?AMBER:relationColor(e))
@@ -370,7 +399,10 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       const w=Math.floor(rect.width),h=Math.floor(rect.height);
       if(!w||!h||w===width&&h===height)return false;
       invalidateLabelLayout();width=w;height=h;manualCamera=false;baseline=cameraBaselines.current.get(mode+':'+data.collection+':'+w+'x'+h)??0;
-      updateMaxDistance();g.width(width).height(height);mark();
+      updateMaxDistance();updateFramebuffer(width,height);g.width(width).height(height);
+      const canvas=g.renderer().domElement;
+      host.current.dataset.framebufferWidth=String(canvas.width);
+      host.current.dataset.framebufferHeight=String(canvas.height);mark();
       if(settled)focus(true);
       return true;
     };
@@ -498,9 +530,9 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     };
     const setArcHover=(hit,event)=>{
       if(hoverArc&&hoverArc!==hit)hoverArc.mat.opacity=hoverArc.opacity*(focusSet.active?.21:hoverArc.e.dim?.18:1);
-      hoverArc=hit;arcTip.hidden=!hit;if(!hit){delete arcTip.dataset.summaryId;delete arcTip.dataset.summaryCount;return;}
+      hoverArc=hit;arcTip.hidden=!hit;if(!hit){filamentBatch?.commit();delete arcTip.dataset.summaryId;delete arcTip.dataset.summaryCount;return;}
       arcTip.dataset.summaryId=hit.e.id;arcTip.dataset.summaryCount=String(hit.e.count);
-      hit.mat.opacity=1;const lang=live.current.language;arcTip.lang=lang==='pali'?'pi-Sinh':lang==='sinhala'?'si':'en';
+      hit.mat.opacity=1;filamentBatch?.commit();const lang=live.current.language;arcTip.lang=lang==='pali'?'pi-Sinh':lang==='sinhala'?'si':'en';
       arcTip.textContent=label(data.nodes.get(hit.e.source_id),lang)+' → '+t(lang,'attestedLinks')+' → '+label(data.nodes.get(hit.e.target_id),lang)+' · '+t(lang,'arcAttestations',{count:hit.e.count});
       const box=host.current.getBoundingClientRect();arcTip.style.left=Math.max(8,Math.min(width-270,event.clientX-box.left+12))+'px';arcTip.style.top=Math.max(8,Math.min(height-85,event.clientY-box.top+12))+'px';
     };
