@@ -230,3 +230,7 @@ Temiya native Mūgapakkha story first leaf:122 exact pairs4320–4441,160 new ed
 ## Current verified Mahājanaka release · v116 (23 Dec 2026)
 
 Mahājanaka native story2:151 exact receipts/176 numbered Pāli stanzas,25 preserved 2:1 ranges,183 new edges incl22 bilingual mentions and9 reviewed scoped claims,116 quarantine. All107 targets. Now 24,186 verified links,948 semantic claims,13,372 receipts,82 physical packs,12 canonical books,107 canonical/85 contextual,132 cross-text hubs,17,077 quarantine. All prior corpus intact. Immutable tree `a1d86ca990744c02f24f9b683902ec0f69c5fc04`, manifest `fa3981898c3432e235fd3b443bd88b655f94fad25309ce1624c6be7d023a0a37`; Web19,729,MCP12,463,Worker887,394 gzip level9.298/298 local/live MCP/797 occurrences. Remaining stories pending; native CI and actual browser acceptance, no universal FPS claim.
+
+## Current verified fifth ontology release · v117 (23 Dec 2026)
+
+12 new canonical headwords, 69 paired lexical mentions, three scoped semantic claims, 61 quarantined; 24,258 verified links, 951 semantic claims, 13,372 exact receipts, 119 canonical and 85 contextual nodes, 142 cross-text hubs, 82 physical shards / 12 books. All prior verified edges and receipt anchors preserved. No new corpus leaf. Immutable tree 6c3c693c9bcc6065eb589712c6093c25713f908c, manifest 218d6716bde64d30e173d16f41c53cd9d1431c456df223d3257f322f601ab5ab; Web20,298, MCP13,078, Worker888,027 gzip. 301/301 local/live MCP/798 receipts and exact native CI. No corpus ingest; 82 collection manifests intact.

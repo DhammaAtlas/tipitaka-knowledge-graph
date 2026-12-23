@@ -55,3 +55,9 @@ The release manifest also allowlists the **already deployed** Noto Sans Sinhala 
 - Exact main `989040e1069f0b7e74b2f66cf99dce13167b4628`, tree `4588f974a794e0e4db45b63aba700af21824e66e`; code+mirror tree `59a7e576b812b1ae843ed6230ed0db7144700347` before final docs.
 - Immutable public commit `07112f591d6aa8150abbd169e1da8f3fc8735aea` and retained branch commit `283251408f1d2e2226ebe3feedf41a297abdb6de` both tree `a1d86ca990744c02f24f9b683902ec0f69c5fc04` (271 files,18,225,787B). All271 anonymous raw paths matched exact SHA/bytes. Manifest `fa3981898c3432e235fd3b443bd88b655f94fad25309ce1624c6be7d023a0a37`; pinned Worker `8f9aeaddb3b0ebdd31e935c87a763d038fc19b3bbcdf00d7abdbd823c442f24c`.
 - Site `appgprj_6b278ecde3b4819195125940c5b036f1~appgver_116b5ad62da48191b7723fea4deab4cd`, deployment `appgdep_6b2c1a640ac0819191d8f981f32441e5` at 2026-12-23T19:01:04.602403Z.270 external plus4 compiled exact, both HTML normalized exact and298/298 live grounding/797 receipts. Public URL/audience unchanged.
+
+## Fifth ontology release · Site v117 (23 Dec 2026)
+
+- Exact source main a3507009fc098726ba35b589a5e13c90f1eeb1cf, tree f6986250e9bf2c4b9e8fccae484216a3e719080a; code+mirror 11b35177ce98cab5a80183b3c523a98df8a2c0e4.
+- Immutable public 515d0343a1e3e9aa6bc3494c8f0dff0db4caf62a and retained branch cb736c7e38e86a1dfa7e6b30f7a09d160da27083, identical 6c3c693c9bcc6065eb589712c6093c25713f908c (271 files/18,260,782B each). Every raw path in both origins exact; manifest 218d6716bde64d30e173d16f41c53cd9d1431c456df223d3257f322f601ab5ab; pinned Worker e0ac414c89a3442d00a6157634148f1d947f7dc047e5bdf4bfecd9c0264488e4.
+- Site appgprj_6b278ecde3b4819195125940c5b036f1~appgver_c93bac706b6081918e6feadc42b08ef2, deployment appgdep_6b2c391e7acc81919ab2603b0ea2c583 at 2026-12-23T21:12:09.648465Z; 274 exact routes plus two normalized HTML, 301/301 grounding/798 receipts. Public URL/audience unchanged.
