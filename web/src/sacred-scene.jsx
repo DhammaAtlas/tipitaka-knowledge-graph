@@ -1,3 +1,4 @@
+import {FIXED_GALAXY_LAYOUT_TICKS,createSettledGalaxyFit} from './scene-initialization.mjs';
 import {createHeadingBatch,createHeadingHitProxy} from './heading-batch.mjs';
 import {createFilamentBatch} from './filament-batch.mjs';
 import React,{useState,useEffect,useRef} from 'react';
@@ -269,6 +270,16 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       const target=controls.target,offset=g.camera().position.clone().sub(target),old=offset.length();
       if(old){manualStart();offset.setLength(Math.min(controls.maxDistance,Math.max(65,old*(delta<0?.74:1.35))));g.cameraPosition(target.clone().add(offset),target,during(240));mark();}
     };
+    // A zero-tick engine-stop fires before ForceGraph publishes world
+    // transforms. Its premature zoomToFit compressed a 12-book universe
+    // to a 65-unit camera minimum and stranded every label/summary curve.
+    const settledGalaxyFit=createSettledGalaxyFit({
+      isAlive:()=>alive,updateWorld:()=>g.scene().updateMatrixWorld(true),
+      commitFit:()=>{settled=true;focus(true);mark();host.current.dataset.galaxyFitCommitted='true';}
+    });
+    parts.push({dispose:()=>settledGalaxyFit.cancel()});
+    if(mode==='galaxy')host.current.dataset.galaxyFitCommitted='false';
+    else delete host.current.dataset.galaxyFitCommitted;
     const refreshFilaments=()=>{for(const {mat,opacity,e} of filamentMaterials){
         const selectedId=live.current.selected?.kind==='node'?live.current.selected.id:null;
         const highlighted=e&&(e.source_id===selectedId||e.target_id===selectedId||e.source_id===hoveredId||e.target_id===hoveredId);
@@ -317,7 +328,13 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       .onNodeHover(n=>{const next=n?.id??null;if(next!==hoveredId){hoveredId=next;refreshFilaments();}live.current.onHover?.('node',n?.id);mark();})
       .onLinkClick(e=>live.current.pick('edge',e.id))
       .onLinkHover(e=>{const id=e?.id??null;if(id!==hoveredLink){hoveredLink=id;live.current.onHover?.('edge',id);style();}})
-      .cooldownTicks(mode==='galaxy'?0:140).onEngineTick(()=>{mark();if(++ticks===22||ticks===64)focus(true);}).onEngineStop(()=>{settled=true;focus(true);mark();});
+      .cooldownTicks(mode==='galaxy'?FIXED_GALAXY_LAYOUT_TICKS:140)
+      .onEngineTick(()=>{mark();if(++ticks===22||ticks===64)focus(true);})
+      .onEngineStop(()=>{
+        mark();
+        if(mode==='galaxy')settledGalaxyFit.schedule();
+        else {settled=true;focus(true);}
+      });
     if(!medium.matches&&enteringPortal){
       const p=data.positions.get(portalBook.id),d=portalExtent*5.0;
       g.cameraPosition({x:p.x,y:p.y-d*.62,z:p.z+d*.78},p,0);

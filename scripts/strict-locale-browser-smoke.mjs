@@ -67,7 +67,7 @@ const idleProbe=async name=>{
 
 try{
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
- await command('Page.navigate',{url:base});await wait("document.querySelector('.scene canvas')&&Number(document.querySelector('.scene')?.dataset.cameraElevation)>=35&&Number(document.querySelector('.scene')?.dataset.cameraElevation)<=40&&document.querySelectorAll('.scene-label-layer .scene-label').length>=3");
+ await command('Page.navigate',{url:base});await wait("document.querySelector('.scene canvas')&&document.querySelector('.scene')?.dataset.galaxyFitCommitted==='true'&&JSON.parse(document.querySelector('.scene')?.dataset.summaryHitTargets??'[]').length>0&&Number(document.querySelector('.scene')?.dataset.cameraElevation)>=35&&Number(document.querySelector('.scene')?.dataset.cameraElevation)<=40&&document.querySelectorAll('.scene-label-layer .scene-label').length>=3");
  assert.equal(await evaluate("document.documentElement.lang"),'en');
  assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))>0);
  assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))<=13*canonicalCount);
@@ -127,7 +127,7 @@ try{
    await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:b.x,y:b.y,button:'left',buttons:0,clickCount:1});
  };
  const macroLabel='button.scene-label[data-label-id="node:tanha"]';
- const openMacro=async()=>{await command('Page.navigate',{url:new URL('?lang=en',base).href});await wait('document.querySelector(".scene canvas")&&document.querySelector('+JSON.stringify(macroLabel)+')&&Number(document.querySelector(".sacred").dataset.visibleAttestations)>=120&&Number(document.querySelector(".sacred").dataset.visibleVerifiedEdges)>0');await wait(settledLayout('en'));await wait('document.querySelector(".scene").dataset.zoomTier==="macro"&&Number(document.querySelector(".scene").dataset.cameraDistance)>0');};
+ const openMacro=async()=>{await command('Page.navigate',{url:new URL('?lang=en',base).href});await wait('document.querySelector(".scene canvas")&&document.querySelector('+JSON.stringify(macroLabel)+')&&Number(document.querySelector(".sacred").dataset.visibleAttestations)>=120&&Number(document.querySelector(".sacred").dataset.visibleVerifiedEdges)>0');await wait(settledLayout('en'));await wait("document.querySelector('.scene').dataset.galaxyFitCommitted==='true'&&JSON.parse(document.querySelector('.scene').dataset.summaryHitTargets??'[]').length>0");await wait('document.querySelector(".scene").dataset.zoomTier==="macro"&&Number(document.querySelector(".scene").dataset.cameraDistance)>0');};
  await openMacro();
  assert.ok(Number(await evaluate("document.querySelector('.scene').dataset.headingBatchInstances"))>500);
  assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.headingBatchDrawObjects)"),2);
@@ -160,7 +160,7 @@ try{
  await wait('document.querySelector(".sacred").dataset.inspecting==="true"&&document.querySelector("[data-book-dossier=dhp] h3")?.textContent==="Dhammapada"');
  await wait('(()=>{const e=document.querySelector("[data-book-dossier=dhp]");return e&&getComputedStyle(e).visibility==="visible"&&e.getBoundingClientRect().width>0})()');
  console.log('physical book galaxy and real headings PASS',await evaluate('document.querySelector("[data-book-dossier=dhp] .book-heading-list").children.length'));
- await wait("document.querySelector('.scene').dataset.armillaryView==='portal'&&Number(document.querySelector('.scene').dataset.bookGlazes)===1&&Number(document.querySelector('.scene').dataset.armillaryRings)===3");
+ await wait("document.querySelector('.scene').dataset.armillaryView==='portal'&&document.querySelector('.scene').dataset.galaxyFitCommitted==='true'&&Number(document.querySelector('.scene').dataset.bookGlazes)===1&&Number(document.querySelector('.scene').dataset.armillaryRings)===3");
  assert.equal(await evaluate("document.querySelector('.portal-return').textContent"),'← '+t('en','backFullCosmos'));
  assert.ok((await labelState()).nonoverlap);
  const portalPerformance=await finishProbe('native-book-portal-click','interaction',{selectionId:'dhp',durationMs:2500});
