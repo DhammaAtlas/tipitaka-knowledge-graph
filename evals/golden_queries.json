@@ -339,6 +339,9 @@
     {"id":"ontology4-empty-restlessness-composite","tool":"compare_concept_across_texts","args":{"concept_id":"restlessness","collection":"iti"},"expect":{"kind":"compare","books":[],"no_match":true}},
     {"id":"receipt-jat-maha-temiya-first","tool":"get_verse_receipt","args":{"ref":"jat22.1#s4320","collection":"jat-22"},"expect":{"kind":"receipt","ref":"jat22.1#s4320","anchor":"kn-jat-22/0-7"}},
     {"id":"receipt-jat-maha-temiya-last","tool":"get_verse_receipt","args":{"ref":"jat22.1#s4441","collection":"jat-22"},"expect":{"kind":"receipt","ref":"jat22.1#s4441","anchor":"kn-jat-22/10-10"}},
-    {"id":"path-jat-maha-temiya-mortality-effort","tool":"find_sutta_path","args":{"from_concept":"marana","to_concept":"energy","directed":true,"collection":"jat-22"},"expect":{"kind":"path","first":["marana","conditions","energy","jat22.1#s4440"],"direction":"forward"}}
+    {"id":"path-jat-maha-temiya-mortality-effort","tool":"find_sutta_path","args":{"from_concept":"marana","to_concept":"energy","directed":true,"collection":"jat-22"},"expect":{"kind":"path","first":["marana","conditions","energy","jat22.1#s4440"],"direction":"forward"}},
+    {"id":"receipt-jat-maha-janaka-first","tool":"get_verse_receipt","args":{"ref":"jat220.2#s4442","collection":"jat-22-2"},"expect":{"kind":"receipt","ref":"jat220.2#s4442","anchor":"kn-jat-22/11-1"}},
+    {"id":"receipt-jat-maha-janaka-range","tool":"get_verse_receipt","args":{"ref":"jat220.2#s4490","collection":"jat-22-2"},"expect":{"kind":"receipt","ref":"jat220.2#s4490","anchor":"kn-jat-22/15-4","anchor_end":"kn-jat-22/15-5"}},
+    {"id":"path-jat-maha-janaka-ethics-destiny","tool":"find_sutta_path","args":{"from_concept":"akusala","to_concept":"bad_destiny","directed":true,"collection":"jat-22-2"},"expect":{"kind":"path","first":["akusala","leads_to","bad_destiny","jat220.2#s4599"],"direction":"forward"}}
   ]
 }

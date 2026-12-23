@@ -469,3 +469,26 @@ test('Mahānipāta Mūgapakkha retains exactly 122 native paired passages; bound
  const receipt=await load(locator);assert.equal(receipt.pali,sourceBook.pages[10].pali.entries[10].text);assert.equal(receipt.sinhala,sourceBook.pages[10].sinh.entries[10].text);
  await assert.rejects(load({...locator,bjt_anchor:'kn-jat-22/10-11'}),/does not match/);
 });
+
+import {buildJatakaMahaMahajanakaMap} from './jat-source.mjs';
+import {receiptLinks} from './reading-model.mjs';
+test('Mahājanaka native receipts preserve all 25 explicit 2:1 ranges, missing delimiter and boundaries',async()=>{
+ const raw=readFileSync(new URL('../../data/raw/kn-jat-22.json',import.meta.url)),sourceBook=JSON.parse(raw),map=buildJatakaMahaMahajanakaMap(sourceBook);
+ assert.equal(map.size,151);assert.equal([...map.values()].filter(r=>r.source_entries).length,25);
+ assert.equal(map.get('jat220.2#s4442').bjt_anchor,'kn-jat-22/11-1');
+ assert.equal(map.get('jat220.2#s4616').bjt_anchor_end,'kn-jat-22/26-7');assert(!map.has('jat220.2#s4617'));
+ const r=map.get('jat220.2#s4490');assert.equal(r.pali,sourceBook.pages[15].pali.entries.slice(4,6).map(x=>x.text).join('\n'));assert.equal(r.sinhala,sourceBook.pages[15].sinh.entries[4].text);
+ assert.deepEqual(r.source_entries,{pali:[{page_idx:15,entry_idx:4},{page_idx:15,entry_idx:5}],sinhala:[{page_idx:15,entry_idx:4}]});
+ assert.equal(map.get('jat220.2#s4449').sinhala,sourceBook.pages[11].sinh.entries[8].text);
+ for(const [p,i,text] of [[11,0,'Wrong'],[11,8,'4448. Wrong'],[15,4,'4490-4492. Wrong'],[15,5,'4491. Invented translation'],[26,8,'Wrong'],[27,0,'Wrong']]){
+  const bad=JSON.parse(raw);bad.pages[p].sinh.entries[i].text=text;assert.throws(()=>buildJatakaMahaMahajanakaMap(bad),/alignment/);
+ }
+ const v=JSON.parse(readFileSync(new URL('../../packs/jat-22-2.json',import.meta.url)));
+ const source={...v.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat-22.json',reader:'jat-22-2',page_count:73};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-maha-janaka-test',manifest:{collections:{jat:{...pack,source:{...pack.source,url:source.url.replace('kn-jat-22.json','kn-jat.json'),reader:'jat',page_count:102}},'jat-22-2':{...v,source}}}});
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(raw)});
+ const locator={manifest:m,sutta_ref:r.sutta_ref,bjt_anchor:r.bjt_anchor,record:{collection:'jat-22-2',source_entries:r.source_entries,bjt_anchor_end:r.bjt_anchor_end}};
+ assert.deepEqual(receiptLinks(r.sutta_ref,r.bjt_anchor,m,locator.record),{pali:'https://tipitaka.lk/kn-jat-22/15-4/pali',sinhala:'https://tipitaka.lk/kn-jat-22/15-4/sinh'});
+ const result=await load(locator);assert.equal(result.pali,r.pali);assert.equal(result.sinhala,r.sinhala);
+ await assert.rejects(load({...locator,record:{...locator.record,bjt_anchor_end:'kn-jat-22/15-6'}}),/range|does not match/);
+});

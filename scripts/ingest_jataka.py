@@ -959,3 +959,44 @@ def build_jataka_maha_temiya(raw,_crosswalk=None):
     if len(segments)!=122 or number!=4442:raise ValueError('Incomplete Mahānipāta Mūgapakkha scope')
     suttas=[dict(id=ref,chapter_id=cid,pali='මූගපක්ඛජාතකං',sinhala='මූගපක්ඛ ජාතකය',english='Mūgapakkhajātakaṃ',heading_anchor=native_anchor(file,(0,6)),anchor_origin='bjt_heading_fallback',segment_count=122,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=122,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)
+
+
+def build_jataka_maha_mahajanaka(raw,_crosswalk=None):
+    """Mahānipāta story 2 only: 176 numbered Pāli stanzas, 151 paired receipts."""
+    from source_ranges import build_multirow_receipt
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22'
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x.get('text')==t for x,t in zip((pages[p][lang]['entries'][i] for lang in ('pali','sinh')),texts))
+    if book.get('filename')!=file or len(pages)!=73 or not exact(0,5,'heading',3,('මහානිපාතො','මහා නිපාතය')) or not exact(11,0,'heading',2,('2. මහාජනකජාතකං','2. මහාජනක ජාතකය')) or not exact(26,8,'centered',1,('මහාජනකජාතකං දුතියං.','දෙවන මහාජනක ජාතක යි.')) or not exact(27,0,'heading',2,('3. සාමජාතකං','3. සාම ජාතකය')):
+        raise ValueError('Unexpected Mahānipāta Mahājanaka boundaries')
+    ranges={(15,4):4490,(15,6):4492,(15,8):4494,(15,10):4496,(15,12):4498,(16,0):4500,(16,2):4502,(16,4):4504,(16,6):4506,(16,8):4508,(16,10):4510,(18,0):4523,(18,2):4525,(18,4):4527,(18,6):4529,(18,8):4531,(18,10):4533,(18,12):4535,(19,0):4537,(19,2):4539,(19,4):4541,(19,6):4543,(24,0):4590,(25,8):4608,(26,6):4616}
+    continuations={(p,i+1):v+1 for (p,i),v in ranges.items()}
+    cid='jat220-vagga-01';ref='jat220.2';segments=[];number=4442;range_count=0
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p in range(11,27):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Mahājanaka lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if pos<(11,1) or pos>(26,7):continue
+            m=NUMBER.fullmatch(x['text'])
+            if x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m:raise ValueError(f'Unaligned Mahājanaka row {p}-{i}')
+            v=int(m[1])
+            if pos in continuations:
+                if v!=continuations[pos] or number!=v+1 or y['text']!='':raise ValueError('Unaligned Mahājanaka continuation')
+                continue
+            if v!=number:raise ValueError('Nonconsecutive Mahājanaka stanza')
+            fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=number)
+            if pos in ranges:
+                if ranges[pos]!=v or not y['text'].startswith(f'{v}-{v+1}. ') or a[i+1]['type']!='gatha' or a[i+1].get('level')!=1 or not a[i+1]['text'].startswith(f'{v+1}. ') or b[i+1]['type']!='paragraph' or b[i+1]['text']!='':raise ValueError('Unaligned Mahājanaka range')
+                coord=lambda j:dict(page_idx=p,entry_idx=j)
+                fields.update(build_multirow_receipt(book,dict(pali=[coord(i),coord(i+1)],sinhala=[coord(i)])),native_verse_end=v+1)
+                number+=2;range_count+=1
+            else:
+                n=NUMBER.fullmatch(y['text']) or (re.fullmatch(r'(4449)\.(\S[\s\S]*)',y['text']) if pos==(11,8) else None)
+                if not n or int(n[1])!=v:raise ValueError(f'Unaligned Mahājanaka translation {p}-{i}')
+                fields.update(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos));number+=1
+            segments.append(dict(id=f'{ref}#s{v}',sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**fields))
+    if len(segments)!=151 or number!=4618 or range_count!=25:raise ValueError('Incomplete Mahājanaka scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='මහාජනකජාතකං',sinhala='මහාජනක ජාතකය',english='Mahājanakajātakaṃ',heading_anchor=native_anchor(file,(11,0)),anchor_origin='bjt_heading_fallback',segment_count=151,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=176,prose_rows=0,range_receipts=25,editorial_labels_excluded=0,recitation_markers_excluded=0)
