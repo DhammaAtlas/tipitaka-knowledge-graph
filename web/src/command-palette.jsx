@@ -2,7 +2,7 @@ import React,{useEffect,useId,useRef,useState} from 'react';
 import {t,localizedJourney} from './i18n.mjs';
 import {COMMAND_GROUPS} from './command-search.mjs';
 const names={concept:'commandConcepts',sutta:'commandSuttas',verse:'commandVerses',guide:'commandGuides'};
-export default function CommandPalette({language,launcher,open,onClose,query,onQuery,groups,onChoose,busy,error}){
+export default function CommandPalette({language,launcher,open,onClose,query,onQuery,groups,onChoose,onHover,busy,error}){
  const dialog=useRef(null),input=useRef(null),id=useId(),[cursor,setCursor]=useState(0);
  const ordered=COMMAND_GROUPS.flatMap(kind=>groups.get(kind)??[]);
  const items=useRef(new Map());
@@ -24,7 +24,7 @@ export default function CommandPalette({language,launcher,open,onClose,query,onQ
      setCursor(index);items.current.get(optionId(ordered[index]))?.scrollIntoView({block:'nearest'});
    }else if(e.key==='Enter'&&chosen&&!busy){e.preventDefault();onChoose(chosen);}
  };
- const close=()=>{onClose();requestAnimationFrame(()=>launcher?.current?.focus());};
+ const close=()=>{onHover?.(null);onClose();requestAnimationFrame(()=>launcher?.current?.focus());};
  return <dialog className="command-dialog glass" ref={dialog} aria-labelledby={id+'-title'}
   onCancel={e=>{e.preventDefault();close();}} onClick={e=>{if(e.target===e.currentTarget)close();}}>
   <div className="command-inner">
@@ -39,7 +39,7 @@ export default function CommandPalette({language,launcher,open,onClose,query,onQ
       return list.length>0&&<section className="command-group" key={kind} role="group" aria-label={t(language,names[kind])}>
         <h3>{t(language,names[kind])}</h3>
         {list.map(item=><button type="button" className="command-option" role="option" tabIndex={-1} ref={el=>{if(el)items.current.set(optionId(item),el);else items.current.delete(optionId(item));}}
-          key={item.id} id={optionId(item)} aria-selected={item===chosen} disabled={busy} onMouseEnter={()=>setCursor(ordered.indexOf(item))} onClick={()=>onChoose(item)}>
+          key={item.id} id={optionId(item)} aria-selected={item===chosen} disabled={busy} onMouseEnter={()=>{setCursor(ordered.indexOf(item));onHover?.(item);}} onMouseLeave={()=>onHover?.(null)} onClick={()=>onChoose(item)}>
           <span>{item.guide?localizedJourney(item.guide,language).title:item.title}</span>{item.kind==='sutta'||item.kind==='verse'?<small>{item.title!==item.id?item.id:''}</small>:null}
         </button>)}
       </section>;

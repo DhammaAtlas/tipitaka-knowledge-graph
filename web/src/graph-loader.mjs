@@ -1,3 +1,4 @@
+import {createInteractionCache} from './interaction-cache.mjs';
 import {restoreCoreAnchors} from './core-anchors.mjs';
 import {scopePacks} from './canonical-books.mjs';
 import {inferPack,manifestRelease,normalizeManifest,ManifestMismatch} from './manifest.mjs';
@@ -72,6 +73,11 @@ function verifyPublishedData(combined,core,manifest){
 export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=globalThis.fetch,linked=true}={}){
  let core,manifest,coreUnpack,corePromise,lastGraph,revision=0,lastGraphRevision=-1;
  const shards=new Map(),pending=new Map(),titleCache=new Map(),overviews=new Map(),overviewPending=new Map();
+ const transport=createInteractionCache();
+ const versionedRead=(url,mismatch,prefetch=false)=>transport.get((manifest?.release??'legacy')+'|'+url.href,async()=>{
+   let raw=await read(fetcher,url);if(mismatch(raw))raw=await read(fetcher,url,undefined,'reload');
+   if(mismatch(raw))throw new ManifestMismatch();return raw;
+ },{prefetch});
  const snapshot=()=>{
    if(!core)return null;
    if(lastGraph&&revision===lastGraphRevision)return lastGraph;
@@ -133,7 +139,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    if(pending.has(book))return pending.get(book);
    const url=graphAsset(base,core.web_shards[book]);
    const mismatch=data=>manifest&&(data?.schema_version!==2||manifestRelease(data)!==manifest.release);
-   const promise=read(fetcher,url).then(data=>mismatch(data)?read(fetcher,url,undefined,'reload'):data).then(raw=>{
+   const promise=versionedRead(url,mismatch).then(raw=>{
      if(mismatch(raw))throw new ManifestMismatch();
      const part=unpack(raw,{linked,collection:book,manifest});
      if(!linked)for(const ref of Object.keys(part.anchors)){
@@ -159,7 +165,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    if(overviewPending.has(book)){await overviewPending.get(book);return defer?null:snapshot();}
    const url=graphAsset(base,core.overview_shards[book]);
    const mismatch=raw=>raw?.schema_version!==2||raw.partition_version!==1||manifestRelease(raw)!==manifest.release;
-   const promise=read(fetcher,url).then(raw=>mismatch(raw)?read(fetcher,url,undefined,'reload'):raw).then(raw=>{
+   const promise=versionedRead(url,mismatch).then(raw=>{
      if(mismatch(raw))throw new ManifestMismatch();
      if(raw.collection!==book||!Array.isArray(raw.nodes)||raw.nodes.length>50_000||raw.nodes.some(n=>!['Sutta','Vagga'].includes(n.type)||bookForReference(n.id,manifest.collections)!==book))throw Error('Invalid collection headings.');
      const part=unpack(raw,{linked,collection:book,manifest});
@@ -196,7 +202,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
      if(titleCache.has(book))return titleCache.get(book);
      const path='data/titles/'+book+'.json',url=graphAsset(base,path);
      const mismatch=raw=>raw?.schema_version!==2||manifestRelease(raw)!==manifest.release;
-     const promise=read(fetcher,url).then(raw=>mismatch(raw)?read(fetcher,url,undefined,'reload'):raw).then(raw=>{
+     const promise=versionedRead(url,mismatch).then(raw=>{
        if(mismatch(raw))throw new ManifestMismatch();
        if(raw.collection!==book||!Array.isArray(raw.nodes)||raw.nodes.length>5000)throw Error('Invalid deferred title index.');
        const seen=new Set();
@@ -207,7 +213,7 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
        }
        return raw.nodes;
      }).catch(err=>{titleCache.delete(book);throw err;});
-     titleCache.set(book,promise);return promise;
+     titleCache.set(book,promise);while(titleCache.size>12)titleCache.delete(titleCache.keys().next().value);return promise;
    };
    const nodes=[];
    for(let i=0;i<books.length;i+=4)nodes.push(...(await Promise.all(books.slice(i,i+4).map(fetchTitles))).flat());
@@ -232,5 +238,13 @@ export function createGraphLoader({base=globalThis.document?.baseURI,fetcher=glo
    if(!linked&&(!nonempty(pali)||!nonempty(sinhala)))throw Error('A private collection receipt is not bilingual.');
    return {anchor,pali:linked?undefined:pali,sinhala:linked?undefined:sinhala,record:part.record_metadata[ref],manifest};
  };
- return {loadCore,loadShard,loadScope,loadOverview,loadOverviewScope,loadOverviewBooks,loadTitleIndex,loadReceipt,snapshot,hasBook:book=>shards.has(book),hasOverview:book=>shards.has(book)||overviews.has(book)};
+ const prefetch=async(book,kind='shard')=>{
+   await loadCore();
+   if(!Object.hasOwn(manifest?.collections??BOOKS,book))return;
+   if(kind==='shard'?(shards.has(book)||pending.has(book)):(shards.has(book)||overviews.has(book)||overviewPending.has(book)))return;
+   const path=kind==='shard'?core.web_shards[book]:core.overview_shards?.[book]??'data/titles/'+book+'.json';
+   const mismatch=raw=>manifest&&(raw?.schema_version!==2||manifestRelease(raw)!==manifest.release||(kind==='title'&&core.overview_shards&&raw.partition_version!==1));
+   await versionedRead(graphAsset(base,path),mismatch,true);
+ };
+ return {prefetch,loadCore,loadShard,loadScope,loadOverview,loadOverviewScope,loadOverviewBooks,loadTitleIndex,loadReceipt,snapshot,hasBook:book=>shards.has(book),hasOverview:book=>shards.has(book)||overviews.has(book)};
 }

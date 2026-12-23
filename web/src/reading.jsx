@@ -65,7 +65,7 @@ export function ReceiptBody({edge,anchor,language='sinhala',loader,manifest,reco
     </div>:current?.failed?<div className="reader-source-state" role="status">
       <p>{t(language,'sourceError')}</p>
       <button type="button" onClick={()=>retry(attempt+1)}>{t(language,'sourceRetry')}</button>
-    </div>:(links||loader)?<p className="reader-source-state" role="status">{t(language,'sourceLoading')}</p>:
+    </div>:(links||loader)?<div className="reader-source-state pending-receipt" role="status" aria-busy="true"><p>{t(language,'sourceLoading')}</p><i/><i/><i/></div>:
       <p className="reader-source-state" role="status">{t(language,'readingMissing')}</p>}
     <SourceLinks anchor={sourceAnchor} language={language} ordered={order} passageRef={ref} manifest={current?.manifest??manifest} record={current?.record??record}/>
   </div>;

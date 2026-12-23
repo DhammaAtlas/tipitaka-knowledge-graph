@@ -3,6 +3,7 @@ import {label,isSemantic,hubLabels,mainCluster,galaxyForce,isContextual,canonica
 import {t,relationLabel} from './i18n.mjs';
 import {sceneFocus} from './scene-focus.mjs';
 import {defaultGalaxyLabels,showGalaxyNodeLabel,spiralStars,isFlagshipHub} from './galaxy-model.mjs';
+import {createDecorativeStarBatch,createDecorativeDustBatch} from './decorative-stars.mjs';
 import {layoutLabels} from './label-layout.mjs';
 import './scene-labels.css';
 
@@ -25,9 +26,9 @@ const during=ms=>reduceMotion()?0:ms;
 const entity=n=>n.type==='Concept'||n.type==='Person';
 const finite=n=>n&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z);
 const EMPTY=[];
-export default function Cosmos({data,pick,path,selected,language,mode,topic='all',onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,filtersOpen=false,journeyEdgeIds=EMPTY,flyEdgeId=null,onZoomTier}) {
+export default function Cosmos({data,pick,path,selected,language,mode,topic='all',onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,filtersOpen=false,journeyEdgeIds=EMPTY,flyEdgeId=null,onZoomTier,onHover}) {
  const host=useRef(null), layer=useRef(null), crowding=useRef(null), cameraBaselines=useRef(new Map()), live=useRef({}), api=useRef({}), [failed,fail]=useState(false),[orbiting,setOrbiting]=useState(false);
- live.current={pick,path,selected,language,orbiting,showAllLabels,inspecting,journeyEdgeIds,topic,filtersOpen,flyEdgeId,onZoomTier};
+ live.current={pick,path,selected,language,orbiting,showAllLabels,inspecting,journeyEdgeIds,topic,filtersOpen,flyEdgeId,onZoomTier,onHover};
  useEffect(()=>{
   let alive=true,g,observer,timer,frame,fade,settled=false,ticks=0,baseline=0,manualCamera=false,dirty=true,oldCamera='',last=0;
   let hoveredLink=null,tier="macro",previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
@@ -111,7 +112,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     const coreGlow=dc.createRadialGradient(256,256,0,256,256,105);
     coreGlow.addColorStop(0,'rgba(255,255,255,1)');coreGlow.addColorStop(.055,'rgba(255,255,255,.92)');coreGlow.addColorStop(.18,'rgba(255,255,255,.35)');coreGlow.addColorStop(.50,'rgba(255,255,255,.08)');coreGlow.addColorStop(1,'rgba(255,255,255,0)');dc.globalAlpha=1;dc.fillStyle=coreGlow;dc.fillRect(151,151,210,210);
     const diskTexture=new THREE.CanvasTexture(disk);diskTexture.colorSpace=THREE.SRGBColorSpace;
-    const planeGeometry=new THREE.PlaneGeometry(1,1);parts.push(diskTexture,planeGeometry);
+    parts.push(diskTexture);
     const material=(color,dim)=>{
       const palette=dim?dimMats:brightMats;
       if(!palette.has(color)){
@@ -160,7 +161,18 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         const tube=new THREE.Mesh(tubeGeo,tubeMat);tube.raycast=()=>{};parts.push(tubeGeo,tubeMat);filamentMaterials.push({mat:tubeMat,opacity:.12,e});g.scene().add(tube);
       }
     }
-    const spiralMaterials=new Map(),diskMaterials=new Map();
+    const decorativeGroups=mode==='galaxy'?nodes.filter(n=>n.type==='Collection'&&data.positions?.has(n.id)).map(n=>{
+      const decor=data.decorations?.get(n.id);
+      return {id:n.id,origin:data.positions.get(n.id),color:sacredColor(n,data),stars:spiralStars(n.id,decor,decor?.angle),radius:decor?.radius??0,angle:decor?.angle??0};
+    }):[];
+    const decorativeStars=createDecorativeStarBatch(THREE,decorativeGroups,{map:haloTexture});
+    const decorativeDust=createDecorativeDustBatch(THREE,decorativeGroups,{map:diskTexture});
+    if(decorativeStars){g.scene().add(decorativeStars.points);parts.push(decorativeStars);}
+    if(decorativeDust){g.scene().add(decorativeDust.mesh);parts.push(decorativeDust);}
+    host.current.dataset.decorativeStarBatches=String(decorativeStars?1:0);
+    host.current.dataset.decorativeDustBatches=String(decorativeDust?1:0);
+    host.current.dataset.decorativeStars=String(decorativeStars?.count??0);
+    host.current.dataset.luminousGalaxies=String(decorativeDust?.bookCount??0);
     const glowColors=new Map();
     const glowMaterial=color=>{
       if(!glowColors.has(color)){const m=haloMat.clone();m.color.set(color);m.opacity=.49;glowColors.set(color,m);parts.push(m);}
@@ -229,18 +241,8 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         if(bridge(n,data)){halo=new THREE.Sprite(haloMat);halo.scale.setScalar(r*4.3);group.add(halo);ring=new THREE.Mesh(ringGeometry,ringMat);ring.scale.setScalar(r*1.21);ring.rotation.set(.38,.45,.18);group.add(ring);ring.visible=halo.visible=!dim&&(mode!=='galaxy'||galaxyLabels.has(n.id)||focused);}
         if(!halo&&mode==='galaxy'&&(n.galaxyColor||n.galaxyHub)){halo=new THREE.Sprite(glowMaterial(sacredColor(n,data)));halo.scale.setScalar(r*(n.type==='Collection'?7:4.5));group.add(halo);halo.visible=!dim;}
         if(mode==='galaxy'&&n.type==='Collection'){
-          const decor=data.decorations?.get(n.id),stars=spiralStars(n.id,decor,decor?.angle);
-          if(stars.length){
-            const positions=new Float32Array(stars.length*3),colors=new Float32Array(positions.length);
-            const rgb=new THREE.Color(sacredColor(n,data));
-            stars.forEach((s,i)=>{positions.set([s.x,s.y,s.z],i*3);colors.set([rgb.r*s.intensity,rgb.g*s.intensity,rgb.b*s.intensity],i*3);});
-            const starGeometry=new THREE.BufferGeometry();
-            starGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
-            starGeometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
-            const starMaterial=new THREE.PointsMaterial({map:haloTexture,size:5.2,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:dim?.16:.94,depthWrite:false,blending:THREE.AdditiveBlending});
-            parts.push(starGeometry,starMaterial);const points=new THREE.Points(starGeometry,starMaterial);points.raycast=()=>{};group.add(points);spiralMaterials.set(n.id,starMaterial);
-            const diskMat=new THREE.MeshBasicMaterial({map:diskTexture,color:sacredColor(n,data),transparent:true,opacity:dim?.22:1,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
-            const diskMesh=new THREE.Mesh(planeGeometry,diskMat);diskMesh.scale.set(decor.radius*2.7,decor.radius*2.1,1);diskMesh.rotation.z=decor.angle;diskMesh.position.z=-4;diskMesh.raycast=()=>{};group.add(diskMesh);parts.push(diskMat);diskMaterials.set(n.id,diskMat);host.current.dataset.luminousGalaxies=String(diskMaterials.size);
+          const decor=data.decorations?.get(n.id);
+          if(decor?.count){
             const nucleus=new THREE.Sprite(glowMaterial('#fff3d2'));nucleus.scale.setScalar(decor.radius*.72);nucleus.visible=!dim;nucleus.raycast=()=>{};group.add(nucleus);
             if(halo)group.remove(halo);halo=nucleus;
           }
@@ -250,9 +252,9 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       .nodeThreeObjectExtend(false)
       .nodeVal(n=>radius(n))
       .onNodeClick(n=>live.current.pick('node',n.id))
-      .onNodeHover(n=>{hoveredId=n?.id??null;mark();})
+      .onNodeHover(n=>{hoveredId=n?.id??null;live.current.onHover?.('node',n?.id);mark();})
       .onLinkClick(e=>live.current.pick('edge',e.id))
-      .onLinkHover(e=>{const id=e?.id??null;if(id!==hoveredLink){hoveredLink=id;style();}})
+      .onLinkHover(e=>{const id=e?.id??null;if(id!==hoveredLink){hoveredLink=id;live.current.onHover?.('edge',id);style();}})
       .cooldownTicks(140).onEngineTick(()=>{mark();if(++ticks===22||ticks===64)focus(true);}).onEngineStop(()=>{settled=true;focus(true);mark();});
     g.d3Force('charge')?.strength(mode==='galaxy'?-120:mode==='full'?-30:-90);
     g.d3Force('link')?.distance(mode==='galaxy'?105:mode==='full'?47:77);
@@ -278,9 +280,10 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         ball.scale.setScalar(radius(node)*(mode==='galaxy'&&focused&&!node.galaxyHub&&entity(node)?1.35:1));
         const lit=!dim&&(mode!=='galaxy'||!node.galaxyHub||galaxyLabels.has(id)||focused);
         if(ring)ring.visible=lit;if(halo)halo.visible=lit;
-        if(spiralMaterials.has(id))spiralMaterials.get(id).opacity=dim?.18:.94;
-        if(diskMaterials.has(id))diskMaterials.get(id).opacity=dim?.18:1;
+        decorativeStars?.setOpacity(id,dim?.18:.94);
+        decorativeDust?.setOpacity(id,dim?.18:1);
       }
+      decorativeStars?.commit();decorativeDust?.commit();
       for(const {mat,opacity,e} of filamentMaterials)mat.opacity=focusSet.active?opacity*.21:e?.dim?opacity*.18:opacity;
       for(const {mat,opacity} of orbitMaterials)mat.opacity=focusSet.active?opacity*.65:opacity;
       g.linkColor(e=>hoveredLink===e.id||focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(94,156,135,0.14)':e.relation_type==='part_of'?AMBER:relationColor(e))
@@ -380,7 +383,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       for(const [id,el] of labelEls)if(!visible.has(id)){el.remove();labelEls.delete(id);}
       for(const n of result.labels){
         let el=labelEls.get(n.id);
-        if(!el){el=document.createElement('button');el.type='button';el.className='scene-label';el.dataset.labelKind=n.kind;el.dataset.labelId=n.id;el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();live.current.pick(n.kind,n.kind==='node'?n.nodeId:n.id.slice(5));});labelEls.set(n.id,el);labels.append(el);}
+        if(!el){el=document.createElement('button');el.type='button';el.className='scene-label';el.dataset.labelKind=n.kind;el.dataset.labelId=n.id;el.addEventListener('pointerenter',()=>live.current.onHover?.(n.kind,n.kind==='node'?n.nodeId:n.id.slice(5)));el.addEventListener('pointerleave',()=>live.current.onHover?.(null,null));el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();live.current.pick(n.kind,n.kind==='node'?n.nodeId:n.id.slice(5));});labelEls.set(n.id,el);labels.append(el);}
         const fullCaption=n.kind==='node'?label(nodeById.get(n.nodeId),language):relationLabel(linkById.get(n.id.slice(5))?.relation_type,language);el.setAttribute('aria-label',fullCaption);el.title=fullCaption;
         if(el.textContent!==n.caption)el.textContent=n.caption;
         el.lang=n.lang;
@@ -468,7 +471,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
  useEffect(()=>{api.current.orbit?.();},[orbiting]);
  useEffect(()=>{api.current.mark?.();const after=setTimeout(()=>api.current.mark?.(),280);return()=>clearTimeout(after);},[language,showAllLabels,inspecting,topic,filtersOpen]);
  const labelToggle=mode==='canonical'&&onShowAllLabels&&<button type="button" className="all-label-toggle" aria-pressed={showAllLabels} onClick={()=>onShowAllLabels(!showAllLabels)}>{t(language,'showAllLabels')}</button>;
- return <div className="canvas" aria-label={t(language,'graphRegion')}><div className="scene" ref={host}/><div className="scene-label-layer" ref={layer}/><span className="scene-label-hint" ref={crowding} hidden lang={language==='pali'?'pi-Sinh':language==='sinhala'?'si':'en'}>{t(language,'labelCrowding')}</span>{failed&&(mode==='galaxy'?<GalaxyMap data={data} language={language} pick={pick}/>:<GraphFallback data={data} language={language} pick={pick}/>)}
+ return <div className="canvas" aria-label={t(language,'graphRegion')}><div className="scene" ref={host}/><div className="scene-label-layer" ref={layer}/><span className="scene-label-hint" ref={crowding} hidden lang={language==='pali'?'pi-Sinh':language==='sinhala'?'si':'en'}>{t(language,'labelCrowding')}</span>{failed&&(mode==='galaxy'?<GalaxyMap data={data} language={language} pick={pick} onHover={onHover} selected={selected}/>:<GraphFallback data={data} language={language} pick={pick} onHover={onHover} selected={selected}/>)}
  {failed?<div className="canvas-note glass webgl-fallback"><p>{t(language,'webglUnavailable')}</p><button type="button" onClick={onInspect}>{t(language,'openInspector')}</button>{labelToggle}</div>:<div className="camera-tools glass" role="group" aria-label={t(language,'cameraControls')}>
   <button type="button" aria-label={t(language,'zoomIn')} title={t(language,'zoomIn')} onClick={()=>api.current.zoom?.(-1)}>+</button>
   <button type="button" aria-label={t(language,'zoomOut')} title={t(language,'zoomOut')} onClick={()=>api.current.zoom?.(1)}>−</button>
@@ -478,7 +481,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
  </div>}</div>;
 }
 
-function GalaxyMap({data,language,pick}){
+function GalaxyMap({data,language,pick,onHover,selected}){
  const headings=[...data.nodes.values()].filter(n=>n.type==='Collection'&&data.positions?.has(n.id));
  if(!headings.length)return null;
  const rx=Math.ceil(Math.max(460,(data.galaxyFrame?.rx??0)+125)),ry=Math.ceil(Math.max(320,(data.galaxyFrame?.ry??0)+125));
@@ -489,32 +492,38 @@ function GalaxyMap({data,language,pick}){
     const [x,y]=show(e.source_id),[a,b]=show(e.target_id);
     return <path key={e.id} d={`M${x} ${y} Q${(x+a)*.46} ${(y+b)*.54} ${a} ${b}`} stroke={e.color} fill="none" opacity={e.dim?".18":".52"} role="button" tabIndex="0" aria-label={label(data.nodes.get(e.source_id),language)+" → "+label(data.nodes.get(e.target_id),language)+" · "+t(language,"arcAttestations",{count:e.count})} className="interactive-svg-link" onClick={()=>pick("attestation",e.id)} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();pick("attestation",e.id);}}}/>;
    })}
-   {data.edges.filter(e=>spot(e.source_id)&&spot(e.target_id)).map(e=>{const [x,y]=show(e.source_id),[a,b]=show(e.target_id);return <path key={e.id} d={`M${x} ${y} Q${(x+a)*.48+8} ${(y+b)*.48-8} ${a} ${b}`} stroke={relationColor(e)} fill="none" opacity=".56" role="button" tabIndex="0" className="interactive-svg-link" aria-label={relationLabel(e.relation_type,language)+" · "+e.sutta_ref} onClick={()=>pick("edge",e.id)} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();pick("edge",e.id);}}}/>;})}
+   {data.edges.filter(e=>spot(e.source_id)&&spot(e.target_id)).map(e=>{const [x,y]=show(e.source_id),[a,b]=show(e.target_id),d=`M${x} ${y} Q${(x+a)*.48+8} ${(y+b)*.48-8} ${a} ${b}`;return <g key={e.id}>
+     <path d={d} stroke={relationColor(e)} fill="none" opacity={selected?.kind==='edge'&&selected.id===e.id?1:.56} pointerEvents="none"/>
+     <path d={d} stroke="transparent" fill="none" role="button" tabIndex="0" className="semantic-svg-hit" data-edge-id={e.id} aria-pressed={selected?.kind==='edge'&&selected.id===e.id} aria-label={relationLabel(e.relation_type,language)+" · "+e.sutta_ref} onPointerEnter={()=>onHover?.('edge',e.id)} onPointerLeave={()=>onHover?.(null,null)} onClick={event=>{event.stopPropagation();pick("edge",e.id);}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();event.stopPropagation();pick("edge",e.id);}}}/>
+   </g>;})}
    {headings.map(n=>{
     const [x,y]=show(n.id),decor=data.decorations?.get(n.id);
-    return <g key={'decoration:'+n.id} aria-hidden="true" fill={sacredColor(n,data)}>
+    return <g key={'decoration:'+n.id} aria-hidden="true" pointerEvents="none" fill={sacredColor(n,data)}>
       <ellipse cx={x} cy={y} rx={(decor?.radius??0)*.9} ry={(decor?.radius??0)*.56} opacity=".075"/>
       {spiralStars(n.id,decor,decor?.angle).map((star,i)=><circle key={i} cx={x+star.x} cy={y-star.y} r={1.2+star.intensity*1.1} opacity={star.intensity}/>)}
     </g>;
    })}
    {[...data.nodes.values()].filter(n=>spot(n.id)).map(n=>{
     const [x,y]=show(n.id),r=n.type==='Collection'?8:n.galaxyHub?4:2.4,color=sacredColor(n,data);
-    return <g key={n.id}><circle cx={x} cy={y} r={r*2.7} fill={color} opacity=".15"/><circle cx={x} cy={y} r={r} fill={color}/></g>;
+    return <g key={n.id} pointerEvents="none"><circle cx={x} cy={y} r={r*2.7} fill={color} opacity=".15"/><circle cx={x} cy={y} r={r} fill={color}/></g>;
    })}
   </svg>
   <div className="galaxy-fallback-choices" aria-label={t(language,'collection')}>
-   {headings.map(n=><button key={n.id} type="button" style={{borderColor:n.galaxyColor}} onClick={()=>pick('node',n.id)}>{label(n,language)}</button>)}
-   {[...defaultGalaxyLabels(data)].map(id=>data.nodes.get(id)).filter(Boolean).slice(0,12).map(n=><button type="button" key={n.id} onClick={()=>pick('node',n.id)}>{label(n,language)}</button>)}
+   {headings.map(n=><button key={n.id} type="button" style={{borderColor:n.galaxyColor}} onPointerEnter={()=>onHover?.('node',n.id)} onPointerLeave={()=>onHover?.(null,null)} onClick={()=>pick('node',n.id)}>{label(n,language)}</button>)}
+   {[...defaultGalaxyLabels(data)].map(id=>data.nodes.get(id)).filter(Boolean).slice(0,12).map(n=><button type="button" key={n.id} onPointerEnter={()=>onHover?.('node',n.id)} onPointerLeave={()=>onHover?.(null,null)} onClick={()=>pick('node',n.id)}>{label(n,language)}</button>)}
   </div>
  </div>;
 }
 
-function GraphFallback({data,language,pick}){
+function GraphFallback({data,language,pick,onHover,selected}){
  const nodes=[...data.nodes.values()].slice(0,180),ids=new Set(nodes.map(n=>n.id)),links=data.edges.filter(e=>ids.has(e.source_id)&&ids.has(e.target_id));
  const points=new Map(nodes.map((n,i)=>{const a=i*Math.PI*(3-Math.sqrt(5)),r=24*Math.sqrt(i);return [n.id,[400+r*Math.cos(a),290+r*Math.sin(a)]];}));
  return <div className="galaxy-fallback graph-fallback">
   <svg viewBox="0 0 800 580" aria-label={t(language,'graphRegion')}>
-    {links.map(e=>{const [x,y]=points.get(e.source_id),[a,b]=points.get(e.target_id);return <line key={e.id} x1={x} y1={y} x2={a} y2={b} stroke={relationColor(e)} opacity=".45" role="button" tabIndex="0" className="interactive-svg-link" aria-label={relationLabel(e.relation_type,language)+" · "+e.sutta_ref} onClick={()=>pick("edge",e.id)} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();pick("edge",e.id);}}}/>;})}
+    {links.map(e=>{const [x,y]=points.get(e.source_id),[a,b]=points.get(e.target_id),coords={x1:x,y1:y,x2:a,y2:b};return <g key={e.id}>
+      <line {...coords} stroke={relationColor(e)} opacity={selected?.kind==='edge'&&selected.id===e.id?1:.45} pointerEvents="none"/>
+      <line {...coords} stroke="transparent" role="button" tabIndex="0" className="semantic-svg-hit" data-edge-id={e.id} aria-pressed={selected?.kind==='edge'&&selected.id===e.id} aria-label={relationLabel(e.relation_type,language)+" · "+e.sutta_ref} onPointerEnter={()=>onHover?.('edge',e.id)} onPointerLeave={()=>onHover?.(null,null)} onClick={event=>{event.stopPropagation();pick("edge",e.id);}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();event.stopPropagation();pick("edge",e.id);}}}/>
+    </g>;})}
     {nodes.map(n=>{const [x,y]=points.get(n.id);return <g key={n.id} role="button" tabIndex="0" aria-label={label(n,language)} onClick={()=>pick('node',n.id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick('node',n.id);}}}><title>{label(n,language)}</title><circle cx={x} cy={y} r={5} fill={sacredColor(n,data)}/></g>;})}
   </svg>
  </div>;

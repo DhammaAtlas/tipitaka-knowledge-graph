@@ -26,3 +26,6 @@
 .summary-tooltip:not([hidden]){position:absolute;pointer-events:none;z-index:5;max-width:260px}.summary-tooltip[hidden]{display:none}
 
 .galaxy-fallback .interactive-svg-link{pointer-events:stroke;cursor:pointer;stroke-width:2}.galaxy-fallback .interactive-svg-link:hover,.galaxy-fallback .interactive-svg-link:focus{stroke-width:4;opacity:1}
+.galaxy-fallback .semantic-svg-hit{pointer-events:stroke;stroke-width:12;cursor:pointer}
+.galaxy-fallback .semantic-svg-hit:focus-visible{stroke:#f0e7d8;stroke-opacity:.45}
+.galaxy-fallback-choices{pointer-events:none}.galaxy-fallback-choices button{pointer-events:auto}

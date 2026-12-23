@@ -41,6 +41,13 @@ try{
  assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))>0);
  assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))<=13*canonicalCount);
  await wait("Number(document.querySelector('.scene').dataset.luminousGalaxies)==="+canonicalCount);
+ // Decorative book stars and textured orbital dust use exactly two merged
+ // draw objects regardless of the book count. This is a structural invariant,
+ // not a browser FPS measurement; graph nodes and arc picking stay independent.
+ assert.equal(await evaluate("document.querySelector('.scene').dataset.decorativeStarBatches"),'1');
+ assert.equal(await evaluate("document.querySelector('.scene').dataset.decorativeDustBatches"),'1');
+ assert.ok(await evaluate("Number(document.querySelector('.scene').dataset.decorativeStars)>0"));
+
  for(const [width,height,mobile] of dimensions){
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await wait("window.innerWidth==="+width);
   for(const [language,htmlLang,index] of langs){
@@ -182,6 +189,22 @@ try{
  const noWebGL=await command('Page.addScriptToEvaluateOnNewDocument',{source:`const __canvasContext=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){if(['webgl','webgl2','experimental-webgl'].includes(kind))return null;return __canvasContext.call(this,kind,...args);};`});
  await command('Page.navigate',{url:new URL('?collection=ud&relation=causal&lang=en',base).href});await wait("document.querySelector('.galaxy-fallback svg path')&&document.querySelector('.galaxy-fallback-choices button')&&Number(document.querySelector('.sacred').dataset.visibleVerifiedEdges)>0");
  assert.equal(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"),'0');assert.ok(await evaluate("document.querySelector('.galaxy-fallback svg path')!==null"));assert.ok(await evaluate("document.querySelector('.galaxy-fallback-choices button')!==null"));assert.ok(await noOverflow());assert.deepEqual(await englishLeak(),[]);
+ // Select an unobscured point on a real verified SVG semantic edge, never
+ // on a summary filament. CDP dispatches actual mouse actions, not .click().
+ await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await wait("document.querySelector('.semantic-svg-hit[data-edge-id]')");
+ const hit=await evaluate(`(()=>{for(const path of document.querySelectorAll('.semantic-svg-hit[data-edge-id]')){for(const fraction of [.35,.5,.65,.2,.8]){const p=path.getPointAtLength(path.getTotalLength()*fraction),point=new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM());if(document.elementFromPoint(point.x,point.y)===path)return {x:point.x,y:point.y,id:path.dataset.edgeId,ref:JSON.parse(path.dataset.edgeId)[3]};}}return null;})()`);
+ assert.ok(hit,'at least one SVG semantic link must be physically clickable');
+ await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:hit.x,y:hit.y});
+ await command('Input.dispatchMouseEvent',{type:'mousePressed',x:hit.x,y:hit.y,button:'left',clickCount:1});
+ await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:hit.x,y:hit.y,button:'left',clickCount:1});
+ await wait("document.querySelector('#graph-inspector')?.dataset.selectionId==="+JSON.stringify(hit.id));
+ await wait("document.querySelector('[data-receipt-ref]')?.dataset.receiptRef==="+JSON.stringify(hit.ref));
+ assert.ok(await evaluate("document.querySelector('.inspector-edge-name')?.textContent"));
+ await wait("document.querySelector('#graph-inspector')?.dataset.selectionFrameCallbackMs");
+ const timing=await evaluate("(()=>{const d=document.querySelector('#graph-inspector').dataset;return {commitMs:Number(d.selectionCommitMs),frameCallbackMs:Number(d.selectionFrameCallbackMs)}})()");
+ assert.ok(Number.isFinite(timing.commitMs)&&timing.commitMs>=0&&Number.isFinite(timing.frameCallbackMs));
+ console.log('SVG verified edge click latency (React commit and next requestAnimationFrame callback, not paint/FPS)',{...timing,ref:hit.ref});
  await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:noWebGL.identifier});
 
  console.log(JSON.stringify({dimensions:records,strictLocale:true,exactBilingual:true,parchment:true,journey:true,relationFilter:true,zeroOverflow:true,zeroLabelOverlap:true,flyMenu:true,accessibleSvgFallback:true,fixtureRequests:requests}));

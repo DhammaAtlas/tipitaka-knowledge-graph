@@ -103,7 +103,7 @@ function PathPanel({controls,language,focusRef,data,loader,flyFocus,inspecting})
 export default function InspectorPanel({
  language='sinhala',inspecting,fontSize='normal',onFontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,
  data,books,loader,scoped,node,edge,shown,selected,citations=[],unloadedFocusBooks=[],fetchPart,fetchOverview,followConnection,onSelectReceipt,
- verseLens,journey,pathControls,flyFocus,galaxyDossier,selectedAttestation,backToCosmos,selectHeading,
+ pendingSelection,evidenceLoading,verseLens,journey,pathControls,flyFocus,galaxyDossier,selectedAttestation,backToCosmos,selectHeading,
 }){
  const tx=(key,vars)=>t(language,key,vars);
  const record=shown&&data.records.get(shown.sutta_ref);
@@ -119,6 +119,7 @@ export default function InspectorPanel({
        aria-label={tx('closeInspector')} title={tx('closeInspector')}>×</button></header>
    <div className="inspector-scroll" ref={inspectorScroll}>
      <ConceptHeader {...{node,edge,data,books,language}}/>
+     {!node&&!edge&&pendingSelection&&<section className="inspector-identity" aria-busy="true"><h3>{label(pendingSelection.heading,language)||pendingSelection.id}</h3></section>}
      {(galaxyDossier||selectedAttestation)&&<button type="button" className="cosmos-breadcrumb" onClick={backToCosmos}>← {tx('backFullCosmos')}</button>}
      {galaxyDossier&&<section className="book-dossier" data-book-dossier={galaxyDossier.group.id}>
        <h3>{canonicalName(galaxyDossier.group,language)}</h3>
@@ -137,10 +138,10 @@ export default function InspectorPanel({
      <section ref={drawer} className="receipt receipt-drawer inspector-passage" tabIndex={0} aria-label={tx('citationReceipt')}>
        <div className="inspector-passage-head"><h3>{tx('citationReceipt')}</h3></div>
        <VerseLens lens={verseLens} language={language}/>
-       {!shown?<p className="subtle">{tx(selected?'noReceipt':'selectReceipt')}</p>:<>
+       {!shown?(pendingSelection||evidenceLoading)?<div className="pending-receipt" role="status" aria-busy="true"><p>{tx('loadingCollection')}</p><i/><i/><i/></div>:<p className="subtle">{tx(selected?'noReceipt':'selectReceipt')}</p>:<>
          <ReceiptPager {...{citations,shown,language,onSelectReceipt}}/>
          <div className="inspector-source-heading" aria-live="polite">
-           <span className="tag">{collectionLabel(shown.book,language,books)} · <bdi>{shown.sutta_ref}</bdi> · {tx('verified')}</span>
+           <span className="tag" data-receipt-ref={shown.sutta_ref}>{collectionLabel(shown.book,language,books)} · <bdi>{shown.sutta_ref}</bdi> · {tx('verified')}</span>
            {typeof sourceVersion==='string'&&/^[a-f\d]{40}$/.test(sourceVersion)&&<small className="subtle">{tx('sourceVersion')}: <code title={sourceVersion}>{sourceVersion.slice(0,12)}</code></small>}
          </div>
          <ReceiptBody edge={shown} anchor={data.anchors.get(shown.sutta_ref)} {...{language,loader,record}} manifest={data.manifest}/>
