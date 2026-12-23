@@ -140,11 +140,15 @@ try{
  assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.filamentBatchCurves)"),await evaluate("Number(document.querySelector('.sacred').dataset.visibleAttestations)"));
  await motion(false);
  await idleProbe('macro-idle-desktop-1440');
+ const sceneSerialBeforeConcept=Number(await evaluate("document.querySelector('.scene').dataset.sceneInitSerial"));
  const headingsBeforeConcept=Number(await evaluate("document.querySelector('.scene').dataset.headingBatchInstances"));
  await physicalClick('button.scene-label[data-label-id="node:tanha"]',{probe:{durationMs:2500,selectionId:'tanha'}});
  await wait('Boolean(document.querySelector("[data-concept-explorer=tanha]"))');
  const conceptPerformance=await finishProbe('native-concept-click','interaction',{selectionId:'tanha',durationMs:2500});
  assert.equal(conceptPerformance.webglCanvas,true);
+ const focusedDiagnostics=await evaluate("(()=>{const d=document.querySelector('.scene').dataset;return {serial:Number(d.sceneInitSerial),initMs:Number(d.sceneInitMs),styleMs:Number(d.lastStyleMs),digests:Number(d.graphDataDigests),headings:Number(d.headingBatchInstances)}})()");
+ assert.ok(Number.isFinite(sceneSerialBeforeConcept)&&sceneSerialBeforeConcept>0&&Object.values(focusedDiagnostics).every(Number.isFinite));
+ console.log('Focused scene lifecycle diagnostics (not frame-rate guarantees)',JSON.stringify({beforeSerial:sceneSerialBeforeConcept,...focusedDiagnostics}));
  await motion(true);
  assert.ok(await evaluate('document.querySelector(".sacred").dataset.inspecting==="true"'));assert.equal(await evaluate('getComputedStyle(document.querySelector(".heritage-hud")).display'),'none');
  await wait('Boolean(document.querySelector(".concept-claim-actions button"))&&Number(document.querySelector(".sacred").dataset.loadingParts)===0');

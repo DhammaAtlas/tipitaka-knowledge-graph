@@ -57,6 +57,7 @@ jobs:
           node --test scripts/browser-frame-metrics.test.mjs
           node scripts/strict-locale-browser-smoke.mjs
           node scripts/receipt-readiness-browser-smoke.mjs
+          node scripts/fallback-locale-browser-smoke.mjs
       - name: Verify sharded web assets and public worker
         run: |
           node --test tests/web-shards.test.mjs

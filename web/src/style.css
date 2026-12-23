@@ -27,6 +27,9 @@ a{color:#a9e8d9}a:hover{color:#e2fffa}
 .cosmos-floor{z-index:0;background:radial-gradient(ellipse at 50% 57%,#28375339 2%,transparent 63%)}
 .scene{overflow:hidden}
 .scene canvas{display:block}
+/* ForceGraph owns no user-facing navigation copy; localized app controls replace it.
+   Hide the library footer even during a partial WebGL constructor. */
+.scene .scene-nav-info{display:none!important}
 .scene-state,.canvas-note{position:absolute;top:42%;left:50%;width:min(420px,calc(100vw - 32px));transform:translateX(-50%);text-align:center;border-radius:14px;padding:1.2rem}
 .scene-state button{margin-top:.5rem}
 .masthead{position:absolute;z-index:4;top:var(--gutter);left:var(--gutter);right:var(--gutter);display:grid;grid-template-columns:minmax(145px,1fr) auto minmax(145px,1fr);align-items:center;gap:clamp(8px,1vw,16px);min-height:64px;padding:.63rem .83rem;border-radius:16px}

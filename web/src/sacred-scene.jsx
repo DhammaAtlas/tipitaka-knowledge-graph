@@ -1,3 +1,4 @@
+import {onceSceneTeardown} from './scene-lifecycle.mjs';
 import {haloRaster,galaxyDustRaster} from './scene-raster-cache.mjs';
 import {linkWidthFor,nodeDetailFor,emphasizedParticleIds} from './focus-render-policy.mjs';
 import {FIXED_GALAXY_LAYOUT_TICKS,createSettledGalaxyFit} from './scene-initialization.mjs';
@@ -35,9 +36,10 @@ const entity=n=>n.type==='Concept'||n.type==='Person';
 const finite=n=>n&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z);
 const EMPTY=[];
 export default function Cosmos({data,pick,path,selected,language,mode,topic='all',onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,filtersOpen=false,journeyEdgeIds=EMPTY,flyEdgeId=null,onZoomTier,onHover,onPortalReset}) {
- const host=useRef(null), layer=useRef(null), crowding=useRef(null), cameraBaselines=useRef(new Map()), previousView=useRef(null), live=useRef({}), api=useRef({}), [failed,fail]=useState(false),[orbiting,setOrbiting]=useState(false);
+ const host=useRef(null), layer=useRef(null), crowding=useRef(null), cameraBaselines=useRef(new Map()), previousView=useRef(null), live=useRef({}), api=useRef({}), sceneSerial=useRef(0), [failed,fail]=useState(false),[orbiting,setOrbiting]=useState(false);
  live.current={pick,path,selected,language,orbiting,showAllLabels,inspecting,journeyEdgeIds,topic,filtersOpen,flyEdgeId,onZoomTier,onHover};
  useEffect(()=>{
+  const ownedHost=host.current,ownedLayer=layer.current,ownedHint=crowding.current,initStarted=performance.now(),serial=++sceneSerial.current;
   let alive=true,g,observer,timer,frame,fade,settled=false,ticks=0,baseline=0,manualCamera=false,dirty=true,oldCamera='',last=0;
   let returningPortal=false,hoveredLink=null,tier="macro",previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
   const filamentMaterials=[],orbitMaterials=[],parts=[],spheres=new Map(),labelEls=new Map(),hubs=hubLabels(data),galaxyLabels=mode==='galaxy'?defaultGalaxyLabels(data):new Set();
@@ -74,13 +76,24 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     }else g.zoomToFit(during(duration),pad,!all&&cluster?.size?n=>cluster.has(n.id):undefined);
     if(all||!baseline){clearTimeout(timer);timer=setTimeout(()=>{if(alive&&!manualCamera){baseline=g.camera().position.distanceTo(g.controls().target);cameraBaselines.current.set(mode+':'+data.collection+':'+width+'x'+height,baseline);mark();}},during(duration)+80);}
   };
-  api.current={fit,mark,orbit:updateMotion};
+  const ownedApi={fit,mark,orbit:updateMotion};api.current=ownedApi;
+  const teardown=onceSceneTeardown(
+    ()=>{alive=false;cancelAnimationFrame(frame);cancelAnimationFrame(fade);clearTimeout(timer);observer?.disconnect();},
+    ()=>g?.pauseAnimation?.(),
+    ()=>{for(const item of parts){try{item.dispose();}catch{ /* continue releasing subsequent resources */ }}},
+    ()=>g?._destructor?.(),
+    ()=>{for(const el of labelEls.values())el.remove();labelEls.clear();ownedLayer?.replaceChildren();if(ownedLayer)for(const key of Object.keys(ownedLayer.dataset))delete ownedLayer.dataset[key];if(ownedHint)ownedHint.hidden=true;},
+    ()=>{ownedHost?.replaceChildren();if(ownedHost)for(const key of Object.keys(ownedHost.dataset))delete ownedHost.dataset[key];},
+    ()=>{if(api.current===ownedApi)api.current={};}
+  );
   fail(false);
   (async()=>{
    try {
     const [{default:ForceGraph3D},THREE]=await Promise.all([import('3d-force-graph'),import('three')]);
     if(!alive)return;
-    g=new ForceGraph3D(host.current,{controlType:'orbit',rendererConfig:{alpha:true,antialias:false}});
+    g=new ForceGraph3D(ownedHost,{controlType:'orbit',rendererConfig:{alpha:true,antialias:false}});
+    g.showNavInfo(false);
+    ownedHost.dataset.sceneInitSerial=String(serial);ownedHost.dataset.graphDataDigests='0';
     g.backgroundColor('rgba(11,10,8,0)');g.renderer().setClearAlpha(0);
     const updateFramebuffer=(w,h)=>{
       const policy=framebufferPolicy(w,h,window.devicePixelRatio||1,mode);
@@ -102,6 +115,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     });
     const links=data.edges.map(e=>({...e,source:e.source_id,target:e.target_id}));
     const nodeById=new Map(nodes.map(n=>[n.id,n])),linkById=new Map(links.map(e=>[e.id,e]));
+    const eligibleCanonicalCount=nodes.filter(n=>n.node_tier==='canonical').length;
     const bookRoots=nodes.filter(n=>n.type==='Collection'),portal=mode==='galaxy'&&bookRoots.length===1;
     const portalBook=portal?bookRoots[0]:null;
     const portalExtent=portalBook?portalRadius(portalBook,data.nodes,data.positions,data.decorations?.get(portalBook.id)?.radius??70):0;
@@ -269,6 +283,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         const highlighted=e&&(e.source_id===selectedId||e.target_id===selectedId||e.source_id===hoveredId||e.target_id===hoveredId);
         mat.opacity=highlighted?Math.min(1,opacity*1.65):focusSet.active?opacity*.21:e?.dim?opacity*.18:opacity;
       }filamentBatch?.commit();};
+    ownedHost.dataset.graphDataDigests='1';
     g.graphData({nodes,links}).showNavInfo(false).enableNodeDrag(mode!=='galaxy').optimizeLinkRendering(mode==='galaxy').linkResolution(mode==='galaxy'?4:6).linkDirectionalArrowResolution(mode==='galaxy'?5:8).enablePointerInteraction(mode!=='galaxy')
       .nodeLabel(n=>{
         const lang=live.current.language,card=document.createElement('div');card.className='sacred-tooltip';
@@ -339,6 +354,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     const idleParticles=new Set((mode==='canonical'||mode==='galaxy')?links.filter(e=>isSemantic(e,data)).filter((_,i)=>i%5===0).slice(0,14).map(e=>e.id):[]);
     let lastLinkPresentation=null;
     const style=()=>{
+      const styleStart=performance.now();
       focusSet=sceneFocus(links,live.current);
       cancelAnimationFrame(fade);
       const start=performance.now(),old=dimOpacity,target=focusSet.active?.14:1;
@@ -385,9 +401,9 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         // through the bounded fixed layout. The locked engine's reheat method
         // incorrectly calls a missing resetCountdown on internal state.
         // Reuse every original node/edge object, not a rebuilt Three scene.
-        if(mode==='galaxy'&&settled)g.graphData({nodes,links});
+        if(mode==='galaxy'&&settled){ownedHost.dataset.graphDataDigests=String(Number(ownedHost.dataset.graphDataDigests??0)+1);g.graphData({nodes,links});}
       }
-      updateMotion();mark();
+      updateMotion();mark();ownedHost.dataset.lastStyleMs=(performance.now()-styleStart).toFixed(2);
     };
     api.current.style=style;
     const metrics=document.createElement('canvas').getContext('2d'),measurements=new Map(),vec=new THREE.Vector3();
@@ -446,7 +462,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       const x0=width*.5,y0=height*.52,currentDistance=position.distanceTo(controls.target);
       const zoom=Math.max(.1,(baseline||currentDistance||1)/(currentDistance||1));
       const nextTier=zoom>=2.1?"micro":zoom>=1.30?"meso":"macro";host.current.dataset.cameraDistance=currentDistance.toFixed(3);host.current.dataset.cameraBaseline=(baseline||currentDistance).toFixed(3);host.current.dataset.zoomRatio=zoom.toFixed(3);host.current.dataset.zoomTier=nextTier;if(baseline&&nextTier!==tier){tier=nextTier;const near=nodes.filter(n=>finite(n)&&entity(n)).sort((a,b)=>Math.hypot(a.x-controls.target.x,a.y-controls.target.y,a.z-controls.target.z)-Math.hypot(b.x-controls.target.x,b.y-controls.target.y,b.z-controls.target.z))[0];live.current.onZoomTier?.(tier,near?.id);}
-      host.current.dataset.eligibleCanonical=String(nodes.filter(n=>n.node_tier==="canonical").length);
+      host.current.dataset.eligibleCanonical=String(eligibleCanonicalCount);
       const lang=language==='sinhala'?'si':language==='pali'?'pi-Sinh':'en';
       const candidates=[];let offscreenFocused=0;
       for(const node of nodes){
@@ -574,12 +590,12 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     observer=new ResizeObserver(()=>{syncViewport();});
     observer.observe(host.current);syncViewport();
     document.fonts?.load('650 12px "Noto Sans Sinhala"','සිංහල').then(()=>{if(alive){measurements.clear();mark();}}).catch(()=>{});
-    style();frame=requestAnimationFrame(refresh);
+    style();ownedHost.dataset.sceneInitMs=(performance.now()-initStarted).toFixed(2);frame=requestAnimationFrame(refresh);
    } catch {
-    if(alive)fail(true);
+    if(alive){teardown();fail(true);}
    }
   })();
-  return()=>{alive=false;cancelAnimationFrame(frame);cancelAnimationFrame(fade);clearTimeout(timer);observer?.disconnect();invalidateLabelLayout();parts.forEach(item=>item.dispose());g?._destructor?.();api.current={};};
+  return()=>teardown();
  },[data,mode]);
  useEffect(()=>{api.current.style?.();api.current.focus?.(true);},[path,selected,journeyEdgeIds,flyEdgeId]);
  useEffect(()=>{api.current.orbit?.();},[orbiting]);
