@@ -234,3 +234,7 @@ Mahājanaka native story2:151 exact receipts/176 numbered Pāli stanzas,25 prese
 ## Current verified fifth ontology release · v117 (23 Dec 2026)
 
 12 new canonical headwords, 69 paired lexical mentions, three scoped semantic claims, 61 quarantined; 24,258 verified links, 951 semantic claims, 13,372 exact receipts, 119 canonical and 85 contextual nodes, 142 cross-text hubs, 82 physical shards / 12 books. All prior verified edges and receipt anchors preserved. No new corpus leaf. Immutable tree 6c3c693c9bcc6065eb589712c6093c25713f908c, manifest 218d6716bde64d30e173d16f41c53cd9d1431c456df223d3257f322f601ab5ab; Web20,298, MCP13,078, Worker888,027 gzip. 301/301 local/live MCP/798 receipts and exact native CI. No corpus ingest; 82 collection manifests intact.
+
+## Current verified accessibility release · v118 (23 Dec 2026)
+
+Accessible SVG fallback now removes partially mounted 3D host DOM and AX leakage, preserves exact semantic edge identity, and allows Enter/Space keyboard selection with locale-pure graph labels and exact bilingual source receipts. All 24,258 verified edges, 951 semantics, 13,372 receipts, 17,138 quarantined candidates, 119 canonical headwords, 85 phrases, 142 hubs, 82 shards and 12 books unchanged. Immutable tree 6c3c693c9bcc6065eb589712c6093c25713f908c, manifest 218d6716bde64d30e173d16f41c53cd9d1431c456df223d3257f322f601ab5ab; Web20,298, MCP13,078, Worker888,237 gzip. 301/301 local/live MCP/798 receipts, six controlled no-WebGL locale/keyboard/AX checks and exact native main CI. No corpus ingest; 82 collection manifests intact.

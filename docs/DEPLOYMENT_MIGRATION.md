@@ -61,3 +61,9 @@ The release manifest also allowlists the **already deployed** Noto Sans Sinhala 
 - Exact source main a3507009fc098726ba35b589a5e13c90f1eeb1cf, tree f6986250e9bf2c4b9e8fccae484216a3e719080a; code+mirror 11b35177ce98cab5a80183b3c523a98df8a2c0e4.
 - Immutable public 515d0343a1e3e9aa6bc3494c8f0dff0db4caf62a and retained branch cb736c7e38e86a1dfa7e6b30f7a09d160da27083, identical 6c3c693c9bcc6065eb589712c6093c25713f908c (271 files/18,260,782B each). Every raw path in both origins exact; manifest 218d6716bde64d30e173d16f41c53cd9d1431c456df223d3257f322f601ab5ab; pinned Worker e0ac414c89a3442d00a6157634148f1d947f7dc047e5bdf4bfecd9c0264488e4.
 - Site appgprj_6b278ecde3b4819195125940c5b036f1~appgver_c93bac706b6081918e6feadc42b08ef2, deployment appgdep_6b2c391e7acc81919ab2603b0ea2c583 at 2026-12-23T21:12:09.648465Z; 274 exact routes plus two normalized HTML, 301/301 grounding/798 receipts. Public URL/audience unchanged.
+
+## Accessible fallback release · Site v118 (23 Dec 2026)
+
+- Exact source main ae71ee00bad601da4e524e3237b10b392816baba, tree b7a688788dc2b5d41220c9559b094a80f88cd1de.
+- Unchanged immutable public 515d0343a1e3e9aa6bc3494c8f0dff0db4caf62a and retained asset branch cb736c7e38e86a1dfa7e6b30f7a09d160da27083, identical 6c3c693c9bcc6065eb589712c6093c25713f908c (271 files/18,260,782B each). Manifest 218d6716bde64d30e173d16f41c53cd9d1431c456df223d3257f322f601ab5ab; pinned Worker eed0b43f443703e24db7cf0d4cbff3e93c60e96b58d8b5d4e5bd5aa14c067d85.
+- Site appgprj_6b278ecde3b4819195125940c5b036f1~appgver_4a3d5555146481918dd66cfe54160e3f, deployment appgdep_6b2c4b42b2f88191b26f09b8daf10c9b at 2026-12-23T22:29:34.453629+00:00; 274 exact routes plus two normalized HTML, 301/301 grounding/798 receipts. Public URL/audience unchanged.
