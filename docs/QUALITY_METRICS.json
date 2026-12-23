@@ -1092,5 +1092,105 @@
       "completed_at": "2026-12-23T10:32:57.345233Z"
     },
     "phase": "stage_2_complete"
+  },
+  "jataka_asiti_opening_release": {
+    "collection": "jat-21",
+    "unit": "kn-ja-nipata-21-opening",
+    "completion_kind": "corpus_ingestion",
+    "verified_edges": 23406,
+    "semantic_claims": 916,
+    "cross_text_hubs": 118,
+    "hubs_in_all_released_canonical_books": 12,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 12872,
+    "canonical_lexical_targets": 95,
+    "physical_shards": 79,
+    "canonical_books": 12,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "completed_at": "2026-12-23T13:02:05Z",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "public_asset_commit": "66c3e9b9ab0abccfacdf50a1ed26ab9bb78f7e56",
+    "asset_commit": "433b860cb77b58aae887f9c1d3a753d8ec28ba91",
+    "asset_tree": "bf86100c5caf961c611c1df8124201089b9675c8",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_d39a14f24bb08191a3a6f075e690cc56",
+    "site_deployment": "appgdep_6b2bc5deaf3881919b023e5286448962",
+    "site_source_commit": "9f96fb182d616b630eed4cd2d397e64238a18c8d",
+    "worker_gzip_bytes": 879059,
+    "worker_raw_bytes": 1425260,
+    "worker_gzip_delta": 2290,
+    "code_commit": "c0d371a4bbae0ba02bb4cb843600452c5bb12811",
+    "code_tree": "2404afa6c80375471f979890dd09d01e69984e81",
+    "manifest_sha256": "af4e7267ddc699ca5866bb0f2da0578a3bf127a56ddfd5d51e39d4f571bca120",
+    "report_sha256": "e3309fcbf9e40cec9637b109c7878a39124f0196884bb6c98f370d8155fe827d",
+    "worker_sha256": "51ffcd9ac14d1318c1f23eb73bfc14472f73f01233ba811b3e9a1678cd35472c",
+    "gzip_bytes": {
+      "web_core": 18936,
+      "mcp_core": 11816,
+      "worker": 879059
+    },
+    "headroom": {
+      "web_core": 0.7110595703125,
+      "mcp_core": 0.8798014322916666,
+      "worker": 0.23560086956521742
+    },
+    "feature_ci_run_id": 51329112302,
+    "pull_request_ci_run_id": 51329146944,
+    "ci_run_id": 51333347693,
+    "unit_tests_passed": 506,
+    "grounding": {
+      "local_passed": 286,
+      "live_passed": 286,
+      "total": 286,
+      "receipt_occurrences_checked": 778
+    },
+    "live_asset_count": 261,
+    "last_ingestion_completed_at": "2026-12-23T13:02:05Z",
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Managed live 1363×936 accessible SVG fallback: exact jat21.2#s3941 missing-period native Sinhala preserved, original Pāli and verified paired source links kn-jat-18/61-8/sinh and /pali; SI first then actual Pāli switch Pāli-first retaining exact ref and zero overflow; native WebGL not available on this managed device. Exact native main CI nine sizes/locales passed.",
+      "public_native_3d": "Native exact main Chromium passed. Managed public browser may use SVG; no GPU FPS claim.",
+      "hosting_html": "Compiled HTML prefix, four compiled assets, all 261 graph/font asset length/SHA/MIME exact."
+    },
+    "name": "Asītinipāta opening · three native stories",
+    "adding_corpus_units": true,
+    "total_quarantined": 16538,
+    "prior_verified_edges_unchanged": 23013,
+    "source_data_changed": false,
+    "site_deployed_at": "2026-12-23T13:00:28.956656+00:00",
+    "site_archive_sha256": "a4ac9d14b0e6ebf5b9307b9d32e02f0b706baf062ef757b53908b596dabb18a0",
+    "prior_release": {
+      "code_commit": "4661fe71bf7fab6f758583fd0fb8b5d42daf3631",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_38890bf12c308191b27659db417f36a1",
+      "completed_at": "2026-12-23T11:45:46.818614Z"
+    },
+    "phase": "opening_complete_kunala_pending",
+    "source_data_scope": "new exact BJT receipts from existing pinned file; prior 78 packs unchanged",
+    "canonical_book": "jat",
+    "sutta_count": 3,
+    "receipt_count": 289,
+    "range_receipt_count": 0,
+    "verified_edge_count": 393,
+    "verified_mention_count": 92,
+    "semantic_receipt_count": 9,
+    "distinct_semantic_receipts": 6,
+    "distinct_semantic_triples": 9,
+    "structural_edges_new": 292,
+    "canonical_targets": 95,
+    "total_verified_edges": 23406,
+    "total_exact_receipts": 12872,
+    "canonical_cross_text_hubs": 118,
+    "worker_budget_utilization": 0.7643991304347826,
+    "anonymous_assets_verified": 262,
+    "live_assets_verified": 261
   }
 }
