@@ -1672,5 +1672,133 @@
       "mcp_queries": 292,
       "receipt_occurrences": 788
     }
+  },
+  "receipt_readiness_release": {
+    "collection": "jat-21-closing",
+    "unit": "receipt-readiness-and-localization",
+    "completion_kind": "ui_bilingual_quality",
+    "verified_edges": 23843,
+    "semantic_claims": 931,
+    "cross_text_hubs": 129,
+    "hubs_in_all_released_canonical_books": 12,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 13099,
+    "canonical_lexical_targets": 107,
+    "contextual_entities": 85,
+    "physical_shards": 80,
+    "canonical_books": 12,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "completed_at": "2026-12-23T16:36:12.336442Z",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "public_asset_commit": "2429e49029d522eb3aefdc534acac136c41ca721",
+    "asset_commit": "e8e1c3f4990983f518b1b7494d49c876596863a1",
+    "asset_tree": "a5169f71b4c3ffc36c7813c47ab2ee437694a1a4",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_34db9fd385ac8191959f5214898d1c7f",
+    "site_deployment": "appgdep_6b2bf83f93e08191821e10d1fc58d578",
+    "site_source_commit": "c719240f18f9bebe6ad15be84e63cf62bb0bdff7",
+    "worker_gzip_bytes": 884003,
+    "worker_raw_bytes": 1432031,
+    "worker_gzip_delta": 1473,
+    "code_commit": "e1b521d8adf775ccd9e7fc66678330f74ab1345a",
+    "code_tree": "a636ebb04158b11fc75c9f979ba525707652a817",
+    "release_mirror_tree": "a636ebb04158b11fc75c9f979ba525707652a817",
+    "manifest_sha256": "86c25fee643df7db8cf9783eef09ce2bbb028b2d08313500a0339e031415fc2e",
+    "report_sha256": "95763336d206b362cb86f599e50605839af35afdf065eb79a3a085ed79694118",
+    "verified_graph_sha256": "af61934d6fe8008676c93b9719a9cbf0ccb00c61891163d4c4d1e1d69e0a7e10",
+    "worker_sha256": "d7d8763402b41120f8d25a79db9c07f8789a3435a85cdf53988a1b3ce7f666ff",
+    "gzip_bytes": {
+      "web_core": 19489,
+      "mcp_core": 12359,
+      "worker": 884003
+    },
+    "headroom": {
+      "web_core": 0.7026214599609375,
+      "mcp_core": 0.8742777506510416,
+      "worker": 0.23130173913043484
+    },
+    "feature_ci_run_id": 51378765777,
+    "feature_ci_job_id": 158742676985,
+    "pull_request_ci_run_id": 51378779857,
+    "pull_request_ci_job_id": 158748907423,
+    "ci_run_id": 51382474278,
+    "ci_job_id": 158755577019,
+    "unit_tests_passed": 523,
+    "grounding": {
+      "local_passed": 292,
+      "live_passed": 292,
+      "total": 292,
+      "receipt_occurrences_checked": 788
+    },
+    "live_asset_count": 264,
+    "mandatory_exact_live_routes": 268,
+    "normalized_html_entrypoints": 2,
+    "last_ingestion_completed_at": "2026-12-23T15:10:49.421621Z",
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "native_main_summary": "Exact main native Chromium passed unchanged three-size/three-locale 3D acceptance and the new six receipt-readiness desktop/mobile locale combinations, exact lazy routing, pending/failure/retry and paired inline receipts. Independent raw performance timing values not asserted. The earlier smoke expectation failed closed because it used the wire pack title rather than the normalized manifest; the corrected oracle independently checks pinned pack localized titles, exact normalized manifest labels, native anchor/source links and the original paired quote bytes across actual EN/SI/PI switches. One earlier PR timing retry succeeded using unchanged regression thresholds; no thresholds relaxed. Corrected PR job and exact main native gates passed.",
+      "native_frame_measurements": null,
+      "public_live_summary": "Managed live desktop 1363px, document scrollWidth1363. EN identity_view reports indexed2/available0/unloaded, explicitly directs user to load the indexed collection. Selected Sutta Nipāta Cūḷavagga only; ready/indexed2/available1 with exact snp2.1#s10 (gāthā233), paired Pāli and Sinhala and native kn-snp-2/1-3/pali and /sinh links. Actual SI switch retains reference/count, Sinhala first and localized links; actual PI switch retains reference/count, Pāli first and localized links. No horizontal overflow across all three; managed public WebGL not independently demonstrated.",
+      "public_native_3d": false,
+      "hosting_html": "Exact source HTML after known appended host script removal. Four compiled JS/CSS and 264 external assets exact."
+    },
+    "name": "Receipt-readiness, retry, and three-language inspector parity",
+    "adding_corpus_units": false,
+    "total_quarantined": 16879,
+    "prior_verified_edges_unchanged": 23843,
+    "prior_receipts_unchanged": 13099,
+    "source_data_changed": false,
+    "site_deployed_at": "2026-12-23T16:35:25.750653Z",
+    "site_archive_bytes": 889092,
+    "site_archive_sha256": "00402fcfa6eea323836d90ad61c05b27c893b270cd50b95b7d895915fa17015b",
+    "site_storage_bytes": 1443840,
+    "site_storage_sha256": "63d0c55248fdfb4783525d1c935b98a1b416d41eb1bf6f00918a54b6104b1b46",
+    "prior_release": {
+      "code_commit": "91e432cece0696679ce6d5bc06cace86b70a6d5e",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_b3827758aa5c81919e54fc2f226bd1c3",
+      "completed_at": "2026-12-23T15:44:42.600210Z"
+    },
+    "last_corpus_unit": "kn-ja-nipata-21-kunala",
+    "worker_budget_utilization": 0.7686982608695652,
+    "anonymous_assets_verified": 265,
+    "live_assets_verified": 264,
+    "live_alias_acceptance": "26/26 actual live HTTP MCP multilingual alias probes returned their exact expected stable IDs.",
+    "new_canonical_entities": 0,
+    "new_verified_mentions": 0,
+    "new_scoped_semantic_claims": 0,
+    "new_quarantined_candidates": 0,
+    "pull_request": 22,
+    "rotation_advanced": true,
+    "rotation_next_index": 0,
+    "ontology_changed": false,
+    "corpus_queue_changed": false,
+    "local_tests": {
+      "python": 207,
+      "web": 278,
+      "mcp": 23,
+      "sharding": 7,
+      "native_helpers": 8
+    },
+    "anonymous_asset_tree": {
+      "public_and_code_tree": "a5169f71b4c3ffc36c7813c47ab2ee437694a1a4",
+      "files_each": 265,
+      "public_raw_routes_exact": 265
+    },
+    "live_validation": {
+      "total_routes": 270,
+      "mandatory_exact": 268,
+      "both_html_normalized_exact": true,
+      "mcp_queries": 292,
+      "receipt_occurrences": 788
+    }
   }
 }

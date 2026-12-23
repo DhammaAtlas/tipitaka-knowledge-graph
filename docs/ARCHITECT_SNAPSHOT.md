@@ -218,3 +218,7 @@ Current deployed corpus includes Asītinipāta closing as its 80th physical pack
 ## Current verified ontology release · v113 (23 Dec 2026)
 
 Ontology coverage increases to107 canonical headwords (85 contextual phrases), while retaining all80 existing physical packs/13,099 exact bilingual receipts. 23,843 verified links,931 scoped semantic claims,129 cross-text hubs,12 canonical books. The corpus queue remains unchanged (last corpus v112). Immutable asset tree `a5169f71b4c3ffc36c7813c47ab2ee437694a1a4`, manifest `86c25fee643df7db8cf9783eef09ce2bbb028b2d08313500a0339e031415fc2e`; Web19,489, MCP12,359, Worker882,530 gzip. 292/292 local/live MCP checks with788 occurrences; exact main native CI and live browser acceptance, no universal FPS claim. Historical architecture and verifier-generated candidate scope retained.
+
+## Current verified receipt-readiness release · v114 (23 Dec 2026)
+
+Receipt availability separates indexed versus hydrated evidence with localized explicit load/retry, stable exact source links, and no false absence; native 3-size/3-locale acceptance. Same 107 canonical/85 contextual,80 packs,12 canonical books,13,099 exact receipts,23,843 verified links,931 semantic claims and129 cross-text hubs. Immutable tree `a5169f71b4c3ffc36c7813c47ab2ee437694a1a4`, manifest `86c25fee643df7db8cf9783eef09ce2bbb028b2d08313500a0339e031415fc2e`; Web19,489, MCP12,359, Worker884,003 gzip. 292/292 live MCP,788 occurrences; all prior receipts and verified edges unchanged. No corpus queue change or universal FPS claim.
