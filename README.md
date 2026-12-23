@@ -33,16 +33,16 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 12 |
-| Physical collection shards | 78 |
-| Verified connected nodes | 14,309 |
-| Verified edges | 23,013 |
-| Structural edges | 13,926 |
-| Lexical mentions | 8,180 |
-| Semantic claim receipts | 907 |
-| Distinct directed semantic triples | 547 |
-| Distinct semantic supporting receipts | 799 |
-| Exact bilingual receipts | 12,583 |
-| Quarantined candidates | 16,258 |
+| Physical collection shards | 79 |
+| Verified connected nodes | 14,602 |
+| Verified edges | 23,406 |
+| Structural edges | 14,218 |
+| Lexical mentions | 8,272 |
+| Semantic claim receipts | 916 |
+| Distinct directed semantic triples | 552 |
+| Distinct semantic supporting receipts | 805 |
+| Exact bilingual receipts | 12,872 |
+| Quarantined candidates | 16,538 |
 | Canonical entities | 95 |
 | Contextual phrases | 87 |
 | Cross-text hubs | 118 |
@@ -134,6 +134,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Paññāsanipāta (`jat-18`) | 182 | 317 | 16 | 116 | 197 |
 | Saṭṭhinipāta (`jat-19`) | 133 | 202 | 11 | 56 | 99 |
 | Sattatinipāta (`jat-20`) | 184 | 256 | 13 | 57 | 154 |
+| Asītinipāta · stories 1–3 (`jat-21`) | 289 | 393 | 9 | 92 | 280 |
 
 </details>
 

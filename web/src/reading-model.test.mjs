@@ -36,3 +36,9 @@ test('all reviewed conditions in the ontology have a Sinhala rendering',async t=
   assert.equal(view.originalConditions.length,0,x.ref);
  }
 });
+test('Asītinipāta reviewed scopes appear in Sinhala without mixed-language fallback',async()=>{
+ const text=await readFile(new URL('../../graph/suttanipata_semantic_rules.tsv',import.meta.url),'utf8');
+ const scopes=text.split('\n').filter(line=>line.startsWith('jat21.')).map(line=>line.split('\t')[4]);
+ assert.equal(scopes.length,9);
+ for(const scope of scopes){const localized=editorialDisplay({editorial_scope:scope},'si');assert.match(localized.visibleScope,/[\u0d80-\u0dff]/);assert.equal(localized.originalScope,'');assert.equal(editorialDisplay({editorial_scope:scope},'en').visibleScope,scope);}
+});

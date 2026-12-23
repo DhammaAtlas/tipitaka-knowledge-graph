@@ -849,3 +849,44 @@ def build_jataka_sattati(raw,_crosswalk=None):
     if heading or pending or not closed or story!=2 or next_number!=3825 or len(segments)!=184 or summaries!=1:raise ValueError('Incomplete Sattatinipāta scope')
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=184,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=1)
 
+
+def build_jataka_asiti_opening(raw,_crosswalk=None):
+    """Asītinipāta stories 1–3 only; Kuṇāla's prose/verse alignment is not covered."""
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-18'
+    def pair(p,i):return tuple(pages[p][l]['entries'][i] for l in ('pali','sinh'))
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x['text']==t for x,t in zip(pair(p,i),texts))
+    if book.get('filename')!=file or len(pages)!=112 or not exact(52,0,'heading',3,('21. අසීතිනිපාතො','21. අසීති නිපාතය')) or not exact(80,6,'heading',1,('4. කුණාලජාතකං.','4. කුණාල ජාතකය')):
+        raise ValueError('Unexpected Asītinipāta opening subleaf boundaries')
+    openings=[('1. චුල්ලහංසජාතකං.','1. චුල්ලහංස ජාතකය'),('2. මහාහංසජාතකං.','2. මහාහංස ජාතකය'),('3. සුධාභොජනජාතකං.','3. සුධාභෝජන ජාතකය')]
+    closures=[('චුල්ලහංසජාතකං.','චූලහංස ජාතක යි.'),('මහාහංසජාතක යි.','මහාහංස ජාතක යි.'),('සුධාභොජනජාතකං.','සුධාභෝජන ජාතක යි.')]
+    starts=[(52,1),(59,3),(68,10)];ends=[(59,2),(68,9),(80,5)];counts=[88,103,98]
+    cid='jat21-vagga-01';chapters=[dict(id=cid,number=1,pali='අසීතිනිපාතො',sinhala='අසීති නිපාතය',english='Asītinipāta')]
+    segments=[];suttas=[];pending=[];heading=None;story=0;next_number=3825
+    for p in range(52,81):
+        page=pages[p];a,b=(page[l]['entries'] for l in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Asītinipāta lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if pos==(52,0):continue
+            if pos>=(80,6):break
+            m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if pos in starts:
+                story+=1
+                if heading or pending or story!=starts.index(pos)+1 or not exact(p,i,'heading',1,openings[story-1]) or not m or not n:raise ValueError('Asītinipāta story heading mismatch')
+                heading=(p,i,title(m[2]),title(n[2]))
+            elif pos in ends:
+                if not heading or story!=ends.index(pos)+1 or not exact(p,i,'centered',1,closures[story-1]) or len(pending)!=counts[story-1]:raise ValueError('Asītinipāta story closure mismatch')
+                hp,hi,pa,si=heading;ref=f'jat21.{story}';first=pending[0]
+                suttas.append(dict(id=ref,chapter_id=cid,pali=pa,sinhala=si,english=roman(pa),heading_anchor=native_anchor(file,(hp,hi)),anchor_origin='bjt_heading_fallback',segment_count=len(pending),first_segment_ref=f"{ref}#s{first['native_verse_number']}",bjt_anchor=first['bjt_anchor']))
+                for row in pending:segments.append(dict(id=f"{ref}#s{row['native_verse_number']}",sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**row))
+                pending=[];heading=None
+            else:
+                # The pinned Sinhala 3941 lacks its period; parse only the native number,
+                # never modify the receipt's original Pāli or Sinhala string.
+                n=n or (re.fullmatch(r'(3941) (\S[\s\S]*)',y['text']) if pos==(61,8) else None)
+                if not heading or x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m or not n or m[1]!=n[1] or int(m[1])!=next_number:
+                    raise ValueError(f'Unaligned Asītinipāta stanza {p}-{i}')
+                pending.append(dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=next_number,pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos)));next_number+=1
+    if heading or pending or story!=3 or next_number!=4114 or len(segments)!=289:raise ValueError('Incomplete Asītinipāta stories 1–3')
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=289,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)

@@ -182,16 +182,16 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 12 |
-| Physical collection shards | 78 |
-| Verified connected nodes | 14,309 |
-| Verified edges | 23,013 |
-| Structural edges | 13,926 |
-| Lexical mentions | 8,180 |
-| Semantic claim receipts | 907 |
-| Distinct directed semantic triples | 547 |
-| Distinct semantic supporting receipts | 799 |
-| Exact bilingual receipts | 12,583 |
-| Quarantined candidates | 16,258 |
+| Physical collection shards | 79 |
+| Verified connected nodes | 14,602 |
+| Verified edges | 23,406 |
+| Structural edges | 14,218 |
+| Lexical mentions | 8,272 |
+| Semantic claim receipts | 916 |
+| Distinct directed semantic triples | 552 |
+| Distinct semantic supporting receipts | 805 |
+| Exact bilingual receipts | 12,872 |
+| Quarantined candidates | 16,538 |
 | Canonical entities | 95 |
 | Contextual phrases | 87 |
 | Cross-text hubs | 118 |

@@ -588,3 +588,31 @@ export function buildJatakaSattatiMap(book){
  if(heading||pending.length||!closed||story!==2||next!==3825||map.size!==184||summaries!==1)bad();return map;
 }
 
+
+export function buildJatakaAsitiOpeningMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Asītinipāta opening alignment.');};
+ const pair=(p,i)=>['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries?.[i]);
+ const exact=(p,i,type,level,texts)=>pair(p,i).every((x,i)=>x?.type===type&&x?.level===level&&x?.text===texts[i]);
+ if(book?.filename!=='kn-jat-18'||book.pages?.length!==112||!exact(52,0,'heading',3,['21. අසීතිනිපාතො','21. අසීති නිපාතය'])||!exact(80,6,'heading',1,['4. කුණාලජාතකං.','4. කුණාල ජාතකය']))bad();
+ const openings=[['1. චුල්ලහංසජාතකං.','1. චුල්ලහංස ජාතකය'],['2. මහාහංසජාතකං.','2. මහාහංස ජාතකය'],['3. සුධාභොජනජාතකං.','3. සුධාභෝජන ජාතකය']];
+ const closures=[['චුල්ලහංසජාතකං.','චූලහංස ජාතක යි.'],['මහාහංසජාතක යි.','මහාහංස ජාතක යි.'],['සුධාභොජනජාතකං.','සුධාභෝජන ජාතක යි.']];
+ const starts=['52-1','59-3','68-10'],ends=['59-2','68-9','80-5'],counts=[88,103,98];
+ const map=new Map();let story=0,next=3825,heading=false,pending=[];
+ for(let p=52;p<=80;p++){
+  const a=book.pages[p].pali.entries,b=book.pages[p].sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   const y=b[i],pos=p+'-'+i;if(pos==='52-0')continue;if(p===80&&i>=6)break;
+   const m=numbered.exec(x.text),n=numbered.exec(y.text)||(pos==='61-8'?/^(3941) (\S[\s\S]*)$/.exec(y.text):null);
+   if(starts.includes(pos)){
+    story++;if(heading||pending.length||story!==starts.indexOf(pos)+1||!m||!n||!exact(p,i,'heading',1,openings[story-1]))bad();heading=true;
+   }else if(ends.includes(pos)){
+    if(!heading||story!==ends.indexOf(pos)+1||pending.length!==counts[story-1]||!exact(p,i,'centered',1,closures[story-1]))bad();
+    for(const {v,pair} of pending){const sutta_ref='jat21.'+story+'#s'+v;map.set(sutta_ref,{...pair,sutta_ref});}pending=[];heading=false;
+   }else{
+    if(!heading||x.type!=='gatha'||x.level!==1||y.type!=='paragraph'||!m||!n||m[1]!==n[1]||+m[1]!==next)bad();
+    pending.push({v:next,pair:{bjt_anchor:'kn-jat-18/'+pos,pali:x.text,sinhala:y.text}});next++;
+   }
+  }
+ }
+ if(heading||pending.length||story!==3||next!==4114||map.size!==289)bad();return map;
+}
