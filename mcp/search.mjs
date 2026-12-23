@@ -39,6 +39,18 @@ const aliases={
   noble_truths:['cattari ariyasaccani','cattāri ariyasaccāni'],
   eightfold_path:['ariya atthangika magga','ariyo aṭṭhaṅgiko maggo'],
   fetters:['samyojana','saṃyojana','sanyojana'],
+  karuna:['karuṇā', 'karuna'],
+  mudita:['muditā', 'mudita'],
+  patience:['khanti'],
+  hiri:['hiri'],
+  ottappa:['ottappa'],
+  piti:['pīti', 'piti'],
+  passaddhi:['passaddhi'],
+  clear_comprehension:['sampajañña', 'sampajanna', 'sampajāna'],
+  asava:['āsava', 'asava'],
+  vimutti:['vimutti'],
+  right_speech:['sammāvācā', 'sammavaca', 'samma vaca'],
+
   ill_will:['vyāpāda','byāpāda','ව්‍යාපාද','බ්‍යාපාද'],
 };
 export const key=x=>String(x??'').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();

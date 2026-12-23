@@ -1,3 +1,25 @@
+# Third canonical expansion: ethical qualities, meditative factors and right speech (candidate)
+
+No new source or pack is added in this rotation. All 78 existing physical packs and 12,583 exact bilingual receipts are rescanned for 95 canonical headwords: ten new stable IDs and the existing patience (khanti) ID promoted, preserving all 22,831 previously verified edge objects. Counts below describe the deterministic candidate, not a public release.
+
+| ID | Pāli | Sinhala | Verified example | Lexical mentions / held |
+|---|---|---|---|---:|
+| karuna | karuṇā | කරුණාව | snp1.3#s39 | 4 / 8 |
+| mudita | muditā | මුදිතාව | snp1.3#s39 | 1 / 0 |
+| patience (promoted) | khanti | ඉවසීම | dhp399 | 17 / 49 |
+| hiri | hiri | හිරිය | iti42#s02 | 15 / 17 |
+| ottappa | ottappa | ඔත්තප්පය | iti42#s02 | 12 / 2 |
+| piti | pīti | ප්‍රීතිය | dhp200 | 38 / 21 |
+| passaddhi | passaddhi | සංහිඳීම | ud8.4#s03 | 5 / 1 |
+| clear_comprehension | sampajañña | සම්පජඤ්ඤය | dhp293 | 9 / 20 |
+| asava | āsava | ආස්‍රව | dhp226 | 61 / 52 |
+| vimutti | vimutti | විමුක්තිය | iti104#s05 | 14 / 20 |
+| right_speech | sammāvācā | සම්මා වාචාව | iti71#s08 | 1 / 1 |
+
+Exact independently matching normalized whole tokens or contiguous multi-token phrases are required. Mudita the monk (thag4.12#s05), ordinary adjectival gladness (thag70.1#s26), bare Sinhala fear in ottappa, ordinary drink in āsava, and generic speech without the explicit sammāvācā form are not licensed by the new rules. Right speech at iti71#s08 is a lexical receipt; the following stanza explains a good destination for a wider set of deeds, and was not turned into a single-factor semantic claim. Pīti includes explicitly attested joy, not necessarily one awakening factor in every context; vimutti likewise does not identify every liberation with final Nibbāna.
+
+Five exact fingerprint-scoped semantic claims: dhp293 (clear comprehension and the stated sustained practice quells taints), iti47#s05 (combined practice dispels darkness glossed as delusion), ud8.4#s03 (tranquillity occurs in the stated chain ending suffering), and iti42#s02 (hiri and ottappa jointly named bright/wholesome qualities, explicit Sinhala BJT gloss). Conditions are bilingual and delimit the claim; no mere co-occurrence or inferred reversal. The report includes every pack even when a headword has no approved matches. Candidate total 23,013 verified links, 907 semantic claims, 118 cross-text hubs, 95 canonical and 87 contextual nodes, 16258 quarantined entries; no new source or corpus. The 177 new lexical attestations and five semantic claims are additions only, not replacements.
+
 # Second canonical expansion: doctrinal bundles and views (candidate)
 
 This release adds no BJT source, physical pack or receipt. All 76 existing packs are scanned with 84 canonical targets; nine distinct IDs are new and one existing stable contextual ID is promoted. The reviewed scope is deliberately narrow:

@@ -18,9 +18,9 @@ class OntologyHeadwordTest(unittest.TestCase):
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':b[0]},key),(True,True))
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':''},key),(True,False))
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':'','sinhala':b[0]},key),(False,True))
-        self.assertEqual(len(CANONICAL_TERMS),84)
-        self.assertEqual(set(NEW_LABELS),{'rupa','sanna','upekkha','kamacchanda','sloth_torpor','restlessness_remorse','right_view','wrong_view','right_intention','awakening_factors','noble_truths','eightfold_path','fetters'})
-        self.assertEqual(set(EXACT_FORMS)-set(NEW_LABELS),{'consciousness','name_form','sense_bases','clinging','energy','ill_will','doubt'})
+        self.assertEqual(len(CANONICAL_TERMS),95)
+        self.assertEqual(set(NEW_LABELS),{'rupa','sanna','upekkha','kamacchanda','sloth_torpor','restlessness_remorse','right_view','wrong_view','right_intention','awakening_factors','noble_truths','eightfold_path','fetters','karuna','mudita','hiri','ottappa','piti','passaddhi','clear_comprehension','asava','vimutti','right_speech'})
+        self.assertEqual(set(EXACT_FORMS)-set(NEW_LABELS),{'consciousness','name_form','sense_bases','clinging','energy','ill_will','doubt','patience'})
         self.assertTrue(all(key in CANONICAL_PROMOTIONS for key in set(EXACT_FORMS)-set(NEW_LABELS)))
 
     def test_exact_headwords_do_not_match_unreviewed_compounds_or_glosses(self):
@@ -38,6 +38,11 @@ class OntologyHeadwordTest(unittest.TestCase):
               ('noble_truths','චත්තාරි','සතර ආර්ය සත්යයෝ',(False,True)),
               ('eightfold_path','අට්ඨඞ්ගිකො','අරීඅටඟි මඟ',(False,True)),
               ('awakening_factors','බොජ්ඣඞ්ගා','බෝධ්යඞ්ග සත',(False,True)),
+              ('mudita','මුදිතො','මුදිත',(False,False)),
+              ('ottappa','ඔත්තප්පී','බිය',(True,False)),
+              ('right_speech','වාචං','යහපත් වචන',(False,True)),
+              ('asava','ආසවා','මත්පැන්',(True,False)),
+              ('passaddhi','පස්සද්ධි','සංහිඳීම',(True,True)),
             ]:
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':pa,'sinhala':si},key),expected,(pack.id,key))
 
@@ -45,7 +50,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         held=json.loads((ROOT/'graph/needs_review.json').read_text())
-        candidates={('dhp148','rupa'),('ud8.9#s04','sanna'),('ud1.1#s02','consciousness'),('ud1.1#s02','name_form'),('ud1.1#s02','sense_bases'),('ud1.1#s02','clinging'),('dhp112','energy'),('snp1.3#s39','upekkha'),('snp5.14#s02','kamacchanda'),('ud4.1#s16','ill_will'),('iti111#s04','doubt'),('iti111#s04','sloth_torpor'),('iti111#s04','restlessness_remorse'),('dhp319','right_view'),('dhp318','wrong_view'),('dhp12','right_intention'),('khp4#s07','awakening_factors'),('khp4#s04','noble_truths'),('khp4#s08','eightfold_path'),('dhp31','fetters')}
+        candidates={('dhp148','rupa'),('ud8.9#s04','sanna'),('ud1.1#s02','consciousness'),('ud1.1#s02','name_form'),('ud1.1#s02','sense_bases'),('ud1.1#s02','clinging'),('dhp112','energy'),('snp1.3#s39','upekkha'),('snp5.14#s02','kamacchanda'),('ud4.1#s16','ill_will'),('iti111#s04','doubt'),('iti111#s04','sloth_torpor'),('iti111#s04','restlessness_remorse'),('dhp319','right_view'),('dhp318','wrong_view'),('dhp12','right_intention'),('khp4#s07','awakening_factors'),('khp4#s04','noble_truths'),('khp4#s08','eightfold_path'),('dhp31','fetters'),('snp1.3#s39','karuna'),('snp1.3#s39','mudita'),('dhp399','patience'),('iti42#s02','hiri'),('iti42#s02','ottappa'),('dhp200','piti'),('ud8.4#s03','passaddhi'),('dhp293','clear_comprehension'),('dhp226','asava'),('iti104#s05','vimutti'),('iti71#s08','right_speech')}
         accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
         self.assertLessEqual(candidates,accepted)
         self.assertTrue(all(key not in accepted for key in SENSE_OVERLAP))
@@ -55,7 +60,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertEqual({graph['record_metadata'][ref]['collection'] for ref,term in accepted if term=='sense_bases'},{'ud'})
         self.assertEqual(report['integrity_audit']['status'],'passed')
         self.assertEqual(report['total_exact_receipts'],12583)
-        self.assertEqual(report['node_tiers']['canonical'],84)
+        self.assertEqual(report['node_tiers']['canonical'],95)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
 
@@ -76,7 +81,7 @@ class OntologyHeadwordTest(unittest.TestCase):
                for e in graph['edges']}
         for key in [('dhp319','right_view','good_destiny','leads_to'),
                     ('dhp318','wrong_view','bad_destiny','leads_to'),
-                    ('dhp31','appamada','fetters','quells')]:
+                    ('dhp31','appamada','fetters','quells'),('dhp293','clear_comprehension','asava','quells'),('iti47#s05','clear_comprehension','moha','quells'),('ud8.4#s03','passaddhi','ending_suffering','leads_to'),('iti42#s02','hiri','kusala','described_as'),('iti42#s02','ottappa','kusala','described_as')]:
             edge=edges[key]
             self.assertEqual(edge['evidence_gate'],'reviewed_bilingual_fingerprint')
             self.assertTrue(edge['editorial_conditions'])

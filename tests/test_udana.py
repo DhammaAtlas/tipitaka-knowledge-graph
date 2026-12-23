@@ -44,8 +44,8 @@ class CombinedPipelineTests(unittest.TestCase):
 
     def test_cross_text_shared_ids_and_counts(self):
         sem=[e for e in self.graph['edges'] if e['relation_type'] not in ('mentions','part_of')]
-        self.assertEqual(sum(e['sutta_ref'].startswith('dhp') for e in sem),80)
-        self.assertEqual(sum(e['sutta_ref'].startswith('ud') for e in sem),27)
+        self.assertEqual(sum(e['sutta_ref'].startswith('dhp') for e in sem),81)
+        self.assertEqual(sum(e['sutta_ref'].startswith('ud') for e in sem),28)
         tanha={e['sutta_ref'][:2] for e in sem if e['source_id']=='tanha'}
         self.assertTrue({'dh','ud'} <= tanha)
         self.assertEqual(sum(n['id']=='tanha' for n in self.graph['nodes']),1)

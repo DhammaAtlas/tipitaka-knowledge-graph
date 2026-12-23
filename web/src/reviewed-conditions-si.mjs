@@ -673,6 +673,11 @@ export const backfillConditionsSi=Object.freeze({
   "The corresponding Mahābodhi stanza associates the people’s happiness with the ruler’s righteous conduct; this is social welfare in the royal-conduct analogy.": "මහාබෝධි කතාවේ අනුරූප ගාථාව රජුගේ දැහැමි හැසිරීම රටවැසියන්ගේ සැප සමඟ සම්බන්ධ කරයි. මෙය රාජ්‍ය පාලනයේ සමාජ සෙත පිළිබඳ උපමාවකි.",
   "The tree comparison describes a ruler who governs justly as enjoying the fruit of his domain while it avoids ruin. Welfare means material and civic flourishing in this story.": "ගස පිළිබඳ උපමාව අනුව දැහැමි ලෙස රට පාලනය කරන රජු එහි ඵලය ලබන අතර රට විනාශ නොවේ. මෙහි සෙත යනු කතාවේ ද්‍රව්‍යමය හා සමාජ දියුණුවයි.",
   "The verse says an unrighteous ruler who harms restrained ascetics acts contrary to heaven; this is specifically that violent conduct, not a classification of every injury.": "සංවර සම්පන්න පැවිද්දන්ට හිංසා කරන නොදැහැමි රජු ස්වර්ගයට විරුද්ධව හැසිරෙන බව ගාථාව දක්වයි. මෙය එම හිංසාකාරී හැසිරීමට අදාළයි.",
+  "This is conditioned on constant mindfulness of the body, avoiding what is not to be done, and diligence in what is to be done; not clear comprehension alone.": "කායගතාසතිය නිරතුරුව වැඩීම, නොකළ යුතු දේ නොකිරීම සහ කළ යුතු දේහි වීර්යවත් වීම යන තත්ත්වයන් යටතේය; සම්පජඤ්ඤය පමණක් නොවේ.",
+  "The practitioner is awake, mindful, clearly comprehending, concentrated, glad, confident and investigates Dhamma at appropriate times; this is not an isolated-factor guarantee.": "නිදි දුරු කිරීම, සිහිය, සම්පජඤ්ඤය, සමාධිය, ප්‍රමුදිත බව, ප්‍රසන්න බව සහ සුදුසු කල ධර්මය විමසීම සමඟය; තනි සාධකයක ප්‍රතිඵලයක් නොවේ.",
+  "The sequence begins with non-dependence and absence of agitation, then no inclination, no coming or going, and no death or rebirth. This is a scoped chain, not direct causality or a guarantee from ordinary relaxation.": "අනිශ්‍රිත බව සහ කම්පනය නැති වීමෙන් ආරම්භ වී නැමීම, ඒම යාම හා ච්‍යුති උපපත්තිය නැති වීම දක්වා යන අනුක්‍රමයයි; සාමාන්‍ය සැහැල්ලුවෙන් සෘජුව දුක අවසන් වන බවක් නොවේ.",
+  "The pair is described together as protecting the world, in the stated context of recognizing familial and social boundaries. Ordinary embarrassment is not asserted to be wholesome.": "ලජ්ජාව හා පවට බිය යන යුගලය ලෝකය පාලනය කරන බව නෑකම් හා සමාජ සීමා සලකා දක්වයි; සාමාන්‍ය ලැජ්ජාව සියල්ල කුසල නොවේ.",
+  "The pair is described together as protecting the world, in the stated context of recognizing familial and social boundaries. Ordinary fear is not asserted to be wholesome.": "ලජ්ජාව හා පවට බිය යන යුගලය ලෝකය පාලනය කරන බව නෑකම් හා සමාජ සීමා සලකා දක්වයි; සාමාන්‍ය බිය සියල්ල කුසල නොවේ.",
 });
 
 export const culavaggaScopesSi=Object.freeze({
@@ -706,4 +711,8 @@ export const culavaggaScopesSi=Object.freeze({
   "Sūciloma's answer ties dispelling the defilements under discussion to knowing their source. Lust is one of the defilements named in verse 273.": "සූචිලෝම පිළිතුර අදාළ කෙලෙසුන්ගේ මූලය දැනීම ඒවා දුරු කිරීම සමඟ සම්බන්ධ කරයි. 273 ගාථාවේ රාගය ඒ අතර නම් කරයි.",
   "The Boat Discourse connects practising in line with a Teaching one has understood with attaining happiness.": "නාවා සූත්‍රය අවබෝධ කළ දහමට අනුව පිළිපැදීම සැප ලැබීම සමඟ සම්බන්ධ කරයි.",
   "The discourse on proper conduct says that the wisdom and learning of a rash, heedless person do not grow.": "නිසි හැසිරීම ගැන විමසන සූත්‍රය සැහැසි, පමා වූ පුද්ගලයාගේ ප්‍රඥාව හා ශ්‍රැතය නොවැඩෙන බව පවසයි.",
+  "The verse says the taints end for mindful and clearly comprehending practitioners.": "සිහිය හා සම්පජඤ්ඤය ඇති වඩන්නන්ගේ ආස්‍රවයෝ ක්ෂය වන බව ගාථාව දක්වයි.",
+  "The verse describes dispelling darkness, explained as delusion in BJT Sinhala, in a combined practice.": "එකමුතු පුහුණුවකදී මොහඳුර නසන බව සිංහල බුද්ධ ජයන්ති පාඨය පැහැදිලි කරයි.",
+  "Tranquillity occurs within the stated sequence terminating in the end of suffering.": "සංහිඳීම දුක කෙළවර වන බව දක්වන සූත්‍රයේ අනුක්‍රමයේ එක් පියවරකි.",
+  "The discourse names moral shame and moral caution as the two bright qualities, glossed as wholesome in BJT Sinhala.": "හිරි හා ඔත්තප්ප යන දෙකම ශුක්ල හෙවත් කුසල ධර්ම ලෙස සිංහල පාඨය හඳුන්වයි.",
 });

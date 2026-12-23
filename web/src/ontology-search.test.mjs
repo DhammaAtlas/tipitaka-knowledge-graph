@@ -15,6 +15,10 @@ const expected=[
  ['wrong_view','micchādiṭṭhi','මිථ්‍යා දෘෂ්ටිය'],['right_intention','sammāsaṅkappa','සම්මා සංකප්පය'],
  ['awakening_factors','satta bojjhaṅgā','සත් බොජ්ඣංග'],['noble_truths','cattāri ariyasaccāni','චතුරාර්ය සත්‍යය'],
  ['eightfold_path','ariyo aṭṭhaṅgiko maggo','ආර්ය අෂ්ටාංගික මාර්ගය'],['fetters','saṃyojana','සංයෝජන'],
+ ['karuna','karuṇā','කරුණාව'],['mudita','muditā','මුදිතාව'],['patience','khanti','ඉවසීම'],
+ ['hiri','hiri','හිරිය'],['ottappa','ottappa','ඔත්තප්පය'],['piti','pīti','ප්‍රීතිය'],
+ ['passaddhi','passaddhi','සංහිඳීම'],['clear_comprehension','sampajañña','සම්පජඤ්ඤය'],
+ ['asava','āsava','ආස්‍රව'],['vimutti','vimutti','විමුක්තිය'],['right_speech','sammāvācā','සම්මා වාචාව'],
 ];
 test('promoted and added canonical headwords remain searchable in all scripts',()=>{
  for(const [id,roman,sinhala] of expected){

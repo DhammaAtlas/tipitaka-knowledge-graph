@@ -323,6 +323,10 @@
     {"id":"path-jat-satthi-kamma-suffering","tool":"find_sutta_path","args":{"from_concept":"kamma","to_concept":"dukkha","directed":true,"collection":"jat-19"},"expect":{"kind":"path","first":["kamma","leads_to","dukkha","jat19.2#s3618"],"direction":"forward"}},
     {"id":"receipt-jat-sattati-first","tool":"get_verse_receipt","args":{"ref":"jat20.1#s3641","collection":"jat-20"},"expect":{"kind":"receipt","ref":"jat20.1#s3641","anchor":"kn-jat-18/34-2"}},
     {"id":"receipt-jat-sattati-last","tool":"get_verse_receipt","args":{"ref":"jat20.2#s3824","collection":"jat-20"},"expect":{"kind":"receipt","ref":"jat20.2#s3824","anchor":"kn-jat-18/51-6"}},
-    {"id":"path-jat-sattati-parental-care-happiness","tool":"find_sutta_path","args":{"from_concept":"parental_care","to_concept":"sukha","directed":true,"collection":"jat-20"},"expect":{"kind":"path","first":["parental_care","leads_to","sukha","jat20.2#s3786"],"direction":"forward"}}
+    {"id":"path-jat-sattati-parental-care-happiness","tool":"find_sutta_path","args":{"from_concept":"parental_care","to_concept":"sukha","directed":true,"collection":"jat-20"},"expect":{"kind":"path","first":["parental_care","leads_to","sukha","jat20.2#s3786"],"direction":"forward"}},
+    {"id":"ontology3-search-sampajanna","tool":"search_concepts","args":{"query":"sampajanna"},"expect":{"kind":"search","first":"clear_comprehension"}},
+    {"id":"ontology3-search-right-speech","tool":"search_concepts","args":{"query":"samma vaca"},"expect":{"kind":"search","first":"right_speech"}},
+    {"id":"ontology3-path-comprehension-taints","tool":"find_sutta_path","args":{"from_concept":"clear_comprehension","to_concept":"asava","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["clear_comprehension","quells","asava","dhp293"],"direction":"forward"}},
+    {"id":"ontology3-compare-compassion","tool":"compare_concept_across_texts","args":{"concept_id":"karuna","collection":"snp","limit":50},"expect":{"kind":"compare","books":["snp"],"examples":{"snp":["snp1.3#s39"]}}}
   ]
 }
