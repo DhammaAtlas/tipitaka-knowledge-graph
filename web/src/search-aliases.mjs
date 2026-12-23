@@ -1,6 +1,7 @@
 import {key} from './logic.mjs';
 const compact=x=>key(x).replace(/[\s_-]+/g,'');
 const romanAliases=Object.freeze({
+  parental_care:["matapitupāricariyā","mātāpitu pāricariyā","matapituparicariya"],parental_neglect:["mātāpitu aparicariyā","matapituaparicariya"],
   nibbana:['nirvana'],dosa:['dvesa','dvesha','patigha'],panna:['prajna','prajna wisdom'],
   samadhi:['samadhi'],tanha:['trsna','trishna'],kamma:['karma'],dukkha:['duhkha'],
   sati:['smrti'], sankhara:['samskara'], name_form:['namarupa','nama rupa'],

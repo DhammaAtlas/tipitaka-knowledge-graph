@@ -180,7 +180,7 @@ try{
  assert.ok(await noOverflow());assert.deepEqual(errors,[]);assert.ok(requests>0);
  // Exercise the same relation family and book controls in the actual accessible SVG fallback.
  const noWebGL=await command('Page.addScriptToEvaluateOnNewDocument',{source:`const __canvasContext=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){if(['webgl','webgl2','experimental-webgl'].includes(kind))return null;return __canvasContext.call(this,kind,...args);};`});
- await command('Page.navigate',{url:new URL('?collection=ud&relation=causal&lang=en',base).href});await wait("document.querySelector('.galaxy-fallback svg')&&Number(document.querySelector('.sacred').dataset.visibleVerifiedEdges)>0");
+ await command('Page.navigate',{url:new URL('?collection=ud&relation=causal&lang=en',base).href});await wait("document.querySelector('.galaxy-fallback svg path')&&document.querySelector('.galaxy-fallback-choices button')&&Number(document.querySelector('.sacred').dataset.visibleVerifiedEdges)>0");
  assert.equal(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"),'0');assert.ok(await evaluate("document.querySelector('.galaxy-fallback svg path')!==null"));assert.ok(await evaluate("document.querySelector('.galaxy-fallback-choices button')!==null"));assert.ok(await noOverflow());assert.deepEqual(await englishLeak(),[]);
  await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:noWebGL.identifier});
 

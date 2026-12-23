@@ -1,5 +1,7 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  parental_care:["mātāpitu pāricariyā","matapituparicariya","parental service"],
+  parental_neglect:["mātāpitu aparicariyā","matapituaparicariya"],
   nibbana:['Nirvāṇa','නිවන','නිර්වාණය','නිර්වාණ'],
   dukkha:['Unsatisfactoriness','දුක්'],
   tanha:['Thirst','තෘෂ්ණාව','තණ්හාව'],

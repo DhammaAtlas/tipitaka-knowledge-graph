@@ -133,6 +133,7 @@ if set(CANONICAL_TERMS)!=set(LABELS)|set(CANONICAL_PROMOTIONS):
 _PACK_TERMS={'ud':UD_MENTIONS,'iti':ITI_MENTIONS}
 TERMS={p.adapter:{**CANONICAL_TERMS,**_PACK_TERMS.get(p.adapter,{})} for p in PACKS}
 PHRASE_LABELS={'dhp':LABELS_V3,'ud':UD_LABELS_V5,'iti':ITI_LABELS,'snp':{},'snp-2':{},'snp-3':{},'snp-4':{},'snp-5':{},'khp':{},'thag':{},'thag-2':{},'thag-3':{},'thag-4':{},'thag-5':{},'thag-6':{},'thag-7':{},'thag-8':{},'thag-9':{},'thag-10':{}}
+PHRASE_LABELS['jat-20']={'parental_care':('මවුපිය උපස්ථානය','මාතාපිතුපාරිචරියා'),'parental_neglect':('මවුපිය උපස්ථාන නොකිරීම','මාතාපිතුඅපරිචරියා')}
 # Promotions change metadata only; existing corpus labels and rules remain authoritative.
 for _promoted_id,_expected_pali in CANONICAL_PROMOTIONS.items():
     _phrase_forms=[pa for labels in PHRASE_LABELS.values() for key,(_,pa) in labels.items() if key==_promoted_id]
@@ -174,6 +175,7 @@ FINGERPRINT_RULES['thig-5']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startsw
 FINGERPRINT_RULES['thig-6']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig104.')}
 FINGERPRINT_RULES['thig-7']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig105.')}
 FINGERPRINT_RULES['thig-8-11']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig106.')}
+FINGERPRINT_RULES['jat-20']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat20.')}
 FINGERPRINT_RULES['jat-19']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat19.')}
 FINGERPRINT_RULES['jat-18']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat18.')}
 FINGERPRINT_RULES['jat-17']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat17.')}
@@ -220,7 +222,7 @@ SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉත�
 
 SEGMENT_TEXT['thig-3-4']=SEGMENT_TEXT['thig-5']=SEGMENT_TEXT['thig-6']=SEGMENT_TEXT['thig-7']=SEGMENT_TEXT['thig-8-11']=SEGMENT_TEXT['thig']
 
-SEGMENT_TEXT['jat-19']=SEGMENT_TEXT['jat-18']=SEGMENT_TEXT['jat-17']=SEGMENT_TEXT['jat-16']=SEGMENT_TEXT['jat-15']=SEGMENT_TEXT['jat-14']=SEGMENT_TEXT['jat-13']=SEGMENT_TEXT['jat-12']=SEGMENT_TEXT['jat-11']=SEGMENT_TEXT['jat-10']=SEGMENT_TEXT['jat-9']=SEGMENT_TEXT['jat-8']=SEGMENT_TEXT['jat-7']=SEGMENT_TEXT['jat-6']=SEGMENT_TEXT['jat-5']=SEGMENT_TEXT['jat-4']=SEGMENT_TEXT['jat-3']=SEGMENT_TEXT['jat-2']=SEGMENT_TEXT['jat']=('ජාතක','ජාතක ගාථාව')
+SEGMENT_TEXT['jat-20']=SEGMENT_TEXT['jat-19']=SEGMENT_TEXT['jat-18']=SEGMENT_TEXT['jat-17']=SEGMENT_TEXT['jat-16']=SEGMENT_TEXT['jat-15']=SEGMENT_TEXT['jat-14']=SEGMENT_TEXT['jat-13']=SEGMENT_TEXT['jat-12']=SEGMENT_TEXT['jat-11']=SEGMENT_TEXT['jat-10']=SEGMENT_TEXT['jat-9']=SEGMENT_TEXT['jat-8']=SEGMENT_TEXT['jat-7']=SEGMENT_TEXT['jat-6']=SEGMENT_TEXT['jat-5']=SEGMENT_TEXT['jat-4']=SEGMENT_TEXT['jat-3']=SEGMENT_TEXT['jat-2']=SEGMENT_TEXT['jat']=('ජාතක','ජාතක ගාථාව')
 SEGMENT_TEXT['cp']=('චරියාපිටක','චරියාපිටක කොටස')
 SEGMENT_TEXT['bv-closing']=SEGMENT_TEXT['bv-22-24']=SEGMENT_TEXT['bv-19-21']=SEGMENT_TEXT['bv-16-18']=SEGMENT_TEXT['bv-13-15']=SEGMENT_TEXT['bv-10-12']=SEGMENT_TEXT['bv-7-9']=SEGMENT_TEXT['bv-4-6']=SEGMENT_TEXT['bv-1-3']=SEGMENT_TEXT['bv']=('බුද්ධවංස','බුද්ධවංශ කොටස')
 SEGMENT_TEXT['pv-4']=SEGMENT_TEXT['pv-3']=SEGMENT_TEXT['pv-2']=SEGMENT_TEXT['pv']=('පෙතවත්ථු','ප්‍රේතවස්තු කොටස')

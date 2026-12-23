@@ -395,3 +395,23 @@ test('Saṭṭhinipāta source loader checks exact new-volume locator and scope'
  const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
  await assert.rejects(load({...locator,bjt_anchor:'kn-jat-18/34-2'}),/does not match/);
 });
+
+import {buildJatakaSattatiMap} from './jat-source.mjs';
+const sattatiRaw=readFileSync(new URL('../../data/raw/kn-jat-18.json',import.meta.url));
+test('Sattatinipāta: all 184 native bilingual rows and adjacent book boundary',()=>{
+ const book=JSON.parse(sattatiRaw),map=buildJatakaSattatiMap(book);
+ assert.equal(map.size,184);assert.equal(map.get('jat20.1#s3641').bjt_anchor,'kn-jat-18/34-2');assert.equal(map.get('jat20.2#s3824').bjt_anchor,'kn-jat-18/51-6');
+ for(const pair of map.values()){const [p,i]=pair.bjt_anchor.split('/')[1].split('-').map(Number);assert.equal(pair.pali,book.pages[p].pali.entries[i].text);assert.equal(pair.sinhala,book.pages[p].sinh.entries[i].text);assert(!pair.source_entries);}
+ for(const [lang,p,i] of [['sinh',34,2],['sinh',42,9],['pali',34,0],['pali',51,8],['pali',51,7],['sinh',52,0],['sinh',43,0]]){const bad=JSON.parse(sattatiRaw);bad.pages[p][lang].entries[i].text='9999. wrong';assert.throws(()=>buildJatakaSattatiMap(bad),/alignment/);}
+});
+test('Sattatinipāta source loader checks exact new-volume locator and scope',async()=>{
+ const v=JSON.parse(readFileSync(new URL('../../packs/jat-20.json',import.meta.url)));
+ const source={...v.source,url:'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/0e53332d94648a5a9a57c2cf54fa3dfd22556486/public/static/text/kn-jat-18.json',reader:'jat-20',page_count:112};
+ const m=normalizeManifest({schema_version:2,build_id:'jat-sattati-test',manifest:{collections:{jat:{...pack,source:{...pack.source,url:source.url.replace('kn-jat-18.json','kn-jat.json'),reader:'jat',page_count:102}},'jat-20':{...v,source}}}});
+ const row=buildJatakaSattatiMap(JSON.parse(sattatiRaw)).get('jat20.2#s3786');
+ const load=createInlineReceiptLoader({fetchSource:async()=>new Response(sattatiRaw)});
+ const locator={manifest:m,sutta_ref:row.sutta_ref,bjt_anchor:row.bjt_anchor,record:{collection:'jat-20'}};
+ const receipt=await load(locator);assert.equal(receipt.pali,row.pali);assert.equal(receipt.sinhala,row.sinhala);
+ await assert.rejects(load({...locator,bjt_anchor:'kn-jat-18/21-2'}),/does not match/);
+});
+

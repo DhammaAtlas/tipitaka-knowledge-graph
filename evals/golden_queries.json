@@ -320,6 +320,9 @@
     {"id":"ontology2-path-fetters","tool":"find_sutta_path","args":{"from_concept":"appamada","to_concept":"fetters","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["appamada","quells","fetters","dhp31"],"direction":"forward"}},
     {"id":"receipt-jat-satthi-first","tool":"get_verse_receipt","args":{"ref":"jat19.1#s3508","collection":"jat-19"},"expect":{"kind":"receipt","ref":"jat19.1#s3508","anchor":"kn-jat-18/21-2"}},
     {"id":"receipt-jat-satthi-last","tool":"get_verse_receipt","args":{"ref":"jat19.2#s3640","collection":"jat-19"},"expect":{"kind":"receipt","ref":"jat19.2#s3640","anchor":"kn-jat-18/33-6"}},
-    {"id":"path-jat-satthi-kamma-suffering","tool":"find_sutta_path","args":{"from_concept":"kamma","to_concept":"dukkha","directed":true,"collection":"jat-19"},"expect":{"kind":"path","first":["kamma","leads_to","dukkha","jat19.2#s3618"],"direction":"forward"}}
+    {"id":"path-jat-satthi-kamma-suffering","tool":"find_sutta_path","args":{"from_concept":"kamma","to_concept":"dukkha","directed":true,"collection":"jat-19"},"expect":{"kind":"path","first":["kamma","leads_to","dukkha","jat19.2#s3618"],"direction":"forward"}},
+    {"id":"receipt-jat-sattati-first","tool":"get_verse_receipt","args":{"ref":"jat20.1#s3641","collection":"jat-20"},"expect":{"kind":"receipt","ref":"jat20.1#s3641","anchor":"kn-jat-18/34-2"}},
+    {"id":"receipt-jat-sattati-last","tool":"get_verse_receipt","args":{"ref":"jat20.2#s3824","collection":"jat-20"},"expect":{"kind":"receipt","ref":"jat20.2#s3824","anchor":"kn-jat-18/51-6"}},
+    {"id":"path-jat-sattati-parental-care-happiness","tool":"find_sutta_path","args":{"from_concept":"parental_care","to_concept":"sukha","directed":true,"collection":"jat-20"},"expect":{"kind":"path","first":["parental_care","leads_to","sukha","jat20.2#s3786"],"direction":"forward"}}
   ]
 }
