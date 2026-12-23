@@ -30,6 +30,7 @@ const number=n=>Number.isFinite(n)?n.toLocaleString('en-GB'):n;
 function App() {
  const [initial]=useState(()=>parseUrlState(location.search,{defer:true}));
  const [mode,setMode]=useState(initial.mode),[collection,setCollection]=useState(initial.collection);
+ const portalScope=mode==='galaxy'&&collection!=='all'&&Boolean(collection);const portalReturn=useRef(null);
  const [relationFamily,setRelationFamily]=useState(()=>{const value=new URLSearchParams(location.search).get('relation');return RELATION_FAMILIES.some(([id])=>id===value)?value:'all';});
  const [topic,setTopic]=useState(()=>validTopic(new URLSearchParams(location.search).get('topic')));
  const [initialVerses]=useState(()=>new URLSearchParams(location.search).get('verses'));
@@ -156,6 +157,7 @@ function App() {
      if(e.key==='Escape'){
        if(filterPanel.current&&!filterPanel.current.hidden){e.preventDefault();toggleFilters(false);return;}
        if(menuPanel.current&&!menuPanel.current.hidden){e.preventDefault();toggleMenu(false);return;}
+       if(portalReturn.current){e.preventDefault();portalReturn.current();return;}
        requestEpoch.current++;closeInspector();clearSelection();chooseJourney('');setComputed(null);setA('');setB('');
      }
    };
@@ -392,6 +394,7 @@ function App() {
  const galaxyGroup=groups.find(g=>g.id===selectedGalaxy);
  const galaxyDossier=galaxyGroup?{group:galaxyGroup,summary:galaxyGroup.packs.reduce((tot,pack)=>{const cnt=data?.collectionCounts?.[pack]??{};return {edges:tot.edges+(cnt.edges??0),receipts:tot.receipts+(cnt.receipts??0),suttas:tot.suttas+(cnt.suttas??0)};},{edges:0,receipts:0,suttas:0}),headings:[...scoped.nodes.values()].filter(n=>['Vagga','Sutta'].includes(n.type))}:null;
  const backToCosmos=()=>{setScope('all');setMode('galaxy');closeInspector(false);};
+ portalReturn.current=portalScope?backToCosmos:null;
  const selectHeading=id=>{const pack=bookForReference(id,books);if(pack&&!loader.hasBook(pack))fetchPart(pack);pick('node',id);};
  const resetFilters=()=>{setRelationFamily('all');setTopic('all');selectMode('galaxy');setScope('all');};
  const chooseRelation=family=>{setRelationFamily(family);clearSelection();chooseJourney('');setComputed(null);setA('');setB('');};
@@ -422,7 +425,8 @@ function App() {
   <main className="cosmos-floor" aria-label={l('graphRegion')}>
    {error?<div className="scene-state glass" role="alert"><h2>{l(error==='mismatch'?'dataMismatch':'loadError')}</h2><button type="button" onClick={()=>error==='mismatch'?location.reload():retry(n=>n+1)}>{l(error==='mismatch'?'reloadData':'retry')}</button></div>:
     !data?<div className="scene-state glass" role="status">{l('loading')}</div>:
-    visible.nodes.size?<Cosmos data={visible} onHover={hoverPrefetch.hover} flyEdgeId={flyActive?flyEdgeId:null} pick={(kind,id)=>{if(kind==='attestation'){selectAttestation(id);return;}if(kind==='node'&&id.startsWith('galaxy:')){selectGalaxy(id.slice(7));return;}const pack=kind==='node'?bookForReference(id,books):null;pick(kind,id);if(pack&&!data.loadedBooks.has(pack))fetchPart(pack);}} onZoomTier={handleZoomTier} path={path} selected={sceneSelection} language={language} mode={mode} topic={topic} inspecting={inspecting} filtersOpen={filtersOpen||menuOpen} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>{toggleFilters(false,false);toggleMenu(false,false);openInspector(true);}}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
+    visible.nodes.size?<Cosmos data={visible} onPortalReset={portalScope?backToCosmos:null} onHover={hoverPrefetch.hover} flyEdgeId={flyActive?flyEdgeId:null} pick={(kind,id)=>{if(kind==='attestation'){selectAttestation(id);return;}if(kind==='node'&&id.startsWith('galaxy:')){selectGalaxy(id.slice(7));return;}const pack=kind==='node'?bookForReference(id,books):null;pick(kind,id);if(pack&&!data.loadedBooks.has(pack))fetchPart(pack);}} onZoomTier={handleZoomTier} path={path} selected={sceneSelection} language={language} mode={mode} topic={topic} inspecting={inspecting} filtersOpen={filtersOpen||menuOpen} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>{toggleFilters(false,false);toggleMenu(false,false);openInspector(true);}}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
+   {portalScope&&data&&<button type="button" className="portal-return glass" onClick={backToCosmos}>← {l('backFullCosmos')}</button>}
   </main>
   <header className="masthead glass">
    <div className="site-id"><h1>{l('siteTitle')}</h1><span className="eyebrow">{l('collectionCount',{count:groups.length})}{data&&<> · {l('verifiedLinks',{count:number(data.corpusCounts?.edges??totalEdges??scoped.edges.length)})}</>}</span></div>

@@ -5,6 +5,7 @@ import {t,localizedJourney} from '../web/src/i18n.mjs';
 import {JOURNEYS} from '../web/src/journeys.mjs';
 import {bookOf} from '../web/src/logic.mjs';
 import {canonicalId} from '../web/src/canonical-books.mjs';
+import {startBrowserFrameProbe,summarizeFrameProbe,assertFrameRegression,assertClickRegression,REGRESSION_BOUNDS} from './browser-frame-metrics.mjs';
 const root=new URL('../',import.meta.url);
 const base=process.env.TIPITAKA_URL??'http://127.0.0.1:4317/';
 const debug=process.env.TIPITAKA_CDP??'http://127.0.0.1:9317/';
@@ -24,7 +25,7 @@ const fixtureSources=new Map();for(const [id,metadata] of Object.entries(core.ma
 const fixtureCache=new Map([['kn-ud.json',fixture]]);
 socket.addEventListener('message',async e=>{const m=JSON.parse(e.data);if(m.method!=='Fetch.requestPaused')return;const q=m.params;try{const file=q.request.url.startsWith(prefix)?q.request.url.slice(prefix.length):'';if(fixtureSources.has(file)&&q.request.method==='GET'){let bytes=fixtureCache.get(file);if(!bytes){bytes=await readFile(new URL('data/raw/'+file,root));assert.equal(createHash('sha256').update(bytes).digest('hex'),fixtureSources.get(file));fixtureCache.set(file,bytes);}requests++;await command('Fetch.fulfillRequest',{requestId:q.requestId,responseCode:200,responseHeaders:[{name:'content-type',value:'application/json'},{name:'access-control-allow-origin',value:'*'}],body:bytes.toString('base64')});}else await command('Fetch.continueRequest',{requestId:q.requestId});}catch(e){errors.push(String(e));}});
 
-await command('Page.enable');await command('Fetch.enable',{patterns:[{urlPattern:prefix+'*'}]});await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+await command('Page.enable');await command('Page.bringToFront');await command('Fetch.enable',{patterns:[{urlPattern:prefix+'*'}]});await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
 const noOverflow=()=>evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && [...document.querySelectorAll('.inspector-scroll,.filter-drawer:not([hidden])')].every(e=>e.scrollWidth<=e.clientWidth+1)");
 const englishLeak=()=>evaluate(`(()=>{const excluded='.language-buttons,blockquote[lang=si],blockquote[lang="pi-Sinh"],.inspector-secondary-names';const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';const found=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){const e=n.parentElement;if(e&&!e.closest(excluded)&&visible(e)&&/\\p{Script=Sinhala}/u.test(n.nodeValue))found.push(n.nodeValue.trim());}for(const e of document.querySelectorAll('[aria-label],[placeholder],[title],select option,select optgroup')){if(e.closest(excluded)||(!visible(e)&&!visible(e.closest('select')??e)))continue;for(const str of [e.getAttribute('aria-label'),e.getAttribute('placeholder'),e.getAttribute('title'),e.tagName==='OPTION'||e.tagName==='OPTGROUP'?e.label:null])if(str&&/\\p{Script=Sinhala}/u.test(str))found.push(str);}return found.slice(0,20)})()`);
 const labelState=()=>evaluate(`(()=>{const els=[...document.querySelectorAll('.scene-label-layer .scene-label')];const boxes=els.map(e=>e.getBoundingClientRect());return {count:els.length,book:els.filter(e=>e.dataset.emphasis==='book').length,bridge:els.filter(e=>e.dataset.emphasis==='bridge').length,langs:[...new Set(els.map(e=>e.lang))],inBounds:boxes.every(b=>b.left>=0&&b.top>=0&&b.right<=innerWidth&&b.bottom<=innerHeight),offenders:boxes.flatMap((b,i)=>b.left<0||b.top<0||b.right>innerWidth||b.bottom>innerHeight?[{id:els[i].dataset.labelId,left:b.left,top:b.top,right:b.right,bottom:b.bottom}]:[]),viewport:[innerWidth,innerHeight],nonoverlap:!boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1))}})()`);
@@ -34,6 +35,36 @@ const settledLayout=lang=>`(()=>{const layer=document.querySelector('.scene-labe
 const dimensions=[[1440,900,false],[1920,1080,false],[390,844,true]];
 const langs=[['en','en',0],['sinhala','si',1],['pali','pi-Sinh',2]];
 const records=[];
+const performanceRecords=[];
+const motion=async reduce=>{
+ await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:reduce?'reduce':'no-preference'}]});
+ await wait("matchMedia('(prefers-reduced-motion: reduce)').matches==="+String(reduce));
+};
+const startProbe=options=>evaluate('('+startBrowserFrameProbe.toString()+')('+JSON.stringify(options)+')');
+async function finishProbe(name,phase,{selectionId=null,durationMs=1800}={}){
+ // Let the page run without repeated CDP polling during the sample.
+ await new Promise(r=>setTimeout(r,durationMs+150));
+ await wait("window.__tipitakaFrameProbe?.done"+(selectionId===null?'':"&&Number.isFinite(window.__tipitakaFrameProbe?.click?.frameCallbackMs)"));
+ const raw=await evaluate("(()=>{const p=window.__tipitakaFrameProbe;return {result:p.result,click:p.click,context:{width:innerWidth,height:innerHeight,devicePixelRatio,webglCanvas:Boolean(document.querySelector('.scene canvas')&&!document.querySelector('.galaxy-fallback')),view:document.querySelector('.scene')?.dataset.armillaryView??null,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,userAgent:navigator.userAgent}}})()");
+ const summary=summarizeFrameProbe(raw.result),record={name,phase,...raw.context,...summary,click:raw.click};
+ performanceRecords.push(record);
+ console.log('Chromium RAF callback timing (not GPU paint or FPS guarantee)',JSON.stringify(record));
+ assertFrameRegression(summary,phase);
+ if(selectionId!==null)assertClickRegression(raw.click,selectionId);
+ await evaluate("window.__tipitakaFrameProbe?.cleanup();true");
+ return record;
+}
+const idleProbe=async name=>{
+ await wait("document.visibilityState==='visible'&&document.querySelector('.scene canvas')&&!document.querySelector('.galaxy-fallback')&&Number(document.querySelector('.sacred').dataset.loadingParts)===0");
+ // Allow pending camera/portal transitions and resize work to settle.
+ await new Promise(r=>setTimeout(r,700));
+ await wait("Number(document.querySelector('.sacred').dataset.loadingParts)===0");
+ await startProbe({durationMs:1800});
+ const record=await finishProbe(name,'idle');
+ assert.equal(record.webglCanvas,true);assert.equal(record.reducedMotion,false);
+ return record;
+};
+
 try{
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await command('Page.navigate',{url:base});await wait("document.querySelector('.scene canvas')&&Number(document.querySelector('.scene')?.dataset.cameraElevation)>=35&&Number(document.querySelector('.scene')?.dataset.cameraElevation)<=40&&document.querySelectorAll('.scene-label-layer .scene-label').length>=3");
@@ -41,6 +72,7 @@ try{
  assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))>0);
  assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))<=13*canonicalCount);
  await wait("Number(document.querySelector('.scene').dataset.luminousGalaxies)==="+canonicalCount);
+ await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&Number(document.querySelector('.scene').dataset.armillaryRings)===3&&Number(document.querySelector('.scene').dataset.bookGlazes)==="+canonicalCount);
  // Decorative book stars and textured orbital dust use exactly two merged
  // draw objects regardless of the book count. This is a structural invariant,
  // not a browser FPS measurement; graph nodes and arc picking stay independent.
@@ -67,11 +99,22 @@ try{
    await evaluate("document.querySelector('#heritage-menu-drawer .filter-heading button').click()");
    records.push({width,language,labels:lab.count,bookLabels:lab.book,bridgeLabels:lab.bridge});
   }
+  if(width===1920){
+   await motion(false);
+   await idleProbe('macro-idle-desktop-1920');
+   await motion(true);
+  }
  }
+ // The final locale/layout pass left the viewport at 390px. Sample actual
+ // animated native WebGL without changing the production renderer.
+ await motion(false);
+ await wait(settledLayout('pi-Sinh'));
+ await idleProbe('macro-idle-mobile-390');
+ await motion(true);
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  // Regression: use actual pointer coordinates, never HTMLElement.click(),
  // for the new interactive 3D labels, camera controls, filters and arcs.
- const physicalClick=async(selector)=>{
+ const physicalClick=async(selector,{probe=null}={})=>{
    const q=JSON.stringify(selector);
    await wait('Boolean(document.querySelector('+q+'))');
    const doc=await command('DOM.getDocument');const {nodeId}=await command('DOM.querySelector',{nodeId:doc.root.nodeId,selector});if(nodeId)await command('DOM.scrollIntoViewIfNeeded',{nodeId});
@@ -80,13 +123,19 @@ try{
    assert.ok(b?.visible&&b?.hit,JSON.stringify({selector,...b}));
    await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:b.x,y:b.y});
    await command('Input.dispatchMouseEvent',{type:'mousePressed',x:b.x,y:b.y,button:'left',buttons:1,clickCount:1});
+   if(probe)await startProbe({...probe,selector});
    await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:b.x,y:b.y,button:'left',buttons:0,clickCount:1});
  };
  const macroLabel='button.scene-label[data-label-id="node:tanha"]';
  const openMacro=async()=>{await command('Page.navigate',{url:new URL('?lang=en',base).href});await wait('document.querySelector(".scene canvas")&&document.querySelector('+JSON.stringify(macroLabel)+')&&Number(document.querySelector(".sacred").dataset.visibleAttestations)>=120&&Number(document.querySelector(".sacred").dataset.visibleVerifiedEdges)>0');await wait(settledLayout('en'));await wait('document.querySelector(".scene").dataset.zoomTier==="macro"&&Number(document.querySelector(".scene").dataset.cameraDistance)>0');};
  await openMacro();
- await physicalClick('button.scene-label[data-label-id="node:tanha"]');
+ await motion(false);
+ await idleProbe('macro-idle-desktop-1440');
+ await physicalClick('button.scene-label[data-label-id="node:tanha"]',{probe:{durationMs:2500,selectionId:'tanha'}});
  await wait('Boolean(document.querySelector("[data-concept-explorer=tanha]"))');
+ const conceptPerformance=await finishProbe('native-concept-click','interaction',{selectionId:'tanha',durationMs:2500});
+ assert.equal(conceptPerformance.webglCanvas,true);
+ await motion(true);
  assert.ok(await evaluate('document.querySelector(".sacred").dataset.inspecting==="true"'));assert.equal(await evaluate('getComputedStyle(document.querySelector(".heritage-hud")).display'),'none');
  await wait('Boolean(document.querySelector(".concept-claim-actions button"))&&Number(document.querySelector(".sacred").dataset.loadingParts)===0');
  // The exact physical click must open the matching verified source, not a synthetic fixture.
@@ -99,13 +148,30 @@ try{
  assert.equal(await evaluate('document.querySelector(".concept-inline-receipt blockquote[lang=si]").textContent'),physicalExpected.evidence_quote_sinhala);
  assert.equal(await evaluate('document.querySelector(".concept-inline-receipt blockquote[lang=pi-Sinh]").textContent'),physicalExpected.evidence_quote_pali);await wait('Number(document.querySelector(".sacred").dataset.visibleVerses)>0');console.log('physical concept, locally hydrated verse nodes and exact bilingual receipt PASS',physicalExpected.sutta_ref);
  await openMacro();
- await physicalClick('button.scene-label[data-label-id="node:galaxy:dhp"]');
+ await motion(false);
+ // Start sampling immediately before native mouse release, recording the
+ // actual portal camera/geometry transition plus its cold lazy hydration.
+ await physicalClick('button.scene-label[data-label-id="node:galaxy:dhp"]',{probe:{durationMs:2500,selectionId:'dhp'}});
  await wait('document.querySelector("[data-book-dossier=dhp] .book-heading-list li")');
  await wait('document.querySelector(".sacred").dataset.inspecting==="true"&&document.querySelector("[data-book-dossier=dhp] h3")?.textContent==="Dhammapada"');
  await wait('(()=>{const e=document.querySelector("[data-book-dossier=dhp]");return e&&getComputedStyle(e).visibility==="visible"&&e.getBoundingClientRect().width>0})()');
  console.log('physical book galaxy and real headings PASS',await evaluate('document.querySelector("[data-book-dossier=dhp] .book-heading-list").children.length'));
- await physicalClick('.cosmos-breadcrumb');
+ await wait("document.querySelector('.scene').dataset.armillaryView==='portal'&&Number(document.querySelector('.scene').dataset.bookGlazes)===1&&Number(document.querySelector('.scene').dataset.armillaryRings)===3");
+ assert.equal(await evaluate("document.querySelector('.portal-return').textContent"),'← '+t('en','backFullCosmos'));
+ assert.ok((await labelState()).nonoverlap);
+ const portalPerformance=await finishProbe('native-book-portal-click','interaction',{selectionId:'dhp',durationMs:2500});
+ assert.equal(portalPerformance.webglCanvas,true);assert.equal(portalPerformance.view,'portal');
+ await idleProbe('portal-idle-desktop-1440');
+ await motion(true);
+ await physicalClick('.portal-return');
+ await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&Number(document.querySelector('.scene').dataset.bookGlazes)==="+canonicalCount);
  await wait('document.querySelector('+JSON.stringify(macroLabel)+')');
+ await physicalClick('button.scene-label[data-label-id="node:galaxy:dhp"]');
+ await wait("document.querySelector('.scene').dataset.armillaryView==='portal'&&Boolean(document.querySelector('.portal-return'))");
+ await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+ await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+ await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&!document.querySelector('.portal-return')");
+ console.log('Armillary macro/portal, top-left breadcrumb, actual Escape key PASS');
  await openMacro();
  const before=Number(await evaluate('document.querySelector(".scene").dataset.cameraDistance'));
  const macroConceptLabels=await evaluate('document.querySelectorAll("button.scene-label[data-emphasis=bridge]").length');
@@ -211,6 +277,7 @@ try{
  await new Promise(r=>setTimeout(r,150));
  assert.equal(await evaluate(`document.elementFromPoint(${hit.x},${hit.y})?.dataset.edgeId`),hit.id,'hovered hit point must still belong to the exact verified edge before a physical click');
  await command('Input.dispatchMouseEvent',{type:'mousePressed',x:hit.x,y:hit.y,button:'left',clickCount:1});
+ await startProbe({durationMs:1800,selectionId:hit.id,selector:'.semantic-svg-hit[data-edge-id]'});
  await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:hit.x,y:hit.y,button:'left',clickCount:1});
  await wait("document.querySelector('#graph-inspector')?.dataset.selectionId==="+JSON.stringify(hit.id));
  await wait("document.querySelector('[data-receipt-ref]')?.dataset.receiptRef==="+JSON.stringify(hit.ref));
@@ -219,7 +286,9 @@ try{
  const timing=await evaluate("(()=>{const d=document.querySelector('#graph-inspector').dataset;return {commitMs:Number(d.selectionCommitMs),frameCallbackMs:Number(d.selectionFrameCallbackMs)}})()");
  assert.ok(Number.isFinite(timing.commitMs)&&timing.commitMs>=0&&Number.isFinite(timing.frameCallbackMs));
  console.log('SVG verified edge click latency (React commit and next requestAnimationFrame callback, not paint/FPS)',{...timing,ref:hit.ref});
+ const svgPerformance=await finishProbe('native-svg-semantic-edge-click','interaction',{selectionId:hit.id,durationMs:1800});
+ assert.equal(svgPerformance.webglCanvas,false);
  await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:noWebGL.identifier});
 
- console.log(JSON.stringify({dimensions:records,strictLocale:true,exactBilingual:true,parchment:true,journey:true,relationFilter:true,zeroOverflow:true,zeroLabelOverlap:true,flyMenu:true,accessibleSvgFallback:true,fixtureRequests:requests}));
+ console.log(JSON.stringify({dimensions:records,strictLocale:true,exactBilingual:true,parchment:true,journey:true,relationFilter:true,zeroOverflow:true,zeroLabelOverlap:true,flyMenu:true,accessibleSvgFallback:true,fixtureRequests:requests,performance:{metric:'requestAnimationFrame callback cadence; not GPU paint FPS',regressionBounds:REGRESSION_BOUNDS,records:performanceRecords}}));
 }finally{socket.close();}

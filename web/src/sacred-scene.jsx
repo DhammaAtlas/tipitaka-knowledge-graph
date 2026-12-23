@@ -5,6 +5,7 @@ import {sceneFocus} from './scene-focus.mjs';
 import {defaultGalaxyLabels,showGalaxyNodeLabel,spiralStars,isFlagshipHub} from './galaxy-model.mjs';
 import {createDecorativeStarBatch,createDecorativeDustBatch} from './decorative-stars.mjs';
 import {layoutLabels} from './label-layout.mjs';
+import {ARMILLARY_PALETTE,centralRadius,portalRadius,orbitRadius,createArmillary,createBookGlass,advanceArmillary,createPortalOrbits} from './armillary-geometry.mjs';
 import './scene-labels.css';
 
 const GOLD='#E9C36B',TEAL='#6BC8A9',AMBER='#E4A865',LAVENDER='#A18FBD',TERRACOTTA='#C85A38';
@@ -15,7 +16,8 @@ const liberationTerms=new Set(['nibbana','liberation','ending_suffering','vimutt
 const relationColor=e=>liberating.has(e.relation_type)||liberationTerms.has(e.target_id)&&e.relation_type==='leads_to'?TEAL:causal.has(e.relation_type)&&(sufferingTerms.has(e.source_id)||sufferingTerms.has(e.target_id))?TERRACOTTA:GOLD;
 const bridge=(n,data)=>n.type==='Concept'&&!isContextual(n)&&canonicalAttestationCount(data,n.id)>=3;
 export const sacredColor=(n,data)=>{
- if(bridge(n,data)||n.galaxyHub)return GOLD;
+ if(n.galaxyHub)return ARMILLARY_PALETTE.pearl;
+ if(bridge(n,data)||n.type==='Collection')return GOLD;
  if(n.galaxyColor)return n.galaxyColor;
  if(['Collection','Vagga','Sutta'].includes(n.type))return AMBER;
  if(isContextual(n))return LAVENDER;
@@ -26,12 +28,12 @@ const during=ms=>reduceMotion()?0:ms;
 const entity=n=>n.type==='Concept'||n.type==='Person';
 const finite=n=>n&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z);
 const EMPTY=[];
-export default function Cosmos({data,pick,path,selected,language,mode,topic='all',onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,filtersOpen=false,journeyEdgeIds=EMPTY,flyEdgeId=null,onZoomTier,onHover}) {
- const host=useRef(null), layer=useRef(null), crowding=useRef(null), cameraBaselines=useRef(new Map()), live=useRef({}), api=useRef({}), [failed,fail]=useState(false),[orbiting,setOrbiting]=useState(false);
+export default function Cosmos({data,pick,path,selected,language,mode,topic='all',onInspect,showAllLabels=false,onShowAllLabels,inspecting=false,filtersOpen=false,journeyEdgeIds=EMPTY,flyEdgeId=null,onZoomTier,onHover,onPortalReset}) {
+ const host=useRef(null), layer=useRef(null), crowding=useRef(null), cameraBaselines=useRef(new Map()), previousView=useRef(null), live=useRef({}), api=useRef({}), [failed,fail]=useState(false),[orbiting,setOrbiting]=useState(false);
  live.current={pick,path,selected,language,orbiting,showAllLabels,inspecting,journeyEdgeIds,topic,filtersOpen,flyEdgeId,onZoomTier,onHover};
  useEffect(()=>{
   let alive=true,g,observer,timer,frame,fade,settled=false,ticks=0,baseline=0,manualCamera=false,dirty=true,oldCamera='',last=0;
-  let hoveredLink=null,tier="macro",previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
+  let returningPortal=false,hoveredLink=null,tier="macro",previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
   const filamentMaterials=[],orbitMaterials=[],parts=[],spheres=new Map(),labelEls=new Map(),hubs=hubLabels(data),galaxyLabels=mode==='galaxy'?defaultGalaxyLabels(data):new Set();
   const compactGalaxyLabels=new Set([...galaxyLabels].slice(0,4));
   const cluster=mode==='full'&&data.collection!=='all'?mainCluster(data):null;
@@ -57,7 +59,9 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       g.controls().update();g.camera().lookAt(g.controls().target);g.camera().updateMatrixWorld(true);
       host.current.dataset.galaxyTilt='38';
     }
-    if(mode==='galaxy'&&width>=1000&&!live.current.inspecting&&!focusSet.active){
+    if(returningPortal&&mode==='galaxy'){
+      returningPortal=false;g.zoomToFit(during(650),pad);
+    }else if(mode==='galaxy'&&width>=1000&&!live.current.inspecting&&!focusSet.active){
       g.zoomToFit(0,pad);
       const target=g.controls().target,offset=g.camera().position.clone().sub(target);
       if(offset.length()>0){offset.multiplyScalar(.89);g.cameraPosition(target.clone().add(offset),target,during(duration));}
@@ -83,16 +87,30 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     });
     const links=data.edges.map(e=>({...e,source:e.source_id,target:e.target_id}));
     const nodeById=new Map(nodes.map(n=>[n.id,n])),linkById=new Map(links.map(e=>[e.id,e]));
+    const bookRoots=nodes.filter(n=>n.type==='Collection'),portal=mode==='galaxy'&&bookRoots.length===1;
+    const portalBook=portal?bookRoots[0]:null;
+    const portalExtent=portalBook?portalRadius(portalBook,data.nodes,data.positions,data.decorations?.get(portalBook.id)?.radius??70):0;
+    const glazes=new Map();let armillaryGroup=null,lastArmillaryFrame=0;
+    const priorView=previousView.current;
+    returningPortal=mode==='galaxy'&&!portal&&Boolean(priorView?.portal);
+    const enteringPortal=portal&&priorView&&!priorView.portal;
+    const startExtent=portal&&priorView?.portal&&priorView.rootId===portalBook.id?priorView.extent:0;
+    const animateScale=portal&&!medium.matches&&(enteringPortal||startExtent&&Math.abs(startExtent-portalExtent)>1);
+    const initialScale=animateScale?Math.max(.20,Math.min(1.7,startExtent?startExtent/portalExtent:.28)):1;
+    const transitionStart=performance.now(),transitionMs=520;
+    let portalScale=initialScale;
+    previousView.current={portal,rootId:portalBook?.id,extent:portalExtent};
+    host.current.dataset.armillaryView=portal?'portal':mode==='galaxy'?'cosmos':'off';
     const dimMats=new Map(),brightMats=new Map();
     const geometry=new THREE.SphereGeometry(1,32,32),distantGeometry=new THREE.SphereGeometry(1,14,11);
-    const ringGeometry=new THREE.TorusGeometry(1,.025,12,48);
+    const ringGeometry=new THREE.TorusGeometry(1,.025,12,48),glassGeometry=new THREE.SphereGeometry(1,32,20);
     const ringMat=new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.78,depthWrite:false});
     const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
     const haloCtx=canvas.getContext('2d');const glow=haloCtx.createRadialGradient(32,32,0,32,32,32);
     glow.addColorStop(0,'rgba(255,255,255,1)');glow.addColorStop(.12,'rgba(255,255,255,.66)');glow.addColorStop(.38,'rgba(255,255,255,.19)');glow.addColorStop(1,'rgba(255,255,255,0)');
     haloCtx.fillStyle=glow;haloCtx.fillRect(0,0,64,64);
     const haloTexture=new THREE.CanvasTexture(canvas);const haloMat=new THREE.SpriteMaterial({map:haloTexture,color:GOLD,transparent:true,opacity:.56,depthWrite:false,blending:THREE.AdditiveBlending});
-    parts.push(geometry,distantGeometry,ringGeometry,ringMat,haloTexture,haloMat);
+    parts.push(geometry,distantGeometry,ringGeometry,glassGeometry,ringMat,haloTexture,haloMat);
     // Decorative, deterministic galaxy light texture. It encodes no additional text,
     // concept, node or link. Point objects still represent the bounded real catalog.
     const disk=document.createElement('canvas');disk.width=512;disk.height=512;
@@ -116,7 +134,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     const material=(color,dim)=>{
       const palette=dim?dimMats:brightMats;
       if(!palette.has(color)){
-        const m=new THREE.MeshPhongMaterial({color,shininess:48,specular:'#b7c7de',emissive:color,emissiveIntensity:.13,transparent:dim,opacity:dim?dimOpacity:1,depthWrite:!dim});
+        const m=new THREE.MeshPhongMaterial({color,shininess:72,specular:'#f5dda5',emissive:color,emissiveIntensity:.19,transparent:dim,opacity:dim?dimOpacity:1,depthWrite:!dim});
         parts.push(m);palette.set(color,m);
       }
       return palette.get(color);
@@ -131,9 +149,18 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     parts.push(sky,starlight);const skyPoints=new THREE.Points(sky,starlight);skyPoints.raycast=()=>{};g.scene().add(skyPoints);
     if(mode==='galaxy'){
       const {rx=0,ry=0}=data.galaxyFrame??{};
+      const armRadius=portal?portalExtent:centralRadius(data.nodes,data.positions);
+      if(armRadius){
+        const arm=createArmillary(THREE,armRadius,{portal});
+        if(portal){const p=data.positions.get(portalBook.id);arm.group.position.set(p.x,p.y,p.z);}
+        armillaryGroup=arm.group;armillaryGroup.scale.setScalar(portalScale);g.scene().add(arm.group);parts.push(...arm.resources);orbitMaterials.push(...arm.materials);
+        host.current.dataset.armillaryRings=String(arm.group.userData.armillaryRings);
+        if(portal){const orbits=createPortalOrbits(THREE,portalBook,data.nodes,data.positions);g.scene().add(orbits.group);parts.push(...orbits.resources);orbitMaterials.push(...orbits.materials);host.current.dataset.portalOrbits=String(orbits.group.children.length);}
+        else delete host.current.dataset.portalOrbits;
+      }
       if(rx>0&&ry>0){
         // Guide orbits are decorative geometry, not graph nodes or claims.
-        for(const [fraction,opacity] of [[.43,.12],[.72,.16],[1,.25]]){
+        for(const [fraction,opacity] of [[.72,.10],[1,.18]]){
           const points=Array.from({length:180},(_,i)=>{const a=i/180*Math.PI*2;return new THREE.Vector3(rx*fraction*Math.cos(a),ry*fraction*Math.sin(a),-25);});
           const geo=new THREE.BufferGeometry().setFromPoints(points),mat=new THREE.LineBasicMaterial({color:'#D7B16A',transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending});
           parts.push(geo,mat);orbitMaterials.push({mat,opacity});const line=new THREE.LineLoop(geo,mat);line.raycast=()=>{};g.scene().add(line);
@@ -153,7 +180,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
           new THREE.Vector3(b.x,b.y,b.z));
         // One narrow light filament and one broad, dimmer glow around the exact same
         // evidence summary. The halo is visual decoration, not a duplicate edge.
-        const color=e.color??GOLD,geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(40));
+        const color=ARMILLARY_PALETTE.gold,geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(40));
         const weight=Math.min(1,Math.log2(1+e.count)/10),opacity=.28+weight*.48;
         const mat=new THREE.LineBasicMaterial({color,transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending});
         const line=new THREE.Line(geo,mat);line.raycast=()=>{};parts.push(geo,mat);filamentMaterials.push({mat,opacity,e,curve});g.scene().add(line);
@@ -165,8 +192,8 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       const decor=data.decorations?.get(n.id);
       return {id:n.id,origin:data.positions.get(n.id),color:sacredColor(n,data),stars:spiralStars(n.id,decor,decor?.angle),radius:decor?.radius??0,angle:decor?.angle??0};
     }):[];
-    const decorativeStars=createDecorativeStarBatch(THREE,decorativeGroups,{map:haloTexture});
-    const decorativeDust=createDecorativeDustBatch(THREE,decorativeGroups,{map:diskTexture});
+    const decorativeStars=createDecorativeStarBatch(THREE,decorativeGroups,{map:haloTexture,size:3.8,defaultOpacity:portal?.46:.70});
+    const decorativeDust=createDecorativeDustBatch(THREE,decorativeGroups,{map:diskTexture,defaultOpacity:portal?.16:.40});
     if(decorativeStars){g.scene().add(decorativeStars.points);parts.push(decorativeStars);}
     if(decorativeDust){g.scene().add(decorativeDust.mesh);parts.push(decorativeDust);}
     host.current.dataset.decorativeStarBatches=String(decorativeStars?1:0);
@@ -203,6 +230,12 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       if(!path&&!edge&&selected?.kind==='node'&&focusSet.neighbors.size>0&&focusSet.neighbors.size<=15)
         ids=[...ids,...focusSet.neighbors];
       const group=ids.map(id=>nodeById.get(id)).filter(finite);
+      if(portal&&selected?.kind==='node'&&selected.id===portalBook.id){
+        const p=data.positions.get(portalBook.id);
+        const target=new THREE.Vector3(p.x,p.y,p.z);
+        const tilt=38*Math.PI/180, distance=Math.max(180,portalExtent*3.5*Math.max(1,height/width));
+        g.cameraPosition({x:target.x,y:target.y-distance*Math.sin(tilt),z:target.z+distance*Math.cos(tilt)},target,during(520));return;
+      }
       if(!group.length){if(force)fit();return;}
       if(group.length>1){
         if(mode==='galaxy'&&!flying&&!path&&selected?.kind==='node'){
@@ -221,6 +254,11 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       const target=controls.target,offset=g.camera().position.clone().sub(target),old=offset.length();
       if(old){manualStart();offset.setLength(Math.min(controls.maxDistance,Math.max(65,old*(delta<0?.74:1.35))));g.cameraPosition(target.clone().add(offset),target,during(240));mark();}
     };
+    const refreshFilaments=()=>{for(const {mat,opacity,e} of filamentMaterials){
+        const selectedId=live.current.selected?.kind==='node'?live.current.selected.id:null;
+        const highlighted=e&&(e.source_id===selectedId||e.target_id===selectedId||e.source_id===hoveredId||e.target_id===hoveredId);
+        mat.opacity=highlighted?Math.min(1,opacity*1.65):focusSet.active?opacity*.21:e?.dim?opacity*.18:opacity;
+      }};
     g.graphData({nodes,links}).showNavInfo(false)
       .nodeLabel(n=>{
         const lang=live.current.language,card=document.createElement('div');card.className='sacred-tooltip';
@@ -242,6 +280,12 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         if(!halo&&mode==='galaxy'&&(n.galaxyColor||n.galaxyHub)){halo=new THREE.Sprite(glowMaterial(sacredColor(n,data)));halo.scale.setScalar(r*(n.type==='Collection'?7:4.5));group.add(halo);halo.visible=!dim;}
         if(mode==='galaxy'&&n.type==='Collection'){
           const decor=data.decorations?.get(n.id);
+          const shellRadius=portal?portalExtent:orbitRadius(decor);
+          if(shellRadius){
+            const glaze=createBookGlass(THREE,glassGeometry,shellRadius,{portal});
+            group.add(glaze.mesh);parts.push(...glaze.resources);glaze.setDim(dim);glazes.set(n.id,glaze);if(portal)glaze.mesh.scale.setScalar(shellRadius*portalScale);
+            host.current.dataset.bookGlazes=String(glazes.size);
+          }
           if(decor?.count){
             const nucleus=new THREE.Sprite(glowMaterial('#fff3d2'));nucleus.scale.setScalar(decor.radius*.72);nucleus.visible=!dim;nucleus.raycast=()=>{};group.add(nucleus);
             if(halo)group.remove(halo);halo=nucleus;
@@ -252,10 +296,17 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       .nodeThreeObjectExtend(false)
       .nodeVal(n=>radius(n))
       .onNodeClick(n=>live.current.pick('node',n.id))
-      .onNodeHover(n=>{hoveredId=n?.id??null;live.current.onHover?.('node',n?.id);mark();})
+      .onNodeHover(n=>{const next=n?.id??null;if(next!==hoveredId){hoveredId=next;refreshFilaments();}live.current.onHover?.('node',n?.id);mark();})
       .onLinkClick(e=>live.current.pick('edge',e.id))
       .onLinkHover(e=>{const id=e?.id??null;if(id!==hoveredLink){hoveredLink=id;live.current.onHover?.('edge',id);style();}})
       .cooldownTicks(140).onEngineTick(()=>{mark();if(++ticks===22||ticks===64)focus(true);}).onEngineStop(()=>{settled=true;focus(true);mark();});
+    if(!medium.matches&&enteringPortal){
+      const p=data.positions.get(portalBook.id),d=portalExtent*5.0;
+      g.cameraPosition({x:p.x,y:p.y-d*.62,z:p.z+d*.78},p,0);
+    }else if(!medium.matches&&returningPortal){
+      const p=data.positions?.get(priorView.rootId);
+      if(p){const d=Math.max(250,priorView.extent*1.35);g.cameraPosition({x:p.x,y:p.y-d*.62,z:p.z+d*.78},p,0);}
+    }
     g.d3Force('charge')?.strength(mode==='galaxy'?-120:mode==='full'?-30:-90);
     g.d3Force('link')?.distance(mode==='galaxy'?105:mode==='full'?47:77);
     if(mode!=='galaxy'&&data.collection==='all'&&new Set(links.map(e=>e.book)).size>1)g.d3Force('book-galaxies',galaxyForce(data.memberships,mode,data.books));
@@ -280,11 +331,12 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         ball.scale.setScalar(radius(node)*(mode==='galaxy'&&focused&&!node.galaxyHub&&entity(node)?1.35:1));
         const lit=!dim&&(mode!=='galaxy'||!node.galaxyHub||galaxyLabels.has(id)||focused);
         if(ring)ring.visible=lit;if(halo)halo.visible=lit;
-        decorativeStars?.setOpacity(id,dim?.18:.94);
-        decorativeDust?.setOpacity(id,dim?.18:1);
+        decorativeStars?.setOpacity(id,dim?.13:portal?.46:.70);
+        decorativeDust?.setOpacity(id,dim?.10:portal?.16:.40);
+        glazes.get(id)?.setDim(dim);
       }
       decorativeStars?.commit();decorativeDust?.commit();
-      for(const {mat,opacity,e} of filamentMaterials)mat.opacity=focusSet.active?opacity*.21:e?.dim?opacity*.18:opacity;
+      refreshFilaments();
       for(const {mat,opacity} of orbitMaterials)mat.opacity=focusSet.active?opacity*.65:opacity;
       g.linkColor(e=>hoveredLink===e.id||focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(94,156,135,0.14)':e.relation_type==='part_of'?AMBER:relationColor(e))
        .linkCurvature(e=>isSemantic(e,data)?(e.relation_type==='contrasts_with'?-.14:.18):0)
@@ -323,6 +375,12 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       return true;
     };
     const refresh=(now)=>{
+      advanceArmillary(armillaryGroup,lastArmillaryFrame?now-lastArmillaryFrame:0,medium.matches);lastArmillaryFrame=now;
+      if(animateScale&&portalScale!==1){
+        const elapsed=medium.matches?1:Math.min(1,Math.max(0,(now-transitionStart)/transitionMs));
+        portalScale=elapsed===1?1:1+(initialScale-1)*Math.pow(1-elapsed,3);
+        armillaryGroup?.scale.setScalar(portalScale);glazes.get(portalBook.id)?.mesh.scale.setScalar(portalExtent*portalScale);
+      }
       if(!alive)return;
       frame=requestAnimationFrame(refresh);
       // Observe actual host dimensions, even if ResizeObserver delivery lags.
@@ -374,7 +432,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         candidates.push({id:'edge:'+id,lang,font,...screen,...measure(relationLabel(e.relation_type,language),font),neighbor:true,local:true,radius:0,degree:-1,kind:'edge',emphasis:'edge'});
       }
       const sceneBox=host.current.getBoundingClientRect();
-      const overlays=['.masthead','.filter-drawer:not([hidden])','.legend','.camera-tools','.all-label-toggle','.reading-dock','.scene-label-hint:not([hidden])',...(inspecting?['.inspector']:[])];
+      const overlays=['.masthead','.portal-return','.filter-drawer:not([hidden])','.legend','.camera-tools','.all-label-toggle','.reading-dock','.scene-label-hint:not([hidden])',...(inspecting?['.inspector']:[])];
       const obstacles=overlays.map(sel=>host.current.closest('.sacred')?.querySelector(sel)).filter(Boolean).map(el=>{
         const r=el.getBoundingClientRect();return {left:r.left-sceneBox.left-4,right:r.right-sceneBox.left+4,top:r.top-sceneBox.top-4,bottom:r.bottom-sceneBox.top+4};
       });
@@ -475,7 +533,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
  {failed?<div className="canvas-note glass webgl-fallback"><p>{t(language,'webglUnavailable')}</p><button type="button" onClick={onInspect}>{t(language,'openInspector')}</button>{labelToggle}</div>:<div className="camera-tools glass" role="group" aria-label={t(language,'cameraControls')}>
   <button type="button" aria-label={t(language,'zoomIn')} title={t(language,'zoomIn')} onClick={()=>api.current.zoom?.(-1)}>+</button>
   <button type="button" aria-label={t(language,'zoomOut')} title={t(language,'zoomOut')} onClick={()=>api.current.zoom?.(1)}>−</button>
-  <button type="button" aria-label={t(language,'resetCamera')} title={t(language,'resetCamera')} onClick={()=>api.current.fit?.(450,true)}>⌖</button>
+  <button type="button" aria-label={t(language,'resetCamera')} title={t(language,'resetCamera')} onClick={()=>onPortalReset?onPortalReset():api.current.fit?.(450,true)}>⌖</button>
   <button type="button" aria-label={t(language,orbiting?'orbitPause':'orbitPlay')} title={t(language,orbiting?'orbitPause':'orbitPlay')} disabled={reduceMotion()} onClick={()=>setOrbiting(!orbiting)}>{orbiting?'Ⅱ':'▷'}</button>
   {labelToggle}
  </div>}</div>;

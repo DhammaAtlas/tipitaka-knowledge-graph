@@ -1,5 +1,6 @@
 import {bookOf,isContextual,isSemantic} from './logic.mjs';
 import {canonicalGroups,canonicalId,scopePacks} from './canonical-books.mjs';
+import {portalCoordinates} from './armillary-geometry.mjs';
 
 const TAU=2*Math.PI,GOLDEN=Math.PI*(3-Math.sqrt(5));
 const HERITAGE_COLORS=['#E9B75C','#55C6B3','#D87963','#A5C672','#71C5ED','#C8A0DB','#E29B71','#EEA7B6','#80D2CE','#B8A1F1','#E7D395','#E39978'];
@@ -111,9 +112,11 @@ export function galaxyOverview(graph,showContext=false){
     }
     return supports.get(n.id)?.size===1&&supports.get(n.id).has(g.id);
    }).sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));
+   const portal=shownGroups.length===1?portalCoordinates(members):null;
    const bands=members.length;
    const extent=Math.min(127,72+Math.sqrt(bands)*2.4);
    members.forEach((n,j)=>{
+      const p=portal?.get(n.id);if(p){body(n,point(x+p.x,y+p.y,z+p.z),g);return;}
       const f=(j+.8)/(bands||1), t=GOLDEN*j, r=extent*Math.sqrt(f);
       const singleEntity=shownGroups.length===1&&['Concept','Person'].includes(n.type);
       const radius=singleEntity?100+Math.sqrt(j+1)*22:r;

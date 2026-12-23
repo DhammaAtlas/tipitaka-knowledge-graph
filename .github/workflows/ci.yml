@@ -54,6 +54,7 @@ jobs:
             if curl -fsS http://127.0.0.1:9317/json >/dev/null && curl -fsS http://127.0.0.1:4317/ >/dev/null; then break; fi
             sleep 1
           done
+          node --test scripts/browser-frame-metrics.test.mjs
           node scripts/strict-locale-browser-smoke.mjs
       - name: Verify sharded web assets and public worker
         run: |
