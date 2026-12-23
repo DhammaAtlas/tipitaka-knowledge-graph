@@ -1,180 +1,2665 @@
 {
   "version": 1,
   "cases": [
-    {"id":"compare-dukkha","tool":"compare_concept_across_texts","args":{"concept_id":"dukkha"},"expect":{"kind":"compare","books":["dhp","ud","iti"]}},
-    {"id":"compare-nibbana","tool":"compare_concept_across_texts","args":{"concept_id":"nibbana","limit":2},"expect":{"kind":"compare","books":["dhp","ud","iti"]}},
-    {"id":"compare-tanha","tool":"compare_concept_across_texts","args":{"concept_id":"tanha","limit":1},"expect":{"kind":"compare","books":["dhp","ud","iti"]}},
-    {"id":"compare-metta","tool":"compare_concept_across_texts","args":{"concept_id":"metta"},"expect":{"kind":"compare","books":["dhp","ud","iti"]}},
-    {"id":"compare-iti-only","tool":"compare_concept_across_texts","args":{"concept_id":"metta","collection":"iti","limit":1},"expect":{"kind":"compare","books":["iti"]}},
-    {"id":"search-pali-typo","tool":"search_concepts","args":{"query":"Nibbanna"},"expect":{"kind":"search","first":"nibbana"}},
-    {"id":"search-sinhala-alias","tool":"search_concepts","args":{"query":"නිවන්"},"expect":{"kind":"search","first":"nibbana"}},
-    {"id":"search-metta-english","tool":"search_concepts","args":{"query":"loving kindness","limit":1},"expect":{"kind":"search","first":"metta"}},
-    {"id":"search-dukkha-english","tool":"search_concepts","args":{"query":"unsatisfactoriness","collection":"iti"},"expect":{"kind":"search","first":"dukkha"}},
-    {"id":"scope-satipatthana","tool":"search_concepts","args":{"query":"Satipaṭṭhāna Sutta"},"expect":{"kind":"empty"}},
-    {"id":"scope-digha","tool":"search_concepts","args":{"query":"Dīgha Nikāya"},"expect":{"kind":"empty"}},
-    {"id":"path-tanha-causes-dukkha","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["tanha","causes","dukkha","dhp338"],"direction":"forward"}},
-    {"id":"path-dont-reverse-a-cause","tool":"find_sutta_path","args":{"from_concept":"dukkha","to_concept":"tanha","directed":true,"collection":"dhp"},"expect":{"kind":"empty"}},
-    {"id":"path-reverse-is-navigation","tool":"find_sutta_path","args":{"from_concept":"dukkha","to_concept":"tanha","collection":"dhp"},"expect":{"kind":"path","first":["tanha","causes","dukkha","dhp338"],"direction":"reverse"}},
-    {"id":"path-metta-quells-dosa","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"dosa","directed":true,"collection":"iti"},"expect":{"kind":"path","first":["metta","quells","dosa","iti93#s08"],"direction":"forward"}},
-    {"id":"path-becoming-conditions-birth","tool":"find_sutta_path","args":{"from_concept":"becoming","to_concept":"jati","directed":true,"collection":"ud"},"expect":{"kind":"path","first":["becoming","conditions","jati","ud1.1#s02"],"direction":"forward"}},
-    {"id":"path-cap-does-not-pretend-complete","tool":"find_sutta_path","args":{"from_concept":"ignorance","to_concept":"jati","directed":true,"collection":"ud","limit":2},"expect":{"kind":"path","first":["ignorance","conditions","sankhara","ud1.1#s02"],"direction":"forward","truncated":true}},
-    {"id":"receipt-dhp-opening","tool":"get_verse_receipt","args":{"ref":"dhp1","collection":"dhp"},"expect":{"kind":"receipt","ref":"dhp1","anchor":"kn-dhp/0-6"}},
-    {"id":"receipt-dhp-native-fallback","tool":"get_verse_receipt","args":{"ref":"dhp320"},"expect":{"kind":"receipt","ref":"dhp320","anchor":"kn-dhp/39-7"}},
-    {"id":"receipt-ud-conditionality","tool":"get_verse_receipt","args":{"ref":"ud1.1#s02","collection":"ud"},"expect":{"kind":"receipt","ref":"ud1.1#s02","anchor":"kn-ud/0-9"}},
-    {"id":"receipt-ud-native-fallback","tool":"get_verse_receipt","args":{"ref":"ud6.5#s01"},"expect":{"kind":"receipt","ref":"ud6.5#s01","anchor":"kn-ud/67-2"}},
-    {"id":"receipt-iti-opening","tool":"get_verse_receipt","args":{"ref":"iti1#s01","collection":"iti"},"expect":{"kind":"receipt","ref":"iti1#s01","anchor":"kn-iti/0-6"}},
-    {"id":"receipt-sutta-segment-limit","tool":"get_verse_receipt","args":{"ref":"iti1","limit":1,"collection":"iti"},"expect":{"kind":"segments","sutta_id":"iti1","first":"iti1#s01"}},
-    {"id":"receipt-wrong-collection","tool":"get_verse_receipt","args":{"ref":"dhp21","collection":"iti"},"expect":{"kind":"empty"}},
-    {"id":"receipt-snp-uraga-opening","tool":"get_verse_receipt","args":{"ref":"snp1.1#s01","collection":"snp"},"expect":{"kind":"receipt","ref":"snp1.1#s01","anchor":"kn-snp/0-6"}},
-    {"id":"receipt-snp-metta-verse-150","tool":"get_verse_receipt","args":{"ref":"snp1.8#s08","collection":"snp"},"expect":{"kind":"receipt","ref":"snp1.8#s08","anchor":"kn-snp/22-2"}},
-    {"id":"compare-snp-metta-only","tool":"compare_concept_across_texts","args":{"concept_id":"metta","collection":"snp","limit":50},"expect":{"kind":"compare","books":["snp"],"examples":{"snp":["snp1.8#s08"]}}},
-    {"id":"receipt-culla-ratana-opening","tool":"get_verse_receipt","args":{"ref":"snp2.1#s01","collection":"snp-2"},"expect":{"kind":"receipt","ref":"snp2.1#s01","anchor":"kn-snp-2/0-3"}},
-    {"id":"receipt-culla-merged-301-302","tool":"get_verse_receipt","args":{"ref":"snp2.7#s23","collection":"snp-2"},"expect":{"kind":"receipt","ref":"snp2.7#s23","anchor":"kn-snp-2/11-8"}},
-    {"id":"path-culla-contrasts-fool-wise","tool":"find_sutta_path","args":{"from_concept":"bala","to_concept":"pandita","directed":true,"collection":"snp-2"},"expect":{"kind":"path","first":["bala","contrasts_with","pandita","snp2.4#s03"],"direction":"forward"}},
-    {"id":"receipt-maha-pabbajja-opening","tool":"get_verse_receipt","args":{"ref":"snp3.1#s01","collection":"snp-3"},"expect":{"kind":"receipt","ref":"snp3.1#s01","anchor":"kn-snp-3/0-3"}},
-    {"id":"receipt-maha-nalaka-bjt-686","tool":"get_verse_receipt","args":{"ref":"snp3.11#s05","collection":"snp-3"},"expect":{"kind":"receipt","ref":"snp3.11#s05","anchor":"kn-snp-3/46-0"}},
-    {"id":"path-maha-grief-conditions-dukkha","tool":"find_sutta_path","args":{"from_concept":"grief","to_concept":"dukkha","directed":true,"collection":"snp-3"},"expect":{"kind":"path","first":["grief","conditions","dukkha","snp3.8#s13"],"direction":"forward"}},
-    {"id":"receipt-attha-opening","tool":"get_verse_receipt","args":{"ref":"snp4.1#s01","collection":"snp-4"},"expect":{"kind":"receipt","ref":"snp4.1#s01","anchor":"kn-snp-4/0-3"}},
-    {"id":"receipt-attha-final","tool":"get_verse_receipt","args":{"ref":"snp4.16#s21","collection":"snp-4"},"expect":{"kind":"receipt","ref":"snp4.16#s21","anchor":"kn-snp-4/31-6"}},
-    {"id":"path-attha-contact-conditions-feeling","tool":"find_sutta_path","args":{"from_concept":"contact","to_concept":"feeling","directed":true,"collection":"snp-4"},"expect":{"kind":"path","first":["contact","conditions","feeling","snp4.11#s09"],"direction":"forward"}},
-    {"id":"receipt-para-prologue-1010-1012","tool":"get_verse_receipt","args":{"ref":"snp5.1#s31","collection":"snp-5"},"expect":{"kind":"receipt","ref":"snp5.1#s31","anchor":"kn-snp-5/2-8"}},
-    {"id":"receipt-para-closing-range-1141-1142","tool":"get_verse_receipt","args":{"ref":"snp5.19#s06","collection":"snp-5"},"expect":{"kind":"receipt","ref":"snp5.19#s06","anchor":"kn-snp-5/22-0"}},
-    {"id":"path-para-birth-conditions-suffering","tool":"find_sutta_path","args":{"from_concept":"jati","to_concept":"dukkha","directed":true,"collection":"snp-5"},"expect":{"kind":"path","first":["jati","conditions","dukkha","snp5.5#s03"],"direction":"forward"}},
-    {"id":"receipt-khp-going-for-refuge","tool":"get_verse_receipt","args":{"ref":"khp1#s01","collection":"khp"},"expect":{"kind":"receipt","ref":"khp1#s01","anchor":"kn-khp/0-6"}},
-    {"id":"receipt-khp-tirokudda-3-to-5","tool":"get_verse_receipt","args":{"ref":"khp7#s03","collection":"khp"},"expect":{"kind":"receipt","ref":"khp7#s03","anchor":"kn-khp/6-8"}},
-    {"id":"path-khp-blessings-fools-wise","tool":"find_sutta_path","args":{"from_concept":"bala","to_concept":"pandita","directed":true,"collection":"khp"},"expect":{"kind":"path","first":["bala","contrasts_with","pandita","khp5#s03"],"direction":"forward"}},
-    {"id":"receipt-thag-1-1-alternative","tool":"get_verse_receipt","args":{"ref":"thag1.1#s01"},"expect":{"kind":"receipt","ref":"thag1.1#s01","anchor":"kn-thag/0-10"}},
-    {"id":"receipt-thag-1-120-verse","tool":"get_verse_receipt","args":{"ref":"thag1.120#s01","collection":"thag"},"expect":{"kind":"receipt","ref":"thag1.120#s01","anchor":"kn-thag/24-13"}},
-    {"id":"path-thag-sensual-pleasures-contrast","tool":"find_sutta_path","args":{"from_concept":"dukkha","to_concept":"sukha","directed":true,"collection":"thag"},"expect":{"kind":"path","first":["dukkha","contrasts_with","sukha","thag1.93#s01"],"direction":"forward"}},
-    {"id":"receipt-thag-two-121","tool":"get_verse_receipt","args":{"ref":"thag2.1#s01"},"expect":{"kind":"receipt","ref":"thag2.1#s01","anchor":"kn-thag/25-3"}},
-    {"id":"receipt-thag-two-sabbamitta-149-150","tool":"get_verse_receipt","args":{"ref":"thag2.15#s01","collection":"thag-2"},"expect":{"kind":"receipt","ref":"thag2.15#s01","anchor":"kn-thag/29-1"}},
-    {"id":"path-thag-two-formations-not-everlasting","tool":"find_sutta_path","args":{"from_concept":"sankhara","to_concept":"anicca","directed":true,"collection":"thag-2"},"expect":{"kind":"path","first":["sankhara","described_as","anicca","thag2.1#s01"],"direction":"forward"}},
-    {"id":"receipt-thag-three-opening","tool":"get_verse_receipt","args":{"ref":"thag3.1#s01"},"expect":{"kind":"receipt","ref":"thag3.1#s01","anchor":"kn-thag/40-2"}},
-    {"id":"receipt-thag-three-final-verse","tool":"get_verse_receipt","args":{"ref":"thag3.16#s03"},"expect":{"kind":"receipt","ref":"thag3.16#s03","anchor":"kn-thag/45-3"}},
-    {"id":"path-thag-three-repeated-birth-described-as-suffering","tool":"find_sutta_path","args":{"from_concept":"jati","to_concept":"dukkha","directed":true,"collection":"thag-3"},"expect":{"kind":"path","first":["jati","described_as","dukkha","thag3.13#s01"],"direction":"forward"}},
-    {"id":"receipt-thag-four-rahula-range-295-296","tool":"get_verse_receipt","args":{"ref":"thag4.8#s01","collection":"thag-4"},"expect":{"kind":"receipt","ref":"thag4.8#s01","anchor":"kn-thag/48-8"}},
-    {"id":"receipt-thag-four-final-verse","tool":"get_verse_receipt","args":{"ref":"thag4.12#s04","collection":"thag-4"},"expect":{"kind":"receipt","ref":"thag4.12#s04","anchor":"kn-thag/50-4"}},
-    {"id":"path-thag-four-wrongful-conduct-to-hell","tool":"find_sutta_path","args":{"from_concept":"akusala","to_concept":"niraya","directed":true,"collection":"thag-4"},"expect":{"kind":"path","first":["akusala","leads_to","niraya","thag4.10#s02"],"direction":"forward"}},
-    {"id":"receipt-thag-five-girim\u0101nanda-native-start","tool":"get_verse_receipt","args":{"ref":"thag5.3#s01","collection":"thag-5"},"expect":{"kind":"receipt","ref":"thag5.3#s01","anchor":"kn-thag/52-1"}},
-    {"id":"receipt-thag-five-kosiya-last-verse","tool":"get_verse_receipt","args":{"ref":"thag5.12#s05","collection":"thag-5"},"expect":{"kind":"receipt","ref":"thag5.12#s05","anchor":"kn-thag/57-1"}},
-    {"id":"path-thag-five-mindfulness-restrains-mind","tool":"find_sutta_path","args":{"from_concept":"sati","to_concept":"citta","directed":true,"collection":"thag-5"},"expect":{"kind":"path","first":["sati","restrains","citta","thag5.9#s05"],"direction":"forward"}},
-    {"id":"receipt-thag-six-opening","tool":"get_verse_receipt","args":{"ref":"thag6.1#s01","collection":"thag-6"},"expect":{"kind":"receipt","ref":"thag6.1#s01","anchor":"kn-thag/58-2"}},
-    {"id":"receipt-thag-six-final-verse","tool":"get_verse_receipt","args":{"ref":"thag6.14#s06","collection":"thag-6"},"expect":{"kind":"receipt","ref":"thag6.14#s06","anchor":"kn-thag/65-6"}},
-    {"id":"path-thag-six-craving-conditions-grief","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"grief","directed":true,"collection":"thag-6"},"expect":{"kind":"path","first":["tanha","conditions","grief","thag6.5#s02"],"direction":"forward"}},
-    {"id":"receipt-thag-seven-opening","tool":"get_verse_receipt","args":{"ref":"thag7.1#s01","collection":"thag-7"},"expect":{"kind":"receipt","ref":"thag7.1#s01","anchor":"kn-thag/66-2"}},
-    {"id":"receipt-thag-seven-final-verse","tool":"get_verse_receipt","args":{"ref":"thag7.5#s07","collection":"thag-7"},"expect":{"kind":"receipt","ref":"thag7.5#s07","anchor":"kn-thag/69-2"}},
-    {"id":"path-thag-seven-path-to-cessation","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"ending_suffering","directed":true,"collection":"thag-7"},"expect":{"kind":"path","first":["magga","leads_to","ending_suffering","thag7.5#s06"],"direction":"forward"}},
-    {"id":"receipt-thag-eight-opening","tool":"get_verse_receipt","args":{"ref":"thag8.1#s01","collection":"thag-8"},"expect":{"kind":"receipt","ref":"thag8.1#s01","anchor":"kn-thag/70-2"}},
-    {"id":"receipt-thag-eight-final-verse","tool":"get_verse_receipt","args":{"ref":"thag8.3#s08","collection":"thag-8"},"expect":{"kind":"receipt","ref":"thag8.3#s08","anchor":"kn-thag/72-8"}},
-    {"id":"path-thag-eight-awareness-of-mortality","tool":"find_sutta_path","args":{"from_concept":"bala","to_concept":"pandita","directed":true,"collection":"thag-8"},"expect":{"kind":"path","first":["bala","contrasts_with","pandita","thag8.1#s05"],"direction":"forward"}},
-    {"id":"receipt-thag-nine-opening","tool":"get_verse_receipt","args":{"ref":"thag9.1#s01","collection":"thag-9"},"expect":{"kind":"receipt","ref":"thag9.1#s01","anchor":"kn-thag/73-2"}},
-    {"id":"receipt-thag-nine-attribution","tool":"get_verse_receipt","args":{"ref":"thag9.1#s10","collection":"thag-9"},"expect":{"kind":"receipt","ref":"thag9.1#s10","anchor":"kn-thag/74-2"}},
-    {"id":"path-thag-nine-craving-brings-suffering","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"thag-9"},"expect":{"kind":"path","first":["tanha","causes","dukkha","thag9.1#s02"],"direction":"forward"}},
-    {"id":"receipt-thag-ten-opening","tool":"get_verse_receipt","args":{"ref":"thag10.1#s01","collection":"thag-10"},"expect":{"kind":"receipt","ref":"thag10.1#s01","anchor":"kn-thag/75-2"}},
-    {"id":"receipt-thag-ten-attribution","tool":"get_verse_receipt","args":{"ref":"thag10.7#s11","collection":"thag-10"},"expect":{"kind":"receipt","ref":"thag10.7#s11","anchor":"kn-thag/80-7"}},
-    {"id":"path-thag-ten-death-certain-for-the-born","tool":"find_sutta_path","args":{"from_concept":"jati","to_concept":"marana","directed":true,"collection":"thag-10"},"expect":{"kind":"path","first":["jati","leads_to","marana","thag10.3#s07"],"direction":"forward"}},
-    {"id":"path-khp-teaching-leads-to-nibbana","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"nibbana","directed":true,"collection":"khp"},"expect":{"kind":"path","first":["dhamma","leads_to","nibbana","khp6#s12"],"direction":"forward"}},
-    {"id":"path-khp-mindfulness-guards-loving-kindness","tool":"find_sutta_path","args":{"from_concept":"sati","to_concept":"metta","directed":true,"collection":"khp"},"expect":{"kind":"path","first":["sati","guards","metta","khp9#s09"],"direction":"forward"}},
-    {"id":"path-khp-no-reverse-guard","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"sati","directed":true,"collection":"khp"},"expect":{"kind":"empty"}},
-    {"id":"path-snp3-ignorance-conditions-suffering","tool":"find_sutta_path","args":{"from_concept":"ignorance","to_concept":"dukkha","directed":true,"collection":"snp-3"},"expect":{"kind":"path","first":["ignorance","conditions","dukkha","snp3.12#s11"],"direction":"forward"}},
-    {"id":"path-thag-ten-wisdom-happiness","tool":"find_sutta_path","args":{"from_concept":"panna","to_concept":"sukha","directed":true,"collection":"thag-10"},"expect":{"kind":"path","first":["panna","leads_to","sukha","thag10.3#s05"],"direction":"forward"}},
-    {"id":"receipt-thag-11-pinned","tool":"get_verse_receipt","args":{"ref":"thag11.1#s12","collection":"thag-11"},"expect":{"kind":"receipt","ref":"thag11.1#s12","anchor":"kn-thag-11/0-13"}},
-    {"id":"receipt-thag-12-pinned","tool":"get_verse_receipt","args":{"ref":"thag12.2#s08","collection":"thag-12"},"expect":{"kind":"receipt","ref":"thag12.2#s08","anchor":"kn-thag-11/2-8"}},
-    {"id":"receipt-thag-13-pinned","tool":"get_verse_receipt","args":{"ref":"thag13.1#s13","collection":"thag-13"},"expect":{"kind":"receipt","ref":"thag13.1#s13","anchor":"kn-thag-11/4-3"}},
-    {"id":"path-thag-11-scoped","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"becoming","directed":true,"collection":"thag-11"},"expect":{"kind":"path","first":["tanha","conditions","becoming","thag11.1#s08"],"direction":"forward"}},
-    {"id":"path-thag-12-scoped","tool":"find_sutta_path","args":{"from_concept":"sila","to_concept":"citta","directed":true,"collection":"thag-12"},"expect":{"kind":"path","first":["sila","guards","citta","thag12.1#s06"],"direction":"forward"}},
-    {"id":"path-thag-13-scoped","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thag-13"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thag13.1#s06"],"direction":"forward"}},
-    {"id":"receipt-thag14-s01","tool":"get_verse_receipt","args":{"ref":"thag14.2#s01","collection":"thag-14"},"expect":{"kind":"receipt","ref":"thag14.2#s01","anchor":"kn-thag-11/6-4"}},
-    {"id":"receipt-thag14-s03","tool":"get_verse_receipt","args":{"ref":"thag14.2#s03","collection":"thag-14"},"expect":{"kind":"receipt","ref":"thag14.2#s03","anchor":"kn-thag-11/6-6"}},
-    {"id":"path-thag14-training","tool":"find_sutta_path","args":{"from_concept":"training","to_concept":"nibbana","directed":true,"collection":"thag-14"},"expect":{"kind":"path","first":["training","leads_to","nibbana","thag14.2#s14"],"direction":"forward"}},
-    {"id":"receipt-thag16-1","tool":"get_verse_receipt","args":{"ref":"thag16.1#s01","collection":"thag-16"},"expect":{"kind":"receipt","ref":"thag16.1#s01","anchor":"kn-thag-11/8-2"}},
-    {"id":"receipt-thag16-2","tool":"get_verse_receipt","args":{"ref":"thag16.2#s01","collection":"thag-16"},"expect":{"kind":"receipt","ref":"thag16.2#s01","anchor":"kn-thag-11/9-6"}},
-    {"id":"path-thag16-buddha-lotus","tool":"find_sutta_path","args":{"from_concept":"buddha","to_concept":"lotus","directed":true,"collection":"thag-16"},"expect":{"kind":"path","first":["buddha","likened_to","lotus","thag16.2#s13"],"direction":"forward"}},
-    {"id":"receipt-thag20-705","tool":"get_verse_receipt","args":{"ref":"thag20.1#s01","collection":"thag-20"},"expect":{"kind":"receipt","ref":"thag20.1#s01","anchor":"kn-thag-11/11-2"}},
-    {"id":"receipt-thag20-841","tool":"get_verse_receipt","args":{"ref":"thag20.6#s24","collection":"thag-20"},"expect":{"kind":"receipt","ref":"thag20.6#s24","anchor":"kn-thag-11/21-10"}},
-    {"id":"path-thag20-contact-feeling","tool":"find_sutta_path","args":{"from_concept":"contact","to_concept":"feeling","directed":true,"collection":"thag-20"},"expect":{"kind":"path","first":["contact","conditions","feeling","thag20.5#s10"],"direction":"forward"}},
-    {"id":"receipt-thag30-opening","tool":"get_verse_receipt","args":{"ref":"thag30.1#s01","collection":"thag-30"},"expect":{"kind":"receipt","ref":"thag30.1#s01","anchor":"kn-thag-11/30-2"}},
-    {"id":"receipt-thag30-ananda-attribution","tool":"get_verse_receipt","args":{"ref":"thag30.3#s40","collection":"thag-30"},"expect":{"kind":"receipt","ref":"thag30.3#s40","anchor":"kn-thag-11/38-2"}},
-    {"id":"path-thag30-magga-nibbana","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thag-30"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thag30.2#s10"],"direction":"forward"}},
-    {"id":"receipt-thag40-opening","tool":"get_verse_receipt","args":{"ref":"thag40.1#s01","collection":"thag-40"},"expect":{"kind":"receipt","ref":"thag40.1#s01","anchor":"kn-thag-11/39-2"}},
-    {"id":"receipt-thag40-transposed-pair","tool":"get_verse_receipt","args":{"ref":"thag40.1#s17","collection":"thag-40"},"expect":{"kind":"receipt","ref":"thag40.1#s17","anchor":"kn-thag-11/40-5"}},
-    {"id":"path-thag40-gotama-lotus","tool":"find_sutta_path","args":{"from_concept":"buddha","to_concept":"lotus","directed":true,"collection":"thag-40"},"expect":{"kind":"path","first":["buddha","likened_to","lotus","thag40.1#s38"],"direction":"forward"}},
-    {"id":"receipt-thag50-opening","tool":"get_verse_receipt","args":{"ref":"thag50.1#s01","collection":"thag-50"},"expect":{"kind":"receipt","ref":"thag50.1#s01","anchor":"kn-thag-11/43-2"}},
-    {"id":"receipt-thag50-1111-native-punctuation","tool":"get_verse_receipt","args":{"ref":"thag50.1#s16","collection":"thag-50"},"expect":{"kind":"receipt","ref":"thag50.1#s16","anchor":"kn-thag-11/44-5"}},
-    {"id":"path-thag50-mindfulness-guards-mind","tool":"find_sutta_path","args":{"from_concept":"sati","to_concept":"citta","directed":true,"collection":"thag-50"},"expect":{"kind":"path","first":["sati","guards","citta","thag50.1#s51"],"direction":"forward"}},
-    {"id":"receipt-thag60-opening","tool":"get_verse_receipt","args":{"ref":"thag60.1#s01","collection":"thag-60"},"expect":{"kind":"receipt","ref":"thag60.1#s01","anchor":"kn-thag-11/49-2"}},
-    {"id":"receipt-thag60-attribution","tool":"get_verse_receipt","args":{"ref":"thag60.1#s70","collection":"thag-60"},"expect":{"kind":"receipt","ref":"thag60.1#s70","anchor":"kn-thag-11/54-6"}},
-    {"id":"path-thag60-conditions-impermanence","tool":"find_sutta_path","args":{"from_concept":"sankhara","to_concept":"anicca","directed":true,"collection":"thag-60"},"expect":{"kind":"path","first":["sankhara","described_as","anicca","thag60.1#s20"],"direction":"forward"}},
-    {"id":"receipt-thag70-opening","tool":"get_verse_receipt","args":{"ref":"thag70.1#s01","collection":"thag-70"},"expect":{"kind":"receipt","ref":"thag70.1#s01","anchor":"kn-thag-11/55-2"}},
-    {"id":"receipt-thag70-attribution","tool":"get_verse_receipt","args":{"ref":"thag70.1#s73","collection":"thag-70"},"expect":{"kind":"receipt","ref":"thag70.1#s73","anchor":"kn-thag-11/61-2"}},
-    {"id":"path-thag70-eightfold-path-quieting","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"dukkha","directed":true,"collection":"thag-70"},"expect":{"kind":"path","first":["magga","quells","dukkha","thag70.1#s52"],"direction":"forward"}},
-    {"id":"receipt-thig-opening-first","tool":"get_verse_receipt","args":{"ref":"thig101.1#s01","collection":"thig"},"expect":{"kind":"receipt","ref":"thig101.1#s01","anchor":"kn-thig/0-5"}},
-    {"id":"receipt-thig-opening-attribution","tool":"get_verse_receipt","args":{"ref":"thig101.28#s03","collection":"thig"},"expect":{"kind":"receipt","ref":"thig101.28#s03","anchor":"kn-thig/6-13"}},
-    {"id":"path-thig-opening-punna-wisdom","tool":"find_sutta_path","args":{"from_concept":"panna","to_concept":"moha","directed":true,"collection":"thig"},"expect":{"kind":"path","first":["panna","quells","moha","thig101.3#s01"],"direction":"forward"}},
-    {"id":"receipt-thig-3-4-first","tool":"get_verse_receipt","args":{"ref":"thig102.1#s01","collection":"thig-3-4"},"expect":{"kind":"receipt","ref":"thig102.1#s01","anchor":"kn-thig/7-2"}},
-    {"id":"receipt-thig-3-4-last-attribution","tool":"get_verse_receipt","args":{"ref":"thig102.9#s05","collection":"thig-3-4"},"expect":{"kind":"receipt","ref":"thig102.9#s05","anchor":"kn-thig/10-6"}},
-    {"id":"path-thig-3-4-awakening-factors","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thig-3-4"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thig102.3#s01"],"direction":"forward"}},
-    {"id":"receipt-thig-five-opening","tool":"get_verse_receipt","args":{"ref":"thig103.1#s01","collection":"thig-5"},"expect":{"kind":"receipt","ref":"thig103.1#s01","anchor":"kn-thig/11-2"}},
-    {"id":"receipt-thig-five-canda-attribution","tool":"get_verse_receipt","args":{"ref":"thig103.12#s06","collection":"thig-5"},"expect":{"kind":"receipt","ref":"thig103.12#s06","anchor":"kn-thig/16-14"}},
-    {"id":"path-thig-five-gift-merit","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"punna","directed":true,"collection":"thig-5"},"expect":{"kind":"path","first":["dana","leads_to","punna","thig103.9#s05"],"direction":"forward"}},
-    {"id":"receipt-thig-six-opening","tool":"get_verse_receipt","args":{"ref":"thig104.1#s01","collection":"thig-6"},"expect":{"kind":"receipt","ref":"thig104.1#s01","anchor":"kn-thig/17-2"}},
-    {"id":"receipt-thig-six-merged-170-171","tool":"get_verse_receipt","args":{"ref":"thig104.8#s02","collection":"thig-6"},"expect":{"kind":"receipt","ref":"thig104.8#s02","anchor":"kn-thig/20-11"}},
-    {"id":"path-thig-six-craving-conditions-suffering","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"thig-6"},"expect":{"kind":"path","first":["tanha","conditions","dukkha","thig104.6#s02"],"direction":"forward"}},
-    {"id":"receipt-thig-seven-opening","tool":"get_verse_receipt","args":{"ref":"thig105.1#s01","collection":"thig-7"},"expect":{"kind":"receipt","ref":"thig105.1#s01","anchor":"kn-thig/21-2"}},
-    {"id":"receipt-thig-seven-upacala-attribution","tool":"get_verse_receipt","args":{"ref":"thig105.3#s08","collection":"thig-7"},"expect":{"kind":"receipt","ref":"thig105.3#s08","anchor":"kn-thig/22-13"}},
-    {"id":"path-thig-seven-birth-leads-to-death","tool":"find_sutta_path","args":{"from_concept":"jati","to_concept":"marana","directed":true,"collection":"thig-7"},"expect":{"kind":"path","first":["jati","leads_to","marana","thig105.3#s03"],"direction":"forward"}},
-    {"id":"receipt-thig-eight-opening","tool":"get_verse_receipt","args":{"ref":"thig106.1#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.1#s01","anchor":"kn-thig/23-2"}},
-    {"id":"receipt-thig-eleven-gotami-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.3#s12","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.3#s12","anchor":"kn-thig/25-13"}},
-    {"id":"path-thig-eleven-eightfold-path-nibbana","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","thig106.3#s10"],"direction":"forward"}},
-    {"id":"receipt-thig-twelve-uppalavanna-opening","tool":"get_verse_receipt","args":{"ref":"thig106.4#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.4#s01","anchor":"kn-thig/26-2"}},
-    {"id":"receipt-thig-sixteen-punna-condition-range","tool":"get_verse_receipt","args":{"ref":"thig106.5#s12","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.5#s12","anchor":"kn-thig/28-1"}},
-    {"id":"path-thig-sixteen-wrongdoing-suffering","tool":"find_sutta_path","args":{"from_concept":"akusala","to_concept":"dukkha","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["akusala","conditions","dukkha","thig106.5#s12"],"direction":"forward"}},
-    {"id":"receipt-thig-twenty-capa-aligned-range","tool":"get_verse_receipt","args":{"ref":"thig106.8#s19","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.8#s19","anchor":"kn-thig/34-0"}},
-    {"id":"receipt-thig-twenty-subha-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.10#s29","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.10#s29","anchor":"kn-thig/38-6"}},
-    {"id":"path-thig-twenty-ageing-pain","tool":"find_sutta_path","args":{"from_concept":"jara","to_concept":"dukkha","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["jara","conditions","dukkha","thig106.6#s19"],"direction":"forward"}},
-    {"id":"receipt-thig-thirty-subha-opening","tool":"get_verse_receipt","args":{"ref":"thig106.11#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.11#s01","anchor":"kn-thig/39-2"}},
-    {"id":"receipt-thig-thirty-subha-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.11#s35","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.11#s35","anchor":"kn-thig/41-11"}},
-    {"id":"path-thig-thirty-path-uproots-passion","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"lust","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["magga","quells","lust","thig106.11#s20"],"direction":"forward"}},
-    {"id":"receipt-thig-forty-opening","tool":"get_verse_receipt","args":{"ref":"thig106.12#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.12#s01","anchor":"kn-thig/42-2"}},
-    {"id":"receipt-thig-forty-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.12#s49","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.12#s49","anchor":"kn-thig/46-9"}},
-    {"id":"path-thig-forty-buddha-realizes-nibbana","tool":"find_sutta_path","args":{"from_concept":"buddha","to_concept":"nibbana","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["buddha","realizes","nibbana","thig106.12#s33"],"direction":"forward"}},
-    {"id":"receipt-thig-maha-opening","tool":"get_verse_receipt","args":{"ref":"thig106.13#s01","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.13#s01","anchor":"kn-thig/47-2"}},
-    {"id":"receipt-thig-maha-attribution","tool":"get_verse_receipt","args":{"ref":"thig106.13#s76","collection":"thig-8-11"},"expect":{"kind":"receipt","ref":"thig106.13#s76","anchor":"kn-thig/54-1"}},
-    {"id":"path-thig-maha-becoming-impermanent","tool":"find_sutta_path","args":{"from_concept":"becoming","to_concept":"anicca","directed":true,"collection":"thig-8-11"},"expect":{"kind":"path","first":["becoming","described_as","anicca","thig106.13#s08"],"direction":"forward"}},
-    {"id":"receipt-vv2-triple-pali-range","tool":"get_verse_receipt","args":{"ref":"vv2.1#s08","collection":"vv-2"},"expect":{"kind":"receipt","ref":"vv2.1#s08","anchor":"kn-vv/17-9"}},
-    {"id":"receipt-vv2-last","tool":"get_verse_receipt","args":{"ref":"vv2.11#s07","collection":"vv-2"},"expect":{"kind":"receipt","ref":"vv2.11#s07","anchor":"kn-vv/28-3"}},
-    {"id":"path-vv2-mind-directs-rebirth","tool":"find_sutta_path","args":{"from_concept":"citta","to_concept":"jati","directed":true,"collection":"vv-2"},"expect":{"kind":"path","first":["citta","conditions","jati","vv2.7#s12"],"direction":"forward"}},
-    {"id":"receipt-vv-opening","tool":"get_verse_receipt","args":{"ref":"vv1.1#s01","collection":"vv"},"expect":{"kind":"receipt","ref":"vv1.1#s01","anchor":"kn-vv/0-5"}},
-    {"id":"receipt-vv-uttara-range","tool":"get_verse_receipt","args":{"ref":"vv1.15#s06","collection":"vv"},"expect":{"kind":"receipt","ref":"vv1.15#s06","anchor":"kn-vv/13-1"}},
-    {"id":"path-vv-buddha-teaches-path","tool":"find_sutta_path","args":{"from_concept":"buddha","to_concept":"magga","directed":true,"collection":"vv"},"expect":{"kind":"path","first":["buddha","teaches","magga","vv1.16#s07"],"direction":"forward"}},
-    {"id":"receipt-vv3-opening-asymmetric","tool":"get_verse_receipt","args":{"ref":"vv3.1#s01","collection":"vv-3"},"expect":{"kind":"receipt","ref":"vv3.1#s01","anchor":"kn-vv/29-2"}},
-    {"id":"receipt-vv3-abridged-native","tool":"get_verse_receipt","args":{"ref":"vv3.5#s22","collection":"vv-3"},"expect":{"kind":"receipt","ref":"vv3.5#s22","anchor":"kn-vv/36-1"}},
-    {"id":"path-vv3-hearing-and-wholesome-resolve","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"kusala","directed":true,"collection":"vv-3"},"expect":{"kind":"path","first":["dhamma","leads_to","kusala","vv3.5#s32"],"direction":"forward"}},
-    {"id":"receipt-not-indexed","tool":"get_verse_receipt","args":{"ref":"mn10"},"expect":{"kind":"empty"}},
-    {"id":"receipt-vv4-opening-verse","tool":"get_verse_receipt","args":{"ref":"vv4.1#s01","collection":"vv-4"},"expect":{"kind":"receipt","ref":"vv4.1#s01","anchor":"kn-vv/44-2"}},
-    {"id":"receipt-vv4-final-verse","tool":"get_verse_receipt","args":{"ref":"vv4.12#s31","collection":"vv-4"},"expect":{"kind":"receipt","ref":"vv4.12#s31","anchor":"kn-vv/59-9"}},
-    {"id":"path-vv4-path-to-deathless","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"vv-4"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","vv4.12#s20"],"direction":"forward"}},
-    {"id":"receipt-vv5-opening-verse","tool":"get_verse_receipt","args":{"ref":"vv5.1#s01","collection":"vv-5"},"expect":{"kind":"receipt","ref":"vv5.1#s01","anchor":"kn-vv/60-2"}},
-    {"id":"receipt-vv5-native-range-1042-1043","tool":"get_verse_receipt","args":{"ref":"vv5.14#s27","collection":"vv-5"},"expect":{"kind":"receipt","ref":"vv5.14#s27","anchor":"kn-vv/79-6"}},
-    {"id":"path-vv5-dhamma-quells-lust","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"lust","directed":true,"collection":"vv-5"},"expect":{"kind":"path","first":["dhamma","quells","lust","vv5.3#s02"],"direction":"forward"}},
-    {"id":"receipt-vv6-opening-verse","tool":"get_verse_receipt","args":{"ref":"vv6.1#s01","collection":"vv-6"},"expect":{"kind":"receipt","ref":"vv6.1#s01","anchor":"kn-vv/81-2"}},
-    {"id":"receipt-vv6-last-verse","tool":"get_verse_receipt","args":{"ref":"vv6.10#s06","collection":"vv-6"},"expect":{"kind":"receipt","ref":"vv6.10#s06","anchor":"kn-vv/88-6"}},
-    {"id":"path-vv6-gift-to-arahant","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"arahant","directed":true,"collection":"vv-6"},"expect":{"kind":"path","first":["dana","offered_to","arahant","vv6.4#s04"],"direction":"forward"}},
-    {"id":"receipt-vv7-kanthaka-range","tool":"get_verse_receipt","args":{"ref":"vv7.7#s14","collection":"vv-7"},"expect":{"kind":"receipt","ref":"vv7.7#s14","anchor":"kn-vv/96-5"}},
-    {"id":"receipt-vv7-book-end","tool":"get_verse_receipt","args":{"ref":"vv7.11#s08","collection":"vv-7"},"expect":{"kind":"receipt","ref":"vv7.11#s08","anchor":"kn-vv/108-3"}},
-    {"id":"path-vv7-dhamma-to-virtue","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"sila","directed":true,"collection":"vv-7"},"expect":{"kind":"path","first":["dhamma","leads_to","sila","vv7.10#s27"],"direction":"forward"}},
-    {"id":"receipt-pv-uraga-opening","tool":"get_verse_receipt","args":{"ref":"pv1.1#s01","collection":"pv"},"expect":{"kind":"receipt","ref":"pv1.1#s01","anchor":"kn-pv/0-5"}},
-    {"id":"receipt-pv-uraga-final","tool":"get_verse_receipt","args":{"ref":"pv1.12#s10","collection":"pv"},"expect":{"kind":"receipt","ref":"pv1.12#s10","anchor":"kn-pv/9-9"}},
-    {"id":"path-pv-uraga-offering-merit","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"punna","directed":true,"collection":"pv"},"expect":{"kind":"path","first":["dana","leads_to","punna","pv1.1#s02"],"direction":"forward"}},
-    {"id":"receipt-pv2-10-3","tool":"get_verse_receipt","args":{"ref":"pv2.1#s01","collection":"pv-2"},"expect":{"kind":"receipt","ref":"pv2.1#s01","anchor":"kn-pv/10-3"}},
-    {"id":"receipt-pv2-12-4","tool":"get_verse_receipt","args":{"ref":"pv2.2#s02","collection":"pv-2"},"expect":{"kind":"receipt","ref":"pv2.2#s02","anchor":"kn-pv/12-4"}},
-    {"id":"path-pv2-ubbari-loving-kindness","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"good_destiny","directed":true,"collection":"pv-2"},"expect":{"kind":"path","first":["metta","leads_to","good_destiny","pv2.13#s19"],"direction":"forward"}},
-    {"id":"receipt-pv3-first","tool":"get_verse_receipt","args":{"ref":"pv3.1#s01","collection":"pv-3"},"expect":{"kind":"receipt","ref":"pv3.1#s01","anchor":"kn-pv/37-3"}},
-    {"id":"receipt-pv3-aligned-range","tool":"get_verse_receipt","args":{"ref":"pv3.2#s12","collection":"pv-3"},"expect":{"kind":"receipt","ref":"pv3.2#s12","anchor":"kn-pv/39-9"}},
-    {"id":"path-pv3-dedicated-giving","tool":"find_sutta_path","args":{"from_concept":"dana","to_concept":"sukha","directed":true,"collection":"pv-3"},"expect":{"kind":"path","first":["dana","conditions","sukha","pv3.6#s15"],"direction":"forward"}},
-    {"id":"receipt-pv4-opening","tool":"get_verse_receipt","args":{"ref":"pv4.1#s01","collection":"pv-4"},"expect":{"kind":"receipt","ref":"pv4.1#s01","anchor":"kn-pv/49-2"}},
-    {"id":"receipt-pv4-closing","tool":"get_verse_receipt","args":{"ref":"pv4.16#s09","collection":"pv-4"},"expect":{"kind":"receipt","ref":"pv4.16#s09","anchor":"kn-pv/79-12"}},
-    {"id":"path-pv4-eightfold-path-to-deathless","tool":"find_sutta_path","args":{"from_concept":"magga","to_concept":"nibbana","directed":true,"collection":"pv-4"},"expect":{"kind":"path","first":["magga","leads_to","nibbana","pv4.3#s49"],"direction":"forward"}},
+    {
+      "id": "compare-dukkha",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "dukkha"
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "dhp",
+          "ud",
+          "iti"
+        ]
+      }
+    },
+    {
+      "id": "compare-nibbana",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "nibbana",
+        "limit": 2
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "dhp",
+          "ud",
+          "iti"
+        ]
+      }
+    },
+    {
+      "id": "compare-tanha",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "tanha",
+        "limit": 1
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "dhp",
+          "ud",
+          "iti"
+        ]
+      }
+    },
+    {
+      "id": "compare-metta",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "metta"
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "dhp",
+          "ud",
+          "iti"
+        ]
+      }
+    },
+    {
+      "id": "compare-iti-only",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "metta",
+        "collection": "iti",
+        "limit": 1
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "iti"
+        ]
+      }
+    },
+    {
+      "id": "search-pali-typo",
+      "tool": "search_concepts",
+      "args": {
+        "query": "Nibbanna"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "nibbana"
+      }
+    },
+    {
+      "id": "search-sinhala-alias",
+      "tool": "search_concepts",
+      "args": {
+        "query": "නිවන්"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "nibbana"
+      }
+    },
+    {
+      "id": "search-metta-english",
+      "tool": "search_concepts",
+      "args": {
+        "query": "loving kindness",
+        "limit": 1
+      },
+      "expect": {
+        "kind": "search",
+        "first": "metta"
+      }
+    },
+    {
+      "id": "search-dukkha-english",
+      "tool": "search_concepts",
+      "args": {
+        "query": "unsatisfactoriness",
+        "collection": "iti"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "dukkha"
+      }
+    },
+    {
+      "id": "scope-satipatthana",
+      "tool": "search_concepts",
+      "args": {
+        "query": "Satipaṭṭhāna Sutta"
+      },
+      "expect": {
+        "kind": "empty"
+      }
+    },
+    {
+      "id": "scope-digha",
+      "tool": "search_concepts",
+      "args": {
+        "query": "Dīgha Nikāya"
+      },
+      "expect": {
+        "kind": "empty"
+      }
+    },
+    {
+      "id": "path-tanha-causes-dukkha",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "dhp"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "causes",
+          "dukkha",
+          "dhp338"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "path-dont-reverse-a-cause",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dukkha",
+        "to_concept": "tanha",
+        "directed": true,
+        "collection": "dhp"
+      },
+      "expect": {
+        "kind": "empty"
+      }
+    },
+    {
+      "id": "path-reverse-is-navigation",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dukkha",
+        "to_concept": "tanha",
+        "collection": "dhp"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "causes",
+          "dukkha",
+          "dhp338"
+        ],
+        "direction": "reverse"
+      }
+    },
+    {
+      "id": "path-metta-quells-dosa",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "metta",
+        "to_concept": "dosa",
+        "directed": true,
+        "collection": "iti"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "metta",
+          "quells",
+          "dosa",
+          "iti93#s08"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "path-becoming-conditions-birth",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "becoming",
+        "to_concept": "jati",
+        "directed": true,
+        "collection": "ud"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "becoming",
+          "conditions",
+          "jati",
+          "ud1.1#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "path-cap-does-not-pretend-complete",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "ignorance",
+        "to_concept": "jati",
+        "directed": true,
+        "collection": "ud",
+        "limit": 2
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "ignorance",
+          "conditions",
+          "sankhara",
+          "ud1.1#s02"
+        ],
+        "direction": "forward",
+        "truncated": true
+      }
+    },
+    {
+      "id": "receipt-dhp-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "dhp1",
+        "collection": "dhp"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "dhp1",
+        "anchor": "kn-dhp/0-6"
+      }
+    },
+    {
+      "id": "receipt-dhp-native-fallback",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "dhp320"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "dhp320",
+        "anchor": "kn-dhp/39-7"
+      }
+    },
+    {
+      "id": "receipt-ud-conditionality",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "ud1.1#s02",
+        "collection": "ud"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "ud1.1#s02",
+        "anchor": "kn-ud/0-9"
+      }
+    },
+    {
+      "id": "receipt-ud-native-fallback",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "ud6.5#s01"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "ud6.5#s01",
+        "anchor": "kn-ud/67-2"
+      }
+    },
+    {
+      "id": "receipt-iti-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "iti1#s01",
+        "collection": "iti"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "iti1#s01",
+        "anchor": "kn-iti/0-6"
+      }
+    },
+    {
+      "id": "receipt-sutta-segment-limit",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "iti1",
+        "limit": 1,
+        "collection": "iti"
+      },
+      "expect": {
+        "kind": "segments",
+        "sutta_id": "iti1",
+        "first": "iti1#s01"
+      }
+    },
+    {
+      "id": "receipt-wrong-collection",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "dhp21",
+        "collection": "iti"
+      },
+      "expect": {
+        "kind": "empty"
+      }
+    },
+    {
+      "id": "receipt-snp-uraga-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp1.1#s01",
+        "collection": "snp"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp1.1#s01",
+        "anchor": "kn-snp/0-6"
+      }
+    },
+    {
+      "id": "receipt-snp-metta-verse-150",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp1.8#s08",
+        "collection": "snp"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp1.8#s08",
+        "anchor": "kn-snp/22-2"
+      }
+    },
+    {
+      "id": "compare-snp-metta-only",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "metta",
+        "collection": "snp",
+        "limit": 50
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "snp"
+        ],
+        "examples": {
+          "snp": [
+            "snp1.8#s08"
+          ]
+        }
+      }
+    },
+    {
+      "id": "receipt-culla-ratana-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp2.1#s01",
+        "collection": "snp-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp2.1#s01",
+        "anchor": "kn-snp-2/0-3"
+      }
+    },
+    {
+      "id": "receipt-culla-merged-301-302",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp2.7#s23",
+        "collection": "snp-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp2.7#s23",
+        "anchor": "kn-snp-2/11-8"
+      }
+    },
+    {
+      "id": "path-culla-contrasts-fool-wise",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "bala",
+        "to_concept": "pandita",
+        "directed": true,
+        "collection": "snp-2"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "bala",
+          "contrasts_with",
+          "pandita",
+          "snp2.4#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-maha-pabbajja-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp3.1#s01",
+        "collection": "snp-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp3.1#s01",
+        "anchor": "kn-snp-3/0-3"
+      }
+    },
+    {
+      "id": "receipt-maha-nalaka-bjt-686",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp3.11#s05",
+        "collection": "snp-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp3.11#s05",
+        "anchor": "kn-snp-3/46-0"
+      }
+    },
+    {
+      "id": "path-maha-grief-conditions-dukkha",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "grief",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "snp-3"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "grief",
+          "conditions",
+          "dukkha",
+          "snp3.8#s13"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-attha-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp4.1#s01",
+        "collection": "snp-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp4.1#s01",
+        "anchor": "kn-snp-4/0-3"
+      }
+    },
+    {
+      "id": "receipt-attha-final",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp4.16#s21",
+        "collection": "snp-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp4.16#s21",
+        "anchor": "kn-snp-4/31-6"
+      }
+    },
+    {
+      "id": "path-attha-contact-conditions-feeling",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "contact",
+        "to_concept": "feeling",
+        "directed": true,
+        "collection": "snp-4"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "contact",
+          "conditions",
+          "feeling",
+          "snp4.11#s09"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-para-prologue-1010-1012",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp5.1#s31",
+        "collection": "snp-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp5.1#s31",
+        "anchor": "kn-snp-5/2-8"
+      }
+    },
+    {
+      "id": "receipt-para-closing-range-1141-1142",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "snp5.19#s06",
+        "collection": "snp-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "snp5.19#s06",
+        "anchor": "kn-snp-5/22-0"
+      }
+    },
+    {
+      "id": "path-para-birth-conditions-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "jati",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "snp-5"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "jati",
+          "conditions",
+          "dukkha",
+          "snp5.5#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-khp-going-for-refuge",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "khp1#s01",
+        "collection": "khp"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "khp1#s01",
+        "anchor": "kn-khp/0-6"
+      }
+    },
+    {
+      "id": "receipt-khp-tirokudda-3-to-5",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "khp7#s03",
+        "collection": "khp"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "khp7#s03",
+        "anchor": "kn-khp/6-8"
+      }
+    },
+    {
+      "id": "path-khp-blessings-fools-wise",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "bala",
+        "to_concept": "pandita",
+        "directed": true,
+        "collection": "khp"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "bala",
+          "contrasts_with",
+          "pandita",
+          "khp5#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-1-1-alternative",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag1.1#s01"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag1.1#s01",
+        "anchor": "kn-thag/0-10"
+      }
+    },
+    {
+      "id": "receipt-thag-1-120-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag1.120#s01",
+        "collection": "thag"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag1.120#s01",
+        "anchor": "kn-thag/24-13"
+      }
+    },
+    {
+      "id": "path-thag-sensual-pleasures-contrast",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dukkha",
+        "to_concept": "sukha",
+        "directed": true,
+        "collection": "thag"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dukkha",
+          "contrasts_with",
+          "sukha",
+          "thag1.93#s01"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-two-121",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag2.1#s01"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag2.1#s01",
+        "anchor": "kn-thag/25-3"
+      }
+    },
+    {
+      "id": "receipt-thag-two-sabbamitta-149-150",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag2.15#s01",
+        "collection": "thag-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag2.15#s01",
+        "anchor": "kn-thag/29-1"
+      }
+    },
+    {
+      "id": "path-thag-two-formations-not-everlasting",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sankhara",
+        "to_concept": "anicca",
+        "directed": true,
+        "collection": "thag-2"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sankhara",
+          "described_as",
+          "anicca",
+          "thag2.1#s01"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-three-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag3.1#s01"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag3.1#s01",
+        "anchor": "kn-thag/40-2"
+      }
+    },
+    {
+      "id": "receipt-thag-three-final-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag3.16#s03"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag3.16#s03",
+        "anchor": "kn-thag/45-3"
+      }
+    },
+    {
+      "id": "path-thag-three-repeated-birth-described-as-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "jati",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "thag-3"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "jati",
+          "described_as",
+          "dukkha",
+          "thag3.13#s01"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-four-rahula-range-295-296",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag4.8#s01",
+        "collection": "thag-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag4.8#s01",
+        "anchor": "kn-thag/48-8"
+      }
+    },
+    {
+      "id": "receipt-thag-four-final-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag4.12#s04",
+        "collection": "thag-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag4.12#s04",
+        "anchor": "kn-thag/50-4"
+      }
+    },
+    {
+      "id": "path-thag-four-wrongful-conduct-to-hell",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "akusala",
+        "to_concept": "niraya",
+        "directed": true,
+        "collection": "thag-4"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "akusala",
+          "leads_to",
+          "niraya",
+          "thag4.10#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-five-girimānanda-native-start",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag5.3#s01",
+        "collection": "thag-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag5.3#s01",
+        "anchor": "kn-thag/52-1"
+      }
+    },
+    {
+      "id": "receipt-thag-five-kosiya-last-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag5.12#s05",
+        "collection": "thag-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag5.12#s05",
+        "anchor": "kn-thag/57-1"
+      }
+    },
+    {
+      "id": "path-thag-five-mindfulness-restrains-mind",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sati",
+        "to_concept": "citta",
+        "directed": true,
+        "collection": "thag-5"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sati",
+          "restrains",
+          "citta",
+          "thag5.9#s05"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-six-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag6.1#s01",
+        "collection": "thag-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag6.1#s01",
+        "anchor": "kn-thag/58-2"
+      }
+    },
+    {
+      "id": "receipt-thag-six-final-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag6.14#s06",
+        "collection": "thag-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag6.14#s06",
+        "anchor": "kn-thag/65-6"
+      }
+    },
+    {
+      "id": "path-thag-six-craving-conditions-grief",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "grief",
+        "directed": true,
+        "collection": "thag-6"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "conditions",
+          "grief",
+          "thag6.5#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-seven-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag7.1#s01",
+        "collection": "thag-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag7.1#s01",
+        "anchor": "kn-thag/66-2"
+      }
+    },
+    {
+      "id": "receipt-thag-seven-final-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag7.5#s07",
+        "collection": "thag-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag7.5#s07",
+        "anchor": "kn-thag/69-2"
+      }
+    },
+    {
+      "id": "path-thag-seven-path-to-cessation",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "ending_suffering",
+        "directed": true,
+        "collection": "thag-7"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "leads_to",
+          "ending_suffering",
+          "thag7.5#s06"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-eight-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag8.1#s01",
+        "collection": "thag-8"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag8.1#s01",
+        "anchor": "kn-thag/70-2"
+      }
+    },
+    {
+      "id": "receipt-thag-eight-final-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag8.3#s08",
+        "collection": "thag-8"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag8.3#s08",
+        "anchor": "kn-thag/72-8"
+      }
+    },
+    {
+      "id": "path-thag-eight-awareness-of-mortality",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "bala",
+        "to_concept": "pandita",
+        "directed": true,
+        "collection": "thag-8"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "bala",
+          "contrasts_with",
+          "pandita",
+          "thag8.1#s05"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-nine-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag9.1#s01",
+        "collection": "thag-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag9.1#s01",
+        "anchor": "kn-thag/73-2"
+      }
+    },
+    {
+      "id": "receipt-thag-nine-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag9.1#s10",
+        "collection": "thag-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag9.1#s10",
+        "anchor": "kn-thag/74-2"
+      }
+    },
+    {
+      "id": "path-thag-nine-craving-brings-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "thag-9"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "causes",
+          "dukkha",
+          "thag9.1#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-ten-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag10.1#s01",
+        "collection": "thag-10"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag10.1#s01",
+        "anchor": "kn-thag/75-2"
+      }
+    },
+    {
+      "id": "receipt-thag-ten-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag10.7#s11",
+        "collection": "thag-10"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag10.7#s11",
+        "anchor": "kn-thag/80-7"
+      }
+    },
+    {
+      "id": "path-thag-ten-death-certain-for-the-born",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "jati",
+        "to_concept": "marana",
+        "directed": true,
+        "collection": "thag-10"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "jati",
+          "leads_to",
+          "marana",
+          "thag10.3#s07"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "path-khp-teaching-leads-to-nibbana",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dhamma",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "khp"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dhamma",
+          "leads_to",
+          "nibbana",
+          "khp6#s12"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "path-khp-mindfulness-guards-loving-kindness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sati",
+        "to_concept": "metta",
+        "directed": true,
+        "collection": "khp"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sati",
+          "guards",
+          "metta",
+          "khp9#s09"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "path-khp-no-reverse-guard",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "metta",
+        "to_concept": "sati",
+        "directed": true,
+        "collection": "khp"
+      },
+      "expect": {
+        "kind": "empty"
+      }
+    },
+    {
+      "id": "path-snp3-ignorance-conditions-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "ignorance",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "snp-3"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "ignorance",
+          "conditions",
+          "dukkha",
+          "snp3.12#s11"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "path-thag-ten-wisdom-happiness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "sukha",
+        "directed": true,
+        "collection": "thag-10"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "leads_to",
+          "sukha",
+          "thag10.3#s05"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag-11-pinned",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag11.1#s12",
+        "collection": "thag-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag11.1#s12",
+        "anchor": "kn-thag-11/0-13"
+      }
+    },
+    {
+      "id": "receipt-thag-12-pinned",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag12.2#s08",
+        "collection": "thag-12"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag12.2#s08",
+        "anchor": "kn-thag-11/2-8"
+      }
+    },
+    {
+      "id": "receipt-thag-13-pinned",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag13.1#s13",
+        "collection": "thag-13"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag13.1#s13",
+        "anchor": "kn-thag-11/4-3"
+      }
+    },
+    {
+      "id": "path-thag-11-scoped",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "becoming",
+        "directed": true,
+        "collection": "thag-11"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "conditions",
+          "becoming",
+          "thag11.1#s08"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "path-thag-12-scoped",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sila",
+        "to_concept": "citta",
+        "directed": true,
+        "collection": "thag-12"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sila",
+          "guards",
+          "citta",
+          "thag12.1#s06"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "path-thag-13-scoped",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "thag-13"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "leads_to",
+          "nibbana",
+          "thag13.1#s06"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag14-s01",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag14.2#s01",
+        "collection": "thag-14"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag14.2#s01",
+        "anchor": "kn-thag-11/6-4"
+      }
+    },
+    {
+      "id": "receipt-thag14-s03",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag14.2#s03",
+        "collection": "thag-14"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag14.2#s03",
+        "anchor": "kn-thag-11/6-6"
+      }
+    },
+    {
+      "id": "path-thag14-training",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "training",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "thag-14"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "training",
+          "leads_to",
+          "nibbana",
+          "thag14.2#s14"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag16-1",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag16.1#s01",
+        "collection": "thag-16"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag16.1#s01",
+        "anchor": "kn-thag-11/8-2"
+      }
+    },
+    {
+      "id": "receipt-thag16-2",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag16.2#s01",
+        "collection": "thag-16"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag16.2#s01",
+        "anchor": "kn-thag-11/9-6"
+      }
+    },
+    {
+      "id": "path-thag16-buddha-lotus",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "lotus",
+        "directed": true,
+        "collection": "thag-16"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "likened_to",
+          "lotus",
+          "thag16.2#s13"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag20-705",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag20.1#s01",
+        "collection": "thag-20"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag20.1#s01",
+        "anchor": "kn-thag-11/11-2"
+      }
+    },
+    {
+      "id": "receipt-thag20-841",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag20.6#s24",
+        "collection": "thag-20"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag20.6#s24",
+        "anchor": "kn-thag-11/21-10"
+      }
+    },
+    {
+      "id": "path-thag20-contact-feeling",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "contact",
+        "to_concept": "feeling",
+        "directed": true,
+        "collection": "thag-20"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "contact",
+          "conditions",
+          "feeling",
+          "thag20.5#s10"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag30-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag30.1#s01",
+        "collection": "thag-30"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag30.1#s01",
+        "anchor": "kn-thag-11/30-2"
+      }
+    },
+    {
+      "id": "receipt-thag30-ananda-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag30.3#s40",
+        "collection": "thag-30"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag30.3#s40",
+        "anchor": "kn-thag-11/38-2"
+      }
+    },
+    {
+      "id": "path-thag30-magga-nibbana",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "thag-30"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "leads_to",
+          "nibbana",
+          "thag30.2#s10"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag40-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag40.1#s01",
+        "collection": "thag-40"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag40.1#s01",
+        "anchor": "kn-thag-11/39-2"
+      }
+    },
+    {
+      "id": "receipt-thag40-transposed-pair",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag40.1#s17",
+        "collection": "thag-40"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag40.1#s17",
+        "anchor": "kn-thag-11/40-5"
+      }
+    },
+    {
+      "id": "path-thag40-gotama-lotus",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "lotus",
+        "directed": true,
+        "collection": "thag-40"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "likened_to",
+          "lotus",
+          "thag40.1#s38"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag50-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag50.1#s01",
+        "collection": "thag-50"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag50.1#s01",
+        "anchor": "kn-thag-11/43-2"
+      }
+    },
+    {
+      "id": "receipt-thag50-1111-native-punctuation",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag50.1#s16",
+        "collection": "thag-50"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag50.1#s16",
+        "anchor": "kn-thag-11/44-5"
+      }
+    },
+    {
+      "id": "path-thag50-mindfulness-guards-mind",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sati",
+        "to_concept": "citta",
+        "directed": true,
+        "collection": "thag-50"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sati",
+          "guards",
+          "citta",
+          "thag50.1#s51"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag60-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag60.1#s01",
+        "collection": "thag-60"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag60.1#s01",
+        "anchor": "kn-thag-11/49-2"
+      }
+    },
+    {
+      "id": "receipt-thag60-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag60.1#s70",
+        "collection": "thag-60"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag60.1#s70",
+        "anchor": "kn-thag-11/54-6"
+      }
+    },
+    {
+      "id": "path-thag60-conditions-impermanence",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sankhara",
+        "to_concept": "anicca",
+        "directed": true,
+        "collection": "thag-60"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sankhara",
+          "described_as",
+          "anicca",
+          "thag60.1#s20"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thag70-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag70.1#s01",
+        "collection": "thag-70"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag70.1#s01",
+        "anchor": "kn-thag-11/55-2"
+      }
+    },
+    {
+      "id": "receipt-thag70-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thag70.1#s73",
+        "collection": "thag-70"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thag70.1#s73",
+        "anchor": "kn-thag-11/61-2"
+      }
+    },
+    {
+      "id": "path-thag70-eightfold-path-quieting",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "thag-70"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "quells",
+          "dukkha",
+          "thag70.1#s52"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-opening-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig101.1#s01",
+        "collection": "thig"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig101.1#s01",
+        "anchor": "kn-thig/0-5"
+      }
+    },
+    {
+      "id": "receipt-thig-opening-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig101.28#s03",
+        "collection": "thig"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig101.28#s03",
+        "anchor": "kn-thig/6-13"
+      }
+    },
+    {
+      "id": "path-thig-opening-punna-wisdom",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "moha",
+        "directed": true,
+        "collection": "thig"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "quells",
+          "moha",
+          "thig101.3#s01"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-3-4-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig102.1#s01",
+        "collection": "thig-3-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig102.1#s01",
+        "anchor": "kn-thig/7-2"
+      }
+    },
+    {
+      "id": "receipt-thig-3-4-last-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig102.9#s05",
+        "collection": "thig-3-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig102.9#s05",
+        "anchor": "kn-thig/10-6"
+      }
+    },
+    {
+      "id": "path-thig-3-4-awakening-factors",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "thig-3-4"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "leads_to",
+          "nibbana",
+          "thig102.3#s01"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-five-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig103.1#s01",
+        "collection": "thig-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig103.1#s01",
+        "anchor": "kn-thig/11-2"
+      }
+    },
+    {
+      "id": "receipt-thig-five-canda-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig103.12#s06",
+        "collection": "thig-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig103.12#s06",
+        "anchor": "kn-thig/16-14"
+      }
+    },
+    {
+      "id": "path-thig-five-gift-merit",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dana",
+        "to_concept": "punna",
+        "directed": true,
+        "collection": "thig-5"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dana",
+          "leads_to",
+          "punna",
+          "thig103.9#s05"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-six-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig104.1#s01",
+        "collection": "thig-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig104.1#s01",
+        "anchor": "kn-thig/17-2"
+      }
+    },
+    {
+      "id": "receipt-thig-six-merged-170-171",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig104.8#s02",
+        "collection": "thig-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig104.8#s02",
+        "anchor": "kn-thig/20-11"
+      }
+    },
+    {
+      "id": "path-thig-six-craving-conditions-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "thig-6"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "conditions",
+          "dukkha",
+          "thig104.6#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-seven-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig105.1#s01",
+        "collection": "thig-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig105.1#s01",
+        "anchor": "kn-thig/21-2"
+      }
+    },
+    {
+      "id": "receipt-thig-seven-upacala-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig105.3#s08",
+        "collection": "thig-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig105.3#s08",
+        "anchor": "kn-thig/22-13"
+      }
+    },
+    {
+      "id": "path-thig-seven-birth-leads-to-death",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "jati",
+        "to_concept": "marana",
+        "directed": true,
+        "collection": "thig-7"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "jati",
+          "leads_to",
+          "marana",
+          "thig105.3#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-eight-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.1#s01",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.1#s01",
+        "anchor": "kn-thig/23-2"
+      }
+    },
+    {
+      "id": "receipt-thig-eleven-gotami-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.3#s12",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.3#s12",
+        "anchor": "kn-thig/25-13"
+      }
+    },
+    {
+      "id": "path-thig-eleven-eightfold-path-nibbana",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "leads_to",
+          "nibbana",
+          "thig106.3#s10"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-twelve-uppalavanna-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.4#s01",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.4#s01",
+        "anchor": "kn-thig/26-2"
+      }
+    },
+    {
+      "id": "receipt-thig-sixteen-punna-condition-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.5#s12",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.5#s12",
+        "anchor": "kn-thig/28-1"
+      }
+    },
+    {
+      "id": "path-thig-sixteen-wrongdoing-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "akusala",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "akusala",
+          "conditions",
+          "dukkha",
+          "thig106.5#s12"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-twenty-capa-aligned-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.8#s19",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.8#s19",
+        "anchor": "kn-thig/34-0"
+      }
+    },
+    {
+      "id": "receipt-thig-twenty-subha-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.10#s29",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.10#s29",
+        "anchor": "kn-thig/38-6"
+      }
+    },
+    {
+      "id": "path-thig-twenty-ageing-pain",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "jara",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "jara",
+          "conditions",
+          "dukkha",
+          "thig106.6#s19"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-thirty-subha-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.11#s01",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.11#s01",
+        "anchor": "kn-thig/39-2"
+      }
+    },
+    {
+      "id": "receipt-thig-thirty-subha-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.11#s35",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.11#s35",
+        "anchor": "kn-thig/41-11"
+      }
+    },
+    {
+      "id": "path-thig-thirty-path-uproots-passion",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "lust",
+        "directed": true,
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "quells",
+          "lust",
+          "thig106.11#s20"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-forty-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.12#s01",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.12#s01",
+        "anchor": "kn-thig/42-2"
+      }
+    },
+    {
+      "id": "receipt-thig-forty-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.12#s49",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.12#s49",
+        "anchor": "kn-thig/46-9"
+      }
+    },
+    {
+      "id": "path-thig-forty-buddha-realizes-nibbana",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "realizes",
+          "nibbana",
+          "thig106.12#s33"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-thig-maha-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.13#s01",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.13#s01",
+        "anchor": "kn-thig/47-2"
+      }
+    },
+    {
+      "id": "receipt-thig-maha-attribution",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "thig106.13#s76",
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "thig106.13#s76",
+        "anchor": "kn-thig/54-1"
+      }
+    },
+    {
+      "id": "path-thig-maha-becoming-impermanent",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "becoming",
+        "to_concept": "anicca",
+        "directed": true,
+        "collection": "thig-8-11"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "becoming",
+          "described_as",
+          "anicca",
+          "thig106.13#s08"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-vv2-triple-pali-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv2.1#s08",
+        "collection": "vv-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv2.1#s08",
+        "anchor": "kn-vv/17-9"
+      }
+    },
+    {
+      "id": "receipt-vv2-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv2.11#s07",
+        "collection": "vv-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv2.11#s07",
+        "anchor": "kn-vv/28-3"
+      }
+    },
+    {
+      "id": "path-vv2-mind-directs-rebirth",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "citta",
+        "to_concept": "jati",
+        "directed": true,
+        "collection": "vv-2"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "citta",
+          "conditions",
+          "jati",
+          "vv2.7#s12"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-vv-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv1.1#s01",
+        "collection": "vv"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv1.1#s01",
+        "anchor": "kn-vv/0-5"
+      }
+    },
+    {
+      "id": "receipt-vv-uttara-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv1.15#s06",
+        "collection": "vv"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv1.15#s06",
+        "anchor": "kn-vv/13-1"
+      }
+    },
+    {
+      "id": "path-vv-buddha-teaches-path",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "magga",
+        "directed": true,
+        "collection": "vv"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "teaches",
+          "magga",
+          "vv1.16#s07"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-vv3-opening-asymmetric",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv3.1#s01",
+        "collection": "vv-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv3.1#s01",
+        "anchor": "kn-vv/29-2"
+      }
+    },
+    {
+      "id": "receipt-vv3-abridged-native",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv3.5#s22",
+        "collection": "vv-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv3.5#s22",
+        "anchor": "kn-vv/36-1"
+      }
+    },
+    {
+      "id": "path-vv3-hearing-and-wholesome-resolve",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dhamma",
+        "to_concept": "kusala",
+        "directed": true,
+        "collection": "vv-3"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dhamma",
+          "leads_to",
+          "kusala",
+          "vv3.5#s32"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-not-indexed",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mn10"
+      },
+      "expect": {
+        "kind": "empty"
+      }
+    },
+    {
+      "id": "receipt-vv4-opening-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv4.1#s01",
+        "collection": "vv-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv4.1#s01",
+        "anchor": "kn-vv/44-2"
+      }
+    },
+    {
+      "id": "receipt-vv4-final-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv4.12#s31",
+        "collection": "vv-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv4.12#s31",
+        "anchor": "kn-vv/59-9"
+      }
+    },
+    {
+      "id": "path-vv4-path-to-deathless",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "vv-4"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "leads_to",
+          "nibbana",
+          "vv4.12#s20"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-vv5-opening-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv5.1#s01",
+        "collection": "vv-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv5.1#s01",
+        "anchor": "kn-vv/60-2"
+      }
+    },
+    {
+      "id": "receipt-vv5-native-range-1042-1043",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv5.14#s27",
+        "collection": "vv-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv5.14#s27",
+        "anchor": "kn-vv/79-6"
+      }
+    },
+    {
+      "id": "path-vv5-dhamma-quells-lust",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dhamma",
+        "to_concept": "lust",
+        "directed": true,
+        "collection": "vv-5"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dhamma",
+          "quells",
+          "lust",
+          "vv5.3#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-vv6-opening-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv6.1#s01",
+        "collection": "vv-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv6.1#s01",
+        "anchor": "kn-vv/81-2"
+      }
+    },
+    {
+      "id": "receipt-vv6-last-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv6.10#s06",
+        "collection": "vv-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv6.10#s06",
+        "anchor": "kn-vv/88-6"
+      }
+    },
+    {
+      "id": "path-vv6-gift-to-arahant",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dana",
+        "to_concept": "arahant",
+        "directed": true,
+        "collection": "vv-6"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dana",
+          "offered_to",
+          "arahant",
+          "vv6.4#s04"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-vv7-kanthaka-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv7.7#s14",
+        "collection": "vv-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv7.7#s14",
+        "anchor": "kn-vv/96-5"
+      }
+    },
+    {
+      "id": "receipt-vv7-book-end",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "vv7.11#s08",
+        "collection": "vv-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "vv7.11#s08",
+        "anchor": "kn-vv/108-3"
+      }
+    },
+    {
+      "id": "path-vv7-dhamma-to-virtue",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dhamma",
+        "to_concept": "sila",
+        "directed": true,
+        "collection": "vv-7"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dhamma",
+          "leads_to",
+          "sila",
+          "vv7.10#s27"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-pv-uraga-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "pv1.1#s01",
+        "collection": "pv"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "pv1.1#s01",
+        "anchor": "kn-pv/0-5"
+      }
+    },
+    {
+      "id": "receipt-pv-uraga-final",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "pv1.12#s10",
+        "collection": "pv"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "pv1.12#s10",
+        "anchor": "kn-pv/9-9"
+      }
+    },
+    {
+      "id": "path-pv-uraga-offering-merit",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dana",
+        "to_concept": "punna",
+        "directed": true,
+        "collection": "pv"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dana",
+          "leads_to",
+          "punna",
+          "pv1.1#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-pv2-10-3",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "pv2.1#s01",
+        "collection": "pv-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "pv2.1#s01",
+        "anchor": "kn-pv/10-3"
+      }
+    },
+    {
+      "id": "receipt-pv2-12-4",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "pv2.2#s02",
+        "collection": "pv-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "pv2.2#s02",
+        "anchor": "kn-pv/12-4"
+      }
+    },
+    {
+      "id": "path-pv2-ubbari-loving-kindness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "metta",
+        "to_concept": "good_destiny",
+        "directed": true,
+        "collection": "pv-2"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "metta",
+          "leads_to",
+          "good_destiny",
+          "pv2.13#s19"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-pv3-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "pv3.1#s01",
+        "collection": "pv-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "pv3.1#s01",
+        "anchor": "kn-pv/37-3"
+      }
+    },
+    {
+      "id": "receipt-pv3-aligned-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "pv3.2#s12",
+        "collection": "pv-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "pv3.2#s12",
+        "anchor": "kn-pv/39-9"
+      }
+    },
+    {
+      "id": "path-pv3-dedicated-giving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dana",
+        "to_concept": "sukha",
+        "directed": true,
+        "collection": "pv-3"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dana",
+          "conditions",
+          "sukha",
+          "pv3.6#s15"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-pv4-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "pv4.1#s01",
+        "collection": "pv-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "pv4.1#s01",
+        "anchor": "kn-pv/49-2"
+      }
+    },
+    {
+      "id": "receipt-pv4-closing",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "pv4.16#s09",
+        "collection": "pv-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "pv4.16#s09",
+        "anchor": "kn-pv/79-12"
+      }
+    },
+    {
+      "id": "path-pv4-eightfold-path-to-deathless",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "pv-4"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "leads_to",
+          "nibbana",
+          "pv4.3#s49"
+        ],
+        "direction": "forward"
+      }
+    },
     {
       "id": "receipt-bv-opening",
       "tool": "get_verse_receipt",
@@ -222,129 +2707,1949 @@
         "direction": "forward"
       }
     },
-    {"id": "receipt-bv-first-three-range", "tool": "get_verse_receipt", "args": {"ref": "bv3.1#s23", "collection": "bv-1-3"}, "expect": {"kind": "receipt", "ref": "bv3.1#s23", "anchor": "kn-bv/28-0", "anchor_end": "kn-bv/28-1"}},
-    {"id": "receipt-bv-first-three-last", "tool": "get_verse_receipt", "args": {"ref": "bv3.3#s44", "collection": "bv-1-3"}, "expect": {"kind": "receipt", "ref": "bv3.3#s44", "anchor": "kn-bv/36-11"}},
-    {"id": "path-bv-first-three-truth-dispels-ignorance", "tool": "find_sutta_path", "args": {"from_concept": "sacca", "to_concept": "ignorance", "directed": true, "collection": "bv-1-3"}, "expect": {"kind": "path", "first": ["sacca", "quells", "ignorance", "bv3.3#s03"], "direction": "forward"}},
-    {"id": "receipt-bv4.4-s01", "tool": "get_verse_receipt", "args": {"ref": "bv4.4#s01", "collection": "bv-4-6"}, "expect": {"kind": "receipt", "ref": "bv4.4#s01", "anchor": "kn-bv/37-1"}},
-    {"id": "receipt-bv4.6-s41", "tool": "get_verse_receipt", "args": {"ref": "bv4.6#s41", "collection": "bv-4-6"}, "expect": {"kind": "receipt", "ref": "bv4.6#s41", "anchor": "kn-bv/48-7"}},
-    {"id": "path-bv-revata-deathless", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "nibbana", "directed": true, "collection": "bv-4-6"}, "expect": {"kind": "path", "first": ["buddha", "teaches", "nibbana", "bv4.5#s39"], "direction": "forward"}},
-    {"id": "receipt-bv7-opening", "tool": "get_verse_receipt", "args": {"ref": "bv7.7#s01", "collection": "bv-7-9"}, "expect": {"kind": "receipt", "ref": "bv7.7#s01", "anchor": "kn-bv/49-1"}},
-    {"id": "receipt-bv9-final", "tool": "get_verse_receipt", "args": {"ref": "bv7.9#s45", "collection": "bv-7-9"}, "expect": {"kind": "receipt", "ref": "bv7.9#s45", "anchor": "kn-bv/59-11"}},
-    {"id": "path-bv7-deathless", "tool": "find_sutta_path", "args": {"from_concept": "dhamma", "to_concept": "nibbana", "directed": true, "collection": "bv-7-9"}, "expect": {"kind": "path", "first": ["dhamma", "leads_to", "nibbana", "bv7.7#s04"], "direction": "forward"}},
-    {"id": "receipt-bv10-opening", "tool": "get_verse_receipt", "args": {"ref": "bv10.10#s01", "collection": "bv-10-12"}, "expect": {"kind": "receipt", "ref": "bv10.10#s01", "anchor": "kn-bv/60-1"}},
-    {"id": "receipt-bv12-final", "tool": "get_verse_receipt", "args": {"ref": "bv10.12#s48", "collection": "bv-10-12"}, "expect": {"kind": "receipt", "ref": "bv10.12#s48", "anchor": "kn-bv/71-12"}},
-    {"id": "path-bv10-five-precepts", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "sila", "directed": true, "collection": "bv-10-12"}, "expect": {"kind": "path", "first": ["buddha", "teaches", "sila", "bv10.10#s29"], "direction": "forward"}},
-    {"id": "receipt-bv13-opening", "tool": "get_verse_receipt", "args": {"ref": "bv13.13#s01", "collection": "bv-13-15"}, "expect": {"kind": "receipt", "ref": "bv13.13#s01", "anchor": "kn-bv/72-1"}},
-    {"id": "receipt-bv13-closing", "tool": "get_verse_receipt", "args": {"ref": "bv13.15#s37", "collection": "bv-13-15"}, "expect": {"kind": "receipt", "ref": "bv13.15#s37", "anchor": "kn-bv/80-11"}},
-    {"id": "path-bv13-dispels-delusion", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "moha", "directed": true, "collection": "bv-13-15"}, "expect": {"kind": "path", "first": ["buddha", "quells", "moha", "bv13.13#s02"], "direction": "forward"}},
-    {"id": "receipt-bv17-translation-range", "tool": "get_verse_receipt", "args": {"ref": "bv16.17#s01", "collection": "bv-16-18"}, "expect": {"kind": "receipt", "ref": "bv16.17#s01", "anchor": "kn-bv/84-1", "anchor_end": "kn-bv/84-2"}},
-    {"id": "receipt-bv18-closing", "tool": "get_verse_receipt", "args": {"ref": "bv16.18#s37", "collection": "bv-16-18"}, "expect": {"kind": "receipt", "ref": "bv16.18#s37", "anchor": "kn-bv/90-12"}},
-    {"id": "path-bv18-dispels-ignorance", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "ignorance", "directed": true, "collection": "bv-16-18"}, "expect": {"kind": "path", "first": ["buddha", "quells", "ignorance", "bv16.18#s02"], "direction": "forward"}},
-    {"id": "receipt-bv19-first", "tool": "get_verse_receipt", "args": {"ref": "bv19.19#s01", "collection": "bv-19-21"}, "expect": {"kind": "receipt", "ref": "bv19.19#s01", "anchor": "kn-bv/91-1"}},
-    {"id": "receipt-bv21-last", "tool": "get_verse_receipt", "args": {"ref": "bv19.21#s42", "collection": "bv-19-21"}, "expect": {"kind": "receipt", "ref": "bv19.21#s42", "anchor": "kn-bv/102-9"}},
-    {"id": "path-bv19-ignorance", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "ignorance", "directed": true, "collection": "bv-19-21"}, "expect": {"kind": "path", "first": ["buddha", "quells", "ignorance", "bv19.19#s02"], "direction": "forward"}},
-    {"id": "receipt-bv22-first", "tool": "get_verse_receipt", "args": {"ref": "bv22.22#s01", "collection": "bv-22-24"}, "expect": {"kind": "receipt", "ref": "bv22.22#s01", "anchor": "kn-bv/103-1"}},
-    {"id": "receipt-bv24-last", "tool": "get_verse_receipt", "args": {"ref": "bv22.24#s51", "collection": "bv-22-24"}, "expect": {"kind": "receipt", "ref": "bv22.24#s51", "anchor": "kn-bv/115-4"}},
-    {"id": "path-bv22-ending-becoming", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "becoming", "directed": true, "collection": "bv-22-24"}, "expect": {"kind": "path", "first": ["buddha", "quells", "becoming", "bv22.22#s02"], "direction": "forward"}},
-    {"id": "receipt-bv25-first", "tool": "get_verse_receipt", "args": {"ref": "bv25.25#s01", "collection": "bv-closing"}, "expect": {"kind": "receipt", "ref": "bv25.25#s01", "anchor": "kn-bv/116-1"}},
-    {"id": "receipt-bv27-last", "tool": "get_verse_receipt", "args": {"ref": "bv25.27#s13", "collection": "bv-closing"}, "expect": {"kind": "receipt", "ref": "bv25.27#s13", "anchor": "kn-bv/122-3"}},
-    {"id": "path-bv25-four-truths", "tool": "find_sutta_path", "args": {"from_concept": "buddha", "to_concept": "sacca", "directed": true, "collection": "bv-closing"}, "expect": {"kind": "path", "first": ["buddha", "teaches", "sacca", "bv25.25#s07"], "direction": "forward"}},
-    {"id":"receipt-cp-first","tool":"get_verse_receipt","args":{"ref":"cp1.1#s01","collection":"cp"},"expect":{"kind":"receipt","ref":"cp1.1#s01","anchor":"kn-cp/0-4"}},
-    {"id":"receipt-cp-sinhala-range","tool":"get_verse_receipt","args":{"ref":"cp1.3#s21","collection":"cp"},"expect":{"kind":"receipt","ref":"cp1.3#s21","anchor":"kn-cp/2-2","anchor_end":"kn-cp/2-3"}},
-    {"id":"path-cp-loving-kindness-and-fear","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"fear","directed":true,"collection":"cp"},"expect":{"kind":"path","first":["metta","quells","fear","cp3.13#s353"],"direction":"forward"}},
-    {"id":"receipt-jat-first","tool":"get_verse_receipt","args":{"ref":"jat1.1#s01","collection":"jat"},"expect":{"kind":"receipt","ref":"jat1.1#s01","anchor":"kn-jat/0-7"}},
-    {"id":"receipt-jat-last","tool":"get_verse_receipt","args":{"ref":"jat1.150#s150","collection":"jat"},"expect":{"kind":"receipt","ref":"jat1.150#s150","anchor":"kn-jat/29-6"}},
-    {"id":"path-jat-conditioned-impermanence","tool":"find_sutta_path","args":{"from_concept":"sankhara","to_concept":"anicca","directed":true,"collection":"jat"},"expect":{"kind":"path","first":["sankhara","described_as","anicca","jat1.95#s95"],"direction":"forward"}},
-    {"id":"receipt-jat-duka-first","tool":"get_verse_receipt","args":{"ref":"jat2.1#s151","collection":"jat-2"},"expect":{"kind":"receipt","ref":"jat2.1#s151","anchor":"kn-jat/30-2"}},
-    {"id":"receipt-jat-duka-range","tool":"get_verse_receipt","args":{"ref":"jat2.49#s249","collection":"jat-2"},"expect":{"kind":"receipt","ref":"jat2.49#s249","anchor":"kn-jat/45-2","anchor_end":"kn-jat/45-3"}},
-    {"id":"path-jat-duka-nonanger","tool":"find_sutta_path","args":{"from_concept":"akkodha","to_concept":"kodha","directed":true,"collection":"jat-2"},"expect":{"kind":"path","first":["akkodha","quells","kodha","jat2.1#s152"],"direction":"forward"}},
-    {"id":"receipt-jat-tika-first","tool":"get_verse_receipt","args":{"ref":"jat3.1#s358","collection":"jat-3"},"expect":{"kind":"receipt","ref":"jat3.1#s358","anchor":"kn-jat/61-2"}},
-    {"id":"receipt-jat-tika-last","tool":"get_verse_receipt","args":{"ref":"jat3.50#s507","collection":"jat-3"},"expect":{"kind":"receipt","ref":"jat3.50#s507","anchor":"kn-jat/79-4"}},
-    {"id":"path-jat-tika-unwise-mind","tool":"find_sutta_path","args":{"from_concept":"citta","to_concept":"dukkha","directed":true,"collection":"jat-3"},"expect":{"kind":"path","first":["citta","causes","dukkha","jat3.1#s360"],"direction":"forward"}},
-    {"id":"receipt-jat-catukka-first","tool":"get_verse_receipt","args":{"ref":"jat4.1#s508","collection":"jat-4"},"expect":{"kind":"receipt","ref":"jat4.1#s508","anchor":"kn-jat/80-2"}},
-    {"id":"receipt-jat-catukka-last","tool":"get_verse_receipt","args":{"ref":"jat4.50#s707","collection":"jat-4"},"expect":{"kind":"receipt","ref":"jat4.50#s707","anchor":"kn-jat/101-5"}},
-    {"id":"path-jat-catukka-impermanent-happiness","tool":"find_sutta_path","args":{"from_concept":"sukha","to_concept":"anicca","directed":true,"collection":"jat-4"},"expect":{"kind":"path","first":["sukha","described_as","anicca","jat4.29#s621"],"direction":"forward"}},
-    {"id":"receipt-jat-panca-first","tool":"get_verse_receipt","args":{"ref":"jat5.1#s708","collection":"jat-5"},"expect":{"kind":"receipt","ref":"jat5.1#s708","anchor":"kn-jat-5/0-2"}},
-    {"id":"receipt-jat-panca-last","tool":"get_verse_receipt","args":{"ref":"jat5.25#s847","collection":"jat-5"},"expect":{"kind":"receipt","ref":"jat5.25#s847","anchor":"kn-jat-5/13-8"}},
-    {"id":"path-jat-panca-nonhostility","tool":"find_sutta_path","args":{"from_concept":"avera","to_concept":"vera","directed":true,"collection":"jat-5"},"expect":{"kind":"path","first":["avera","quells","vera","jat5.21#s822"],"direction":"forward"}},
-    {"id":"receipt-jat-chakka-first","tool":"get_verse_receipt","args":{"ref":"jat6.1#s848","collection":"jat-6"},"expect":{"kind":"receipt","ref":"jat6.1#s848","anchor":"kn-jat-5/14-2"}},
-    {"id":"receipt-jat-chakka-last","tool":"get_verse_receipt","args":{"ref":"jat6.20#s987","collection":"jat-6"},"expect":{"kind":"receipt","ref":"jat6.20#s987","anchor":"kn-jat-5/28-5"}},
-    {"id":"path-jat-chakka-sensual-fear","tool":"find_sutta_path","args":{"from_concept":"sensual_desire","to_concept":"fear","directed":true,"collection":"jat-6"},"expect":{"kind":"path","first":["sensual_desire","causes","fear","jat6.3#s861"],"direction":"forward"}},
-    {"id":"receipt-jat-satta-first","tool":"get_verse_receipt","args":{"ref":"jat7.1#s988","collection":"jat-7"},"expect":{"kind":"receipt","ref":"jat7.1#s988","anchor":"kn-jat-5/29-2"}},
-    {"id":"receipt-jat-satta-last","tool":"get_verse_receipt","args":{"ref":"jat7.21#s1146","collection":"jat-7"},"expect":{"kind":"receipt","ref":"jat7.21#s1146","anchor":"kn-jat-5/47-1"}},
-    {"id":"path-jat-satta-hostility-suffering","tool":"find_sutta_path","args":{"from_concept":"vera","to_concept":"dukkha","directed":true,"collection":"jat-7"},"expect":{"kind":"path","first":["vera","causes","dukkha","jat7.9#s1047"],"direction":"forward"}},
-    {"id":"receipt-jat-attha-first","tool":"get_verse_receipt","args":{"ref":"jat8.1#s1147","collection":"jat-8"},"expect":{"kind":"receipt","ref":"jat8.1#s1147","anchor":"kn-jat-5/48-1"}},
-    {"id":"receipt-jat-attha-last","tool":"get_verse_receipt","args":{"ref":"jat8.10#s1241","collection":"jat-8"},"expect":{"kind":"receipt","ref":"jat8.10#s1241","anchor":"kn-jat-5/58-3"}},
-    {"id":"path-jat-attha-anger-suffering","tool":"find_sutta_path","args":{"from_concept":"kodha","to_concept":"dukkha","directed":true,"collection":"jat-8"},"expect":{"kind":"path","first":["kodha","causes","dukkha","jat8.4#s1173"],"direction":"forward"}},
-    {"id":"receipt-jat-nava-first","tool":"get_verse_receipt","args":{"ref":"jat9.1#s1242","collection":"jat-9"},"expect":{"kind":"receipt","ref":"jat9.1#s1242","anchor":"kn-jat-5/59-1"}},
-    {"id":"receipt-jat-nava-last","tool":"get_verse_receipt","args":{"ref":"jat9.12#s1354","collection":"jat-9"},"expect":{"kind":"receipt","ref":"jat9.12#s1354","anchor":"kn-jat-5/70-6"}},
-    {"id":"path-jat-nava-nonhostility","tool":"find_sutta_path","args":{"from_concept":"avera","to_concept":"vera","directed":true,"collection":"jat-9"},"expect":{"kind":"path","first":["avera","quells","vera","jat9.2#s1255"],"direction":"forward"}},
-    {"id":"receipt-jat-dasa-first","tool":"get_verse_receipt","args":{"ref":"jat10.1#s1355","collection":"jat-10"},"expect":{"kind":"receipt","ref":"jat10.1#s1355","anchor":"kn-jat-5/71-1"}},
-    {"id":"receipt-jat-dasa-last","tool":"get_verse_receipt","args":{"ref":"jat10.16#s1531","collection":"jat-10"},"expect":{"kind":"receipt","ref":"jat10.16#s1531","anchor":"kn-jat-5/90-9"}},
-    {"id":"path-jat-dasa-anger","tool":"find_sutta_path","args":{"from_concept":"kodha","to_concept":"dosa","directed":true,"collection":"jat-10"},"expect":{"kind":"path","first":["kodha","causes","dosa","jat10.2#s1370"],"direction":"forward"}},
-    {"id":"receipt-jat-ekadasa-1612","tool":"get_verse_receipt","args":{"ref":"jat11.6#s1612","collection":"jat-11"},"expect":{"kind":"receipt","ref":"jat11.6#s1612","anchor":"kn-jat-11/8-3"}},
-    {"id":"receipt-jat-ekadasa-1637","tool":"get_verse_receipt","args":{"ref":"jat11.9#s1637","collection":"jat-11"},"expect":{"kind":"receipt","ref":"jat11.9#s1637","anchor":"kn-jat-11/10-5"}},
-    {"id":"path-jat-ekadasa-marana","tool":"find_sutta_path","args":{"from_concept":"marana","to_concept":"fear","directed":true,"collection":"jat-11"},"expect":{"kind":"path","first":["marana","causes","fear","jat11.7#s1617"],"direction":"forward"}},
-    {"id":"receipt-jat-dvadasa-first","tool":"get_verse_receipt","args":{"ref":"jat12.1#s1650","collection":"jat-12"},"expect":{"kind":"receipt","ref":"jat12.1#s1650","anchor":"kn-jat-11/12-1"}},
-    {"id":"receipt-jat-dvadasa-1703","tool":"get_verse_receipt","args":{"ref":"jat12.5#s1703","collection":"jat-12"},"expect":{"kind":"receipt","ref":"jat12.5#s1703","anchor":"kn-jat-11/17-12"}},
-    {"id":"path-jat-dvadasa-craving","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"jat-12"},"expect":{"kind":"path","first":["tanha","causes","dukkha","jat12.4#s1697"],"direction":"forward"}},
-    {"id":"receipt-jat-terasa-first","tool":"get_verse_receipt","args":{"ref":"jat13.1#s1782","collection":"jat-13"},"expect":{"kind":"receipt","ref":"jat13.1#s1782","anchor":"kn-jat-11/27-1"}},
-    {"id":"receipt-jat-terasa-last","tool":"get_verse_receipt","args":{"ref":"jat13.10#s1932","collection":"jat-13"},"expect":{"kind":"receipt","ref":"jat13.10#s1932","anchor":"kn-jat-11/43-5"}},
-    {"id":"path-jat-terasa-hostility","tool":"find_sutta_path","args":{"from_concept":"vera","to_concept":"dukkha","directed":true,"collection":"jat-13"},"expect":{"kind":"path","first":["vera","causes","dukkha","jat13.2#s1803"],"direction":"forward"}},
-    {"id":"receipt-jat-paki-first","tool":"get_verse_receipt","args":{"ref":"jat14.1#s1933","collection":"jat-14"},"expect":{"kind":"receipt","ref":"jat14.1#s1933","anchor":"kn-jat-11/44-1"}},
-    {"id":"receipt-jat-paki-range","tool":"get_verse_receipt","args":{"ref":"jat14.12#s2155","collection":"jat-14"},"expect":{"kind":"receipt","ref":"jat14.12#s2155","anchor":"kn-jat-11/68-0","anchor_end":"kn-jat-11/68-1"}},
-    {"id":"path-jat-paki-craving","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"dukkha","directed":true,"collection":"jat-14"},"expect":{"kind":"path","first":["tanha","causes","dukkha","jat14.10#s2134"],"direction":"forward"}},
-    {"id":"receipt-jat-visati-first","tool":"get_verse_receipt","args":{"ref":"jat15.1#s2328","collection":"jat-15"},"expect":{"kind":"receipt","ref":"jat15.1#s2328","anchor":"kn-jat-15/0-6"}},
-    {"id":"receipt-jat-visati-range","tool":"get_verse_receipt","args":{"ref":"jat15.10#s2578","collection":"jat-15"},"expect":{"kind":"receipt","ref":"jat15.10#s2578","anchor":"kn-jat-15/27-8","anchor_end":"kn-jat-15/27-9"}},
-    {"id":"path-jat-visati-dhamma-happiness","tool":"find_sutta_path","args":{"from_concept":"dhamma","to_concept":"sukha","directed":true,"collection":"jat-15"},"expect":{"kind":"path","first":["dhamma","leads_to","sukha","jat15.14#s2711"],"direction":"forward"}},
-    {"id":"receipt-jat-timsati-first","tool":"get_verse_receipt","args":{"ref":"jat16.1#s2713","collection":"jat-16"},"expect":{"kind":"receipt","ref":"jat16.1#s2713","anchor":"kn-jat-15/43-2"}},
-    {"id":"receipt-jat-timsati-last","tool":"get_verse_receipt","args":{"ref":"jat16.10#s3080","collection":"jat-16"},"expect":{"kind":"receipt","ref":"jat16.10#s3080","anchor":"kn-jat-15/81-6"}},
-    {"id":"path-jat-timsati-heedfulness","tool":"find_sutta_path","args":{"from_concept":"appamada","to_concept":"nibbana","directed":true,"collection":"jat-16"},"expect":{"kind":"path","first":["appamada","leads_to","nibbana","jat16.10#s3043"],"direction":"forward"}},
-    {"id":"receipt-jat-cattalisa-first","tool":"get_verse_receipt","args":{"ref":"jat17.1#s3081","collection":"jat-17"},"expect":{"kind":"receipt","ref":"jat17.1#s3081","anchor":"kn-jat-15/82-2"}},
-    {"id":"receipt-jat-cattalisa-last","tool":"get_verse_receipt","args":{"ref":"jat17.5#s3325","collection":"jat-17"},"expect":{"kind":"receipt","ref":"jat17.5#s3325","anchor":"kn-jat-15/107-7"}},
-    {"id":"path-jat-cattalisa-craving","tool":"find_sutta_path","args":{"from_concept":"tanha","to_concept":"bad_destiny","directed":true,"collection":"jat-17"},"expect":{"kind":"path","first":["tanha","leads_to","bad_destiny","jat17.5#s3305"],"direction":"forward"}},
-    {"id":"ontology-search-vinnana","tool":"search_concepts","args":{"query":"viññāṇa"},"expect":{"kind":"search","first":"consciousness"}},
-    {"id":"ontology-search-vyapada","tool":"search_concepts","args":{"query":"vyapada"},"expect":{"kind":"search","first":"ill_will"}},
-    {"id":"ontology-search-sinhala-sanna","tool":"search_concepts","args":{"query":"සංඥාව"},"expect":{"kind":"search","first":"sanna"}},
-    {"id":"ontology-search-kamacchanda","tool":"search_concepts","args":{"query":"kāmacchanda"},"expect":{"kind":"search","first":"kamacchanda"}},
-    {"id":"ontology-path-clinging-becoming","tool":"find_sutta_path","args":{"from_concept":"clinging","to_concept":"becoming","directed":true,"collection":"snp-3"},"expect":{"kind":"path","first":["clinging","conditions","becoming","snp3.12#s31"],"direction":"forward"}},
-    {"id":"ontology-path-metta-ill-will","tool":"find_sutta_path","args":{"from_concept":"metta","to_concept":"ill_will","directed":true,"collection":"ud"},"expect":{"kind":"path","first":["metta","quells","ill_will","ud4.1#s16"],"direction":"forward"}},
-    {"id":"ontology-sense-bases-ud-only","tool":"compare_concept_across_texts","args":{"concept_id":"sense_bases","collection":"ud","limit":50},"expect":{"kind":"compare","books":["ud"],"examples":{"ud":["ud1.1#s02"]}}},
-    {"id":"ontology-sense-bases-jat-empty-scope","tool":"compare_concept_across_texts","args":{"concept_id":"sense_bases","collection":"jat-17"},"expect":{"kind":"compare","books":[],"no_match":true}},
-    {"id":"receipt-jat-pannasa-first","tool":"get_verse_receipt","args":{"ref":"jat18.1#s3326","collection":"jat-18"},"expect":{"kind":"receipt","ref":"jat18.1#s3326","anchor":"kn-jat-18/0-2"}},
-    {"id":"receipt-jat-pannasa-last","tool":"get_verse_receipt","args":{"ref":"jat18.3#s3507","collection":"jat-18"},"expect":{"kind":"receipt","ref":"jat18.3#s3507","anchor":"kn-jat-18/20-5"}},
-    {"id":"path-jat-pannasa-wisdom-welfare","tool":"find_sutta_path","args":{"from_concept":"panna","to_concept":"welfare","directed":true,"collection":"jat-18"},"expect":{"kind":"path","first":["panna","leads_to","welfare","jat18.2#s3437"],"direction":"forward"}},
-    {"id":"ontology2-search-eightfold","tool":"search_concepts","args":{"query":"ariyo atthangiko maggo"},"expect":{"kind":"search","first":"eightfold_path"}},
-    {"id":"ontology2-search-hindrance","tool":"search_concepts","args":{"query":"uddhaccakukkucca"},"expect":{"kind":"search","first":"restlessness_remorse"}},
-    {"id":"ontology2-path-right-view","tool":"find_sutta_path","args":{"from_concept":"right_view","to_concept":"good_destiny","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["right_view","leads_to","good_destiny","dhp319"],"direction":"forward"}},
-    {"id":"ontology2-path-fetters","tool":"find_sutta_path","args":{"from_concept":"appamada","to_concept":"fetters","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["appamada","quells","fetters","dhp31"],"direction":"forward"}},
-    {"id":"receipt-jat-satthi-first","tool":"get_verse_receipt","args":{"ref":"jat19.1#s3508","collection":"jat-19"},"expect":{"kind":"receipt","ref":"jat19.1#s3508","anchor":"kn-jat-18/21-2"}},
-    {"id":"receipt-jat-satthi-last","tool":"get_verse_receipt","args":{"ref":"jat19.2#s3640","collection":"jat-19"},"expect":{"kind":"receipt","ref":"jat19.2#s3640","anchor":"kn-jat-18/33-6"}},
-    {"id":"path-jat-satthi-kamma-suffering","tool":"find_sutta_path","args":{"from_concept":"kamma","to_concept":"dukkha","directed":true,"collection":"jat-19"},"expect":{"kind":"path","first":["kamma","leads_to","dukkha","jat19.2#s3618"],"direction":"forward"}},
-    {"id":"receipt-jat-asiti-closing-prose","tool":"get_verse_receipt","args":{"ref":"jat210.4#s18007","collection":"jat-21-closing"},"expect":{"kind":"receipt","ref":"jat210.4#s18007","anchor":"kn-jat-18/80-7"}},
-    {"id":"receipt-jat-asiti-closing-last","tool":"get_verse_receipt","args":{"ref":"jat210.5#s4319","collection":"jat-21-closing"},"expect":{"kind":"receipt","ref":"jat210.5#s4319","anchor":"kn-jat-18/111-1"}},
-    {"id":"path-jat-asiti-closing-wholesome","tool":"find_sutta_path","args":{"from_concept":"kusala","to_concept":"good_destiny","directed":true,"collection":"jat-21-closing"},"expect":{"kind":"path","first":["kusala","leads_to","good_destiny","jat210.5#s4312"],"direction":"forward"}},
-    {"id":"receipt-jat-asiti-missing-period","tool":"get_verse_receipt","args":{"ref":"jat21.2#s3941","collection":"jat-21"},"expect":{"kind":"receipt","ref":"jat21.2#s3941","anchor":"kn-jat-18/61-8"}},
-    {"id":"receipt-jat-asiti-last","tool":"get_verse_receipt","args":{"ref":"jat21.3#s4113","collection":"jat-21"},"expect":{"kind":"receipt","ref":"jat21.3#s4113","anchor":"kn-jat-18/80-4"}},
-    {"id":"path-jat-asiti-hiri-conduct","tool":"find_sutta_path","args":{"from_concept":"hiri","to_concept":"akusala","directed":true,"collection":"jat-21"},"expect":{"kind":"path","first":["hiri","restrains","akusala","jat21.3#s4108"],"direction":"forward"}},
-    {"id":"receipt-jat-sattati-first","tool":"get_verse_receipt","args":{"ref":"jat20.1#s3641","collection":"jat-20"},"expect":{"kind":"receipt","ref":"jat20.1#s3641","anchor":"kn-jat-18/34-2"}},
-    {"id":"receipt-jat-sattati-last","tool":"get_verse_receipt","args":{"ref":"jat20.2#s3824","collection":"jat-20"},"expect":{"kind":"receipt","ref":"jat20.2#s3824","anchor":"kn-jat-18/51-6"}},
-    {"id":"path-jat-sattati-parental-care-happiness","tool":"find_sutta_path","args":{"from_concept":"parental_care","to_concept":"sukha","directed":true,"collection":"jat-20"},"expect":{"kind":"path","first":["parental_care","leads_to","sukha","jat20.2#s3786"],"direction":"forward"}},
-    {"id":"ontology3-search-sampajanna","tool":"search_concepts","args":{"query":"sampajanna"},"expect":{"kind":"search","first":"clear_comprehension"}},
-    {"id":"ontology3-search-right-speech","tool":"search_concepts","args":{"query":"samma vaca"},"expect":{"kind":"search","first":"right_speech"}},
-    {"id":"ontology3-path-comprehension-taints","tool":"find_sutta_path","args":{"from_concept":"clear_comprehension","to_concept":"asava","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["clear_comprehension","quells","asava","dhp293"],"direction":"forward"}},
-    {"id":"ontology3-compare-compassion","tool":"compare_concept_across_texts","args":{"concept_id":"karuna","collection":"snp","limit":50},"expect":{"kind":"compare","books":["snp"],"examples":{"snp":["snp1.3#s39"]}}},
-    {"id":"ontology4-search-sakkayaditthi","tool":"search_concepts","args":{"query":"sakkāyadiṭṭhi"},"expect":{"kind":"search","first":"identity_view"}},
-    {"id":"ontology4-path-conceit-concentration","tool":"find_sutta_path","args":{"from_concept":"conceit","to_concept":"samadhi","directed":true,"collection":"thag"},"expect":{"kind":"path","first":["conceit","hinders","samadhi","thag1.102#s01"],"direction":"forward"}},
-    {"id":"ontology4-empty-restlessness-composite","tool":"compare_concept_across_texts","args":{"concept_id":"restlessness","collection":"iti"},"expect":{"kind":"compare","books":[],"no_match":true}},
-    {"id":"receipt-jat-maha-temiya-first","tool":"get_verse_receipt","args":{"ref":"jat22.1#s4320","collection":"jat-22"},"expect":{"kind":"receipt","ref":"jat22.1#s4320","anchor":"kn-jat-22/0-7"}},
-    {"id":"receipt-jat-maha-temiya-last","tool":"get_verse_receipt","args":{"ref":"jat22.1#s4441","collection":"jat-22"},"expect":{"kind":"receipt","ref":"jat22.1#s4441","anchor":"kn-jat-22/10-10"}},
-    {"id":"path-jat-maha-temiya-mortality-effort","tool":"find_sutta_path","args":{"from_concept":"marana","to_concept":"energy","directed":true,"collection":"jat-22"},"expect":{"kind":"path","first":["marana","conditions","energy","jat22.1#s4440"],"direction":"forward"}},
-    {"id":"receipt-jat-maha-janaka-first","tool":"get_verse_receipt","args":{"ref":"jat220.2#s4442","collection":"jat-22-2"},"expect":{"kind":"receipt","ref":"jat220.2#s4442","anchor":"kn-jat-22/11-1"}},
-    {"id":"receipt-jat-maha-janaka-range","tool":"get_verse_receipt","args":{"ref":"jat220.2#s4490","collection":"jat-22-2"},"expect":{"kind":"receipt","ref":"jat220.2#s4490","anchor":"kn-jat-22/15-4","anchor_end":"kn-jat-22/15-5"}},
-    {"id":"path-jat-maha-janaka-ethics-destiny","tool":"find_sutta_path","args":{"from_concept":"akusala","to_concept":"bad_destiny","directed":true,"collection":"jat-22-2"},"expect":{"kind":"path","first":["akusala","leads_to","bad_destiny","jat220.2#s4599"],"direction":"forward"}},
-    {"id":"search-fifth-ontology-pancakkhandha","tool":"search_concepts","args":{"query":"pancakkhandha"},"expect":{"kind":"search","first":"five_aggregates"}},
-    {"id":"search-fifth-ontology-paticcasamuppada","tool":"search_concepts","args":{"query":"paticcasamuppada"},"expect":{"kind":"search","first":"dependent_origination"}},
-    {"id":"compare-fifth-ontology-insight","tool":"compare_concept_across_texts","args":{"concept_id":"insight","collection":"iti","limit":50},"expect":{"kind":"compare","books":["iti"],"examples":{"iti":["iti45#s02"]}}}
+    {
+      "id": "receipt-bv-first-three-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv3.1#s23",
+        "collection": "bv-1-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv3.1#s23",
+        "anchor": "kn-bv/28-0",
+        "anchor_end": "kn-bv/28-1"
+      }
+    },
+    {
+      "id": "receipt-bv-first-three-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv3.3#s44",
+        "collection": "bv-1-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv3.3#s44",
+        "anchor": "kn-bv/36-11"
+      }
+    },
+    {
+      "id": "path-bv-first-three-truth-dispels-ignorance",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sacca",
+        "to_concept": "ignorance",
+        "directed": true,
+        "collection": "bv-1-3"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sacca",
+          "quells",
+          "ignorance",
+          "bv3.3#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-bv4.4-s01",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv4.4#s01",
+        "collection": "bv-4-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv4.4#s01",
+        "anchor": "kn-bv/37-1"
+      }
+    },
+    {
+      "id": "receipt-bv4.6-s41",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv4.6#s41",
+        "collection": "bv-4-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv4.6#s41",
+        "anchor": "kn-bv/48-7"
+      }
+    },
+    {
+      "id": "path-bv-revata-deathless",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "bv-4-6"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "teaches",
+          "nibbana",
+          "bv4.5#s39"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-bv7-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv7.7#s01",
+        "collection": "bv-7-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv7.7#s01",
+        "anchor": "kn-bv/49-1"
+      }
+    },
+    {
+      "id": "receipt-bv9-final",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv7.9#s45",
+        "collection": "bv-7-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv7.9#s45",
+        "anchor": "kn-bv/59-11"
+      }
+    },
+    {
+      "id": "path-bv7-deathless",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dhamma",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "bv-7-9"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dhamma",
+          "leads_to",
+          "nibbana",
+          "bv7.7#s04"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-bv10-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv10.10#s01",
+        "collection": "bv-10-12"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv10.10#s01",
+        "anchor": "kn-bv/60-1"
+      }
+    },
+    {
+      "id": "receipt-bv12-final",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv10.12#s48",
+        "collection": "bv-10-12"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv10.12#s48",
+        "anchor": "kn-bv/71-12"
+      }
+    },
+    {
+      "id": "path-bv10-five-precepts",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "sila",
+        "directed": true,
+        "collection": "bv-10-12"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "teaches",
+          "sila",
+          "bv10.10#s29"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-bv13-opening",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv13.13#s01",
+        "collection": "bv-13-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv13.13#s01",
+        "anchor": "kn-bv/72-1"
+      }
+    },
+    {
+      "id": "receipt-bv13-closing",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv13.15#s37",
+        "collection": "bv-13-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv13.15#s37",
+        "anchor": "kn-bv/80-11"
+      }
+    },
+    {
+      "id": "path-bv13-dispels-delusion",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "moha",
+        "directed": true,
+        "collection": "bv-13-15"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "quells",
+          "moha",
+          "bv13.13#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-bv17-translation-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv16.17#s01",
+        "collection": "bv-16-18"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv16.17#s01",
+        "anchor": "kn-bv/84-1",
+        "anchor_end": "kn-bv/84-2"
+      }
+    },
+    {
+      "id": "receipt-bv18-closing",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv16.18#s37",
+        "collection": "bv-16-18"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv16.18#s37",
+        "anchor": "kn-bv/90-12"
+      }
+    },
+    {
+      "id": "path-bv18-dispels-ignorance",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "ignorance",
+        "directed": true,
+        "collection": "bv-16-18"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "quells",
+          "ignorance",
+          "bv16.18#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-bv19-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv19.19#s01",
+        "collection": "bv-19-21"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv19.19#s01",
+        "anchor": "kn-bv/91-1"
+      }
+    },
+    {
+      "id": "receipt-bv21-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv19.21#s42",
+        "collection": "bv-19-21"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv19.21#s42",
+        "anchor": "kn-bv/102-9"
+      }
+    },
+    {
+      "id": "path-bv19-ignorance",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "ignorance",
+        "directed": true,
+        "collection": "bv-19-21"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "quells",
+          "ignorance",
+          "bv19.19#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-bv22-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv22.22#s01",
+        "collection": "bv-22-24"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv22.22#s01",
+        "anchor": "kn-bv/103-1"
+      }
+    },
+    {
+      "id": "receipt-bv24-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv22.24#s51",
+        "collection": "bv-22-24"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv22.24#s51",
+        "anchor": "kn-bv/115-4"
+      }
+    },
+    {
+      "id": "path-bv22-ending-becoming",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "becoming",
+        "directed": true,
+        "collection": "bv-22-24"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "quells",
+          "becoming",
+          "bv22.22#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-bv25-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv25.25#s01",
+        "collection": "bv-closing"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv25.25#s01",
+        "anchor": "kn-bv/116-1"
+      }
+    },
+    {
+      "id": "receipt-bv27-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "bv25.27#s13",
+        "collection": "bv-closing"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "bv25.27#s13",
+        "anchor": "kn-bv/122-3"
+      }
+    },
+    {
+      "id": "path-bv25-four-truths",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "sacca",
+        "directed": true,
+        "collection": "bv-closing"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "teaches",
+          "sacca",
+          "bv25.25#s07"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-cp-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "cp1.1#s01",
+        "collection": "cp"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "cp1.1#s01",
+        "anchor": "kn-cp/0-4"
+      }
+    },
+    {
+      "id": "receipt-cp-sinhala-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "cp1.3#s21",
+        "collection": "cp"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "cp1.3#s21",
+        "anchor": "kn-cp/2-2",
+        "anchor_end": "kn-cp/2-3"
+      }
+    },
+    {
+      "id": "path-cp-loving-kindness-and-fear",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "metta",
+        "to_concept": "fear",
+        "directed": true,
+        "collection": "cp"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "metta",
+          "quells",
+          "fear",
+          "cp3.13#s353"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat1.1#s01",
+        "collection": "jat"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat1.1#s01",
+        "anchor": "kn-jat/0-7"
+      }
+    },
+    {
+      "id": "receipt-jat-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat1.150#s150",
+        "collection": "jat"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat1.150#s150",
+        "anchor": "kn-jat/29-6"
+      }
+    },
+    {
+      "id": "path-jat-conditioned-impermanence",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sankhara",
+        "to_concept": "anicca",
+        "directed": true,
+        "collection": "jat"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sankhara",
+          "described_as",
+          "anicca",
+          "jat1.95#s95"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-duka-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat2.1#s151",
+        "collection": "jat-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat2.1#s151",
+        "anchor": "kn-jat/30-2"
+      }
+    },
+    {
+      "id": "receipt-jat-duka-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat2.49#s249",
+        "collection": "jat-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat2.49#s249",
+        "anchor": "kn-jat/45-2",
+        "anchor_end": "kn-jat/45-3"
+      }
+    },
+    {
+      "id": "path-jat-duka-nonanger",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "akkodha",
+        "to_concept": "kodha",
+        "directed": true,
+        "collection": "jat-2"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "akkodha",
+          "quells",
+          "kodha",
+          "jat2.1#s152"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-tika-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat3.1#s358",
+        "collection": "jat-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat3.1#s358",
+        "anchor": "kn-jat/61-2"
+      }
+    },
+    {
+      "id": "receipt-jat-tika-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat3.50#s507",
+        "collection": "jat-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat3.50#s507",
+        "anchor": "kn-jat/79-4"
+      }
+    },
+    {
+      "id": "path-jat-tika-unwise-mind",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "citta",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "jat-3"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "citta",
+          "causes",
+          "dukkha",
+          "jat3.1#s360"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-catukka-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat4.1#s508",
+        "collection": "jat-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat4.1#s508",
+        "anchor": "kn-jat/80-2"
+      }
+    },
+    {
+      "id": "receipt-jat-catukka-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat4.50#s707",
+        "collection": "jat-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat4.50#s707",
+        "anchor": "kn-jat/101-5"
+      }
+    },
+    {
+      "id": "path-jat-catukka-impermanent-happiness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sukha",
+        "to_concept": "anicca",
+        "directed": true,
+        "collection": "jat-4"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sukha",
+          "described_as",
+          "anicca",
+          "jat4.29#s621"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-panca-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat5.1#s708",
+        "collection": "jat-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat5.1#s708",
+        "anchor": "kn-jat-5/0-2"
+      }
+    },
+    {
+      "id": "receipt-jat-panca-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat5.25#s847",
+        "collection": "jat-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat5.25#s847",
+        "anchor": "kn-jat-5/13-8"
+      }
+    },
+    {
+      "id": "path-jat-panca-nonhostility",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "avera",
+        "to_concept": "vera",
+        "directed": true,
+        "collection": "jat-5"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "avera",
+          "quells",
+          "vera",
+          "jat5.21#s822"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-chakka-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat6.1#s848",
+        "collection": "jat-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat6.1#s848",
+        "anchor": "kn-jat-5/14-2"
+      }
+    },
+    {
+      "id": "receipt-jat-chakka-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat6.20#s987",
+        "collection": "jat-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat6.20#s987",
+        "anchor": "kn-jat-5/28-5"
+      }
+    },
+    {
+      "id": "path-jat-chakka-sensual-fear",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sensual_desire",
+        "to_concept": "fear",
+        "directed": true,
+        "collection": "jat-6"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sensual_desire",
+          "causes",
+          "fear",
+          "jat6.3#s861"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-satta-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat7.1#s988",
+        "collection": "jat-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat7.1#s988",
+        "anchor": "kn-jat-5/29-2"
+      }
+    },
+    {
+      "id": "receipt-jat-satta-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat7.21#s1146",
+        "collection": "jat-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat7.21#s1146",
+        "anchor": "kn-jat-5/47-1"
+      }
+    },
+    {
+      "id": "path-jat-satta-hostility-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "vera",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "jat-7"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "vera",
+          "causes",
+          "dukkha",
+          "jat7.9#s1047"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-attha-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat8.1#s1147",
+        "collection": "jat-8"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat8.1#s1147",
+        "anchor": "kn-jat-5/48-1"
+      }
+    },
+    {
+      "id": "receipt-jat-attha-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat8.10#s1241",
+        "collection": "jat-8"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat8.10#s1241",
+        "anchor": "kn-jat-5/58-3"
+      }
+    },
+    {
+      "id": "path-jat-attha-anger-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "kodha",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "jat-8"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "kodha",
+          "causes",
+          "dukkha",
+          "jat8.4#s1173"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-nava-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat9.1#s1242",
+        "collection": "jat-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat9.1#s1242",
+        "anchor": "kn-jat-5/59-1"
+      }
+    },
+    {
+      "id": "receipt-jat-nava-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat9.12#s1354",
+        "collection": "jat-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat9.12#s1354",
+        "anchor": "kn-jat-5/70-6"
+      }
+    },
+    {
+      "id": "path-jat-nava-nonhostility",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "avera",
+        "to_concept": "vera",
+        "directed": true,
+        "collection": "jat-9"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "avera",
+          "quells",
+          "vera",
+          "jat9.2#s1255"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-dasa-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat10.1#s1355",
+        "collection": "jat-10"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat10.1#s1355",
+        "anchor": "kn-jat-5/71-1"
+      }
+    },
+    {
+      "id": "receipt-jat-dasa-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat10.16#s1531",
+        "collection": "jat-10"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat10.16#s1531",
+        "anchor": "kn-jat-5/90-9"
+      }
+    },
+    {
+      "id": "path-jat-dasa-anger",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "kodha",
+        "to_concept": "dosa",
+        "directed": true,
+        "collection": "jat-10"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "kodha",
+          "causes",
+          "dosa",
+          "jat10.2#s1370"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-ekadasa-1612",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat11.6#s1612",
+        "collection": "jat-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat11.6#s1612",
+        "anchor": "kn-jat-11/8-3"
+      }
+    },
+    {
+      "id": "receipt-jat-ekadasa-1637",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat11.9#s1637",
+        "collection": "jat-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat11.9#s1637",
+        "anchor": "kn-jat-11/10-5"
+      }
+    },
+    {
+      "id": "path-jat-ekadasa-marana",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "marana",
+        "to_concept": "fear",
+        "directed": true,
+        "collection": "jat-11"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "marana",
+          "causes",
+          "fear",
+          "jat11.7#s1617"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-dvadasa-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat12.1#s1650",
+        "collection": "jat-12"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat12.1#s1650",
+        "anchor": "kn-jat-11/12-1"
+      }
+    },
+    {
+      "id": "receipt-jat-dvadasa-1703",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat12.5#s1703",
+        "collection": "jat-12"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat12.5#s1703",
+        "anchor": "kn-jat-11/17-12"
+      }
+    },
+    {
+      "id": "path-jat-dvadasa-craving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "jat-12"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "causes",
+          "dukkha",
+          "jat12.4#s1697"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-terasa-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat13.1#s1782",
+        "collection": "jat-13"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat13.1#s1782",
+        "anchor": "kn-jat-11/27-1"
+      }
+    },
+    {
+      "id": "receipt-jat-terasa-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat13.10#s1932",
+        "collection": "jat-13"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat13.10#s1932",
+        "anchor": "kn-jat-11/43-5"
+      }
+    },
+    {
+      "id": "path-jat-terasa-hostility",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "vera",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "jat-13"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "vera",
+          "causes",
+          "dukkha",
+          "jat13.2#s1803"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-paki-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat14.1#s1933",
+        "collection": "jat-14"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat14.1#s1933",
+        "anchor": "kn-jat-11/44-1"
+      }
+    },
+    {
+      "id": "receipt-jat-paki-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat14.12#s2155",
+        "collection": "jat-14"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat14.12#s2155",
+        "anchor": "kn-jat-11/68-0",
+        "anchor_end": "kn-jat-11/68-1"
+      }
+    },
+    {
+      "id": "path-jat-paki-craving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "jat-14"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "causes",
+          "dukkha",
+          "jat14.10#s2134"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-visati-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat15.1#s2328",
+        "collection": "jat-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat15.1#s2328",
+        "anchor": "kn-jat-15/0-6"
+      }
+    },
+    {
+      "id": "receipt-jat-visati-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat15.10#s2578",
+        "collection": "jat-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat15.10#s2578",
+        "anchor": "kn-jat-15/27-8",
+        "anchor_end": "kn-jat-15/27-9"
+      }
+    },
+    {
+      "id": "path-jat-visati-dhamma-happiness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dhamma",
+        "to_concept": "sukha",
+        "directed": true,
+        "collection": "jat-15"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dhamma",
+          "leads_to",
+          "sukha",
+          "jat15.14#s2711"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-timsati-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat16.1#s2713",
+        "collection": "jat-16"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat16.1#s2713",
+        "anchor": "kn-jat-15/43-2"
+      }
+    },
+    {
+      "id": "receipt-jat-timsati-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat16.10#s3080",
+        "collection": "jat-16"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat16.10#s3080",
+        "anchor": "kn-jat-15/81-6"
+      }
+    },
+    {
+      "id": "path-jat-timsati-heedfulness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "appamada",
+        "to_concept": "nibbana",
+        "directed": true,
+        "collection": "jat-16"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "appamada",
+          "leads_to",
+          "nibbana",
+          "jat16.10#s3043"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-cattalisa-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat17.1#s3081",
+        "collection": "jat-17"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat17.1#s3081",
+        "anchor": "kn-jat-15/82-2"
+      }
+    },
+    {
+      "id": "receipt-jat-cattalisa-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat17.5#s3325",
+        "collection": "jat-17"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat17.5#s3325",
+        "anchor": "kn-jat-15/107-7"
+      }
+    },
+    {
+      "id": "path-jat-cattalisa-craving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "bad_destiny",
+        "directed": true,
+        "collection": "jat-17"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "leads_to",
+          "bad_destiny",
+          "jat17.5#s3305"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology-search-vinnana",
+      "tool": "search_concepts",
+      "args": {
+        "query": "viññāṇa"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "consciousness"
+      }
+    },
+    {
+      "id": "ontology-search-vyapada",
+      "tool": "search_concepts",
+      "args": {
+        "query": "vyapada"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "ill_will"
+      }
+    },
+    {
+      "id": "ontology-search-sinhala-sanna",
+      "tool": "search_concepts",
+      "args": {
+        "query": "සංඥාව"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "sanna"
+      }
+    },
+    {
+      "id": "ontology-search-kamacchanda",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kāmacchanda"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "kamacchanda"
+      }
+    },
+    {
+      "id": "ontology-path-clinging-becoming",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "clinging",
+        "to_concept": "becoming",
+        "directed": true,
+        "collection": "snp-3"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "clinging",
+          "conditions",
+          "becoming",
+          "snp3.12#s31"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology-path-metta-ill-will",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "metta",
+        "to_concept": "ill_will",
+        "directed": true,
+        "collection": "ud"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "metta",
+          "quells",
+          "ill_will",
+          "ud4.1#s16"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology-sense-bases-ud-only",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "sense_bases",
+        "collection": "ud",
+        "limit": 50
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "ud"
+        ],
+        "examples": {
+          "ud": [
+            "ud1.1#s02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ontology-sense-bases-jat-empty-scope",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "sense_bases",
+        "collection": "jat-17"
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [],
+        "no_match": true
+      }
+    },
+    {
+      "id": "receipt-jat-pannasa-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat18.1#s3326",
+        "collection": "jat-18"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat18.1#s3326",
+        "anchor": "kn-jat-18/0-2"
+      }
+    },
+    {
+      "id": "receipt-jat-pannasa-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat18.3#s3507",
+        "collection": "jat-18"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat18.3#s3507",
+        "anchor": "kn-jat-18/20-5"
+      }
+    },
+    {
+      "id": "path-jat-pannasa-wisdom-welfare",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "welfare",
+        "directed": true,
+        "collection": "jat-18"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "leads_to",
+          "welfare",
+          "jat18.2#s3437"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology2-search-eightfold",
+      "tool": "search_concepts",
+      "args": {
+        "query": "ariyo atthangiko maggo"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "eightfold_path"
+      }
+    },
+    {
+      "id": "ontology2-search-hindrance",
+      "tool": "search_concepts",
+      "args": {
+        "query": "uddhaccakukkucca"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "restlessness_remorse"
+      }
+    },
+    {
+      "id": "ontology2-path-right-view",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "right_view",
+        "to_concept": "good_destiny",
+        "directed": true,
+        "collection": "dhp"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "right_view",
+          "leads_to",
+          "good_destiny",
+          "dhp319"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology2-path-fetters",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "appamada",
+        "to_concept": "fetters",
+        "directed": true,
+        "collection": "dhp"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "appamada",
+          "quells",
+          "fetters",
+          "dhp31"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-satthi-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat19.1#s3508",
+        "collection": "jat-19"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat19.1#s3508",
+        "anchor": "kn-jat-18/21-2"
+      }
+    },
+    {
+      "id": "receipt-jat-satthi-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat19.2#s3640",
+        "collection": "jat-19"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat19.2#s3640",
+        "anchor": "kn-jat-18/33-6"
+      }
+    },
+    {
+      "id": "path-jat-satthi-kamma-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "kamma",
+        "to_concept": "dukkha",
+        "directed": true,
+        "collection": "jat-19"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "kamma",
+          "leads_to",
+          "dukkha",
+          "jat19.2#s3618"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-asiti-closing-prose",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat210.4#s18007",
+        "collection": "jat-21-closing"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat210.4#s18007",
+        "anchor": "kn-jat-18/80-7"
+      }
+    },
+    {
+      "id": "receipt-jat-asiti-closing-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat210.5#s4319",
+        "collection": "jat-21-closing"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat210.5#s4319",
+        "anchor": "kn-jat-18/111-1"
+      }
+    },
+    {
+      "id": "path-jat-asiti-closing-wholesome",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "kusala",
+        "to_concept": "good_destiny",
+        "directed": true,
+        "collection": "jat-21-closing"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "kusala",
+          "leads_to",
+          "good_destiny",
+          "jat210.5#s4312"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-asiti-missing-period",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat21.2#s3941",
+        "collection": "jat-21"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat21.2#s3941",
+        "anchor": "kn-jat-18/61-8"
+      }
+    },
+    {
+      "id": "receipt-jat-asiti-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat21.3#s4113",
+        "collection": "jat-21"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat21.3#s4113",
+        "anchor": "kn-jat-18/80-4"
+      }
+    },
+    {
+      "id": "path-jat-asiti-hiri-conduct",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "hiri",
+        "to_concept": "akusala",
+        "directed": true,
+        "collection": "jat-21"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "hiri",
+          "restrains",
+          "akusala",
+          "jat21.3#s4108"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-sattati-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat20.1#s3641",
+        "collection": "jat-20"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat20.1#s3641",
+        "anchor": "kn-jat-18/34-2"
+      }
+    },
+    {
+      "id": "receipt-jat-sattati-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat20.2#s3824",
+        "collection": "jat-20"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat20.2#s3824",
+        "anchor": "kn-jat-18/51-6"
+      }
+    },
+    {
+      "id": "path-jat-sattati-parental-care-happiness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "parental_care",
+        "to_concept": "sukha",
+        "directed": true,
+        "collection": "jat-20"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "parental_care",
+          "leads_to",
+          "sukha",
+          "jat20.2#s3786"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology3-search-sampajanna",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sampajanna"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "clear_comprehension"
+      }
+    },
+    {
+      "id": "ontology3-search-right-speech",
+      "tool": "search_concepts",
+      "args": {
+        "query": "samma vaca"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "right_speech"
+      }
+    },
+    {
+      "id": "ontology3-path-comprehension-taints",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "clear_comprehension",
+        "to_concept": "asava",
+        "directed": true,
+        "collection": "dhp"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "clear_comprehension",
+          "quells",
+          "asava",
+          "dhp293"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology3-compare-compassion",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "karuna",
+        "collection": "snp",
+        "limit": 50
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "snp"
+        ],
+        "examples": {
+          "snp": [
+            "snp1.3#s39"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ontology4-search-sakkayaditthi",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sakkāyadiṭṭhi"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "identity_view"
+      }
+    },
+    {
+      "id": "ontology4-path-conceit-concentration",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "conceit",
+        "to_concept": "samadhi",
+        "directed": true,
+        "collection": "thag"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "conceit",
+          "hinders",
+          "samadhi",
+          "thag1.102#s01"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology4-empty-restlessness-composite",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "restlessness",
+        "collection": "iti"
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [],
+        "no_match": true
+      }
+    },
+    {
+      "id": "receipt-jat-maha-temiya-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat22.1#s4320",
+        "collection": "jat-22"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat22.1#s4320",
+        "anchor": "kn-jat-22/0-7"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-temiya-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat22.1#s4441",
+        "collection": "jat-22"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat22.1#s4441",
+        "anchor": "kn-jat-22/10-10"
+      }
+    },
+    {
+      "id": "path-jat-maha-temiya-mortality-effort",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "marana",
+        "to_concept": "energy",
+        "directed": true,
+        "collection": "jat-22"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "marana",
+          "conditions",
+          "energy",
+          "jat22.1#s4440"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-janaka-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat220.2#s4442",
+        "collection": "jat-22-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat220.2#s4442",
+        "anchor": "kn-jat-22/11-1"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-janaka-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat220.2#s4490",
+        "collection": "jat-22-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat220.2#s4490",
+        "anchor": "kn-jat-22/15-4",
+        "anchor_end": "kn-jat-22/15-5"
+      }
+    },
+    {
+      "id": "path-jat-maha-janaka-ethics-destiny",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "akusala",
+        "to_concept": "bad_destiny",
+        "directed": true,
+        "collection": "jat-22-2"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "akusala",
+          "leads_to",
+          "bad_destiny",
+          "jat220.2#s4599"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "search-fifth-ontology-pancakkhandha",
+      "tool": "search_concepts",
+      "args": {
+        "query": "pancakkhandha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "five_aggregates"
+      }
+    },
+    {
+      "id": "search-fifth-ontology-paticcasamuppada",
+      "tool": "search_concepts",
+      "args": {
+        "query": "paticcasamuppada"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "dependent_origination"
+      }
+    },
+    {
+      "id": "compare-fifth-ontology-insight",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "insight",
+        "collection": "iti",
+        "limit": 50
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "iti"
+        ],
+        "examples": {
+          "iti": [
+            "iti45#s02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "receipt-jat-maha-sama-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat221.3#s4618",
+        "collection": "jat-22-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat221.3#s4618",
+        "anchor": "kn-jat-22/27-1"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-sama-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat221.3#s4742",
+        "collection": "jat-22-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat221.3#s4742",
+        "anchor": "kn-jat-22/38-5"
+      }
+    },
+    {
+      "id": "path-jat-maha-sama-practice-happiness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "practising_dhamma",
+        "to_concept": "sukha",
+        "directed": true,
+        "collection": "jat-22-3"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "practising_dhamma",
+          "leads_to",
+          "sukha",
+          "jat221.3#s4741"
+        ],
+        "direction": "forward"
+      }
+    }
   ]
 }

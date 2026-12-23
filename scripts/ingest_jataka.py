@@ -1000,3 +1000,44 @@ def build_jataka_maha_mahajanaka(raw,_crosswalk=None):
     if len(segments)!=151 or number!=4618 or range_count!=25:raise ValueError('Incomplete Mahājanaka scope')
     suttas=[dict(id=ref,chapter_id=cid,pali='මහාජනකජාතකං',sinhala='මහාජනක ජාතකය',english='Mahājanakajātakaṃ',heading_anchor=native_anchor(file,(11,0)),anchor_origin='bjt_heading_fallback',segment_count=151,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=176,prose_rows=0,range_receipts=25,editorial_labels_excluded=0,recitation_markers_excluded=0)
+
+
+def build_jataka_maha_sama(raw,_crosswalk=None):
+    """Mahānipāta story 3: Sāma, exactly 125 native numbered stanzas."""
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22'
+    def pair(p,i):
+        return tuple(pages[p][lang]['entries'][i] for lang in ('pali','sinh'))
+    def exact(p,i,typ,level,texts):
+        return all(e.get('type')==typ and e.get('level')==level and e['text']==t
+                   for e,t in zip(pair(p,i),texts))
+    if (book.get('filename')!=file or len(pages)!=73
+        or not exact(0,5,'heading',3,('මහානිපාතො','මහා නිපාතය'))
+        or not exact(26,8,'centered',1,('මහාජනකජාතකං දුතියං.','දෙවන මහාජනක ජාතක යි.'))
+        or not exact(27,0,'heading',2,('3. සාමජාතකං','3. සාම ජාතකය'))
+        or not exact(38,6,'centered',1,('සාමජාතකං තතියං.','තෙවන සාම ජාතක යි.'))
+        or not exact(38,7,'heading',2,('4. නිමිජාතකං','4. නිමි ජාතකය'))):
+        raise ValueError('Unexpected Mahānipāta Sāma boundaries')
+    cid='jat221-vagga-01';ref='jat221.3';segments=[];number=4618
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p in range(27,39):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Sāma lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if not (27,0)<pos<(38,6):continue
+            m=NUMBER.fullmatch(x['text'])
+            n=NUMBER.fullmatch(y['text']) or (re.fullmatch(r'(4632) (\S[\s\S]*)',y['text']) if pos==(28,5) else None)
+            if (x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph'
+                or not m or not n or int(m[1])!=number or int(n[1])!=number):
+                raise ValueError(f'Unaligned Sāma stanza {p}-{i}: {number}')
+            segments.append(dict(id=f'{ref}#s{number}',sutta_id=ref,chapter_id=cid,type='gatha',
+                anchor_origin='native_bjt_paired_row',source_page=p,source_entry=i,
+                printed_page=page['pageNum'],native_verse_number=number,pali=x['text'],sinhala=y['text'],
+                bjt_anchor=native_anchor(file,pos)))
+            number+=1
+    if len(segments)!=125 or number!=4743:raise ValueError('Incomplete Sāma scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='සාමජාතකං',sinhala='සාම ජාතකය',english='Sāmajātakaṃ',
+        heading_anchor=native_anchor(file,(27,0)),anchor_origin='bjt_heading_fallback',segment_count=125,
+        first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=125,prose_rows=0,
+                range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)

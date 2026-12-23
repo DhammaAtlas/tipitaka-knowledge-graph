@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {indexGraph} from './graph.mjs';
+import {indexGraph,boundComparisonSamples} from './graph.mjs';
 import {searchIndex} from './search.mjs';
 const entity=(id,name_en,name_sinhala,node_tier)=>({id,name_en,name_sinhala,type:'Concept',node_tier});
 const edge=(source_id,target_id,sutta_ref,relation_type='conditions')=>({source_id,target_id,sutta_ref,relation_type,status:'verified',evidence_quote_pali:'පාළි',evidence_quote_sinhala:'සිංහල'});
@@ -87,4 +87,28 @@ test('fifth ontology aliases stay distinct and support diacritics',()=>{
  const pairs=[["pañcakkhandha", "five_aggregates"], ["nekkhamma", "renunciation"], ["vipassanā", "insight"], ["samatha", "calm_meditation"], ["nibbidā", "disenchantment"], ["virāga", "dispassion"], ["anusaya", "latent_tendencies"], ["paṭisambhidā", "analytical_knowledges"], ["kāyagatāsati", "body_mindfulness"], ["dukkhasamudaya", "origin_suffering"], ["dukkhanirodha", "cessation_suffering"], ["paṭiccasamuppāda", "dependent_origination"]];
  const search=searchIndex(pairs.map(([q,id])=>entity(id,id,id,'canonical')));
  for(const [q,id] of pairs){assert.equal(search(q)[0]?.id,id); assert.equal(search(q.normalize('NFD').replace(/\p{M}/gu,''))[0]?.id,id);}
+});
+
+test('all-collection comparison fits the unchanged MCP transport cap without losing counts or receipt coverage',()=>{
+ const texts=Object.fromEntries(Array.from({length:90},(_,i)=>['book-'+i,{
+   label:'Book '+i,verified_edges:19,distinct_receipts:15,relation_counts:{mentions:19},
+   examples:Array.from({length:10},(_,j)=>({ref:'example'+(i+1)+'.'+(j+1)+'#s01',sutta_id:'example'+(i+1)+'.'+(j+1),
+      source_pali:'https://tipitaka.lk/kn-example/'+i+'-'+j+'/pali',source_sinhala:'https://tipitaka.lk/kn-example/'+i+'-'+j+'/sinh'}))
+ }]));
+ const orig={concept:entity('x','X','x','canonical'),texts,note:'Coverage note.'};
+ assert.ok(Buffer.byteLength(JSON.stringify(orig))>65536);
+ const out=boundComparisonSamples(orig);
+ assert.ok(Buffer.byteLength(JSON.stringify(out))<=60*1024);
+ assert.equal(out.examples_truncated_for_size,true);
+ assert.deepEqual(Object.keys(out.texts),Object.keys(texts));
+ assert.ok(out.example_limit_per_collection>=1&&out.example_limit_per_collection<10);
+ for(const [id,book] of Object.entries(out.texts)){
+   assert.equal(book.verified_edges,texts[id].verified_edges);
+   assert.equal(book.distinct_receipts,texts[id].distinct_receipts);
+   assert.deepEqual(book.relation_counts,texts[id].relation_counts);
+   assert.deepEqual(book.examples,texts[id].examples.slice(0,out.example_limit_per_collection));
+ }
+ assert.equal(texts['book-0'].examples.length,10);
+ const small={...orig,texts:{'book-0':texts['book-0']}};
+ assert.equal(boundComparisonSamples(small),small);
 });

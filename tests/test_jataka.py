@@ -386,7 +386,7 @@ class JatakaTest(unittest.TestCase):
         self.assertEqual(bucket['semantic']['distinct_supporting_verses'],15)
         self.assertEqual(bucket['verified_edges'],396)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],13372)
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],13497)
 
     def test_pannasa_exact_three_story_native_stanzas(self):
         from ingest_jataka import build_jataka_pannasa
@@ -423,7 +423,7 @@ class JatakaTest(unittest.TestCase):
         self.assertEqual(bucket['verified_edges'],317)
         self.assertEqual(bucket['needs_review_edges'],197)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],13372)
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],13497)
 
     def test_satthi_exact_two_story_native_stanzas(self):
         from ingest_jataka import build_jataka_satthi
@@ -461,7 +461,7 @@ class JatakaTest(unittest.TestCase):
         self.assertEqual(bucket['verified_edges'],202)
         self.assertEqual(bucket['needs_review_edges'],101)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],13372)
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],13497)
 
     def test_sattati_exact_two_story_native_stanzas(self):
         from ingest_jataka import build_jataka_sattati
@@ -499,7 +499,7 @@ class JatakaTest(unittest.TestCase):
         self.assertEqual(bucket['verified_edges'],256)
         self.assertEqual(bucket['needs_review_edges'],155)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],13372)
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],13497)
         graph=json.loads((root/'graph/verified_graph.json').read_text(encoding='utf-8'))
         endpoints={n['id']:n for n in graph['nodes']}
         for key in ['parental_care','parental_neglect']:
@@ -639,3 +639,44 @@ class JatakaTest(unittest.TestCase):
             self.assertEqual(e['evidence_quote_pali'],refs[e['sutta_ref']]['pali'])
             self.assertEqual(e['evidence_quote_sinhala'],refs[e['sutta_ref']]['sinhala'])
             self.assertTrue(e['editorial_conditions'])
+
+    def test_mahanipata_sama_exact_scope_and_claims(self):
+        from ingest_jataka import build_jataka_maha_sama
+        raw=read_raw('kn-jat-22.json');source=json.loads(raw)
+        index=build_jataka_maha_sama(raw)
+        self.assertEqual((len(index['chapters']),len(index['suttas']),len(index['segments']),index['gatha_rows'],index['range_receipts']),(1,1,125,125,0))
+        self.assertEqual([r['native_verse_number'] for r in index['segments']],list(range(4618,4743)))
+        self.assertEqual(index['segments'][0]['bjt_anchor'],'kn-jat-22/27-1')
+        self.assertEqual(index['segments'][-1]['bjt_anchor'],'kn-jat-22/38-5')
+        for r in index['segments']:
+            self.assertEqual(r['pali'],source['pages'][r['source_page']]['pali']['entries'][r['source_entry']]['text'])
+            self.assertEqual(r['sinhala'],source['pages'][r['source_page']]['sinh']['entries'][r['source_entry']]['text'])
+            self.assertNotIn('source_entries',r)
+        refs={r['id']:r for r in index['segments']}
+        self.assertTrue(refs['jat221.3#s4632']['sinhala'].startswith('4632 '))
+        for page,entry,new in ((27,0,'Wrong'),(28,5,'4634 Wrong'),(38,6,'Wrong'),(38,7,'Wrong')):
+            b=json.loads(raw);b['pages'][page]['sinh']['entries'][entry]['text']=new
+            with self.assertRaises(ValueError):build_jataka_maha_sama(json.dumps(b,ensure_ascii=False).encode())
+        report=json.loads((Path(__file__).resolve().parents[1]/'graph/verification_report.json').read_text())
+        graph=json.loads((Path(__file__).resolve().parents[1]/'graph/verified_graph.json').read_text())
+        bucket=report['collections']['jat-22-3'];self.assertEqual(bucket['receipt_count'],125)
+        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],119)
+        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],119*125)
+        self.assertEqual(bucket['lexical_mentions'],45)
+        self.assertEqual(bucket['semantic']['edges_with_receipts'],11)
+        self.assertEqual(bucket['semantic']['distinct_supporting_verses'],8)
+        claims=[e for e in graph['edges'] if e['sutta_ref'] in refs and e['relation_type'] not in ('mentions','part_of')]
+        self.assertEqual(len(claims),11)
+        for e in claims:
+            self.assertEqual(e['status'],'verified')
+            self.assertEqual(e['evidence_quote_pali'],refs[e['sutta_ref']]['pali'])
+            self.assertEqual(e['evidence_quote_sinhala'],refs[e['sutta_ref']]['sinhala'])
+            self.assertTrue(e['editorial_conditions'])
+        triples={(e['sutta_ref'],e['source_id'],e['relation_type'],e['target_id']) for e in claims}
+        self.assertIn(('jat221.3#s4632','kodha','conditions','harm'),triples)
+        self.assertIn(('jat221.3#s4632','lobha','conditions','harm'),triples)
+        self.assertIn(('jat221.3#s4741','practising_dhamma','leads_to','sukha'),triples)
+        self.assertNotIn(('jat221.3#s4632','harm','conditions','kodha'),triples)
+        accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
+        self.assertNotIn(('jat221.3#s4675','pandita'),accepted)
+        self.assertNotIn(('jat221.3#s4679','dhamma'),accepted)

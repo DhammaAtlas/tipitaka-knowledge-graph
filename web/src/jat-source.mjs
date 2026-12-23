@@ -694,3 +694,23 @@ export function buildJatakaMahaMahajanakaMap(book){
  }
  if(next!==4618||map.size!==151||rangeCount!==25)bad();return map;
 }
+
+// Sāma is the third physical slice of the pinned Mahānipāta file. The
+// source has 125 exact one-to-one pairs, not translated range receipts.
+export function buildJatakaMahaSamaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Mahānipāta Sāma alignment.');};
+ const pair=(p,i)=>['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries?.[i]);
+ const exact=(p,i,type,level,texts)=>pair(p,i).every((x,i)=>x?.type===type&&x?.level===level&&x?.text===texts[i]);
+ if(book?.filename!=='kn-jat-22'||book.pages?.length!==73||!exact(0,5,'heading',3,['මහානිපාතො','මහා නිපාතය'])||!exact(26,8,'centered',1,['මහාජනකජාතකං දුතියං.','දෙවන මහාජනක ජාතක යි.'])||!exact(27,0,'heading',2,['3. සාමජාතකං','3. සාම ජාතකය'])||!exact(38,6,'centered',1,['සාමජාතකං තතියං.','තෙවන සාම ජාතක යි.'])||!exact(38,7,'heading',2,['4. නිමිජාතකං','4. නිමි ජාතකය']))bad();
+ const map=new Map();let next=4618;
+ for(let p=27;p<=38;p++){
+  const a=book.pages[p]?.pali?.entries,b=book.pages[p]?.sinh?.entries;if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   if((p===27&&i===0)||(p===38&&i>=6))continue;
+   const y=b[i],m=numbered.exec(x.text),n=numbered.exec(y.text)||(p===28&&i===5?/^(4632) (\S[\s\S]*)$/.exec(y.text):null);
+   if(x?.type!=='gatha'||x?.level!==1||y?.type!=='paragraph'||!m||!n||m[1]!==n[1]||+m[1]!==next)bad();
+   const sutta_ref='jat221.3#s'+next++;map.set(sutta_ref,{sutta_ref,bjt_anchor:'kn-jat-22/'+p+'-'+i,pali:x.text,sinhala:y.text});
+  }
+ }
+ if(next!==4743||map.size!==125)bad();return map;
+}

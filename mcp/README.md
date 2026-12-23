@@ -29,7 +29,7 @@ On Windows use a quoted full Windows path and, if the client does not have Node 
 - `search_concepts(query)`: matches Sinhala, Sinhala-script Pāli, English and ASCII/Roman IDs (case/Latin diacritics folded). Ranks exact labels and curated aliases ahead of prefix, substring and conservative typo matches.
 - `get_verse_receipt(ref)`: e.g. `dhp21`, `ud1.1#s02` or `iti1#s01`; returns exact original strings and both Tipitaka.lk links. A bare Udāna or Itivuttaka sutta ID lists the available verified segments without merging them into a new quote.
 - `find_sutta_path(from_concept,to_concept)`: shortest undirected browsing route by hop count, using original edge direction labels and a verbatim receipt per hop.
-- `compare_concept_across_texts(concept_id)`: counts by text and relation, and up to five example receipt links per text. Counts cover verified graph edges, not every occurrence in the original corpus.
+- `compare_concept_across_texts(concept_id)`: counts by text and relation, and up to five example receipt links per text. Counts cover verified graph edges, not every occurrence in the original corpus. The requested limit is an upper bound: a broad comparison approaching the 64 KiB response guard may use an explicitly reported lower sample ceiling for every collection, without changing exact counts or membership. Use a collection filter to request more examples. The guard itself is unchanged.
 
 Unit and integration tests launch a real SDK stdio client and server. To repeat the protocol test with a full regenerated multi-text graph, run it with the environment variable `TIPITAKA_TEST_GRAPH` set to the absolute path of `graph/verified_graph.json`.
 

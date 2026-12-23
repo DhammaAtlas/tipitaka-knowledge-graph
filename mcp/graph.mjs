@@ -31,6 +31,27 @@ export function receiptRange(metadata,allowed){
   return fields;
 }
 const cite = ({ref,sutta_id,source_pali,source_sinhala,source_entries,bjt_anchor_end})=>({ref,sutta_id,source_pali,source_sinhala,...(source_entries?{source_entries,bjt_anchor_end}:{})});
+// Compare samples are illustrative, never complete enumeration. Keep every
+// collection and its exact counts, and reduce only the sample ceiling fairly
+// when the all-collection response approaches the existing transport guard.
+// A fixed 4 KiB reserve covers local-only concept metadata and envelope overhead.
+export function boundComparisonSamples(result){
+  const {id,type,name_en,name_pali,name_sinhala,node_tier,aliases}=result.concept;
+  const concept={id,type,name_en,name_pali,name_sinhala,node_tier,aliases};
+  const bytes=value=>new TextEncoder().encode(JSON.stringify({...value,concept})).byteLength;
+  if(bytes(result)<=60*1024)return result;
+  const entries=Object.entries(result.texts);
+  const largest=Math.max(0,...entries.map(([,x])=>x.examples.length));
+  for(let cap=largest-1;cap>=1;cap--){
+    const limited={...result,texts:Object.fromEntries(entries.map(([k,x])=>[k,{...x,examples:x.examples.slice(0,cap)}])),
+      examples_truncated_for_size:true,example_limit_per_collection:cap,
+      note:result.note+' Example samples reduced to fit the response; query an individual collection for more.'};
+    if(bytes(limited)<=60*1024)return limited;
+  }
+  // If one exact receipt per matched collection cannot fit, fail closed at
+  // the unchanged tool transport guard rather than hide coverage or counts.
+  return result;
+}
 export function indexGraph(raw,{sourceFree=false}={}){
   if(!Array.isArray(raw.nodes)||!Array.isArray(raw.edges)) throw Error('Invalid verified graph.');
   const publicNode=({id,type,name_en,name_pali,name_sinhala,node_tier,aliases})=>({id,type,name_en,name_pali,name_sinhala,node_tier,aliases});
@@ -154,7 +175,7 @@ export function indexGraph(raw,{sourceFree=false}={}){
         })}:{label,verified_edges:0,distinct_receipts:0,relation_counts:Object.create(null),examples:[]}];
       }));
       const empty=!Object.values(texts).some(b=>b.verified_edges>0);
-      return {concept,texts,...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'};
+      return boundComparisonSamples({concept,texts,...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'});
     }
     const buckets=new Map(collectionIds.filter(k=>!selected||k===selected).map(k=>[k,[]]));
     for(const e of linked.get(id)??[]){
@@ -162,12 +183,12 @@ export function indexGraph(raw,{sourceFree=false}={}){
       if(buckets.has(r.collection)) buckets.get(r.collection).push(e);
     }
     const empty=![...buckets.values()].some(edges=>edges.length);
-    return {concept,texts:Object.fromEntries([...buckets].map(([collection,edges])=>{
+    return boundComparisonSamples({concept,texts:Object.fromEntries([...buckets].map(([collection,edges])=>{
       const refs=citeList([...new Set(edges.map(e=>receipts.get(e.sutta_ref)))]);
       const relation_counts=Object.create(null);
       for(const e of edges)relation_counts[e.relation_type]=(relation_counts[e.relation_type]??0)+1;
       return [collection,{label:raw.collections?.[collection]?.label??collection,verified_edges:edges.length,distinct_receipts:refs.length,relation_counts,examples:refs.slice(0,limit).map(cite)}];
-    })),...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'};
+    })),...(empty?{reason:'no_match',...coverage(selected)}:{}),note:'No verified match in a text does not establish that the concept is absent.'});
   }
   return {search,receipt,path,compare,scope,coverage,resolveId,hasScope,entity,linked,receipts};
 }
