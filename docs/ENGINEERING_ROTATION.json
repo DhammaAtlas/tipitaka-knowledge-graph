@@ -7,7 +7,7 @@
     "ontology_semantic_depth",
     "ui_bilingual_quality"
   ],
-  "next_index": 0,
+  "next_index": 1,
   "advance_rule": "Advance only after the selected bounded work has its full verified main/live release, or a documented read-only review was explicitly completed without changes. Resume unfinished or blocked work in the same slot; never skip failing gates.",
   "ingestion_rule": "One earliest pending independently releasable leaf. Full canonical inventory, native exact bilingual anchors and rich semantic claims.",
   "ontology_priorities": [
@@ -31,11 +31,11 @@
     "verified exact main CI and immutable live assets"
   ],
   "last_completed": {
-    "slot": "ui_bilingual_quality",
-    "unit": "cinematic-orbital-locale-isolation",
-    "completed_at": "2026-12-22T23:30:40.235Z",
-    "code_commit": "b3647d512a86bd9ab1ce897305472c2e000c5aca",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_6a977eee61988191b810c2ccff8d69be"
+    "slot": "ingest_next_pending_leaf",
+    "unit": "kn-ja-nipata-19",
+    "completed_at": "2026-12-23T01:01:00.557143Z",
+    "code_commit": "0f69f953a54edab6eab0840fb9400b80214fd260",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8df9afab7c708191a4e3f0b360948d74"
   },
   "manual_acceleration": {
     "requested_utc": "2026-12-22T18:49:45Z",
@@ -116,5 +116,14 @@
     "code_commit": "b3647d512a86bd9ab1ce897305472c2e000c5aca",
     "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_6a977eee61988191b810c2ccff8d69be",
     "remaining_quality_review": "Review Pāli editorial UI glosses with qualified language specialist; continue bilingual quarantine review in future UX rotation."
+  },
+  "manual_interaction_repair": {
+    "status": "completed",
+    "scope": "Urgent interaction fix bundled after independently verified corpus source; no additional rotation credit",
+    "completed_at": "2026-12-23T01:01:00.557143Z",
+    "code_commit": "0f69f953a54edab6eab0840fb9400b80214fd260",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8df9afab7c708191a4e3f0b360948d74",
+    "source_pr": 13,
+    "rotation_index_after": 1
   }
 }

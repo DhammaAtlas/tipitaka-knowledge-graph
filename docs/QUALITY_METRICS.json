@@ -599,5 +599,115 @@
         "status": "fixed by b3647d5"
       }
     ]
+  },
+  "jataka_satthi_and_interaction_release": {
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "public_asset_commit": "f7853409a0925f03c853e95348376b4f7a71d20e",
+    "asset_commit": "abe9df986bec9ac02f9c1cc1f76578e1c3b4aef8",
+    "asset_tree": "c7c3ab66df9f0640cd45bcc792c35b2d685f70d8",
+    "manifest_sha256": "c5c4ce93a8362de26ff284780729393a896abbd53c2bb9b83c55ec01ee39e369",
+    "report_sha256": "1a2aa1531c01fcd52c3c16ce3c1c0f75d42a14deff74e01084932b57c463f050",
+    "worker_sha256": "b3ecb43a92a2e1bcd34cba6e5f83b547f7ee79591531bea951cf894dfa03d442",
+    "gzip_bytes": {
+      "web_core": 18191,
+      "mcp_core": 11159,
+      "worker": 865524
+    },
+    "worker_gzip_delta": 4391,
+    "feature_ci_run_id": 51205836978,
+    "pull_request_ci_run_id": 51205850798,
+    "ci_run_id": 51209597289,
+    "unit_tests_passed": 467,
+    "grounding": {
+      "local_passed": 276,
+      "live_passed": 276,
+      "total": 276,
+      "receipt_occurrences_checked": 758
+    },
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8df9afab7c708191a4e3f0b360948d74",
+    "site_deployment": "appgdep_6b2b1876fe4c8191ac19b4f180c31260",
+    "collection": "jat-19",
+    "unit": "kn-ja-nipata-19",
+    "completion_kind": "ingestion_plus_manual_interaction_repair",
+    "verified_edges": 22575,
+    "semantic_claims": 889,
+    "cross_text_hubs": 110,
+    "hubs_in_all_released_canonical_books": 12,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 12399,
+    "canonical_lexical_targets": 84,
+    "physical_shards": 77,
+    "canonical_books": 12,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "completed_at": "2026-12-23T01:01:00.557143Z",
+    "site_source_commit": "381c8b5a0d20c5ced0395ff476c0dcba4ad0964e",
+    "worker_gzip_bytes": 865524,
+    "worker_raw_bytes": 1406974,
+    "headroom": {
+      "web_core": 0.7224273681640625,
+      "mcp_core": 0.8864847819010416,
+      "worker": 0.24737043478260867
+    },
+    "code_commit": "0f69f953a54edab6eab0840fb9400b80214fd260",
+    "code_tree": "1253408bff0b8141f6dc40ee194d5ff90c5e60ec",
+    "live_asset_count": 255,
+    "last_ingestion_completed_at": "2026-12-23T01:01:00.557143Z",
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Managed public SVG fallback verified 12 books,156 weighted evidence-summary arcs,123 displayed semantic links; Craving opens parchment dossier,18 local verses,34 attesting packs; exact bilingual jat12.4#s1687 bytes and kn-jat-11/16-4 links; Dhammapada opens26 genuine headings and breadcrumb; actual Wise person→Dhammapada pointer count36 matches graph refs. Sinhala and Pāli switches localized.",
+      "public_native_3d": "Not independently executed on public native Chromium due transport timeout (no app or scene), and managed browser WebGL unsupported. Exact native main CI matrix passed (nine combinations plus physical interaction checks).",
+      "hosting_html": "Actual compiled HTML exact329-byte prefix; host appended1114-byte Cloudflare challenge script. Exact built JS/CSS references and all4 static assets separately verified; no challenge bypass attempted."
+    },
+    "source_ingestion": {
+      "code_commit": "eb8af867d5963b8415abf98541c17183b7599196",
+      "code_tree": "beb60a86b603de315aa1ce62b23a467cc34571dc",
+      "feature_ci_run_id": 51200469048,
+      "pull_request_ci_run_id": 51200502222,
+      "ci_run_id": 51203687489,
+      "pr": 12
+    },
+    "source_prs": [
+      12,
+      13
+    ],
+    "displayed_summary_arcs": 156,
+    "native_stanzas": [
+      3508,
+      3640
+    ],
+    "new_receipts": 133,
+    "new_lexical_mentions": 56,
+    "new_semantic_claims": 11,
+    "new_structural": 135,
+    "new_quarantined": 99,
+    "prior_collection_records_unchanged": true,
+    "worker_gzip_growth_pct": 0.5099096190716246,
+    "browser_scope": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Managed public SVG fallback verified 12 books,156 weighted evidence-summary arcs,123 displayed semantic links; Craving opens parchment dossier,18 local verses,34 attesting packs; exact bilingual jat12.4#s1687 bytes and kn-jat-11/16-4 links; Dhammapada opens26 genuine headings and breadcrumb; actual Wise person→Dhammapada pointer count36 matches graph refs. Sinhala and Pāli switches localized.",
+      "public_native_3d": "Not independently executed on public native Chromium due transport timeout (no app or scene), and managed browser WebGL unsupported. Exact native main CI matrix passed (nine combinations plus physical interaction checks).",
+      "hosting_html": "Actual compiled HTML exact329-byte prefix; host appended1114-byte Cloudflare challenge script. Exact built JS/CSS references and all4 static assets separately verified; no challenge bypass attempted."
+    },
+    "weighted_summary_links": 156
   }
 }
