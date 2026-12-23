@@ -978,5 +978,119 @@
       "completed_at": "2026-12-23T09:53:13.165333Z"
     },
     "phase": "stage_1_complete_stage_2_pending"
+  },
+  "armillary_visual_release": {
+    "collection": "jat-20",
+    "unit": "golden-armillary-portals",
+    "completion_kind": "ui_bilingual_quality_armillary_portals",
+    "verified_edges": 23013,
+    "semantic_claims": 907,
+    "cross_text_hubs": 118,
+    "hubs_in_all_released_canonical_books": 12,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 12583,
+    "canonical_lexical_targets": 95,
+    "physical_shards": 78,
+    "canonical_books": 12,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "completed_at": "2026-12-23T11:45:46.818614Z",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "public_asset_commit": "46ee557242c6c9c2759fcd0cdb7085d1deb53dec",
+    "asset_commit": "cafe6732f77df5c7ce8bd755c60622a7dcf22e59",
+    "asset_tree": "f1dc9215eac2cb73297d444e0da6c583b5addbe9",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_38890bf12c308191b27659db417f36a1",
+    "site_deployment": "appgdep_6b2bb3f472ac8191b7ff8867fff8c838",
+    "site_source_commit": "f8b5a34887acaf42d152f221f38bd29f414d3936",
+    "worker_gzip_bytes": 876769,
+    "worker_raw_bytes": 1422432,
+    "worker_gzip_delta": 5211,
+    "code_commit": "4661fe71bf7fab6f758583fd0fb8b5d42daf3631",
+    "code_tree": "f53ff629f81bf6ba858f78630e1073b3a67330c1",
+    "manifest_sha256": "cc5b6b5785d2ab039e6b2a131a06987fcf92750ac591a8c813a542cf6f9e2c38",
+    "report_sha256": "bfb15ece6dc18ed4d1417b1a0afa08ffc427c31da9f933061fa45caf4365ce62",
+    "worker_sha256": "5eb4b40afd8211e3d9a5344bbd0ed1578b00745d00779e8a4ebbd3f5f0dec80c",
+    "gzip_bytes": {
+      "web_core": 18823,
+      "mcp_core": 11777,
+      "worker": 876769
+    },
+    "headroom": {
+      "web_core": 0.7127838134765625,
+      "mcp_core": 0.8801981608072916,
+      "worker": 0.23759217391304344
+    },
+    "feature_ci_run_id": 51321541988,
+    "pull_request_ci_run_id": 51321554320,
+    "ci_run_id": 51322702565,
+    "unit_tests_passed": 501,
+    "grounding": {
+      "local_passed": 283,
+      "live_passed": 283,
+      "total": 283,
+      "receipt_occurrences_checked": 768
+    },
+    "live_asset_count": 258,
+    "last_ingestion_completed_at": "2026-12-23T08:36:55.846381Z",
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Managed live SVG fallback at 1363×936: actual Dhammapada book click opened all 26 real chapter controls; Pairs chapter and dhp1 exact Sinhala-first receipt and both pinned kn-dhp/0-6/sinh and /pali source links; no horizontal overflow. Managed WebGL unavailable; true native 3D tested in exact main CI.",
+      "public_native_3d": "Exact native CI nine size/locale combinations; all physical links and portal interactions PASS. Public managed browser may render SVG; native GPU performance not claimed.",
+      "live_routes": "258 graph/font assets and four compiled assets exact; compiled HTML prefix matches.",
+      "selection_timing": {
+        "macro_idle_1920_median_ms": 50,
+        "macro_idle_1920_p95_ms": 133.3,
+        "macro_idle_1440_median_ms": 66.7,
+        "macro_idle_1440_p95_ms": 83.4,
+        "macro_idle_390_median_ms": 33.4,
+        "macro_idle_390_p95_ms": 66.6,
+        "concept_click_median_ms": 208.35,
+        "concept_click_p95_ms": 500,
+        "concept_click_commit_ms": 13.5,
+        "concept_click_next_raf_ms": 317.9,
+        "portal_click_median_ms": 33.3,
+        "portal_click_p95_ms": 266.7,
+        "portal_click_commit_ms": 30.4,
+        "portal_click_next_raf_ms": 473.7,
+        "portal_idle_median_ms": 33.3,
+        "portal_idle_p95_ms": 49.9,
+        "svg_edge_click_commit_ms": 8.7,
+        "svg_edge_next_raf_ms": 249
+      },
+      "explicit_summary_hydration": {
+        "attesting_packs": 34,
+        "loaded": 34,
+        "receipts": 128,
+        "canonical_books": 9
+      },
+      "default_labels": {
+        "desktop": 24,
+        "mobile": 6
+      },
+      "zero_overflow": true,
+      "zero_label_overlap": true
+    },
+    "name": "Golden Dhamma Armillary stage 2: three-dimensional rings, curved filaments and book portals",
+    "adding_corpus_units": false,
+    "total_quarantined": 16258,
+    "prior_verified_edges_unchanged": 23013,
+    "source_data_changed": false,
+    "site_deployed_at": "2026-12-23T11:44:00.928878Z",
+    "site_archive_sha256": "cc5c256abd58e08437025c6839f9fcae8550a560137f86ff984ed5f17a312e0a",
+    "prior_release": {
+      "code_commit": "c002314df7e9abcfc148facfe98f8a59819a811e",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8b2586816858819185f66f9948ee11f6",
+      "completed_at": "2026-12-23T10:32:57.345233Z"
+    },
+    "phase": "stage_2_complete"
   }
 }
