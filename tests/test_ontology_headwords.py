@@ -18,9 +18,9 @@ class OntologyHeadwordTest(unittest.TestCase):
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':b[0]},key),(True,True))
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':''},key),(True,False))
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':'','sinhala':b[0]},key),(False,True))
-        self.assertEqual(len(CANONICAL_TERMS),95)
-        self.assertEqual(set(NEW_LABELS),{'rupa','sanna','upekkha','kamacchanda','sloth_torpor','restlessness_remorse','right_view','wrong_view','right_intention','awakening_factors','noble_truths','eightfold_path','fetters','karuna','mudita','hiri','ottappa','piti','passaddhi','clear_comprehension','asava','vimutti','right_speech'})
-        self.assertEqual(set(EXACT_FORMS)-set(NEW_LABELS),{'consciousness','name_form','sense_bases','clinging','energy','ill_will','doubt','patience'})
+        self.assertEqual(len(CANONICAL_TERMS),107)
+        self.assertEqual(set(NEW_LABELS),{'rupa','sanna','upekkha','kamacchanda','sloth_torpor','restlessness_remorse','right_view','wrong_view','right_intention','awakening_factors','noble_truths','eightfold_path','fetters','karuna','mudita','hiri','ottappa','piti','passaddhi','clear_comprehension','asava','vimutti','right_speech','identity_view','attachment_to_rites','conceit','sensual_lust','restlessness','mindfulness_foundations','bases_of_spiritual_power','emptiness','signlessness','right_endeavour'})
+        self.assertEqual(set(EXACT_FORMS)-set(NEW_LABELS),{'consciousness','name_form','sense_bases','clinging','energy','ill_will','doubt','patience','i_am_conceit','mindfulness_of_breath'})
         self.assertTrue(all(key in CANONICAL_PROMOTIONS for key in set(EXACT_FORMS)-set(NEW_LABELS)))
 
     def test_exact_headwords_do_not_match_unreviewed_compounds_or_glosses(self):
@@ -43,6 +43,13 @@ class OntologyHeadwordTest(unittest.TestCase):
               ('right_speech','වාචං','යහපත් වචන',(False,True)),
               ('asava','ආසවා','මත්පැන්',(True,False)),
               ('passaddhi','පස්සද්ධි','සංහිඳීම',(True,True)),
+              ('sensual_lust','කාමච්ඡන්දො','කාමරාගය',(False,True)),
+              ('conceit','අස්මිමානො','මානය',(False,True)),
+              ('i_am_conceit','මානං','අස්මිමානය',(False,True)),
+              ('restlessness','උද්ධච්චකුක්කුච්චං','උද්ධච්ච',(False,True)),
+              ('emptiness','සුඤ්ඤතං','ශුන්යත',(False,True)),
+              ('signlessness','අනිමිත්තමනඤ්ඤාතං','අනිමිත්ත',(False,True)),
+              ('right_endeavour','සම්මාවායාමො','සම්යක් ප්රධාන',(False,True)),
             ]:
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':pa,'sinhala':si},key),expected,(pack.id,key))
 
@@ -60,7 +67,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertEqual({graph['record_metadata'][ref]['collection'] for ref,term in accepted if term=='sense_bases'},{'ud'})
         self.assertEqual(report['integrity_audit']['status'],'passed')
         self.assertEqual(report['total_exact_receipts'],13099)
-        self.assertEqual(report['node_tiers']['canonical'],95)
+        self.assertEqual(report['node_tiers']['canonical'],107)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
 
@@ -86,3 +93,20 @@ class OntologyHeadwordTest(unittest.TestCase):
             self.assertEqual(edge['evidence_gate'],'reviewed_bilingual_fingerprint')
             self.assertTrue(edge['editorial_conditions'])
             self.assertNotIn((key[0],key[2],key[1],key[3]),edges)
+
+    def test_fourth_expansion_exact_counts_and_scope(self):
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
+        targets=report['ontology_headword_coverage']['targets']
+        expected={'identity_view': 2, 'attachment_to_rites': 1, 'i_am_conceit': 3, 'conceit': 23, 'sensual_lust': 16, 'restlessness': 3, 'mindfulness_of_breath': 3, 'mindfulness_foundations': 7, 'bases_of_spiritual_power': 4, 'emptiness': 5, 'signlessness': 7, 'right_endeavour': 2}
+        actual={k:targets[k]['verified_mentions'] for k in expected}
+        self.assertEqual(actual,expected)
+        accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
+        self.assertNotIn(('pv2.9#s66','emptiness'),accepted)
+        self.assertNotIn(('snp3.8#s01','signlessness'),accepted)
+        self.assertNotIn(('iti111#s04','restlessness'),accepted)
+        semantic={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in graph['edges']}
+        for key in [('thag1.102#s01', 'conceit', 'samadhi', 'hinders'), ('thag1.39#s01', 'sati', 'sensual_lust', 'restrains'), ('thag30.2#s29', 'restlessness', 'citta', 'defiles'), ('thig103.8#s04', 'signlessness', 'vimutti', 'leads_to')]:
+            row=semantic[key]
+            self.assertEqual(row['evidence_gate'],'reviewed_bilingual_fingerprint')
+            self.assertTrue(row['editorial_conditions'])

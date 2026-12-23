@@ -1,3 +1,26 @@
+# Fourth canonical expansion: fetters and meditation headwords (candidate, not deployed)
+
+No source, pack, receipt, queue or rotation changes. All 80 packs and 13,099 exact bilingual receipts are scanned with the same 107 canonical targets. The two existing contextual IDs remain stable and are promoted; ten new IDs are distinct headwords. The counts below are strict paired-form matches on the exact source corpus.
+
+| Canonical ID | Pāli | Sinhala | English | Paired references |
+|---|---|---|---|---:|
+| `identity_view` | සක්කායදිට්ඨි | සත්කාය දෘෂ්ටිය | Identity view | 2 |
+| `attachment_to_rites` | සීලබ්බතපරාමාස | ශීලව්‍රත පරාමර්ශය | Clinging to rites and observances | 1 |
+| `i_am_conceit` (promoted) | අස්මිමාන | අස්මිමානය | Conceit “I am” | 3 |
+| `conceit` | මාන | මානය | Conceit | 23 |
+| `sensual_lust` | කාමරාග | කාමරාගය | Sensual lust | 16 |
+| `restlessness` | උද්ධච්ච | ඖද්ධත්‍යය | Restlessness | 3 |
+| `mindfulness_of_breath` (promoted) | ආනාපානසති | ආනාපානසතිය | Mindfulness of breathing | 3 |
+| `mindfulness_foundations` | සතිපට්ඨාන | සතිපට්ඨාන | Foundations of mindfulness | 7 |
+| `bases_of_spiritual_power` | ඉද්ධිපාද | ඍද්ධිපාද | Bases of spiritual power | 4 |
+| `emptiness` | සුඤ්ඤතා | ශූන්‍යතාව | Emptiness | 5 |
+| `signlessness` | අනිමිත්ත | අනිමිත්තය | Signlessness | 7 |
+| `right_endeavour` | සම්මප්පධාන | සම්‍යක් ප්‍රධාන | Right endeavours | 2 |
+
+Total: 76 newly verified lexical attestations in the local candidate, plus four reviewed semantic claims. All 23,763 prior verified edge objects and all 13,099 receipt metadata objects are unchanged. The local integrity gate passes with 23,843 verified edges, 931 semantic claims, 129 cross-text hubs, 107 canonical entities and 85 contextual phrases. Public deployment and native feature/PR/main CI remain independent release gates. The whole-token and contiguous-phrase gates require independent Pāli and Sinhala matches. General māna and asmi-māna remain distinct; kāmarāga is not kāmacchanda, and independent uddhacca is not automatically inferred from uddhacca-kukkucca. Empty donation (pv2.9#s66) and the absence of omens in a human lifespan (snp3.8#s01) are not meditative emptiness or signlessness respectively. Sammappadhāna means right endeavours; it is not a replacement for the unattested sammāvāyāma path-factor headword. The remaining five named right path factors, dhamma-vicaya, rūparāga and arūparāga lacked reviewed paired forms in the currently indexed texts and remain unadded.
+
+Four fingerprint-scoped claims have explicit Sinhala editorial conditions: conceit hindering concentration (thag1.102#s01), mindfulness directed to relinquishing sensual lust (thag1.39#s01), restlessness named as a mental defilement (thag30.2#s29), and the nun's account of cultivation of signlessness with concentration followed by liberation (thig103.8#s04). These are textual assertions under the specified conditions, not guarantees or doctrinal identities.
+
 # Third canonical expansion: ethical qualities, meditative factors and right speech (verified main and public Site v107)
 
 No new source or pack is added in this rotation. All 78 existing physical packs and 12,583 exact bilingual receipts are rescanned for 95 canonical headwords: ten new stable IDs and the existing patience (khanti) ID promoted, preserving all 22,831 previously verified edge objects. Counts below describe the deterministic, independently verified live release.

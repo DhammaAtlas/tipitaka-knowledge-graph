@@ -333,6 +333,9 @@
     {"id":"ontology3-search-sampajanna","tool":"search_concepts","args":{"query":"sampajanna"},"expect":{"kind":"search","first":"clear_comprehension"}},
     {"id":"ontology3-search-right-speech","tool":"search_concepts","args":{"query":"samma vaca"},"expect":{"kind":"search","first":"right_speech"}},
     {"id":"ontology3-path-comprehension-taints","tool":"find_sutta_path","args":{"from_concept":"clear_comprehension","to_concept":"asava","directed":true,"collection":"dhp"},"expect":{"kind":"path","first":["clear_comprehension","quells","asava","dhp293"],"direction":"forward"}},
-    {"id":"ontology3-compare-compassion","tool":"compare_concept_across_texts","args":{"concept_id":"karuna","collection":"snp","limit":50},"expect":{"kind":"compare","books":["snp"],"examples":{"snp":["snp1.3#s39"]}}}
+    {"id":"ontology3-compare-compassion","tool":"compare_concept_across_texts","args":{"concept_id":"karuna","collection":"snp","limit":50},"expect":{"kind":"compare","books":["snp"],"examples":{"snp":["snp1.3#s39"]}}},
+    {"id":"ontology4-search-sakkayaditthi","tool":"search_concepts","args":{"query":"sakkāyadiṭṭhi"},"expect":{"kind":"search","first":"identity_view"}},
+    {"id":"ontology4-path-conceit-concentration","tool":"find_sutta_path","args":{"from_concept":"conceit","to_concept":"samadhi","directed":true,"collection":"thag"},"expect":{"kind":"path","first":["conceit","hinders","samadhi","thag1.102#s01"],"direction":"forward"}},
+    {"id":"ontology4-empty-restlessness-composite","tool":"compare_concept_across_texts","args":{"concept_id":"restlessness","collection":"iti"},"expect":{"kind":"compare","books":[],"no_match":true}}
   ]
 }

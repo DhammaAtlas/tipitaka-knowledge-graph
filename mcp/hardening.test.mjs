@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {indexGraph} from './graph.mjs';
+import {searchIndex} from './search.mjs';
 const entity=(id,name_en,name_sinhala,node_tier)=>({id,name_en,name_sinhala,type:'Concept',node_tier});
 const edge=(source_id,target_id,sutta_ref,relation_type='conditions')=>({source_id,target_id,sutta_ref,relation_type,status:'verified',evidence_quote_pali:'පාළි',evidence_quote_sinhala:'සිංහල'});
 const fixture={nodes:[entity('nibbana','Nibbāna','නිවන්','canonical'),entity('dukkha','Suffering','දුක'),entity('jāti','Birth','ජාති'),entity('metta','Mettā','මෛත්‍රිය'),entity('near','Nibbana-like','x','contextual_phrase')],edges:[
@@ -72,4 +73,12 @@ test('receipt routing can accept a future manifest without a hard-coded collecti
   assert.equal(graph.receipt(ref,{collection:'Example fixture'}).source_pali,'https://tipitaka.lk/kn-example/4-12/pali');
   assert.deepEqual(graph.receipt('example9.9#s01').indexed_collections,['example']);
   assert.throws(()=>indexGraph({...raw,anchors:{[ref]:'kn-elsewhere/4-12'}},{sourceFree:true}),/invalid receipt/);
+});
+
+test('fourth ontology headwords retain exact ASCII and diacritic-insensitive aliases distinct from adjacent concepts',()=>{
+ const labels={identity_view:'Identity view',attachment_to_rites:'Clinging to rites',i_am_conceit:'I am conceit',conceit:'Conceit',sensual_lust:'Sensual lust',kamacchanda:'Sensual desire',restlessness:'Restlessness',restlessness_remorse:'Restlessness and remorse',mindfulness_of_breath:'Mindfulness of breath',mindfulness_foundations:'Foundations of mindfulness',bases_of_spiritual_power:'Bases of spiritual power',emptiness:'Emptiness',signlessness:'Signlessness',right_endeavour:'Right endeavours'};
+ const search=searchIndex(Object.entries(labels).map(([id,name])=>entity(id,name,id,'canonical')));
+ for(const [query,id] of [['sakkāyadiṭṭhi','identity_view'],['silabbataparamasa','attachment_to_rites'],['asmimana','i_am_conceit'],['mana','conceit'],['kamaraga','sensual_lust'],['kamacchanda','kamacchanda'],['uddhacca','restlessness'],['uddhaccakukkucca','restlessness_remorse'],['anapanasati','mindfulness_of_breath'],['satipaṭṭhāna','mindfulness_foundations'],['iddhipada','bases_of_spiritual_power'],['sunnata','emptiness'],['animitta','signlessness'],['sammappadhana','right_endeavour']]){
+  assert.equal(search(query)[0]?.id,id,query);
+ }
 });

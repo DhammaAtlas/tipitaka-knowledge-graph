@@ -1,5 +1,13 @@
 // Sinhala renderings of editorial qualifiers only; no BJT passages.
 export const backfillConditionsSi=Object.freeze({
+  "The verse says those deceived by conceit, defiled amid formations and shaken by gain and loss, do not attain concentration.": "මානයෙන් රැවටී, සංස්කාරයන්හි කෙලෙසෙමින්, ලාභ අලාභයෙන් මඩනාලැබූවන් සමාධිය නොලබන බව ගාථාව දක්වයි.",
+  "The verse also specifies defilement amid formations and being shaken by gain and loss.": "සංස්කාරයන්හි කෙලෙසීම සහ ලාභ අලාභයෙන් මඩනාලැබීම ද ගාථාවේ සඳහන් වේ.",
+  "The monk is enjoined to wander mindfully for abandoning sensual lust, with the urgency of a wound or fire.": "තුවාල වූවෙකුගේ හෝ ගින්නෙන් දැවෙන්නෙකුගේ හදිසියෙන් සිහි ඇතිව කාමරාගය දුරු කිරීමට මහණහුට උපදෙස් දෙයි.",
+  "Abandoning sensual lust is the stated purpose of mindful practice, not a result already achieved.": "කාමරාගය දුරු කිරීම සිහි ඇති ප්‍රතිපදාවේ අරමුණ ලෙස දැක්වේ; එය දැනටමත් ලැබූ ප්‍රතිඵලයක් නොවේ.",
+  "Restlessness is explicitly listed among the five mental defilements in this stanza.": "මෙම ගාථාව සිත කිලිටි කරන දහම් පස අතර ඖද්ධත්‍යය පැහැදිලිව නම් කරයි.",
+  "This stanza names restlessness alone alongside four other defilements; it does not spell out the compound restlessness and remorse.": "මෙම ගාථාවේ අනෙක් කිලිටි සතර සමඟ ඖද්ධත්‍යය පමණක් නම් කරයි; ඖද්ධත්‍ය කෞකෘත්‍ය යන ඒකාබද්ධ පදය නොදක්වයි.",
+  "The nun recounts developing signlessness with a concentrated one-pointed mind and becoming liberated immediately afterward.": "එකඟ සමාහිත සිතින් අනිමිත්ත භාවනාව වඩා අනතුරුව විමුක්තිය ලැබූ බව තෙරණිය විස්තර කරයි.",
+  "The first-person report specifies concentration and one-pointedness; it does not promise liberation from a practice label alone.": "පළමු පුද්ගල විස්තරයෙහි සමාහිත බව හා එකඟ බව දක්වයි; භාවනාවේ නම පමණක් විමුක්තිය සහතික කරන බව නොකියයි.",
   "In Kuṇāla’s closing speech, the speaker attributes the character’s unhappy course to his own actions.": "කුණාලගේ අවසන් කථනයෙහි අදාළ චරිතයේ දුගති ගමන ඔහුගේම ක්‍රියාවලට සම්බන්ධ කරයි.",
   "The stanza describes the goal as asaṅkhata; the Sinhala explicitly names Nibbāna.": "ගාථාවේ අසංඛත යනුවෙන් අරමුණ විස්තර කරයි; සිංහල පාඨය නිර්වාණය පැහැදිලිව නම් කරයි.",
   "The same stanza describes the goal as transcending all suffering.": "එම ගාථාව සියලු දුක් ඉක්මවීම ලෙස අරමුණ විස්තර කරයි.",

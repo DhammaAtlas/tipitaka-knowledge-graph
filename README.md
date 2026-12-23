@@ -34,18 +34,18 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 |---|---:|
 | Canonical books (partial scope is possible) | 12 |
 | Physical collection shards | 80 |
-| Verified connected nodes | 14,832 |
-| Verified edges | 23,763 |
+| Verified connected nodes | 14,842 |
+| Verified edges | 23,843 |
 | Structural edges | 14,447 |
-| Lexical mentions | 8,389 |
-| Semantic claim receipts | 927 |
-| Distinct directed semantic triples | 556 |
-| Distinct semantic supporting receipts | 815 |
+| Lexical mentions | 8,465 |
+| Semantic claim receipts | 931 |
+| Distinct directed semantic triples | 560 |
+| Distinct semantic supporting receipts | 816 |
 | Exact bilingual receipts | 13,099 |
-| Quarantined candidates | 16,804 |
-| Canonical entities | 95 |
-| Contextual phrases | 87 |
-| Cross-text hubs | 118 |
+| Quarantined candidates | 16,879 |
+| Canonical entities | 107 |
+| Contextual phrases | 85 |
+| Cross-text hubs | 129 |
 | Hubs in all indexed canonical books | 12 |
 | Hubs in all indexed physical collections | 0 |
 | Isolated exported nodes | 0 |
@@ -56,56 +56,56 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 
 | Physical collection | Exact receipts | Verified edges | Semantic claim receipts | Lexical mentions | Quarantined |
 |---|---:|---:|---:|---:|---:|
-| Dhammapada (`dhp`) | 423 | 1,025 | 81 | 521 | 1,205 |
-| Udāna (`ud`) | 618 | 1,383 | 28 | 657 | 973 |
-| Itivuttaka (`iti`) | 815 | 1,723 | 34 | 762 | 1,477 |
-| Sutta Nipāta · Uragavagga (Sn 1) (`snp`) | 262 | 483 | 9 | 200 | 401 |
-| Sutta Nipāta · Cūḷavagga (Sn 2) (`snp-2`) | 205 | 423 | 11 | 193 | 371 |
-| Sutta Nipāta · Mahāvagga (Sn 3) (`snp-3`) | 459 | 900 | 21 | 408 | 682 |
-| Sutta Nipāta · Aṭṭhakavagga (Sn 4) (`snp-4`) | 210 | 382 | 11 | 145 | 446 |
-| Sutta Nipāta · Pārāyanavagga (Sn 5) (`snp-5`) | 171 | 367 | 13 | 164 | 298 |
-| Khuddakapāṭha (`khp`) | 96 | 193 | 11 | 77 | 188 |
-| Theragāthā · Ekakanipāta (One-Verse Chapter) (`thag`) | 240 | 503 | 10 | 133 | 222 |
-| Theragāthā · Dukanipāta (Two-Verse Chapter) (`thag-2`) | 146 | 288 | 3 | 90 | 156 |
+| Dhammapada (`dhp`) | 423 | 1,032 | 81 | 528 | 1,217 |
+| Udāna (`ud`) | 618 | 1,392 | 28 | 666 | 977 |
+| Itivuttaka (`iti`) | 815 | 1,729 | 34 | 768 | 1,481 |
+| Sutta Nipāta · Uragavagga (Sn 1) (`snp`) | 262 | 485 | 9 | 202 | 404 |
+| Sutta Nipāta · Cūḷavagga (Sn 2) (`snp-2`) | 205 | 425 | 11 | 195 | 376 |
+| Sutta Nipāta · Mahāvagga (Sn 3) (`snp-3`) | 459 | 903 | 21 | 411 | 689 |
+| Sutta Nipāta · Aṭṭhakavagga (Sn 4) (`snp-4`) | 210 | 384 | 11 | 147 | 456 |
+| Sutta Nipāta · Pārāyanavagga (Sn 5) (`snp-5`) | 171 | 368 | 13 | 165 | 300 |
+| Khuddakapāṭha (`khp`) | 96 | 193 | 11 | 77 | 189 |
+| Theragāthā · Ekakanipāta (One-Verse Chapter) (`thag`) | 240 | 512 | 12 | 140 | 225 |
+| Theragāthā · Dukanipāta (Two-Verse Chapter) (`thag-2`) | 146 | 290 | 3 | 92 | 158 |
 | Theragāthā · Tikanipāta (Three-Verse Chapter) (`thag-3`) | 64 | 136 | 9 | 47 | 72 |
 | Theragāthā · Catukkanipāta (Four-Verse Chapter) (`thag-4`) | 59 | 112 | 6 | 35 | 52 |
-| Theragāthā · Pañcakanipāta (Five-Verse Chapter) (`thag-5`) | 72 | 132 | 4 | 44 | 110 |
-| Theragāthā · Chakkanipāta (Six-Verse Chapter) (`thag-6`) | 98 | 201 | 9 | 80 | 93 |
+| Theragāthā · Pañcakanipāta (Five-Verse Chapter) (`thag-5`) | 72 | 134 | 4 | 46 | 110 |
+| Theragāthā · Chakkanipāta (Six-Verse Chapter) (`thag-6`) | 98 | 204 | 9 | 83 | 94 |
 | Theragāthā · Sattakanipāta (Seven-Verse Chapter) (`thag-7`) | 40 | 70 | 1 | 24 | 26 |
 | Theragāthā · Aṭṭhakanipāta (Eight-Verse Chapter) (`thag-8`) | 27 | 55 | 1 | 24 | 25 |
 | Theragāthā · Navakanipāta (Nine-Verse Chapter) (`thag-9`) | 10 | 35 | 3 | 21 | 25 |
-| Theragāthā · Dasakanipāta (Ten-Verse Chapter) (`thag-10`) | 77 | 144 | 4 | 56 | 89 |
+| Theragāthā · Dasakanipāta (Ten-Verse Chapter) (`thag-10`) | 77 | 146 | 4 | 58 | 90 |
 | Theragāthā · Ekādasanipāta (Eleven-Verse Chapter) (`thag-11`) | 12 | 25 | 2 | 10 | 10 |
 | Theragāthā · Dvādasakanipāta (Twelve-Verse Chapter) (`thag-12`) | 24 | 48 | 4 | 18 | 29 |
-| Theragāthā · Terasanipāta (Thirteen-Verse Chapter) (`thag-13`) | 14 | 41 | 4 | 22 | 15 |
+| Theragāthā · Terasanipāta (Thirteen-Verse Chapter) (`thag-13`) | 14 | 41 | 4 | 22 | 17 |
 | Theragāthā · Cuddasanipāta (Fourteen-Verse Chapter) (`thag-14`) | 30 | 73 | 8 | 33 | 22 |
 | Theragāthā · Soḷasanipāta (Sixteen-Verse Chapter) (`thag-16`) | 34 | 89 | 10 | 43 | 43 |
-| Theragāthā · Vīsatinipāta (Twenty-Verse Chapter) (`thag-20`) | 254 | 493 | 11 | 218 | 266 |
-| Theragāthā · Tiṃsanipāta (Thirty-Verse Chapter) (`thag-30`) | 110 | 236 | 12 | 111 | 118 |
-| Theragāthā · Cattālīsanipāta (Forty-Verse Chapter) (`thag-40`) | 40 | 85 | 9 | 35 | 53 |
+| Theragāthā · Vīsatinipāta (Twenty-Verse Chapter) (`thag-20`) | 254 | 495 | 11 | 220 | 266 |
+| Theragāthā · Tiṃsanipāta (Thirty-Verse Chapter) (`thag-30`) | 110 | 238 | 13 | 112 | 119 |
+| Theragāthā · Cattālīsanipāta (Forty-Verse Chapter) (`thag-40`) | 40 | 86 | 9 | 36 | 53 |
 | Theragāthā · Paññāsanipāta (Fifty-Verse Chapter) (`thag-50`) | 56 | 139 | 12 | 70 | 78 |
-| Theragāthā · Saṭṭhinipāta (Sixty-Verse Chapter) (`thag-60`) | 70 | 148 | 9 | 68 | 87 |
-| Theragāthā · Mahānipāta (Great Chapter) (`thag-70`) | 73 | 149 | 11 | 64 | 106 |
-| Therīgāthā (`thig`) | 66 | 166 | 9 | 63 | 69 |
-| Therīgāthā · Tikanipāta and Catukkanipāta (`thig-3-4`) | 37 | 81 | 8 | 27 | 47 |
-| Therīgāthā · Pañcakanipāta (`thig-5`) | 72 | 138 | 10 | 44 | 62 |
-| Therīgāthā · Chakkanipāta (`thig-6`) | 55 | 102 | 8 | 31 | 72 |
+| Theragāthā · Saṭṭhinipāta (Sixty-Verse Chapter) (`thag-60`) | 70 | 149 | 9 | 69 | 87 |
+| Theragāthā · Mahānipāta (Great Chapter) (`thag-70`) | 73 | 153 | 11 | 68 | 107 |
+| Therīgāthā (`thig`) | 66 | 167 | 9 | 64 | 70 |
+| Therīgāthā · Tikanipāta and Catukkanipāta (`thig-3-4`) | 37 | 83 | 8 | 29 | 47 |
+| Therīgāthā · Pañcakanipāta (`thig-5`) | 72 | 144 | 11 | 49 | 62 |
+| Therīgāthā · Chakkanipāta (`thig-6`) | 55 | 106 | 8 | 35 | 72 |
 | Therīgāthā · Sattanipāta (`thig-7`) | 24 | 53 | 9 | 17 | 27 |
-| Therīgāthā · Chapters 8, 9, 11, 12, 16, 20, 30, 40 and Mahānipāta (`thig-8-11`) | 337 | 613 | 53 | 210 | 363 |
+| Therīgāthā · Chapters 8, 9, 11, 12, 16, 20, 30, 40 and Mahānipāta (`thig-8-11`) | 337 | 614 | 53 | 211 | 365 |
 | Vimānavatthu · Pīṭhavagga (Vv 1) (`vv`) | 154 | 278 | 9 | 98 | 260 |
 | Vimānavatthu · Cittalatāvagga (Vv 2) (`vv-2`) | 115 | 185 | 8 | 51 | 169 |
 | Vimānavatthu · Pāricchattakavagga (Vv 3) (`vv-3`) | 144 | 267 | 10 | 103 | 211 |
 | Vimānavatthu · Mañjeṭṭhakavagga (Vv 4) (`vv-4`) | 168 | 312 | 13 | 119 | 211 |
-| Vimānavatthu · Mahārathavagga (Vv 5) (`vv-5`) | 190 | 322 | 12 | 106 | 226 |
+| Vimānavatthu · Mahārathavagga (Vv 5) (`vv-5`) | 190 | 322 | 12 | 106 | 227 |
 | Vimānavatthu · Pāyāsivagga (Vv 6) (`vv-6`) | 66 | 129 | 8 | 45 | 110 |
 | Vimānavatthu · Sunikkhittavagga (Vv 7) (`vv-7`) | 173 | 293 | 10 | 99 | 223 |
 | Petavatthu · Uragavagga (Pv 1) (`pv`) | 94 | 161 | 9 | 46 | 102 |
 | Petavatthu · Ubbarīvagga (Pv 2) (`pv-2`) | 282 | 458 | 10 | 153 | 279 |
 | Petavatthu · Cūḷavagga (Pv 3) (`pv-3`) | 130 | 209 | 9 | 60 | 163 |
 | Petavatthu · Mahāvagga (Pv 4) (`pv-4`) | 298 | 502 | 11 | 177 | 386 |
-| Buddhavaṃsa (`bv`) | 267 | 473 | 9 | 195 | 246 |
+| Buddhavaṃsa (`bv`) | 267 | 473 | 9 | 195 | 247 |
 | Dīpaṅkara, Koṇḍañña and Maṅgala (`bv-1-3`) | 116 | 169 | 9 | 41 | 121 |
-| Sumana, Revata and Sobhita (`bv-4-6`) | 128 | 196 | 8 | 57 | 124 |
+| Sumana, Revata and Sobhita (`bv-4-6`) | 128 | 197 | 8 | 58 | 124 |
 | Anomadassī, Paduma and Nārada (`bv-7-9`) | 127 | 176 | 8 | 38 | 133 |
 | Padumuttara, Sumedha and Sujāta (`bv-10-12`) | 134 | 175 | 8 | 30 | 146 |
 | Piyadassī, Atthadassī and Dhammadassī (`bv-13-15`) | 114 | 156 | 8 | 31 | 121 |
@@ -115,25 +115,25 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Gotama, Miscellany and Relic Distribution (`bv-closing`) | 55 | 86 | 8 | 20 | 54 |
 | Cariyāpiṭaka (`cp`) | 350 | 537 | 8 | 144 | 298 |
 | Jātaka (`jat`) | 150 | 369 | 10 | 59 | 204 |
-| Dukanipāta (`jat-2`) | 206 | 419 | 11 | 102 | 195 |
+| Dukanipāta (`jat-2`) | 206 | 419 | 11 | 102 | 196 |
 | Tikanipāta (`jat-3`) | 150 | 250 | 10 | 40 | 144 |
-| Catukkanipāta (`jat-4`) | 200 | 335 | 11 | 74 | 184 |
+| Catukkanipāta (`jat-4`) | 200 | 335 | 11 | 74 | 186 |
 | Pañcakanipāta (`jat-5`) | 140 | 228 | 11 | 52 | 158 |
-| Chakkanipāta (`jat-6`) | 140 | 217 | 13 | 44 | 132 |
+| Chakkanipāta (`jat-6`) | 140 | 217 | 13 | 44 | 133 |
 | Sattanipāta (`jat-7`) | 159 | 248 | 15 | 53 | 185 |
-| Aṭṭhakanipāta (`jat-8`) | 95 | 164 | 12 | 47 | 81 |
-| Navakanipāta (`jat-9`) | 113 | 200 | 11 | 64 | 136 |
+| Aṭṭhakanipāta (`jat-8`) | 95 | 164 | 12 | 47 | 82 |
+| Navakanipāta (`jat-9`) | 113 | 201 | 11 | 65 | 136 |
 | Dasakanipāta (`jat-10`) | 177 | 314 | 12 | 109 | 246 |
 | Ekādasakanipāta (`jat-11`) | 118 | 192 | 11 | 54 | 124 |
 | Dvādasakanipāta (`jat-12`) | 132 | 218 | 11 | 65 | 137 |
-| Terasakanipāta (`jat-13`) | 151 | 229 | 11 | 57 | 157 |
-| Pakiṇṇakanipāta (`jat-14`) | 285 | 429 | 14 | 117 | 259 |
-| Vīsatinipāta (`jat-15`) | 384 | 623 | 14 | 211 | 479 |
-| Tiṃsatinipāta (`jat-16`) | 368 | 550 | 12 | 160 | 399 |
-| Cattāḷīsanipāta (`jat-17`) | 245 | 394 | 18 | 126 | 261 |
+| Terasakanipāta (`jat-13`) | 151 | 229 | 11 | 57 | 158 |
+| Pakiṇṇakanipāta (`jat-14`) | 285 | 430 | 14 | 118 | 259 |
+| Vīsatinipāta (`jat-15`) | 384 | 624 | 14 | 212 | 479 |
+| Tiṃsatinipāta (`jat-16`) | 368 | 550 | 12 | 160 | 400 |
+| Cattāḷīsanipāta (`jat-17`) | 245 | 396 | 18 | 128 | 262 |
 | Paññāsanipāta (`jat-18`) | 182 | 317 | 16 | 116 | 197 |
-| Saṭṭhinipāta (`jat-19`) | 133 | 202 | 11 | 56 | 99 |
-| Sattatinipāta (`jat-20`) | 184 | 256 | 13 | 57 | 154 |
+| Saṭṭhinipāta (`jat-19`) | 133 | 202 | 11 | 56 | 101 |
+| Sattatinipāta (`jat-20`) | 184 | 256 | 13 | 57 | 155 |
 | Asītinipāta · stories 1–3 (`jat-21`) | 289 | 393 | 9 | 92 | 280 |
 | Asītinipāta · stories 4–5 (`jat-21-closing`) | 227 | 357 | 11 | 117 | 266 |
 

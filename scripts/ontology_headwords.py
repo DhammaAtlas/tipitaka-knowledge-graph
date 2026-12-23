@@ -1,4 +1,4 @@
-"""Reviewed lexical entries for the 95-headword ontology.
+"""Reviewed lexical entries for the 107-headword ontology.
 A match records lexical attestation, not co-reference or doctrinal identity.
 Forms are exact normalized whole tokens, including selected inflections and
 unambiguous attested compounds. Pāli and Sinhala must match independently.
@@ -76,6 +76,11 @@ _RAW_PHRASES.update({
  'vimutti': (('විමුත්තිං','විමුත්තිකථා','විමුත්තික්ඛන්ධො','විමුත්තිකුසුමසඤ්ඡන්නො','විමුත්තිඤාණදස්සනකථා','විමුත්තිඤාණදස්සනක්ඛන්ධො','විමුත්තිඤාණදස්සනසම්පන්නා','විමුත්තිඤාණමුත්තමං','විමුත්තියා','විමුත්තිරසො','විමුත්තිසම්පන්නා','විමුත්තිසාරා','විමුත්තිසාරානං','විමුත්තිසුඛෙන'),('විමුක්තයනට','විමුක්ති','විමුක්තිකථා','විමුක්තිඥානදර්ශන','විමුක්තිඥානදර්ශනකථා','විමුක්තිඥානදර්ශනස්කන්ධය','විමුක්තිඥානය','විමුක්තිය','විමුක්තියට','විමුක්තියෙන්','විමුක්තිරස','විමුක්තිසඞ්ඛ්යාත','විමුක්තිස්කන්ධය')),
  'right_speech': (('සම්මාවාචං',),('යහපත් වචන',)),
 })
+# Fourth expansion: exact paired terms only. Compound or glossary-only matches
+# are excluded unless independently attested in both source languages.
+NEW_LABELS.update({'identity_view': ('සක්කායදිට්ඨි', 'සත්කාය දෘෂ්ටිය', 'Identity view'), 'attachment_to_rites': ('සීලබ්බතපරාමාස', 'ශීලව්\u200dරත පරාමර්ශය', 'Clinging to rites and observances'), 'conceit': ('මාන', 'මානය', 'Conceit'), 'sensual_lust': ('කාමරාග', 'කාමරාගය', 'Sensual lust'), 'restlessness': ('උද්ධච්ච', 'ඖද්ධත්\u200dයය', 'Restlessness'), 'mindfulness_foundations': ('සතිපට්ඨාන', 'සතිපට්ඨාන', 'Foundations of mindfulness'), 'bases_of_spiritual_power': ('ඉද්ධිපාද', 'ඍද්ධිපාද', 'Bases of spiritual power'), 'emptiness': ('සුඤ්ඤතා', 'ශූන්\u200dයතාව', 'Emptiness'), 'signlessness': ('අනිමිත්ත', 'අනිමිත්තය', 'Signlessness'), 'right_endeavour': ('සම්මප්පධාන', 'සම්\u200dයක් ප්\u200dරධාන', 'Right endeavours')})
+_RAW_PHRASES.update({'identity_view': (('සක්කායදිට්ඨි', 'සක්කායදිට්ඨිමෙව'), ('සත්කාය දෘෂ්ටි', 'සත්කායදෘෂ්ටිය')), 'attachment_to_rites': (('සීලබ්බතපරාමාසං',), ('ශීලව්රතපරාමර්ශය',)), 'i_am_conceit': (('අස්මිමානස්ස', 'අස්මිමානසමුග්ඝාතාය', 'අස්මිමානසමුග්ඝාතං', 'අස්මිමානො'), ('අස්මිමානයාගේ', 'අස්මිමානය')), 'conceit': (('මානො', 'මානං', 'මානෙන', 'මාන', 'මානා'), ('මාන', 'මානය', 'මානයෙක්', 'මානයෙකින්', 'මානයෙන්', 'මානයත්')), 'sensual_lust': (('කාමරාගං', 'කාමරාගප්පහානාය', 'කාමරාගෙන', 'කාමරාගො', 'කාමරාගෙනවස්සුතා'), ('කාමරාගය', 'කාමරාගයන්', 'කාමරාගයෙන්', 'කාමරාග')), 'restlessness': (('උද්ධච්චං', 'උද්ධච්චමෙඝථනිතං', 'උද්ධච්චඤ්ච'), ('උද්ධච්ච', 'ඖද්ධත්ය', 'ඖද්ධත්යය')), 'mindfulness_of_breath': (('ආනාපානස්සති', 'ආනාපානසති', 'ආනාපානසතියා', 'ආනාපානසතී'), ('ආනාපාන ස්මෘතිය', 'ආනාපානසතිය')), 'mindfulness_foundations': (('සතිපට්ඨානානි', 'සතිපට්ඨානගොචරො', 'සතිපට්ඨානෙ', 'සතිපට්ඨානපාසාදං', 'සතිපට්ඨානගීවො', 'සතිපට්ඨානවරුත්තමං'), ('සීවටන්හු', 'සීවටන්', 'සතරසීවටන්', 'සතිපට්ඨාන')), 'bases_of_spiritual_power': (('ඉද්ධිපාදා', 'ඉද්ධිපාදානි'), ('සතර ඉදුපා', 'ඍද්ධිපාදයෝ', 'ඍද්ධිපාදයන්')), 'emptiness': (('සුඤ්ඤතො', 'සුඤ්ඤතා', 'සුඤ්ඤතස්සානිමිත්තස්ස'), ('සුඤ්ඤත', 'ශූන්ය හෙයින්', 'ශුන්යත', 'ශූන්යතසමාපත්තිය')), 'signlessness': (('අනිමිත්තො', 'අනිමිත්තඤ්ච', 'සුඤ්ඤතස්සානිමිත්තස්ස'), ('අනිමිත්ත', 'අනිමිත්තභාවනාව', 'අනිමිත්තසමාපත්තිය')), 'right_endeavour': (('සම්මප්පධානානි', 'සම්මප්පධානසම්පන්නො'), ('සම්යක් ප්රධාන', 'සම්යක් ප්රධන්'))})
+
 PHRASE_FORMS={k:tuple(tuple(tuple(tokens(x)) for x in forms) for forms in pair) for k,pair in _RAW_PHRASES.items()}
 def phrase_match(value, variants):
     words=tuple(tokens(value))

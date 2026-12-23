@@ -51,6 +51,18 @@ const aliases={
   vimutti:['vimutti'],
   right_speech:['sammāvācā', 'sammavaca', 'samma vaca'],
 
+  identity_view:['sakkāyadiṭṭhi','sakkayaditthi'],
+  attachment_to_rites:['sīlabbataparāmāsa','silabbataparamasa'],
+  i_am_conceit:['asmimāna','asmimana'],
+  conceit:['māna','mana'],
+  sensual_lust:['kāmarāga','kamaraga'],
+  restlessness:['uddhacca'],
+  mindfulness_of_breath:['ānāpānasati','anapanasati','ānāpānassati'],
+  mindfulness_foundations:['satipaṭṭhāna','satipatthana'],
+  bases_of_spiritual_power:['iddhipāda','iddhipada'],
+  emptiness:['suññatā','sunnata'],
+  signlessness:['animitta'],
+  right_endeavour:['sammappadhāna','sammappadhana'],
   ill_will:['vyāpāda','byāpāda','ව්‍යාපාද','බ්‍යාපාද'],
 };
 export const key=x=>String(x??'').normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/[\u200c\u200d]/g,'').normalize('NFC').toLowerCase().trim();
