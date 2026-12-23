@@ -19,6 +19,7 @@ import {createDwellPrefetch} from './interaction-cache.mjs';
 import {bookForReference,booksInScope,createGraphLoader} from './graph-loader.mjs';
 import {initialLanguage,persistLanguage} from './locale-preference.mjs';
 import InspectorPanel from './inspector.jsx';
+import {receiptRequestTransition,receiptEvidence} from './inspector-model.mjs';
 import CommandPalette from './command-palette.jsx';
 import {commandOptions} from './command-search.mjs';
 import {TOPICS,applyTopic,includeVerifiedFocus,withLocalVerses,verseBooks,autoConceptOverviewBooks,isVerse} from './view-lenses.mjs';
@@ -57,7 +58,8 @@ function App() {
  const scopeIds=useMemo(()=>booksInScope(collection,books),[collection,books]);
  const journeys=data?.manifest?.journeys??JOURNEYS;
  const [loadingParts,setLoadingParts]=useState(0),[partError,setPartError]=useState(null);
- const requestEpoch=useRef(0);
+ const requestEpoch=useRef(0),receiptRequestToken=useRef(0),activeReceiptRequests=useRef(new Map());
+ const [receiptRequests,setReceiptRequests]=useState(()=>new Map());
  const clickStarted=useRef(null),prefetchLive=useRef(null),selectionMetrics=useRef(null);
  const [pendingSelection,setPendingSelection]=useState(null);
  prefetchLive.current=(kind,id)=>{
@@ -82,23 +84,30 @@ function App() {
  },[selected,selectedGalaxy]);
 
  const fetchPart=useCallback(async(selection,byCollection=true)=>{
+   const token=++receiptRequestToken.current,epoch=requestEpoch.current;
+   const requested=byCollection?[selection]:booksInScope(selection,loader.snapshot()?.books??BOOKS);
+   for(const book of requested)activeReceiptRequests.current.set(book,token);
+   setReceiptRequests(prev=>receiptRequestTransition(prev,requested,token,'loading'));
    setLoadingParts(n=>n+1);
    setPartError(null);
    try{
      const graph=await(byCollection?loader.loadShard(selection):loader.loadScope(selection));
      // Include all shards that finished concurrently, not a stale request snapshot.
      const latest=loader.snapshot()??graph;
-     setData(latest);return latest;
+     setData(latest);setReceiptRequests(prev=>receiptRequestTransition(prev,requested,token,'ready'));return latest;
    }catch(error){
-     setPartError({selection,byCollection,mismatch:error.name==='ManifestMismatch'});return null;
+     const mismatch=error.name==='ManifestMismatch';
+     setReceiptRequests(prev=>receiptRequestTransition(prev,requested,token,'error',mismatch));
+     if(epoch===requestEpoch.current&&requested.some(book=>activeReceiptRequests.current.get(book)===token))setPartError({selection,byCollection,mismatch});return null;
    }finally{setLoadingParts(n=>Math.max(0,n-1));}
  },[loader]);
  const fetchOverview=useCallback(async(selection)=>{
+   const epoch=requestEpoch.current;
    setLoadingParts(n=>n+1);setPartError(null);
    try{
      const graph=Array.isArray(selection)?await loader.loadOverviewBooks(selection):await loader.loadOverviewScope(selection);
      const latest=loader.snapshot()??graph;setData(latest);return latest;
-   }catch(error){setPartError({selection,overview:true,mismatch:error.name==='ManifestMismatch'});return null;}
+   }catch(error){if(epoch===requestEpoch.current)setPartError({selection,overview:true,mismatch:error.name==='ManifestMismatch'});return null;}
    finally{setLoadingParts(n=>Math.max(0,n-1));}
  },[loader]);
  useEffect(()=>{if(data&&relationFamily!=='all'&&relationFamily!=='lexical'){const missing=scopeIds.filter(book=>!loader.hasOverview(book));if(missing.length)fetchOverview(missing);}},[relationFamily,collection,Boolean(data),loader,fetchOverview]);
@@ -129,7 +138,7 @@ function App() {
    const pendingPack=kind==='node'?bookForReference(id,books):null;
    setPendingSelection(kind==='node'&&(!data?.nodes.has(id)||pendingPack&&!loader.hasBook(pendingPack))?{id,heading:heading??data?.nodes.get(id)}:null);
    setSelectedGalaxy('');setSelectedAttestation(null);
-   requestEpoch.current++;setFlyEdgeId(null);
+   requestEpoch.current++;setPartError(null);setFlyEdgeId(null);
    chooseJourney('');setJourneyStep(-1);setVerseLocal({enabled:false,book:''});
    if(kind==='node'){
      if(isContextual(data?.nodes.get(id)))setMode('contextual');
@@ -237,7 +246,7 @@ function App() {
  };
  const node=selected?.kind==='node'&&scoped?.nodes.get(selected.id);
  const edge=selected?.kind==='edge'&&(scoped?.edges.find(e=>e.id===selected.id)??data?.edges.find(e=>e.id===selected.id&&scopeIds.includes(e.book)));
- useEffect(()=>{if(pendingSelection&&(partError||data?.loadedBooks.has(bookForReference(pendingSelection.id,books))))setPendingSelection(null);},[pendingSelection,node,partError,data,books]);
+ useEffect(()=>{if(pendingSelection&&data?.loadedBooks.has(bookForReference(pendingSelection.id,books)))setPendingSelection(null);},[pendingSelection,data,books]);
  const citations=node?[...new Map((scoped.links.get(node.id)||[]).map(e=>[e.sutta_ref,e])).values()].sort((a,b)=>a.sutta_ref.localeCompare(b.sutta_ref,'en',{numeric:true})):edge?[edge]:[];
  const shown=pendingSelection?null:(receiptOverride??citations.find(e=>e.sutta_ref===receipt)??citations[0]??(computed?.path?.edges?.length?scoped?.edges.find(e=>e.id===computed.path.edges[0]):null));
  const journey=useMemo(()=>data&&journeyId?resolveJourney(data,journeyId):null,[data,journeyId]);
@@ -321,6 +330,7 @@ function App() {
      if(!scoped.nodes.has(initial.node)){
        if(refBook&&booksInScope(initial.collection,books).includes(refBook)){
          const request=++requestEpoch.current;
+         setPendingSelection({id:initial.node,heading:{id:initial.node}});
          fetchPart(refBook).then(graph=>{if(request===requestEpoch.current&&graph&&!graph.nodes.has(initial.node))select(null);});
        }else select(null);
      }else {
@@ -404,7 +414,8 @@ function App() {
  const openFlyMenu=()=>{toggleMenu(false,false);openInspector(true);requestAnimationFrame(()=>{const active=document.querySelector('.fly-path[data-fly-active=true]');if(active){active.scrollIntoView({block:'start'});return;}const start=document.querySelector('.fly-path>button:not(:disabled)');if(start){start.click();start.closest('.fly-path')?.scrollIntoView({block:'start'});}else openPathMenu();});};
  const activeFilterCount=Number(topic!=='all')+Number(collection!=='all')+Number(mode!=='galaxy')+Number(relationFamily!=='all');
  const totalEdges=collection==='all'?data?.corpusCounts?.edges:scopeIds.reduce((sum,book)=>sum+(data?.collectionCounts?.[book]?.edges??0),0);
- const unloadedFocusBooks=node?[...data.entityAttestations.get(node.id)?.keys()??[]].filter(book=>!data.loadedBooks.has(book)&&scopeIds.includes(book)):[];
+ const receiptStatus=receiptEvidence({selected,node,shown,citations,scopeBooks:scopeIds,attestations:data?.entityAttestations,
+   loadedBooks:data?.loadedBooks,requests:receiptRequests,referenceBook:selected?.kind==='node'?bookForReference(selected.id,books):null,pendingSelection:Boolean(pendingSelection)});
  const entities=nodes.filter(n=>(n.type==='Concept'||n.type==='Person')&&!isContextual(n)).length;
  const phraseCount=nodes.filter(isContextual).length;
  const displayJourney=journey?localizedJourney(journey,language):null;
@@ -478,8 +489,8 @@ function App() {
      {visible.renderLimited&&<span className="subtle">{l('renderLimit')}</span>}
    </section>
   </>}
-  {data&&<InspectorPanel {...{language,inspecting,fontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,data,books,loader,scoped,node,edge,shown,selected,citations,unloadedFocusBooks,fetchPart,fetchOverview,followConnection,verseLens,pathControls}}
-   pendingSelection={pendingSelection} evidenceLoading={Boolean(loadingParts&&(node&&unloadedFocusBooks.length||selectedGalaxy))} galaxyDossier={galaxyDossier} selectedAttestation={selectedAttestation} backToCosmos={backToCosmos} selectHeading={selectHeading} flyFocus={setFlyEdgeId} onFontSize={setFontSize} onSelectReceipt={setActiveReceipt} journey={inspectorJourney}/>}
+  {data&&<InspectorPanel {...{language,inspecting,fontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,data,books,loader,scoped,node,edge,shown,selected,citations,receiptStatus,fetchPart,fetchOverview,followConnection,verseLens,pathControls}}
+   pendingSelection={pendingSelection} galaxyDossier={galaxyDossier} selectedAttestation={selectedAttestation} backToCosmos={backToCosmos} selectHeading={selectHeading} flyFocus={setFlyEdgeId} onFontSize={setFontSize} onSelectReceipt={setActiveReceipt} journey={inspectorJourney}/>}
 
  </div>;
 }

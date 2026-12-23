@@ -70,6 +70,26 @@ function ReceiptPager({citations,shown,language,onSelectReceipt}){
    </div>
  </nav>;
 }
+function ReceiptAvailability({status,language,books,fetchPart}){
+ const tx=(key,vars)=>t(language,key,vars);
+ if(!status)return null;
+ const item=row=><li key={row.book} data-passage-book={row.book} data-passage-state={row.state}>
+   <button type="button" disabled={row.state==='loading'} aria-busy={row.state==='loading'} onClick={()=>row.mismatch?location.reload():fetchPart?.(row.book)}>
+     {tx(row.mismatch?'reloadData':row.state==='loading'?'receiptLoadInProgress':row.state==='error'?'receiptRetryBook':'loadPassages',{book:collectionLabel(row.book,language,books)})}
+   </button>
+   {row.state==='error'&&<small role="alert">{tx(row.mismatch?'dataMismatch':'collectionLoadError')}</small>}
+ </li>;
+ return <div className="inspector-availability" data-receipt-availability={status.state} data-indexed-receipts={status.indexed} data-available-receipts={status.loaded}>
+   {status.hasIndex&&<p className="inspector-coverage" role="status">{tx('receiptCoverage',{indexed:status.indexed,loaded:status.loaded})}</p>}
+   {status.state==='unloaded'&&<p>{tx('receiptAwaitingLoad')}</p>}
+   {status.state==='error'&&<p>{tx('receiptLoadFailed')}</p>}
+   {status.state==='unavailable'&&<><p role="alert">{tx('receiptIndexedUnavailable')}</p><button type="button" onClick={()=>location.reload()}>{tx('reloadData')}</button></>}
+   {status.books.length>0&&<div className="inspector-load-passages">
+     <ul>{status.books.slice(0,4).map(item)}</ul>
+     {status.books.length>4&&<details><summary>{tx('receiptMoreCollections',{count:status.books.length-4})}</summary><ul>{status.books.slice(4).map(item)}</ul></details>}
+   </div>}
+ </div>;
+}
 function PathPanel({controls,language,focusRef,data,loader,flyFocus,inspecting}){
  const [expanded,setExpanded]=useState(false);
  const tx=(key,vars)=>t(language,key,vars);
@@ -102,8 +122,8 @@ function PathPanel({controls,language,focusRef,data,loader,flyFocus,inspecting})
 
 export default function InspectorPanel({
  language='sinhala',inspecting,fontSize='normal',onFontSize,closeButton,closeInspector,inspectorScroll,drawer,pathFocus,
- data,books,loader,scoped,node,edge,shown,selected,citations=[],unloadedFocusBooks=[],fetchPart,fetchOverview,followConnection,onSelectReceipt,
- pendingSelection,evidenceLoading,verseLens,journey,pathControls,flyFocus,galaxyDossier,selectedAttestation,backToCosmos,selectHeading,
+ data,books,loader,scoped,node,edge,shown,selected,citations=[],receiptStatus,fetchPart,fetchOverview,followConnection,onSelectReceipt,
+ pendingSelection,verseLens,journey,pathControls,flyFocus,galaxyDossier,selectedAttestation,backToCosmos,selectHeading,
 }){
  const tx=(key,vars)=>t(language,key,vars);
  const record=shown&&data.records.get(shown.sutta_ref);
@@ -138,7 +158,9 @@ export default function InspectorPanel({
      <section ref={drawer} className="receipt receipt-drawer inspector-passage" tabIndex={0} aria-label={tx('citationReceipt')}>
        <div className="inspector-passage-head"><h3>{tx('citationReceipt')}</h3></div>
        <VerseLens lens={verseLens} language={language}/>
-       {!shown?(pendingSelection||evidenceLoading)?<div className="pending-receipt" role="status" aria-busy="true"><p>{tx('loadingCollection')}</p><i/><i/><i/></div>:<p className="subtle">{tx(selected?'noReceipt':'selectReceipt')}</p>:<>
+       <ReceiptAvailability status={receiptStatus} {...{language,books,fetchPart}}/>
+       {!shown?receiptStatus?.state==='loading'?<div className="pending-receipt" role="status" aria-busy="true"><p>{tx('loadingCollection')}</p><i/><i/><i/></div>:
+         ['unloaded','error','unavailable'].includes(receiptStatus?.state)?null:<p className="subtle">{tx(selected?'noReceipt':'selectReceipt')}</p>:<>
          <ReceiptPager {...{citations,shown,language,onSelectReceipt}}/>
          <div className="inspector-source-heading" aria-live="polite">
            <span className="tag" data-receipt-ref={shown.sutta_ref}>{collectionLabel(shown.book,language,books)} · <bdi>{shown.sutta_ref}</bdi> · {tx('verified')}</span>
@@ -147,10 +169,7 @@ export default function InspectorPanel({
          <ReceiptBody edge={shown} anchor={data.anchors.get(shown.sutta_ref)} {...{language,loader,record}} manifest={data.manifest}/>
          <EditorialNote edge={shown} language={language}/>
        </>}
-       {unloadedFocusBooks.length>0&&<div className="reader-originals inspector-load-passages">
-         {unloadedFocusBooks.map(book=><button type="button" key={book}
-           onClick={()=>fetchPart?.(book)}>{tx('loadPassages',{book:collectionLabel(book,language,books)})}</button>)}
-       </div>}
+
      </section>
      {journey&&<section className="journey-panel">
        <FlyPath steps={journey.steps} kind="journey" enabled={inspecting} activeIndex={journey.activeIndex} onStep={journey.onStep} {...{data,loader,language,flyFocus}}/>

@@ -15,7 +15,7 @@ test('Pāli chrome never silently falls back to Sinhala',()=>{
   assert.equal(t('en','verifiedLinks'),'Verified links');
 });
 test('literal UI lookups in the app and panels are all defined in both languages',()=>{
-  const files=['main.jsx','mcp-dialog.jsx','cross-text.jsx','reading.jsx','sacred-scene.jsx'];
+  const files=['main.jsx','mcp-dialog.jsx','cross-text.jsx','reading.jsx','sacred-scene.jsx','inspector.jsx'];
   for(const file of files){
     let js;
     try {js=readFileSync(new URL(file,import.meta.url),'utf8');}
@@ -68,3 +68,14 @@ test('heritage filter and HUD copy have distinct English, Sinhala and Pāli rend
 });
 
 test('Every declared UI key has an explicit Pāli gloss retaining interpolation fields',()=>{for(const k of uiKeys){assert.notEqual(t('pi',k),k,k);const count=x=>[...x.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();assert.deepEqual(count(t('pi',k)),count(t('en',k)),k);}});
+
+test('receipt availability has independent three-language copy with exact counts and retry placeholders',()=>{
+ for(const key of ['receiptCoverage','receiptAwaitingLoad','receiptLoadFailed','receiptIndexedUnavailable','receiptLoadInProgress','receiptRetryBook','receiptMoreCollections','noReceipt']){
+  const forms=['en','si','pi'].map(lang=>t(lang,key,{indexed:2,loaded:0,book:lang==='en'?'Dhammapada':'ධම්මපදය',count:5}));
+  assert.equal(new Set(forms).size,3,key);
+  assert.ok(!forms.some(x=>x===key||/\{\w+\}/.test(x)),key);
+  assert.doesNotMatch(forms[0],/\p{Script=Sinhala}/u);
+  for(const form of forms.slice(1))assert.doesNotMatch(form,/[A-Za-z]/);
+ }
+ assert.match(t('en','receiptCoverage',{indexed:2,loaded:0}),/2 indexed verified passages · 0 available now/);
+});

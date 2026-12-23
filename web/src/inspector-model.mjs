@@ -25,3 +25,38 @@ export function receiptWindow(citations=[],shown,size=RECEIPTS_PER_PAGE){
  return {visible:ordered.slice(start,start+n),index,total:ordered.length,
    previous:index>0?ordered[index-1]:null,next:index<ordered.length-1?ordered[index+1]:null};
 }
+
+
+/** Book-local request transitions; late completions cannot clear a newer load or error. */
+export function receiptRequestTransition(previous,books,token,state,mismatch=false){
+ const next=new Map(previous);
+ for(const book of books){
+  if(state==='loading'){next.set(book,{token,state});continue;}
+  if(next.get(book)?.token!==token)continue;
+  if(state==='ready')next.delete(book);
+  else next.set(book,{token,state:'error',mismatch:Boolean(mismatch)});
+ }
+ return next;
+}
+
+/** Core counts are attested unique passage refs, not hydrated semantic edges.
+ * Distinguish absent, not yet loaded, loading and load failure without
+ * promoting an attestation summary into a real selectable receipt.
+ */
+export function receiptEvidence({selected,node,shown,citations=[],scopeBooks=[],attestations,loadedBooks=new Set(),requests=new Map(),referenceBook=null,pendingSelection=false}={}){
+ const scope=new Set(scopeBooks);
+ const index=attestations?.get(node?.id);
+ const known=[...(index??[])].filter(([book,count])=>scope.has(book)&&Number.isSafeInteger(count)&&count>0);
+ const perBook=new Map(known.map(([book,count])=>[book,{book,count}]));
+ if(referenceBook&&scope.has(referenceBook)&&!loadedBooks.has(referenceBook)&&!perBook.has(referenceBook))
+  perBook.set(referenceBook,{book:referenceBook,count:null});
+ const books=[...perBook.values()].filter(({book})=>!loadedBooks.has(book)).map(item=>({...item,...(requests.get(item.book)??{state:'unloaded'})}))
+  .sort((a,b)=>(b.count??0)-(a.count??0)||natural.compare(a.book,b.book));
+ const refs=new Set(citations.filter(e=>e?.status==='verified'&&scope.has(e.book)&&typeof e.sutta_ref==='string'&&e.sutta_ref).map(e=>e.sutta_ref));
+ if(shown?.status==='verified'&&scope.has(shown.book)&&shown.sutta_ref)refs.add(shown.sutta_ref);
+ const indexed=known.reduce((n,[,count])=>n+count,0),loaded=refs.size;
+ const state=shown?.status==='verified'?'ready':
+  books.some(x=>x.state==='loading')?'loading':books.some(x=>x.state==='error')?'error':
+  books.length?'unloaded':pendingSelection?'loading':indexed>0?'unavailable':selected?'empty':'none';
+ return {state,indexed,loaded,hasIndex:Boolean(index?.size),books};
+}

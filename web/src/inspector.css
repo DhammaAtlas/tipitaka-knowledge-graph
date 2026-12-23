@@ -55,3 +55,14 @@
 .pending-receipt i{display:block;border-radius:4px;height:.85rem;width:90%;background:currentColor;opacity:.13}
 .pending-receipt i:nth-last-child(1){width:60%}
 .pending-receipt i:nth-last-child(2){width:78%}
+
+.inspector-availability{display:grid;gap:.4rem;margin:.3rem 0 .65rem;min-width:0}
+.inspector-availability p{margin:0;overflow-wrap:anywhere}
+.inspector-coverage{font-size:.86em;color:var(--quiet);line-height:1.65}
+.inspector-load-passages ul{display:grid;gap:.38rem;list-style:none;margin:0;padding:0}
+.inspector-load-passages li{display:grid;gap:.18rem;min-width:0}
+.inspector-load-passages li button{text-align:start;white-space:normal;overflow-wrap:anywhere;min-height:38px;max-width:100%}
+.inspector-load-passages small{font-size:.82em;color:var(--quiet);overflow-wrap:anywhere}
+.inspector-load-passages details{margin-top:.4rem}
+.inspector-load-passages details summary{cursor:pointer;font-size:.87em}
+@media(max-width:520px){.inspector-load-passages li button{min-height:44px}}

@@ -1,0 +1,112 @@
+/** Native Chromium DOM regression for deferred receipts. The existing
+ * strict-locale smoke separately measures native 3D and physical pointer hits.
+ * This test explicitly uses the accessible 2D fallback for deterministic
+ * drawer layout; no production renderer or source is changed. */
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {t,collectionLabel} from '../web/src/i18n.mjs';
+import {decodeViewerCore} from '../web/src/core-transport.mjs';
+const root=new URL('../',import.meta.url);
+const base=process.env.TIPITAKA_URL??'http://127.0.0.1:4317/';
+const debug=process.env.TIPITAKA_CDP??'http://127.0.0.1:9317/';
+const wire=JSON.parse(await readFile(new URL('web/dist/data/core_graph.json',root)));
+const core=decodeViewerCore(wire),graph=JSON.parse(await readFile(new URL('graph/verified_graph.json',root)));
+const focus='identity_view',indexed=core.entity_attestations[focus];
+assert.deepEqual(indexed,{'snp-2':1,'thig-6':1});
+const packId='snp-2',ref='snp2.1#s10';
+const edge=graph.edges.find(e=>e.target_id===focus&&e.sutta_ref===ref&&e.status==='verified');
+assert.ok(edge);
+const pack=JSON.parse(await readFile(new URL('packs/'+packId+'.json',root)));
+const source=await readFile(new URL('data/raw/'+pack.filename+'.json',root));
+assert.equal(createHash('sha256').update(source).digest('hex'),pack.source.sha256);
+const prefix='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+core.manifest.source_commit+'/public/static/text/';
+const rawUrl=prefix+pack.filename+'.json';
+const tabs=await(await fetch(new URL('json',debug))).json();
+const socket=new WebSocket(tabs.find(x=>x.type==='page').webSocketDebuggerUrl);
+await new Promise(r=>socket.addEventListener('open',r,{once:true}));
+let seq=0,held=null,failNext=false,rawRequests=0;const fullRequests=[],errors=[];
+function command(method,params={}){return new Promise((resolve,reject)=>{const id=++seq,listen=e=>{const p=JSON.parse(e.data);if(p.id!==id)return;socket.removeEventListener('message',listen);p.error?reject(Error(p.error.message)):resolve(p.result);};socket.addEventListener('message',listen);socket.send(JSON.stringify({id,method,params}));});}
+async function evaluate(expression){const r=await command('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;}
+async function wait(expression){for(let i=0;i<180;i++){try{if(await evaluate('Boolean('+expression+')'))return;}catch{}await new Promise(r=>setTimeout(r,120));}throw Error('Timed out: '+expression);}
+socket.addEventListener('message',async e=>{
+ const m=JSON.parse(e.data);if(m.method!=='Fetch.requestPaused')return;
+ const q=m.params,id=q.requestId,url=new URL(q.request.url);
+ try{
+  if(q.request.url===rawUrl){rawRequests++;await command('Fetch.fulfillRequest',{requestId:id,responseCode:200,responseHeaders:[{name:'content-type',value:'application/json'},{name:'access-control-allow-origin',value:'*'}],body:source.toString('base64')});return;}
+  if(url.origin===new URL(base).origin&&url.pathname.includes('/data/collections/')){
+   fullRequests.push(url.pathname);
+   if(failNext&&url.pathname.endsWith('/'+packId+'.json')){held=id;failNext=false;return;}
+  }
+  await command('Fetch.continueRequest',{requestId:id});
+ }catch(error){errors.push(String(error));}
+});
+const status=".inspector-availability";
+const bookSelector=".inspector-load-passages [data-passage-book='snp-2']";
+const copy=(lang,key,params)=>JSON.stringify(t(lang,key,params));
+const noOverflow=()=>evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && [...document.querySelectorAll('.inspector-scroll,.inspector-availability')].every(e=>e.clientWidth>0&&e.scrollWidth<=e.clientWidth+1)");
+const scrollToReceipt=()=>evaluate("document.querySelector('.inspector-availability').scrollIntoView({block:'center'});true");
+const records=[];
+let fallback;
+try{
+ await command('Page.enable');await command('Page.bringToFront');
+ await command('Page.navigate',{url:'about:blank'});
+ await wait("location.href==='about:blank'");
+ await command('Storage.clearDataForOrigin',{origin:new URL(base).origin,storageTypes:'indexeddb,local_storage,cache_storage'});
+ await command('Network.enable');await command('Network.setCacheDisabled',{cacheDisabled:true});
+ await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ fallback=await command('Page.addScriptToEvaluateOnNewDocument',{source:"const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){if(['webgl','webgl2','experimental-webgl'].includes(kind))return null;return original.call(this,kind,...args);};"});
+ await command('Fetch.enable',{patterns:[{urlPattern:new URL('data/collections/*',base).href},{urlPattern:rawUrl}]});
+ for(const [width,height,mobile] of [[1440,900,false],[390,844,true]]){
+  await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
+  // Move outside the graph so intentionally supported hover prefetch is not mistaken for eager hydration.
+  await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});
+  for(const [locale,htmlLang] of [['en','en'],['si','si'],['pi','pi-Sinh']]){
+   const previous=await evaluate('performance.timeOrigin'),before=fullRequests.length;
+   await command('Page.navigate',{url:new URL('?node='+focus+'&lang='+locale,base).href});
+   await wait("performance.timeOrigin>"+previous+" && document.documentElement.lang==="+JSON.stringify(htmlLang)+" && document.querySelector('.galaxy-fallback') && document.querySelector('[data-concept-explorer=identity_view]') && document.querySelector('.inspector-availability')?.dataset.receiptAvailability==='unloaded'");
+   assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.indexedReceipts"),'2');
+   assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.availableReceipts"),'0');
+   assert.equal(await evaluate("document.querySelector('.inspector-coverage').textContent"),t(locale,'receiptCoverage',{indexed:2,loaded:0}));
+   assert.ok(await evaluate("document.querySelector('.inspector-availability').textContent.includes("+copy(locale,'receiptAwaitingLoad')+")"));
+   assert.ok(await evaluate("!document.querySelector('.inspector-passage').textContent.includes("+copy(locale,'noReceipt')+")"));
+   await scrollToReceipt();assert.ok(await noOverflow(),width+' '+locale);
+   assert.equal(fullRequests.length,before,'deep-linked attestation must not eagerly load a full shard');
+   records.push({width,locale,indexed:2,available:0,state:'unloaded',zeroOverflow:true});
+  }
+ }
+ // Deliberately hold the exact chosen pack request. Show actual in-flight state.
+ failNext=true;
+ await evaluate("document.querySelector("+JSON.stringify(bookSelector+' button')+").click()");
+ await wait("document.querySelector('.inspector-availability')?.dataset.receiptAvailability==='loading' && document.querySelector("+JSON.stringify(bookSelector)+")?.dataset.passageState==='loading'");
+ for(let i=0;i<100&&!held;i++)await new Promise(r=>setTimeout(r,40));
+ assert.ok(held,'the explicit load must have requested only the chosen pack');
+ await command('Fetch.fulfillRequest',{requestId:held,responseCode:503,responseHeaders:[{name:'content-type',value:'text/plain'}],body:Buffer.from('fixture failure').toString('base64')});held=null;
+ await wait("document.querySelector('.inspector-availability')?.dataset.receiptAvailability==='error' && document.querySelector("+JSON.stringify(bookSelector)+")?.dataset.passageState==='error'");
+ for(const [index,locale,htmlLang] of [[0,'en','en'],[1,'si','si'],[2,'pi','pi-Sinh']]){
+  await evaluate("document.querySelectorAll('.language-buttons button')["+index+"].click()");
+  await wait("document.documentElement.lang==="+JSON.stringify(htmlLang));
+  assert.ok(await evaluate("document.querySelector('.inspector-availability').textContent.includes("+copy(locale,'receiptLoadFailed')+")"));
+  assert.ok(await evaluate("document.querySelector("+JSON.stringify(bookSelector+' button')+").textContent.includes("+copy(locale,'receiptRetryBook',{book:collectionLabel(packId,locale,core.manifest.collections)})+")"));
+  assert.ok(await noOverflow(),locale+' failure');
+ }
+ // Retry just that pack; exact native source will be hash-validated in the app.
+ await evaluate("document.querySelector("+JSON.stringify(bookSelector+' button')+").click()");
+ await wait("document.querySelector('.inspector-availability')?.dataset.receiptAvailability==='ready' && document.querySelector('[data-receipt-ref]')?.dataset.receiptRef==="+JSON.stringify(ref));
+ await wait("document.querySelector('.inspector-passage blockquote[lang=si]') && document.querySelector('.inspector-passage blockquote[lang=\"pi-Sinh\"]')");
+ assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.indexedReceipts"),'2');
+ assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.availableReceipts"),'1');
+ assert.equal(await evaluate("document.querySelector('.inspector-passage blockquote[lang=si]').textContent"),edge.evidence_quote_sinhala);
+ assert.equal(await evaluate("document.querySelector('.inspector-passage blockquote[lang=\"pi-Sinh\"]').textContent"),edge.evidence_quote_pali);
+ assert.ok(await evaluate("document.querySelector('.inspector-passage a[href*=\"/pali\"]') && document.querySelector('.inspector-passage a[href*=\"/sinhala\"]')"));
+ assert.ok(rawRequests>=1);assert.ok(await noOverflow());
+ assert.deepEqual([...new Set(fullRequests)],[new URL('data/collections/snp-2.json',base).pathname]);
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({records,actualChromiumDrawer:true,renderer:'intentional accessible SVG fallback; full native WebGL gate separate',explicitFailedAndRetriedPack:packId,exactReceipt:ref,allThreeFailureLocales:true,rawRequests,fullRequests,zeroOverflow:true}));
+}finally{
+ if(held)await command('Fetch.continueRequest',{requestId:held}).catch(()=>{});
+ await command('Fetch.disable').catch(()=>{});
+ await command('Network.setCacheDisabled',{cacheDisabled:false}).catch(()=>{});
+ if(fallback)await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:fallback.identifier}).catch(()=>{});
+ socket.close();
+}
