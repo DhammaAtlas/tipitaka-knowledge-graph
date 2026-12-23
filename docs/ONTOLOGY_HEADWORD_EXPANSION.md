@@ -1,6 +1,6 @@
-# Third canonical expansion: ethical qualities, meditative factors and right speech (candidate)
+# Third canonical expansion: ethical qualities, meditative factors and right speech (verified main and public Site v107)
 
-No new source or pack is added in this rotation. All 78 existing physical packs and 12,583 exact bilingual receipts are rescanned for 95 canonical headwords: ten new stable IDs and the existing patience (khanti) ID promoted, preserving all 22,831 previously verified edge objects. Counts below describe the deterministic candidate, not a public release.
+No new source or pack is added in this rotation. All 78 existing physical packs and 12,583 exact bilingual receipts are rescanned for 95 canonical headwords: ten new stable IDs and the existing patience (khanti) ID promoted, preserving all 22,831 previously verified edge objects. Counts below describe the deterministic, independently verified live release.
 
 | ID | Pāli | Sinhala | Verified example | Lexical mentions / held |
 |---|---|---|---|---:|
@@ -18,7 +18,7 @@ No new source or pack is added in this rotation. All 78 existing physical packs 
 
 Exact independently matching normalized whole tokens or contiguous multi-token phrases are required. Mudita the monk (thag4.12#s05), ordinary adjectival gladness (thag70.1#s26), bare Sinhala fear in ottappa, ordinary drink in āsava, and generic speech without the explicit sammāvācā form are not licensed by the new rules. Right speech at iti71#s08 is a lexical receipt; the following stanza explains a good destination for a wider set of deeds, and was not turned into a single-factor semantic claim. Pīti includes explicitly attested joy, not necessarily one awakening factor in every context; vimutti likewise does not identify every liberation with final Nibbāna.
 
-Five exact fingerprint-scoped semantic claims: dhp293 (clear comprehension and the stated sustained practice quells taints), iti47#s05 (combined practice dispels darkness glossed as delusion), ud8.4#s03 (tranquillity occurs in the stated chain ending suffering), and iti42#s02 (hiri and ottappa jointly named bright/wholesome qualities, explicit Sinhala BJT gloss). Conditions are bilingual and delimit the claim; no mere co-occurrence or inferred reversal. The report includes every pack even when a headword has no approved matches. Candidate total 23,013 verified links, 907 semantic claims, 118 cross-text hubs, 95 canonical and 87 contextual nodes, 16258 quarantined entries; no new source or corpus. The 177 new lexical attestations and five semantic claims are additions only, not replacements.
+Five exact fingerprint-scoped semantic claims: dhp293 (clear comprehension and the stated sustained practice quells taints), iti47#s05 (combined practice dispels darkness glossed as delusion), ud8.4#s03 (tranquillity occurs in the stated chain ending suffering), and iti42#s02 (hiri and ottappa jointly named bright/wholesome qualities, explicit Sinhala BJT gloss). Conditions are bilingual and delimit the claim; no mere co-occurrence or inferred reversal. The report includes every pack even when a headword has no approved matches. Verified release total 23,013 verified links, 907 semantic claims, 118 cross-text hubs, 95 canonical and 87 contextual nodes, 16258 quarantined entries; no new source or corpus. The 177 new lexical attestations and five semantic claims are additions only, not replacements.
 
 # Second canonical expansion: doctrinal bundles and views (candidate)
 
