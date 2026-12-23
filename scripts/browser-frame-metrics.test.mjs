@@ -61,3 +61,65 @@ test('serialized browser probe ignores stale DOM/untrusted click and records fre
  assert.deepEqual(Array.from(probe.result.intervals),[16,16,16]);assert.equal(probe.result.firstCallbackMs,16);
  assert.equal(listeners.size,0);assert.equal(callbacks.size,0);assertClickRegression(probe.click,'tanha');
 });
+
+import {readBrowserLabels,waitForLabelSnapshot} from './browser-label-snapshot.mjs';
+const labelFixture=()=>{
+ const els=[{lang:'en',dataset:{emphasis:'bridge',labelId:'node:tanha'},getBoundingClientRect:()=>({left:10,top:10,right:40,bottom:30})}];
+ const layer={dataset:{layoutWidth:'390',layoutHeight:'844',layoutLocale:'en'},getBoundingClientRect:()=>({width:390,height:844}),querySelectorAll:()=>els};
+ const env={document:{querySelector:()=>layer},innerWidth:390,innerHeight:844};
+ return {els,layer,env};
+};
+test('atomic label readiness refuses empty, stale viewport, stale dimensions and wrong locale',async()=>{
+ const {els,layer,env}=labelFixture(),want={width:390,lang:'en'},label=els[0];
+ assert.equal(readBrowserLabels(want,env).count,1);
+ env.innerWidth=1440;assert.equal(readBrowserLabels(want,env),null);env.innerWidth=390;
+ layer.dataset.layoutHeight='900';assert.equal(readBrowserLabels(want,env),null);layer.dataset.layoutHeight='844';
+ layer.dataset.layoutLocale='si';assert.equal(readBrowserLabels(want,env),null);layer.dataset.layoutLocale='en';
+ label.lang='si';assert.equal(readBrowserLabels(want,env),null);label.lang='en';
+ // Simulate a resize/remount between a former ready check and subsequent CDP read.
+ els.pop();delete layer.dataset.layoutWidth;
+ assert.equal(readBrowserLabels(want,env),null);
+ await assert.rejects(waitForLabelSnapshot(()=>readBrowserLabels(want,env),{attempts:3,pause:async()=>{}}),/Timed out/);
+ const result=await waitForLabelSnapshot(()=>readBrowserLabels(want,env),{attempts:3,pause:async()=>{els.push(label);layer.dataset.layoutWidth='390';}});
+ assert.equal(result.count,1);assert.equal(result.nonoverlap,true);
+});
+test('ready but incorrect actual layout is returned immediately, never hidden by polling',async()=>{
+ const {els,env}=labelFixture(),want={width:390,lang:'en'};
+ els.push({lang:'en',dataset:{emphasis:'book',labelId:'book'},getBoundingClientRect:()=>({left:20,top:15,right:410,bottom:32})});
+ let reads=0;
+ const result=await waitForLabelSnapshot(()=>{reads++;return readBrowserLabels(want,env);},{pause:()=>{throw Error('incorrect geometry must not trigger polling');}});
+ assert.equal(reads,1);assert.equal(result.count,2);assert.equal(result.nonoverlap,false);assert.equal(result.inBounds,false);assert.deepEqual(result.offenders.map(x=>x.id),['book']);
+});
+
+import {readBrowserFallback} from './browser-label-snapshot.mjs';
+const fallbackFixture=()=>{
+ const counts={'svg path':4,'svg path.semantic-svg-hit[data-edge-id]':2,'.galaxy-fallback-choices button':3};
+ const fallback={querySelectorAll:sel=>Array(counts[sel]??0)};
+ const sacred={dataset:{labelLanguage:'en',relationFamily:'causal',viewMode:'galaxy',inspecting:'false',loadingParts:'0',visibleVerifiedEdges:'2',visibleAttestations:'0'}};
+ const filter={value:'ud'},doc={readyState:'complete',documentElement:{lang:'en'},querySelector:sel=>({'.sacred':sacred,'.collection-filter select':filter,'.galaxy-fallback':fallback}[sel]??null)};
+ const env={document:doc,location:{search:'?collection=ud&relation=causal&lang=en'},innerWidth:1440,innerHeight:900,__tipitakaFallbackDocument:'fresh'};
+ const expected={documentToken:'fresh',collection:'ud',relation:'causal',lang:'en',width:1440,height:900};
+ return {counts,sacred,filter,doc,env,expected};
+};
+test('SVG readiness rejects prior document, wrong route/locale/selection, pending hydration and stale viewport',()=>{
+ const {sacred,filter,doc,env,expected}=fallbackFixture();
+ assert.equal(readBrowserFallback(expected,env).semanticPaths,2);
+ env.__tipitakaFallbackDocument='old';assert.equal(readBrowserFallback(expected,env),null);env.__tipitakaFallbackDocument='fresh';
+ env.location.search='?collection=ud&relation=causal&lang=en&node=tanha';assert.equal(readBrowserFallback(expected,env),null);env.location.search='?collection=ud&relation=causal&lang=en';
+ doc.documentElement.lang='si';assert.equal(readBrowserFallback(expected,env),null);doc.documentElement.lang='en';
+ filter.value='dhp';assert.equal(readBrowserFallback(expected,env),null);filter.value='ud';
+ sacred.dataset.loadingParts='1';assert.equal(readBrowserFallback(expected,env),null);sacred.dataset.loadingParts='0';
+ sacred.dataset.inspecting='true';assert.equal(readBrowserFallback(expected,env),null);sacred.dataset.inspecting='false';
+ env.innerHeight=844;assert.equal(readBrowserFallback(expected,env),null);
+});
+test('persistent missing verified SVG path or choice fails bounded readiness; wrong attestation count is never retried',async()=>{
+ const {counts,sacred,env,expected}=fallbackFixture();
+ for(const selector of ['svg path','svg path.semantic-svg-hit[data-edge-id]','.galaxy-fallback-choices button']){
+  const prior=counts[selector];counts[selector]=0;
+  await assert.rejects(waitForLabelSnapshot(()=>readBrowserFallback(expected,env),{attempts:3,pause:async()=>{},description:'fresh accessible SVG'}),/Timed out waiting for fresh accessible SVG/);
+  counts[selector]=prior;
+ }
+ sacred.dataset.visibleAttestations='1';
+ let reads=0;const ready=await waitForLabelSnapshot(()=>{reads++;return readBrowserFallback(expected,env);},{pause:()=>{throw Error('bad visible count must not be retried');}});
+ assert.equal(reads,1);assert.equal(ready.visibleAttestations,'1');assert.equal(ready.semanticPaths,2);
+});

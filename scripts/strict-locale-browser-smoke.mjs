@@ -7,6 +7,7 @@ import {bookOf} from '../web/src/logic.mjs';
 import {canonicalId} from '../web/src/canonical-books.mjs';
 import {decodeViewerCore} from '../web/src/core-transport.mjs';
 import {startBrowserFrameProbe,summarizeFrameProbe,assertFrameRegression,assertClickRegression,REGRESSION_BOUNDS} from './browser-frame-metrics.mjs';
+import {readBrowserLabels,readBrowserFallback,waitForLabelSnapshot} from './browser-label-snapshot.mjs';
 const root=new URL('../',import.meta.url);
 const base=process.env.TIPITAKA_URL??'http://127.0.0.1:4317/';
 const debug=process.env.TIPITAKA_CDP??'http://127.0.0.1:9317/';
@@ -32,7 +33,7 @@ socket.addEventListener('message',async e=>{const m=JSON.parse(e.data);if(m.meth
 await command('Page.enable');await command('Page.bringToFront');await command('Fetch.enable',{patterns:[{urlPattern:prefix+'*'}]});await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
 const noOverflow=()=>evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && [...document.querySelectorAll('.inspector-scroll,.filter-drawer:not([hidden])')].every(e=>e.scrollWidth<=e.clientWidth+1)");
 const englishLeak=()=>evaluate(`(()=>{const excluded='.language-buttons,blockquote[lang=si],blockquote[lang="pi-Sinh"],.inspector-secondary-names';const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';const found=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){const e=n.parentElement;if(e&&!e.closest(excluded)&&visible(e)&&/\\p{Script=Sinhala}/u.test(n.nodeValue))found.push(n.nodeValue.trim());}for(const e of document.querySelectorAll('[aria-label],[placeholder],[title],select option,select optgroup')){if(e.closest(excluded)||(!visible(e)&&!visible(e.closest('select')??e)))continue;for(const str of [e.getAttribute('aria-label'),e.getAttribute('placeholder'),e.getAttribute('title'),e.tagName==='OPTION'||e.tagName==='OPTGROUP'?e.label:null])if(str&&/\\p{Script=Sinhala}/u.test(str))found.push(str);}return found.slice(0,20)})()`);
-const labelState=()=>evaluate(`(()=>{const els=[...document.querySelectorAll('.scene-label-layer .scene-label')];const boxes=els.map(e=>e.getBoundingClientRect());return {count:els.length,book:els.filter(e=>e.dataset.emphasis==='book').length,bridge:els.filter(e=>e.dataset.emphasis==='bridge').length,langs:[...new Set(els.map(e=>e.lang))],inBounds:boxes.every(b=>b.left>=0&&b.top>=0&&b.right<=innerWidth&&b.bottom<=innerHeight),offenders:boxes.flatMap((b,i)=>b.left<0||b.top<0||b.right>innerWidth||b.bottom>innerHeight?[{id:els[i].dataset.labelId,left:b.left,top:b.top,right:b.right,bottom:b.bottom}]:[]),viewport:[innerWidth,innerHeight],nonoverlap:!boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1))}})()`);
+const labelState=(expected=null)=>evaluate('('+readBrowserLabels.toString()+')('+JSON.stringify(expected)+')');
 // Wait for the *rendered* coordinate system and active language, not merely
 // viewport emulation/React state. Strict actual DOM bounds are asserted below.
 const settledLayout=lang=>`(()=>{const layer=document.querySelector('.scene-label-layer');if(!layer)return false;const rect=layer.getBoundingClientRect(),d=layer.dataset,els=[...layer.querySelectorAll('.scene-label')];return Number(d.layoutWidth)===Math.floor(rect.width)&&Number(d.layoutHeight)===Math.floor(rect.height)&&d.layoutLocale===${JSON.stringify(lang)}&&els.length>0&&els.every(e=>e.lang===${JSON.stringify(lang)})})()`;
@@ -91,7 +92,7 @@ try{
    await wait(settledLayout(htmlLang));
    assert.equal(await evaluate("document.querySelector('.site-id h1').textContent"),t(language,'siteTitle'));
    assert.equal(await evaluate("document.querySelector('.command-launch input').placeholder"),t(language,'commandPlaceholder'));if(language==='en')assert.deepEqual(await englishLeak(),[]);
-   const lab=await labelState();assert.ok(lab.count>0);assert.ok(lab.nonoverlap);assert.ok(lab.inBounds,JSON.stringify({width,language,viewport:lab.viewport,offenders:lab.offenders}));assert.deepEqual(lab.langs,[htmlLang]);assert.ok(lab.bridge<=(mobile?4:12));
+   const lab=await waitForLabelSnapshot(()=>labelState({lang:htmlLang,width}));assert.ok(lab.count>0);assert.ok(lab.nonoverlap);assert.ok(lab.inBounds,JSON.stringify({width,language,viewport:lab.viewport,offenders:lab.offenders}));assert.deepEqual(lab.langs,[htmlLang]);assert.ok(lab.bridge<=(mobile?4:12));
    await evaluate("document.querySelector('.filter-launch').click()");await wait("!document.querySelector('#heritage-filter-drawer').hidden");
    assert.equal(await evaluate("document.querySelector('.filter-heading h2').textContent"),t(language,'filterDrawer'));
    assert.ok(await evaluate("document.querySelector('.collection-filter optgroup').label.length>0"));
@@ -274,15 +275,19 @@ try{
  assert.equal(await evaluate("document.querySelector('.filter-badge').textContent"),'2');
  assert.ok(await noOverflow());assert.deepEqual(errors,[]);assert.ok(requests>0);
  // Exercise the same relation family and book controls in the actual accessible SVG fallback.
- const noWebGL=await command('Page.addScriptToEvaluateOnNewDocument',{source:`const __canvasContext=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){if(['webgl','webgl2','experimental-webgl'].includes(kind))return null;return __canvasContext.call(this,kind,...args);};`});
- await command('Page.navigate',{url:new URL('?collection=ud&relation=causal&lang=en',base).href});await wait("document.querySelector('.galaxy-fallback svg path')&&document.querySelector('.galaxy-fallback-choices button')&&Number(document.querySelector('.sacred').dataset.visibleVerifiedEdges)>0");
- assert.equal(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"),'0');assert.ok(await evaluate("document.querySelector('.galaxy-fallback svg path')!==null"));assert.ok(await evaluate("document.querySelector('.galaxy-fallback-choices button')!==null"));assert.ok(await noOverflow());assert.deepEqual(await englishLeak(),[]);
+ const fallbackDocumentToken='native-svg-'+Date.now();
+ const noWebGL=await command('Page.addScriptToEvaluateOnNewDocument',{source:`globalThis.__tipitakaFallbackDocument=${JSON.stringify(fallbackDocumentToken)};const __canvasContext=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){if(['webgl','webgl2','experimental-webgl'].includes(kind))return null;return __canvasContext.call(this,kind,...args);};`});
+ const fallbackExpected={documentToken:fallbackDocumentToken,collection:'ud',relation:'causal',lang:'en'};
+ const readFallback=(dimensions={})=>waitForLabelSnapshot(()=>evaluate('('+readBrowserFallback.toString()+')('+JSON.stringify({...fallbackExpected,...dimensions})+')'),{description:'fresh, hydrated accessible SVG with verified causal edge paths'});
+ await command('Page.navigate',{url:new URL('?collection=ud&relation=causal&lang=en',base).href});
+ const svg=await readFallback();
+ assert.equal(svg.visibleAttestations,'0');assert.ok(svg.paths>0);assert.ok(svg.semanticPaths>0);assert.ok(svg.choices>0);assert.ok(svg.visibleVerifiedEdges>0);assert.ok(await noOverflow());assert.deepEqual(await englishLeak(),[]);
  // Select an unobscured point on a real verified SVG semantic edge, never
  // on a summary filament. CDP dispatches actual mouse actions, not .click().
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  // Emulation changes the actual CSS viewport asynchronously, especially when
  // returning from portrait. Do not use a hit coordinate sampled during reflow.
- await wait("window.innerWidth===1440&&window.innerHeight===900&&document.querySelector('.semantic-svg-hit[data-edge-id]')&&document.querySelector('.sacred').dataset.loadingParts==='0'");
+ const resizedSvg=await readFallback({width:1440,height:900});assert.ok(resizedSvg.semanticPaths>0);assert.equal(resizedSvg.visibleAttestations,'0');
  const targetPoint=`(()=>{for(const path of document.querySelectorAll('.semantic-svg-hit[data-edge-id]')){
    for(const fraction of [.35,.5,.65,.2,.8]){const p=path.getPointAtLength(path.getTotalLength()*fraction),point=new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM()),x=Math.round(point.x),y=Math.round(point.y);
      if(document.elementFromPoint(x,y)===path)return {x,y,id:path.dataset.edgeId,ref:JSON.parse(path.dataset.edgeId)[3]};}

@@ -1,3 +1,4 @@
+import {haloRaster,galaxyDustRaster} from './scene-raster-cache.mjs';
 import {linkWidthFor,nodeDetailFor,emphasizedParticleIds} from './focus-render-policy.mjs';
 import {FIXED_GALAXY_LAYOUT_TICKS,createSettledGalaxyFit} from './scene-initialization.mjs';
 import {createHeadingBatch,createHeadingHitProxy} from './heading-batch.mjs';
@@ -119,32 +120,14 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     const geometry=new THREE.SphereGeometry(1,32,32),distantGeometry=new THREE.SphereGeometry(1,14,11);
     const ringGeometry=new THREE.TorusGeometry(1,.025,12,48),glassGeometry=new THREE.SphereGeometry(1,portal?32:20,portal?20:12);
     const ringMat=new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.78,depthWrite:false});
-    const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
-    const haloCtx=canvas.getContext('2d');const glow=haloCtx.createRadialGradient(32,32,0,32,32,32);
-    glow.addColorStop(0,'rgba(255,255,255,1)');glow.addColorStop(.12,'rgba(255,255,255,.66)');glow.addColorStop(.38,'rgba(255,255,255,.19)');glow.addColorStop(1,'rgba(255,255,255,0)');
-    haloCtx.fillStyle=glow;haloCtx.fillRect(0,0,64,64);
+    const canvas=haloRaster(document);
     const haloTexture=new THREE.CanvasTexture(canvas);const haloMat=new THREE.SpriteMaterial({map:haloTexture,color:GOLD,transparent:true,opacity:.56,depthWrite:false,blending:THREE.AdditiveBlending});
     parts.push(geometry,distantGeometry,ringGeometry,glassGeometry,ringMat,haloTexture,haloMat);
     // Decorative, deterministic galaxy light texture. It encodes no additional text,
     // concept, node or link. Point objects still represent the bounded real catalog.
-    const disk=document.createElement('canvas');disk.width=512;disk.height=512;
-    const dc=disk.getContext('2d');dc.clearRect(0,0,512,512);dc.globalCompositeOperation='lighter';
-    const dust=document.createElement('canvas');dust.width=64;dust.height=64;
-    const dustCtx=dust.getContext('2d'),brush=dustCtx.createRadialGradient(32,32,0,32,32,32);
-    brush.addColorStop(0,'rgba(255,255,255,.7)');brush.addColorStop(.28,'rgba(255,255,255,.26)');brush.addColorStop(1,'rgba(255,255,255,0)');dustCtx.fillStyle=brush;dustCtx.fillRect(0,0,64,64);
-    let spiralSeed=8169;const prng=()=>{spiralSeed=(Math.imul(spiralSeed,1664525)+1013904223)>>>0;return spiralSeed/4294967296;};
-    // Three broad, winding dust arms, plus finer star filaments.
-    for(let arm=0;arm<3;arm++)for(let i=0;i<210;i++){
-      const f=(i+1)/211,r=10+216*f,a=arm*Math.PI*2/3+f*6.7+.40*Math.sin(f*2);
-      const size=45+20*Math.sin(Math.PI*f),x=256+r*Math.cos(a),y=256+r*Math.sin(a);
-      dc.globalAlpha=.068*(1-f*.67);dc.drawImage(dust,x-size/2,y-size/2,size,size);
-      for(let j=0;j<6;j++){const t=a+(prng()-.5)*(.17+.45*f),rr=r+(prng()-.5)*32*(.65+f),px=256+rr*Math.cos(t),py=256+rr*Math.sin(t);
-        const ss=.35+prng()*1.7;dc.globalAlpha=(.25+prng()*.75)*(1-f*.6);dc.fillStyle='#fff';dc.beginPath();dc.arc(px,py,ss,0,Math.PI*2);dc.fill();}
-    }
-    const coreGlow=dc.createRadialGradient(256,256,0,256,256,105);
-    coreGlow.addColorStop(0,'rgba(255,255,255,1)');coreGlow.addColorStop(.055,'rgba(255,255,255,.92)');coreGlow.addColorStop(.18,'rgba(255,255,255,.35)');coreGlow.addColorStop(.50,'rgba(255,255,255,.08)');coreGlow.addColorStop(1,'rgba(255,255,255,0)');dc.globalAlpha=1;dc.fillStyle=coreGlow;dc.fillRect(151,151,210,210);
-    const diskTexture=new THREE.CanvasTexture(disk);diskTexture.colorSpace=THREE.SRGBColorSpace;
-    parts.push(diskTexture);
+    const disk=mode==='galaxy'?galaxyDustRaster(document):null;
+    const diskTexture=disk?new THREE.CanvasTexture(disk):null;
+    if(diskTexture){diskTexture.colorSpace=THREE.SRGBColorSpace;parts.push(diskTexture);}
     const material=(color,dim)=>{
       const palette=dim?dimMats:brightMats;
       if(!palette.has(color)){
