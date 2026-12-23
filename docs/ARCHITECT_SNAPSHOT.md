@@ -222,3 +222,7 @@ Ontology coverage increases to107 canonical headwords (85 contextual phrases), w
 ## Current verified receipt-readiness release · v114 (23 Dec 2026)
 
 Receipt availability separates indexed versus hydrated evidence with localized explicit load/retry, stable exact source links, and no false absence; native 3-size/3-locale acceptance. Same 107 canonical/85 contextual,80 packs,12 canonical books,13,099 exact receipts,23,843 verified links,931 semantic claims and129 cross-text hubs. Immutable tree `a5169f71b4c3ffc36c7813c47ab2ee437694a1a4`, manifest `86c25fee643df7db8cf9783eef09ce2bbb028b2d08313500a0339e031415fc2e`; Web19,489, MCP12,359, Worker884,003 gzip. 292/292 live MCP,788 occurrences; all prior receipts and verified edges unchanged. No corpus queue change or universal FPS claim.
+
+## Current verified Mahānipāta opening release · v115 (23 Dec 2026)
+
+Temiya native Mūgapakkha story first leaf:122 exact pairs4320–4441,160 new edges including29 bilingual mentions and8 reviewed scoped claims,82 quarantine; all107 canonical targets. Now 24,003 verified links,939 semantic claims,13,221 receipts,81 physical packs,12 canonical books,107 canonical/85 contextual,129 cross-text hubs,16,961 quarantine. Prior corpus unchanged. Immutable tree `3e36f6de8f50f021af5576aa775da96b93f36ac5`, manifest `216ffdbd957880e4f334d1d6624a24f1680cd6f46bb42f9191c6300344bc6117`; Web19,648, MCP12,422, Worker885,520 gzip.295/295 local/live MCP/792 occurrences. Remaining stories pending; native CI and actual browser acceptance, no universal FPS claim.

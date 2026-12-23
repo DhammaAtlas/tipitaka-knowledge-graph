@@ -7,7 +7,7 @@
     "ontology_semantic_depth",
     "ui_bilingual_quality"
   ],
-  "next_index": 0,
+  "next_index": 1,
   "advance_rule": "Advance only after the selected bounded work has its full verified main/live release, or a documented read-only review was explicitly completed without changes. Resume unfinished or blocked work in the same slot; never skip failing gates.",
   "ingestion_rule": "One earliest pending independently releasable leaf. Full canonical inventory, native exact bilingual anchors and rich semantic claims.",
   "ontology_priorities": [
@@ -31,11 +31,11 @@
     "verified exact main CI and immutable live assets"
   ],
   "last_completed": {
-    "slot": "ui_bilingual_quality",
-    "unit": "receipt-readiness-and-localization",
-    "completed_at": "2026-12-23T16:36:12.336442Z",
-    "code_commit": "e1b521d8adf775ccd9e7fc66678330f74ab1345a",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_34db9fd385ac8191959f5214898d1c7f"
+    "slot": "ingest_next_pending_leaf",
+    "unit": "kn-ja-22-temiya",
+    "completed_at": "2026-12-23T17:34:50Z",
+    "code_commit": "6820b5c537496da43cea40cc543ada770d96f5a6",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_b4d41c674e2c8191b3aec2715b8875f6"
   },
   "manual_acceleration": {
     "requested_utc": "2026-12-22T18:49:45Z",
