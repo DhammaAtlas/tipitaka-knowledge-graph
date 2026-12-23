@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {applyTopic,includeVerifiedFocus,withLocalVerses,verseBooks} from './view-lenses.mjs';
+import {applyTopic,includeVerifiedFocus,withLocalVerses,verseBooks,autoConceptOverviewBooks} from './view-lenses.mjs';
 import {commandOptions} from './command-search.mjs';
 const items=[
  {type:'Concept',id:'citta',name_pali:'චිත්ත',name_en:'Mind'},
@@ -65,4 +65,29 @@ test('opening an exact verse receipt does not place source nodes in the scene un
  const chosen=includeVerifiedFocus(base,graph,['dhp1'],['v1'],{allowVerses:false});
  assert.equal(chosen.nodes.has('dhp1'),false);
  assert.equal(chosen.edges.some(e=>e.id==='v1'),false);
+});
+
+test('selecting an already-rendered verified concept and pending local lens preserves the exact scene identity',()=>{
+ const placed={...items[0],galaxyHub:true,galaxyColor:'#D4AF37'};
+ const view={...base,nodes:new Map(base.nodes).set('citta',placed),positions:new Map([['citta',{x:10,y:20,z:30}]])};
+ assert.equal(includeVerifiedFocus(view,graph,['citta'],[],{neighborhood:'citta'}),view);
+ const pending={...graph,links:new Map([...graph.links,['citta',[edges[4]]]])};
+ assert.equal(withLocalVerses(view,pending,{focus:'citta',book:'dhp'}),view);
+ const loaded=withLocalVerses(view,graph,{focus:'citta',book:'dhp'});
+ assert.equal(loaded.nodes.get('citta'),placed);
+ assert.equal(loaded.localVerseCount,1);
+ assert.ok(Number.isFinite(loaded.positions.get('dhp1').x));
+ assert.notDeepEqual(loaded.positions.get('dhp1'),view.positions.get('citta'));
+ assert.equal(view.positions.has('dhp1'),false);
+ assert.deepEqual(loaded.positions.get('dhp1'),withLocalVerses(view,graph,{focus:'citta',book:'dhp'}).positions.get('dhp1'));
+});
+
+test('global macro selection does not fan out remaining physical summaries; scoped search keeps actual coverage',()=>{
+ const coverage={...graph,entityAttestations:new Map([['citta',new Map([['dhp',12],['ud',7],['iti',3]])]])};
+ const loaded=book=>book==='dhp';
+ assert.deepEqual(autoConceptOverviewBooks(coverage,'citta','all','galaxy',loaded),[]);
+ assert.deepEqual(autoConceptOverviewBooks(coverage,'citta','all','canonical',loaded),['ud','iti']);
+ assert.deepEqual(autoConceptOverviewBooks(coverage,'citta','ud','galaxy',loaded),['ud']);
+ assert.deepEqual(autoConceptOverviewBooks(coverage,'dhp1','all','canonical',loaded),[]);
+ assert.deepEqual([...coverage.entityAttestations.get('citta')],[['dhp',12],['ud',7],['iti',3]]);
 });

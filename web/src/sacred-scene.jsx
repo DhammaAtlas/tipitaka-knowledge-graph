@@ -1,3 +1,4 @@
+import {linkWidthFor,nodeDetailFor,emphasizedParticleIds} from './focus-render-policy.mjs';
 import {FIXED_GALAXY_LAYOUT_TICKS,createSettledGalaxyFit} from './scene-initialization.mjs';
 import {createHeadingBatch,createHeadingHitProxy} from './heading-batch.mjs';
 import {createFilamentBatch} from './filament-batch.mjs';
@@ -285,7 +286,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
         const highlighted=e&&(e.source_id===selectedId||e.target_id===selectedId||e.source_id===hoveredId||e.target_id===hoveredId);
         mat.opacity=highlighted?Math.min(1,opacity*1.65):focusSet.active?opacity*.21:e?.dim?opacity*.18:opacity;
       }filamentBatch?.commit();};
-    g.graphData({nodes,links}).showNavInfo(false).enableNodeDrag(mode!=='galaxy')
+    g.graphData({nodes,links}).showNavInfo(false).enableNodeDrag(mode!=='galaxy').optimizeLinkRendering(mode==='galaxy').linkResolution(mode==='galaxy'?4:6).linkDirectionalArrowResolution(mode==='galaxy'?5:8).enablePointerInteraction(mode!=='galaxy')
       .nodeLabel(n=>{
         const lang=live.current.language,card=document.createElement('div');card.className='sacred-tooltip';
         const word=document.createElement('strong');word.lang=lang==='pali'?'pi-Sinh':lang==='sinhala'?'si':'en';word.textContent=label(n,lang);card.lang=word.lang;card.append(word);
@@ -303,7 +304,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
           const proxy=createHeadingHitProxy(THREE,radius(n));spheres.set(n.id,{heading:true,proxy,node:n});return proxy;
         }
         const group=new THREE.Group(),r=radius(n),focused=focusSet.nodeIds.has(n.id),dim=focusSet.active&&!focused;
-        const ball=new THREE.Mesh((mode==='full'||mode==='galaxy'&&n.type==='Sutta')&&!focused&&!bridge(n,data)?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
+        const ball=new THREE.Mesh(nodeDetailFor({mode,node:n,focused,bridge:bridge(n,data)})==='low'?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
         ball.scale.setScalar(r);group.add(ball);let ring,halo;
         if(bridge(n,data)){halo=new THREE.Sprite(haloMat);halo.scale.setScalar(r*4.3);group.add(halo);ring=new THREE.Mesh(ringGeometry,ringMat);ring.scale.setScalar(r*1.21);ring.rotation.set(.38,.45,.18);group.add(ring);ring.visible=halo.visible=!dim&&(mode!=='galaxy'||galaxyLabels.has(n.id)||focused);}
         if(!halo&&mode==='galaxy'&&(n.galaxyColor||n.galaxyHub)){halo=new THREE.Sprite(glowMaterial(sacredColor(n,data)));halo.scale.setScalar(r*(n.type==='Collection'?7:4.5));group.add(halo);halo.visible=!dim;}
@@ -332,7 +333,8 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       .onEngineTick(()=>{mark();if(++ticks===22||ticks===64)focus(true);})
       .onEngineStop(()=>{
         mark();
-        if(mode==='galaxy')settledGalaxyFit.schedule();
+        if(mode==='galaxy'&&!settled)settledGalaxyFit.schedule();
+        else if(mode==='galaxy')mark();
         else {settled=true;focus(true);}
       });
     if(!medium.matches&&enteringPortal){
@@ -352,6 +354,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
     }
     if(mode!=='galaxy'&&data.collection==='all'&&new Set(links.map(e=>e.book)).size>1)g.d3Force('book-galaxies',galaxyForce(data.memberships,mode,data.books));
     const idleParticles=new Set((mode==='canonical'||mode==='galaxy')?links.filter(e=>isSemantic(e,data)).filter((_,i)=>i%5===0).slice(0,14).map(e=>e.id):[]);
+    let lastLinkPresentation=null;
     const style=()=>{
       focusSet=sceneFocus(links,live.current);
       cancelAnimationFrame(fade);
@@ -372,7 +375,7 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
           headingBatch.setStyle(id,{size,color:(focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim});
           proxy.userData.hitRadius=size;continue;
         }
-        ball.geometry=(mode==='full'||mode==='galaxy'&&node.type==='Sutta')&&!focused&&!bridge(node,data)?distantGeometry:geometry;
+        ball.geometry=nodeDetailFor({mode,node,focused,bridge:bridge(node,data)})==='low'?distantGeometry:geometry;
         ball.material=material((focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim);
         ball.scale.setScalar(radius(node)*(mode==='galaxy'&&focused&&!node.galaxyHub&&entity(node)?1.35:1));
         const lit=!dim&&(mode!=='galaxy'||!node.galaxyHub||galaxyLabels.has(id)||focused);
@@ -384,13 +387,23 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       headingBatch?.commit();decorativeStars?.commit();decorativeDust?.commit();
       refreshFilaments();
       for(const {mat,opacity} of orbitMaterials)mat.opacity=focusSet.active?opacity*.65:opacity;
-      g.linkColor(e=>hoveredLink===e.id||focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(94,156,135,0.14)':e.relation_type==='part_of'?AMBER:relationColor(e))
-       .linkCurvature(e=>isSemantic(e,data)?(e.relation_type==='contrasts_with'?-.14:.18):0)
-       .linkWidth(e=>hoveredLink===e.id?2.3:focusSet.flight&&e.id===live.current.flyEdgeId?2.25:focusSet.focusEdges.has(e.id)?1.45:focusSet.active?.07:mode==='galaxy'?.45:.17)
-       .linkDirectionalArrowLength(e=>isSemantic(e,data)&&(!focusSet.active||focusSet.focusEdges.has(e.id))?2.55:0)
-       .linkDirectionalArrowRelPos(.68)
-       .linkDirectionalParticles(e=>!medium.matches&&isSemantic(e,data)&&(focusSet.focusEdges.has(e.id)||(!focusSet.active&&idleParticles.has(e.id)))?(focusSet.flight&&e.id===live.current.flyEdgeId?2:1):0)
-       .linkDirectionalParticleSpeed(.006).linkDirectionalParticleWidth(1.3).linkOpacity(.72);
+      const signature=JSON.stringify([focusSet.active,[...focusSet.focusEdges].sort(),hoveredLink,focusSet.flight,live.current.flyEdgeId,medium.matches]);
+      if(signature!==lastLinkPresentation){
+        lastLinkPresentation=signature;
+        const particleIds=mode==='galaxy'?emphasizedParticleIds(links,focusSet.focusEdges,e=>isSemantic(e,data)):focusSet.focusEdges;
+        g.linkColor(e=>hoveredLink===e.id||focusSet.focusEdges.has(e.id)?GOLD:focusSet.active?'rgba(94,156,135,0.14)':e.relation_type==='part_of'?AMBER:relationColor(e))
+         .linkCurvature(e=>isSemantic(e,data)?(e.relation_type==='contrasts_with'?-.14:.18):0)
+         .linkWidth(e=>linkWidthFor({mode,focusActive:focusSet.active,focused:focusSet.focusEdges.has(e.id),hovered:hoveredLink===e.id,flying:focusSet.flight&&e.id===live.current.flyEdgeId}))
+         .linkDirectionalArrowLength(e=>isSemantic(e,data)&&(!focusSet.active||focusSet.focusEdges.has(e.id)||hoveredLink===e.id)?2.55:0)
+         .linkDirectionalArrowRelPos(.68)
+         .linkDirectionalParticles(e=>!medium.matches&&isSemantic(e,data)&&(particleIds.has(e.id)||focusSet.flight&&e.id===live.current.flyEdgeId||(!focusSet.active&&idleParticles.has(e.id)))?(focusSet.flight&&e.id===live.current.flyEdgeId?2:1):0)
+         .linkDirectionalParticleSpeed(.006).linkDirectionalParticleWidth(1.3).linkOpacity(.72);
+        // A same-identity graph-data digest republishes bundled link transforms
+        // through the bounded fixed layout. The locked engine's reheat method
+        // incorrectly calls a missing resetCountdown on internal state.
+        // Reuse every original node/edge object, not a rebuilt Three scene.
+        if(mode==='galaxy'&&settled)g.graphData({nodes,links});
+      }
       updateMotion();mark();
     };
     api.current.style=style;
@@ -554,12 +567,23 @@ export default function Cosmos({data,pick,path,selected,language,mode,topic='all
       const box=host.current.getBoundingClientRect();arcTip.style.left=Math.max(8,Math.min(width-270,event.clientX-box.left+12))+'px';arcTip.style.top=Math.max(8,Math.min(height-85,event.clientY-box.top+12))+'px';
     };
     const hitCanvas=g.renderer().domElement;
-    const onPointerMove=e=>{if(e.buttons||performance.now()-lastHover<38)return;lastHover=performance.now();setArcHover(arcAt(e),e);};
-    const onPointerDown=e=>{pointerStart={x:e.clientX,y:e.clientY};};
+    const enableCanvasPicking=()=>{if(!g.enablePointerInteraction())g.enablePointerInteraction(true);};
+    const onPointerMove=e=>{enableCanvasPicking();if(e.buttons||performance.now()-lastHover<38)return;lastHover=performance.now();setArcHover(arcAt(e),e);};
+    const onPointerDown=e=>{enableCanvasPicking();pointerStart={x:e.clientX,y:e.clientY};};
     const onArcClick=e=>{if(pointerStart&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>8)return;
       const hit=arcAt(e);if(hit){e.stopImmediatePropagation();e.preventDefault();live.current.pick('attestation',hit.e.id);}};
     const onLabelWheel=e=>{if(!e.target.closest('button.scene-label'))return;e.preventDefault();api.current.zoom?.(e.deltaY<0?-1:1);};layer.current?.addEventListener('wheel',onLabelWheel,{passive:false});parts.push({dispose:()=>layer.current?.removeEventListener('wheel',onLabelWheel)});
-    const onLeave=()=>setArcHover(null,{});hitCanvas.addEventListener('pointermove',onPointerMove);hitCanvas.addEventListener('pointerdown',onPointerDown,true);hitCanvas.addEventListener('click',onArcClick,true);hitCanvas.addEventListener('pointerleave',onLeave);
+    const onLeave=e=>{
+      setArcHover(null,{});
+      // HTML labels and dossier are independently clickable. Never raycast
+      // continuously under a stationary mouse that has left the canvas.
+      // Touch remains enabled through its deferred native pointer-up click.
+      if(mode==='galaxy'&&e.pointerType==='mouse'){
+        g.enablePointerInteraction(false);
+        if(hoveredId!==null){hoveredId=null;refreshFilaments();mark();}
+        if(hoveredLink!==null){hoveredLink=null;style();}
+      }
+    };hitCanvas.addEventListener('pointermove',onPointerMove);hitCanvas.addEventListener('pointerdown',onPointerDown,true);hitCanvas.addEventListener('click',onArcClick,true);hitCanvas.addEventListener('pointerleave',onLeave);
     parts.push({dispose:()=>{hitCanvas.removeEventListener('pointermove',onPointerMove);hitCanvas.removeEventListener('pointerdown',onPointerDown,true);hitCanvas.removeEventListener('click',onArcClick,true);hitCanvas.removeEventListener('pointerleave',onLeave);arcTip.remove();}});
     const motionChange=()=>{style();};medium.addEventListener('change',motionChange);parts.push({dispose:()=>medium.removeEventListener('change',motionChange)});
     const onViewportResize=()=>{invalidateLabelLayout();syncViewport();};

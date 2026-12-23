@@ -5,6 +5,7 @@ import {t,localizedJourney} from '../web/src/i18n.mjs';
 import {JOURNEYS} from '../web/src/journeys.mjs';
 import {bookOf} from '../web/src/logic.mjs';
 import {canonicalId} from '../web/src/canonical-books.mjs';
+import {decodeViewerCore} from '../web/src/core-transport.mjs';
 import {startBrowserFrameProbe,summarizeFrameProbe,assertFrameRegression,assertClickRegression,REGRESSION_BOUNDS} from './browser-frame-metrics.mjs';
 const root=new URL('../',import.meta.url);
 const base=process.env.TIPITAKA_URL??'http://127.0.0.1:4317/';
@@ -15,6 +16,9 @@ const fixture=await readFile(new URL('data/raw/kn-ud.json',root));assert.equal(c
 const core=JSON.parse(await readFile(new URL('web/dist/data/core_graph.json',root))),counts=core.collection_counts;
 const canonicalCount=new Set(Object.entries(core.manifest.collections).map(([id,c])=>c.canonical_book??id)).size;
 const verified=JSON.parse(await readFile(new URL('graph/verified_graph.json',root)));
+const tanhaAttestations=Object.entries(decodeViewerCore(core).entity_attestations.tanha??{});
+const tanhaCoverage={total:tanhaAttestations.length,receipts:tanhaAttestations.reduce((n,[,count])=>n+count,0),books:new Set(tanhaAttestations.map(([id])=>canonicalId(core.manifest.collections,id))).size};
+
 const expected=verified.edges.find(e=>e.source_id==='feeling'&&e.target_id==='tanha'&&e.sutta_ref==='ud1.1#s02'&&e.status==='verified');assert.ok(expected);
 const tabs=await(await fetch(new URL('json',debug))).json();const socket=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>socket.addEventListener('open',r,{once:true}));let seq=0;
 function command(method,params={}){return new Promise((resolve,reject)=>{const id=++seq,listen=e=>{const p=JSON.parse(e.data);if(p.id!==id)return;socket.removeEventListener('message',listen);p.error?reject(Error(p.error.message)):resolve(p.result);};socket.addEventListener('message',listen);socket.send(JSON.stringify({id,method,params}));});}
@@ -135,6 +139,7 @@ try{
  assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.filamentBatchCurves)"),await evaluate("Number(document.querySelector('.sacred').dataset.visibleAttestations)"));
  await motion(false);
  await idleProbe('macro-idle-desktop-1440');
+ const headingsBeforeConcept=Number(await evaluate("document.querySelector('.scene').dataset.headingBatchInstances"));
  await physicalClick('button.scene-label[data-label-id="node:tanha"]',{probe:{durationMs:2500,selectionId:'tanha'}});
  await wait('Boolean(document.querySelector("[data-concept-explorer=tanha]"))');
  const conceptPerformance=await finishProbe('native-concept-click','interaction',{selectionId:'tanha',durationMs:2500});
@@ -142,6 +147,10 @@ try{
  await motion(true);
  assert.ok(await evaluate('document.querySelector(".sacred").dataset.inspecting==="true"'));assert.equal(await evaluate('getComputedStyle(document.querySelector(".heritage-hud")).display'),'none');
  await wait('Boolean(document.querySelector(".concept-claim-actions button"))&&Number(document.querySelector(".sacred").dataset.loadingParts)===0');
+ const coverageBefore=await evaluate("(()=>{const d=document.querySelector('[data-concept-explorer=tanha]').dataset;return {total:Number(d.summaryTotal),loaded:Number(d.summaryLoaded),receipts:Number(d.attestedReceipts),books:Number(d.canonicalBooks)}})()");
+ assert.equal(coverageBefore.total,tanhaCoverage.total);assert.equal(coverageBefore.receipts,tanhaCoverage.receipts);assert.equal(coverageBefore.books,tanhaCoverage.books);
+ assert.ok(coverageBefore.loaded<coverageBefore.total,'remaining physical summaries must be progressive, not a hidden fan-out');
+
  // The exact physical click must open the matching verified source, not a synthetic fixture.
  const claim=JSON.parse(await evaluate('document.querySelector(".concept-claim").dataset.conceptEdge'));
  const physicalExpected=verified.edges.find(e=>[e.source_id,e.relation_type,e.target_id,e.sutta_ref].every((x,i)=>x===claim[i])&&e.status==='verified');assert.ok(physicalExpected);
@@ -151,6 +160,15 @@ try{
  await wait('Boolean(document.querySelector(".concept-inline-receipt blockquote[lang=si]"))');
  assert.equal(await evaluate('document.querySelector(".concept-inline-receipt blockquote[lang=si]").textContent'),physicalExpected.evidence_quote_sinhala);
  assert.equal(await evaluate('document.querySelector(".concept-inline-receipt blockquote[lang=pi-Sinh]").textContent'),physicalExpected.evidence_quote_pali);await wait('Number(document.querySelector(".sacred").dataset.visibleVerses)>0');console.log('physical concept, locally hydrated verse nodes and exact bilingual receipt PASS',physicalExpected.sutta_ref);
+ await wait("Number(document.querySelector('.scene').dataset.headingBatchInstances)>= "+headingsBeforeConcept+"+Number(document.querySelector('.sacred').dataset.visibleVerses)");
+ // The global dossier remains complete by explicit demand. Check exact
+ // all-book receipt totals and actual interaction, not just the button text.
+ await physicalClick('[data-concept-explorer=tanha] button[data-load-summaries=global]');
+ await wait("(()=>{const e=document.querySelector('[data-concept-explorer=tanha]');return e&&e.dataset.summaryLoaded===e.dataset.summaryTotal&&Number(document.querySelector('.sacred').dataset.loadingParts)===0})()");
+ const coverageAfter=await evaluate("(()=>{const d=document.querySelector('[data-concept-explorer=tanha]').dataset;return {total:Number(d.summaryTotal),loaded:Number(d.summaryLoaded),receipts:Number(d.attestedReceipts),books:Number(d.canonicalBooks)}})()");
+ assert.deepEqual(coverageAfter,{...tanhaCoverage,loaded:tanhaCoverage.total});
+ console.log('Explicit complete summary hydration, unchanged verified cross-book coverage PASS',coverageAfter);
+
  await openMacro();
  await motion(false);
  // Start sampling immediately before native mouse release, recording the

@@ -21,7 +21,7 @@ import {initialLanguage,persistLanguage} from './locale-preference.mjs';
 import InspectorPanel from './inspector.jsx';
 import CommandPalette from './command-palette.jsx';
 import {commandOptions} from './command-search.mjs';
-import {TOPICS,applyTopic,includeVerifiedFocus,withLocalVerses,verseBooks,isVerse} from './view-lenses.mjs';
+import {TOPICS,applyTopic,includeVerifiedFocus,withLocalVerses,verseBooks,autoConceptOverviewBooks,isVerse} from './view-lenses.mjs';
 
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LANG_CODE={sinhala:'si',pali:'pi',en:'en'};
@@ -200,15 +200,14 @@ function App() {
    const missing=scopeIds.filter(id=>!loader.hasOverview(id));
    if(missing.length)fetchOverview(missing);
  },[mode,collection,Boolean(data),fetchOverview,loader]);
- // Clicking a concept asks for its verified semantic neighborhood; only books
- // known to attest it are hydrated, and only their lightweight overviews.
+ // Scoped books can hydrate their relevant overviews. In the global Galaxy,
+ // core attestations and representative summaries are immediate; the dossier's
+ // explicit Load Summaries hydrates remaining physical packs on request.
  useEffect(()=>{
    if(!data||selected?.kind!=='node'||mode==='full')return;
-   const chosen=data.nodes.get(selected.id);
-   if(!chosen||!['Concept','Person'].includes(chosen.type))return;
-   const missing=[...data.entityAttestations.get(chosen.id)?.keys()??[]].filter(book=>scopeIds.includes(book)&&!loader.hasOverview(book));
+   const missing=autoConceptOverviewBooks(data,selected.id,collection,mode,book=>loader.hasOverview(book));
    if(missing.length)fetchOverview(missing);
- },[selected?.id,selected?.kind,collection,Boolean(data),fetchOverview,loader]);
+ },[selected?.id,selected?.kind,collection,mode,Boolean(data),fetchOverview,loader]);
  // Guided journey exact receipts never require a full corpus download.
  useEffect(()=>{
    if(!data||!journeyId)return;
@@ -274,16 +273,18 @@ function App() {
    if(mode==='galaxy'&&topic==='all'&&!sceneSelection&&!path&&!journeyEdgeIds.length&&!verseEnabled)return baseVisible;
    const clean=mode==='canonical'?expandCanonicalFocus(baseVisible,scoped,{showAll:true}):baseVisible;
    const themed=applyTopic(scoped,topic);
-   const matchingBooks=new Set([...themed.nodes.keys()].flatMap(id=>[...scoped.entityAttestations.get(id)??[]].filter(([,n])=>n>0).map(([pack])=>canonicalId(books,pack))));
+   const matchingBooks=mode==='galaxy'&&topic!=='all'?new Set([...themed.nodes.keys()].flatMap(id=>[...scoped.entityAttestations.get(id)??[]].filter(([,n])=>n>0).map(([pack])=>canonicalId(books,pack)))):null;
    const focused=mode==='galaxy'&&topic!=='all'?{...clean, nodes:new Map([...clean.nodes].map(([id,n])=>[id,{...n,topicDim:n.type==='Collection'?!matchingBooks.has(id.slice(7)):!['Vagga','Sutta'].includes(n.type)&&!themed.nodes.has(id)}])),filaments:clean.filaments.map(f=>({...f,dim:!themed.nodes.has(f.source_id)})),edges:clean.edges.filter(e=>themed.nodes.has(e.source_id)&&themed.nodes.has(e.target_id))}:mode==='galaxy'?clean:applyTopic(clean,topic);
    const nodeIds=[...(path?.nodes??[]),...(sceneSelection?.kind==='node'?[sceneSelection.id]:[])];
    if(sceneEdge)nodeIds.push(sceneEdge.source_id,sceneEdge.target_id);
    const edgeIds=[...(path?.edges??[]),...journeyEdgeIds,...(sceneEdge?[sceneEdge.id]:[])];
    const next=includeVerifiedFocus(focused,scoped,nodeIds,edgeIds,{allowContext:mode==='contextual',allowVerses:mode==='full',neighborhood:node?.id??''});
    const withVerses=verseEnabled?withLocalVerses(next,scoped,{focus:node?.id,book:verseBook}):next;
+   const nodeLimit=mode==='full'?1800:mode==='galaxy'?1500:180,edgeLimit=mode==='full'?4200:720;
+   if(withVerses.nodes.size<=nodeLimit&&withVerses.edges.length<=edgeLimit)return withVerses;
    const neighbors=node?.id?withVerses.edges.filter(e=>e.source_id===node.id||e.target_id===node.id).sort((a,b)=>Number(b.relation_type==='mentions')-Number(a.relation_type==='mentions')||String(a.id).localeCompare(String(b.id))).slice(0,82):[];
    const keepEdges=[...edgeIds.slice(0,112),...neighbors.map(e=>e.id)];
-   return renderBudget(withVerses,{nodeLimit:mode==='full'?1800:mode==='galaxy'?1500:180,edgeLimit:mode==='full'?4200:720,keep:nodeIds.slice(0,112),keepEdges});
+   return renderBudget(withVerses,{nodeLimit,edgeLimit,keep:nodeIds.slice(0,112),keepEdges});
  },[mode,baseVisible,scoped,sceneSelection,sceneEdge,path,journeyEdgeIds,topic,verseEnabled,node,verseBook]);
  const visible=useMemo(()=>filterRelationView(rawVisible,relationFamily,[...(path?.edges??[]),...journeyEdgeIds,...(sceneEdge?[sceneEdge.id]:[])]),[rawVisible,relationFamily,path,journeyEdgeIds,sceneEdge]);
  const selectMode=next=>{requestEpoch.current++;setMode(next);};
