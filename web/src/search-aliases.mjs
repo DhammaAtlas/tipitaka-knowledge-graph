@@ -1,6 +1,19 @@
 import {key} from './logic.mjs';
 const compact=x=>key(x).replace(/[\s_-]+/g,'');
 const romanAliases=Object.freeze({
+  five_aggregates:["pañcakkhandha", "pancakkhandha"],
+  renunciation:["nekkhamma"],
+  insight:["vipassanā", "vipassana"],
+  calm_meditation:["samatha", "cetosamatha"],
+  disenchantment:["nibbidā", "nibbida"],
+  dispassion:["virāga", "viraga"],
+  latent_tendencies:["anusaya"],
+  analytical_knowledges:["paṭisambhidā", "patisambhida"],
+  body_mindfulness:["kāyagatāsati", "kayagatasati"],
+  origin_suffering:["dukkhasamudaya"],
+  cessation_suffering:["dukkhanirodha"],
+  dependent_origination:["paṭiccasamuppāda", "paticcasamuppada"],
+
   parental_care:["matapitupāricariyā","mātāpitu pāricariyā","matapituparicariya"],parental_neglect:["mātāpitu aparicariyā","matapituaparicariya"],
   nibbana:['nirvana'],dosa:['dvesa','dvesha','patigha'],panna:['prajna','prajna wisdom'],
   samadhi:['samadhi'],tanha:['trsna','trishna'],kamma:['karma'],dukkha:['duhkha'],

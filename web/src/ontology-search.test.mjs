@@ -19,6 +19,19 @@ const expected=[
  ['hiri','hiri','හිරිය'],['ottappa','ottappa','ඔත්තප්පය'],['piti','pīti','ප්‍රීතිය'],
  ['passaddhi','passaddhi','සංහිඳීම'],['clear_comprehension','sampajañña','සම්පජඤ්ඤය'],
  ['asava','āsava','ආස්‍රව'],['vimutti','vimutti','විමුක්තිය'],['right_speech','sammāvācā','සම්මා වාචාව'],
+ ["five_aggregates", "pañcakkhandha", "පඤ්චස්කන්ධ"],
+ ["renunciation", "nekkhamma", "නෛෂ්ක්‍රම්‍යය"],
+ ["insight", "vipassanā", "විදර්ශනාව"],
+ ["calm_meditation", "samatha", "සමථ භාවනාව"],
+ ["disenchantment", "nibbidā", "නිර්වේදය"],
+ ["dispassion", "virāga", "විරාගය"],
+ ["latent_tendencies", "anusaya", "අනුශය"],
+ ["analytical_knowledges", "paṭisambhidā", "පටිසම්භිදා"],
+ ["body_mindfulness", "kāyagatāsati", "කායගතාසතිය"],
+ ["origin_suffering", "dukkhasamudaya", "දුක්ඛ සමුදය"],
+ ["cessation_suffering", "dukkhanirodha", "දුක්ඛ නිරෝධය"],
+ ["dependent_origination", "paṭiccasamuppāda", "ප්‍රතීත්‍යසමුත්පාදය"],
+
 ];
 test('promoted and added canonical headwords remain searchable in all scripts',()=>{
  for(const [id,roman,sinhala] of expected){

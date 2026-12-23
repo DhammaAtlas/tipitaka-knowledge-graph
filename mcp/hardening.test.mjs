@@ -82,3 +82,9 @@ test('fourth ontology headwords retain exact ASCII and diacritic-insensitive ali
   assert.equal(search(query)[0]?.id,id,query);
  }
 });
+
+test('fifth ontology aliases stay distinct and support diacritics',()=>{
+ const pairs=[["pañcakkhandha", "five_aggregates"], ["nekkhamma", "renunciation"], ["vipassanā", "insight"], ["samatha", "calm_meditation"], ["nibbidā", "disenchantment"], ["virāga", "dispassion"], ["anusaya", "latent_tendencies"], ["paṭisambhidā", "analytical_knowledges"], ["kāyagatāsati", "body_mindfulness"], ["dukkhasamudaya", "origin_suffering"], ["dukkhanirodha", "cessation_suffering"], ["paṭiccasamuppāda", "dependent_origination"]];
+ const search=searchIndex(pairs.map(([q,id])=>entity(id,id,id,'canonical')));
+ for(const [q,id] of pairs){assert.equal(search(q)[0]?.id,id); assert.equal(search(q.normalize('NFD').replace(/\p{M}/gu,''))[0]?.id,id);}
+});

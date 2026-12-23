@@ -1,5 +1,18 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  dependent_origination:["paṭiccasamuppāda","paticcasamuppada"],
+  five_aggregates:["pañcakkhandha", "pancakkhandha"],
+  renunciation:["nekkhamma"],
+  insight:["vipassanā", "vipassana"],
+  calm_meditation:["samatha", "cetosamatha"],
+  disenchantment:["nibbidā", "nibbida"],
+  dispassion:["virāga", "viraga"],
+  latent_tendencies:["anusaya"],
+  analytical_knowledges:["paṭisambhidā", "patisambhida"],
+  body_mindfulness:["kāyagatāsati", "kayagatasati"],
+  origin_suffering:["dukkhasamudaya"],
+  cessation_suffering:["dukkhanirodha"],
+
   parental_care:["mātāpitu pāricariyā","matapituparicariya","parental service"],
   parental_neglect:["mātāpitu aparicariyā","matapituaparicariya"],
   nibbana:['Nirvāṇa','නිවන','නිර්වාණය','නිර්වාණ'],
