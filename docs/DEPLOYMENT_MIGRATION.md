@@ -67,3 +67,9 @@ The release manifest also allowlists the **already deployed** Noto Sans Sinhala 
 - Exact source main ae71ee00bad601da4e524e3237b10b392816baba, tree b7a688788dc2b5d41220c9559b094a80f88cd1de.
 - Unchanged immutable public 515d0343a1e3e9aa6bc3494c8f0dff0db4caf62a and retained asset branch cb736c7e38e86a1dfa7e6b30f7a09d160da27083, identical 6c3c693c9bcc6065eb589712c6093c25713f908c (271 files/18,260,782B each). Manifest 218d6716bde64d30e173d16f41c53cd9d1431c456df223d3257f322f601ab5ab; pinned Worker eed0b43f443703e24db7cf0d4cbff3e93c60e96b58d8b5d4e5bd5aa14c067d85.
 - Site appgprj_6b278ecde3b4819195125940c5b036f1~appgver_4a3d5555146481918dd66cfe54160e3f, deployment appgdep_6b2c4b42b2f88191b26f09b8daf10c9b at 2026-12-23T22:29:34.453629+00:00; 274 exact routes plus two normalized HTML, 301/301 grounding/798 receipts. Public URL/audience unchanged.
+
+## Mahānipāta Sāma release · Site v119
+
+- Exact main `752290e54aaf58e92745b5c88f47b1c1f4a98966`, tree `22b44a279330d8b74d4b085a46c29fb532d3e962`; code+mirror tree `2c36a0622f76e113b2ba41946a51ec0082e48fa8` before final docs.
+- Immutable public commit `206d711922e00650bf77fa15dd8ba5cbcc084a57` and retained branch commit `7b60edf5c0c20d613d7e5998bf099f8600745d28` both tree `f2149f33a1ac2e05fda48f059e8c2276d02c09e0` (274 files,18,420,346B). All274 anonymous public raw paths exact SHA/bytes. Manifest `b7475dfe9d445ad499783205226f3e8907d1ffe3f48dcfe69ff6cb619c4329cb`; pinned Worker `fcdceff26b40c48c12c91b1a14bc1fbec0287baf0cc43e66ad2ba54181f1c218`.
+- Site `appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8013f25b40c081918d218d2802dba3c8`, deployment `appgdep_6b2c67d7c484819180ca4b44c86f2ae4` at 2026-12-24T00:31:31.336454Z.273 external plus4 compiled exact, both HTML normalized exact and304/304 live grounding/770 receipts. Public URL/audience unchanged.
