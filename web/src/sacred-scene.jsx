@@ -1,3 +1,4 @@
+import {createShaderWarmup} from './shader-warmup.mjs';
 import {createCanonicalOrbBatch,createCanonicalOrbProxy} from './canonical-orb-batch.mjs';
 import {createLayoutCache,createScreenPickCache} from './scene-projection-cache.mjs';
 import {fixedPositionsChanged,fixedGalaxyPatchBlocker,reconcileFixedNodes,reconcileVerifiedLinks,headingLayoutChanged} from './scene-incremental.mjs';
@@ -58,7 +59,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     ownedHost.dataset.graphViewUpdates='0';ownedHost.dataset.graphContentRebuilds='0';
     return {g,THREE};
   });
-  owner.destroy=onceSceneTeardown(()=>{owner.alive=false;owner.disposeView?.();},()=>owner.g?._destructor?.(),()=>{ownedHost.replaceChildren();for(const key of Object.keys(ownedHost.dataset))delete ownedHost.dataset[key];});
+  owner.destroy=onceSceneTeardown(()=>{owner.alive=false;owner.disposeView?.();},()=>{owner.shaderWarmup?.dispose();owner.g?._destructor?.();},()=>{ownedHost.replaceChildren();for(const key of Object.keys(ownedHost.dataset))delete ownedHost.dataset[key];});
   return ()=>{owner.destroy();if(ownerRef.current===owner)ownerRef.current=null;};
  },[]);
  useEffect(()=>{
@@ -67,6 +68,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
   const owner=ownerRef.current,ownedHost=host.current,ownedLayer=layer.current,ownedHint=crowding.current,initStarted=performance.now();
   let alive=true,g,ownedWorld,observer,timer,frame,fade,settled=false,ticks=0,baseline=0,manualCamera=Boolean(owner?.manual),dirty=true,oldCamera='',last=0,userTierNavigation=false;
   const scope=mode+':'+data.collection,scopeChanged=owner.scope!==scope;
+  let cameraMotionUntil=0;
   let returningPortal=false,hoveredLink=null,tier="macro",previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
   const filamentMaterials=[],orbitMaterials=[],parts=[],spheres=new Map(),labelEls=new Map();let hubs=hubLabels(data),galaxyLabels=mode==='galaxy'?defaultGalaxyLabels(data):new Set();
   let compactGalaxyLabels=new Set([...galaxyLabels].slice(0,4));
@@ -111,7 +113,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     ()=>{for(const item of parts){try{item.dispose();}catch{ /* continue releasing subsequent resources */ }}},
     ()=>ownedWorld?.removeFromParent(),
     ()=>{for(const el of labelEls.values())el.remove();labelEls.clear();ownedLayer?.replaceChildren();if(ownedLayer)for(const key of Object.keys(ownedLayer.dataset))delete ownedLayer.dataset[key];if(ownedHint)ownedHint.hidden=true;},
-    ()=>{if(ownedHost)for(const key of Object.keys(ownedHost.dataset))if(!['sceneInitSerial','sceneInitMs','graphDataDigests','graphViewUpdates','graphContentRebuilds'].includes(key))delete ownedHost.dataset[key];},
+    ()=>{if(ownedHost)for(const key of Object.keys(ownedHost.dataset))if(!['sceneInitSerial','sceneInitMs','graphDataDigests','graphViewUpdates','graphContentRebuilds','shaderWarmup'].includes(key))delete ownedHost.dataset[key];},
     ()=>{if(api.current===ownedApi)api.current={};}
   );
   if(owner)owner.disposeView=teardown;
@@ -148,7 +150,12 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     let eligibleCanonicalCount=nodes.filter(n=>n.node_tier==='canonical').length;
     const bookRoots=nodes.filter(n=>n.type==='Collection'),portal=mode==='galaxy'&&bookRoots.length===1;
     const portalBook=portal?bookRoots[0]:null;
+    // A selected book lights its entire galaxy, but only a directly selected
+    // concept/semantic neighbor needs close-up sphere tessellation.
+    const closeDetail=(node)=>nodeDetailFor({mode,node,focused:focusSet.nodeIds.has(node.id)&&node.type!=='Collection',bridge:bridge(node,data)});
     const portalExtent=portalBook?portalRadius(portalBook,data.nodes,data.positions,data.decorations?.get(portalBook.id)?.radius??70):0;
+    const portalHighlights=new Set(portal?nodes.filter(entity).sort((a,b)=>(data.links.get(b.id)?.length??0)-(data.links.get(a.id)?.length??0)||a.id.localeCompare(b.id)).slice(0,12).map(n=>n.id):[]);
+    const glowVisible=(n,dim)=>!dim&&(mode!=='galaxy'||n.type==='Collection'||(portal?portalHighlights.has(n.id)||focusSet.nodeIds.has(n.id):!n.galaxyHub||galaxyLabels.has(n.id)||focusSet.nodeIds.has(n.id)));
     const glazes=new Map();let armillaryGroup=null,lastArmillaryFrame=0;
     const priorView=previousView.current;
     returningPortal=mode==='galaxy'&&!portal&&Boolean(priorView?.portal);
@@ -250,7 +257,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     const orbSize=(n,focused)=>radius(n)*(mode==='galaxy'&&focused&&!n.galaxyHub&&entity(n)?1.35:1);
     const orbBatch=mode==='galaxy'?createCanonicalOrbBatch(THREE,nodes,{
       highGeometry:geometry,lowGeometry:portal?distantGeometry:macroOrbGeometry,radius,
-      color:n=>sacredColor(n,data),detail:n=>nodeDetailFor({mode,node:n,focused:focusSet.nodeIds.has(n.id),bridge:bridge(n,data)}),dimOpacity
+      color:n=>sacredColor(n,data),detail:closeDetail,dimOpacity
     }):null;
     const publishOrbCounters=()=>{
       const n=String(orbBatch?.count??0),draws=String(orbBatch?.drawObjects??0);
@@ -288,7 +295,9 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       if(view?.enabled&&view.fullWidth===width&&view.fullHeight===height&&view.offsetX===ox&&view.offsetY===oy)return;
       camera.setViewOffset(width,height,ox,oy,width,height);
     };
+    let pointerFlightGuard=()=>{};
     const focus=(force=false)=>{
+      if(!medium.matches){cameraMotionUntil=performance.now()+520;pointerFlightGuard();}
       updateProjection();
       const {selected,path,flyEdgeId}=live.current, edge=selected?.kind==='edge'?linkById.get(selected.id):null;
       const flying=focusSet.flight?linkById.get(flyEdgeId):null;
@@ -362,10 +371,10 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
         const group=isOrb?createCanonicalOrbProxy(THREE,orbSize(n,focused),orbBboxGeometry,orbBboxMaterial):new THREE.Group();
         // The real graph root remains the raycast target. Only the orb
         // sphere's rendering moves into the independent instanced batch.
-        const ball=isOrb?null:new THREE.Mesh(nodeDetailFor({mode,node:n,focused,bridge:bridge(n,data)})==='low'?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
+        const ball=isOrb?null:new THREE.Mesh(closeDetail(n)==='low'?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
         if(ball){ball.scale.setScalar(r);group.add(ball);}let ring,halo;
-        if(bridge(n,data)){halo=new THREE.Sprite(haloMat);halo.scale.setScalar(r*4.3);group.add(halo);ring=new THREE.Mesh(ringGeometry,ringMat);ring.scale.setScalar(r*1.21);ring.rotation.set(.38,.45,.18);group.add(ring);ring.visible=halo.visible=!dim&&(mode!=='galaxy'||galaxyLabels.has(n.id)||focused);}
-        if(!halo&&mode==='galaxy'&&(n.galaxyColor||n.galaxyHub)){halo=new THREE.Sprite(glowMaterial(sacredColor(n,data)));halo.scale.setScalar(r*(n.type==='Collection'?7:4.5));group.add(halo);halo.visible=!dim;}
+        if(bridge(n,data)){halo=new THREE.Sprite(haloMat);halo.scale.setScalar(r*4.3);group.add(halo);ring=new THREE.Mesh(ringGeometry,ringMat);ring.scale.setScalar(r*1.21);ring.rotation.set(.38,.45,.18);group.add(ring);ring.visible=halo.visible=glowVisible(n,dim);}
+        if(!halo&&mode==='galaxy'&&(n.galaxyColor||n.galaxyHub)){halo=new THREE.Sprite(glowMaterial(sacredColor(n,data)));halo.scale.setScalar(r*(n.type==='Collection'?7:4.5));group.add(halo);halo.visible=glowVisible(n,dim);}
         if(mode==='galaxy'&&n.type==='Collection'){
           const decor=data.decorations?.get(n.id);
           const shellRadius=portal?portalExtent:orbitRadius(decor);
@@ -414,7 +423,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     g.d3Force('book-galaxies',null);
     if(mode!=='galaxy'&&data.collection==='all'&&new Set(links.map(e=>e.book)).size>1)g.d3Force('book-galaxies',galaxyForce(data.memberships,mode,data.books));
     let idleParticles=new Set((mode==='canonical'||mode==='galaxy')?links.filter(e=>isSemantic(e,data)).filter((_,i)=>i%5===0).slice(0,14).map(e=>e.id):[]);
-    let lastLinkPresentation=null,pointerFlightGuard=()=>{};
+    let lastLinkPresentation=null;
     const style=()=>{
       const styleStart=performance.now();
       focusSet=sceneFocus(links,live.current);pointerFlightGuard();
@@ -437,7 +446,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       }
       if(orbBatch)for(const node of nodes)if(orbBatch.has(node.id)){
         const id=node.id,focused=focusSet.nodeIds.has(id)||Boolean(selectedBook&&node.galaxy===selectedBook),dim=focusSet.active&&!focused||!!node.topicDim&&!focused;
-        orbBatch.setStyle(id,{size:orbSize(node,focused),color:(focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim,detail:nodeDetailFor({mode,node,focused,bridge:bridge(node,data)})});
+        orbBatch.setStyle(id,{size:orbSize(node,focused),color:(focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim,detail:closeDetail(node)});
       }
       for(const [id,{ball,ring,halo,node,heading,orb,proxy}] of spheres){
         const focused=focusSet.nodeIds.has(id)||Boolean(selectedBook&&node.galaxy===selectedBook),dim=focusSet.active&&!focused||!!node.topicDim&&!focused;
@@ -447,11 +456,11 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
         }
         if(orb)proxy.setHitRadius(orbSize(node,focused));
         else{
-          ball.geometry=nodeDetailFor({mode,node,focused,bridge:bridge(node,data)})==='low'?distantGeometry:geometry;
+          ball.geometry=closeDetail(node)==='low'?distantGeometry:geometry;
           ball.material=material((focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim);
           ball.scale.setScalar(orbSize(node,focused));
         }
-        const lit=!dim&&(mode!=='galaxy'||!node.galaxyHub||galaxyLabels.has(id)||focused);
+        const lit=glowVisible(node,dim);
         if(ring)ring.visible=lit;if(halo)halo.visible=lit;
         decorativeStars?.setOpacity(id,dim?.13:portal?.46:.70);
         decorativeDust?.setOpacity(id,dim?.10:portal?.16:.40);
@@ -480,7 +489,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       updateMotion();mark();ownedHost.dataset.lastStyleMs=(performance.now()-styleStart).toFixed(2);
     };
     api.current.style=style;
-    const metrics=document.createElement('canvas').getContext('2d'),measurements=new Map(),vec=new THREE.Vector3();
+    const metrics=document.createElement('canvas').getContext('2d'),measurements=new Map(),vec=new THREE.Vector3(),segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
     const projection=(x,y,z)=>{
       vec.set(x,y,z).project(g.camera());
       if(!Number.isFinite(vec.x)||!Number.isFinite(vec.y)||vec.z<-1||vec.z>1||Math.abs(vec.x)>1.05||Math.abs(vec.y)>1.05)return null;
@@ -491,9 +500,13 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       const k=[caption,font,cap].join('\0');
       if(measurements.has(k))return measurements.get(k);
       metrics.font='650 '+font+'px "Noto Sans Sinhala", system-ui, sans-serif';
-      const graphemes=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(caption)].map(x=>x.segment):[...caption];
       let text=caption;
-      while(graphemes.length>1&&metrics.measureText(text).width+13>cap){graphemes.pop();text=graphemes.join('')+'…';}
+      if(metrics.measureText(text).width+13>cap){
+       const graphemes=segmenter?[...segmenter.segment(caption)].map(x=>x.segment):[...caption];
+       let lo=1,hi=graphemes.length-1;
+       while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(metrics.measureText(graphemes.slice(0,mid).join('')+'…').width+13<=cap)lo=mid;else hi=mid-1;}
+       text=graphemes.slice(0,lo).join('')+'…';
+      }
       const result={caption:text,width:Math.max(22,Math.min(cap,Math.ceil(metrics.measureText(text).width)+13)),height:Math.ceil(font*1.32+7)};
       if(measurements.size>2400)measurements.clear();measurements.set(k,result);return result;
     };
@@ -535,7 +548,8 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       if(now-lastRenderInfoAt>=500){
         const info=g.renderer().info,actual=info?.render;
         if(actual){
-          const values={renderFrame:actual.frame,renderDrawCalls:actual.calls,renderTriangles:actual.triangles,renderPoints:actual.points,renderLines:actual.lines,renderGeometries:info.memory.geometries,renderTextures:info.memory.textures};
+          
+          const values={renderFrame:actual.frame,renderDrawCalls:actual.calls,renderTriangles:actual.triangles,renderPoints:actual.points,renderLines:actual.lines,renderGeometries:info.memory.geometries,renderTextures:info.memory.textures,renderProgramCount:info.programs?.length??0};
           for(const [key,value] of Object.entries(values))if(ownedHost.dataset[key]!==String(value))ownedHost.dataset[key]=String(value);
         }
         lastRenderInfoAt=now;
@@ -664,17 +678,17 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       clearTimeout(pointerIdle);
       // The library clears its tooltip when suspended. Keep actual node/edge
       // tooltips live while hovered; background stationary raycasts are waste.
-      if(mode==='galaxy'&&!pointerPressed&&(focusSet.flight||hoveredId===null&&hoveredLink===null))g.enablePointerInteraction(false);
+      if(mode==='galaxy'&&!pointerPressed&&(focusSet.flight||performance.now()<cameraMotionUntil||hoveredId===null&&hoveredLink===null))g.enablePointerInteraction(false);
     };
     const schedulePointerIdle=()=>{clearTimeout(pointerIdle);pointerIdle=setTimeout(suspendIdlePicking,240);};
     pointerFlightGuard=()=>{
-      if(!focusSet.flight||pointerPressed)return;
+      if((!focusSet.flight&&performance.now()>=cameraMotionUntil)||pointerPressed)return;
       clearTimeout(pointerIdle);if(g.enablePointerInteraction())g.enablePointerInteraction(false);
       if(hoveredId!==null||hoveredLink!==null){hoveredId=null;hoveredLink=null;live.current.onHover?.(null,null);}
       if(hoverArc)setArcHover(null,{});
     };
     const onPointerMove=e=>{
-      if(focusSet.flight&&!pointerPressed){suspendIdlePicking();return;}
+      if((focusSet.flight||performance.now()<cameraMotionUntil)&&!pointerPressed){suspendIdlePicking();return;}
       enableCanvasPicking();if(e.pointerType==='mouse'&&!pointerPressed)schedulePointerIdle();
       if(e.buttons||performance.now()-lastHover<38)return;
       const key=e.clientX+','+e.clientY+','+e.pointerType+','+screenPickKey();
@@ -747,6 +761,12 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       mark();viewSpec.current={data,mode};return true;
     };
     ownedHost.dataset.sceneContentMs=(performance.now()-initStarted).toFixed(2);
+    if(!owner.shaderWarmup){
+      owner.shaderWarmup=createShaderWarmup(THREE,g.renderer(),g.camera(),g.scene(),[...g.lights(),ambient,keyLight,fill],ownedWorld);
+      owner.shaderWarmup.ready.then(value=>{if(owner.alive)ownedHost.dataset.shaderWarmup=JSON.stringify(value);}).catch(()=>{});
+    }
+    await owner.shaderWarmup.ready;
+    if(!alive||!owner.alive)return;
     g.resumeAnimation();frame=requestAnimationFrame(refresh);
    } catch {
     if(alive){teardown();owner.destroy();fail(true);}

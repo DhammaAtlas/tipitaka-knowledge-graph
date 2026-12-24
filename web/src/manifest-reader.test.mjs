@@ -94,3 +94,13 @@ test('manifest admits future 32-book ring but rejects nested canonical aliases a
  for(const [id,p] of Object.entries(crowded))if(id!=='xy0')p.canonical_book='xy0';
  assert.throws(()=>normalizeManifest({...core,manifest:{collections:crowded}}),/Too many physical/);
 });
+test('cached validated manifest routing remains exact and isolated from mutable maps',()=>{
+ const a=manifest.collections;
+ for(let i=0;i<20;i++){
+  assert.equal(bookForReference('xy1#s01',a),'xy');
+  assert.equal(bookForReference('unknown900',a),null);
+ }
+ const mutable={xy:a.xy};assert.equal(bookForReference('xy1',mutable),'xy');
+ delete mutable.xy;assert.equal(bookForReference('xy1',mutable),null);
+ assert.equal(bookForReference('xy1',a),'xy');
+});

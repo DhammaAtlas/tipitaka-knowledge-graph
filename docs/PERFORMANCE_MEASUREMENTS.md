@@ -320,3 +320,64 @@ only an isolated feature PR is used to run the authoritative full hosted
 native CI suite against exact code. Absolutely no main promotion or
 deployment on a failing hosted gate, no threshold change, and no 60 FPS
 claim. The source/corpus gates and budget checks are unchanged.
+
+### PR B follow-up — exact hosted failures and shader-lifecycle diagnosis (24 Dec, candidate)
+
+The exact feature run 51582461875 and PR run 51582471127 passed the
+source rebuild, graph integrity, Python/MCP, web tests/build and
+zero-burst search. Native 1920 and mobile idle gates passed (PR p95
+66.6 ms and 33.4 ms respectively). The new **unmodified 200 ms Long
+Task gate failed**: PR Taṇhā 220 ms; feature Dhammapada 457 ms with five
+tasks above 200 ms. Main and production v120 were not changed.
+
+A separate, actual native Chrome 159 CPU profile at 1440×900
+(movement enabled, local software GPU, physical pointer on labels)
+identified repeated synchronous shader-link information calls, not
+just graph traversal. The original candidate's Taṇhā profile sampled
+about 3,087 ms in getProgramInfoLog/getShaderInfoLog; Dhammapada sampled
+5,228 ms. This instrumented, constrained local run is not directly
+comparable to hosted click cadence. The initial precompile experiment
+used the wrong zero-light shader programs; comparing real renderer
+program keys exposed the mismatch. Cloning only the five actual lights
+into a separate unrendered warm scene produced the real three
+directional/one hemisphere lighting keys. The intermediate native
+Taṇhā probe retained all 29 program IDs and observed no shader-log
+samples on selection, while two local non-shader Long Tasks still
+exceeded 200 ms (335 and 357 ms). Dhammapada draw calls fell from 170
+to 53 and triangles from 230,970 to 41,390 by preserving close-up
+detail for selected entities and limiting decorative halo/ring LOD.
+Its remaining local shader compilation came from four recreated
+decoration program IDs on portal disposal; the final candidate retains
+exact decoration material shader keys using original geometry only
+during compilation, then releases geometry references. No graph node,
+edge, evidence, label or hit identity is removed.
+
+The warm-up uses the same renderer, documented compileAsync and
+pinned Three 0.187 program-uniform initialization, keeping shader
+error checking enabled. The software driver lacks parallel shader
+compilation; initialization can add startup work (intermediate measured
+1.817 and 3.438 seconds per separate fresh document), so there is no
+claim of improved cold-start time. Program references are bounded,
+disposed once with the renderer, not kept per collection. Frozen
+validated-manifest reference routing is cached (bounded 8,192) while
+mutable legacy maps retain exact uncached routing, and label truncation
+uses a reused grapheme segmenter/binary search. No automatic title
+fetch or source/receipt changes. Hosted native and all release gates
+must pass again on the exact new head; local diagnostic profiles are
+not substitutes, and no threshold is relaxed.
+
+Final local native replay of this candidate (debug key enumeration
+removed): 34 representative materials / 29 unique programs, 12 exact
+decoration material keys, five cloned lights. Program count remained
+29→29 across both Taṇhā and Dhammapada, and no shader information-log
+samples remained on either click; Dhammapada 53 calls / 41,390
+triangles. Warm preparation was 2,454.7 and 7,545.2 ms in the two
+fresh local documents (software-driver resource variation). Local
+Long Tasks remained (max 538 ms Taṇhā, 539 ms Dhammapada), mostly
+browser-native/GC rather than shader-log calls; this diagnostic does
+not satisfy the hosted release gate. 313/313 web unit tests, local
+build, 7/7 selected shard/frame tests and budget/asset checks passed.
+Pinned Worker 1,455,890 raw / 900,520 gzip; web core 20,378 gzip and
+MCP core 13,129 gzip, unchanged verified graph/report and immutable
+asset release. The isolated follow-up feature CI is mandatory; no
+main merge or deployment if any hosted performance gate still fails.

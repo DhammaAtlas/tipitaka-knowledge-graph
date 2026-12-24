@@ -19,12 +19,7 @@ export function createCanonicalOrbProxy(THREE,radius,bboxGeometry=null,bboxMater
  };
  return root;
 }
-const geomKey=(detail,dim)=>detail==='high'?(dim?'highDim':'highLit'):(dim?'lowDim':'lowLit');
-export function createCanonicalOrbBatch(THREE,nodes,{highGeometry,lowGeometry,radius,color,detail,dimOpacity=1}){
- const group=new THREE.Group();group.name='verified-canonical-orb-batch';
- const entries=new Map(),known=new Set(nodes.map(n=>n.id)),transform=new THREE.Matrix4(),rgb=new THREE.Color();
- let disposed=false,dirty=true,capacity=0,meshes={};
- const makeMaterial=dim=>{
+export function canonicalOrbMaterial(THREE,dim,dimOpacity=1){
    const material=new THREE.MeshPhongMaterial({color:0xffffff,shininess:72,specular:'#f5dda5',emissive:0xffffff,emissiveIntensity:.19,transparent:dim,opacity:dim?dimOpacity:1,depthWrite:!dim});
    // Instancing colors are already multiplied into diffuse by Three.js.
    // Preserve the former per-node emissive tint too, instead of glowing
@@ -36,8 +31,14 @@ export function createCanonicalOrbBatch(THREE,nodes,{highGeometry,lowGeometry,ra
    };
    material.customProgramCacheKey=()=> 'canonical-instanced-phong-emissive-v1';
    return material;
- };
- const lit=makeMaterial(false),dimmed=makeMaterial(true);
+}
+
+const geomKey=(detail,dim)=>detail==='high'?(dim?'highDim':'highLit'):(dim?'lowDim':'lowLit');
+export function createCanonicalOrbBatch(THREE,nodes,{highGeometry,lowGeometry,radius,color,detail,dimOpacity=1}){
+ const group=new THREE.Group();group.name='verified-canonical-orb-batch';
+ const entries=new Map(),known=new Set(nodes.map(n=>n.id)),transform=new THREE.Matrix4(),rgb=new THREE.Color();
+ let disposed=false,dirty=true,capacity=0,meshes={};
+ const lit=canonicalOrbMaterial(THREE,false,dimOpacity),dimmed=canonicalOrbMaterial(THREE,true,dimOpacity);
  const add=n=>{if(!isFixedCanonicalOrb(n))return;entries.set(n.id,{node:n,x:n.x,y:n.y,z:n.z,size:radius(n),color:color(n),detail:detail(n),dim:false});dirty=true;};
  for(const n of nodes)add(n);
  function allocate(){

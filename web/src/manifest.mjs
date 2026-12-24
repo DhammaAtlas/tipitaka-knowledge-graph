@@ -125,7 +125,20 @@ export function normalizeManifest(raw){
  }
  return Object.freeze({release,collections:Object.freeze(Object.fromEntries(entries)),journeys:Object.freeze(journeys)});
 }
+const routeCaches=new WeakMap();
 export function inferPack(ref,books){
+ if(typeof ref!=='string'||!books||ref.length>150)return null;
+ // Manifest collections are frozen after validation. Reused receipt references
+ // must not re-scan every physical book for each edge and anchor. Mutable
+ // test/legacy maps keep the exact uncached behavior.
+ if(!Object.isFrozen(books))return inferPackUncached(ref,books);
+ let cache=routeCaches.get(books);if(!cache){cache=new Map();routeCaches.set(books,cache);}
+ if(cache.has(ref))return cache.get(ref);
+ const result=inferPackUncached(ref,books);
+ if(cache.size>=8192)cache.delete(cache.keys().next().value);
+ cache.set(ref,result);return result;
+}
+function inferPackUncached(ref,books){
  if(typeof ref!=='string'||!books||ref.length>150)return null;
  // Explicit verified range ownership precedes heuristic legacy prefixes.
  for(const [id,pack] of Object.entries(books))for(const range of pack.heading_ranges??[]){
