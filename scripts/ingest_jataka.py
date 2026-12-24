@@ -1093,3 +1093,32 @@ def build_jataka_maha_nimi(raw,_crosswalk=None):
     if len(segments)!=165 or number!=4914 or range_count!=6 or marker_count!=2:raise ValueError('Incomplete Nimi scope')
     suttas=[dict(id=ref,chapter_id=cid,pali='නිමිජාතකං',sinhala='නිමි ජාතකය',english='Nimijātakaṃ',heading_anchor=native_anchor(file,(38,7)),anchor_origin='bjt_heading_fallback',segment_count=165,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=171,prose_rows=0,range_receipts=6,editorial_labels_excluded=2,recitation_markers_excluded=0)
+
+
+def build_jataka_maha_khandahala(raw,_crosswalk=None):
+    """Mahānipāta story 5: 170 native paired stanzas, no reconstructed ranges."""
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22'
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x.get('text')==t for x,t in zip((pages[p][lang]['entries'][i] for lang in ('pali','sinh')),texts))
+    if (book.get('filename')!=file or len(pages)!=73
+        or not exact(0,5,'heading',3,('මහානිපාතො','මහා නිපාතය'))
+        or not exact(56,7,'centered',1,('නිමිජාතකං චතුත්ථං.','සතරවන නිමි ජාතකය නිමි.'))
+        or not exact(57,0,'heading',2,('5. ඛණ්ඩහාලජාතකං.','5. ඛණ්ඩහාල ජාතකය'))
+        or not exact(72,10,'centered',1,('ඛණ්ඩහාලජාතකං පඤ්චමං.','පස්වැනි ඛණ්ඩහාල ජාතක යි.'))):
+        raise ValueError('Unexpected Mahānipāta Khaṇḍahāla boundaries')
+    cid='jat223-vagga-01';ref='jat223.5';segments=[];number=4914
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p in range(57,73):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Khaṇḍahāla lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if not (57,0)<pos<(72,10):continue
+            m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m or not n or int(m[1])!=number or int(n[1])!=number:
+                raise ValueError(f'Unaligned Khaṇḍahāla stanza {p}-{i}')
+            segments.append(dict(id=f'{ref}#s{number}',sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=number,pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos)))
+            number+=1
+    if len(segments)!=170 or number!=5084:raise ValueError('Incomplete Khaṇḍahāla scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='ඛණ්ඩහාලජාතකං',sinhala='ඛණ්ඩහාල ජාතකය',english='Khaṇḍahālajātakaṃ',heading_anchor=native_anchor(file,(57,0)),anchor_origin='bjt_heading_fallback',segment_count=170,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=170,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)

@@ -108,3 +108,7 @@ SENSE_OVERLAP={('jat222.4#s4762','jati'):'reviewed_lexical_sense_overlap',('jat2
 
 # Five faculties in Iti 44 are the physical sense faculties, not awakening faculties.
 SENSE_OVERLAP[('iti44#s04','five_faculties')]='reviewed_lexical_sense_overlap'
+
+# Khaṇḍahāla: Pu(pp)havatī is a city name, not a flower; the king attributes conventional discipline to the priest.
+SENSE_OVERLAP.update({(f'jat223.5#s{v}','flower'):'reviewed_lexical_sense_overlap' for v in (4914,4994,4995,4996,4997,4998,4999,5000,5016)})
+SENSE_OVERLAP[('jat223.5#s4915','dhamma')]='reviewed_lexical_sense_overlap'

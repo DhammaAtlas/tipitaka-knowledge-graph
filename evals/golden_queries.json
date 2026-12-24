@@ -4731,6 +4731,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "receipt-jat-maha-khandahala-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat223.5#s4914",
+        "collection": "jat-22-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat223.5#s4914",
+        "anchor": "kn-jat-22/57-1"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-khandahala-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat223.5#s5083",
+        "collection": "jat-22-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat223.5#s5083",
+        "anchor": "kn-jat-22/72-9"
+      }
+    },
+    {
+      "id": "directed-khandahala-ordinary-giving-ethical-condition",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "dana",
+        "to_concept": "good_destiny",
+        "collection": "jat-22-5",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "dana",
+          "conditions",
+          "good_destiny",
+          "jat223.5#s4933"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

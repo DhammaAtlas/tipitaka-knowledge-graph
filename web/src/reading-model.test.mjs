@@ -62,3 +62,15 @@ test('Mahājanaka editorial scope retains Sinhala parity on all nine reviewed cl
  assert.equal(scopes.length,9);
  for(const scope of scopes){const localized=editorialDisplay({editorial_scope:scope},'si');assert.match(localized.visibleScope,/[\u0d80-\u0dff]/);assert.equal(localized.originalScope,'');assert.equal(editorialDisplay({editorial_scope:scope},'en').visibleScope,scope);}
 });
+
+test('Khaṇḍahāla exact scoped Sinhala editorial text and source-first Pāli',async()=>{
+ const text=await readFile(new URL('../../graph/suttanipata_semantic_rules.tsv',import.meta.url),'utf8');
+ const scopes=text.split('\n').filter(line=>line.startsWith('jat223.5#')).map(line=>line.split('\t')[4]);
+ assert.equal(scopes.length,10);
+ for(const scope of scopes){
+  const edge={editorial_scope:scope,editorial_conditions:[scope]};
+  const si=editorialDisplay(edge,'si');assert.match(si.visibleScope,/[\u0d80-\u0dff]/);assert.doesNotMatch(si.visibleScope,/[A-Za-z]/);assert.equal(si.originalScope,'');assert.deepEqual(si.visibleConditions,[si.visibleScope]);assert.deepEqual(si.originalConditions,[]);
+  const pi=editorialDisplay(edge,'pi');assert.equal(pi.visibleScope,'');assert.equal(pi.originalScope,scope);assert.deepEqual(pi.originalConditions,[scope]);
+  assert.equal(editorialDisplay(edge,'en').visibleScope,scope);
+ }
+});

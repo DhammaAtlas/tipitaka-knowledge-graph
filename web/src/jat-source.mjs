@@ -748,3 +748,22 @@ export function buildJatakaMahaNimiMap(book){
  }
  if(next!==4914||map.size!==165||rangeCount!==6||markerCount!==2)bad();return map;
 }
+
+
+export function buildJatakaMahaKhandahalaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Mahānipāta Khaṇḍahāla alignment.');};
+ const pair=(p,i)=>['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries?.[i]);
+ const exact=(p,i,type,level,texts)=>pair(p,i).every((x,i)=>x?.type===type&&x?.level===level&&x?.text===texts[i]);
+ if(book?.filename!=='kn-jat-22'||book.pages?.length!==73||!exact(0,5,'heading',3,['මහානිපාතො','මහා නිපාතය'])||!exact(56,7,'centered',1,['නිමිජාතකං චතුත්ථං.','සතරවන නිමි ජාතකය නිමි.'])||!exact(57,0,'heading',2,['5. ඛණ්ඩහාලජාතකං.','5. ඛණ්ඩහාල ජාතකය'])||!exact(72,10,'centered',1,['ඛණ්ඩහාලජාතකං පඤ්චමං.','පස්වැනි ඛණ්ඩහාල ජාතක යි.']))bad();
+ const map=new Map();let next=4914;
+ for(let p=57;p<=72;p++){
+  const a=book.pages[p]?.pali?.entries,b=book.pages[p]?.sinh?.entries;if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   if((p===57&&i===0)||(p===72&&i>=10))continue;
+   const y=b[i],m=numbered.exec(x.text),n=numbered.exec(y.text);
+   if(x.type!=='gatha'||x.level!==1||y.type!=='paragraph'||!m||!n||m[1]!==n[1]||+m[1]!==next)bad();
+   const sutta_ref='jat223.5#s'+next++;map.set(sutta_ref,{sutta_ref,bjt_anchor:'kn-jat-22/'+p+'-'+i,pali:x.text,sinhala:y.text});
+  }
+ }
+ if(next!==5084||map.size!==170)bad();return map;
+}

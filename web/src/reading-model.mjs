@@ -1,3 +1,4 @@
+import {khandahalaScopesSi} from './khandahala-editorial-si.mjs';
 import {dhpScopesSi} from './dhp-editorial-si.mjs';
 import {tanhaScopesSi} from './tanha-editorial-si.mjs';
 import {inferPack,nativeAnchor} from './manifest.mjs';
@@ -22,6 +23,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  ...khandahalaScopesSi,
   "The Meghiya discourse names good friends, companions and inclination toward them as the first of five conditions for ripening immature liberation of mind. It is not a claim that companionship alone guarantees liberation.": "මේඝිය සූත්‍රයෙහි නොමුහු කළ චිත්තවිමුක්තිය මුහු කිරීමට උපකාර වන ධර්ම පහෙන් පළමුවැන්න ලෙස කලණ මිතුරන්, කලණ සමාගමය හා එයට නැමීම දක්වයි. මිතුරු සමාගමය පමණක් විමුක්තිය සහතික කරන බවක් නොකියයි.",
   "In this teaching a monk with good friends is expected to be virtuous and train in the disciplinary precepts. The relation reflects this qualified expectation, not a guarantee.": "මෙහි කලණ මිතුරන් ඇති මහණහු සිල්වත් වී ශික්ෂාපදයන්හි හික්මෙනු ඇතැයි අපේක්ෂා කෙරේ. සම්බන්ධය එම සන්දර්භයට සීමිතයි; සහතිකයක් නොවේ.",
   "The text calls good friendship a highly helpful external factor for a trainee and states that the monk with good friends develops wholesome qualities. Practice remains necessary.": "පුහුණු වන මහණහුට බොහෝ උපකාර වන බාහිර අංගයක් ලෙස කල්‍යාණ මිත්‍රත්වය දක්වමින් කලණ මිතුරන් ඇති මහණ කුසල් වඩන බව කියයි. ප්‍රතිපත්තිය තවමත් අවශ්‍යයි.",
@@ -157,6 +159,7 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  ...khandahalaScopesSi,
   ...dhpScopesSi,
   "The Meghiya discourse names good friends, companions and inclination toward them as the first of five conditions for ripening immature liberation of mind. It is not a claim that companionship alone guarantees liberation.": "මේඝිය සූත්‍රයෙහි නොමුහු කළ චිත්තවිමුක්තිය මුහු කිරීමට උපකාර වන ධර්ම පහෙන් පළමුවැන්න ලෙස කලණ මිතුරන්, කලණ සමාගමය හා එයට නැමීම දක්වයි. මිතුරු සමාගමය පමණක් විමුක්තිය සහතික කරන බවක් නොකියයි.",
   "In this teaching a monk with good friends is expected to be virtuous and train in the disciplinary precepts. The relation reflects this qualified expectation, not a guarantee.": "මෙහි කලණ මිතුරන් ඇති මහණහු සිල්වත් වී ශික්ෂාපදයන්හි හික්මෙනු ඇතැයි අපේක්ෂා කෙරේ. සම්බන්ධය එම සන්දර්භයට සීමිතයි; සහතිකයක් නොවේ.",
