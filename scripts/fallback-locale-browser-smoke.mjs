@@ -33,16 +33,17 @@ socket.addEventListener('message',async e=>{const m=JSON.parse(e.data);if(m.meth
 await command('Page.enable');await command('Page.bringToFront');await command('Fetch.enable',{patterns:[{urlPattern:prefix+'*'}]});await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
 
 const records=[];
+const editorialRecords=[];
 try{
  const token='fallback-cleanup-'+Date.now();
  const noWebGL=await command('Page.addScriptToEvaluateOnNewDocument',{source:`globalThis.__fallbackCleanupToken=${JSON.stringify(token)};const __canvasContext=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){if(['webgl','webgl2','experimental-webgl'].includes(kind))return null;return __canvasContext.call(this,kind,...args);};`});
  const locales=[['en','en','en'],['si','sinhala','si'],['pi','pali','pi-Sinh']];
- const controlsCopy=async({width,height,urlLang,language,htmlLang,selectionId=null})=>{
+ const controlsCopy=async({width,height,urlLang,language,htmlLang,selectionId=null,collection='ud'})=>{
    // React may remount the scene after an overview/receipt shard completes.
    // Read readiness and the *actual* localized notice in one browser task.
    // Persistent empty state times out; incorrect text, DOM or AX fails once
    // ready. Never retry a wrong notice or hidden partial renderer.
-   const state=await waitForLabelSnapshot(()=>evaluate(`(()=>{const host=document.querySelector('.scene'),labelLayer=document.querySelector('.scene-label-layer'),notice=document.querySelector('.webgl-fallback p'),open=document.querySelector('.webgl-fallback button'),app=document.querySelector('.sacred'),params=new URLSearchParams(location.search);const expected=${JSON.stringify({width,height,urlLang,language,htmlLang,selectionId,token})};if(globalThis.__fallbackCleanupToken!==expected.token||document.readyState==='loading'||innerWidth!==expected.width||innerHeight!==expected.height||document.documentElement?.lang!==expected.htmlLang||app?.dataset.labelLanguage!==expected.language||app?.dataset.loadingParts!=='0'||params.get('collection')!=='ud'||params.get('relation')!=='causal'||params.get('lang')!==expected.urlLang||!host||!notice||!open||!document.querySelector('.galaxy-fallback .semantic-svg-hit[data-edge-id]'))return null;if(expected.selectionId!==null&&document.querySelector('#graph-inspector')?.dataset.selectionId!==expected.selectionId)return null;if(expected.selectionId===null&&app.dataset.inspecting!=='false')return null;return {children:host.children.length,labels:labelLayer?.children.length??-1,nav:document.querySelectorAll('.scene-nav-info').length,canvas:document.querySelectorAll('.scene canvas').length,notice:notice.textContent,open:open.textContent,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1}})()`),{description:'fresh settled fallback and exact localized notice'});
+   const state=await waitForLabelSnapshot(()=>evaluate(`(()=>{const host=document.querySelector('.scene'),labelLayer=document.querySelector('.scene-label-layer'),notice=document.querySelector('.webgl-fallback p'),open=document.querySelector('.webgl-fallback button'),app=document.querySelector('.sacred'),params=new URLSearchParams(location.search);const expected=${JSON.stringify({width,height,urlLang,language,htmlLang,selectionId,token,collection})};if(globalThis.__fallbackCleanupToken!==expected.token||document.readyState==='loading'||innerWidth!==expected.width||innerHeight!==expected.height||document.documentElement?.lang!==expected.htmlLang||app?.dataset.labelLanguage!==expected.language||app?.dataset.loadingParts!=='0'||params.get('collection')!==expected.collection||params.get('relation')!=='causal'||params.get('lang')!==expected.urlLang||!host||!notice||!open||!document.querySelector('.galaxy-fallback .semantic-svg-hit[data-edge-id]'))return null;if(expected.selectionId!==null&&document.querySelector('#graph-inspector')?.dataset.selectionId!==expected.selectionId)return null;if(expected.selectionId===null&&app.dataset.inspecting!=='false')return null;return {children:host.children.length,labels:labelLayer?.children.length??-1,nav:document.querySelectorAll('.scene-nav-info').length,canvas:document.querySelectorAll('.scene canvas').length,notice:notice.textContent,open:open.textContent,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1}})()`),{description:'fresh settled fallback and exact localized notice'});
    assert.equal(state.children,0,'failed renderer must clear host DOM, not only hide its untranslated footer');assert.equal(state.labels,0);assert.equal(state.nav,0);assert.equal(state.canvas,0);assert.equal(state.overflow,false);
    assert.equal(state.notice,t(language,'webglUnavailable'));assert.equal(state.open,t(language,'openInspector'));
    const ax=await command('Accessibility.getFullAXTree');
@@ -64,6 +65,35 @@ try{
    await controlsCopy({...localeState,selectionId:hit.id}); records.push({width,height,urlLang,key:code,ref:edge.sutta_ref,cleanHost:true,cleanAX:true,exactBilingual:true});console.log('Fallback locale/keyboard/AX exact PASS',width,urlLang,edge.sutta_ref);
   }
  }
+ // The Dhammapada editorial scope used to fall through to the English-only
+ // disclosure, even in Sinhala. Select the exact directed verified claim
+ // at desktop and mobile in all three locales; preserve original receipts.
+ const dhp=verified.edges.find(e=>e.source_id==='akusala'&&e.target_id==='dukkha'&&e.relation_type==='causes'&&e.sutta_ref==='dhp69');
+ assert.ok(dhp?.editorial_scope);
+ const {dhpScopesSi}=await import('../web/src/dhp-editorial-si.mjs');
+ const expectedSi=dhpScopesSi[dhp.editorial_scope];assert.ok(expectedSi);
+ const id=JSON.stringify([dhp.source_id,dhp.relation_type,dhp.target_id,dhp.sutta_ref]);
+ for(const [width,height,mobile] of [[1440,900,false],[390,844,true]]){
+  await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
+  for(const [urlLang,language,htmlLang] of locales){
+   await command('Page.navigate',{url:new URL('?collection=dhp&relation=causal&lang='+urlLang,base).href});
+   const localeState={width,height,urlLang,language,htmlLang,collection:'dhp'};await controlsCopy(localeState);
+   const find=`[...document.querySelectorAll('.semantic-svg-hit[data-edge-id]')].find(n=>n.dataset.edgeId===${JSON.stringify(id)})`;
+   await wait(`Boolean(${find})`);
+   assert.equal(await evaluate(`(()=>{const p=${find};p.focus();return document.activeElement===p})()`),true);
+   await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+   await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+   await wait(`document.querySelector('#graph-inspector')?.dataset.selectionId===${JSON.stringify(id)} && document.querySelector('[data-receipt-ref]')?.dataset.receiptRef==='dhp69' && Boolean(document.querySelector('.reading-pair blockquote[lang="si"]')) && Boolean(document.querySelector('.reader-editorial'))`);
+   const note=await evaluate(`(()=>{const n=document.querySelector('.reader-editorial');return {visible:[...n.querySelectorAll(':scope > p')].map(x=>x.textContent),original:n.querySelector('details p[lang="en"]')?.textContent??null,originalOpen:n.querySelector('details')?.open??false,si:document.querySelector('.reading-pair blockquote[lang="si"]').textContent,pi:document.querySelector('.reading-pair blockquote[lang="pi-Sinh"]').textContent,first:document.querySelector('.reading-pair').dataset.firstLanguage}})()`);
+   assert.equal(note.si,dhp.evidence_quote_sinhala);assert.equal(note.pi,dhp.evidence_quote_pali);
+   if(urlLang==='si'){assert.ok(note.visible.includes(expectedSi));assert.doesNotMatch(expectedSi,/[A-Za-z]/);assert.equal(note.original,null);}
+   else if(urlLang==='en'){assert.ok(note.visible.includes(dhp.editorial_scope));assert.equal(note.original,null);}
+   else {assert.equal(note.original,dhp.editorial_scope);assert.equal(note.originalOpen,false);assert.equal(note.visible.length,0);}
+   assert.equal(note.first,urlLang==='si'?'sinhala':'pali');
+   await controlsCopy({...localeState,selectionId:id});editorialRecords.push({width,urlLang,ref:'dhp69',exact:true,noOverflow:true});
+   console.log('Dhp69 exact editorial receipt PASS',width,urlLang);
+  }
+ }
  await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:noWebGL.identifier});assert.deepEqual(errors,[]);assert.ok(requests>0);
- console.log(JSON.stringify({fallbackCleanup:true,records,fixtureRequests:requests}));
+ console.log(JSON.stringify({fallbackCleanup:true,records,editorialRecords,fixtureRequests:requests}));
 }finally{socket.close();}
