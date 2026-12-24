@@ -112,3 +112,9 @@ test('all-collection comparison fits the unchanged MCP transport cap without los
  const small={...orig,texts:{'book-0':texts['book-0']}};
  assert.equal(boundComparisonSamples(small),small);
 });
+
+test('sixth ontology aliases remain independently ranked and normalized',()=>{
+ const pairs=[['pañcindriya','five_faculties'],['pañcabala','five_powers'],['pañcanīvaraṇa','five_hindrances'],['sotāpatti','stream_entry'],['sakadāgāmī','once_returning'],['anāgāmī','non_returning'],['asaṅkhata','unconditioned'],['macchariya','miserliness'],['kalyāṇamittatā','good_friendship'],['sikkhāpada','training_precepts'],['adhisīla','higher_virtue'],['adhicitta','higher_mind']];
+ const search=searchIndex(pairs.map(([q,id])=>entity(id,id,id,'canonical')));
+ for(const [q,id] of pairs){assert.equal(search(q)[0]?.id,id);assert.equal(search(q.normalize('NFD').replace(/\p{M}/gu,''))[0]?.id,id);}
+});

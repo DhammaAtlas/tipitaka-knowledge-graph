@@ -1,5 +1,18 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  five_faculties:["pañcindriya", "pancindriya", "pañcindriyāni"],
+  five_powers:["pañcabala", "pancabala", "pañca balāni"],
+  five_hindrances:["pañcanīvaraṇa", "pancanivarana"],
+  stream_entry:["sotāpatti", "sotapatti", "sotāpanna", "sotapanna"],
+  once_returning:["sakadāgāmī", "sakadagami"],
+  non_returning:["anāgāmī", "anagami", "anāgāmitā"],
+  unconditioned:["asaṅkhata", "asankhata"],
+  miserliness:["macchariya", "macchera"],
+  good_friendship:["kalyāṇamittatā", "kalyanamittata", "kalyāṇamitta"],
+  training_precepts:["sikkhāpada", "sikkhapada"],
+  higher_virtue:["adhisīla", "adhisila"],
+  higher_mind:["adhicitta"],
+
   dependent_origination:["paṭiccasamuppāda","paticcasamuppada"],
   five_aggregates:["pañcakkhandha", "pancakkhandha"],
   renunciation:["nekkhamma"],

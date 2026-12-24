@@ -18,9 +18,9 @@ class OntologyHeadwordTest(unittest.TestCase):
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':b[0]},key),(True,True))
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':a[0],'sinhala':''},key),(True,False))
                 self.assertEqual(mention_sides(pack.adapter,{'id':'fixture','pali':'','sinhala':b[0]},key),(False,True))
-        self.assertEqual(len(CANONICAL_TERMS),119)
-        self.assertEqual(set(NEW_LABELS),{'rupa','sanna','upekkha','kamacchanda','sloth_torpor','restlessness_remorse','right_view','wrong_view','right_intention','awakening_factors','noble_truths','eightfold_path','fetters','karuna','mudita','hiri','ottappa','piti','passaddhi','clear_comprehension','asava','vimutti','right_speech','identity_view','attachment_to_rites','conceit','sensual_lust','restlessness','mindfulness_foundations','bases_of_spiritual_power','emptiness','signlessness','right_endeavour','five_aggregates','renunciation','insight','calm_meditation','disenchantment','dispassion','latent_tendencies','analytical_knowledges','body_mindfulness','origin_suffering','cessation_suffering','dependent_origination'})
-        self.assertEqual(set(EXACT_FORMS)-set(NEW_LABELS),{'consciousness','name_form','sense_bases','clinging','energy','ill_will','doubt','patience','i_am_conceit','mindfulness_of_breath'})
+        self.assertEqual(len(CANONICAL_TERMS),131)
+        self.assertEqual(set(NEW_LABELS),{'rupa','sanna','upekkha','kamacchanda','sloth_torpor','restlessness_remorse','right_view','wrong_view','right_intention','awakening_factors','noble_truths','eightfold_path','fetters','karuna','mudita','hiri','ottappa','piti','passaddhi','clear_comprehension','asava','vimutti','right_speech','identity_view','attachment_to_rites','conceit','sensual_lust','restlessness','mindfulness_foundations','bases_of_spiritual_power','emptiness','signlessness','right_endeavour','five_aggregates','renunciation','insight','calm_meditation','disenchantment','dispassion','latent_tendencies','analytical_knowledges','body_mindfulness','origin_suffering','cessation_suffering','dependent_origination','five_faculties','five_powers','five_hindrances','stream_entry','once_returning','good_friendship','training_precepts','higher_virtue','higher_mind'})
+        self.assertEqual(set(EXACT_FORMS)-set(NEW_LABELS),{'consciousness','name_form','sense_bases','clinging','energy','ill_will','doubt','patience','i_am_conceit','mindfulness_of_breath','non_returning','unconditioned','miserliness'})
         self.assertTrue(all(key in CANONICAL_PROMOTIONS for key in set(EXACT_FORMS)-set(NEW_LABELS)))
 
     def test_exact_headwords_do_not_match_unreviewed_compounds_or_glosses(self):
@@ -67,7 +67,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertEqual({graph['record_metadata'][ref]['collection'] for ref,term in accepted if term=='sense_bases'},{'ud'})
         self.assertEqual(report['integrity_audit']['status'],'passed')
         self.assertEqual(report['total_exact_receipts'],13662)
-        self.assertEqual(report['node_tiers']['canonical'],119)
+        self.assertEqual(report['node_tiers']['canonical'],131)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
 
@@ -121,12 +121,31 @@ class OntologyHeadwordTest(unittest.TestCase):
             self.assertNotIn((ref,key),accepted)
         for key,pali,sinhala in [('origin_suffering','සමුදයො','දුක්ඛසමුදය'),('cessation_suffering','නිරොධො','දුක්ඛනිරෝධයැ'),('dependent_origination','පටිච්ච','ප්රතීත්යසමුත්පාදය'),('five_aggregates','ඛන්ධා','පඤ්චස්කන්ධයෝ'),('calm_meditation','උපසමො','චිත්තසමථයෙහි'),('dispassion','විරාගිතා','විරාගය')]:
             self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':pali,'sinhala':sinhala},key),(False,True))
-        self.assertEqual(report['node_tiers'],{'canonical':119,'contextual_phrase':85})
+        self.assertEqual(report['node_tiers'],{'canonical':131,'contextual_phrase':82})
         expected={'five_aggregates':6,'renunciation':17,'insight':2,'calm_meditation':6,'disenchantment':9,'dispassion':9,'latent_tendencies':4,'analytical_knowledges':3,'body_mindfulness':1,'origin_suffering':5,'cessation_suffering':4,'dependent_origination':3}
         self.assertEqual({k:report['ontology_headword_coverage']['targets'][k]['verified_mentions'] for k in expected},expected)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==119 for c in report['collections'].values()))
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==131 for c in report['collections'].values()))
         sem={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in graph['edges']}
         for k in [('snp3.6#s47','buddha','latent_tendencies','quells'),('thag60.1#s21','five_aggregates','anatta','described_as'),('iti37#s05','calm_meditation','ending_suffering','leads_to')]:
+            self.assertEqual(sem[k]['evidence_gate'],'reviewed_bilingual_fingerprint')
+            self.assertTrue(sem[k]['editorial_conditions'])
+            self.assertNotIn((k[0],k[2],k[1],k[3]),sem)
+
+    def test_sixth_expansion_exact_scope_and_reviewed_direction(self):
+        graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
+        report=json.loads((ROOT/'graph/verification_report.json').read_text())
+        accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
+        expected=[('ud5.5#s23','five_faculties'),('ud5.5#s23','five_powers'),('snp1.1#s17','five_hindrances'),('dhp178','stream_entry'),('ud5.5#s24','once_returning'),('iti1#s02','non_returning'),('ud8.3#s03','unconditioned'),('dhp242','miserliness'),('iti17#s02','good_friendship'),('khp2#s01','training_precepts'),('vv7.10#s41','higher_virtue'),('thag10.7#s05','higher_mind')]
+        self.assertLessEqual(set(expected),accepted)
+        counts={'five_faculties':1,'five_powers':1,'five_hindrances':3,'stream_entry':6,'once_returning':5,'non_returning':9,'unconditioned':11,'miserliness':12,'good_friendship':10,'training_precepts':29,'higher_virtue':2,'higher_mind':1}
+        self.assertEqual({k:report['ontology_headword_coverage']['targets'][k]['verified_mentions'] for k in counts},counts)
+        self.assertNotIn(('iti44#s04','five_faculties'),accepted) # physical sense faculties, not spiritual group
+        self.assertNotIn(('iti14#s02','five_hindrances'),accepted) # ignorance as single obstruction
+        self.assertEqual(report['node_tiers'],{'canonical':131,'contextual_phrase':82})
+        for k,pali,sinhala in [('five_faculties','ඉන්ද්රියානි','පස් ඉඳුරෝ'),('five_powers','බලානි','පස් බල'),('five_hindrances','නීවරණෙ','පඤ්චනීවරණයන්')]:
+            self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':pali,'sinhala':sinhala},k),(False,True))
+        sem={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in graph['edges']}
+        for k in [('ud4.1#s07','good_friendship','vimutti','conditions'),('ud4.1#s13','good_friendship','sila','conditions'),('iti17#s02','good_friendship','kusala','conditions'),('iti17#s02','good_friendship','akusala','restrains'),('iti26#s02','miserliness','dana','hinders')]:
             self.assertEqual(sem[k]['evidence_gate'],'reviewed_bilingual_fingerprint')
             self.assertTrue(sem[k]['editorial_conditions'])
             self.assertNotIn((k[0],k[2],k[1],k[3]),sem)

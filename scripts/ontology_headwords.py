@@ -1,4 +1,4 @@
-"""Reviewed lexical entries for the 119-headword ontology.
+"""Reviewed lexical entries for the 131-headword ontology.
 A match records lexical attestation, not co-reference or doctrinal identity.
 Forms are exact normalized whole tokens, including selected inflections and
 unambiguous attested compounds. Pāli and Sinhala must match independently.
@@ -88,6 +88,10 @@ _RAW_PHRASES.update({'five_aggregates': (('පඤ්චක්ඛන්ධා', '
 NEW_LABELS['dependent_origination']=('පටිච්චසමුප්පාද','ප්‍රතීත්‍යසමුත්පාදය','Dependent origination')
 _RAW_PHRASES['dependent_origination']=(('පටිච්චසමුප්පාදං',),('ප්රතීත්යසමුත්පාදය','පිළිසසමුපාව'))
 
+# Sixth expansion: reviewed exact doctrinal headwords.
+NEW_LABELS.update({'five_faculties': ('පඤ්චින්ද්\u200dරියානි', 'පස් ඉඳුරු', 'Five spiritual faculties'), 'five_powers': ('පඤ්චබලානි', 'පස් බල', 'Five spiritual powers'), 'five_hindrances': ('පඤ්චනීවරණ', 'පංචනීවරණ', 'Five hindrances'), 'stream_entry': ('සොතාපත්ති', 'සෝවාන් වීම', 'Stream-entry'), 'once_returning': ('සකදාගාමි', 'සකෘදාගාමීත්වය', 'Once-returning'), 'good_friendship': ('කල්\u200dයාණමිත්තතා', 'කල්\u200dයාණ මිත්\u200dරත්වය', 'Good spiritual companionship'), 'training_precepts': ('සික්ඛාපද', 'ශික්ෂාපද', 'Training precepts'), 'higher_virtue': ('අධිසීල', 'අධිශීලය', 'Higher virtue'), 'higher_mind': ('අධිචිත්ත', 'අධිචිත්තය', 'Higher mind training')})
+_RAW_PHRASES.update({'five_faculties': (('පඤ්චින්ද්රියානි',), ('පස් ඉඳුරෝ',)), 'five_powers': (('පඤ්චබලානි',), ('පස් බල',)), 'five_hindrances': (('පඤ්චනීවරණෙ', 'නීවරණෙ පහාය පඤ්ච'), ('පඤ්චනීවරණයන්', 'පඤ්චනීවරණයෙන්')), 'stream_entry': (('සොතාපත්තිඵලං', 'සොතාපන්නො', 'සොතාපත්තිඵලසච්ඡිකිරියාය', 'සොතාපන්නා'), ('සෝවාන් පලය', 'සෝවාන් ඵලය', 'සෝවාන්', 'සෝවාන්වූ', 'සෝවාන්වීමි')), 'once_returning': (('සකදාගාමි', 'සකදාගාමිඵලසච්ඡිකිරියාය', 'සකදාගාමිනියො', 'සකදාගාමිඵලෙ', 'සකදාගාමිනී'), ('සෙදැගැමි', 'සකෘදාගාමී ඵලයෙහි', 'සෙදගැමිනියක්')), 'non_returning': (('අනාගාමී', 'අනාගාමිඵලසච්ඡිකිරියාය', 'අනාගාමිනියො', 'අනාගාමිතාය', 'අනාගාමිතායා'), ('අනැඟැමි', 'අනැගැමි', 'අනාගාමිභාවය')), 'unconditioned': (('අසඞ්ඛතං', 'අසඞ්ඛත'), ('අසංස්කෘත', 'අසඞ්ඛත', 'අසඞ්ඛතධාතු')), 'miserliness': (('මච්ඡෙරං', 'මච්ඡෙරමලං', 'මච්ඡෙරමලඤ්ච', 'මච්ඡරියයුත්තා', 'මච්ඡරියෙන', 'මච්ඡෙරෙන', 'මච්ඡෙරා', 'වීතමච්ඡෙරො'), ('මසුරුබව', 'මසුරු මල', 'මසුරුමල', 'මසුරුමලද', 'මාත්සර්ය්යයෝත්', 'මාත්සර්ය්යය', 'මාත්සර්ය්ය', 'මසුරුකමින්', 'මසුරුකමත්', 'මසුරුකම')), 'good_friendship': (('කල්යාණමිත්තො', 'කල්යාණමිත්තස්සෙතං', 'කල්යාණමිත්තතා', 'කල්යාණමිත්තම්හි', 'කල්යාණමිත්තෙ'), ('කලණමිතුරන්', 'කලණ මිතුරන්', 'කල්යාණ මිත්රයන්', 'කල්යාණමිත්රයන්', 'කල්යාණමිත්රයන්ගේ', 'කලණමිතුරා', 'කල්යාණමිත්ර')), 'training_precepts': (('සික්ඛාපදෙසු', 'සික්ඛාපදං', 'වෙරමණීසික්ඛාපදං', 'සික්ඛාපදා', 'සික්ඛාපදෙ', 'අඛණ්ඩසික්ඛාපදා', 'සික්ඛාපදානං', 'පඤ්චසික්ඛාපදෙ'), ('සිකපදයන්හි', 'ශික්ෂාපදයන්හි', 'සිකපදයෙක්', 'ශික්ෂාපදයන්', 'සිකපදය', 'සිඛපද', 'සිකපද', 'සිකපදයන්ගේ', 'පස්සිකපද')), 'higher_virtue': (('අධිසීලෙ',), ('අධිශීලයෙහි', 'අධිශීලයෙන්')), 'higher_mind': (('අධිචිත්තෙ',), ('අධිචිත්තයෙහි',))})
+
 PHRASE_FORMS={k:tuple(tuple(tuple(tokens(x)) for x in forms) for forms in pair) for k,pair in _RAW_PHRASES.items()}
 def phrase_match(value, variants):
     words=tuple(tokens(value))
@@ -101,3 +105,6 @@ EXACT_FORMS.update({k:tuple(tuple(dict.fromkeys(t for phrase in forms for t in p
 # Saññā in this Jātaka stanza means the agreed signal rather than perception
 # or recognition as a mental faculty. Preserve the lexical candidate for review.
 SENSE_OVERLAP={('jat222.4#s4762','jati'):'reviewed_lexical_sense_overlap',('jat222.4#s4772','magga'):'reviewed_lexical_sense_overlap',('jat221.3#s4675','pandita'):'reviewed_lexical_sense_overlap',('jat221.3#s4679','dhamma'):'reviewed_lexical_sense_overlap',('jat2.61#s277','sanna'):'reviewed_lexical_sense_overlap',('jat220.2#s4489','wheel'):'reviewed_lexical_sense_overlap',('jat220.2#s4555','sangha'):'reviewed_lexical_sense_overlap',('jat220.2#s4556','sangha'):'reviewed_lexical_sense_overlap',('jat220.2#s4492','jati'):'reviewed_lexical_sense_overlap',('jat220.2#s4525','jati'):'reviewed_lexical_sense_overlap',('jat220.2#s4484','citta'):'reviewed_lexical_sense_overlap',('jat220.2#s4593','citta'):'reviewed_lexical_sense_overlap'}
+
+# Five faculties in Iti 44 are the physical sense faculties, not awakening faculties.
+SENSE_OVERLAP[('iti44#s04','five_faculties')]='reviewed_lexical_sense_overlap'

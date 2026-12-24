@@ -4689,6 +4689,48 @@
         "ref": "jat222.4#s4913",
         "anchor": "kn-jat-22/56-6"
       }
+    },
+    {
+      "id": "search-sixth-pancindriya",
+      "tool": "search_concepts",
+      "args": {
+        "query": "pancindriya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "five_faculties"
+      }
+    },
+    {
+      "id": "search-sixth-kalyanamitta",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kalyanamittata"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "good_friendship"
+      }
+    },
+    {
+      "id": "path-sixth-good-friendship-wholesome",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "good_friendship",
+        "to_concept": "kusala",
+        "directed": true,
+        "collection": "iti"
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "good_friendship",
+          "conditions",
+          "kusala",
+          "iti17#s02"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

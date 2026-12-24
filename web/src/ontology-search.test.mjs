@@ -32,6 +32,7 @@ const expected=[
  ["cessation_suffering", "dukkhanirodha", "දුක්ඛ නිරෝධය"],
  ["dependent_origination", "paṭiccasamuppāda", "ප්‍රතීත්‍යසමුත්පාදය"],
 
+ ['five_faculties','pañcindriya','පස් ඉඳුරු'],['five_powers','pañcabala','පස් බල'],['five_hindrances','pañcanīvaraṇa','පංචනීවරණ'],['stream_entry','sotāpatti','සෝවාන් වීම'],['once_returning','sakadāgāmī','සකෘදාගාමීත්වය'],['good_friendship','kalyāṇamittatā','කල්‍යාණ මිත්‍රත්වය'],['training_precepts','sikkhāpada','ශික්ෂාපද'],['higher_virtue','adhisīla','අධිශීලය'],['higher_mind','adhicitta','අධිචිත්තය'],['non_returning','anāgāmī','අනාගාමීත්වය'],['unconditioned','asaṅkhata','අසංස්කෘතය'],['miserliness','macchariya','මසුරුකම'],
 ];
 test('promoted and added canonical headwords remain searchable in all scripts',()=>{
  for(const [id,roman,sinhala] of expected){

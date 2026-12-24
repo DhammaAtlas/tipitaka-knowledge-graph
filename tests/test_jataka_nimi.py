@@ -42,8 +42,8 @@ class NimiTest(unittest.TestCase):
         graph=json.loads((root/'graph/verified_graph.json').read_text())
         bucket=report['collections']['jat-22-4']
         self.assertEqual(bucket['receipt_count'],165)
-        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],119)
-        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],119*165)
+        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],131)
+        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],131*165)
         self.assertEqual(bucket['lexical_mentions'],118)
         self.assertEqual(bucket['semantic']['edges_with_receipts'],14)
         rows={r['id']:r for r in build_jataka_maha_nimi(self.raw)['segments']}

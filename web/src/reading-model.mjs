@@ -21,6 +21,12 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  "The Meghiya discourse names good friends, companions and inclination toward them as the first of five conditions for ripening immature liberation of mind. It is not a claim that companionship alone guarantees liberation.": "මේඝිය සූත්‍රයෙහි නොමුහු කළ චිත්තවිමුක්තිය මුහු කිරීමට උපකාර වන ධර්ම පහෙන් පළමුවැන්න ලෙස කලණ මිතුරන්, කලණ සමාගමය හා එයට නැමීම දක්වයි. මිතුරු සමාගමය පමණක් විමුක්තිය සහතික කරන බවක් නොකියයි.",
+  "In this teaching a monk with good friends is expected to be virtuous and train in the disciplinary precepts. The relation reflects this qualified expectation, not a guarantee.": "මෙහි කලණ මිතුරන් ඇති මහණහු සිල්වත් වී ශික්ෂාපදයන්හි හික්මෙනු ඇතැයි අපේක්ෂා කෙරේ. සම්බන්ධය එම සන්දර්භයට සීමිතයි; සහතිකයක් නොවේ.",
+  "The text calls good friendship a highly helpful external factor for a trainee and states that the monk with good friends develops wholesome qualities. Practice remains necessary.": "පුහුණු වන මහණහුට බොහෝ උපකාර වන බාහිර අංගයක් ලෙස කල්‍යාණ මිත්‍රත්වය දක්වමින් කලණ මිතුරන් ඇති මහණ කුසල් වඩන බව කියයි. ප්‍රතිපත්තිය තවමත් අවශ්‍යයි.",
+  "A trainee with good friends is described as abandoning unwholesome qualities. Good friendship supports this practice, not automatic elimination.": "කලණ මිතුරන් ඇති ශෛක්ෂ මහණ අකුසල් පහ කරන බව මෙහි විස්තර කෙරේ. කල්‍යාණ මිත්‍රත්වය එම ප්‍රතිපත්තියට උපකාරයකි; අකුසල් ඉබේ නැතිවන බවක් නොකියයි.",
+  "The discourse contrasts knowing the fruit of sharing with eating without sharing; the stain of miserliness overwhelms the mind in the latter situation. This is not a sole-cause claim.": "බෙදා දීමේ අනුසස් දැනීමත් නොබෙදා වළඳීමත් මෙහි සැසඳෙයි; දෙවැන්නෙහි මසුරු මල සිත මැඩ ගෙන සිටින බව කියයි. එය එකම හේතුව බවක් නොකියයි.",
+
   "Sakka says misconduct leads to hell regardless of the four social classes named. The scope is the warning about unrighteous conduct, not a statement that inherited status determines rebirth.": "සිව්කුලයෙන් කවර කුලයක වුවද අධර්මයෙහි හැසිරීම නිරයට මඟ පාදන බව සක් දෙවිඳු කියයි. උපන් කුලය විසින් පුනරුත්පත්තිය තීරණය කරන බවක් මෙයින් නොකියයි.",
   "In the contrasting clause Sakka says those of all four classes attain cessation through practising the highest Dhamma. The BJT Sinhala explicitly glosses this as seeing Nibbāna; do not extend it to every act of conventional piety.": "සිව්කුලයේ සියල්ලන් උතුම් ධර්මයෙහි හැසිරීමෙන් නිරෝධයට පත්වන බව සක් දෙවිඳු කියයි. බුද්ධ ජයන්ති සිංහල පෙළ මෙය නිවන් දැකීම ලෙස පැහැදිලි කරයි; සෑම පුණ්‍ය ක්‍රියාවකටම එම අර්ථය නොදෙන්න.",
   "Mātali attributes the depicted bad destination to the strong harming and abusing the weak and thereby accumulating wrongdoing. This is the stated moral account in Nimi's journey, not independent evidence of the destination.": "බලවතුන් දුබලයන්ට හිංසා හා පරිභව කොට පව් රැස් කිරීම නිසා පෙන්වන දුගතිය ලැබෙන බව මාතලී කියයි. මෙය නිමි රජුගේ ගමනෙහි දැක්වෙන සදාචාර විස්තරයකි; එම ගතිය පිළිබඳ ස්වාධීන සාධකයක් නොවේ.",
@@ -150,6 +156,12 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  "The Meghiya discourse names good friends, companions and inclination toward them as the first of five conditions for ripening immature liberation of mind. It is not a claim that companionship alone guarantees liberation.": "මේඝිය සූත්‍රයෙහි නොමුහු කළ චිත්තවිමුක්තිය මුහු කිරීමට උපකාර වන ධර්ම පහෙන් පළමුවැන්න ලෙස කලණ මිතුරන්, කලණ සමාගමය හා එයට නැමීම දක්වයි. මිතුරු සමාගමය පමණක් විමුක්තිය සහතික කරන බවක් නොකියයි.",
+  "In this teaching a monk with good friends is expected to be virtuous and train in the disciplinary precepts. The relation reflects this qualified expectation, not a guarantee.": "මෙහි කලණ මිතුරන් ඇති මහණහු සිල්වත් වී ශික්ෂාපදයන්හි හික්මෙනු ඇතැයි අපේක්ෂා කෙරේ. සම්බන්ධය එම සන්දර්භයට සීමිතයි; සහතිකයක් නොවේ.",
+  "The text calls good friendship a highly helpful external factor for a trainee and states that the monk with good friends develops wholesome qualities. Practice remains necessary.": "පුහුණු වන මහණහුට බොහෝ උපකාර වන බාහිර අංගයක් ලෙස කල්‍යාණ මිත්‍රත්වය දක්වමින් කලණ මිතුරන් ඇති මහණ කුසල් වඩන බව කියයි. ප්‍රතිපත්තිය තවමත් අවශ්‍යයි.",
+  "A trainee with good friends is described as abandoning unwholesome qualities. Good friendship supports this practice, not automatic elimination.": "කලණ මිතුරන් ඇති ශෛක්ෂ මහණ අකුසල් පහ කරන බව මෙහි විස්තර කෙරේ. කල්‍යාණ මිත්‍රත්වය එම ප්‍රතිපත්තියට උපකාරයකි; අකුසල් ඉබේ නැතිවන බවක් නොකියයි.",
+  "The discourse contrasts knowing the fruit of sharing with eating without sharing; the stain of miserliness overwhelms the mind in the latter situation. This is not a sole-cause claim.": "බෙදා දීමේ අනුසස් දැනීමත් නොබෙදා වළඳීමත් මෙහි සැසඳෙයි; දෙවැන්නෙහි මසුරු මල සිත මැඩ ගෙන සිටින බව කියයි. එය එකම හේතුව බවක් නොකියයි.",
+
   ...tanhaScopesSi,
   ...backfillConditionsSi,
   "Saṅkha reasons that withholding a gift from someone worthy of it would cost him merit.": "දක්ෂිණාර්හයකු දැකත් දන් නොදුනහොත් පිනෙන් පිරිහෙන බව සංඛ සිතයි.",
