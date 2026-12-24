@@ -6,7 +6,7 @@ import {JOURNEYS} from '../web/src/journeys.mjs';
 import {bookOf} from '../web/src/logic.mjs';
 import {canonicalId} from '../web/src/canonical-books.mjs';
 import {decodeViewerCore} from '../web/src/core-transport.mjs';
-import {startBrowserFrameProbe,summarizeFrameProbe,assertFrameRegression,assertClickRegression,REGRESSION_BOUNDS} from './browser-frame-metrics.mjs';
+import {startBrowserFrameProbe,summarizeFrameProbe,assertFrameRegression,assertClickRegression,summarizeLongTasks,assertClickLongTasks,REGRESSION_BOUNDS} from './browser-frame-metrics.mjs';
 import {readBrowserLabels,readBrowserFallback,waitForLabelSnapshot} from './browser-label-snapshot.mjs';
 const root=new URL('../',import.meta.url);
 const base=process.env.TIPITAKA_URL??'http://127.0.0.1:4317/';
@@ -50,12 +50,17 @@ async function finishProbe(name,phase,{selectionId=null,durationMs=1800}={}){
  // Let the page run without repeated CDP polling during the sample.
  await new Promise(r=>setTimeout(r,durationMs+150));
  await wait("window.__tipitakaFrameProbe?.done"+(selectionId===null?'':"&&Number.isFinite(window.__tipitakaFrameProbe?.click?.frameCallbackMs)"));
- const raw=await evaluate("(()=>{const p=window.__tipitakaFrameProbe;return {result:p.result,click:p.click,context:{width:innerWidth,height:innerHeight,devicePixelRatio,webglCanvas:Boolean(document.querySelector('.scene canvas')&&!document.querySelector('.galaxy-fallback')),view:document.querySelector('.scene')?.dataset.armillaryView??null,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,userAgent:navigator.userAgent}}})()");
- const summary=summarizeFrameProbe(raw.result),record={name,phase,...raw.context,...summary,click:raw.click};
+ const raw=await evaluate("(()=>{const p=window.__tipitakaFrameProbe;p.flushLongTasks();return {result:p.result,click:p.click,longTasks:p.longTasks,longTaskSupported:p.longTaskSupported,clickedAt:p.clickedAt,context:{width:innerWidth,height:innerHeight,devicePixelRatio,webglCanvas:Boolean(document.querySelector('.scene canvas')&&!document.querySelector('.galaxy-fallback')),view:document.querySelector('.scene')?.dataset.armillaryView??null,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,userAgent:navigator.userAgent}}})()");
+ const summary=summarizeFrameProbe(raw.result);
+ assert.equal(raw.longTaskSupported,true,'Native Chromium Long Task API required');
+ const longTasks=summarizeLongTasks(raw.longTasks,raw.clickedAt);
+ const record={name,phase,...raw.context,...summary,click:raw.click,longTasks};
  performanceRecords.push(record);
  console.log('Chromium RAF callback timing (not GPU paint or FPS guarantee)',JSON.stringify(record));
  assertFrameRegression(summary,phase);
- if(selectionId!==null)assertClickRegression(raw.click,selectionId);
+ if(selectionId!==null){assertClickRegression(raw.click,selectionId);
+   if(raw.context.webglCanvas)assertClickLongTasks(longTasks,selectionId);
+ }
  await evaluate("window.__tipitakaFrameProbe?.cleanup();true");
  return record;
 }
@@ -84,6 +89,13 @@ try{
  assert.equal(await evaluate("document.querySelector('.scene').dataset.decorativeStarBatches"),'1');
  assert.equal(await evaluate("document.querySelector('.scene').dataset.decorativeDustBatches"),'1');
  assert.ok(await evaluate("Number(document.querySelector('.scene').dataset.decorativeStars)>0"));
+ await wait("Number(document.querySelector('.scene').dataset.canonicalOrbInstances)>0&&Number(document.querySelector('.scene').dataset.renderFrame)>0");
+ const batched=await evaluate("(()=>{const d=document.querySelector('.scene').dataset;return {instances:Number(d.canonicalOrbInstances),eligible:Number(d.eligibleCanonical),drawObjects:Number(d.canonicalOrbDrawObjects),frame:Number(d.renderFrame),calls:Number(d.renderDrawCalls),triangles:Number(d.renderTriangles),points:Number(d.renderPoints),lines:Number(d.renderLines),geometries:Number(d.renderGeometries),textures:Number(d.renderTextures)}})()");
+ assert.equal(batched.instances,batched.eligible,'canonical macro orb instances must cover every eligible entity');
+ assert.ok(batched.drawObjects>0&&batched.drawObjects<=4,'canonical spheres use no more than four material/geometry batch draws');
+ assert.ok(Object.values(batched).every(Number.isFinite)&&batched.calls>0&&batched.triangles>0);
+ console.log('Native renderer.info and verified canonical orb batch',JSON.stringify(batched));
+
 
  for(const [width,height,mobile] of dimensions){
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await wait("window.innerWidth==="+width);
@@ -149,8 +161,27 @@ try{
  assert.ok(await evaluate("Number(document.querySelector('.scene').dataset.headingBatchDrawObjects)")<=2);
  assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.filamentBatchDrawObjects)"),2);
  assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.filamentBatchCurves)"),await evaluate("Number(document.querySelector('.sacred').dataset.visibleAttestations)"));
+ // Actual projected sphere proxy, not the HTML label: verifies batched
+ // canonical orbs remain pickable after their graphics become instanced.
+ const orbSerial=Number(await evaluate("document.querySelector('.scene').dataset.sceneInitSerial"));
+ const orbTarget=await evaluate("JSON.parse(document.querySelector('.scene').dataset.canonicalOrbHitTargets??'[]').find(p=>p.id==='tanha'&&document.elementFromPoint(p.x,p.y)?.tagName==='CANVAS')");
+ assert.ok(orbTarget,'actual projected Taṇhā sphere must be a visible canvas hit target');
+ await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:orbTarget.x,y:orbTarget.y});
+ await wait("Array.from(document.querySelectorAll('.sacred-tooltip strong')).some(x=>x.getClientRects().length&&/craving/i.test(x.textContent))");
+ await command('Input.dispatchMouseEvent',{type:'mousePressed',x:orbTarget.x,y:orbTarget.y,button:'left',buttons:1,clickCount:1});
+ await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:orbTarget.x,y:orbTarget.y,button:'left',buttons:0,clickCount:1});
+ await wait("document.querySelector('[data-concept-explorer=tanha]')&&Number(document.querySelector('.sacred').dataset.loadingParts)===0");
+ await assertPersistent(orbSerial,'actual native instanced canonical sphere click');
+ await openMacro();
  await motion(false);
  await idleProbe('macro-idle-desktop-1440');
+ await startProbe({durationMs:1800});
+ for(let i=0;i<20;i++){
+   await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:280+i*42,y:360+(i%4)*38});
+   await new Promise(r=>setTimeout(r,55));
+ }
+ await finishProbe('macro-hover-desktop-1440','interaction');
+ await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});
  const sceneSerialBeforeConcept=Number(await evaluate("document.querySelector('.scene').dataset.sceneInitSerial"));
  const contentRebuildsBeforeConcept=Number(await evaluate("document.querySelector('.scene').dataset.graphContentRebuilds"));
  const headingsBeforeConcept=Number(await evaluate("document.querySelector('.scene').dataset.headingBatchInstances"));
@@ -225,9 +256,13 @@ try{
  await assertPersistent(bookSerial,'return from Dhammapada portal');
  // A second, multi-shard canonical book must keep the same live renderer
  // through the complete explicit portal request, not load a fresh canvas.
- await physicalClick('button.scene-label[data-label-id="node:galaxy:jat"]');
+ await motion(false);
+ await physicalClick('button.scene-label[data-label-id="node:galaxy:jat"]',{probe:{durationMs:2500,selectionId:'jat'}});
  await wait("document.querySelector('[data-book-dossier=jat] .book-heading-list li')&&Number(document.querySelector('.sacred').dataset.loadingParts)===0&&document.querySelector('.scene').dataset.armillaryView==='portal'");
+ const jatPerformance=await finishProbe('native-jataka-portal-click','interaction',{selectionId:'jat',durationMs:2500});
+ assert.equal(jatPerformance.webglCanvas,true);assert.equal(jatPerformance.view,'portal');
  await assertPersistent(bookSerial,'Jātaka portal and all selected title shards');
+ await motion(true);
  await physicalClick('.portal-return');
  await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&!document.querySelector('.portal-return')&&document.querySelector('.sacred').dataset.inspecting==='false'");
  await assertPersistent(bookSerial,'return from Jātaka portal');

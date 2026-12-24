@@ -21,7 +21,7 @@ import {initialLanguage,persistLanguage} from './locale-preference.mjs';
 import InspectorPanel from './inspector.jsx';
 import {receiptRequestTransition,receiptEvidence} from './inspector-model.mjs';
 import CommandPalette from './command-palette.jsx';
-import {commandOptions} from './command-search.mjs';
+import {commandOptions,createCommandIndex,createTitleSearchScheduler,commandCopy} from './command-search.mjs';
 import {TOPICS,applyTopic,includeVerifiedFocus,withLocalVerses,verseBooks,autoConceptOverviewBooks,isVerse} from './view-lenses.mjs';
 
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,13 +35,19 @@ function App() {
  const [relationFamily,setRelationFamily]=useState(()=>{const value=new URLSearchParams(location.search).get('relation');return RELATION_FAMILIES.some(([id])=>id===value)?value:'all';});
  const [topic,setTopic]=useState(()=>validTopic(new URLSearchParams(location.search).get('topic')));
  const [initialVerses]=useState(()=>new URLSearchParams(location.search).get('verses'));
- const [lazyTitles,setLazyTitles]=useState([]);
+ const [lazyTitles,setLazyTitles]=useState(null),[titleBusy,setTitleBusy]=useState(false),[titleError,setTitleError]=useState('');
  const [commandOpen,setCommandOpen]=useState(false),[commandBusy,setCommandBusy]=useState(false),[commandError,setCommandError]=useState('');
  const [verseLocal,setVerseLocal]=useState({enabled:false,book:''});
  const [selectedGalaxy,setSelectedGalaxy]=useState(''),[selectedAttestation,setSelectedAttestation]=useState(null);
  const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,retry]=useState(0),[language,lang]=useState(()=>initialLanguage(location.search)),[query,search]=useState(''),[selected,select]=useState(initial.node?{kind:'node',id:initial.node}:null),[receipt,receiptId]=useState(''),[receiptOverride,setReceiptOverride]=useState(null),[a,setA]=useState(initial.from),[b,setB]=useState(initial.to),[computed,setComputed]=useState(null);
  const [journeyId,chooseJourney]=useState(initial.journey??''),[shareStatus,setShareStatus]=useState('');
  const loader=useMemo(()=>createGraphLoader(),[attempt]);
+ const titleCache=useMemo(()=>new Map(),[loader]),titlePending=useMemo(()=>new Map(),[loader]);
+ const titleSearchLive=useRef(null),titleContext=useRef(null);
+ const titleScheduler=useMemo(()=>createTitleSearchScheduler((scope)=>titleSearchLive.current?.(scope)),[loader]);
+ const commandIndexer=useMemo(()=>createCommandIndex(),[loader]);
+ titleContext.current={open:commandOpen,scope:collection,loader};
+ useEffect(()=>()=>titleScheduler.cancel(),[titleScheduler]);
  const books=data?.books??BOOKS;
  const groups=useMemo(()=>canonicalGroups(books),[books]);
  const [filtersOpen,setFiltersOpen]=useState(false),[menuOpen,setMenuOpen]=useState(false);
@@ -178,7 +184,7 @@ function App() {
    select({kind,id});receiptId('');setReceiptOverride(null);
    toggleFilters(false,false);toggleMenu(false,false);openInspector();if(kind==='node')inspectorTop();else showReceipt();
  };
- const closeCommand=()=>{commandEpoch.current++;setCommandBusy(false);setCommandOpen(false);setCommandError('');};
+ const closeCommand=()=>{commandEpoch.current++;titleScheduler.cancel();setTitleBusy(false);setTitleError('');setCommandBusy(false);setCommandOpen(false);setCommandError('');};
  const openCommand=()=>{setCommandError('');setCommandOpen(true);};
  const escapeSelection=useRef(null);
  escapeSelection.current=()=>{requestEpoch.current++;closeInspector();clearSelection();chooseJourney('');setComputed(null);setA('');setB('');};
@@ -228,12 +234,40 @@ function App() {
  },[mode,collection,relationFamily,Boolean(data),scopeIds,pinParts]);
  const nodes=useMemo(()=>scoped?[...scoped.nodes.values()]:[],[scoped]);
  const options=useMemo(()=>nodes.filter(n=>n.type==='Concept').sort((a,b)=>label(a,language).localeCompare(label(b,language))),[nodes,language]);
+ const cachedTitleScope=titleCache.get(collection)??titleCache.get('all');
+ const titleData=lazyTitles?.loader===loader&&(lazyTitles.scope===collection||lazyTitles.scope==='all')?lazyTitles:cachedTitleScope;
+ const titleCovered=useMemo(()=>new Set([...data?.loadedOverviews??[],...titleData?.packs??[]]),[data?.loadedOverviews,titleData]);
+ const titleCoverage={loaded:scopeIds.filter(id=>titleCovered.has(id)).length,total:scopeIds.length};
+ titleSearchLive.current=async scope=>{
+   const active=()=>titleContext.current.open&&titleContext.current.loader===loader&&titleContext.current.scope===scope;
+   if(!active())return;
+   const cached=titleCache.get(scope)??titleCache.get('all');
+   if(cached){setLazyTitles(cached);setTitleBusy(false);return;}
+   setTitleBusy(true);setTitleError('');
+   let pending=titlePending.get(scope);
+   if(!pending){
+     pending=loader.loadTitleIndex(scope).then(found=>{
+       const result={loader,scope,nodes:found,packs:booksInScope(scope,books)};
+       titleCache.set(scope,result);
+       while(titleCache.size>4)titleCache.delete(titleCache.keys().next().value);
+       return result;
+     }).finally(()=>titlePending.delete(scope));
+     titlePending.set(scope,pending);
+   }
+   try{const result=await pending;if(active())setLazyTitles(result);}
+   catch(error){if(active())setTitleError(error.name==='ManifestMismatch'?'reloadData':'failed');}
+   finally{if(active())setTitleBusy(false);}
+ };
  useEffect(()=>{
-   if(!data||!commandOpen||query.trim().length<2)return;
-   let active=true;
-   loader.loadTitleIndex(collection).then(found=>{if(active){setLazyTitles(found);const latest=loader.snapshot();if(latest)setData(latest);}}).catch(error=>{if(active)setCommandError(error.name==='ManifestMismatch'?l('reloadData'):l('collectionLoadError'));});
-   return()=>{active=false;};
- },[loader,Boolean(data),commandOpen,collection,query,language]);
+   titleScheduler.cancel();setTitleBusy(false);setTitleError('');
+   if(!commandOpen||!data)return;
+   if(cachedTitleScope){setLazyTitles(cachedTitleScope);return;}
+   if(titlePending.has(collection)){titleSearchLive.current?.(collection);return;}
+   if(collection==='all'||query.trim().length<2||titleCoverage.loaded===titleCoverage.total)return;
+   titleScheduler.schedule(collection);
+   return()=>titleScheduler.cancel();
+ },[loader,Boolean(data),commandOpen,collection,query,titleCoverage.loaded,titleCoverage.total,titleScheduler]);
+ const requestTitleSearch=()=>{titleScheduler.cancel();setTitleError('');titleScheduler.schedule(collection,{explicit:true});};
  useEffect(()=>{
    if(!data||mode==='full'||(mode==='galaxy'&&collection==='all'))return;
    const missing=scopeIds.filter(id=>!loader.hasOverview(id));
@@ -258,11 +292,22 @@ function App() {
  // The macro galaxy uses only the verified core attestations and manifest counts.
  // Book headings and exact semantic links hydrate on an explicit focus, scope,
  // guided journey or dossier request, never on a cold-start timer.
- const commandNodes=useMemo(()=>[...nodes,...lazyTitles.filter(n=>!data?.nodes.has(n.id)&&scopeIds.includes(bookForReference(n.id,books)))],[nodes,lazyTitles,data,scopeIds,books]);
- const commands=useMemo(()=>commandOptions({query,nodes:commandNodes,books,counts:data?.collectionCounts,scope:collection,language,journeys}),[query,commandNodes,books,data?.collectionCounts,collection,language,journeys]);
+ const commandNodes=useMemo(()=>{
+   const allowed=new Set(scopeIds);
+   return [...nodes,...(titleData?.nodes??[]).filter(n=>!data?.nodes.has(n.id)&&allowed.has(bookForReference(n.id,books)))];
+ },[nodes,titleData,data,scopeIds,books]);
+ const commandIndex=useMemo(()=>{
+   const started=performance.now(),entries=commandIndexer.update(commandNodes,books);
+   return {entries,ms:performance.now()-started};
+ },[commandIndexer,commandNodes,books]);
+ const commandResult=useMemo(()=>{
+   const started=performance.now(),groups=commandOptions({query,index:commandIndex.entries,books,counts:data?.collectionCounts,scope:collection,language,journeys});
+   return {groups,ms:performance.now()-started,query};
+ },[query,commandIndex,books,data?.collectionCounts,collection,language,journeys]);
  const chooseCommand=item=>{
    if(commandBusy)return;
    if(item.kind==='guide'){closeCommand();launchJourney(item.id);return;}
+   if(item.kind==='book'){closeCommand();setScope(item.scope);return;}
    const selectedBook=item.book??bookForReference(item.id,books);
    if(!selectedBook&&!data?.nodes.has(item.id))return;
    // Commit selection and open the inspector before any network work.
@@ -485,7 +530,7 @@ function App() {
     <button className="icon-button inspector-toggle" type="button" ref={inspectorButton} aria-label={l(inspecting?'closeInspector':'openInspector')} aria-expanded={inspecting} aria-controls="graph-inspector" onClick={()=>{toggleFilters(false,false);toggleMenu(false,false);inspecting?closeInspector(false):openInspector(true);}} title={l('inspector')}>☰</button>
    </div>
   </header>
-  <CommandPalette language={language} launcher={launcher} open={commandOpen} onClose={closeCommand} query={query} onQuery={value=>{commandEpoch.current++;setCommandBusy(false);setCommandError('');search(value);}} groups={commands} onHover={item=>hoverPrefetch.hover(item?'node':null,item?.id)} onChoose={chooseCommand} busy={commandBusy} error={commandError}/>
+  <CommandPalette language={language} launcher={launcher} open={commandOpen} onClose={closeCommand} query={query} onQuery={value=>{commandEpoch.current++;setCommandBusy(false);setCommandError('');search(value);}} groups={commandResult.groups} searchMetrics={{query:commandResult.query,ms:commandResult.ms,indexMs:commandIndex.ms,indexed:commandIndex.entries.length,scope:collection}} coverage={titleCoverage} titleBusy={titleBusy} titleError={titleError==='reloadData'?l('reloadData'):titleError?commandCopy(language,'failed'):''} onLoadTitles={requestTitleSearch} onHover={item=>hoverPrefetch.hover(item&&item.kind!=='book'?'node':null,item?.kind!=='book'?item?.id:undefined)} onChoose={chooseCommand} busy={commandBusy} error={commandError}/>
   {data&&<>
    <aside id="heritage-filter-drawer" ref={filterPanel} hidden={!filtersOpen} className="filter-drawer glass" aria-labelledby="heritage-filter-heading">
     <div className="filter-heading"><h2 id="heritage-filter-heading">{l('filterDrawer')}</h2><button ref={filterClose} type="button" aria-label={l('closeFilters')} onClick={()=>toggleFilters(false)}>×</button></div>

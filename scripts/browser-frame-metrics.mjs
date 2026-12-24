@@ -43,6 +43,17 @@ export function assertFrameRegression(summary,phase){
    assert.ok(summary[field]<=bound[field],phase+' '+field+' regression: '+JSON.stringify({observed:summary[field],bound:bound[field]}));
  }
 }
+export function summarizeLongTasks(tasks,clickedAt=null){
+ assert.ok(Array.isArray(tasks),'Chromium long-task observer samples required');
+ const relevant=tasks.filter(x=>clickedAt===null||x.startTime+x.duration>=clickedAt);
+ assert.ok(relevant.every(x=>Number.isFinite(x.startTime)&&Number.isFinite(x.duration)&&x.duration>=50),'invalid Long Task');
+ return {count:relevant.length,maxMs:relevant.reduce((n,x)=>Math.max(n,x.duration),0),over200ms:relevant.filter(x=>x.duration>200).length};
+}
+export function assertClickLongTasks(tasks,id){
+ assert.ok(tasks&&Number.isFinite(tasks.maxMs),'missing native click Long Tasks for '+id);
+ assert.equal(tasks.over200ms,0,'native click/hydration Long Task exceeded 200ms: '+id+' '+JSON.stringify(tasks));
+}
+
 export function assertClickRegression(click,id){
  assert.equal(click.id,id,'observed the wrong selected identity');
  assert.equal(click.trusted,true,'only native trusted pointer clicks qualify');
@@ -62,15 +73,20 @@ export function startBrowserFrameProbe({durationMs=1800,selectionId=null,selecto
  if(window.__tipitakaFrameProbe?.cleanup)window.__tipitakaFrameProbe.cleanup();
  const startAt=performance.now(),intervals=[],visibilityStart=document.visibilityState;
  let previous=null,firstCallbackMs=null,raf=0,observer=null,listener=null,done=false,clickedAt=null,click=null,readyToRead=false,hiddenDuringProbe=false;
- const probe={done:false,result:null,click:null};
+ const longTasks=[],longTaskSupported=typeof PerformanceObserver!=='undefined'&&PerformanceObserver.supportedEntryTypes?.includes('longtask');
+ const collect=entries=>{for(const entry of entries)longTasks.push({startTime:entry.startTime,duration:entry.duration});};
+ const longObserver=longTaskSupported?new PerformanceObserver(list=>collect(list.getEntries())):null;
+ longObserver?.observe({type:'longtask',buffered:false});
+ const probe={done:false,result:null,click:null,longTaskSupported,longTasks,clickedAt:null};
  const visibilityChanged=()=>{if(document.visibilityState!=='visible')hiddenDuringProbe=true;};
  document.addEventListener('visibilitychange',visibilityChanged);
- function cleanup(){
-   cancelAnimationFrame(raf);observer?.disconnect();
+ function flushLongTasks(){if(longObserver){collect(longObserver.takeRecords());longObserver.disconnect();}}
+ function cleanup(stopLongObserver=true){
+   cancelAnimationFrame(raf);observer?.disconnect(); if(stopLongObserver)flushLongTasks();
    if(listener)document.removeEventListener('click',listener,true);
    document.removeEventListener('visibilitychange',visibilityChanged);
  }
- probe.cleanup=cleanup;window.__tipitakaFrameProbe=probe;
+ probe.cleanup=cleanup;probe.flushLongTasks=flushLongTasks;window.__tipitakaFrameProbe=probe;
  if(selectionId!==null){
    const el=document.getElementById('graph-inspector');
    if(!el)throw Error('Inspector instrumentation absent');
@@ -80,7 +96,7 @@ export function startBrowserFrameProbe({durationMs=1800,selectionId=null,selecto
      // defensively to the monotonic clock for older Chromium configurations.
      const now=performance.now();
      clickedAt=Number.isFinite(e.timeStamp)&&e.timeStamp>=startAt&&e.timeStamp<=now?e.timeStamp:now;
-     click={id:selectionId,trusted:true,inputDispatchMs:now-clickedAt};probe.click=click;
+     click={id:selectionId,trusted:true,inputDispatchMs:now-clickedAt};probe.click=click;probe.clickedAt=clickedAt;
    };
    document.addEventListener('click',listener,true);
    observer=new MutationObserver(mutations=>{
@@ -94,7 +110,7 @@ export function startBrowserFrameProbe({durationMs=1800,selectionId=null,selecto
      if(readyToRead&&frame!==undefined&&mutations.some(m=>m.attributeName==='data-selection-frame-callback-ms')){
        click.frameCallbackMs=Number(frame);click.eventToFrameObservedMs=now-clickedAt;
        probe.click=click;observer.disconnect();
-       if(done)cleanup();
+       if(done)cleanup(false);
      }
    });
    observer.observe(el,{attributes:true,attributeFilter:['data-selection-id','data-selection-commit-ms','data-selection-frame-callback-ms']});
@@ -105,7 +121,7 @@ export function startBrowserFrameProbe({durationMs=1800,selectionId=null,selecto
    previous=timestamp;
    if(performance.now()-startAt<durationMs){raf=requestAnimationFrame(sample);return;}
    done=true;probe.done=true;probe.result={intervals,firstCallbackMs,elapsedMs:performance.now()-startAt,visibilityStart,visibilityEnd:hiddenDuringProbe?'hidden':document.visibilityState};
-   if(selectionId===null||click?.frameCallbackMs!==undefined)cleanup();
+   if(selectionId===null||click?.frameCallbackMs!==undefined)cleanup(false);
  }
  raf=requestAnimationFrame(sample);
  return true;

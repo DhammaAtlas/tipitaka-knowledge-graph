@@ -69,6 +69,7 @@ jobs:
             sleep 1
           done
           node --test scripts/browser-frame-metrics.test.mjs
+          node scripts/pr-b-search-browser-smoke.mjs
           node scripts/strict-locale-browser-smoke.mjs
           node scripts/receipt-readiness-browser-smoke.mjs
           node scripts/fallback-locale-browser-smoke.mjs

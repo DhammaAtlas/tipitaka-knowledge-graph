@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {summarizeFrameProbe,assertFrameRegression,assertClickRegression,REGRESSION_BOUNDS} from './browser-frame-metrics.mjs';
+import {summarizeFrameProbe,assertFrameRegression,assertClickRegression,summarizeLongTasks,assertClickLongTasks,REGRESSION_BOUNDS} from './browser-frame-metrics.mjs';
 const sample=intervals=>({intervals,elapsedMs:1800,firstCallbackMs:12,visibilityStart:'visible',visibilityEnd:'visible'});
 test('reports median/p95 and slow callback counts without promising 60fps',()=>{
  const s=summarizeFrameProbe(sample([15,16,16,16,17,18,21,35,52,110]));
@@ -122,4 +122,11 @@ test('persistent missing verified SVG path or choice fails bounded readiness; wr
  sacred.dataset.visibleAttestations='1';
  let reads=0;const ready=await waitForLabelSnapshot(()=>{reads++;return readBrowserFallback(expected,env);},{pause:()=>{throw Error('bad visible count must not be retried');}});
  assert.equal(reads,1);assert.equal(ready.visibleAttestations,'1');assert.equal(ready.semanticPaths,2);
+});
+
+test('native long-task gate includes tasks overlapping the click and refuses a 201ms task',()=>{
+ const a=summarizeLongTasks([{startTime:0,duration:80},{startTime:100,duration:120},{startTime:250,duration:199}],180);
+ assert.deepEqual(a,{count:2,maxMs:199,over200ms:0});assert.doesNotThrow(()=>assertClickLongTasks(a,'tanha'));
+ assert.throws(()=>assertClickLongTasks(summarizeLongTasks([{startTime:100,duration:201}],180),'dhp'),/exceeded 200ms/);
+ assert.throws(()=>assertClickLongTasks(null,'jat'),/missing native/);
 });

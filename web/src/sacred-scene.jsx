@@ -1,3 +1,5 @@
+import {createCanonicalOrbBatch,createCanonicalOrbProxy} from './canonical-orb-batch.mjs';
+import {createLayoutCache,createScreenPickCache} from './scene-projection-cache.mjs';
 import {fixedPositionsChanged,fixedGalaxyPatchBlocker,reconcileFixedNodes,reconcileVerifiedLinks,headingLayoutChanged} from './scene-incremental.mjs';
 import {onceSceneTeardown} from './scene-lifecycle.mjs';
 import {haloRaster,galaxyDustRaster} from './scene-raster-cache.mjs';
@@ -70,11 +72,12 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
   let compactGalaxyLabels=new Set([...galaxyLabels].slice(0,4));
   const cluster=mode==='full'&&data.collection!=='all'?mainCluster(data):null;
   const mark=()=>{dirty=true;};
+  let pendingLabelValidation=null;
   const invalidateLabelLayout=()=>{
     // The CSS viewport can change before the throttled projection frame.
     // Never retain the old coordinate DOM while waiting for a new layout.
     for(const el of labelEls.values())el.remove();
-    labelEls.clear();previous=new Map();mark();
+    labelEls.clear();previous=new Map();pendingLabelValidation=null;mark();
     if(layer.current){delete layer.current.dataset.layoutWidth;delete layer.current.dataset.layoutHeight;delete layer.current.dataset.layoutLocale;}
     if(crowding.current)crowding.current.hidden=true;
   };
@@ -159,11 +162,12 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     host.current.dataset.armillaryView=portal?'portal':mode==='galaxy'?'cosmos':'off';
     const dimMats=new Map(),brightMats=new Map();
     const geometry=new THREE.SphereGeometry(1,32,32),distantGeometry=new THREE.SphereGeometry(1,14,11);
-    const ringGeometry=new THREE.TorusGeometry(1,.025,12,48),glassGeometry=new THREE.SphereGeometry(1,portal?32:20,portal?20:12);
+    const macroOrbGeometry=new THREE.SphereGeometry(1,10,8),orbBboxGeometry=new THREE.BoxGeometry(2,2,2),orbBboxMaterial=new THREE.MeshBasicMaterial({visible:false});
+    const ringGeometry=new THREE.TorusGeometry(1,.025,portal?12:8,portal?48:32),glassGeometry=new THREE.SphereGeometry(1,portal?32:20,portal?20:12);
     const ringMat=new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.78,depthWrite:false});
     const canvas=haloRaster(document);
     const haloTexture=new THREE.CanvasTexture(canvas);const haloMat=new THREE.SpriteMaterial({map:haloTexture,color:GOLD,transparent:true,opacity:.56,depthWrite:false,blending:THREE.AdditiveBlending});
-    parts.push(geometry,distantGeometry,ringGeometry,glassGeometry,ringMat,haloTexture,haloMat);
+    parts.push(geometry,distantGeometry,macroOrbGeometry,orbBboxGeometry,orbBboxMaterial,ringGeometry,glassGeometry,ringMat,haloTexture,haloMat);
     // Decorative, deterministic galaxy light texture. It encodes no additional text,
     // concept, node or link. Point objects still represent the bounded real catalog.
     const disk=mode==='galaxy'?galaxyDustRaster(document):null;
@@ -243,18 +247,41 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       return glowColors.get(color);
     };
     const radius=n=>mode==='galaxy'&&n.type==='Collection'?10:mode==='galaxy'&&n.galaxyHub?(n.id==='nibbana'?11:galaxyLabels.has(n.id)?7.5:3.15):mode==='galaxy'&&entity(n)?4.2:mode==='galaxy'&&n.type==='Sutta'?2.35:mode==='galaxy'&&n.type==='Vagga'?3.6:isContextual(n)?3.15:bridge(n,data)?6.4:n.type==='Vagga'?5.2:['Verse','Segment'].includes(n.type)?2.25:4.2;
+    const orbSize=(n,focused)=>radius(n)*(mode==='galaxy'&&focused&&!n.galaxyHub&&entity(n)?1.35:1);
+    const orbBatch=mode==='galaxy'?createCanonicalOrbBatch(THREE,nodes,{
+      highGeometry:geometry,lowGeometry:portal?distantGeometry:macroOrbGeometry,radius,
+      color:n=>sacredColor(n,data),detail:n=>nodeDetailFor({mode,node:n,focused:focusSet.nodeIds.has(n.id),bridge:bridge(n,data)}),dimOpacity
+    }):null;
+    const publishOrbCounters=()=>{
+      const n=String(orbBatch?.count??0),draws=String(orbBatch?.drawObjects??0);
+      if(ownedHost.dataset.canonicalOrbInstances!==n)ownedHost.dataset.canonicalOrbInstances=n;
+      if(ownedHost.dataset.canonicalOrbDrawObjects!==draws)ownedHost.dataset.canonicalOrbDrawObjects=draws;
+    };
+    if(orbBatch){ownedWorld.add(orbBatch.group);parts.push(orbBatch);}
+    publishOrbCounters();
     let headingBatch=mode==='galaxy'?createHeadingBatch(THREE,nodes,{radius,color:n=>sacredColor(n,data)}):null;
     if(headingBatch){ownedWorld.add(headingBatch.group);parts.push(headingBatch);}
     host.current.dataset.headingBatchInstances=String(headingBatch?.count??0);
     host.current.dataset.headingBatchDrawObjects=String(headingBatch?2:0);
-    const updateProjection=()=>{
+    const appHost=ownedHost.closest('.sacred');
+    const overlaySelectors=['.masthead','.portal-return','.filter-drawer:not([hidden])','.legend','.camera-tools','.all-label-toggle','.reading-dock','.scene-label-hint:not([hidden])','.inspector'];
+    const layoutCache=createLayoutCache(()=>{
+      const bounds=ownedHost.getBoundingClientRect(),layerBounds=ownedLayer?.getBoundingClientRect();
+      const overlayRects=new Map(overlaySelectors.flatMap(sel=>{
+        const el=appHost?.querySelector(sel);return el?[[sel,el.getBoundingClientRect()]]:[];
+      }));
+      return {bounds,layerBounds,overlayRects};
+    });
+    const invalidateDOMLayout=(ms=0)=>{layoutCache.invalidate(ms);mark();};
+    api.current.invalidateLayout=invalidateDOMLayout;
+    const updateProjection=(layout=layoutCache.get())=>{
       const camera=g.camera(),view=camera.view;
       if(!live.current.inspecting){if(view?.enabled)camera.clearViewOffset();return;}
-      const app=host.current.closest('.sacred'),bounds=host.current.getBoundingClientRect(),inspector=app?.querySelector('.inspector')?.getBoundingClientRect();
+      const {bounds,overlayRects}=layout,inspector=overlayRects.get('.inspector');
       if(!inspector)return;
       const mobile=width<641;
       const safeW=mobile?width:Math.max(width*.52,Math.min(width,inspector.left-bounds.left));
-      const header=app?.querySelector('.masthead')?.getBoundingClientRect(),yStart=header?Math.min(height*.26,header.bottom-bounds.top+20):0;
+      const header=overlayRects.get('.masthead'),yStart=header?Math.min(height*.26,header.bottom-bounds.top+20):0;
       const safeH=mobile?Math.max(yStart+100,Math.min(height,inspector.top-bounds.top)):height;
       const desiredY=mobile?(safeH+yStart)/2:height/2;
       const ox=Math.round((width-safeW)/2),oy=Math.round(height/2-desiredY);
@@ -330,9 +357,13 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
         if(headingBatch?.has(n.id)){
           const proxy=createHeadingHitProxy(THREE,radius(n)*(focusSet.selectedNodes.has(n.id)?1.25:1));spheres.set(n.id,{heading:true,proxy,node:n});return proxy;
         }
-        const group=new THREE.Group(),r=radius(n),focused=focusSet.nodeIds.has(n.id),dim=focusSet.active&&!focused;
-        const ball=new THREE.Mesh(nodeDetailFor({mode,node:n,focused,bridge:bridge(n,data)})==='low'?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
-        ball.scale.setScalar(r);group.add(ball);let ring,halo;
+        const selectedBook=live.current.selected?.kind==='node'&&live.current.selected.id.startsWith('galaxy:')?live.current.selected.id.slice(7):null;
+        const r=radius(n),focused=focusSet.nodeIds.has(n.id)||Boolean(selectedBook&&n.galaxy===selectedBook),dim=focusSet.active&&!focused,isOrb=Boolean(orbBatch?.has(n.id));
+        const group=isOrb?createCanonicalOrbProxy(THREE,orbSize(n,focused),orbBboxGeometry,orbBboxMaterial):new THREE.Group();
+        // The real graph root remains the raycast target. Only the orb
+        // sphere's rendering moves into the independent instanced batch.
+        const ball=isOrb?null:new THREE.Mesh(nodeDetailFor({mode,node:n,focused,bridge:bridge(n,data)})==='low'?distantGeometry:geometry,material((focusSet.selectedNodes.has(n.id)||focusSet.routeNodes.has(n.id))?GOLD:sacredColor(n,data),dim));
+        if(ball){ball.scale.setScalar(r);group.add(ball);}let ring,halo;
         if(bridge(n,data)){halo=new THREE.Sprite(haloMat);halo.scale.setScalar(r*4.3);group.add(halo);ring=new THREE.Mesh(ringGeometry,ringMat);ring.scale.setScalar(r*1.21);ring.rotation.set(.38,.45,.18);group.add(ring);ring.visible=halo.visible=!dim&&(mode!=='galaxy'||galaxyLabels.has(n.id)||focused);}
         if(!halo&&mode==='galaxy'&&(n.galaxyColor||n.galaxyHub)){halo=new THREE.Sprite(glowMaterial(sacredColor(n,data)));halo.scale.setScalar(r*(n.type==='Collection'?7:4.5));group.add(halo);halo.visible=!dim;}
         if(mode==='galaxy'&&n.type==='Collection'){
@@ -348,7 +379,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
             if(halo)group.remove(halo);halo=nucleus;
           }
         }
-        if(ring)ring.raycast=()=>{};if(halo)halo.raycast=()=>{};spheres.set(n.id,{ball,ring,halo,node:n});return group;
+        if(ring)ring.raycast=()=>{};if(halo)halo.raycast=()=>{};spheres.set(n.id,{ball,ring,halo,node:n,orb:isOrb,proxy:isOrb?group:null});return group;
       })
       .nodeThreeObjectExtend(false)
       .nodeVal(n=>radius(n))
@@ -383,19 +414,19 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     g.d3Force('book-galaxies',null);
     if(mode!=='galaxy'&&data.collection==='all'&&new Set(links.map(e=>e.book)).size>1)g.d3Force('book-galaxies',galaxyForce(data.memberships,mode,data.books));
     let idleParticles=new Set((mode==='canonical'||mode==='galaxy')?links.filter(e=>isSemantic(e,data)).filter((_,i)=>i%5===0).slice(0,14).map(e=>e.id):[]);
-    let lastLinkPresentation=null;
+    let lastLinkPresentation=null,pointerFlightGuard=()=>{};
     const style=()=>{
       const styleStart=performance.now();
-      focusSet=sceneFocus(links,live.current);
+      focusSet=sceneFocus(links,live.current);pointerFlightGuard();
       cancelAnimationFrame(fade);
       const start=performance.now(),old=dimOpacity,target=focusSet.active?.14:1;
       const animate=now=>{
         const p=Math.min(1,(now-start)/220);
         dimOpacity=old+(target-old)*(1-Math.pow(1-p,3));
-        for(const m of dimMats.values())m.opacity=dimOpacity;
+        for(const m of dimMats.values())m.opacity=dimOpacity;orbBatch?.setDimOpacity(dimOpacity);
         if(alive&&p<1)fade=requestAnimationFrame(animate);
       };
-      if(medium.matches||mode==='full'){dimOpacity=target;for(const m of dimMats.values())m.opacity=target;}
+      if(medium.matches||mode==='full'){dimOpacity=target;for(const m of dimMats.values())m.opacity=target;orbBatch?.setDimOpacity(target);}
       else fade=requestAnimationFrame(animate);
       const selectedBook=live.current.selected?.kind==='node'&&live.current.selected.id.startsWith('galaxy:')?live.current.selected.id.slice(7):null;
       // Style new headings before ForceGraph's asynchronous node digest as
@@ -404,22 +435,29 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
         const id=node.id,focused=focusSet.nodeIds.has(id)||Boolean(selectedBook&&node.galaxy===selectedBook),dim=focusSet.active&&!focused||!!node.topicDim&&!focused;
         headingBatch.setStyle(id,{size:radius(node)*(focusSet.selectedNodes.has(id)?1.25:1),color:(focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim});
       }
-      for(const [id,{ball,ring,halo,node,heading,proxy}] of spheres){
+      if(orbBatch)for(const node of nodes)if(orbBatch.has(node.id)){
+        const id=node.id,focused=focusSet.nodeIds.has(id)||Boolean(selectedBook&&node.galaxy===selectedBook),dim=focusSet.active&&!focused||!!node.topicDim&&!focused;
+        orbBatch.setStyle(id,{size:orbSize(node,focused),color:(focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim,detail:nodeDetailFor({mode,node,focused,bridge:bridge(node,data)})});
+      }
+      for(const [id,{ball,ring,halo,node,heading,orb,proxy}] of spheres){
         const focused=focusSet.nodeIds.has(id)||Boolean(selectedBook&&node.galaxy===selectedBook),dim=focusSet.active&&!focused||!!node.topicDim&&!focused;
         if(heading){
           const size=radius(node)*(focusSet.selectedNodes.has(id)?1.25:1);
           proxy.userData.hitRadius=size;continue;
         }
-        ball.geometry=nodeDetailFor({mode,node,focused,bridge:bridge(node,data)})==='low'?distantGeometry:geometry;
-        ball.material=material((focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim);
-        ball.scale.setScalar(radius(node)*(mode==='galaxy'&&focused&&!node.galaxyHub&&entity(node)?1.35:1));
+        if(orb)proxy.setHitRadius(orbSize(node,focused));
+        else{
+          ball.geometry=nodeDetailFor({mode,node,focused,bridge:bridge(node,data)})==='low'?distantGeometry:geometry;
+          ball.material=material((focusSet.selectedNodes.has(id)||focusSet.routeNodes.has(id))?GOLD:sacredColor(node,data),dim);
+          ball.scale.setScalar(orbSize(node,focused));
+        }
         const lit=!dim&&(mode!=='galaxy'||!node.galaxyHub||galaxyLabels.has(id)||focused);
         if(ring)ring.visible=lit;if(halo)halo.visible=lit;
         decorativeStars?.setOpacity(id,dim?.13:portal?.46:.70);
         decorativeDust?.setOpacity(id,dim?.10:portal?.16:.40);
         glazes.get(id)?.setDim(dim);
       }
-      headingBatch?.commit();decorativeStars?.commit();decorativeDust?.commit();
+      headingBatch?.commit();orbBatch?.commit();publishOrbCounters();decorativeStars?.commit();decorativeDust?.commit();
       refreshFilaments();
       for(const {mat,opacity} of orbitMaterials)mat.opacity=focusSet.active?opacity*.65:opacity;
       const signature=JSON.stringify([focusSet.active,[...focusSet.focusEdges].sort(),hoveredLink,focusSet.flight,live.current.flyEdgeId,medium.matches]);
@@ -459,8 +497,8 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       const result={caption:text,width:Math.max(22,Math.min(cap,Math.ceil(metrics.measureText(text).width)+13)),height:Math.ceil(font*1.32+7)};
       if(measurements.size>2400)measurements.clear();measurements.set(k,result);return result;
     };
-    const syncViewport=()=>{
-      const rect=host.current?.getBoundingClientRect();if(!rect)return false;
+    const syncViewport=(layout=layoutCache.get())=>{
+      const rect=layout.bounds;if(!rect)return false;
       const w=Math.floor(rect.width),h=Math.floor(rect.height);
       if(!w||!h||w===width&&h===height)return false;
       invalidateLabelLayout();width=w;height=h;baseline=cameraBaselines.current.get(mode+':'+data.collection+':'+w+'x'+h)??0;
@@ -471,7 +509,37 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       if(settled)focus(true);
       return true;
     };
+    const validateLabelGeometry=()=>{
+      const pending=pendingLabelValidation;if(!pending)return;
+      pendingLabelValidation=null;
+      const {result,offscreenFocused,lang,labels}=pending;
+      const currentLayout=layoutCache.get(),layerBox=currentLayout.layerBounds??pending.layerBox;
+      if(layoutCache.pending()&&live.current.language!==({en:'en',si:'sinhala','pi-Sinh':'pali'}[lang]))return;
+      // Every DOM read is completed together before any removals or metadata
+      // writes. The previous frame committed CSS transforms/explicit sizes.
+      const left=Math.max(0,layerBox.left),top=Math.max(0,layerBox.top),right=Math.min(window.innerWidth,layerBox.right),bottom=Math.min(window.innerHeight,layerBox.bottom);
+      const actual=[...labelEls].map(([id,el])=>({id,el,box:el.getBoundingClientRect()})),positioned=new Map(result.labels.map(n=>[n.id,n]));
+      let clippedMandatory=0;
+      for(const {id,el,box} of actual)if(box.left<left||box.top<top||box.right>right||box.bottom>bottom){
+        const n=positioned.get(id);if(n?.selected||n?.endpoint||n?.path||n?.neighbor)clippedMandatory++;
+        el.remove();labelEls.delete(id);previous.delete(id);
+      }
+      labels.dataset.layoutWidth=String(width);labels.dataset.layoutHeight=String(height);labels.dataset.layoutLocale=lang;
+      const hidden=result.hiddenMandatory.length+offscreenFocused+clippedMandatory;
+      labels.dataset.hiddenMandatory=hidden;
+      if(crowding.current&&crowding.current.hidden!==(hidden===0)){crowding.current.hidden=hidden===0;invalidateDOMLayout();}
+      labels.dataset.focusNodes=focusSet.nodeIds.size;
+    };
+    let lastRenderInfoAt=0;
     const refresh=(now)=>{
+      if(now-lastRenderInfoAt>=500){
+        const info=g.renderer().info,actual=info?.render;
+        if(actual){
+          const values={renderFrame:actual.frame,renderDrawCalls:actual.calls,renderTriangles:actual.triangles,renderPoints:actual.points,renderLines:actual.lines,renderGeometries:info.memory.geometries,renderTextures:info.memory.textures};
+          for(const [key,value] of Object.entries(values))if(ownedHost.dataset[key]!==String(value))ownedHost.dataset[key]=String(value);
+        }
+        lastRenderInfoAt=now;
+      }
       advanceArmillary(armillaryGroup,lastArmillaryFrame?now-lastArmillaryFrame:0,medium.matches);lastArmillaryFrame=now;
       if(animateScale&&portalScale!==1){
         const elapsed=medium.matches?1:Math.min(1,Math.max(0,(now-transitionStart)/transitionMs));
@@ -480,17 +548,22 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       }
       if(!alive)return;
       frame=requestAnimationFrame(refresh);
-      // Observe actual host dimensions, even if ResizeObserver delivery lags.
-      syncViewport();
+      // Bounds validation belongs to the prior frame's committed writes.
+      validateLabelGeometry();
       const interval=mode==='full'?115:74;if(now-last<interval)return;
-      updateProjection();
+      const layoutPending=layoutCache.pending(),layout=layoutCache.get();
+      // Stable RAFs consume cached CSS geometry. ResizeObserver/resize/scroll
+      // invalidations and the bounded inspector transition are the only reads.
+      if(layoutPending){syncViewport(layout);mark();}
+      updateProjection(layout);
+      if(host.current.dataset.viewportLayoutReads!==String(layoutCache.reads()))host.current.dataset.viewportLayoutReads=String(layoutCache.reads());
       const camera=g.camera(),position=camera.position,rotation=camera.quaternion;
       if(focusSet.flight){
         host.current.dataset.flyCameraTarget=[controls.target.x,controls.target.y,controls.target.z].map(v=>v.toFixed(3)).join(',');
         host.current.dataset.flyCameraPosition=[position.x,position.y,position.z].map(v=>v.toFixed(3)).join(',');
       }else{delete host.current.dataset.flyCameraTarget;delete host.current.dataset.flyCameraPosition;}
       if(mode==='galaxy'&&!focusSet.active){const dist=position.distanceTo(controls.target);if(dist)host.current.dataset.cameraElevation=String(Math.abs(Math.asin((position.y-controls.target.y)/dist)*180/Math.PI).toFixed(2));}
-      const cameraKey=[position.x,position.y,position.z,rotation.x,rotation.y,rotation.z,rotation.w].map(v=>Math.round(v*10000)).join();
+      const cameraKey=[position.x,position.y,position.z,rotation.x,rotation.y,rotation.z,rotation.w,camera.view?.enabled?camera.view.offsetX:0,camera.view?.enabled?camera.view.offsetY:0].map(v=>Math.round(v*10000)).join();
       if(settled&&!dirty&&oldCamera===cameraKey)return;
       dirty=false;oldCamera=cameraKey;last=now;
       const labels=layer.current;if(!labels||!width||!height)return;
@@ -533,70 +606,48 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
         const font=10;
         candidates.push({id:'edge:'+id,lang,font,...screen,...measure(relationLabel(e.relation_type,language),font),neighbor:true,local:true,radius:0,degree:-1,kind:'edge',emphasis:'edge'});
       }
-      const sceneBox=host.current.getBoundingClientRect();
-      const overlays=['.masthead','.portal-return','.filter-drawer:not([hidden])','.legend','.camera-tools','.all-label-toggle','.reading-dock','.scene-label-hint:not([hidden])',...(inspecting?['.inspector']:[])];
-      const obstacles=overlays.map(sel=>host.current.closest('.sacred')?.querySelector(sel)).filter(Boolean).map(el=>{
-        const r=el.getBoundingClientRect();return {left:r.left-sceneBox.left-4,right:r.right-sceneBox.left+4,top:r.top-sceneBox.top-4,bottom:r.bottom-sceneBox.top+4};
-      });
+      const sceneBox=layout.bounds;
+      const obstacles=[...layout.overlayRects].filter(([sel])=>sel!=='.inspector'||inspecting).map(([,r])=>({left:r.left-sceneBox.left-4,right:r.right-sceneBox.left+4,top:r.top-sceneBox.top-4,bottom:r.bottom-sceneBox.top+4}));
       const result=layoutLabels(candidates,{width,height,mode,zoom,showAllCanonical:mode==='canonical'&&showAllLabels,obstacles,previous});
       const visible=new Set(result.labels.map(n=>n.id));previous=new Map(result.labels.map(n=>[n.id,n]));
       for(const [id,el] of labelEls)if(!visible.has(id)){el.remove();labelEls.delete(id);}
       for(const n of result.labels){
         let el=labelEls.get(n.id);
         if(!el){el=document.createElement('button');el.type='button';el.className='scene-label';el.dataset.labelKind=n.kind;el.dataset.labelId=n.id;el.addEventListener('pointerenter',()=>live.current.onHover?.(n.kind,n.kind==='node'?n.nodeId:n.id.slice(5)));el.addEventListener('pointerleave',()=>live.current.onHover?.(null,null));el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();live.current.pick(n.kind,n.kind==='node'?n.nodeId:n.id.slice(5));});labelEls.set(n.id,el);labels.append(el);}
-        const fullCaption=n.kind==='node'?label(nodeById.get(n.nodeId),language):relationLabel(linkById.get(n.id.slice(5))?.relation_type,language);el.setAttribute('aria-label',fullCaption);el.title=fullCaption;
+        const fullCaption=n.kind==='node'?label(nodeById.get(n.nodeId),language):relationLabel(linkById.get(n.id.slice(5))?.relation_type,language);if(el.getAttribute('aria-label')!==fullCaption)el.setAttribute('aria-label',fullCaption);if(el.title!==fullCaption)el.title=fullCaption;
         if(el.textContent!==n.caption)el.textContent=n.caption;
-        el.lang=n.lang;
-        el.dataset.emphasis=n.emphasis;
-        el.style.transform='translate3d('+n.left+'px,'+n.top+'px,0)';el.style.width=n.width+'px';el.style.height=n.height+'px';el.style.fontSize=n.font+'px';
+        if(el.lang!==n.lang)el.lang=n.lang;
+        if(el.dataset.emphasis!==n.emphasis)el.dataset.emphasis=n.emphasis;
+        const transform='translate3d('+n.left+'px,'+n.top+'px,0)';
+        if(el.dataset.labelTransform!==transform){el.style.transform=transform;el.dataset.labelTransform=transform;}
+        if(el.style.width!==n.width+'px')el.style.width=n.width+'px';
+        if(el.style.height!==n.height+'px')el.style.height=n.height+'px';
+        if(el.style.fontSize!==n.font+'px')el.style.fontSize=n.font+'px';
       }
-      // A final DOM geometry check is intentionally after every width/height/
-      // transform write: CSS fonts or browser rounding can differ from the
-      // projected rectangle. Remove (never clip) any invalid caption.
-      const layerBox=labels.getBoundingClientRect();
-      const left=Math.max(0,layerBox.left),top=Math.max(0,layerBox.top);
-      const right=Math.min(window.innerWidth,layerBox.right),bottom=Math.min(window.innerHeight,layerBox.bottom);
-      let clippedMandatory=0;
-      const actual=[...labelEls].map(([id,el])=>({id,el,box:el.getBoundingClientRect()}));
-      const positioned=new Map(result.labels.map(n=>[n.id,n]));
-      for(const {id,el,box} of actual){
-        if(box.left<left||box.top<top||box.right>right||box.bottom>bottom){
-          const n=positioned.get(id);if(n?.selected||n?.endpoint||n?.path||n?.neighbor)clippedMandatory++;
-          el.remove();labelEls.delete(id);previous.delete(id);
-        }
-      }
-      labels.dataset.layoutWidth=String(width);labels.dataset.layoutHeight=String(height);labels.dataset.layoutLocale=lang;
-      const hidden=result.hiddenMandatory.length+offscreenFocused+clippedMandatory;
-      labels.dataset.hiddenMandatory=hidden;
-      if(crowding.current){
-        crowding.current.hidden=hidden===0;
-        // Text and language are declarative React content, never stale imperative translations.
-      }
-      labels.dataset.focusNodes=focusSet.nodeIds.size;
+      // Commit DOM transforms/sizes here; validate their *actual* boxes at
+      // the next frame's read phase, before reporting completed layout.
+      delete labels.dataset.layoutLocale;
+      pendingLabelValidation={result,offscreenFocused,lang,labels,layerBox:layout.layerBounds??layout.bounds};
       // Diagnostic screen points sampled from the actual rendered curves.
       // Keep this bounded and include visible points away from the endpoints.
       host.current.dataset.summaryHitTargets=JSON.stringify(activeCurves.slice(0,32).map(f=>{const p=f.curve.getPoint(.56),q=projection(p.x,p.y,p.z);return q&&{id:f.e.id,x:q.x,y:q.y};}).filter(Boolean));
+      host.current.dataset.canonicalOrbHitTargets=JSON.stringify(orbBatch?nodes.filter(n=>orbBatch.has(n.id)&&finite(n)).sort((a,b)=>Number(galaxyLabels.has(b.id))-Number(galaxyLabels.has(a.id))||a.id.localeCompare(b.id)).slice(0,24).map(n=>{const p=projection(n.x,n.y,n.z);return p&&{id:n.id,x:p.x,y:p.y};}).filter(Boolean):[]);
     };
 
     // Only actual attestation summary curves receive dedicated hit tests.
     // Decoration rays remain disabled; exact semantic links use ForceGraph's handlers.
     const activeCurves=filamentMaterials.filter(f=>f.curve);
-    let hoverArc=null,pointerStart=null,lastHover=0;
-    const arcTip=document.createElement('div');arcTip.className='sacred-tooltip summary-tooltip';arcTip.setAttribute('role','tooltip');arcTip.hidden=true;host.current.append(arcTip);
-    const distPointSegment=(x,y,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy;
-      const u=d?Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/d)):0;return Math.hypot(x-a.x-u*dx,y-a.y-u*dy);};
+    let hoverArc=null,pointerStart=null,lastHover=0,lastPointerKey='',pointerIdle=0,pointerPressed=false;
+    const arcTip=document.createElement('div');arcTip.className='sacred-tooltip summary-tooltip';arcTip.setAttribute('role','tooltip');arcTip.hidden=true;arcTip.style.left='0';arcTip.style.top='0';host.current.append(arcTip);
+    const pickCache=createScreenPickCache({project:projection,nodes:()=>nodes.filter(finite),radius,curves:activeCurves.map(record=>({record,controls:[record.curve.v0,record.curve.v1,record.curve.v2,record.curve.v3],points:Array.from({length:37},(_,i)=>record.curve.getPoint(i/36))}))});
+    const screenPickKey=()=>{const camera=g.camera();return [width,height,...camera.matrixWorldInverse.elements,...camera.projectionMatrix.elements].join(',');};
     const arcAt=event=>{
-      const box=host.current.getBoundingClientRect(),x=event.clientX-box.left,y=event.clientY-box.top;
-      // A true node sphere takes priority over links near its center.
-      if(nodes.some(n=>finite(n)&&(()=>{const p=projection(n.x,n.y,n.z);return p&&Math.hypot(x-p.x,y-p.y)<Math.max(9,radius(n)*.6);})()))return null;
-      let winner=null,best=event.pointerType==='touch'?15:7;
-      for(const f of activeCurves){
-        let prev=null;for(let i=0;i<=36;i++){const point=f.curve.getPoint(i/36),q=projection(point.x,point.y,point.z);
-          if(prev&&q){const d=distPointSegment(x,y,prev,q);if(d<best){winner=f;best=d;}}
-          prev=q;
-        }
-      }
-      return winner;
+      if(!activeCurves.length)return null;
+      if(!settled)pickCache.invalidate();
+      const {bounds}=layoutCache.get(),x=event.clientX-bounds.left,y=event.clientY-bounds.top;
+      const result=pickCache.hit(screenPickKey(),x,y,event.pointerType==='touch'?15:7);
+      const d=pickCache.diagnostics();host.current.dataset.summaryPickCacheBuilds=String(d.builds);host.current.dataset.summaryPickSegmentChecks=String(d.segmentChecks);host.current.dataset.summaryPickSampleProjections=String(d.sampleProjections);
+      return result;
     };
     const setArcHover=(hit,event)=>{
       if(hoverArc&&hoverArc!==hit)hoverArc.mat.opacity=hoverArc.opacity*(focusSet.active?.21:hoverArc.e.dim?.18:1);
@@ -604,17 +655,39 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       arcTip.dataset.summaryId=hit.e.id;arcTip.dataset.summaryCount=String(hit.e.count);
       hit.mat.opacity=1;filamentBatch?.commit();const lang=live.current.language;arcTip.lang=lang==='pali'?'pi-Sinh':lang==='sinhala'?'si':'en';
       arcTip.textContent=label(data.nodes.get(hit.e.source_id),lang)+' → '+t(lang,'attestedLinks')+' → '+label(data.nodes.get(hit.e.target_id),lang)+' · '+t(lang,'arcAttestations',{count:hit.e.count});
-      const box=host.current.getBoundingClientRect();arcTip.style.left=Math.max(8,Math.min(width-270,event.clientX-box.left+12))+'px';arcTip.style.top=Math.max(8,Math.min(height-85,event.clientY-box.top+12))+'px';
+      const {bounds}=layoutCache.get(),x=Math.max(8,Math.min(width-270,event.clientX-bounds.left+12)),y=Math.max(8,Math.min(height-85,event.clientY-bounds.top+12));
+      arcTip.style.transform='translate3d('+x+'px,'+y+'px,0)';
     };
     const hitCanvas=g.renderer().domElement;
     const enableCanvasPicking=()=>{if(!g.enablePointerInteraction())g.enablePointerInteraction(true);};
-    const onPointerMove=e=>{enableCanvasPicking();if(e.buttons||performance.now()-lastHover<38)return;lastHover=performance.now();setArcHover(arcAt(e),e);};
-    const onPointerDown=e=>{enableCanvasPicking();pointerStart={x:e.clientX,y:e.clientY};};
+    const suspendIdlePicking=()=>{
+      clearTimeout(pointerIdle);
+      // The library clears its tooltip when suspended. Keep actual node/edge
+      // tooltips live while hovered; background stationary raycasts are waste.
+      if(mode==='galaxy'&&!pointerPressed&&(focusSet.flight||hoveredId===null&&hoveredLink===null))g.enablePointerInteraction(false);
+    };
+    const schedulePointerIdle=()=>{clearTimeout(pointerIdle);pointerIdle=setTimeout(suspendIdlePicking,240);};
+    pointerFlightGuard=()=>{
+      if(!focusSet.flight||pointerPressed)return;
+      clearTimeout(pointerIdle);if(g.enablePointerInteraction())g.enablePointerInteraction(false);
+      if(hoveredId!==null||hoveredLink!==null){hoveredId=null;hoveredLink=null;live.current.onHover?.(null,null);}
+      if(hoverArc)setArcHover(null,{});
+    };
+    const onPointerMove=e=>{
+      if(focusSet.flight&&!pointerPressed){suspendIdlePicking();return;}
+      enableCanvasPicking();if(e.pointerType==='mouse'&&!pointerPressed)schedulePointerIdle();
+      if(e.buttons||performance.now()-lastHover<38)return;
+      const key=e.clientX+','+e.clientY+','+e.pointerType+','+screenPickKey();
+      if(settled&&key===lastPointerKey)return;lastPointerKey=key;
+      lastHover=performance.now();setArcHover(arcAt(e),e);
+    };
+    const onPointerDown=e=>{clearTimeout(pointerIdle);pointerPressed=true;enableCanvasPicking();pointerStart={x:e.clientX,y:e.clientY};};
+    const onPointerUp=e=>{pointerPressed=false;if(e.pointerType==='mouse')schedulePointerIdle();};
     const onArcClick=e=>{if(pointerStart&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>8)return;
       const hit=arcAt(e);if(hit){e.stopImmediatePropagation();e.preventDefault();live.current.pick('attestation',hit.e.id);}};
     const onLabelWheel=e=>{if(!e.target.closest('button.scene-label'))return;e.preventDefault();api.current.zoom?.(e.deltaY<0?-1:1);};layer.current?.addEventListener('wheel',onLabelWheel,{passive:false});parts.push({dispose:()=>layer.current?.removeEventListener('wheel',onLabelWheel)});
     const onLeave=e=>{
-      setArcHover(null,{});
+      clearTimeout(pointerIdle);pointerPressed=false;lastPointerKey='';setArcHover(null,{});
       // HTML labels and dossier are independently clickable. Never raycast
       // continuously under a stationary mouse that has left the canvas.
       // Touch remains enabled through its deferred native pointer-up click.
@@ -623,13 +696,22 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
         if(hoveredId!==null){hoveredId=null;refreshFilaments();mark();}
         if(hoveredLink!==null){hoveredLink=null;style();}
       }
-    };hitCanvas.addEventListener('pointermove',onPointerMove);hitCanvas.addEventListener('pointerdown',onPointerDown,true);hitCanvas.addEventListener('click',onArcClick,true);hitCanvas.addEventListener('pointerleave',onLeave);
-    parts.push({dispose:()=>{hitCanvas.removeEventListener('pointermove',onPointerMove);hitCanvas.removeEventListener('pointerdown',onPointerDown,true);hitCanvas.removeEventListener('click',onArcClick,true);hitCanvas.removeEventListener('pointerleave',onLeave);arcTip.remove();}});
+    };hitCanvas.addEventListener('pointermove',onPointerMove);hitCanvas.addEventListener('pointerdown',onPointerDown,true);hitCanvas.addEventListener('pointerup',onPointerUp,true);hitCanvas.addEventListener('pointercancel',onPointerUp,true);hitCanvas.addEventListener('click',onArcClick,true);hitCanvas.addEventListener('pointerleave',onLeave);
+    parts.push({dispose:()=>{hitCanvas.removeEventListener('pointermove',onPointerMove);clearTimeout(pointerIdle);hitCanvas.removeEventListener('pointerdown',onPointerDown,true);hitCanvas.removeEventListener('pointerup',onPointerUp,true);hitCanvas.removeEventListener('pointercancel',onPointerUp,true);hitCanvas.removeEventListener('click',onArcClick,true);hitCanvas.removeEventListener('pointerleave',onLeave);arcTip.remove();}});
     const motionChange=()=>{style();};medium.addEventListener('change',motionChange);parts.push({dispose:()=>medium.removeEventListener('change',motionChange)});
-    const onViewportResize=()=>{invalidateLabelLayout();syncViewport();};
-    window.addEventListener('resize',onViewportResize);parts.push({dispose:()=>window.removeEventListener('resize',onViewportResize)});
-    observer=new ResizeObserver(()=>{syncViewport();});
-    observer.observe(host.current);syncViewport();
+    const onViewportResize=()=>{invalidateDOMLayout();syncViewport();};
+    const onScroll=()=>invalidateDOMLayout();
+    const onTransition=()=>invalidateDOMLayout(280);
+    const onTransitionEnd=()=>invalidateDOMLayout();
+    window.addEventListener('resize',onViewportResize);window.addEventListener('scroll',onScroll,true);
+    // Only overlays animate, not graph labels. Their actual screen rectangles
+    // are refreshed for the bounded transition and once on transition end.
+    appHost?.addEventListener('transitionrun',onTransition);appHost?.addEventListener('transitionend',onTransitionEnd);appHost?.addEventListener('transitioncancel',onTransitionEnd);
+    parts.push({dispose:()=>{window.removeEventListener('resize',onViewportResize);window.removeEventListener('scroll',onScroll,true);appHost?.removeEventListener('transitionrun',onTransition);appHost?.removeEventListener('transitionend',onTransitionEnd);appHost?.removeEventListener('transitioncancel',onTransitionEnd);}});
+    observer=new ResizeObserver(()=>{invalidateDOMLayout();syncViewport();});
+    observer.observe(ownedHost);if(ownedLayer)observer.observe(ownedLayer);
+    for(const sel of overlaySelectors){const element=appHost?.querySelector(sel);if(element)observer.observe(element);}
+    syncViewport();
     document.fonts?.load('650 12px "Noto Sans Sinhala"','සිංහල').then(()=>{if(alive){measurements.clear();mark();}}).catch(()=>{});
     style();
     // Retain data/mesh identities through fixed-layout updates. A changing
@@ -641,9 +723,9 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       const headingsChanged=headingLayoutChanged(data,next);
       const oldNodes=nodeById.size,oldLinks=linkById.size;
       const graphChanged=fixedPositionsChanged(data,next)||headingsChanged||JSON.stringify([...data.nodes.keys()])!==JSON.stringify([...next.nodes.keys()])||JSON.stringify(data.edges.map(e=>[e.id,e.source_id,e.target_id,e.relation_type,e.status,e.sutta_ref]))!==JSON.stringify(next.edges.map(e=>[e.id,e.source_id,e.target_id,e.relation_type,e.status,e.sutta_ref]));
-      nodes=reconcileFixedNodes(nodes,next.nodes,next.positions);
+      nodes=reconcileFixedNodes(nodes,next.nodes,next.positions);orbBatch?.reconcile(nodes);
       links=reconcileVerifiedLinks(links,next.edges);
-      data=next;
+      data=next;pickCache.invalidate();lastPointerKey='';
       nodeById.clear();for(const n of nodes)nodeById.set(n.id,n);
       linkById.clear();for(const e of links)linkById.set(e.id,e);
       for(const id of spheres.keys())if(!nodeById.has(id))spheres.delete(id);
@@ -679,7 +761,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
  },[inputData,inputMode]);
  useEffect(()=>{api.current.style?.();api.current.focus?.(true);},[path,selected,journeyEdgeIds,flyEdgeId]);
  useEffect(()=>{api.current.orbit?.();},[orbiting]);
- useEffect(()=>{api.current.mark?.();const after=setTimeout(()=>api.current.mark?.(),280);return()=>clearTimeout(after);},[language,showAllLabels,inspecting,topic,filtersOpen]);
+ useEffect(()=>{api.current.invalidateLayout?.(280);api.current.mark?.();const after=setTimeout(()=>{api.current.invalidateLayout?.();api.current.mark?.();},280);return()=>clearTimeout(after);},[language,showAllLabels,inspecting,topic,filtersOpen]);
  const labelToggle=mode==='canonical'&&onShowAllLabels&&<button type="button" className="all-label-toggle" aria-pressed={showAllLabels} onClick={()=>onShowAllLabels(!showAllLabels)}>{t(language,'showAllLabels')}</button>;
  return <div className="canvas" aria-label={t(language,'graphRegion')}><div className="scene" ref={host}/><div className="scene-label-layer" ref={layer}/><span className="scene-label-hint" ref={crowding} hidden lang={language==='pali'?'pi-Sinh':language==='sinhala'?'si':'en'}>{t(language,'labelCrowding')}</span>{failed&&(mode==='galaxy'?<GalaxyMap data={data} language={language} pick={pick} onHover={onHover} selected={selected}/>:<GraphFallback data={data} language={language} pick={pick} onHover={onHover} selected={selected}/>)}
  {failed?<div className="canvas-note glass webgl-fallback"><p>{t(language,'webglUnavailable')}</p><button type="button" onClick={onInspect}>{t(language,'openInspector')}</button>{labelToggle}</div>:<div className="camera-tools glass" role="group" aria-label={t(language,'cameraControls')}>
