@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {resolve,sep} from 'node:path';
 import {createGraphLoader,graphAsset,bookForReference} from './graph-loader.mjs';
 import {scopeGraph} from './logic.mjs';
 import {renderBudget} from './render-budget.mjs';
@@ -83,7 +85,7 @@ test('renderer budget keeps explicit focus and never discards complete searchabl
  assert.deepEqual(bounded.edges.map(e=>e.id),[important.id]);
  assert.ok(graph.nodes.has('dhp1'));
 });
-const rootData=new URL('../public/data/',import.meta.url);
+const rootData=process.env.GRAPH_TEST_DATA?pathToFileURL(resolve(process.env.GRAPH_TEST_DATA)+sep):new URL('../public/data/',import.meta.url);
 test('generated public web assets are core-only on startup and merge to complete original verified totals',{skip:!existsSync(new URL('core_graph.json',rootData))},async()=>{
  const calls=[],loader=createGraphLoader({base,fetcher:async url=>{
    const asset=new URL(url).pathname.replace('/study/data/','');calls.push(asset);
@@ -103,4 +105,77 @@ test('generated public web assets are core-only on startup and merge to complete
  assert.equal(merged.anchors.size,core.corpusCounts.receipts);
  assert.ok(merged.edges.some(e=>e.id===same));
  assert.deepEqual([...merged.loadedBooks].sort(),Object.keys(core.books).sort());
+});
+
+test('bounded inactive shard LRU keeps explicit selected pins and rehydrates exact evidence',async()=>{
+ const calls=[],loader=createGraphLoader({base,fetcher:fake(calls),shardLimit:1});
+ await loader.loadCore();loader.setPins({shards:['dhp']});
+ const initial=await loader.loadShard('dhp'),edge=initial.edges[0];
+ await loader.loadShard('ud');await loader.loadShard('iti');
+ assert.equal(loader.cacheState().shards,2);
+ assert.equal(loader.hasBook('dhp'),true);assert.equal(loader.hasBook('ud'),false);
+ assert.equal(initial.nodes.has('ud1.1#s01'),false); // immutable earlier snapshot
+ assert.equal(loader.snapshot().edges[0],edge); // untouched validated edge identity
+ const receipt=await loader.loadReceipt('dhp1','kn-dhp/0-0');
+ assert.equal(receipt.anchor,'kn-dhp/0-0');
+ loader.setPins({});assert.equal(loader.cacheState().shards,1);
+ const full=await loader.loadScope('all');
+ assert.deepEqual([...full.loadedBooks].sort(),['dhp','iti','ud']);
+ assert.equal(full.edges.length,3);
+ assert.equal(loader.metrics().at(-1).phase,'loadScope');
+ loader.setPins({shards:['dhp']});assert.ok(loader.hasBook('dhp'));
+ assert.equal((await loader.loadReceipt('dhp1','kn-dhp/0-0')).anchor,receipt.anchor);
+ assert.ok(loader.metrics().length<=32);
+});
+
+test('invalid delta cannot mutate prior snapshot or evict a valid shard',async()=>{
+ const files=structuredClone(fileMap);files['data/collections/ud.json'].nodes.push({id:'a',type:'Verse'});
+ const loader=createGraphLoader({base,fetcher:fake([],files),shardLimit:1});
+ const prior=await loader.loadShard('dhp');
+ await assert.rejects(loader.loadShard('ud'),/Conflicting node type/);
+ assert.equal(loader.snapshot(),prior);
+ assert.equal(loader.hasBook('dhp'),true);
+ assert.equal(loader.hasBook('ud'),false);
+ assert.ok(!loader.snapshot().nodes.has('ud1.1#s01'));
+});
+test('duplicate conflicting edge evidence in the same delta fails closed',async()=>{
+ const files=structuredClone(fileMap);files['data/collections/dhp.json'].edges.push({...files['data/collections/dhp.json'].edges[0],edge_index:999});
+ const loader=createGraphLoader({base,fetcher:fake([],files)});
+ const core=await loader.loadCore();
+ await assert.rejects(loader.loadShard('dhp'),/Conflicting verified edge identity/);
+ assert.equal(loader.snapshot(),core);
+});
+
+test('versioned overview batch rollback is atomic despite explicit pins, but preserves independent success',{skip:!existsSync(new URL('core_graph.json',rootData))},async()=>{
+ const files=new Map();
+ const fetcher=async url=>{
+   const asset=new URL(url).pathname.replace('/study/data/','');
+   if(!files.has(asset))files.set(asset,JSON.parse(readFileSync(new URL(asset,rootData),'utf8')));
+   const body=structuredClone(files.get(asset));
+   if(asset==='titles/ud.json')body.build_id='not-this-release',body.schema_version=99;
+   return {ok:true,json:async()=>body};
+ };
+ const loader=createGraphLoader({base,fetcher});
+ await loader.loadCore();loader.setPins({overviews:['ud','dhp']});
+ await assert.rejects(loader.loadOverviewBooks(['dhp','ud']),{name:'ManifestMismatch'});
+ assert.equal(loader.hasOverview('dhp'),false);assert.equal(loader.hasOverview('ud'),false);
+ assert.equal(loader.snapshot().edges.length,0);
+ const [batch,independent]=await Promise.allSettled([loader.loadOverviewBooks(['dhp','ud']),loader.loadOverview('dhp')]);
+ assert.equal(batch.status,'rejected');assert.equal(independent.status,'fulfilled');assert.ok(loader.hasOverview('dhp'));
+ assert.ok(loader.snapshot().edges.length>0);
+});
+test('overview LRU + concurrent receipt request preserve exact source locators and title coverage',{skip:!existsSync(new URL('core_graph.json',rootData))},async()=>{
+ const loader=createGraphLoader({base,shardLimit:1,overviewLimit:1,fetcher:async url=>({
+   ok:true,json:async()=>JSON.parse(readFileSync(new URL(new URL(url).pathname.replace('/study/data/',''),rootData),'utf8'))
+ })});
+ const core=await loader.loadCore();loader.setPins({shards:['dhp']});
+ await loader.loadOverview('ud');await loader.loadOverview('iti');
+ assert.ok(!loader.hasOverview('ud'));assert.ok(loader.hasOverview('iti'));
+ const [receipt,other]=await Promise.all([loader.loadReceipt('dhp1'),loader.loadShard('ud')]);
+ assert.equal(receipt.anchor,loader.snapshot().anchors.get('dhp1'));assert.ok(other.loadedBooks.has('ud'));
+ await assert.rejects(loader.loadReceipt('dhp1','bad-anchor'),/verified passage locator/);
+ assert.equal((await loader.loadReceipt('dhp1')).anchor,receipt.anchor);
+ assert.equal(core.anchors.size,0);
+ const expected=JSON.parse(readFileSync(new URL('titles/dhp.json',rootData),'utf8')).nodes.filter(n=>n.type==='Sutta').map(n=>n.id).sort();
+ assert.deepEqual((await loader.loadTitleIndex('dhp')).map(n=>n.id).sort(),expected);
 });

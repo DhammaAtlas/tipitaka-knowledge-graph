@@ -70,6 +70,25 @@ function App() {
    const best=(candidates??[]).filter(([p])=>scopeIds.includes(p)).sort((a,b)=>b[1]-a[1])[0]?.[0];
    if(best)return loader.prefetch(best,'title');
  };
+ // Committed partitions belong to the active exploration. Explicitly loaded
+ // summaries/paths remain pinned only until that exploration changes.
+ const activePins=useRef({shards:new Set(),overviews:new Set()});
+ const applyPins=useCallback(()=>{
+   const latest=loader.setPins(activePins.current);
+   if(latest)setData(latest);
+ },[loader]);
+ const pinParts=useCallback((kind,ids)=>{
+   for(const id of ids)activePins.current[kind].add(id);
+   applyPins();
+ },[applyPins]);
+ const resetPins=(scope=collection,nextMode=mode,extra=[],family=relationFamily)=>{
+   const ids=booksInScope(scope,books);
+   activePins.current={
+     shards:new Set([...(nextMode==='full'?ids:[]),...extra]),
+     overviews:new Set([...(scope!=='all'||nextMode!=='galaxy'||!['all','lexical'].includes(family)?ids:[]),...extra])
+   };
+   applyPins();
+ };
  const hoverPrefetch=useMemo(()=>createDwellPrefetch((kind,id)=>prefetchLive.current?.(kind,id)),[loader]);
  useEffect(()=>()=>hoverPrefetch.cancel(),[hoverPrefetch]);
  useLayoutEffect(()=>{
@@ -86,6 +105,7 @@ function App() {
  const fetchPart=useCallback(async(selection,byCollection=true)=>{
    const token=++receiptRequestToken.current,epoch=requestEpoch.current;
    const requested=byCollection?[selection]:booksInScope(selection,loader.snapshot()?.books??BOOKS);
+   pinParts('shards',requested);
    for(const book of requested)activeReceiptRequests.current.set(book,token);
    setReceiptRequests(prev=>receiptRequestTransition(prev,requested,token,'loading'));
    setLoadingParts(n=>n+1);
@@ -100,16 +120,18 @@ function App() {
      setReceiptRequests(prev=>receiptRequestTransition(prev,requested,token,'error',mismatch));
      if(epoch===requestEpoch.current&&requested.some(book=>activeReceiptRequests.current.get(book)===token))setPartError({selection,byCollection,mismatch});return null;
    }finally{setLoadingParts(n=>Math.max(0,n-1));}
- },[loader]);
+ },[loader,pinParts]);
  const fetchOverview=useCallback(async(selection)=>{
    const epoch=requestEpoch.current;
+   const requested=Array.isArray(selection)?selection:booksInScope(selection,loader.snapshot()?.books??BOOKS);
+   pinParts('overviews',requested);
    setLoadingParts(n=>n+1);setPartError(null);
    try{
      const graph=Array.isArray(selection)?await loader.loadOverviewBooks(selection):await loader.loadOverviewScope(selection);
      const latest=loader.snapshot()??graph;setData(latest);return latest;
    }catch(error){if(epoch===requestEpoch.current)setPartError({selection,overview:true,mismatch:error.name==='ManifestMismatch'});return null;}
    finally{setLoadingParts(n=>Math.max(0,n-1));}
- },[loader]);
+ },[loader,pinParts]);
  useEffect(()=>{if(data&&relationFamily!=='all'&&relationFamily!=='lexical'){const missing=scopeIds.filter(book=>!loader.hasOverview(book));if(missing.length)fetchOverview(missing);}},[relationFamily,collection,Boolean(data),loader,fetchOverview]);
  const [journeyStep,setJourneyStep]=useState(-1);
  const [flyEdgeId,setFlyEdgeId]=useState(null);
@@ -132,10 +154,11 @@ function App() {
  };
  const showReceipt=()=>requestAnimationFrame(()=>drawer.current?.scrollIntoView({behavior:reduceMotion()?'instant':'smooth',block:'nearest'}));
  const drawer=useRef(null), initialApplied=useRef(false), shareInput=useRef(null);
- const clearSelection=()=>{setPendingSelection(null);setSelectedGalaxy('');setSelectedAttestation(null);setFlyEdgeId(null);select(null);receiptId('');setReceiptOverride(null);setJourneyStep(-1);setVerseLocal({enabled:false,book:''});};
- const pick=(kind,id,{hydrate=true,heading=null}={})=>{
+ const clearSelection=(scope=collection,family=relationFamily,nextMode=mode)=>{resetPins(scope,nextMode,[],family);setPendingSelection(null);setSelectedGalaxy('');setSelectedAttestation(null);setFlyEdgeId(null);select(null);receiptId('');setReceiptOverride(null);setJourneyStep(-1);setVerseLocal({enabled:false,book:''});};
+ const pick=(kind,id,{hydrate=true,heading=null,receiptBook=null}={})=>{
    hoverPrefetch.cancel();clickStarted.current={kind,id,at:performance.now()};
-   const pendingPack=kind==='node'?bookForReference(id,books):null;
+   const pendingPack=kind==='node'?bookForReference(id,books):data?.edges.find(e=>e.id===id)?.book;
+   resetPins(collection,mode,[pendingPack,receiptBook].filter(Boolean));
    setPendingSelection(kind==='node'&&(!data?.nodes.has(id)||pendingPack&&!loader.hasBook(pendingPack))?{id,heading:heading??data?.nodes.get(id)}:null);
    setSelectedGalaxy('');setSelectedAttestation(null);
    requestEpoch.current++;setPartError(null);setFlyEdgeId(null);
@@ -146,7 +169,7 @@ function App() {
      const chosen=data?.nodes.get(id);
      if(hydrate&&mode==='galaxy'&&chosen?.node_tier==='canonical'){
        const pack=[...data.entityAttestations.get(id)??[]].filter(([p,count])=>count>0&&scopeIds.includes(p)).sort((a,b)=>b[1]-a[1])[0]?.[0];
-       if(pack){setVerseLocal({enabled:true,book:pack});if(!loader.hasBook(pack))fetchPart(pack);}
+       if(pack){pinParts('shards',[pack]);setVerseLocal({enabled:true,book:pack});if(!loader.hasBook(pack))fetchPart(pack);}
      }
    }else{
      const e=data?.edges.find(x=>x.id===id);
@@ -157,6 +180,8 @@ function App() {
  };
  const closeCommand=()=>{commandEpoch.current++;setCommandBusy(false);setCommandOpen(false);setCommandError('');};
  const openCommand=()=>{setCommandError('');setCommandOpen(true);};
+ const escapeSelection=useRef(null);
+ escapeSelection.current=()=>{requestEpoch.current++;closeInspector();clearSelection();chooseJourney('');setComputed(null);setA('');setB('');};
  useEffect(()=>{
    const listener=e=>{
      if(e.defaultPrevented||document.querySelector('dialog[open]'))return;
@@ -167,7 +192,7 @@ function App() {
        if(filterPanel.current&&!filterPanel.current.hidden){e.preventDefault();toggleFilters(false);return;}
        if(menuPanel.current&&!menuPanel.current.hidden){e.preventDefault();toggleMenu(false);return;}
        if(portalReturn.current){e.preventDefault();portalReturn.current();return;}
-       requestEpoch.current++;closeInspector();clearSelection();chooseJourney('');setComputed(null);setA('');setB('');
+       escapeSelection.current?.();
      }
    };
    window.addEventListener('keydown',listener);
@@ -196,6 +221,11 @@ function App() {
  const scoped=useMemo(()=>data?scopeGraph(data,collection):null,[data,collection]);
  const baseVisible=useMemo(()=>scoped?(mode==='galaxy'?galaxyOverview(scoped):constellation(scoped,mode)):null,[scoped,mode]);
  useEffect(()=>{if(mode==='full'&&data&&scopeIds.some(id=>!data.loadedBooks.has(id)))fetchPart(collection,false);},[mode,collection,Boolean(data),fetchPart]);
+ useEffect(()=>{
+   if(!data)return;
+   if(mode==='full')pinParts('shards',scopeIds);
+   else if(collection!=='all'||mode!=='galaxy'||!['all','lexical'].includes(relationFamily))pinParts('overviews',scopeIds);
+ },[mode,collection,relationFamily,Boolean(data),scopeIds,pinParts]);
  const nodes=useMemo(()=>scoped?[...scoped.nodes.values()]:[],[scoped]);
  const options=useMemo(()=>nodes.filter(n=>n.type==='Concept').sort((a,b)=>label(a,language).localeCompare(label(b,language))),[nodes,language]);
  useEffect(()=>{
@@ -210,8 +240,8 @@ function App() {
    if(missing.length)fetchOverview(missing);
  },[mode,collection,Boolean(data),fetchOverview,loader]);
  // Scoped books can hydrate their relevant overviews. In the global Galaxy,
- // core attestations and representative summaries are immediate; the dossier's
- // explicit Load Summaries hydrates remaining physical packs on request.
+ // core attestations are immediate; the dossier's explicit Load Summaries
+ // hydrates physical packs on request.
  useEffect(()=>{
    if(!data||selected?.kind!=='node'||mode==='full')return;
    const missing=autoConceptOverviewBooks(data,selected.id,collection,mode,book=>loader.hasOverview(book));
@@ -225,14 +255,9 @@ function App() {
    const missing=[...new Set(journeyBooks)].filter(book=>!loader.hasOverview(book));
    if(missing.length)fetchOverview(missing);
  },[journeyId,Boolean(data),loader,fetchOverview]);
- // Load one lightweight overview per canonical book only after first core render.
- // This adds real semantic edges without bulk-fetching verse shards.
- useEffect(()=>{if(!data||mode!=='galaxy'||collection!=='all')return;
-   const representative=groups.map(g=>g.packs[0]).filter(id=>id&&!loader.hasOverview(id));
-   if(!representative.length)return;
-   const timer=setTimeout(()=>fetchOverview(representative),350);
-   return()=>clearTimeout(timer);
- },[Boolean(data),mode,collection,fetchOverview,loader]);
+ // The macro galaxy uses only the verified core attestations and manifest counts.
+ // Book headings and exact semantic links hydrate on an explicit focus, scope,
+ // guided journey or dossier request, never on a cold-start timer.
  const commandNodes=useMemo(()=>[...nodes,...lazyTitles.filter(n=>!data?.nodes.has(n.id)&&scopeIds.includes(bookForReference(n.id,books)))],[nodes,lazyTitles,data,scopeIds,books]);
  const commands=useMemo(()=>commandOptions({query,nodes:commandNodes,books,counts:data?.collectionCounts,scope:collection,language,journeys}),[query,commandNodes,books,data?.collectionCounts,collection,language,journeys]);
  const chooseCommand=item=>{
@@ -247,13 +272,13 @@ function App() {
  const node=selected?.kind==='node'&&scoped?.nodes.get(selected.id);
  const edge=selected?.kind==='edge'&&(scoped?.edges.find(e=>e.id===selected.id)??data?.edges.find(e=>e.id===selected.id&&scopeIds.includes(e.book)));
  useEffect(()=>{if(pendingSelection&&data?.loadedBooks.has(bookForReference(pendingSelection.id,books)))setPendingSelection(null);},[pendingSelection,data,books]);
- const citations=node?[...new Map((scoped.links.get(node.id)||[]).map(e=>[e.sutta_ref,e])).values()].sort((a,b)=>a.sutta_ref.localeCompare(b.sutta_ref,'en',{numeric:true})):edge?[edge]:[];
+ const citations=useMemo(()=>node?[...new Map((scoped.links.get(node.id)||[]).map(e=>[e.sutta_ref,e])).values()].sort((a,b)=>a.sutta_ref.localeCompare(b.sutta_ref,'en',{numeric:true})):edge?[edge]:[],[scoped,node,edge]);
  const shown=pendingSelection?null:(receiptOverride??citations.find(e=>e.sutta_ref===receipt)??citations[0]??(computed?.path?.edges?.length?scoped?.edges.find(e=>e.id===computed.path.edges[0]):null));
  const journey=useMemo(()=>data&&journeyId?resolveJourney(data,journeyId):null,[data,journeyId]);
  const journeyEdgeIds=useMemo(()=>journey?.steps.filter(s=>s.available&&s.edge).map(s=>s.edge.id)??[],[journey]);
  const followConnection=(neighborId,relationship)=>{
    if(relationship?.status!=='verified'||!scoped?.nodes.has(neighborId))return;
-   pick('node',neighborId);
+   pick('node',neighborId,{receiptBook:relationship.book});
    receiptId(relationship.sutta_ref);setReceiptOverride(relationship);
  };
  const path=computed?.path;
@@ -277,13 +302,20 @@ function App() {
  // receipt must not destroy the camera/scene and restart the simulation.
  const flyActive=Boolean(flyEdgeId&&(path?.edges?.includes(flyEdgeId)||journeyEdgeIds.includes(flyEdgeId)));
  const sceneSelection=useMemo(()=>flyActive?null:selectedGalaxy?{kind:'node',id:'galaxy:'+selectedGalaxy}:selected,[flyActive,selectedGalaxy,selected]),sceneEdge=flyActive?null:edge;
- const rawVisible=useMemo(()=>{
+ // Compute the expensive scope/topic view only when topology or filters change.
+ // Focus changes layer a small verified neighborhood over that stable view.
+ const themedVisible=useMemo(()=>{
    if(!baseVisible||!scoped)return baseVisible;
-   if(mode==='galaxy'&&topic==='all'&&!sceneSelection&&!path&&!journeyEdgeIds.length&&!verseEnabled)return baseVisible;
    const clean=mode==='canonical'?expandCanonicalFocus(baseVisible,scoped,{showAll:true}):baseVisible;
+   if(topic==='all')return clean;
    const themed=applyTopic(scoped,topic);
-   const matchingBooks=mode==='galaxy'&&topic!=='all'?new Set([...themed.nodes.keys()].flatMap(id=>[...scoped.entityAttestations.get(id)??[]].filter(([,n])=>n>0).map(([pack])=>canonicalId(books,pack)))):null;
-   const focused=mode==='galaxy'&&topic!=='all'?{...clean, nodes:new Map([...clean.nodes].map(([id,n])=>[id,{...n,topicDim:n.type==='Collection'?!matchingBooks.has(id.slice(7)):!['Vagga','Sutta'].includes(n.type)&&!themed.nodes.has(id)}])),filaments:clean.filaments.map(f=>({...f,dim:!themed.nodes.has(f.source_id)})),edges:clean.edges.filter(e=>themed.nodes.has(e.source_id)&&themed.nodes.has(e.target_id))}:mode==='galaxy'?clean:applyTopic(clean,topic);
+   const matchingBooks=mode==='galaxy'?new Set([...themed.nodes.keys()].flatMap(id=>[...scoped.entityAttestations.get(id)??[]].filter(([,n])=>n>0).map(([pack])=>canonicalId(books,pack)))):null;
+   return mode==='galaxy'?{...clean,nodes:new Map([...clean.nodes].map(([id,n])=>[id,{...n,topicDim:n.type==='Collection'?!matchingBooks.has(id.slice(7)):!['Vagga','Sutta'].includes(n.type)&&!themed.nodes.has(id)}])),filaments:clean.filaments.map(f=>({...f,dim:!themed.nodes.has(f.source_id)})),edges:clean.edges.filter(e=>themed.nodes.has(e.source_id)&&themed.nodes.has(e.target_id))}:applyTopic(clean,topic);
+ },[mode,baseVisible,scoped,topic,books]);
+ const rawVisible=useMemo(()=>{
+   if(!themedVisible||!scoped)return themedVisible;
+   if(mode==='galaxy'&&topic==='all'&&!sceneSelection&&!sceneEdge&&!path&&!journeyEdgeIds.length&&!verseEnabled)return themedVisible;
+   const focused=themedVisible;
    const nodeIds=[...(path?.nodes??[]),...(sceneSelection?.kind==='node'?[sceneSelection.id]:[])];
    if(sceneEdge)nodeIds.push(sceneEdge.source_id,sceneEdge.target_id);
    const edgeIds=[...(path?.edges??[]),...journeyEdgeIds,...(sceneEdge?[sceneEdge.id]:[])];
@@ -294,9 +326,10 @@ function App() {
    const neighbors=node?.id?withVerses.edges.filter(e=>e.source_id===node.id||e.target_id===node.id).sort((a,b)=>Number(b.relation_type==='mentions')-Number(a.relation_type==='mentions')||String(a.id).localeCompare(String(b.id))).slice(0,82):[];
    const keepEdges=[...edgeIds.slice(0,112),...neighbors.map(e=>e.id)];
    return renderBudget(withVerses,{nodeLimit,edgeLimit,keep:nodeIds.slice(0,112),keepEdges});
- },[mode,baseVisible,scoped,sceneSelection,sceneEdge,path,journeyEdgeIds,topic,verseEnabled,node,verseBook]);
+ },[mode,themedVisible,scoped,sceneSelection,sceneEdge,path,journeyEdgeIds,topic,verseEnabled,node?.id,verseBook]);
  const visible=useMemo(()=>filterRelationView(rawVisible,relationFamily,[...(path?.edges??[]),...journeyEdgeIds,...(sceneEdge?[sceneEdge.id]:[])]),[rawVisible,relationFamily,path,journeyEdgeIds,sceneEdge]);
- const selectMode=next=>{requestEpoch.current++;setMode(next);};
+ const pinnedPassages=()=>[verseLocal.book,shown?.book,selected?.kind==='node'?bookForReference(selected.id,books):edge?.book,...(path?.edges??[]).map(id=>scoped?.edges.find(e=>e.id===id)?.book),...(journey?.steps??[]).map(step=>step.edge?.book)].filter(Boolean);
+ const selectMode=next=>{requestEpoch.current++;resetPins(collection,next,pinnedPassages());setMode(next);};
  const activateRoute=(result,needsCollection=false,graph=data)=>{
    if(result?.nodes.some(id=>isContextual(graph.nodes.get(id))))setMode('contextual');
    setComputed({path:result,needsCollection});
@@ -336,7 +369,7 @@ function App() {
      }else {
        if(isContextual(scoped.nodes.get(initial.node)))setMode('contextual');
        if(restoreBook&&verseBooks(scoped,initial.node,collection).includes(restoreBook)){
-       setVerseLocal({enabled:true,book:restoreBook});fetchPart(restoreBook);
+         setVerseLocal({enabled:true,book:restoreBook});fetchPart(restoreBook);
        }
      }
    }
@@ -374,11 +407,11 @@ function App() {
    const total=k=>counts.every(c=>Number.isInteger(c?.[k]))?counts.reduce((n,c)=>n+c[k],0):null;
    return [{book:group.id,title:packs.length===1&&collection!=='all'&&collection===packs[0]?collectionLabel(packs[0],language,books):canonicalName(group,language),count:total(group.id==='dhp'?'receipts':'suttas'),rows:total('receipts')}];
  });
- const setScope=value=>{requestEpoch.current++;setCollection(value);clearSelection();chooseJourney('');setComputed(null);setA('');setB('');};
+ const setScope=(value,nextMode=mode,family=relationFamily)=>{requestEpoch.current++;setCollection(value);clearSelection(value,family,nextMode);chooseJourney('');setComputed(null);setA('');setB('');};
  const selectGalaxy=id=>{
    const group=groups.find(g=>g.id===id);if(!group)return;
    hoverPrefetch.cancel();clickStarted.current={kind:'galaxy',id,at:performance.now()};
-   setScope(bookScope(id));setSelectedGalaxy(id);setMode('galaxy');
+   setScope(bookScope(id),'galaxy');setSelectedGalaxy(id);setMode('galaxy');
    toggleFilters(false,false);toggleMenu(false,false);openInspector();inspectorTop();
    const missing=group.packs.filter(pack=>!loader.hasOverview(pack));if(missing.length)fetchOverview(missing);
  };
@@ -404,11 +437,11 @@ function App() {
  };
  const galaxyGroup=groups.find(g=>g.id===selectedGalaxy);
  const galaxyDossier=galaxyGroup?{group:galaxyGroup,summary:galaxyGroup.packs.reduce((tot,pack)=>{const cnt=data?.collectionCounts?.[pack]??{};return {edges:tot.edges+(cnt.edges??0),receipts:tot.receipts+(cnt.receipts??0),suttas:tot.suttas+(cnt.suttas??0)};},{edges:0,receipts:0,suttas:0}),headings:[...scoped.nodes.values()].filter(n=>['Vagga','Sutta'].includes(n.type))}:null;
- const backToCosmos=()=>{setScope('all');setMode('galaxy');closeInspector(false);};
+ const backToCosmos=()=>{setScope('all','galaxy');setMode('galaxy');closeInspector(false);};
  portalReturn.current=portalScope?backToCosmos:null;
- const selectHeading=id=>{const pack=bookForReference(id,books);if(pack&&!loader.hasBook(pack))fetchPart(pack);pick('node',id);};
- const resetFilters=()=>{setRelationFamily('all');setTopic('all');selectMode('galaxy');setScope('all');};
- const chooseRelation=family=>{setRelationFamily(family);clearSelection();chooseJourney('');setComputed(null);setA('');setB('');};
+ const selectHeading=id=>{const pack=bookForReference(id,books);pick('node',id);if(pack&&!loader.hasBook(pack))fetchPart(pack);};
+ const resetFilters=()=>{setRelationFamily('all');setTopic('all');setMode('galaxy');setScope('all','galaxy','all');};
+ const chooseRelation=family=>{setRelationFamily(family);clearSelection(collection,family);chooseJourney('');setComputed(null);setA('');setB('');};
  const openPathMenu=()=>{toggleFilters(false,false);toggleMenu(false,false);openInspector(true);requestAnimationFrame(()=>{if(pathFocus.current){pathFocus.current.open=true;pathFocus.current.scrollIntoView({block:'start'});pathFocus.current.querySelector('summary')?.focus();}});};
  const openCompareMenu=()=>{toggleFilters(false,false);toggleMenu(false,false);if(!node||node.node_tier!=='canonical'){const target=scoped.nodes.get('nibbana')??[...scoped.nodes.values()].find(n=>n.node_tier==='canonical');if(target)pick('node',target.id);else openInspector(true);}else openInspector(true);};
  const openFlyMenu=()=>{toggleMenu(false,false);openInspector(true);requestAnimationFrame(()=>{const active=document.querySelector('.fly-path[data-fly-active=true]');if(active){active.scrollIntoView({block:'start'});return;}const start=document.querySelector('.fly-path>button:not(:disabled)');if(start){start.click();start.closest('.fly-path')?.scrollIntoView({block:'start'});}else openPathMenu();});};
@@ -421,23 +454,24 @@ function App() {
  const displayJourney=journey?localizedJourney(journey,language):null;
  const routeSteps=path?.edges.map((id,index)=>{
    const link=scoped.edges.find(x=>x.id===id);
+   if(!link)return null;
    const reverse=link.source_id!==path.nodes[index];
    return {id,edge:link,reverse,available:true,anchor:data.anchors.get(link.sutta_ref),manifest:data.manifest,record:data.records.get(link.sutta_ref),title:label(data.nodes.get(path.nodes[index]),language)+(reverse?' ← ':' → ')+label(data.nodes.get(path.nodes[index+1]),language)};
- })??[];
+ }).filter(Boolean)??[];
  const journeySteps=journey?.steps.map((step,index)=>({...step,id:index,title:displayJourney?.steps?.[index]?.title??step.title,anchor:step.receipt?.anchor,edge:step.edge,manifest:data.manifest,record:data.records.get(step.sutta_ref),reverse:false}))??[];
  const legend=[...(mode==='galaxy'?[['#D9A46D','attestedLinks']]:[]),['#D4AF37','crossTextBridge'],['#5E9C87','canonical'],['#C85A38','causalArcs'],...((mode==='contextual'&&phraseCount)||[...(visible?.nodes.values()??[])].some(isContextual)?[['#A18FBD','contextual']]:[])];
  const displayed=displayedGalaxyLinks(visible);
  const closeJourney=()=>{chooseJourney('');clearSelection();};
- const clearPath=()=>{requestEpoch.current++;setFlyEdgeId(null);setComputed(null);setA('');setB('');};
- const setActiveReceipt=(ref,edge)=>{receiptId(ref);setReceiptOverride(edge?.sutta_ref===ref?edge:null);};
+ const clearPath=()=>{requestEpoch.current++;resetPins(collection,mode,[verseLocal.book,shown?.book,edge?.book].filter(Boolean));setFlyEdgeId(null);setComputed(null);setA('');setB('');};
+ const setActiveReceipt=(ref,edge)=>{const pack=edge?.book??bookForReference(ref,books);if(pack)pinParts('overviews',[pack]);receiptId(ref);setReceiptOverride(edge?.sutta_ref===ref?edge:null);};
  const inspectorJourney=displayJourney?{title:displayJourney.title,description:displayJourney.description,steps:journeySteps,activeIndex:journeyStep,onStep:index=>openJourneyStep(journey.steps[index],index,false),onClose:closeJourney}:null;
  const pathControls={from:a,to:b,options,setFrom:value=>{requestEpoch.current++;setA(value);setComputed(null);},setTo:value=>{requestEpoch.current++;setB(value);setComputed(null);},computed,path,routeSteps,
   activeIndex:routeSteps.findIndex(step=>step.id===selected?.id),onStep:index=>{const step=routeSteps[index];if(step?.edge){select({kind:'edge',id:step.id});receiptId('');setReceiptOverride(null);}},onFind:()=>{clearSelection();showPath();},onClear:clearPath};
- return <div className="sacred" data-label-language={language} data-view-mode={mode} data-inspecting={inspecting} data-filter-open={filtersOpen} data-menu-open={menuOpen} data-active-filters={activeFilterCount} data-loading-parts={loadingParts} data-relation-family={relationFamily} data-visible-links={displayed.total} data-visible-verified-edges={displayed.edges} data-visible-attestations={displayed.filaments} data-visible-verses={visible?[...visible.nodes.values()].filter(isVerse).length:0}>
+ return <div className="sacred" data-label-language={language} data-view-mode={mode} data-inspecting={inspecting} data-filter-open={filtersOpen} data-menu-open={menuOpen} data-active-filters={activeFilterCount} data-loading-parts={loadingParts} data-loader-metrics={JSON.stringify(loader.metrics())} data-loader-cache={JSON.stringify(loader.cacheState())} data-relation-family={relationFamily} data-visible-links={displayed.total} data-visible-verified-edges={displayed.edges} data-visible-attestations={displayed.filaments} data-visible-verses={visible?[...visible.nodes.values()].filter(isVerse).length:0}>
   <main className="cosmos-floor" aria-label={l('graphRegion')}>
    {error?<div className="scene-state glass" role="alert"><h2>{l(error==='mismatch'?'dataMismatch':'loadError')}</h2><button type="button" onClick={()=>error==='mismatch'?location.reload():retry(n=>n+1)}>{l(error==='mismatch'?'reloadData':'retry')}</button></div>:
     !data?<div className="scene-state glass" role="status">{l('loading')}</div>:
-    visible.nodes.size?<Cosmos data={visible} onPortalReset={portalScope?backToCosmos:null} onHover={hoverPrefetch.hover} flyEdgeId={flyActive?flyEdgeId:null} pick={(kind,id)=>{if(kind==='attestation'){selectAttestation(id);return;}if(kind==='node'&&id.startsWith('galaxy:')){selectGalaxy(id.slice(7));return;}const pack=kind==='node'?bookForReference(id,books):null;pick(kind,id);if(pack&&!data.loadedBooks.has(pack))fetchPart(pack);}} onZoomTier={handleZoomTier} path={path} selected={sceneSelection} language={language} mode={mode} topic={topic} inspecting={inspecting} filtersOpen={filtersOpen||menuOpen} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>{toggleFilters(false,false);toggleMenu(false,false);openInspector(true);}}/>:<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}
+    <><Cosmos data={visible} onPortalReset={portalScope?backToCosmos:null} onHover={hoverPrefetch.hover} flyEdgeId={flyActive?flyEdgeId:null} pick={(kind,id)=>{if(kind==='attestation'){selectAttestation(id);return;}if(kind==='node'&&id.startsWith('galaxy:')){selectGalaxy(id.slice(7));return;}const pack=kind==='node'?bookForReference(id,books):null;pick(kind,id);if(pack&&!data.loadedBooks.has(pack))fetchPart(pack);}} onZoomTier={handleZoomTier} path={path} selected={sceneSelection} language={language} mode={mode} topic={topic} inspecting={inspecting} filtersOpen={filtersOpen||menuOpen} showAllLabels={showAllLabels} onShowAllLabels={setShowAllLabels} journeyEdgeIds={journeyEdgeIds} onInspect={()=>{toggleFilters(false,false);toggleMenu(false,false);openInspector(true);}}/>{!visible.nodes.size&&<div className="scene-state glass" role="status">{l('noVisibleNodes')}</div>}</>}
    {portalScope&&data&&<button type="button" className="portal-return glass" onClick={backToCosmos}>← {l('backFullCosmos')}</button>}
   </main>
   <header className="masthead glass">

@@ -132,22 +132,37 @@ try{
    await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:b.x,y:b.y,button:'left',buttons:0,clickCount:1});
  };
  const macroLabel='button.scene-label[data-label-id="node:tanha"]';
- const openMacro=async()=>{await command('Page.navigate',{url:new URL('?lang=en',base).href});await wait('document.querySelector(".scene canvas")&&document.querySelector('+JSON.stringify(macroLabel)+')&&Number(document.querySelector(".sacred").dataset.visibleAttestations)>=120&&Number(document.querySelector(".sacred").dataset.visibleVerifiedEdges)>0');await wait(settledLayout('en'));await wait("document.querySelector('.scene').dataset.galaxyFitCommitted==='true'&&JSON.parse(document.querySelector('.scene').dataset.summaryHitTargets??'[]').length>0");await wait('document.querySelector(".scene").dataset.zoomTier==="macro"&&Number(document.querySelector(".scene").dataset.cameraDistance)>0');};
+ const openMacro=async()=>{await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});await command('Page.navigate',{url:new URL('?lang=en',base).href});await wait('document.querySelector(".scene canvas")&&document.querySelector('+JSON.stringify(macroLabel)+')&&Number(document.querySelector(".sacred").dataset.visibleAttestations)>=120');await wait(settledLayout('en'));await wait("document.querySelector('.scene').dataset.galaxyFitCommitted==='true'&&JSON.parse(document.querySelector('.scene').dataset.summaryHitTargets??'[]').length>0");await wait('document.querySelector(".scene").dataset.zoomTier==="macro"&&Number(document.querySelector(".scene").dataset.cameraDistance)>0');
+   // Span the former 350 ms eager hydration trigger. Core-only startup
+   // must show honest aggregate filaments, not fabricate semantic edges.
+   await new Promise(r=>setTimeout(r,800));
+   const cold=await evaluate("(()=>{const d=document.querySelector('.scene').dataset;return {serial:Number(d.sceneInitSerial),headings:Number(d.headingBatchInstances),edges:Number(document.querySelector('.sacred').dataset.visibleVerifiedEdges),parts:performance.getEntriesByType('resource').filter(e=>/\\/data\\/(?:titles|collections)\\//.test(new URL(e.name).pathname)).map(e=>e.name)}})()");
+   assert.equal(cold.headings,0,'no cold book headings yet');assert.equal(cold.edges,0,'no cold semantic partition');assert.deepEqual(cold.parts,[],'no eager title/full-shard requests');
+   await evaluate("window.__persistentCanvas=document.querySelector('.scene canvas'); true");return cold.serial;};
+ const assertPersistent=async(serial,stage)=>{
+   const state=await evaluate("(()=>{const d=document.querySelector('.scene').dataset;return {serial:Number(d.sceneInitSerial),sameCanvas:window.__persistentCanvas===document.querySelector('.scene canvas'),metrics:JSON.parse(document.querySelector('.sacred').dataset.loaderMetrics),cache:JSON.parse(document.querySelector('.sacred').dataset.loaderCache)}})()");
+   assert.equal(state.serial,serial,stage+' created a new WebGL scene');assert.equal(state.sameCanvas,true,stage+' replaced WebGL canvas');
+   console.log('Persistent scene / loader diagnostics',JSON.stringify({stage,...state}));return state;
+ };
  await openMacro();
- assert.ok(Number(await evaluate("document.querySelector('.scene').dataset.headingBatchInstances"))>500);
- assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.headingBatchDrawObjects)"),2);
+ assert.equal(Number(await evaluate("document.querySelector('.scene').dataset.headingBatchInstances")),0);
+ assert.ok(await evaluate("Number(document.querySelector('.scene').dataset.headingBatchDrawObjects)")<=2);
  assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.filamentBatchDrawObjects)"),2);
  assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.filamentBatchCurves)"),await evaluate("Number(document.querySelector('.sacred').dataset.visibleAttestations)"));
  await motion(false);
  await idleProbe('macro-idle-desktop-1440');
  const sceneSerialBeforeConcept=Number(await evaluate("document.querySelector('.scene').dataset.sceneInitSerial"));
+ const contentRebuildsBeforeConcept=Number(await evaluate("document.querySelector('.scene').dataset.graphContentRebuilds"));
  const headingsBeforeConcept=Number(await evaluate("document.querySelector('.scene').dataset.headingBatchInstances"));
  await physicalClick('button.scene-label[data-label-id="node:tanha"]',{probe:{durationMs:2500,selectionId:'tanha'}});
  await wait('Boolean(document.querySelector("[data-concept-explorer=tanha]"))');
  const conceptPerformance=await finishProbe('native-concept-click','interaction',{selectionId:'tanha',durationMs:2500});
  assert.equal(conceptPerformance.webglCanvas,true);
- const focusedDiagnostics=await evaluate("(()=>{const d=document.querySelector('.scene').dataset;return {serial:Number(d.sceneInitSerial),initMs:Number(d.sceneInitMs),styleMs:Number(d.lastStyleMs),digests:Number(d.graphDataDigests),headings:Number(d.headingBatchInstances)}})()");
+ const focusedDiagnostics=await evaluate("(()=>{const d=document.querySelector('.scene').dataset;return {serial:Number(d.sceneInitSerial),initMs:Number(d.sceneInitMs),styleMs:Number(d.lastStyleMs),digests:Number(d.graphDataDigests),headings:Number(d.headingBatchInstances),contentRebuilds:Number(d.graphContentRebuilds),viewUpdates:Number(d.graphViewUpdates)}})()");
  assert.ok(Number.isFinite(sceneSerialBeforeConcept)&&sceneSerialBeforeConcept>0&&Object.values(focusedDiagnostics).every(Number.isFinite));
+ assert.equal(focusedDiagnostics.serial,sceneSerialBeforeConcept,'concept click must not initialize another scene');
+ assert.equal(focusedDiagnostics.contentRebuilds,contentRebuildsBeforeConcept,'cold Taṇhā hydration must update fixed scene content in place');
+ await assertPersistent(sceneSerialBeforeConcept,'Taṇhā click');
  console.log('Focused scene lifecycle diagnostics (not frame-rate guarantees)',JSON.stringify({beforeSerial:sceneSerialBeforeConcept,...focusedDiagnostics}));
  await motion(true);
  assert.ok(await evaluate('document.querySelector(".sacred").dataset.inspecting==="true"'));assert.equal(await evaluate('getComputedStyle(document.querySelector(".heritage-hud")).display'),'none');
@@ -165,6 +180,7 @@ try{
  await wait('Boolean(document.querySelector(".concept-inline-receipt blockquote[lang=si]"))');
  assert.equal(await evaluate('document.querySelector(".concept-inline-receipt blockquote[lang=si]").textContent'),physicalExpected.evidence_quote_sinhala);
  assert.equal(await evaluate('document.querySelector(".concept-inline-receipt blockquote[lang=pi-Sinh]").textContent'),physicalExpected.evidence_quote_pali);await wait('Number(document.querySelector(".sacred").dataset.visibleVerses)>0');console.log('physical concept, locally hydrated verse nodes and exact bilingual receipt PASS',physicalExpected.sutta_ref);
+ assert.equal(Number(await evaluate("document.querySelector('.scene').dataset.graphContentRebuilds")),contentRebuildsBeforeConcept,'Taṇhā receipt hydration caused a content rebuild');
  await wait("Number(document.querySelector('.scene').dataset.headingBatchInstances)>= "+headingsBeforeConcept+"+Number(document.querySelector('.sacred').dataset.visibleVerses)");
  // The global dossier remains complete by explicit demand. Check exact
  // all-book receipt totals and actual interaction, not just the button text.
@@ -172,9 +188,12 @@ try{
  await wait("(()=>{const e=document.querySelector('[data-concept-explorer=tanha]');return e&&e.dataset.summaryLoaded===e.dataset.summaryTotal&&Number(document.querySelector('.sacred').dataset.loadingParts)===0})()");
  const coverageAfter=await evaluate("(()=>{const d=document.querySelector('[data-concept-explorer=tanha]').dataset;return {total:Number(d.summaryTotal),loaded:Number(d.summaryLoaded),receipts:Number(d.attestedReceipts),books:Number(d.canonicalBooks)}})()");
  assert.deepEqual(coverageAfter,{...tanhaCoverage,loaded:tanhaCoverage.total});
+ await assertPersistent(sceneSerialBeforeConcept,'Taṇhā summary and receipt hydration');
+ assert.ok(Number(await evaluate("document.querySelector('.scene').dataset.headingBatchInstances"))>500);
+ assert.equal(await evaluate("Number(document.querySelector('.scene').dataset.headingBatchDrawObjects)"),2);
  console.log('Explicit complete summary hydration, unchanged verified cross-book coverage PASS',coverageAfter);
 
- await openMacro();
+ const bookSerial=await openMacro();
  await motion(false);
  // Start sampling immediately before native mouse release, recording the
  // actual portal camera/geometry transition plus its cold lazy hydration.
@@ -188,16 +207,30 @@ try{
  assert.ok((await labelState()).nonoverlap);
  const portalPerformance=await finishProbe('native-book-portal-click','interaction',{selectionId:'dhp',durationMs:2500});
  assert.equal(portalPerformance.webglCanvas,true);assert.equal(portalPerformance.view,'portal');
+ await assertPersistent(bookSerial,'Dhammapada portal and hydration');
  await idleProbe('portal-idle-desktop-1440');
  await motion(true);
+ const beforePortalReturn=await evaluate("performance.getEntriesByType('resource').filter(e=>new URL(e.name).pathname.includes('/data/collections/')).length");
  await physicalClick('.portal-return');
- await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&Number(document.querySelector('.scene').dataset.bookGlazes)==="+canonicalCount);
+ await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&Number(document.querySelector('.scene').dataset.bookGlazes)==="+canonicalCount+"&&document.querySelector('.sacred').dataset.inspecting==='false'");
  await wait('document.querySelector('+JSON.stringify(macroLabel)+')');
+ await new Promise(r=>setTimeout(r,750));
+ assert.equal(await evaluate("document.querySelector('.sacred').dataset.inspecting"),'false','programmatic portal return must not select a nearby concept');
+ assert.equal(await evaluate("performance.getEntriesByType('resource').filter(e=>new URL(e.name).pathname.includes('/data/collections/')).length"),beforePortalReturn,'programmatic return must not fetch another full collection');
  await physicalClick('button.scene-label[data-label-id="node:galaxy:dhp"]');
  await wait("document.querySelector('.scene').dataset.armillaryView==='portal'&&Boolean(document.querySelector('.portal-return'))");
  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
  await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
- await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&!document.querySelector('.portal-return')");
+ await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&!document.querySelector('.portal-return')&&document.querySelector('.sacred').dataset.inspecting==='false'");
+ await assertPersistent(bookSerial,'return from Dhammapada portal');
+ // A second, multi-shard canonical book must keep the same live renderer
+ // through the complete explicit portal request, not load a fresh canvas.
+ await physicalClick('button.scene-label[data-label-id="node:galaxy:jat"]');
+ await wait("document.querySelector('[data-book-dossier=jat] .book-heading-list li')&&Number(document.querySelector('.sacred').dataset.loadingParts)===0&&document.querySelector('.scene').dataset.armillaryView==='portal'");
+ await assertPersistent(bookSerial,'Jātaka portal and all selected title shards');
+ await physicalClick('.portal-return');
+ await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&!document.querySelector('.portal-return')&&document.querySelector('.sacred').dataset.inspecting==='false'");
+ await assertPersistent(bookSerial,'return from Jātaka portal');
  console.log('Armillary macro/portal, top-left breadcrumb, actual Escape key PASS');
  await openMacro();
  const before=Number(await evaluate('document.querySelector(".scene").dataset.cameraDistance'));

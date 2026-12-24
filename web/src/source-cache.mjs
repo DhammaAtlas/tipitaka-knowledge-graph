@@ -23,3 +23,24 @@ export function indexedSourceCache(storage=globalThis.indexedDB){
  };
  return {get:hash=>action('readonly',s=>s.get(hash)),put:(hash,bytes)=>action('readwrite',s=>s.put(bytes,hash)),delete:hash=>action('readwrite',s=>s.delete(hash))};
 }
+
+// Parsed sources retain verified object graphs, not trusting a cached digest.
+// Bound by entry count and original byte length (a conservative proxy for
+// parsed cost); oversized sources can still serve the current request.
+export function createParsedSourceCache({limit=4,maxSourceBytes=12*1024*1024}={}){
+ const ready=new Map(),pending=new Map();
+ let bytes=0;
+ const get=(key,load)=>{
+   if(ready.has(key)){const entry=ready.get(key);ready.delete(key);ready.set(key,entry);return Promise.resolve(entry.value);}
+   if(pending.has(key))return pending.get(key);
+   const task=Promise.resolve().then(load).then(({value,sourceBytes})=>{
+     if(Number.isSafeInteger(sourceBytes)&&sourceBytes>0&&sourceBytes<=maxSourceBytes&&limit>0){
+       ready.set(key,{value,sourceBytes});bytes+=sourceBytes;
+       while(ready.size>limit||bytes>maxSourceBytes){const oldest=ready.keys().next().value;bytes-=ready.get(oldest).sourceBytes;ready.delete(oldest);}
+     }
+     return value;
+   }).finally(()=>pending.delete(key));
+   pending.set(key,task);return task;
+ };
+ return {get,stats:()=>({entries:ready.size,sourceBytes:bytes,inflight:pending.size})};
+}

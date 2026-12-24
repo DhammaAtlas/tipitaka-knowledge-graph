@@ -43,6 +43,20 @@ jobs:
           npm --prefix web ci
           npm --prefix web run build
           npm --prefix web test
+      - name: Measure exact loader scope and compare v119 baseline
+        run: |
+          set -o pipefail
+          mkdir -p out
+          # Compare the same immutable corpus only. Later corpus runs still
+          # measure the current implementation without pretending to be v119.
+          if echo "a4ade2e7ccc2c8510eb06a19acfaf912b5874f8db794deeaee4766cf19fcc61b  graph/verification_report.json" | sha256sum --check --status; then
+            git fetch --no-tags --depth=1 origin 47cda91460bb6bc4c8893e33ec6b2a8153edf209
+            git show FETCH_HEAD:web/src/graph-loader.mjs > web/src/.benchmark-v119-loader.mjs
+            trap 'rm -f web/src/.benchmark-v119-loader.mjs' EXIT
+            node scripts/benchmark-loader.mjs --baseline web/src/.benchmark-v119-loader.mjs --scope book-snp | tee out/loader-benchmark.jsonl
+          else
+            node scripts/benchmark-loader.mjs --scope book-snp | tee out/loader-benchmark.jsonl
+          fi
       - name: Verify native 3D browser and strict three-language UX
         run: |
           npm --prefix web run preview -- --port 4317 > /tmp/tipitaka-preview.log 2>&1 &
@@ -71,5 +85,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tipitaka-grounding-eval
-          path: out/eval-summary.json
+          path: |
+            out/eval-summary.json
+            out/loader-benchmark.jsonl
           if-no-files-found: ignore
