@@ -426,4 +426,45 @@ tests, clean build and all 273 external asset hashes/lengths plus six
 font/license MIME routes. Pinned Worker 1,457,106 raw / 901,183 gzip
 bytes; Web core 20,378 and MCP core 13,129 gzip (unchanged); corpus,
 verification report and public asset manifest hashes unchanged.
-Full exact feature/PR/main hosted native gates are still required.
+All exact final feature, PR and main hosted gates passed (see release confirmation below).
+
+
+### PR B final v121 production verification — 24 Dec 2026, 13:38 UK
+
+- Exact feature 51591622645 / 159458142264, PR 51591633673 /
+  159458177855, and main 51595096149 / 159469740971 all passed. Code
+  `92d8c193060efa170aac167e7d3a6be65fc926fc`; source tree
+  `651f120ee8df7fbec0fc6357fbc2b449ed4393d3`. Actual main 211 Python,
+  316 web, 25 MCP, 7 shard and 8 frame tests (567 checks), 9 full native
+  viewport/language combinations, controlled SVG fallback and receipt readiness.
+- Hosted main trusted event-to-RAF: Taṇhā 42.6 ms, Dhammapada 37.0 ms,
+  Jātaka 32.1 ms; zero observed Long Tasks across all three clicks.
+  1440 idle p95 50.1 ms, hover 66.7 ms, portal idle 50 ms;
+  1920 idle 83.3 ms and 390 idle 33.4 ms. Actual median mobile 16.7 ms.
+  Earlier exact PR run: 70.3/59.4/39.8 ms (zero Long Tasks); 1440
+  idle/hover p95 66.7/100 ms and mobile 50 ms. Variability is reported;
+  RAF callback timing in headless software rendering is not GPU paint/FPS.
+- Cold search opened zero title/body requests. Main Nibbāna query
+  input-to-observed 14.3/22.9 ms at 1440/390, processing 0.7/0.4 ms,
+  incremental index 3.4/4.0 ms. Exact PR processing 4.3/0.6 ms,
+  observed 39.5/28.1 ms; no universal <25 ms claim across all runs.
+  Old burst 44 desktop/27 mobile requests observed; new both zero.
+  Explicit Search all titles remains available; 83 shards may load by choice.
+- Pinned deployed Worker SHA-256 d4db9f566dbfc4fb5d4ef4ced0fd8109fc61de502df597153348ac8659d01eb4,
+  1,457,106 raw / 901,183 gzip bytes at level 9 (+6,764 vs v120).
+  Web core 20,378 and MCP core 13,129 gzip unchanged. Corpus graph SHA
+  8362708c02197720f20cc7966546c84c4edeb5adc44d03929cdc6814582f1da0;
+  report SHA a4ade2e7ccc2c8510eb06a19acfaf912b5874f8db794deeaee4766cf19fcc61b.
+  Exact immutable public asset commit 206d711922e00650bf77fa15dd8ba5cbcc084a57.
+- Public Site v121 source 2796e0e503e676ce8be537c3a443a94c92bb5000,
+  deployment appgdep_6b2d1fb877588191846767747a973c72 succeeded
+  13:36:04 UTC. Actual 279/279 route responses: 277 exact hashes,
+  lengths and MIME; 2 exact original HTML prefixes with a single recognized
+  host-injected Cloudflare JSD suffix. Direct live MCP 304/304,
+  770 exact receipt occurrences, 38/38 alias checks; broad Dukkha compare
+  83 collections, 569 links, 305 exact sample receipts, 60,570 compact bytes.
+  Actual managed browser Sāma jat221.3#s4632 Sinhala first, Pāli below, exact
+  Tipitaka.lk kn-jat-22/28-5/sinh and /pali source links, correct count.
+  Managed browser used accessible SVG fallback; native main CI tested 3D.
+- No corpus data, queue, rotation, verification rules or immutable asset
+  files changed. Both surgical performance PRs are live. Next Nimi pending.
