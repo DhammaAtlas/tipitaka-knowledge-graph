@@ -5,7 +5,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
-import {releaseAssetType} from '../mcp/release-asset-types.mjs';
+import {releaseAssetType,isThreeVendorRoute,THREE_LICENSE_ROUTE} from '../mcp/release-asset-types.mjs';
 
 const [modulePath,assetDir,staticDir]=process.argv.slice(2);
 if(!modulePath||!assetDir||!staticDir)throw Error('Usage: node scripts/check-worker-assets.mjs WorkerModule ReleaseAssetDirectory ViteDist');
@@ -26,7 +26,10 @@ for(const [route,info] of Object.entries(manifest)){
   assert.deepEqual(bytes,await readFile(resolve(dist,'.'+route)),route+' differs from the public UI build');
  }
 }
-assert.equal(externalStatic.length,6,'Expected four public font files and two OFL notices');
+assert.equal(externalStatic.length,8,'Expected four fonts, two OFL notices, one hashed Three.js vendor chunk and MIT notice');
+assert.equal(externalStatic.filter(isThreeVendorRoute).length,1,'Only one Three.js vendor chunk allowed');
+assert.ok(externalStatic.includes(THREE_LICENSE_ROUTE),'Missing original Three.js license');
+assert.deepEqual(await readFile(resolve(root,'.'+THREE_LICENSE_ROUTE)),await readFile(resolve(dist,'../node_modules/three/LICENSE')),'Three.js license must match locked dependency');
 async function walk(dir,base=''){
  for(const entry of await readdir(dir,{withFileTypes:true})){
   const route=base+'/'+entry.name,path=resolve(dir,entry.name);
@@ -67,4 +70,4 @@ try{
  assert.equal(index.status,200);
  assert.deepEqual(Buffer.from(await index.arrayBuffer()),await readFile(resolve(dist,'index.html')));
 }finally{globalThis.fetch=originalFetch;}
-console.log('Verified '+Object.keys(manifest).length+' staged SHA-256/length assets; '+externalStatic.length+' external font/license routes with exact bytes and MIME.');
+console.log('Verified '+Object.keys(manifest).length+' staged SHA-256/length assets; '+externalStatic.length+' external font/license/vendor routes with exact bytes and MIME.');

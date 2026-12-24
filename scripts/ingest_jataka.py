@@ -1122,3 +1122,48 @@ def build_jataka_maha_khandahala(raw,_crosswalk=None):
     if len(segments)!=170 or number!=5084:raise ValueError('Incomplete Khaṇḍahāla scope')
     suttas=[dict(id=ref,chapter_id=cid,pali='ඛණ්ඩහාලජාතකං',sinhala='ඛණ්ඩහාල ජාතකය',english='Khaṇḍahālajātakaṃ',heading_anchor=native_anchor(file,(57,0)),anchor_origin='bjt_heading_fallback',segment_count=170,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=170,prose_rows=0,range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)
+
+
+def build_jataka_maha_bhuridatta(raw,_crosswalk=None):
+    """Mahānipāta story 6: 199 native paired stanzas, no reconstructed ranges."""
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22-6'
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x.get('text')==t for x,t in zip((pages[p][lang]['entries'][i] for lang in ('pali','sinh')),texts))
+    if (book.get('filename')!=file or len(pages)!=103
+        or not exact(0,0,'heading',2,('6. භූරිදත්තජාතකං','6. භූරිදත්ත ජාතකය'))
+        or not exact(20,6,'centered',1,('භූරිදත්තජාතකං ඡට්ඨමං.','භූරිදත්ත ජාතකය නිමි.'))
+        or not exact(20,7,'heading',2,('7. මහානාරදකස්සපජාතකං','7. මහානාරදකස්සප ජාතකය'))):
+        raise ValueError('Unexpected Mahānipāta Bhūridatta boundaries')
+    markers={
+        (1,2):('නගරඛණ්ඩො.','නගර කාණ්ඩය යි.'),
+        (3,5):('වනප්පවෙසකණ්ඩො.','වන ප්‍රවේශ කාණ්ඩය යි.'),
+        (5,9):('කීළනඛණ්ඩො.','ක්‍රීඩා කාණ්ඩය යි.'),
+        (9,10):('නගරප්පවෙසනකණ්ඩං නිට්ඨිතං.','නගර ප්‍රවේශ කාණ්ඩය යි.'),
+        (11,2):('සුභගඛණ්ඩො.','සුහග කාණ්ඩය යි.'),
+        (19,2):('යඤ්ඤභෙදවාදකණ්ඩො.','යඤ්ඤහෙදවාද කාණ්ඩය යි')
+    }
+    editorial={(11,4):'(වැලිදු හේ කියයි)',(13,1):'(ඒ අසා භූරිදත්ත මෙසේ කියයි:)'}
+    # Source labels have no paired Pāli text and are not claim receipts.
+    label_count=marker_count=0
+    cid='jat224-vagga-01';ref='jat224.6';segments=[];number=5084
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p in range(0,21):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Bhūridatta lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if not (0,0)<pos<(20,6):continue
+            if pos in markers:
+                if not exact(p,i,'heading',1,markers[pos]):raise ValueError('Unexpected Bhūridatta section marker')
+                marker_count+=1;continue
+            if pos in editorial:
+                if not exact(p,i,'paragraph',None,('',editorial[pos])) or x.get('noAudio') is not True:raise ValueError('Unexpected Bhūridatta editorial label')
+                label_count+=1;continue
+            m,n=NUMBER.fullmatch(x['text']),NUMBER.fullmatch(y['text'])
+            if x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m or not n or int(m[1])!=number or int(n[1])!=number:
+                raise ValueError(f'Unaligned Bhūridatta stanza {p}-{i}')
+            segments.append(dict(id=f'{ref}#s{number}',sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=number,pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos)))
+            number+=1
+    if len(segments)!=199 or number!=5283 or marker_count!=6 or label_count!=2:raise ValueError('Incomplete Bhūridatta scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='භූරිදත්තජාතකං',sinhala='භූරිදත්ත ජාතකය',english='Bhūridattajātakaṃ',heading_anchor=native_anchor(file,(0,0)),anchor_origin='bjt_heading_fallback',segment_count=199,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=199,prose_rows=0,range_receipts=0,editorial_labels_excluded=8,recitation_markers_excluded=0)

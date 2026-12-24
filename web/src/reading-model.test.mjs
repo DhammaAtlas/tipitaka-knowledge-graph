@@ -74,3 +74,15 @@ test('Khaṇḍahāla exact scoped Sinhala editorial text and source-first Pāli
   assert.equal(editorialDisplay(edge,'en').visibleScope,scope);
  }
 });
+
+test('Bhūridatta editorial scopes retain reviewed Sinhala, English and Pali source-first modes',async()=>{
+ const text=await readFile(new URL('../../graph/suttanipata_semantic_rules.tsv',import.meta.url),'utf8');
+ const scopes=text.split('\n').filter(line=>line.startsWith('jat224.6#')).map(line=>line.split('\t')[4]);
+ assert.equal(scopes.length,9);
+ for(const scope of scopes){
+  const edge={editorial_scope:scope,editorial_conditions:[scope]};
+  const si=editorialDisplay(edge,'si');assert.match(si.visibleScope,/[\u0d80-\u0dff]/);assert.doesNotMatch(si.visibleScope,/[A-Za-z]/);assert.equal(si.originalScope,'');assert.deepEqual(si.visibleConditions,[si.visibleScope]);assert.deepEqual(si.originalConditions,[]);
+  const pi=editorialDisplay(edge,'pi');assert.equal(pi.visibleScope,'');assert.equal(pi.originalScope,scope);assert.deepEqual(pi.originalConditions,[scope]);
+  assert.equal(editorialDisplay(edge,'en').visibleScope,scope);
+ }
+});

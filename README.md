@@ -44,16 +44,16 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 12 |
-| Physical collection shards | 85 |
-| Verified connected nodes | 15,606 |
-| Verified edges | 25,044 |
-| Structural edges | 15,185 |
-| Lexical mentions | 8,868 |
-| Semantic claim receipts | 991 |
-| Distinct directed semantic triples | 599 |
-| Distinct semantic supporting receipts | 862 |
-| Exact bilingual receipts | 13,832 |
-| Quarantined candidates | 17,559 |
+| Physical collection shards | 86 |
+| Verified connected nodes | 15,807 |
+| Verified edges | 25,283 |
+| Structural edges | 15,385 |
+| Lexical mentions | 8,898 |
+| Semantic claim receipts | 1,000 |
+| Distinct directed semantic triples | 602 |
+| Distinct semantic supporting receipts | 871 |
+| Exact bilingual receipts | 14,031 |
+| Quarantined candidates | 17,769 |
 | Canonical entities | 131 |
 | Contextual phrases | 82 |
 | Cross-text hubs | 149 |
@@ -152,6 +152,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Mahānipāta · Sāma (`jat-22-3`) | 125 | 182 | 11 | 45 | 110 |
 | Mahānipāta · Nimī (`jat-22-4`) | 165 | 298 | 14 | 118 | 159 |
 | Mahānipāta · Khaṇḍahāla (`jat-22-5`) | 170 | 211 | 10 | 30 | 102 |
+| Mahānipāta · Bhūridatta (`jat-22-6`) | 199 | 239 | 9 | 30 | 210 |
 
 </details>
 

@@ -4777,6 +4777,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "receipt-jat-maha-bhuridatta-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat224.6#s5084",
+        "collection": "jat-22-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat224.6#s5084",
+        "anchor": "kn-jat-22-6/0-1"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-bhuridatta-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat224.6#s5282",
+        "collection": "jat-22-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat224.6#s5282",
+        "anchor": "kn-jat-22-6/20-5"
+      }
+    },
+    {
+      "id": "directed-bhuridatta-merit-and-good-destiny",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "punna",
+        "to_concept": "good_destiny",
+        "collection": "jat-22-6",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "punna",
+          "conditions",
+          "good_destiny",
+          "jat224.6#s5107"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

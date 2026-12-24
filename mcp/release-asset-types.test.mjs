@@ -13,17 +13,19 @@ const routes=[
  ['/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2','font/woff2'],
  ['/licenses/noto-sans-sinhala-OFL.txt','text/plain; charset=utf-8'],
  ['/licenses/cormorant-garamond-OFL.txt','text/plain; charset=utf-8'],
+ ['/assets/three.module-Cch2MlSt.js','text/javascript; charset=utf-8'],
+ ['/licenses/three-MIT.txt','text/plain; charset=utf-8'],
 ];
 
-test('external static assets are restricted to both font families and original OFL notices',()=>{
+test('external static assets are restricted to both font families, licenses and one hash-shaped Three vendor route',()=>{
  for(const [route,type] of routes)assert.equal(releaseAssetType(route),type);
- for(const route of ['/assets/index.js','/assets/index.css','/assets/other.woff2','/assets/noto-sans-sinhala-sinhala-400-normal-../../foo.woff2','/licenses/custom.txt','/data/raw/kn-ud.json','/../../secret']){
+ for(const route of ['/assets/index.js','/assets/index.css','/assets/three.module.js','/assets/3d-force-graph-sxlMDAc0.js','/assets/index-DGn084kJ.js','/assets/three.module-short.js','/assets/three.module-Cch2MlSt.js.map','/assets/three.module-../../foo.js','/assets/other.woff2','/assets/noto-sans-sinhala-sinhala-400-normal-../../foo.woff2','/licenses/custom.txt','/data/raw/kn-ud.json','/../../secret']){
   assert.equal(releaseAssetType(route),null);
   assert.throws(()=>createGraphAssetReader({[route]:info}),/Invalid graph asset manifest/);
  }
 });
 
-test('both external font formats and OFL routes preserve exact bytes, MIME and scoped origin',async()=>{
+test('external fonts, license and Three vendor preserve exact bytes, MIME and scoped origin',async()=>{
  const reader=createGraphAssetReader(Object.fromEntries(routes.map(([route])=>[route,info])),{
   origin:'https://assets.example/release/',
   fetchImpl:async(url,opts)=>{
@@ -42,12 +44,13 @@ test('both external font formats and OFL routes preserve exact bytes, MIME and s
  assert.equal(reader.type('/assets/index.js'),null);
 });
 
-test('fonts fail closed with wrong SHA-256/length and redirects',async()=>{
- const route=routes[0][0];
+test('fonts and vendor fail closed with wrong SHA-256/length and redirects',async()=>{
+ for(const route of [routes[0][0],routes[6][0]]){
  for(const [content,pattern] of [[Buffer.alloc(body.length),/integrity/],[body.subarray(1),/shorter/],[Buffer.concat([body,body]),/larger/]]){
   const reader=createGraphAssetReader({[route]:info},{origin:'https://assets.example/release/',fetchImpl:async()=>new Response(content)});
   await assert.rejects(reader.bytes(route),pattern);
  }
  const reader=createGraphAssetReader({[route]:info},{origin:'https://assets.example/release/',fetchImpl:async()=>new Response(null,{status:302,headers:{location:'https://bad.example/'}})});
  await assert.rejects(reader.bytes(route),/302/);
+ }
 });

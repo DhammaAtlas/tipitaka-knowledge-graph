@@ -4270,18 +4270,100 @@
               "hosted_python_tests_passed": 218
             },
             {
-              "id": "kn-ja-22-6",
-              "title": "Jātaka Mahānipāta source kn-jat-22-6",
+              "id": "kn-ja-22-bhuridatta",
+              "title": "Mahānipāta · Bhūridatta",
               "status": "pending",
               "source_files": [
                 "kn-jat-22-6.json"
               ],
               "source_page_idx_range": [
                 0,
+                20
+              ],
+              "source_sha256": "a7606e0f7078322f62984328202812eece8c96416a4ea15cdb0e96e61baaaff6",
+              "scope_note": "199 native paired numbered verses 5084–5282; six internal headings and two Sinhala-only speaker labels excluded. Candidate, pending release.",
+              "source_entry_range": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  20,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "kn-ja-22-mahanarada",
+              "title": "Mahānipāta · Mahānāradakassapa",
+              "status": "pending",
+              "source_files": [
+                "kn-jat-22-6.json"
+              ],
+              "source_page_idx_range": [
+                20,
+                38
+              ],
+              "source_sha256": "a7606e0f7078322f62984328202812eece8c96416a4ea15cdb0e96e61baaaff6",
+              "scope_note": "Verified native story boundaries; pending exact bilingual alignment and release.",
+              "source_entry_range": [
+                [
+                  20,
+                  7
+                ],
+                [
+                  38,
+                  8
+                ]
+              ]
+            },
+            {
+              "id": "kn-ja-22-vidhura",
+              "title": "Mahānipāta · Vidhura",
+              "status": "pending",
+              "source_files": [
+                "kn-jat-22-6.json"
+              ],
+              "source_page_idx_range": [
+                39,
+                72
+              ],
+              "source_sha256": "a7606e0f7078322f62984328202812eece8c96416a4ea15cdb0e96e61baaaff6",
+              "scope_note": "Verified native story boundaries; pending exact bilingual alignment and release.",
+              "source_entry_range": [
+                [
+                  39,
+                  0
+                ],
+                [
+                  72,
+                  8
+                ]
+              ]
+            },
+            {
+              "id": "kn-ja-22-ummagga",
+              "title": "Mahānipāta · Ummagga",
+              "status": "pending",
+              "source_files": [
+                "kn-jat-22-6.json"
+              ],
+              "source_page_idx_range": [
+                73,
                 102
               ],
               "source_sha256": "a7606e0f7078322f62984328202812eece8c96416a4ea15cdb0e96e61baaaff6",
-              "scope_note": "Pending story-level alignment and size-based splitting."
+              "scope_note": "Verified native story boundaries; pending exact bilingual alignment and release.",
+              "source_entry_range": [
+                [
+                  73,
+                  0
+                ],
+                [
+                  102,
+                  11
+                ]
+              ]
             },
             {
               "id": "kn-ja-22-10",
@@ -4899,20 +4981,20 @@
   },
   "current_candidate": {
     "source": "graph/verification_report.json",
-    "report_sha256": "33039450260a14b4beade09cff19da2e79912980553d9e2bcf851543c0be2e70",
+    "report_sha256": "234c4fe602a924f995ff4bb03a661185bdc024784b6d2fe49d3a4d5f26c64a97",
     "source_commit": "0e53332d94648a5a9a57c2cf54fa3dfd22556486",
     "scope": "Current verifier output; not evidence of a public deployment.",
-    "physical_collections": 85,
+    "physical_collections": 86,
     "canonical_books": 12,
-    "verified_nodes": 15606,
-    "verified_edges": 25044,
-    "structural_edges": 15185,
-    "lexical_mentions": 8868,
-    "semantic_claim_receipts": 991,
-    "distinct_semantic_triples": 599,
-    "distinct_semantic_supporting_receipts": 862,
-    "exact_receipts": 13832,
-    "needs_review_edges": 17559,
+    "verified_nodes": 15807,
+    "verified_edges": 25283,
+    "structural_edges": 15385,
+    "lexical_mentions": 8898,
+    "semantic_claim_receipts": 1000,
+    "distinct_semantic_triples": 602,
+    "distinct_semantic_supporting_receipts": 871,
+    "exact_receipts": 14031,
+    "needs_review_edges": 17769,
     "canonical_entities": 131,
     "contextual_phrases": 82,
     "cross_text_hubs": 149,
@@ -5515,6 +5597,13 @@
         "semantic_claim_receipts": 10,
         "lexical_mentions": 30,
         "needs_review_edges": 102
+      },
+      "jat-22-6": {
+        "exact_receipts": 199,
+        "verified_edges": 239,
+        "semantic_claim_receipts": 9,
+        "lexical_mentions": 30,
+        "needs_review_edges": 210
       }
     }
   },

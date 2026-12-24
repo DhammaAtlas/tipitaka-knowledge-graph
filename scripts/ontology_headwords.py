@@ -112,3 +112,10 @@ SENSE_OVERLAP[('iti44#s04','five_faculties')]='reviewed_lexical_sense_overlap'
 # Khaṇḍahāla: Pu(pp)havatī is a city name, not a flower; the king attributes conventional discipline to the priest.
 SENSE_OVERLAP.update({(f'jat223.5#s{v}','flower'):'reviewed_lexical_sense_overlap' for v in (4914,4994,4995,4996,4997,4998,4999,5000,5016)})
 SENSE_OVERLAP[('jat223.5#s4915','dhamma')]='reviewed_lexical_sense_overlap'
+
+# Bhūridatta: attested words with a different lexical sense, not canonical headwords.
+SENSE_OVERLAP.update({(f'jat224.6#s{v}',term):'reviewed_lexical_sense_overlap' for v,term in (
+    (5121,'citta'),(5151,'sati'),(5161,'wheel'),(5206,'dhamma'),
+    (5223,'training'),(5240,'dhamma'),(5266,'kamma'),(5267,'kamma'),
+    (5271,'citta'),(5278,'sukha')
+)})

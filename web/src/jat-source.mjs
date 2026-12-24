@@ -767,3 +767,32 @@ export function buildJatakaMahaKhandahalaMap(book){
  }
  if(next!==5084||map.size!==170)bad();return map;
 }
+
+// Only the sixth Mahānipāta story in the second pinned source volume.
+// The Sinhala-only speaker cues are structural editorial labels, not receipts.
+export function buildJatakaMahaBhuridattaMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Mahānipāta Bhūridatta alignment.');};
+ const pair=(p,i)=>['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries?.[i]);
+ const exact=(p,i,type,level,texts)=>pair(p,i).every((x,i)=>x?.type===type&&x?.level===level&&x?.text===texts[i]);
+ if(book?.filename!=='kn-jat-22-6'||book.pages?.length!==103||
+ !exact(0,0,'heading',2,['6. භූරිදත්තජාතකං','6. භූරිදත්ත ජාතකය'])||
+ !exact(20,6,'centered',1,['භූරිදත්තජාතකං ඡට්ඨමං.','භූරිදත්ත ජාතකය නිමි.'])||
+ !exact(20,7,'heading',2,['7. මහානාරදකස්සපජාතකං','7. මහානාරදකස්සප ජාතකය']))bad();
+ const headings=new Map([['1-2',['නගරඛණ්ඩො.','නගර කාණ්ඩය යි.']],['3-5',['වනප්පවෙසකණ්ඩො.','වන ප්‍රවේශ කාණ්ඩය යි.']],['5-9',['කීළනඛණ්ඩො.','ක්‍රීඩා කාණ්ඩය යි.']],['9-10',['නගරප්පවෙසනකණ්ඩං නිට්ඨිතං.','නගර ප්‍රවේශ කාණ්ඩය යි.']],['11-2',['සුභගඛණ්ඩො.','සුහග කාණ්ඩය යි.']],['19-2',['යඤ්ඤභෙදවාදකණ්ඩො.','යඤ්ඤහෙදවාද කාණ්ඩය යි']]]);
+ const cues=new Map([['11-4','(වැලිදු හේ කියයි)'],['13-1','(ඒ අසා භූරිදත්ත මෙසේ කියයි:)']]);
+ const map=new Map();let next=5084,nh=0,nc=0;
+ for(let p=0;p<=20;p++){
+  const a=book.pages[p]?.pali?.entries,b=book.pages[p]?.sinh?.entries;
+  if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   if((p===0&&i===0)||(p===20&&i>=6))continue;
+   const y=b[i],pos=p+'-'+i;
+   if(headings.has(pos)){if(!exact(p,i,'heading',1,headings.get(pos)))bad();nh++;continue;}
+   if(cues.has(pos)){if(!exact(p,i,'paragraph',undefined,['',cues.get(pos)])||x.noAudio!==true)bad();nc++;continue;}
+   const m=numbered.exec(x.text),n=numbered.exec(y.text);
+   if(x.type!=='gatha'||x.level!==1||y.type!=='paragraph'||!m||!n||m[1]!==n[1]||+m[1]!==next)bad();
+   const sutta_ref='jat224.6#s'+next++;map.set(sutta_ref,{sutta_ref,bjt_anchor:'kn-jat-22-6/'+pos,pali:x.text,sinhala:y.text});
+  }
+ }
+ if(next!==5283||map.size!==199||nh!==6||nc!==2)bad();return map;
+}
