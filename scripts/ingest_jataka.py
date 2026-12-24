@@ -1041,3 +1041,55 @@ def build_jataka_maha_sama(raw,_crosswalk=None):
         first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=125,prose_rows=0,
                 range_receipts=0,editorial_labels_excluded=0,recitation_markers_excluded=0)
+
+
+def build_jataka_maha_nimi(raw,_crosswalk=None):
+    """Mahānipāta story 4 only: 171 numbered Pāli stanzas, 165 paired receipts."""
+    from source_ranges import build_multirow_receipt
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22'
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x.get('text')==t for x,t in zip((pages[p][lang]['entries'][i] for lang in ('pali','sinh')),texts))
+    if (book.get('filename')!=file or len(pages)!=73
+        or not exact(0,5,'heading',3,('මහානිපාතො','මහා නිපාතය'))
+        or not exact(38,6,'centered',1,('සාමජාතකං තතියං.','තෙවන සාම ජාතක යි.'))
+        or not exact(38,7,'heading',2,('4. නිමිජාතකං','4. නිමි ජාතකය'))
+        or not exact(56,7,'centered',1,('නිමිජාතකං චතුත්ථං.','සතරවන නිමි ජාතකය නිමි.'))
+        or not exact(57,0,'heading',2,('5. ඛණ්ඩහාලජාතකං.','5. ඛණ්ඩහාල ජාතකය'))):
+        raise ValueError('Unexpected Mahānipāta Nimi boundaries')
+    ranges={(40,0):4757,(51,1):4850,(51,9):4858,(52,5):4867,(53,3):4876,(53,10):4883}
+    markers={(48,7):('නිරයකණ්ඩං නිට්ඨිතං.','නිරය කාණ්ඩය.'),(54,4):('විමානකණ්ඩං නිට්ඨිතං.','විමාන කාණ්ඩය.')}
+    marker_count=0
+    continuations={(p,i+1):v+1 for (p,i),v in ranges.items()}
+    cid='jat222-vagga-01';ref='jat222.4';segments=[];number=4743;range_count=0
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p in range(38,57):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Nimi lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if pos<(38,8) or pos>(56,6):continue
+            if pos in markers:
+                if not exact(p,i,'heading',1,markers[pos]):raise ValueError('Unexpected Nimi section marker')
+                marker_count+=1
+                continue
+            m=NUMBER.fullmatch(x['text'])
+            if x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m:raise ValueError(f'Unaligned Nimi row {p}-{i}')
+            v=int(m[1])
+            if pos in continuations:
+                if v!=continuations[pos] or number!=v+1 or y['text']!='':raise ValueError('Unaligned Nimi continuation')
+                continue
+            if v!=number:raise ValueError('Nonconsecutive Nimi stanza')
+            fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=number)
+            if pos in ranges:
+                if ranges[pos]!=v or not y['text'].startswith(f'{v}-{v+1}. ') or a[i+1]['type']!='gatha' or a[i+1].get('level')!=1 or not a[i+1]['text'].startswith(f'{v+1}. ') or b[i+1]['type']!='paragraph' or b[i+1]['text']!='':raise ValueError('Unaligned Nimi range')
+                coord=lambda j:dict(page_idx=p,entry_idx=j)
+                fields.update(build_multirow_receipt(book,dict(pali=[coord(i),coord(i+1)],sinhala=[coord(i)])),native_verse_end=v+1)
+                number+=2;range_count+=1
+            else:
+                n=NUMBER.fullmatch(y['text'])
+                if not n or int(n[1])!=v:raise ValueError(f'Unaligned Nimi translation {p}-{i}')
+                fields.update(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos));number+=1
+            segments.append(dict(id=f'{ref}#s{v}',sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**fields))
+    if len(segments)!=165 or number!=4914 or range_count!=6 or marker_count!=2:raise ValueError('Incomplete Nimi scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='නිමිජාතකං',sinhala='නිමි ජාතකය',english='Nimijātakaṃ',heading_anchor=native_anchor(file,(38,7)),anchor_origin='bjt_heading_fallback',segment_count=165,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=171,prose_rows=0,range_receipts=6,editorial_labels_excluded=2,recitation_markers_excluded=0)

@@ -714,3 +714,37 @@ export function buildJatakaMahaSamaMap(book){
  }
  if(next!==4743||map.size!==125)bad();return map;
 }
+
+
+export function buildJatakaMahaNimiMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Mahānipāta Nimi alignment.');};
+ const pair=(p,i)=>['pali','sinh'].map(l=>book.pages[p]?.[l]?.entries?.[i]);
+ const exact=(p,i,type,level,texts)=>pair(p,i).every((x,i)=>x?.type===type&&x?.level===level&&x?.text===texts[i]);
+ if(book?.filename!=='kn-jat-22'||book.pages?.length!==73||!exact(0,5,'heading',3,['මහානිපාතො','මහා නිපාතය'])||!exact(38,6,'centered',1,['සාමජාතකං තතියං.','තෙවන සාම ජාතක යි.'])||!exact(38,7,'heading',2,['4. නිමිජාතකං','4. නිමි ජාතකය'])||!exact(56,7,'centered',1,['නිමිජාතකං චතුත්ථං.','සතරවන නිමි ජාතකය නිමි.'])||!exact(57,0,'heading',2,['5. ඛණ්ඩහාලජාතකං.','5. ඛණ්ඩහාල ජාතකය']))bad();
+ const ranges=new Map([['40-0',4757],['51-1',4850],['51-9',4858],['52-5',4867],['53-3',4876],['53-10',4883]]);
+ const markers=new Map([['48-7',['නිරයකණ්ඩං නිට්ඨිතං.','නිරය කාණ්ඩය.']],['54-4',['විමානකණ්ඩං නිට්ඨිතං.','විමාන කාණ්ඩය.']]]);
+ const continuations=new Map([...ranges].map(([pos,v])=>{const [p,i]=pos.split('-').map(Number);return [p+'-'+(i+1),v+1];}));
+ const map=new Map();let next=4743,rangeCount=0,markerCount=0;
+ for(let p=38;p<=56;p++){
+  const a=book.pages[p].pali.entries,b=book.pages[p].sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   if((p===38&&i<8)||(p===56&&i>6))continue;
+   const y=b[i],m=numbered.exec(x.text),pos=p+'-'+i;
+   if(markers.has(pos)){if(!exact(p,i,'heading',1,markers.get(pos)))bad();markerCount++;continue;}
+   if(x.type!=='gatha'||x.level!==1||y.type!=='paragraph'||!m)bad();
+   const v=+m[1];
+   if(continuations.has(pos)){if(v!==continuations.get(pos)||next!==v+1||y.text!=='')bad();continue;}
+   if(v!==next)bad();
+   const sutta_ref='jat222.4#s'+v,row={sutta_ref,bjt_anchor:'kn-jat-22/'+pos,pali:x.text,sinhala:y.text};
+   if(ranges.has(pos)){
+    if(ranges.get(pos)!==v||!y.text.startsWith(v+'-'+(v+1)+'. ')||a[i+1]?.type!=='gatha'||a[i+1]?.level!==1||!a[i+1].text.startsWith((v+1)+'. ')||b[i+1]?.type!=='paragraph'||b[i+1].text!=='')bad();
+    const coord=j=>({page_idx:p,entry_idx:j});row.source_entries={pali:[coord(i),coord(i+1)],sinhala:[coord(i)]};row.bjt_anchor_end='kn-jat-22/'+p+'-'+(i+1);row.pali+='\n'+a[i+1].text;next+=2;rangeCount++;
+   }else{
+    const n=numbered.exec(y.text);
+    if(!n||+n[1]!==v)bad();next++;
+   }
+   map.set(sutta_ref,row);
+  }
+ }
+ if(next!==4914||map.size!==165||rangeCount!==6||markerCount!==2)bad();return map;
+}

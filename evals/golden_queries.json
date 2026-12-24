@@ -4650,6 +4650,45 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "receipt-jat-maha-nimi-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat222.4#s4743",
+        "collection": "jat-22-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat222.4#s4743",
+        "anchor": "kn-jat-22/38-8"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-nimi-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat222.4#s4850",
+        "collection": "jat-22-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat222.4#s4850",
+        "anchor": "kn-jat-22/51-1"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-nimi-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat222.4#s4913",
+        "collection": "jat-22-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat222.4#s4913",
+        "anchor": "kn-jat-22/56-6"
+      }
     }
   ]
 }
