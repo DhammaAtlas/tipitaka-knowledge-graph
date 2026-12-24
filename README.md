@@ -18,7 +18,9 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v124, Sinhala Dhammapada editorial scope parity ([PR #32](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/32)). All 81 verified Dhammapada editorial notes now have Sinhala rendering; 72 independently reviewed additions. Corpus and receipts unchanged. 579 checks (full CI Python; local 181 completed), 310/310 MCP grounding, 282 live routes, Worker 910,653 gzip. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51649103397) · [Scope notes](docs/DHAMMAPADA_EDITORIAL_PARITY.md).
+**Latest verified live release:** Site v125, Khaṇḍahāla ([PR #33](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/33)). 170 exact receipts, 211 new verified edges, 10 semantic claims, 102 held; 25,044 total verified links. 587 checks and 313/313 live grounding, 285 routes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51662201709) · [Source audit](docs/JATAKA_MAHA_KHANDAHALA_SOURCE.md).
+
+**Prior verified UI release:** Site v124, Sinhala Dhammapada editorial scope parity ([PR #32](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/32)). All 81 verified Dhammapada editorial notes now have Sinhala rendering; 72 independently reviewed additions. Corpus and receipts unchanged. 579 checks (full CI Python; local 181 completed), 310/310 MCP grounding, 282 live routes, Worker 910,653 gzip. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51649103397) · [Scope notes](docs/DHAMMAPADA_EDITORIAL_PARITY.md).
 
 **Prior verified ontology release:** Site v123, canonical ontology 131 (PR #31). 90 exact bilingual mentions and 5 scoped semantic links; 24,833 verified links, 981 semantic claims, 13,662 receipts, 149 cross-text hubs. 577 tests, 310/310 local and live MCP checks, 282 verified public routes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51634915864) · [Live concept](https://dhammapada-cosmos.laceypigeon64.chatgpt.site/?node=good_friendship&lang=si).
 
