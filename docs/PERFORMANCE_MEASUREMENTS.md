@@ -381,3 +381,49 @@ Pinned Worker 1,455,890 raw / 900,520 gzip; web core 20,378 gzip and
 MCP core 13,129 gzip, unchanged verified graph/report and immutable
 asset release. The isolated follow-up feature CI is mandatory; no
 main merge or deployment if any hosted performance gate still fails.
+
+### PR B follow-up — hosted latency green, portal-return hit race (24 Dec)
+
+Exact shader candidate `1e290f5e` feature run 51587516323 passed all
+source, Python/MCP, web, native 9 locale, SVG and bundle gates. Native
+1440 event-to-RAF: Taṇhā 40.6 ms, Dhammapada 34.7 ms, Jātaka 44.9 ms;
+all three reported zero observed Long Tasks. Idle/hover callback p95
+66.6/66.7 ms at 1440 (software-rendered hosted run, not 60 fps).
+Dhammapada portal idle p95 33.4 ms; 390 idle p95 33.4 ms.
+The exact PR run 51587522788 also passed Taṇhā (121.2 ms) and
+Dhammapada (50.6 ms), zero observed Long Tasks, but the Jātaka click
+after repeated Dhammapada return timed out before its dossier opened.
+The source/graph and thresholds have not changed. No production merge.
+
+A native projected HTML label can be removed/repositioned between
+an actual pointer press and release during layout invalidation or
+camera return; the lost click is not retried. The candidate guards
+the native pointer gesture, holds its real label in the DOM (including
+deferred view changes) through release, rejects pointer cancellation
+and drags, and preserves keyboard activation. Actual pointer targeting
+in CI now verifies the hit after pointer movement and records the
+trusted native pointerdown on the intended element, including a 350 ms
+held Jātaka press while the scene returns. There is no synthesized
+click, repeated activation, relaxed latency threshold or dropped
+verification case. The local diagnostic also exposed an off-center
+macro camera after repeated portal return; preserve the already
+settled, viewport-specific macro position and target in a bounded
+renderer-lifetime store, rather than refitting while the portal topology may still be settling. The book/edge data and actual hit root are unchanged.
+
+Actual local native targeted replay of the final candidate at 1440×900:
+Dhammapada open → breadcrumb return → Dhammapada open → native Escape
+→ Jātaka label held 350 ms then dragged 24 px (no activation) → Jātaka
+label held 350 ms and released (correct portal). Original canvas and
+renderer serial 1 retained, 600 real headings and 25 pinned title
+shards (26 total cached including previously selected Dhammapada);
+zero hydrated full shards, 58 native draw calls / 85,318 triangles at
+the sampled portal frame. The earlier local return timed out waiting
+for the off-center Jātaka label; this exact replay passed. The local
+targeted replay measures interaction correctness, not hosted latency.
+
+Exact final local checks: 316/316 web unit tests, 7/7 focused shard/frame
+tests, clean build and all 273 external asset hashes/lengths plus six
+font/license MIME routes. Pinned Worker 1,457,106 raw / 901,183 gzip
+bytes; Web core 20,378 and MCP core 13,129 gzip (unchanged); corpus,
+verification report and public asset manifest hashes unchanged.
+Full exact feature/PR/main hosted native gates are still required.

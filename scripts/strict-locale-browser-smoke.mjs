@@ -131,15 +131,31 @@ try{
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  // Regression: use actual pointer coordinates, never HTMLElement.click(),
  // for the new interactive 3D labels, camera controls, filters and arcs.
- const physicalClick=async(selector,{probe=null}={})=>{
+ const physicalClick=async(selector,{probe=null,holdMs=0}={})=>{
    const q=JSON.stringify(selector);
    await wait('Boolean(document.querySelector('+q+'))');
    const doc=await command('DOM.getDocument');const {nodeId}=await command('DOM.querySelector',{nodeId:doc.root.nodeId,selector});if(nodeId)await command('DOM.scrollIntoViewIfNeeded',{nodeId});
    const hitExpr='(()=>{const e=document.querySelector('+q+');if(!e)return null;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,hit=document.elementFromPoint(x,y);return {x,y,visible:r.width>0&&r.height>0,hit:Boolean(hit&&(hit===e||e.contains(hit))),actual:hit?.outerHTML.slice(0,280),target:e.outerHTML.slice(0,280)}})()';
    let b;for(let i=0;i<25;i++){b=await evaluate(hitExpr);if(b?.visible&&b?.hit)break;await new Promise(r=>setTimeout(r,100));}
    assert.ok(b?.visible&&b?.hit,JSON.stringify({selector,...b}));
-   await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:b.x,y:b.y});
+   // Target may move during a programmatic camera return. Move the real
+   // pointer to the current target and verify it still hits before pressing.
+   // Never retry an activation or call HTMLElement.click().
+   let pointerHit=false;
+   for(let move=0;move<12;move++){
+     b=await evaluate(hitExpr);if(!b?.visible||!b?.hit){await new Promise(r=>setTimeout(r,50));continue;}
+     await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:b.x,y:b.y});
+     pointerHit=await evaluate('(()=>{const target=document.querySelector('+q+'),hit=document.elementFromPoint('+b.x+','+b.y+');return Boolean(target&&(hit===target||target.contains(hit)))})()');
+     if(pointerHit)break;
+   }
+   assert.ok(pointerHit,'native pointer must still be over '+selector+' before press');
+   await evaluate('(()=>{window.__nativePressedLabel=null;document.addEventListener("pointerdown",e=>{window.__nativePressedLabel={trusted:e.isTrusted,matched:Boolean(e.target.closest('+q+')),element:e.target.closest('+q+')}},{once:true,capture:true});return true})()');
    await command('Input.dispatchMouseEvent',{type:'mousePressed',x:b.x,y:b.y,button:'left',buttons:1,clickCount:1});
+   assert.equal(await evaluate('Boolean(window.__nativePressedLabel?.trusted&&window.__nativePressedLabel?.matched)'),true,'actual pointerdown target must match '+selector);
+   if(holdMs){
+     await new Promise(r=>setTimeout(r,holdMs));
+     assert.equal(await evaluate('window.__nativePressedLabel.element===document.querySelector('+q+')&&window.__nativePressedLabel.element.isConnected'),true,'pressed label must survive camera/layout changes');
+   }
    if(probe)await startProbe({...probe,selector});
    await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:b.x,y:b.y,button:'left',buttons:0,clickCount:1});
  };
@@ -257,7 +273,7 @@ try{
  // A second, multi-shard canonical book must keep the same live renderer
  // through the complete explicit portal request, not load a fresh canvas.
  await motion(false);
- await physicalClick('button.scene-label[data-label-id="node:galaxy:jat"]',{probe:{durationMs:2500,selectionId:'jat'}});
+ await physicalClick('button.scene-label[data-label-id="node:galaxy:jat"]',{holdMs:350,probe:{durationMs:2500,selectionId:'jat'}});
  await wait("document.querySelector('[data-book-dossier=jat] .book-heading-list li')&&Number(document.querySelector('.sacred').dataset.loadingParts)===0&&document.querySelector('.scene').dataset.armillaryView==='portal'");
  const jatPerformance=await finishProbe('native-jataka-portal-click','interaction',{selectionId:'jat',durationMs:2500});
  assert.equal(jatPerformance.webglCanvas,true);assert.equal(jatPerformance.view,'portal');

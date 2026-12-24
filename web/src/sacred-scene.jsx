@@ -1,3 +1,5 @@
+import {createCameraHomeStore} from './scene-camera-home.mjs';
+import {createLabelGestureGuard} from './label-gesture.mjs';
 import {createShaderWarmup} from './shader-warmup.mjs';
 import {createCanonicalOrbBatch,createCanonicalOrbProxy} from './canonical-orb-batch.mjs';
 import {createLayoutCache,createScreenPickCache} from './scene-projection-cache.mjs';
@@ -47,7 +49,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
  // its camera and controls. A graph-view epoch owns only content resources.
  useEffect(()=>{
   const ownedHost=host.current;
-  const owner={alive:true,g:null,promise:null,disposeView:null,manual:false,scope:null,viewUpdates:0,contentRebuilds:0};
+  const owner={alive:true,g:null,promise:null,disposeView:null,manual:false,scope:null,viewUpdates:0,contentRebuilds:0,macroHomes:createCameraHomeStore()};
   ownerRef.current=owner;
   owner.ensure=()=>owner.promise??=Promise.all([import('3d-force-graph'),import('three')]).then(([{default:ForceGraph3D},THREE])=>{
     if(!owner.alive)return null;
@@ -69,13 +71,16 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
   let alive=true,g,ownedWorld,observer,timer,frame,fade,settled=false,ticks=0,baseline=0,manualCamera=Boolean(owner?.manual),dirty=true,oldCamera='',last=0,userTierNavigation=false;
   const scope=mode+':'+data.collection,scopeChanged=owner.scope!==scope;
   let cameraMotionUntil=0;
-  let returningPortal=false,hoveredLink=null,tier="macro",previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
+  let returningPortal=false,returningMacroView=false,hoveredLink=null,tier="macro",previous=new Map(),width=1,height=1,focusSet=sceneFocus(data.edges,live.current),dimOpacity=1,hoveredId=null;
   const filamentMaterials=[],orbitMaterials=[],parts=[],spheres=new Map(),labelEls=new Map();let hubs=hubLabels(data),galaxyLabels=mode==='galaxy'?defaultGalaxyLabels(data):new Set();
   let compactGalaxyLabels=new Set([...galaxyLabels].slice(0,4));
   const cluster=mode==='full'&&data.collection!=='all'?mainCluster(data):null;
   const mark=()=>{dirty=true;};
-  let pendingLabelValidation=null;
+  let pendingLabelValidation=null,deferredLabelInvalidation=false,deferredView=null;
+  const labelGesture=createLabelGestureGuard({onChange:mark});
   const invalidateLabelLayout=()=>{
+    if(labelGesture.locked()){deferredLabelInvalidation=true;mark();return;}
+    deferredLabelInvalidation=false;
     // The CSS viewport can change before the throttled projection frame.
     // Never retain the old coordinate DOM while waiting for a new layout.
     for(const el of labelEls.values())el.remove();
@@ -90,25 +95,29 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     if(all){manualCamera=false;owner.manual=false;}
     userTierNavigation=false;
     const pad=mode==='galaxy'?Math.round(Math.max(12,Math.min(35,Math.min(width,height)*.04))):Math.round(Math.max(37,Math.min(138,Math.min(width,height)*.15)));
-    if(mode==='galaxy'){
+    const macroHome=returningMacroView&&mode==='galaxy'&&data.collection==='all'&&!focusSet.active?owner.macroHomes.recall(width,height):null;
+    if(mode==='galaxy'&&!macroHome){
       // Restore an oblique view of the XY book ring; then fit along the tilted camera direction.
       const target=g.controls().target,dist=Math.max(100,g.camera().position.distanceTo(target));
       const tilt=38*Math.PI/180;g.cameraPosition({x:target.x,y:target.y-dist*Math.sin(tilt),z:target.z+dist*Math.cos(tilt)},target,0);
       g.controls().update();g.camera().lookAt(g.controls().target);g.camera().updateMatrixWorld(true);
       host.current.dataset.galaxyTilt='38';
     }
-    if(returningPortal&&mode==='galaxy'){
+    if(macroHome){
+      returningPortal=false;g.cameraPosition(macroHome.position,macroHome.target,during(650));
+      host.current.dataset.macroHomeRestored='true';
+    }else if(returningPortal&&mode==='galaxy'){
       returningPortal=false;g.zoomToFit(during(650),pad);
     }else if(mode==='galaxy'&&width>=1000&&!live.current.inspecting&&!focusSet.active){
       g.zoomToFit(0,pad);
       const target=g.controls().target,offset=g.camera().position.clone().sub(target);
-      if(offset.length()>0){offset.multiplyScalar(.89);g.cameraPosition(target.clone().add(offset),target,during(duration));}
+      if(offset.length()>0){offset.multiplyScalar(.89);const position=target.clone().add(offset);g.cameraPosition(position,target,during(duration));if(settled&&data.collection==='all')owner.macroHomes.remember(width,height,position,target);}
     }else g.zoomToFit(during(duration),pad,!all&&cluster?.size?n=>cluster.has(n.id):undefined);
-    if(all||!baseline){clearTimeout(timer);timer=setTimeout(()=>{if(alive&&!manualCamera){baseline=g.camera().position.distanceTo(g.controls().target);cameraBaselines.current.set(mode+':'+data.collection+':'+width+'x'+height,baseline);mark();}},during(duration)+80);}
+    if(all||!baseline){clearTimeout(timer);timer=setTimeout(()=>{if(alive&&!manualCamera){baseline=g.camera().position.distanceTo(g.controls().target);cameraBaselines.current.set(mode+':'+data.collection+':'+width+'x'+height,baseline);if(settled&&mode==='galaxy'&&data.collection==='all'&&!focusSet.active&&!owner.macroHomes.recall(width,height))owner.macroHomes.remember(width,height,g.camera().position,g.controls().target);mark();}},during(macroHome?650:duration)+80);}
   };
-  const ownedApi={fit,mark,orbit:updateMotion};api.current=ownedApi;
+  const ownedApi={fit,mark,orbit:updateMotion,deferView:(next,nextMode)=>{if(!labelGesture.pressed()){deferredView=null;return false;}deferredView={next,nextMode};return true;}};api.current=ownedApi;
   const teardown=onceSceneTeardown(
-    ()=>{alive=false;cancelAnimationFrame(frame);cancelAnimationFrame(fade);clearTimeout(timer);observer?.disconnect();},
+    ()=>{alive=false;labelGesture.cancel();cancelAnimationFrame(frame);cancelAnimationFrame(fade);clearTimeout(timer);observer?.disconnect();},
     ()=>g?.pauseAnimation?.(),
     ()=>{for(const item of parts){try{item.dispose();}catch{ /* continue releasing subsequent resources */ }}},
     ()=>ownedWorld?.removeFromParent(),
@@ -158,7 +167,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     const glowVisible=(n,dim)=>!dim&&(mode!=='galaxy'||n.type==='Collection'||(portal?portalHighlights.has(n.id)||focusSet.nodeIds.has(n.id):!n.galaxyHub||galaxyLabels.has(n.id)||focusSet.nodeIds.has(n.id)));
     const glazes=new Map();let armillaryGroup=null,lastArmillaryFrame=0;
     const priorView=previousView.current;
-    returningPortal=mode==='galaxy'&&!portal&&Boolean(priorView?.portal);
+    returningPortal=mode==='galaxy'&&!portal&&Boolean(priorView?.portal);returningMacroView=returningPortal;
     const enteringPortal=portal&&priorView&&!priorView.portal;
     const startExtent=portal&&priorView?.portal&&priorView.rootId===portalBook.id?priorView.extent:0;
     const animateScale=portal&&!medium.matches&&(enteringPortal||startExtent&&Math.abs(startExtent-portalExtent)>1);
@@ -562,6 +571,11 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       }
       if(!alive)return;
       frame=requestAnimationFrame(refresh);
+      // Keep the currently pressed native button mounted until release/click.
+      // A short hover hold also avoids a moving target during camera fits.
+      if(labelGesture.locked())return;
+      if(deferredView){const {next,nextMode}=deferredView;deferredView=null;if(!api.current.patch?.(next,nextMode)){if(owner.alive)setViewEpoch(n=>n+1);return;}}
+      if(deferredLabelInvalidation)invalidateLabelLayout();
       // Bounds validation belongs to the prior frame's committed writes.
       validateLabelGeometry();
       const interval=mode==='full'?115:74;if(now-last<interval)return;
@@ -627,7 +641,12 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       for(const [id,el] of labelEls)if(!visible.has(id)){el.remove();labelEls.delete(id);}
       for(const n of result.labels){
         let el=labelEls.get(n.id);
-        if(!el){el=document.createElement('button');el.type='button';el.className='scene-label';el.dataset.labelKind=n.kind;el.dataset.labelId=n.id;el.addEventListener('pointerenter',()=>live.current.onHover?.(n.kind,n.kind==='node'?n.nodeId:n.id.slice(5)));el.addEventListener('pointerleave',()=>live.current.onHover?.(null,null));el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();live.current.pick(n.kind,n.kind==='node'?n.nodeId:n.id.slice(5));});labelEls.set(n.id,el);labels.append(el);}
+        if(!el){el=document.createElement('button');el.type='button';el.className='scene-label';el.dataset.labelKind=n.kind;el.dataset.labelId=n.id;el.addEventListener('pointerenter',()=>{labelGesture.enter(n.id);live.current.onHover?.(n.kind,n.kind==='node'?n.nodeId:n.id.slice(5));});el.addEventListener('pointerleave',()=>{labelGesture.leave(n.id);live.current.onHover?.(null,null);});
+        el.addEventListener('pointerdown',e=>{e.stopPropagation();if(labelGesture.begin(n.id,e)){try{el.setPointerCapture(e.pointerId);}catch{/* browser without capture still holds DOM */}}});
+        el.addEventListener('pointerup',e=>labelGesture.end(n.id,e));
+        el.addEventListener('pointercancel',e=>labelGesture.end(n.id,e,true));
+        el.addEventListener('lostpointercapture',e=>labelGesture.end(n.id,e,true));
+        el.addEventListener('click',e=>{e.stopPropagation();if(labelGesture.activate(n.id,e))live.current.pick(n.kind,n.kind==='node'?n.nodeId:n.id.slice(5));});labelEls.set(n.id,el);labels.append(el);}
         const fullCaption=n.kind==='node'?label(nodeById.get(n.nodeId),language):relationLabel(linkById.get(n.id.slice(5))?.relation_type,language);if(el.getAttribute('aria-label')!==fullCaption)el.setAttribute('aria-label',fullCaption);if(el.title!==fullCaption)el.title=fullCaption;
         if(el.textContent!==n.caption)el.textContent=n.caption;
         if(el.lang!==n.lang)el.lang=n.lang;
@@ -717,11 +736,12 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     const onScroll=()=>invalidateDOMLayout();
     const onTransition=()=>invalidateDOMLayout(280);
     const onTransitionEnd=()=>invalidateDOMLayout();
-    window.addEventListener('resize',onViewportResize);window.addEventListener('scroll',onScroll,true);
+    const onWindowBlur=()=>labelGesture.cancel();
+    window.addEventListener('blur',onWindowBlur);window.addEventListener('resize',onViewportResize);window.addEventListener('scroll',onScroll,true);
     // Only overlays animate, not graph labels. Their actual screen rectangles
     // are refreshed for the bounded transition and once on transition end.
     appHost?.addEventListener('transitionrun',onTransition);appHost?.addEventListener('transitionend',onTransitionEnd);appHost?.addEventListener('transitioncancel',onTransitionEnd);
-    parts.push({dispose:()=>{window.removeEventListener('resize',onViewportResize);window.removeEventListener('scroll',onScroll,true);appHost?.removeEventListener('transitionrun',onTransition);appHost?.removeEventListener('transitionend',onTransitionEnd);appHost?.removeEventListener('transitioncancel',onTransitionEnd);}});
+    parts.push({dispose:()=>{window.removeEventListener('blur',onWindowBlur);window.removeEventListener('resize',onViewportResize);window.removeEventListener('scroll',onScroll,true);appHost?.removeEventListener('transitionrun',onTransition);appHost?.removeEventListener('transitionend',onTransitionEnd);appHost?.removeEventListener('transitioncancel',onTransitionEnd);}});
     observer=new ResizeObserver(()=>{invalidateDOMLayout();syncViewport();});
     observer.observe(ownedHost);if(ownedLayer)observer.observe(ownedLayer);
     for(const sel of overlaySelectors){const element=appHost?.querySelector(sel);if(element)observer.observe(element);}
@@ -776,7 +796,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
  },[viewEpoch]);
  useEffect(()=>{
   if(viewSpec.current?.data===inputData&&viewSpec.current?.mode===inputMode)return;
-  if(api.current.patch?.(inputData,inputMode))return;
+  if(api.current.deferView?.(inputData,inputMode)||api.current.patch?.(inputData,inputMode))return;
   if(ownerRef.current?.alive)setViewEpoch(n=>n+1);
  },[inputData,inputMode]);
  useEffect(()=>{api.current.style?.();api.current.focus?.(true);},[path,selected,journeyEdgeIds,flyEdgeId]);
