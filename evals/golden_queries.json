@@ -5015,6 +5015,52 @@
         "kind": "search",
         "first": "uposatha_observance"
       }
+    },
+    {
+      "id": "receipt-jat-maha-mahanarada-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat225.7#s5283",
+        "collection": "jat-22-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat225.7#s5283",
+        "anchor": "kn-jat-22-6/20-8"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-mahanarada-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat225.7#s5448",
+        "collection": "jat-22-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat225.7#s5448",
+        "anchor": "kn-jat-22-6/35-7"
+      }
+    },
+    {
+      "id": "directed-mahanarada-merit-happiness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "punna",
+        "to_concept": "sukha",
+        "collection": "jat-22-7",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "punna",
+          "conditions",
+          "sukha",
+          "jat225.7#s5378"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

@@ -1,5 +1,6 @@
 import {udItiScopesSi} from './ud-iti-editorial-si.mjs';
 import {ontologyDepthScopesSi} from './ontology-depth-editorial-si.mjs';
+import {mahanaradaScopesSi} from './mahanarada-editorial-si.mjs';
 import {bhuridattaScopesSi} from './bhuridatta-editorial-si.mjs';
 import {khandahalaScopesSi} from './khandahala-editorial-si.mjs';
 import {dhpScopesSi} from './dhp-editorial-si.mjs';
@@ -28,6 +29,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 const conditionsSi=Object.freeze({
   ...khandahalaScopesSi,
   ...bhuridattaScopesSi,
+  ...mahanaradaScopesSi,
   ...ontologyDepthScopesSi,
   "The Meghiya discourse names good friends, companions and inclination toward them as the first of five conditions for ripening immature liberation of mind. It is not a claim that companionship alone guarantees liberation.": "මේඝිය සූත්‍රයෙහි නොමුහු කළ චිත්තවිමුක්තිය මුහු කිරීමට උපකාර වන ධර්ම පහෙන් පළමුවැන්න ලෙස කලණ මිතුරන්, කලණ සමාගමය හා එයට නැමීම දක්වයි. මිතුරු සමාගමය පමණක් විමුක්තිය සහතික කරන බවක් නොකියයි.",
   "In this teaching a monk with good friends is expected to be virtuous and train in the disciplinary precepts. The relation reflects this qualified expectation, not a guarantee.": "මෙහි කලණ මිතුරන් ඇති මහණහු සිල්වත් වී ශික්ෂාපදයන්හි හික්මෙනු ඇතැයි අපේක්ෂා කෙරේ. සම්බන්ධය එම සන්දර්භයට සීමිතයි; සහතිකයක් නොවේ.",
@@ -167,6 +169,7 @@ const scopesSi=Object.freeze({
   ...udItiScopesSi,
   ...khandahalaScopesSi,
   ...bhuridattaScopesSi,
+  ...mahanaradaScopesSi,
   ...ontologyDepthScopesSi,
   ...dhpScopesSi,
   "The Meghiya discourse names good friends, companions and inclination toward them as the first of five conditions for ripening immature liberation of mind. It is not a claim that companionship alone guarantees liberation.": "මේඝිය සූත්‍රයෙහි නොමුහු කළ චිත්තවිමුක්තිය මුහු කිරීමට උපකාර වන ධර්ම පහෙන් පළමුවැන්න ලෙස කලණ මිතුරන්, කලණ සමාගමය හා එයට නැමීම දක්වයි. මිතුරු සමාගමය පමණක් විමුක්තිය සහතික කරන බවක් නොකියයි.",

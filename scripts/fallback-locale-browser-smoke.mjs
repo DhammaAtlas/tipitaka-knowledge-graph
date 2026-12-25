@@ -70,7 +70,9 @@ try{
  // Udāna/Itivuttaka directed claims at both viewports and all locales.
  const {dhpScopesSi}=await import('../web/src/dhp-editorial-si.mjs');
  const {udItiScopesSi}=await import('../web/src/ud-iti-editorial-si.mjs');
+ const {mahanaradaScopesSi}=await import('../web/src/mahanarada-editorial-si.mjs');
  const cases=[
+  ['jat-22-7','punna','conditions','sukha','jat225.7#s5378',mahanaradaScopesSi],
   ['dhp','akusala','causes','dukkha','dhp69',dhpScopesSi],
   ['ud','ignorance','conditions','sankhara','ud1.1#s02',udItiScopesSi],
   ['iti','lobha','conditions','akusala','iti50#s02',udItiScopesSi],

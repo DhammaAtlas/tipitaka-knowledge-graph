@@ -1167,3 +1167,49 @@ def build_jataka_maha_bhuridatta(raw,_crosswalk=None):
     if len(segments)!=199 or number!=5283 or marker_count!=6 or label_count!=2:raise ValueError('Incomplete Bhūridatta scope')
     suttas=[dict(id=ref,chapter_id=cid,pali='භූරිදත්තජාතකං',sinhala='භූරිදත්ත ජාතකය',english='Bhūridattajātakaṃ',heading_anchor=native_anchor(file,(0,0)),anchor_origin='bjt_heading_fallback',segment_count=199,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=199,prose_rows=0,range_receipts=0,editorial_labels_excluded=8,recitation_markers_excluded=0)
+
+
+def build_jataka_maha_mahanarada(raw,_crosswalk=None):
+    """Mahānipāta story 7 only: 193 numbered Pāli stanzas, 191 exact paired receipts."""
+    from source_ranges import build_multirow_receipt
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22-6'
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x.get('text')==t for x,t in zip((pages[p][lang]['entries'][i] for lang in ('pali','sinh')),texts))
+    if (book.get('filename')!=file or len(pages)!=103
+        or not exact(20,6,'centered',1,('භූරිදත්තජාතකං ඡට්ඨමං.','භූරිදත්ත ජාතකය නිමි.'))
+        or not exact(20,7,'heading',2,('7. මහානාරදකස්සපජාතකං','7. මහානාරදකස්සප ජාතකය'))
+        or not exact(38,8,'centered',1,('මහානාරදකස්සපජාතකං සත්තමං.','සත්වැනි මහා නාරද කාශ්\u200dයප ජාතක යි'))
+        or not exact(39,0,'heading',2,('8. විධුරජාතකං','8. විධුර ජාතකය'))):
+        raise ValueError('Unexpected Mahānipāta Mahānāradakassapa boundaries')
+    ranges={(20,10):5285,(35,7):5448}
+    continuations={(p,i+1):v+1 for (p,i),v in ranges.items()}
+    cid='jat225-vagga-01';ref='jat225.7';segments=[];number=5283;range_count=0
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p in range(20,39):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Mahānāradakassapa lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if pos<(20,8) or pos>(38,7):continue
+            m=NUMBER.fullmatch(x['text'])
+            if x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m:raise ValueError(f'Unaligned Mahānāradakassapa row {p}-{i}')
+            v=int(m[1])
+            if pos in continuations:
+                if v!=continuations[pos] or number!=v+1 or y['text']!='':raise ValueError('Unaligned Mahānāradakassapa continuation')
+                continue
+            if v!=number:raise ValueError('Nonconsecutive Mahānāradakassapa stanza')
+            fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=number)
+            if pos in ranges:
+                if ranges[pos]!=v or not y['text'].startswith(f'{v}-{v+1}. ') or a[i+1]['type']!='gatha' or a[i+1].get('level')!=1 or not a[i+1]['text'].startswith(f'{v+1}. ') or b[i+1]['type']!='paragraph' or b[i+1]['text']!='':raise ValueError('Unaligned Mahānāradakassapa range')
+                coord=lambda j:dict(page_idx=p,entry_idx=j)
+                fields.update(build_multirow_receipt(book,dict(pali=[coord(i),coord(i+1)],sinhala=[coord(i)])),native_verse_end=v+1)
+                number+=2;range_count+=1
+            else:
+                n=NUMBER.fullmatch(y['text'])
+                if not n or int(n[1])!=v:raise ValueError(f'Unaligned Mahānāradakassapa translation {p}-{i}')
+                fields.update(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos));number+=1
+            segments.append(dict(id=f'{ref}#s{v}',sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**fields))
+    if len(segments)!=191 or number!=5476 or range_count!=2:raise ValueError('Incomplete Mahānāradakassapa scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='මහානාරදකස්සපජාතකං',sinhala='මහානාරදකස්සප ජාතකය',english='Mahānāradakassapajātakaṃ',heading_anchor=native_anchor(file,(20,7)),anchor_origin='bjt_heading_fallback',segment_count=191,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=193,prose_rows=0,range_receipts=2,editorial_labels_excluded=0,recitation_markers_excluded=0)
+

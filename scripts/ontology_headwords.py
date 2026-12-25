@@ -126,3 +126,6 @@ SENSE_OVERLAP.update({(f'jat224.6#s{v}',term):'reviewed_lexical_sense_overlap' f
 
 # Seventh-expansion lexical sense exclusions: candidates retained in quarantine.
 SENSE_OVERLAP.update({})
+
+# Mahānāradakassapa: generic conduct, occupational work, and narrative advice are not the canonical senses.
+SENSE_OVERLAP.update({(f'jat225.7#s{v}',term):'reviewed_lexical_sense_overlap' for v,term in ((5312,'dhamma'),(5317,'dhamma'),(5337,'kamma'),(5415,'dhamma'),(5419,'magga'),(5419,'dhamma'),(5426,'dhamma'),(5434,'kamma'),(5457,'dhamma'),(5459,'dhamma'))})
