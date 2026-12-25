@@ -5331,6 +5331,178 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "ninth-search-direct_knowledge",
+      "tool": "search_concepts",
+      "args": {
+        "query": "abhinnā"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "direct_knowledge"
+      }
+    },
+    {
+      "id": "ninth-search-full_understanding",
+      "tool": "search_concepts",
+      "args": {
+        "query": "parinna"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "full_understanding"
+      }
+    },
+    {
+      "id": "ninth-search-liberation_mind",
+      "tool": "search_concepts",
+      "args": {
+        "query": "cetovimutti"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "liberation_mind"
+      }
+    },
+    {
+      "id": "ninth-search-liberation_wisdom",
+      "tool": "search_concepts",
+      "args": {
+        "query": "pannavimutti"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "liberation_wisdom"
+      }
+    },
+    {
+      "id": "ninth-search-true_teaching",
+      "tool": "search_concepts",
+      "args": {
+        "query": "saddhamma"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "true_teaching"
+      }
+    },
+    {
+      "id": "ninth-search-purification",
+      "tool": "search_concepts",
+      "args": {
+        "query": "visuddhi"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "purification"
+      }
+    },
+    {
+      "id": "ninth-search-liberation_knowledge",
+      "tool": "search_concepts",
+      "args": {
+        "query": "vimuttinanadassana"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "liberation_knowledge"
+      }
+    },
+    {
+      "id": "ninth-search-nonclinging",
+      "tool": "search_concepts",
+      "args": {
+        "query": "anupadana"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "nonclinging"
+      }
+    },
+    {
+      "id": "ninth-search-rebirth",
+      "tool": "search_concepts",
+      "args": {
+        "query": "punabbhava"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "rebirth"
+      }
+    },
+    {
+      "id": "ninth-search-noble_disciple",
+      "tool": "search_concepts",
+      "args": {
+        "query": "ariyasavaka"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "noble_disciple"
+      }
+    },
+    {
+      "id": "ninth-search-restraint",
+      "tool": "search_concepts",
+      "args": {
+        "query": "samvara"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "restraint"
+      }
+    },
+    {
+      "id": "ninth-search-awakening",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sambodhi"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "awakening"
+      }
+    },
+    {
+      "id": "ninth-nonclinging-rebirth",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "nonclinging",
+        "to_concept": "rebirth",
+        "collection": "ud",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "nonclinging",
+          "quells",
+          "rebirth",
+          "ud3.10#s11"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ninth-mind-liberation-panna",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "liberation_mind",
+        "collection": "ud",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "conditions",
+          "liberation_mind",
+          "ud4.1#s11"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

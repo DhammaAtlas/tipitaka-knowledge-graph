@@ -5,6 +5,19 @@ import {decodeViewerCore} from './core-transport.mjs';
 import {searchKeys,searchTerms} from './search-aliases.mjs';
 const verified=decodeViewerCore(JSON.parse(readFileSync(new URL('../public/data/core_graph.json',import.meta.url))));
 const expected=[
+ ["direct_knowledge", "abhinnā", "අභිඥා"],
+ ["full_understanding", "parinna", "පරිඥාව"],
+ ["liberation_mind", "cetovimutti", "චේතෝවිමුක්තිය"],
+ ["liberation_wisdom", "pannavimutti", "ප්‍රඥාවිමුක්තිය"],
+ ["true_teaching", "saddhamma", "සද්ධර්මය"],
+ ["purification", "visuddhi", "විශුද්ධිය"],
+ ["liberation_knowledge", "vimuttinanadassana", "විමුක්තිඥානදර්ශනය"],
+ ["nonclinging", "anupadana", "උපාදාන රහිත බව"],
+ ["rebirth", "punabbhava", "පුනර්භවය"],
+ ["noble_disciple", "ariyasavaka", "ආර්ය ශ්‍රාවකයා"],
+ ["restraint", "samvara", "සංවරය"],
+ ["awakening", "sambodhi", "සම්බෝධිය"],
+
  ['rupa','rūpa','රූපය'],['sanna','saññā','සංඥාව'],
  ['consciousness','viññāṇa','විඥානය'],['name_form','nāmarūpa','නාමරූප'],
  ['sense_bases','saḷāyatana','ෂඩායතන'],['clinging','upādāna','උපාදානය'],

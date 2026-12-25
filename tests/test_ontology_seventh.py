@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from reviewed_semantics import fingerprint
 from ingest_bjt import receipt_index
+from test_ontology_ninth import historical_graph
 class SeventhOntologyTests(unittest.TestCase):
  def test_eight_exact_directed_claims(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text())
@@ -23,10 +24,10 @@ class SeventhOntologyTests(unittest.TestCase):
    self.assertIn((e['representative'],e['id']),accepted)
    self.assertEqual(sum(t==e['id'] for _,t in accepted),e['matched'])
    self.assertTrue(all((ref,e['id']) not in accepted for ref in e['excluded']))
-  self.assertEqual(report['node_tiers']['canonical'],155)
+  self.assertEqual(report['node_tiers']['canonical'],167)
 
  def test_all_prior_receipts_and_edges_reconstruct_exact_previous_graph(self):
-  g=json.loads((ROOT/'graph/verified_graph.json').read_text())
+  g=historical_graph(json.loads((ROOT/'graph/verified_graph.json').read_text()))
   later={k for k,v in g['record_metadata'].items() if v['collection'] in ('jat-22-7','jat-22-8','jat-22-9','jat-22-10')}
   self.assertEqual(len(later),1603)
   g['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('jat225','jat226','jat227','jat228'))]

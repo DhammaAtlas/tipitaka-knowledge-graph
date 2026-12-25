@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from ingest_bjt import receipt_index, record_metadata
 from itivuttaka_graph import iti_mention, ITI_MENTIONS
-from extract_graph import GRAPH, extract
+from extract_graph import GRAPH, extract_nodes
 from verify_graph import trusted_index, verify
 
 class ItivuttakaPipelineTests(unittest.TestCase):
@@ -19,7 +19,7 @@ class ItivuttakaPipelineTests(unittest.TestCase):
         cls.meta=record_metadata(cls.index)
         cls.graph=json.loads((GRAPH/'verified_graph.json').read_text(encoding='utf8'))
         cls.report=json.loads((GRAPH/'verification_report.json').read_text(encoding='utf8'))
-        cls.nodes,cls.candidates=extract(cls.index)
+        cls.nodes=extract_nodes(cls.index) # Negative receipt checks need only the expected node inventory.
 
     def test_book_and_source_rows(self):
         self.assertEqual((len(self.iti['nipatas']),len(self.iti['chapters']),len(self.iti['suttas']),len(self.iti['segments'])),(4,11,112,815))

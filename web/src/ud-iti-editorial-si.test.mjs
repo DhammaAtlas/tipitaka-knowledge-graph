@@ -7,6 +7,50 @@ import {editorialDisplay,readingOrder} from './reading-model.mjs';
 const verifiedAdditions={
   "ud": [
     {
+  "source_id": "sila",
+  "target_id": "liberation_mind",
+  "relation_type": "conditions",
+  "sutta_ref": "ud4.1#s08",
+  "editorial_scope": "The Meghiya discourse names virtue, Pātimokkha restraint and undertaking precepts as the second condition for maturing an immature liberation of mind. Not virtue alone or immediate liberation.",
+  "editorial_conditions": [
+    "The Meghiya discourse names virtue, Pātimokkha restraint and undertaking precepts as the second condition for maturing an immature liberation of mind. Not virtue alone or immediate liberation."
+  ],
+  "status": "verified"
+},
+    {
+  "source_id": "energy",
+  "target_id": "liberation_mind",
+  "relation_type": "conditions",
+  "sutta_ref": "ud4.1#s10",
+  "editorial_scope": "Effort to abandon unwholesome qualities and cultivate wholesome qualities is the fourth condition for maturation of liberation of mind. Not effort in any activity.",
+  "editorial_conditions": [
+    "Effort to abandon unwholesome qualities and cultivate wholesome qualities is the fourth condition for maturation of liberation of mind. Not effort in any activity."
+  ],
+  "status": "verified"
+},
+    {
+  "source_id": "panna",
+  "target_id": "liberation_mind",
+  "relation_type": "conditions",
+  "sutta_ref": "ud4.1#s11",
+  "editorial_scope": "Noble penetrative wisdom seeing arising and passing away and going toward the ending of suffering is the fifth condition for maturation of liberation of mind.",
+  "editorial_conditions": [
+    "Noble penetrative wisdom seeing arising and passing away and going toward the ending of suffering is the fifth condition for maturation of liberation of mind."
+  ],
+  "status": "verified"
+},
+    {
+  "source_id": "nonclinging",
+  "target_id": "rebirth",
+  "relation_type": "quells",
+  "sutta_ref": "ud3.10#s11",
+  "editorial_scope": "For the monk cooled by the extinguishing of defilements, renewed becoming is absent because of non-clinging. This is the specific liberated state portrayed, not a claim that any temporary detachment ends rebirth.",
+  "editorial_conditions": [
+    "For the monk cooled by the extinguishing of defilements, renewed becoming is absent because of non-clinging. This is the specific liberated state portrayed, not a claim that any temporary detachment ends rebirth."
+  ],
+  "status": "verified"
+},
+    {
       "source_id": "panna",
       "target_id": "craving_for_becoming",
       "relation_type": "quells",
@@ -44,7 +88,7 @@ const verifiedAdditions={
   ]
 };
 
-test('Udāna and Itivuttaka: all 76 verified contextual notes and qualifiers have exact-key Sinhala renderings',async()=>{
+test('Udāna and Itivuttaka: all 80 verified contextual notes and qualifiers have exact-key Sinhala renderings',async()=>{
  const expectations={ud:35,iti:38}; // immutable prior-release counts
  const key=e=>JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref,e.editorial_scope,e.editorial_conditions??[]]);
  const verifiedKeys=new Set();
@@ -58,8 +102,10 @@ test('Udāna and Itivuttaka: all 76 verified contextual notes and qualifiers hav
   const prior=priorOrCurrent.filter(e=>!known.has(key(e)));
   assert.equal(prior.length,count);
   const included=priorOrCurrent.filter(e=>known.has(key(e)));
-  assert.ok(included.length===0||included.length===added.length,'no partial release mirror');
-  if(included.length)assert.deepEqual(included.map(key).sort(),added.map(key).sort());
+  // Each separately released cohort must be present wholly or not yet mirrored.
+  const ninth=added.filter(e=>['liberation_mind','rebirth'].includes(e.target_id));
+  const eighth=added.filter(e=>!ninth.includes(e));
+  for(const cohort of [eighth,ninth]){const keys=new Set(cohort.map(key));const present=included.filter(e=>keys.has(key(e)));assert.ok(present.length===0||present.length===cohort.length,'no partial release cohort');if(present.length)assert.deepEqual(present.map(key).sort(),cohort.map(key).sort());}
   const claims=[...prior,...added];
   if(graph){
    const current=graph.edges.filter(e=>e.status==='verified'&&e.sutta_ref?.startsWith(id)&&e.editorial_scope);

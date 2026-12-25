@@ -1,6 +1,19 @@
 import {key} from './logic.mjs';
 const compact=x=>key(x).replace(/[\s_-]+/g,'');
 const romanAliases=Object.freeze({
+  direct_knowledge:["abhinnā", "abhinna"],
+  full_understanding:["parinna", "pariññā"],
+  liberation_mind:["cetovimutti"],
+  liberation_wisdom:["pannavimutti", "paññāvimutti"],
+  true_teaching:["saddhamma"],
+  purification:["visuddhi"],
+  liberation_knowledge:["vimuttinanadassana"],
+  nonclinging:["anupadana", "anupādāna"],
+  rebirth:["punabbhava"],
+  noble_disciple:["ariyasavaka"],
+  restraint:["samvara", "saṃvara"],
+  awakening:["sambodhi"],
+
   wise_attention:["yoniso manasikara", "yonisomanasikara"],
   unwise_attention:["ayoniso manasikara", "ayonisomanasikara"],
   mental_proliferation:["papanca", "papanca"],

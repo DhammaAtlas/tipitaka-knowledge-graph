@@ -179,7 +179,7 @@ def main():
             p.error('--endpoint must be an HTTPS URL without credentials')
     config = ROOT/'evals'/'golden_queries.json'
     cases = load(config)['cases']
-    check(len(cases) == len({c['id'] for c in cases}) == 355, 'Expected exactly 355 uniquely named golden queries')
+    check(len(cases) == len({c['id'] for c in cases}) == 369, 'Expected exactly 369 uniquely named golden queries')
     graph = args.graph.resolve()
     oracle = GroundingOracle(load(graph), bool(args.endpoint))
     argv = ['node', str(ROOT/'mcp'/'eval-client.mjs'), str(config), str(graph)]

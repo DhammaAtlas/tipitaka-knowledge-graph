@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from ingest_jataka import build_jataka_maha_vessantara
 from source_ranges import verify_source_ranges
+from test_ontology_ninth import historical_graph
 class VessantaraTest(unittest.TestCase):
  def setUp(self):
   self.raw=(ROOT/'data/raw/kn-jat-22-10.json').read_bytes()
@@ -31,8 +32,8 @@ class VessantaraTest(unittest.TestCase):
    with self.assertRaises(ValueError):build_jataka_maha_vessantara(json.dumps(j))
  def test_new_graph_scope_and_exact_prior_bytes(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());report=json.loads((ROOT/'graph/verification_report.json').read_text());b=report['collections']['jat-22-10']
-  self.assertEqual(b['receipt_count'],781);self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],155)
-  self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],155*781)
+  self.assertEqual(b['receipt_count'],781);self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],167)
+  self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],167*781)
   rows={x['id']:x for x in build_jataka_maha_vessantara(self.raw)['segments']}
   claims=[e for e in g['edges'] if e['sutta_ref'] in rows and e['relation_type'] not in ('mentions','part_of')]
   self.assertEqual(len(claims),9)
@@ -41,6 +42,7 @@ class VessantaraTest(unittest.TestCase):
    self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertTrue(e['editorial_conditions'])
   self.assertIn(('jat228.10#s6483','good_friendship','conditions','sukha'),{(e['sutta_ref'],e['source_id'],e['relation_type'],e['target_id']) for e in claims})
   self.assertNotIn('jat228.10#s6792',g['anchors'])
+  g=historical_graph(g)
   g['nodes']=[n for n in g['nodes'] if not n['id'].startswith('jat228')]
   g['edges']=[e for e in g['edges'] if e['sutta_ref'] not in rows]
   for k in ('anchors','record_metadata'):g[k]={a:v for a,v in g[k].items() if a not in rows}

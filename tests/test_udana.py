@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from ingest_bjt import receipt_index, record_metadata
-from extract_graph import GRAPH, extract
+from extract_graph import GRAPH, extract_nodes
 from verify_graph import trusted_index, verify
 from udana_graph import contextual_epithet
 
@@ -17,7 +17,7 @@ class CombinedPipelineTests(unittest.TestCase):
         cls.receipt=receipt_index(cls.index)
         cls.meta=record_metadata(cls.index)
         cls.graph=json.loads((GRAPH/'verified_graph.json').read_text())
-        cls.nodes,cls.candidates=extract(cls.index)
+        cls.nodes=extract_nodes(cls.index) # Negative receipt checks need only the expected node inventory.
 
     def test_all_canonical_sources_and_bilingual_pairs_present(self):
         g=self.graph
@@ -44,8 +44,8 @@ class CombinedPipelineTests(unittest.TestCase):
 
     def test_cross_text_shared_ids_and_counts(self):
         sem=[e for e in self.graph['edges'] if e['relation_type'] not in ('mentions','part_of')]
-        self.assertEqual(sum(e['sutta_ref'].startswith('dhp') for e in sem),81)
-        self.assertEqual(sum(e['sutta_ref'].startswith('ud') for e in sem),36) # Includes the independently scoped ud3.10 ontology claim.
+        self.assertEqual(sum(e['sutta_ref'].startswith('dhp') for e in sem),82)
+        self.assertEqual(sum(e['sutta_ref'].startswith('ud') for e in sem),40) # Includes four independently scoped ninth-expansion claims.
         friendship_claims = {(e['sutta_ref'], e['target_id'], e['relation_type'])
                              for e in sem if e['sutta_ref'].startswith('ud') and e['source_id']=='good_friendship'}
         self.assertEqual(friendship_claims, {
@@ -54,7 +54,7 @@ class CombinedPipelineTests(unittest.TestCase):
             ('ud4.1#s14','energy','conditions'),
             ('ud4.1#s15','panna','conditions'),
         })
-        self.assertEqual(sum(e['sutta_ref'].startswith('ud') and e['source_id']!='good_friendship' for e in sem),32)
+        self.assertEqual(sum(e['sutta_ref'].startswith('ud') and e['source_id']!='good_friendship' for e in sem),36)
         self.assertEqual(
             [(e['source_id'],e['relation_type'],e['target_id']) for e in sem
              if e['sutta_ref']=='ud3.10#s10' and e['target_id']=='craving_for_becoming'],

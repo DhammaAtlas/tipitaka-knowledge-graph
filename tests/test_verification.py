@@ -14,7 +14,8 @@ class PilotEvidenceTests(unittest.TestCase):
     def setUpClass(cls):
         cls.index=trusted_index()
         cls.nodes,cls.candidates=extract(cls.index)
-        ok,_,_=verify(cls.index,cls.nodes,cls.candidates)
+        cls.verified,cls.quarantined,cls.reasons=verify(cls.index,cls.nodes,cls.candidates)
+        ok=cls.verified
         cls.good=next(e for e in ok if e['sutta_ref']=='dhp277' and e['relation_type']=='described_as')
         cls.verses={v['id']:v for v in cls.index['verses']}
 
@@ -30,7 +31,7 @@ class PilotEvidenceTests(unittest.TestCase):
 
     def test_chapter_membership_and_fallback(self):
         self.assertEqual(len(self.index['chapters']),26)
-        ok,no,_=verify(self.index,self.nodes,self.candidates)
+        ok,no=self.verified,self.quarantined
         chapter=[e for e in ok if e['relation_type']=='part_of' and e['sutta_ref'].startswith('dhp')]
         self.assertEqual(len(chapter),423)
         edge=next(e for e in chapter if e['sutta_ref']=='dhp320')
@@ -51,7 +52,7 @@ class PilotEvidenceTests(unittest.TestCase):
 
     def test_semantic_allowlist_and_connected_export(self):
         from extract_graph import GRAPH
-        ok,_,_=verify(self.index,self.nodes,self.candidates)
+        ok=self.verified
         self.assertTrue({'causes','quells','leads_to','contrasts_with','described_as'} <= {e['relation_type'] for e in ok})
         export=json.loads((GRAPH/'verified_graph.json').read_text(encoding='utf-8'))
         self.assertEqual(export['edges'],ok)
@@ -60,7 +61,7 @@ class PilotEvidenceTests(unittest.TestCase):
 
     def test_v3_directed_rule_and_exact_context(self):
         from reviewed_semantics import V3, fingerprint, summary
-        ok,_,_=verify(self.index,self.nodes,self.candidates)
+        ok=self.verified
         self.assertGreaterEqual(summary(ok)['distinct_directed_triples'],50)
         row=self.verses['dhp223']
         edge=next(e for e in ok if e['sutta_ref']=='dhp223' and e['relation_type']=='quelled_by' and e['source_id']=='kodha')
@@ -84,7 +85,7 @@ class PilotEvidenceTests(unittest.TestCase):
 
     def test_v3_original_cohort_and_counts(self):
         from reviewed_lexicon import diagnostics
-        ok,review,_=verify(self.index,self.nodes,self.candidates)
+        ok,review=self.verified,self.quarantined
         d=diagnostics(ok,review)
         self.assertEqual(d['baseline_v2_flagged_mentions'],1040)
         self.assertEqual(d['now_verified']+d['still_in_review'],1040)
@@ -134,7 +135,7 @@ class PilotEvidenceTests(unittest.TestCase):
                 trusted_index()
 
     def test_scope_mismatch_is_quarantined(self):
-        ok,no,_=verify(self.index,self.nodes,self.candidates)
+        ok,no=self.verified,self.quarantined
         self.assertTrue(any(e['sutta_ref']=='dhp279' and e['relation_type']=='described_as' for e in no))
         self.assertFalse(any(e['sutta_ref']=='dhp279' and e['relation_type']=='described_as' for e in ok))
 

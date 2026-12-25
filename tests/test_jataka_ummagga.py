@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from ingest_jataka import build_jataka_maha_ummagga
 from source_ranges import verify_source_ranges
+from test_ontology_ninth import historical_graph
 class UmmaggaTest(unittest.TestCase):
  def setUp(self):
   self.raw=(ROOT/'data/raw/kn-jat-22-6.json').read_bytes()
@@ -31,8 +32,8 @@ class UmmaggaTest(unittest.TestCase):
  def test_graph_scope_and_exact_prior_bytes(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());report=json.loads((ROOT/'graph/verification_report.json').read_text());b=report['collections']['jat-22-9']
   self.assertEqual((b['receipt_count'],b['lexical_mentions'],b['semantic']['edges_with_receipts'],b['verified_edges'],b['needs_review_edges']),(310,127,10,448,324))
-  self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],155)
-  self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],155*310)
+  self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],167)
+  self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],167*310)
   rows={x['id']:x for x in build_jataka_maha_ummagga(self.raw)['segments']}
   claims=[e for e in g['edges'] if e['sutta_ref'] in rows and e['relation_type'] not in ('mentions','part_of')]
   self.assertEqual(len(claims),10)
@@ -44,6 +45,7 @@ class UmmaggaTest(unittest.TestCase):
   accepted={(e['sutta_ref'],e['target_id']) for e in g['edges'] if e['relation_type']=='mentions'}
   for v,term in [(5836,'buddha'),(5838,'magga'),(5849,'dhamma'),(5850,'dhamma'),(5852,'dhamma'),(5852,'doubt'),(5969,'sukha')]:
    self.assertNotIn((f'jat227.9#s{v}',term),accepted)
+  g=historical_graph(g)
   later={k for k,v in g['record_metadata'].items() if v['collection'] in ('jat-22-9','jat-22-10')}
   g['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('jat227','jat228'))]
   g['edges']=[e for e in g['edges'] if e['sutta_ref'] not in later]
