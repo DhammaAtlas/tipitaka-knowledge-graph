@@ -7,7 +7,7 @@
     "ontology_semantic_depth",
     "ui_bilingual_quality"
   ],
-  "next_index": 0,
+  "next_index": 1,
   "advance_rule": "Advance only after the selected bounded work has its full verified main/live release, or a documented read-only review was explicitly completed without changes. Resume unfinished or blocked work in the same slot; never skip failing gates.",
   "ingestion_rule": "One earliest pending independently releasable leaf. Full canonical inventory, native exact bilingual anchors and rich semantic claims.",
   "ontology_priorities": [
@@ -31,11 +31,11 @@
     "verified exact main CI and immutable live assets"
   ],
   "last_completed": {
-    "unit": "snp-khp-editorial-evidence-review",
-    "completed_at": "2026-12-25T09:47:29.427767+00:00",
-    "code_commit": "ae61b87951707439b5b89a80e8780268f85729f7",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_1ea45ca2b1d4819191917f59d6fa9819",
-    "slot": "ui_bilingual_quality"
+    "unit": "kn-ja-22-ummagga",
+    "completed_at": "2026-12-25T11:43:39.092451+00:00",
+    "code_commit": "ec3694134c79993dfb10f020f64b6510356cb4b9",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_51ba28978c288191af44f22f093ad917",
+    "slot": "ingest_next_pending_leaf"
   },
   "manual_acceleration": {
     "requested_utc": "2026-12-22T18:49:45Z",
