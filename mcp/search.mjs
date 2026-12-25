@@ -1,5 +1,17 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  first_jhana:["paṭhamajjhāna", "pathamajjhana"],
+  second_jhana:["dutiyajjhāna", "dutiyajjhana"],
+  third_jhana:["tatiyajjhāna", "tatiyajjhana"],
+  fourth_jhana:["catutthajjhāna", "catutthajjhana"],
+  infinite_space:["ākāsānañcāyatana", "akasanancayatana"],
+  infinite_consciousness:["viññāṇañcāyatana", "vinnanancayatana"],
+  nothingness_base:["ākiñcaññāyatana", "akincannayatana"],
+  neither_perception_nor_nonperception:["nevasaññānāsaññāyatana", "nevasannanasannayatana"],
+  form_lust:["rūparāga", "ruparaga"],
+  formless_lust:["arūparāga", "aruparaga"],
+  right_mindfulness:["sammāsati", "sammasati"],
+  five_clinging_aggregates:["pañcupādānakkhandha", "pancupadanakkhandha"],
   direct_knowledge:["abhinnā", "abhinna"],
   full_understanding:["parinna", "pariññā"],
   liberation_mind:["cetovimutti"],

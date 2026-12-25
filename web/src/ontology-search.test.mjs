@@ -5,6 +5,18 @@ import {decodeViewerCore} from './core-transport.mjs';
 import {searchKeys,searchTerms} from './search-aliases.mjs';
 const verified=decodeViewerCore(JSON.parse(readFileSync(new URL('../public/data/core_graph.json',import.meta.url))));
 const expected=[
+ ["first_jhana", "paṭhamajjhāna", "ප්‍රථම ධ්‍යානය"],
+ ["second_jhana", "dutiyajjhāna", "ද්විතීය ධ්‍යානය"],
+ ["third_jhana", "tatiyajjhāna", "තෘතීය ධ්‍යානය"],
+ ["fourth_jhana", "catutthajjhāna", "චතුර්ථ ධ්‍යානය"],
+ ["infinite_space", "ākāsānañcāyatana", "ආකාසානඤ්චායතනය"],
+ ["infinite_consciousness", "viññāṇañcāyatana", "විඤ්ඤාණඤ්චායතනය"],
+ ["nothingness_base", "ākiñcaññāyatana", "ආකිඤ්චඤ්ඤායතනය"],
+ ["neither_perception_nor_nonperception", "nevasaññānāsaññāyatana", "නේවසඤ්ඤානාසඤ්ඤායතනය"],
+ ["form_lust", "rūparāga", "රූපරාගය"],
+ ["formless_lust", "arūparāga", "අරූපරාගය"],
+ ["right_mindfulness", "sammāsati", "සම්‍යක් ස්මෘතිය"],
+ ["five_clinging_aggregates", "pañcupādānakkhandha", "පංච උපාදානස්කන්ධ"],
  ["direct_knowledge", "abhinnā", "අභිඥා"],
  ["full_understanding", "parinna", "පරිඥාව"],
  ["liberation_mind", "cetovimutti", "චේතෝවිමුක්තිය"],
