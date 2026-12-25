@@ -4140,5 +4140,164 @@
       "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_1b2b46e380948191ac09f2ea3f9dadc8",
       "completed_at": "2026-12-25T05:37:00.674839+00:00"
     }
+  },
+  "snp_khp_editorial_evidence_release": {
+    "collection": "ui_quality",
+    "unit": "snp-khp-editorial-evidence-review",
+    "name": "Sutta Nipāta and Khuddakapāṭha editorial parity and evidence review",
+    "completion_kind": "ui_bilingual_quality",
+    "completed_at": "2026-12-25T09:47:29.427767+00:00",
+    "last_ingestion_completed_at": "2026-12-25T05:37:00.674839+00:00",
+    "last_corpus_unit": "kn-ja-22-vidhura",
+    "verified_edges": 26220,
+    "semantic_claims": 1037,
+    "cross_text_hubs": 167,
+    "hubs_in_all_released_canonical_books": 12,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 14543,
+    "canonical_lexical_targets": 155,
+    "contextual_entities": 82,
+    "physical_shards": 88,
+    "canonical_books": 12,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "asset_tree": "65ce96ff868c8db54faa84478d2839b8769e4e3a",
+    "release_mirror_tree": "65ce96ff868c8db54faa84478d2839b8769e4e3a",
+    "public_asset_commit": "29a83c725056b7000e460579a85cea1e68ac3692",
+    "asset_commit": "60c78ccd7953ece85e9f8d0337c522a0c4dae84a",
+    "manifest_sha256": "b91ac09cc4fd862c5ff58af15b424fe849dd5c9d26bdc01485e3092b3a001480",
+    "report_sha256": "4c861360caa444d883e324b28a24fdcb332d163d5c47daedbf1ea23d7069a361",
+    "verified_graph_sha256": "c8cfae7dd86ee9d3a6c293b8ca180ba18d1c92cd7aa4d40e2b9a37b916a30dc1",
+    "worker_sha256": "46ff8c32d6f4fa62c87db42cf7957b78acaa0fc0a8d022e3715be9e3d6a24a18",
+    "worker_raw_bytes": 1246119,
+    "worker_gzip_bytes": 740721,
+    "worker_gzip_delta": 2061,
+    "gzip_bytes": {
+      "web_core": 22379,
+      "mcp_core": 14951,
+      "worker": 740721
+    },
+    "headroom": {
+      "web_core": 0.6585235595703125,
+      "mcp_core": 0.8479105631510416,
+      "worker": 0.35589478260869567
+    },
+    "worker_budget_utilization": 0.6441052173913043,
+    "code_commit": "ae61b87951707439b5b89a80e8780268f85729f7",
+    "code_tree": "7177f47c2aa5e65fd97b439cfa0febb04ad31029",
+    "feature_ci_run_id": 51761021570,
+    "feature_ci_job_id": 160023551789,
+    "pull_request_ci_run_id": 51761034205,
+    "pull_request_ci_job_id": 160016057782,
+    "ci_run_id": 51764204726,
+    "ci_job_id": 160026184447,
+    "pull_request": 40,
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_1ea45ca2b1d4819191917f59d6fa9819",
+    "site_source_commit": "8efeb9f105506bce08b01f93b9fa44b663e36f52",
+    "site_deployment": "appgdep_6b2e3b04f2d481918180dbcb042a092a",
+    "site_deployed_at": "2026-12-25T09:44:47.814504+00:00",
+    "site_archive_bytes": 745874,
+    "site_archive_sha256": "1ee5e2aa7c6b5df1a4326200a1dd5f5c8dee5d0b53d923c269bcc3e35641080b",
+    "site_storage_bytes": 1249280,
+    "site_storage_sha256": "3cc589e5eda5c5ae17f3f14bd437ca447f7f752bec5ab72baf0e5712da274f01",
+    "anonymous_asset_tree": {
+      "public_and_code_tree": "65ce96ff868c8db54faa84478d2839b8769e4e3a",
+      "files_each": 291,
+      "public_raw_routes_exact": 291,
+      "code_raw_routes_exact": 291
+    },
+    "anonymous_assets_verified": 291,
+    "live_asset_count": 290,
+    "live_assets_verified": 290,
+    "mandatory_exact_live_routes": 293,
+    "normalized_html_entrypoints": 2,
+    "local_tests": {
+      "python": 234,
+      "web": 347,
+      "mcp": 27,
+      "sharding_and_frame": 16
+    },
+    "unit_tests_passed": 624,
+    "hosted_python_tests_passed": 234,
+    "grounding": {
+      "local_passed": 349,
+      "live_passed": 349,
+      "total": 349,
+      "receipt_occurrences_checked": 786
+    },
+    "live_alias_acceptance": "156/156 exact ranked aliases; broad Dukkha 88 collections, 590 edges, 301 samples, 60,835 compact UTF-8 bytes.",
+    "live_validation": {
+      "total_routes": 295,
+      "mandatory_exact": 293,
+      "both_html_normalized_exact": true,
+      "mcp_queries": 349,
+      "receipt_occurrences": 786,
+      "alias_queries": 156,
+      "dukkha_comparison_collections": 88,
+      "dukkha_samples": 301,
+      "dukkha_budget_proof_sha256": "9e400cb8306d3c2106cda9d88682eec5b07e025764df882b4c1104f83e1bb809"
+    },
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Public SVG fallback: snp3.12#s11 (ignorance → conditions → dukkha), actual SI→PI→EN preserved receipt; Sinhala editorial and Sinhala-first, Pāli-first with collapsed original English note, EN original note; both BJT passages and source links kn-snp-3/52-5/sinh,pali present. khp8#s12 (merit → conditions → happiness) activated by keyboard, Sinhala editorial and scoped conditions, both passages and exact BJT links kn-khp/8-8/sinh,pali; no horizontal overflow (1363/1363). Native hosted CI green.",
+      "public_native_3d": false
+    },
+    "ontology_changed": false,
+    "corpus_queue_changed": false,
+    "adding_corpus_units": false,
+    "rotation_advanced": true,
+    "rotation_next_index": 0,
+    "prior_verified_edges_unchanged": 26220,
+    "prior_receipts_unchanged": 14543,
+    "source_data_changed": false,
+    "total_quarantined": 18400,
+    "source_data_scope": "Presentation-only exact-key Sinhala editorial translations; sample audit with no gate/promotions or corpus changes.",
+    "prior_release": {
+      "code_commit": "ec11f83f0b3a0716d4fa1616c4b32c9d2a82c7be",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_4a2a761b00bc81918f2c194c1c5674eb",
+      "completed_at": "2026-12-25T08:12:31.184955+00:00"
+    },
+    "editorial_scope_coverage": {
+      "snp": {
+        "before": 51,
+        "after": 67,
+        "total": 67
+      },
+      "khp": {
+        "before": 1,
+        "after": 11,
+        "total": 11
+      },
+      "all": {
+        "before": 648,
+        "after": 674,
+        "total": 1037,
+        "remaining": 363
+      },
+      "distinct_scopes": 1034,
+      "distinct_conditions_localized": 862,
+      "human_certified": false,
+      "new_reviewed": 26
+    },
+    "sampled_quality": {
+      "sample": 40,
+      "exact_pairs": 40,
+      "verified_supported": 20,
+      "warranted_holds": 11,
+      "ambiguous": 4,
+      "candidate_false_negatives": 5,
+      "promoted": 0,
+      "scope": "stratified sample, not population estimate"
+    }
   }
 }
