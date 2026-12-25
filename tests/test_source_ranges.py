@@ -92,6 +92,6 @@ class SourceRangeTests(TestCase):
             self.assertEqual(p.title['en'],p.label)
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         balance=report['ontology_balance']
-        self.assertEqual((balance['canonical'],balance['contextual_phrase']),(131,82))
-        self.assertAlmostEqual(balance['canonical_to_contextual_ratio'],131/82,places=6)
+        self.assertEqual((balance['canonical'],balance['contextual_phrase']),(143,82))
+        self.assertAlmostEqual(balance['canonical_to_contextual_ratio'],143/82,places=6)
         self.assertIsNone(balance['warning'])

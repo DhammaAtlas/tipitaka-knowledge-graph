@@ -22,8 +22,8 @@ class IntegrityAuditTest(TestCase):
         self.assertEqual(audit['status'],'passed')
         self.assertEqual(audit['nodes_checked'],sum(audit['weak_component_sizes']))
         self.assertEqual(audit['entities_checked'],audit['entities_with_complete_labels'])
-        self.assertEqual(audit['catalog_entities_checked'],213)
-        self.assertEqual(audit['catalog_entities_with_complete_labels'],213)
+        self.assertEqual(audit['catalog_entities_checked'],225)
+        self.assertEqual(audit['catalog_entities_with_complete_labels'],225)
         self.assertEqual(audit['public_source_link_pairs_checked'],audit['valid_public_source_link_pairs'])
         self.assertEqual(audit['receipt_anchors_checked'],14031)
 

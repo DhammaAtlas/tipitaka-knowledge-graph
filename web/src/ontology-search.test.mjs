@@ -33,6 +33,7 @@ const expected=[
  ["dependent_origination", "paṭiccasamuppāda", "ප්‍රතීත්‍යසමුත්පාදය"],
 
  ['five_faculties','pañcindriya','පස් ඉඳුරු'],['five_powers','pañcabala','පස් බල'],['five_hindrances','pañcanīvaraṇa','පංචනීවරණ'],['stream_entry','sotāpatti','සෝවාන් වීම'],['once_returning','sakadāgāmī','සකෘදාගාමීත්වය'],['good_friendship','kalyāṇamittatā','කල්‍යාණ මිත්‍රත්වය'],['training_precepts','sikkhāpada','ශික්ෂාපද'],['higher_virtue','adhisīla','අධිශීලය'],['higher_mind','adhicitta','අධිචිත්තය'],['non_returning','anāgāmī','අනාගාමීත්වය'],['unconditioned','asaṅkhata','අසංස්කෘතය'],['miserliness','macchariya','මසුරුකම'],
+ ["ahirika", "ahirika", "පවට ලජ්ජා නැති බව"],["anottappa", "anottappa", "පවට බිය නැති බව"],["unwholesome_roots", "akusalamūla", "අකුසල මූල"],["wholesome_roots", "kusalamūla", "කුසල මූල"],["generosity", "cāga", "ත්‍යාගය"],["determination", "adhiṭṭhāna", "අධිෂ්ඨානය"],["gratitude", "kataññutā", "කළගුණ දන්නා බව"],["contentment", "santuṭṭhi", "ලද දැයින් සතුටු වීම"],["patimokkha", "pātimokkha", "ප්‍රාතිමෝක්ෂය"],["immeasurables", "appamaññā", "අප්‍රමාණ්‍යය"],["learnedness", "bāhusacca", "බහුශ්‍රැතභාවය"],["uposatha_observance", "uposatha", "පෙහෙවස්"],
 ];
 test('promoted and added canonical headwords remain searchable in all scripts',()=>{
  for(const [id,roman,sinhala] of expected){

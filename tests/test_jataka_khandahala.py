@@ -36,8 +36,8 @@ class KhandahalaTest(unittest.TestCase):
         graph=json.loads((root/'graph/verified_graph.json').read_text())
         b=report['collections']['jat-22-5']
         self.assertEqual(b['receipt_count'],170)
-        self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],131)
-        self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],131*170)
+        self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],143)
+        self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],143*170)
         self.assertEqual(b['lexical_mentions'],30)
         self.assertEqual(b['semantic']['edges_with_receipts'],10)
         rows={r['id']:r for r in build_jataka_maha_khandahala(self.raw)['segments']}

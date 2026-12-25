@@ -27,8 +27,8 @@ class TherigathaOpeningTests(unittest.TestCase):
 
     def test_full_lexicon_and_non_padded_claims(self):
         book=json.loads((ROOT/'graph/verification_report.json').read_text())['collections']['thig']
-        self.assertEqual(book['mention_telemetry']['canonical_targets_scanned'],131)
-        self.assertEqual(book['semantic']['distinct_directed_triples'],9)
+        self.assertEqual(book['mention_telemetry']['canonical_targets_scanned'],143)
+        self.assertEqual(book['semantic']['distinct_directed_triples'],10)
 
 class TherigathaThreeFourTests(unittest.TestCase):
     def test_contents_and_disjoint_native_coordinates(self):
@@ -55,7 +55,7 @@ class TherigathaThreeFourTests(unittest.TestCase):
 
     def test_report_uses_full_canonical_inventory_and_distinct_links(self):
         book=json.loads((ROOT/'graph/verification_report.json').read_text())['collections']['thig-3-4']
-        self.assertEqual(book['mention_telemetry']['canonical_targets_scanned'],131)
+        self.assertEqual(book['mention_telemetry']['canonical_targets_scanned'],143)
         self.assertEqual(book['semantic']['distinct_directed_triples'],8)
 
 class TherigathaFiveTests(unittest.TestCase):

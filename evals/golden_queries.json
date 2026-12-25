@@ -4823,6 +4823,198 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "seventh-path-seven-factors-nibbana",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "awakening_factors",
+        "to_concept": "nibbana",
+        "collection": "thig",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "awakening_factors",
+          "leads_to",
+          "nibbana",
+          "thig101.20#s01"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "seventh-path-eightfold-dukkha",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "eightfold_path",
+        "to_concept": "dukkha",
+        "collection": "thag-6",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "eightfold_path",
+          "quells",
+          "dukkha",
+          "thag6.8#s05"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "seventh-path-good-friendship-energy",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "good_friendship",
+        "to_concept": "energy",
+        "collection": "ud",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "good_friendship",
+          "conditions",
+          "energy",
+          "ud4.1#s14"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "seventh-search-ahirika",
+      "tool": "search_concepts",
+      "args": {
+        "query": "ahirika"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "ahirika"
+      }
+    },
+    {
+      "id": "seventh-search-anottappa",
+      "tool": "search_concepts",
+      "args": {
+        "query": "anottappa"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "anottappa"
+      }
+    },
+    {
+      "id": "seventh-search-unwholesome_roots",
+      "tool": "search_concepts",
+      "args": {
+        "query": "akusalamūla"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "unwholesome_roots"
+      }
+    },
+    {
+      "id": "seventh-search-wholesome_roots",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kusalamūla"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wholesome_roots"
+      }
+    },
+    {
+      "id": "seventh-search-generosity",
+      "tool": "search_concepts",
+      "args": {
+        "query": "cāga"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "generosity"
+      }
+    },
+    {
+      "id": "seventh-search-determination",
+      "tool": "search_concepts",
+      "args": {
+        "query": "adhiṭṭhāna"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "determination"
+      }
+    },
+    {
+      "id": "seventh-search-gratitude",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kataññutā"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "gratitude"
+      }
+    },
+    {
+      "id": "seventh-search-contentment",
+      "tool": "search_concepts",
+      "args": {
+        "query": "santuṭṭhi"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "contentment"
+      }
+    },
+    {
+      "id": "seventh-search-patimokkha",
+      "tool": "search_concepts",
+      "args": {
+        "query": "pātimokkha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "patimokkha"
+      }
+    },
+    {
+      "id": "seventh-search-immeasurables",
+      "tool": "search_concepts",
+      "args": {
+        "query": "appamaññā"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "immeasurables"
+      }
+    },
+    {
+      "id": "seventh-search-learnedness",
+      "tool": "search_concepts",
+      "args": {
+        "query": "bāhusacca"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "learnedness"
+      }
+    },
+    {
+      "id": "seventh-search-uposatha_observance",
+      "tool": "search_concepts",
+      "args": {
+        "query": "uposatha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "uposatha_observance"
+      }
     }
   ]
 }

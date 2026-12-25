@@ -118,3 +118,9 @@ test('sixth ontology aliases remain independently ranked and normalized',()=>{
  const search=searchIndex(pairs.map(([q,id])=>entity(id,id,id,'canonical')));
  for(const [q,id] of pairs){assert.equal(search(q)[0]?.id,id);assert.equal(search(q.normalize('NFD').replace(/\p{M}/gu,''))[0]?.id,id);}
 });
+
+test('seventh ontology aliases normalize and rank independently',()=>{
+ const pairs=[["ahirika", "ahirika"], ["anottappa", "anottappa"], ["akusalamūla", "unwholesome_roots"], ["kusalamūla", "wholesome_roots"], ["cāga", "generosity"], ["adhiṭṭhāna", "determination"], ["kataññutā", "gratitude"], ["santuṭṭhi", "contentment"], ["pātimokkha", "patimokkha"], ["appamaññā", "immeasurables"], ["bāhusacca", "learnedness"], ["uposatha", "uposatha_observance"]];
+ const search=searchIndex(pairs.map(([q,id])=>entity(id,id,id,'canonical')));
+ for(const [q,id] of pairs){assert.equal(search(q)[0]?.id,id);assert.equal(search(q.normalize('NFD').replace(/\p{M}/gu,''))[0]?.id,id);}
+});

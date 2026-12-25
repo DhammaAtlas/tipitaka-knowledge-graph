@@ -38,9 +38,9 @@ class PacksAndOntologyTest(unittest.TestCase):
             book=self.report['collections'][pack.id]
             tm=book['mention_telemetry']
             self.assertGreater(tm['common_quarantined'],0)
-            self.assertEqual(tm['canonical_targets_scanned'],131)
-            self.assertEqual(tm['canonical_record_target_pairs'],131*tm['eligible_records'])
-            self.assertGreaterEqual(tm['enabled_lexical_targets'],131)
+            self.assertEqual(tm['canonical_targets_scanned'],143)
+            self.assertEqual(tm['canonical_record_target_pairs'],143*tm['eligible_records'])
+            self.assertGreaterEqual(tm['enabled_lexical_targets'],143)
             self.assertEqual(tm['eligible_record_target_pairs'],tm['eligible_records']*tm['enabled_lexical_targets'])
             self.assertEqual(tm['common_candidates'],tm['common_verified']+tm['common_quarantined'])
             self.assertEqual(tm['common_verified'],book['lexical_mentions'])
@@ -55,7 +55,7 @@ class PacksAndOntologyTest(unittest.TestCase):
     def test_shared_diagnostic_probe_uses_one_inventory(self):
         probe=self.report['matched_target_probe']
         self.assertEqual(probe['matcher'],'identical_portable_canonical_sides')
-        self.assertEqual(len(probe['target_ids']),131)
+        self.assertEqual(len(probe['target_ids']),143)
         self.assertEqual(set(probe['target_ids']),{n['id'] for n in self.nodes if n.get('node_tier')=='canonical'})
         for pack in PACKS:
             book=probe['books'][pack.id]
@@ -80,7 +80,7 @@ class PacksAndOntologyTest(unittest.TestCase):
 
     def test_ontology_layers_and_metadata_integrity(self):
         counts=Counter(n['node_tier'] for n in self.nodes if n['type'] in ENTITY_TYPES)
-        self.assertEqual(counts,{'canonical':131,'contextual_phrase':82})
+        self.assertEqual(counts,{'canonical':143,'contextual_phrase':82})
         self.assertTrue(all('node_tier' not in n for n in self.nodes if n['type'] not in ENTITY_TYPES))
         self.assertTrue(all(x['node_tier'] in counts for x in self.report['research_context']['cross_text_hubs'].values()))
         semantic=[e for e in self.graph['edges'] if e['relation_type'] not in {'mentions','part_of'}]
