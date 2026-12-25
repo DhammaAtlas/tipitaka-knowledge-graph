@@ -142,3 +142,6 @@ SENSE_OVERLAP.update({(ref,'spiritual_urgency'):'reviewed_lexical_sense_overlap'
 
 # Ummagga pinned passage senses: generic wisdom/morality, physical road, conversational doubt, ease of rescue.
 SENSE_OVERLAP.update({(f'jat227.9#s{v}',term):'reviewed_lexical_sense_overlap' for v,term in ((5836, 'buddha'), (5838, 'magga'), (5849, 'dhamma'), (5850, 'dhamma'), (5852, 'dhamma'), (5852, 'doubt'), (5969, 'sukha'))})
+
+# Vessantara literal roads, birds, flowers and context-specific homonyms are not doctrinal or simile attestations.
+SENSE_OVERLAP.update({(f'jat228.10#s{v}',term):'reviewed_lexical_sense_overlap' for v,term in ((6182, 'dhamma'), (6209, 'flower'), (6230, 'sukha'), (6231, 'sukha'), (6241, 'wheel'), (6242, 'wheel'), (6243, 'wheel'), (6321, 'sukha'), (6334, 'magga'), (6374, 'flower'), (6450, 'flower'), (6453, 'flower'), (6456, 'flower'), (6461, 'flower'), (6464, 'flower'), (6469, 'magga'), (6492, 'citta'), (6500, 'flower'), (6514, 'flower'), (6541, 'wheel'), (6584, 'sukha'), (6608, 'flower'), (6611, 'sukha'), (6628, 'flower'), (6653, 'bala'), (6656, 'magga'), (6657, 'magga'), (6660, 'magga'), (6661, 'magga'), (6663, 'bala'), (6692, 'magga'), (6704, 'flower'), (6710, 'wheel'), (6750, 'dhamma'), (6815, 'jati'), (6819, 'flower'), (6819, 'magga'), (6820, 'magga'), (6821, 'magga'), (6822, 'magga'), (6826, 'magga'), (6829, 'magga'), (6830, 'flower'))})

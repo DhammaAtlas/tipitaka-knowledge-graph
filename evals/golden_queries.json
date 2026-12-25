@@ -5285,6 +5285,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "receipt-jat-maha-vessantara-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat228.10#s6261",
+        "collection": "jat-22-10"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat228.10#s6261",
+        "anchor": "kn-jat-22-10/12-5"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-vessantara-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat228.10#s6905",
+        "collection": "jat-22-10"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat228.10#s6905",
+        "anchor": "kn-jat-22-10/66-5"
+      }
+    },
+    {
+      "id": "directed-vessantara-good-companionship",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "good_friendship",
+        "to_concept": "sukha",
+        "collection": "jat-22-10",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "good_friendship",
+          "conditions",
+          "sukha",
+          "jat228.10#s6483"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

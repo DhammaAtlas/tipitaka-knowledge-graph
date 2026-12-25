@@ -66,7 +66,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertNotIn(('ud8.9#s04','rupa'),accepted)
         self.assertEqual({graph['record_metadata'][ref]['collection'] for ref,term in accepted if term=='sense_bases'},{'ud'})
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['total_exact_receipts'],14853)
+        self.assertEqual(report['total_exact_receipts'],15634)
         self.assertEqual(report['node_tiers']['canonical'],155)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
@@ -98,7 +98,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
         targets=report['ontology_headword_coverage']['targets']
-        expected={'identity_view': 2, 'attachment_to_rites': 1, 'i_am_conceit': 3, 'conceit': 23, 'sensual_lust': 16, 'restlessness': 3, 'mindfulness_of_breath': 3, 'mindfulness_foundations': 7, 'bases_of_spiritual_power': 4, 'emptiness': 5, 'signlessness': 7, 'right_endeavour': 2}
+        expected={'identity_view': 2, 'attachment_to_rites': 1, 'i_am_conceit': 3, 'conceit': 23, 'sensual_lust': 17, 'restlessness': 3, 'mindfulness_of_breath': 3, 'mindfulness_foundations': 7, 'bases_of_spiritual_power': 4, 'emptiness': 5, 'signlessness': 7, 'right_endeavour': 2}
         actual={k:targets[k]['verified_mentions'] for k in expected}
         self.assertEqual(actual,expected)
         accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}

@@ -44,8 +44,9 @@ class UmmaggaTest(unittest.TestCase):
   accepted={(e['sutta_ref'],e['target_id']) for e in g['edges'] if e['relation_type']=='mentions'}
   for v,term in [(5836,'buddha'),(5838,'magga'),(5849,'dhamma'),(5850,'dhamma'),(5852,'dhamma'),(5852,'doubt'),(5969,'sukha')]:
    self.assertNotIn((f'jat227.9#s{v}',term),accepted)
-  g['nodes']=[n for n in g['nodes'] if not n['id'].startswith('jat227')]
-  g['edges']=[e for e in g['edges'] if e['sutta_ref'] not in rows]
-  for k in ('anchors','record_metadata'):g[k]={a:v for a,v in g[k].items() if a not in rows}
-  g['collections'].pop('jat-22-9')
+  later={k for k,v in g['record_metadata'].items() if v['collection'] in ('jat-22-9','jat-22-10')}
+  g['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('jat227','jat228'))]
+  g['edges']=[e for e in g['edges'] if e['sutta_ref'] not in later]
+  for k in ('anchors','record_metadata'):g[k]={a:v for a,v in g[k].items() if a not in later}
+  g['collections'].pop('jat-22-9');g['collections'].pop('jat-22-10')
   self.assertEqual(hashlib.sha256((json.dumps(g,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'c8cfae7dd86ee9d3a6c293b8ca180ba18d1c92cd7aa4d40e2b9a37b916a30dc1')

@@ -72,8 +72,10 @@ try{
  const {udItiScopesSi}=await import('../web/src/ud-iti-editorial-si.mjs');
  const {mahanaradaScopesSi}=await import('../web/src/mahanarada-editorial-si.mjs');
  const {snpKhpScopesSi}=await import('../web/src/snp-khp-editorial-si.mjs');
+ const {vessantaraScopesSi}=await import('../web/src/vessantara-editorial-si.mjs');
  const {ummaggaScopesSi}=await import('../web/src/ummagga-editorial-si.mjs');
  const cases=[
+  ['jat-22-10','good_friendship','conditions','sukha','jat228.10#s6483',vessantaraScopesSi],
   // Galaxy mode deliberately excludes contextual phrase endpoints. Use the
   // independently verified canonical happiness claim from the same stanza;
   // the separate welfare claim remains verified and queryable in the full graph.

@@ -27,13 +27,13 @@ class SeventhOntologyTests(unittest.TestCase):
 
  def test_all_prior_receipts_and_edges_reconstruct_exact_previous_graph(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text())
-  later={k for k,v in g['record_metadata'].items() if v['collection'] in ('jat-22-7','jat-22-8','jat-22-9')}
-  self.assertEqual(len(later),822)
-  g['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('jat225','jat226','jat227'))]
+  later={k for k,v in g['record_metadata'].items() if v['collection'] in ('jat-22-7','jat-22-8','jat-22-9','jat-22-10')}
+  self.assertEqual(len(later),1603)
+  g['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('jat225','jat226','jat227','jat228'))]
   g['edges']=[e for e in g['edges'] if e['sutta_ref'] not in later]
   g['anchors']={k:v for k,v in g['anchors'].items() if k not in later}
   g['record_metadata']={k:v for k,v in g['record_metadata'].items() if k not in later}
-  g['collections'].pop('jat-22-7');g['collections'].pop('jat-22-8');g['collections'].pop('jat-22-9')
+  g['collections'].pop('jat-22-7');g['collections'].pop('jat-22-8');g['collections'].pop('jat-22-9');g['collections'].pop('jat-22-10')
   added={'ahirika','anottappa','unwholesome_roots','wholesome_roots','generosity','determination','gratitude','contentment','patimokkha','immeasurables','learnedness','uposatha_observance'}
   extra={('thig101.20#s01','awakening_factors','nibbana','leads_to'),('thig106.3#s10','eightfold_path','nibbana','leads_to'),('thag6.8#s05','eightfold_path','dukkha','quells'),('ud4.1#s08','sila','vimutti','conditions'),('ud4.1#s10','energy','vimutti','conditions'),('ud4.1#s11','panna','vimutti','conditions'),('ud4.1#s14','good_friendship','energy','conditions'),('ud4.1#s15','good_friendship','panna','conditions')}
   added |= {'wise_attention','unwise_attention','mental_proliferation','non_proliferation','spiritual_urgency','seclusion','knowledge_vision','brahmavihara','ending_taints','sensual_craving','craving_for_becoming','craving_non_becoming'}

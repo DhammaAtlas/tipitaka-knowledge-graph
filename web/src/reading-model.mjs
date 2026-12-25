@@ -1,3 +1,4 @@
+import {vessantaraScopesSi} from './vessantara-editorial-si.mjs';
 import {ummaggaScopesSi} from './ummagga-editorial-si.mjs';
 import {snpKhpScopesSi} from './snp-khp-editorial-si.mjs';
 import {eighthScopesSi} from './ontology-eighth-editorial-si.mjs';
@@ -34,6 +35,7 @@ const conditionsSi=Object.freeze({
   ...snpKhpScopesSi,
   ...khandahalaScopesSi,
   ...bhuridattaScopesSi,
+  ...vessantaraScopesSi,
   ...ummaggaScopesSi,
   ...vidhuraScopesSi,
   ...mahanaradaScopesSi,
@@ -178,6 +180,7 @@ const scopesSi=Object.freeze({
   ...udItiScopesSi,
   ...khandahalaScopesSi,
   ...bhuridattaScopesSi,
+  ...vessantaraScopesSi,
   ...ummaggaScopesSi,
   ...vidhuraScopesSi,
   ...mahanaradaScopesSi,

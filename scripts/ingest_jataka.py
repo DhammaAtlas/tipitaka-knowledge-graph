@@ -1313,3 +1313,56 @@ def build_jataka_maha_ummagga(raw,_crosswalk=None):
     if len(segments)!=310 or number!=6112 or range_count!=3 or marker_count!=14:raise ValueError('Incomplete Ummagga scope')
     suttas=[dict(id=ref,chapter_id=cid,pali='උම්මග්ගජාතකං',sinhala='උම්මග්ග ජාතකය',english='Ummaggajātakaṃ',heading_anchor=native_anchor(file,(73,0)),anchor_origin='bjt_heading_fallback',segment_count=310,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=313,prose_rows=0,range_receipts=3,editorial_labels_excluded=14,recitation_markers_excluded=0)
+
+
+def build_jataka_maha_vessantara(raw,_crosswalk=None):
+    """Mahānipāta story 10: 793 present numbered stanzas, 781 exact bilingual receipts. Native numbering omits 6792 in both lanes."""
+    from source_ranges import build_multirow_receipt
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22-10'
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x.get('text')==t for x,t in zip((pages[p][lang]['entries'][i] for lang in ('pali','sinh')),texts))
+    if (book.get('filename')!=file or len(pages)!=67
+        or not exact(0,0,'heading',2,('10. මහාවෙස්සන්තරජාතකං','10. මහාවෙස්සන්තර ජාතකය'))
+        or not exact(66,7,'centered',1,('මහාවෙස්සන්තරජාතකං.','මහාවෙස්සන්තර ජාතක යි.'))
+        or not exact(66,8,'centered',2,('මහානිපාතවණ්ණනා නිට්ඨිතා.','මහානිපාත වර්‍ණනා නිමි.'))
+        or not exact(66,9,'centered',3,('ජාතකපාළි සමත්තා.','ජාතක පෙළ සමාප්ත යි.'))):
+        raise ValueError('Unexpected Mahānipāta Vessantara boundaries')
+    ranges={(12, 5): (6261, '6261-62. '), (12, 7): (6263, '6263-6264. '), (12, 9): (6265, '6265-6266. '), (12, 11): (6267, '6267-6268. '), (15, 4): (6299, '6299-6300. '), (18, 9): (6338, '6338-6339. '), (21, 5): (6369, '6369-6370. '), (22, 1): (6376, '6376-6377. '), (55, 1): (6770, '6770-6771. '), (58, 7): (6813, '6813-6814. '), (58, 9): (6815, '6815-6816. '), (60, 7): (6835, '6835-6836. ')};markers={(1, 3): ('heading', 'දසවරගාථා.', 'දසවර ගාථා යි.'), (7, 13): ('heading', 'හිමවන්තවණ්ණනා.', 'හිමවත් වැනුම යි.'), (18, 4): ('heading', 'දානකණ්ඩං නිට්ඨිතං.', 'දාන කාණ්ඩය යි.'), (22, 4): ('centered', 'වනප්පවෙසනඛණ්ඩං නිට්ඨිතං.', 'වනප්\u200dරවේශ කාණ්ඩය නිමි.'), (27, 8): ('heading', 'ජූජකපබ්බං නිට්ඨිතං.', 'ජූජක පර්\u200dවය යි.'), (30, 5): ('heading', 'චූළවනවණ්ණනා නිට්ඨිතා.', 'සුළුවන වැනුම යි.'), (36, 12): ('heading', 'මහාවනවණ්ණනා නිට්ඨිතා.', 'මහවන වැනුම යි.'), (44, 7): ('heading', 'කුමාරපබ්බං.', 'කුමාර පර්\u200dවය යි.'), (51, 5): ('heading', 'මද්දිපබ්බං නිට්ඨිතං.', 'මද්\u200dරී පර්\u200dවය යි.'), (54, 9): ('heading', 'සක්කපබ්බං නිට්ඨිතං.', 'ශක්\u200dර පර්\u200dවය යි.'), (60, 4): ('heading', 'මහාරාජපබ්බං නිට්ඨිතං.', 'මහාරාජ පර්\u200dවය යි.'), (62, 13): ('heading', 'ඡක්ඛත්තියපබ්බං.', 'ෂට්ක්\u200dෂත්\u200dරිය කාණ්ඩය යි.'), (66, 6): ('centered', 'නගරඛණ්ඩො', 'නගර කාණ්ඩ යි.')};spacing={(8, 1): 6211, (16, 6): 6312, (24, 9): 6407, (32, 3): 6494, (39, 10): 6585}
+    continuations={(p,i+1):v+1 for (p,i),(v,_) in ranges.items()}
+    cid='jat228-vagga-01';ref='jat228.10';segments=[];number=6112;range_count=0;marker_count=0;gap_count=0
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p,page in enumerate(pages):
+        a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Vessantara lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if not (0,0)<pos<(66,7):continue
+            if pos in markers:
+                typ,px,sy=markers[pos]
+                if not exact(p,i,typ,1,(px,sy)):raise ValueError('Unaligned Vessantara marker')
+                marker_count+=1;continue
+            m=NUMBER.fullmatch(x['text'])
+            if x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m:raise ValueError(f'Unaligned Vessantara row {p}-{i}')
+            v=int(m[1])
+            if pos in continuations:
+                if v!=continuations[pos] or number!=v+1 or y['text']!='':raise ValueError('Unaligned Vessantara continuation')
+                continue
+            if pos==(57,0):
+                if number!=6792 or v!=6793:raise ValueError('Unexpected native gap')
+                number+=1;gap_count+=1
+            if v!=number:raise ValueError('Nonconsecutive Vessantara stanza')
+            fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=number)
+            if pos in ranges:
+                expected,prefix=ranges[pos]
+                if expected!=v or not y['text'].startswith(prefix) or a[i+1]['type']!='gatha' or a[i+1].get('level')!=1 or not a[i+1]['text'].startswith(f'{v+1}. ') or b[i+1]['type']!='paragraph' or b[i+1]['text']!='':raise ValueError('Unaligned Vessantara range')
+                coord=lambda j:dict(page_idx=p,entry_idx=j)
+                fields.update(build_multirow_receipt(book,dict(pali=[coord(i),coord(i+1)],sinhala=[coord(i)])),native_verse_end=v+1)
+                number+=2;range_count+=1
+            else:
+                n=re.fullmatch(r'([1-9]\d*)\.(\S[\s\S]*)',y['text']) if pos in spacing else NUMBER.fullmatch(y['text'])
+                if not n or int(n[1])!=v or (pos in spacing and spacing[pos]!=v):raise ValueError(f'Unaligned Vessantara translation {p}-{i}')
+                fields.update(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos));number+=1
+            segments.append(dict(id=f'{ref}#s{v}',sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**fields))
+    if len(segments)!=781 or number!=6906 or range_count!=12 or marker_count!=13 or gap_count!=1:raise ValueError('Incomplete Vessantara scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='මහාවෙස්සන්තරජාතකං',sinhala='මහාවෙස්සන්තර ජාතකය',english='Mahāvessantarajātakaṃ',heading_anchor=native_anchor(file,(0,0)),anchor_origin='bjt_heading_fallback',segment_count=781,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=793,prose_rows=0,range_receipts=12,editorial_labels_excluded=13,recitation_markers_excluded=0)

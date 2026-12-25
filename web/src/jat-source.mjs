@@ -898,3 +898,39 @@ export function buildJatakaMahaUmmaggaMap(book){
  }
  if(next!==6112||map.size!==310||rangeCount!==3||headingCount!==14)bad();return map;
 }
+
+export function buildJatakaMahaVessantaraMap(book){
+ const bad=()=>{throw Error('Unexpected pinned Jātaka Mahānipāta Vessantara alignment.');};
+ const exact=(p,i,type,level,values)=>['pali','sinh'].every((lang,k)=>{const row=book.pages[p]?.[lang]?.entries[i];return row?.type===type&&row?.level===level&&row?.text===values[k];});
+ if(book?.filename!=='kn-jat-22-10'||book.pages?.length!==67||
+ !exact(0,0,'heading',2,['10. මහාවෙස්සන්තරජාතකං','10. මහාවෙස්සන්තර ජාතකය'])||
+ !exact(66,7,'centered',1,['මහාවෙස්සන්තරජාතකං.','මහාවෙස්සන්තර ජාතක යි.'])||
+ !exact(66,8,'centered',2,['මහානිපාතවණ්ණනා නිට්ඨිතා.','මහානිපාත වර්‍ණනා නිමි.'])||
+ !exact(66,9,'centered',3,['ජාතකපාළි සමත්තා.','ජාතක පෙළ සමාප්ත යි.']))bad();
+ const ranges=new Map([["12-5", [6261, "6261-62. "]], ["12-7", [6263, "6263-6264. "]], ["12-9", [6265, "6265-6266. "]], ["12-11", [6267, "6267-6268. "]], ["15-4", [6299, "6299-6300. "]], ["18-9", [6338, "6338-6339. "]], ["21-5", [6369, "6369-6370. "]], ["22-1", [6376, "6376-6377. "]], ["55-1", [6770, "6770-6771. "]], ["58-7", [6813, "6813-6814. "]], ["58-9", [6815, "6815-6816. "]], ["60-7", [6835, "6835-6836. "]]]),continuations=new Map([["12-6", 6262], ["12-8", 6264], ["12-10", 6266], ["12-12", 6268], ["15-5", 6300], ["18-10", 6339], ["21-6", 6370], ["22-2", 6377], ["55-2", 6771], ["58-8", 6814], ["58-10", 6816], ["60-8", 6836]]),spacing=new Map([["8-1", 6211], ["16-6", 6312], ["24-9", 6407], ["32-3", 6494], ["39-10", 6585]]);
+ const headings=new Map([["1-3", ["heading", "දසවරගාථා.", "දසවර ගාථා යි."]], ["7-13", ["heading", "හිමවන්තවණ්ණනා.", "හිමවත් වැනුම යි."]], ["18-4", ["heading", "දානකණ්ඩං නිට්ඨිතං.", "දාන කාණ්ඩය යි."]], ["22-4", ["centered", "වනප්පවෙසනඛණ්ඩං නිට්ඨිතං.", "වනප්‍රවේශ කාණ්ඩය නිමි."]], ["27-8", ["heading", "ජූජකපබ්බං නිට්ඨිතං.", "ජූජක පර්‍වය යි."]], ["30-5", ["heading", "චූළවනවණ්ණනා නිට්ඨිතා.", "සුළුවන වැනුම යි."]], ["36-12", ["heading", "මහාවනවණ්ණනා නිට්ඨිතා.", "මහවන වැනුම යි."]], ["44-7", ["heading", "කුමාරපබ්බං.", "කුමාර පර්‍වය යි."]], ["51-5", ["heading", "මද්දිපබ්බං නිට්ඨිතං.", "මද්‍රී පර්‍වය යි."]], ["54-9", ["heading", "සක්කපබ්බං නිට්ඨිතං.", "ශක්‍ර පර්‍වය යි."]], ["60-4", ["heading", "මහාරාජපබ්බං නිට්ඨිතං.", "මහාරාජ පර්‍වය යි."]], ["62-13", ["heading", "ඡක්ඛත්තියපබ්බං.", "ෂට්ක්‍ෂත්‍රිය කාණ්ඩය යි."]], ["66-6", ["centered", "නගරඛණ්ඩො", "නගර කාණ්ඩ යි."]]]);
+ const map=new Map();let next=6112,rangeCount=0,headingCount=0,gapCount=0;
+ for(let p=0;p<=66;p++){
+  const a=book.pages[p].pali.entries,b=book.pages[p].sinh.entries;if(a.length!==b.length)bad();
+  for(const [i,x] of a.entries()){
+   if((p===0&&i<1)||(p===66&&i>6))continue;
+   const y=b[i],m=numbered.exec(x.text),pos=p+'-'+i;
+   if(headings.has(pos)){const [type,px,sy]=headings.get(pos);if(!exact(p,i,type,1,[px,sy]))bad();headingCount++;continue;}
+   if(x.type!=='gatha'||x.level!==1||y.type!=='paragraph'||!m)bad();
+   const v=+m[1];
+   if(continuations.has(pos)){if(v!==continuations.get(pos)||next!==v+1||y.text!=='')bad();continue;}
+   if(pos==='57-0'){if(next!==6792||v!==6793)bad();next++;gapCount++;}
+   if(v!==next)bad();
+   const sutta_ref='jat228.10#s'+v,row={sutta_ref,bjt_anchor:'kn-jat-22-10/'+pos,pali:x.text,sinhala:y.text};
+   if(ranges.has(pos)){
+    if(ranges.get(pos)[0]!==v||!y.text.startsWith(ranges.get(pos)[1])||a[i+1]?.type!=='gatha'||a[i+1]?.level!==1||!a[i+1].text.startsWith((v+1)+'. ')||b[i+1]?.type!=='paragraph'||b[i+1].text!=='')bad();
+    const coord=j=>({page_idx:p,entry_idx:j});row.source_entries={pali:[coord(i),coord(i+1)],sinhala:[coord(i)]};row.bjt_anchor_end='kn-jat-22-10/'+p+'-'+(i+1);row.pali+='\n'+a[i+1].text;next+=2;rangeCount++;
+   }else{
+    const n=spacing.has(pos)?/^([1-9]\d*)\.(\S[\s\S]*)$/.exec(y.text):numbered.exec(y.text);
+    if(!n||+n[1]!==v||(spacing.has(pos)&&spacing.get(pos)!==v))bad();next++;
+   }
+   map.set(sutta_ref,row);
+  }
+ }
+ if(next!==6906||map.size!==781||rangeCount!==12||headingCount!==13||gapCount!==1)bad();return map;
+}
