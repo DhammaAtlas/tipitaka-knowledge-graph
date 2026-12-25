@@ -18,7 +18,9 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v134 ([PR #42](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/42)). Vessantara: 781 exact BJT receipts, +930 verified links, 9 scoped semantic claims. 27,598 links, 1,056 semantic edges, 15,634 receipts, 167 cross-text hubs. 355/355 live grounding, 301 live routes; Worker 746,425 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51792738051) · [Source scope](docs/VESSANTARA_SOURCE_SCOPE.md).
+**Latest verified live release:** Site v135 ([PR #43](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/43)). 167 canonical concepts, +194 verified links including six scoped semantic claims; 27,792 links, 1,062 semantic receipts, 15,634 exact bilingual receipts and 178 cross-text hubs. 369/369 live grounding, 301 routes, Worker 747,484 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51804960123) · [Ontology review](docs/ONTOLOGY_167_REVIEW.md).
+
+**Prior verified corpus release:** Site v134 ([PR #42](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/42)). Vessantara: 781 exact BJT receipts, +930 verified links, 9 scoped semantic claims. 27,598 links, 1,056 semantic edges, 15,634 receipts, 167 cross-text hubs. 355/355 live grounding, 301 live routes; Worker 746,425 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51792738051) · [Source scope](docs/VESSANTARA_SOURCE_SCOPE.md).
 
 **Prior verified corpus release:** Site v133 ([PR #41](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/41)). Ummagga: 310 exact BJT receipts, +448 verified links, 10 scoped semantic claims. 26,668 links, 1,047 semantic edges, 14,853 receipts, 167 cross-text hubs. 352/352 live grounding, 298 live routes; Worker 743,423 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51776154737) · [Source scope](docs/UMMAGGA_SOURCE_SCOPE.md).
 
