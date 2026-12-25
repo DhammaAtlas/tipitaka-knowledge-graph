@@ -18,7 +18,9 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v129 ([PR #37](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/37)). Mahānāradakassapa: 191 exact BJT receipts, +297 verified links, 10 scoped semantic claims. 25,686 links, 1,018 semantic edges, 14,222 receipts, 159 cross-text hubs. 334/334 live grounding, 292 live routes; Worker 734,985 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51718891410) · [Source scope](docs/MAHANARADA_SOURCE_SCOPE.md).
+**Latest verified live release:** Site v130 ([PR #38](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/38)). Vidhura: 321 exact BJT receipts, +429 verified links, 13 scoped semantic claims. 26,115 links, 1,031 semantic edges, 14,543 receipts, 159 cross-text hubs. 337/337 live grounding, 295 live routes; Worker 737,611 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51729729576) · [Source scope](docs/VIDHURA_SOURCE_SCOPE.md).
+
+**Prior verified corpus release:** Site v129 ([PR #37](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/37)). Mahānāradakassapa: 191 exact BJT receipts, +297 verified links, 10 scoped semantic claims. 25,686 links, 1,018 semantic edges, 14,222 receipts, 159 cross-text hubs. 334/334 live grounding, 292 live routes; Worker 734,985 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51718891410) · [Source scope](docs/MAHANARADA_SOURCE_SCOPE.md).
 
 **Prior verified editorial release:** Site v128 ([PR #36](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/36)). 55 additional Sinhala editorial notes, Udāna 35/35 and Itivuttaka 38/38; source texts, 25,389 links, 1,008 semantic claims and 14,031 receipts unchanged. 331/331 live grounding, 289 verified live routes; Worker 732,606 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51710223711) · [Editorial scope parity](docs/UDANA_ITIVUTTAKA_EDITORIAL_PARITY.md).
 
