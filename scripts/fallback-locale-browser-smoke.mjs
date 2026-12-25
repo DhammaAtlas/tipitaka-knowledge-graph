@@ -74,7 +74,10 @@ try{
  const {snpKhpScopesSi}=await import('../web/src/snp-khp-editorial-si.mjs');
  const {ummaggaScopesSi}=await import('../web/src/ummagga-editorial-si.mjs');
  const cases=[
-  ['jat-22-9','panna','conditions','welfare','jat227.9#s6109',ummaggaScopesSi],
+  // Galaxy mode deliberately excludes contextual phrase endpoints. Use the
+  // independently verified canonical happiness claim from the same stanza;
+  // the separate welfare claim remains verified and queryable in the full graph.
+  ['jat-22-9','panna','conditions','sukha','jat227.9#s6109',ummaggaScopesSi],
   ['snp-3','ignorance','conditions','dukkha','snp3.12#s11',snpKhpScopesSi],
   ['khp','punna','conditions','sukha','khp8#s12',snpKhpScopesSi],
   ['jat-22-7','punna','conditions','sukha','jat225.7#s5378',mahanaradaScopesSi],
@@ -85,6 +88,8 @@ try{
  for(const [collection,source,relation,target,ref,scopes] of cases){
  const dhp=verified.edges.find(e=>e.source_id===source&&e.target_id===target&&e.relation_type===relation&&e.sutta_ref===ref);
  assert.ok(dhp?.editorial_scope);
+ assert.ok([source,target].every(id=>verified.nodes.some(n=>n.id===id&&n.node_tier==='canonical')),
+   'Default Galaxy smoke fixture must use two canonical endpoints');
  const expectedSi=scopes[dhp.editorial_scope];assert.ok(expectedSi);
  const id=JSON.stringify([dhp.source_id,dhp.relation_type,dhp.target_id,dhp.sutta_ref]);
  for(const [width,height,mobile] of [[1440,900,false],[390,844,true]]){
