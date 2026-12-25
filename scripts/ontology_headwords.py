@@ -129,3 +129,6 @@ SENSE_OVERLAP.update({})
 
 # Mahānāradakassapa: generic conduct, occupational work, and narrative advice are not the canonical senses.
 SENSE_OVERLAP.update({(f'jat225.7#s{v}',term):'reviewed_lexical_sense_overlap' for v,term in ((5312,'dhamma'),(5317,'dhamma'),(5337,'kamma'),(5415,'dhamma'),(5419,'magga'),(5419,'dhamma'),(5426,'dhamma'),(5434,'kamma'),(5457,'dhamma'),(5459,'dhamma'))})
+
+# Vidhura: lexical sense overlaps retained for review, not canonical claims.
+SENSE_OVERLAP.update({(f'jat226.8#s{v}',term):'reviewed_lexical_sense_overlap' for v,term in ((5502, 'kamma'), (5529, 'citta'), (5543, 'wheel'), (5574, 'citta'), (5588, 'dhamma'), (5602, 'dhamma'), (5623, 'magga'), (5644, 'sukha'), (5651, 'buddha'), (5657, 'citta'), (5705, 'dhamma'), (5707, 'dhamma'), (5708, 'dhamma'), (5727, 'dhamma'), (5732, 'kamma'), (5742, 'kamma'), (5743, 'kamma'), (5745, 'panna'), (5767, 'kamma'), (5779, 'metta'), (5783, 'dhamma'), (5784, 'dhamma'))})

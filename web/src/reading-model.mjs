@@ -1,3 +1,4 @@
+import {vidhuraScopesSi} from './vidhura-editorial-si.mjs';
 import {udItiScopesSi} from './ud-iti-editorial-si.mjs';
 import {ontologyDepthScopesSi} from './ontology-depth-editorial-si.mjs';
 import {mahanaradaScopesSi} from './mahanarada-editorial-si.mjs';
@@ -29,6 +30,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 const conditionsSi=Object.freeze({
   ...khandahalaScopesSi,
   ...bhuridattaScopesSi,
+  ...vidhuraScopesSi,
   ...mahanaradaScopesSi,
   ...ontologyDepthScopesSi,
   "The Meghiya discourse names good friends, companions and inclination toward them as the first of five conditions for ripening immature liberation of mind. It is not a claim that companionship alone guarantees liberation.": "මේඝිය සූත්‍රයෙහි නොමුහු කළ චිත්තවිමුක්තිය මුහු කිරීමට උපකාර වන ධර්ම පහෙන් පළමුවැන්න ලෙස කලණ මිතුරන්, කලණ සමාගමය හා එයට නැමීම දක්වයි. මිතුරු සමාගමය පමණක් විමුක්තිය සහතික කරන බවක් නොකියයි.",
@@ -169,6 +171,7 @@ const scopesSi=Object.freeze({
   ...udItiScopesSi,
   ...khandahalaScopesSi,
   ...bhuridattaScopesSi,
+  ...vidhuraScopesSi,
   ...mahanaradaScopesSi,
   ...ontologyDepthScopesSi,
   ...dhpScopesSi,

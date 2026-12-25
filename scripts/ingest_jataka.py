@@ -1213,3 +1213,53 @@ def build_jataka_maha_mahanarada(raw,_crosswalk=None):
     suttas=[dict(id=ref,chapter_id=cid,pali='මහානාරදකස්සපජාතකං',sinhala='මහානාරදකස්සප ජාතකය',english='Mahānāradakassapajātakaṃ',heading_anchor=native_anchor(file,(20,7)),anchor_origin='bjt_heading_fallback',segment_count=191,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=193,prose_rows=0,range_receipts=2,editorial_labels_excluded=0,recitation_markers_excluded=0)
 
+
+
+def build_jataka_maha_vidhura(raw,_crosswalk=None):
+    """Mahānipāta story 8 only: 323 numbered Pāli stanzas, 321 exact paired receipts; nine paired headings excluded."""
+    from source_ranges import build_multirow_receipt
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22-6'
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x.get('text')==t for x,t in zip((pages[p][lang]['entries'][i] for lang in ('pali','sinh')),texts))
+    if (book.get('filename')!=file or len(pages)!=103
+        or not exact(38,8,'centered',1,('මහානාරදකස්සපජාතකං සත්තමං.','සත්වැනි මහා නාරද කාශ්\u200dයප ජාතක යි'))
+        or not exact(39,0,'heading',2,('8. විධුරජාතකං','8. විධුර ජාතකය'))
+        or not exact(72,8,'centered',1,('විධුරපණ්ඩිතජාතකං අට්ඨමං.','අටවන විධුරපණ්ඩිත ජාතක යි.'))
+        or not exact(73,0,'heading',2,('9. උම්මග්ගජාතකං','9. උම්මග්ග ජාතකය'))):
+        raise ValueError('Unexpected Mahānipāta Vidhura boundaries')
+    ranges={(43,5):5516,(46,8):5543}
+    headings={(46, 1): ('දොහළකණ්ඩො.', 'දෝහළ කාණ්ඩ යි.'), (49, 6): ('මණිකණ්ඩො.', 'මණිකාණ්ඩ යි.'), (51, 3): ('අක්ඛකණ්ඩො.', 'ද්\u200dයුතකාණ්ඩ යි.'), (51, 13): ('ඝරාවාසපඤ්හො.', 'ගෘහවාස ප්\u200dරශ්න යි.'), (53, 4): ('පෙක්ඛනකණ්ඩො.', 'පෙක්ඛන කාණ්ඩ යි.'), (57, 8): ('රාජවසතිකණ්ඩං.', 'රාජවසතිකාණ්ඩ යි.'), (60, 6): ('අන්තරපෙය්යාලො.', 'අන්තරපෙය්\u200dයාලය.'), (63, 4): ('සාධුනරධම්මකණ්ඩං.', 'සාධුනරධම්ම කාණ්ඩ යි.'), (64, 8): ('කාළාගිරිකණ්ඩං.', 'කාළාගිරි කාණ්ඩය යි.')}
+    continuations={(p,i+1):v+1 for (p,i),v in ranges.items()}
+    cid='jat226-vagga-01';ref='jat226.8';segments=[];number=5476;range_count=0;heading_count=0
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p in range(39,73):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Vidhura lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if pos<(39,1) or pos>(72,7):continue
+            if pos in headings:
+                if not exact(p,i,'heading',1,headings[pos]):raise ValueError('Unaligned Vidhura heading')
+                heading_count+=1
+                continue
+            m=NUMBER.fullmatch(x['text'])
+            if x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m:raise ValueError(f'Unaligned Vidhura row {p}-{i}')
+            v=int(m[1])
+            if pos in continuations:
+                if v!=continuations[pos] or number!=v+1 or y['text']!='':raise ValueError('Unaligned Vidhura continuation')
+                continue
+            if v!=number:raise ValueError('Nonconsecutive Vidhura stanza')
+            fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=number)
+            if pos in ranges:
+                if ranges[pos]!=v or not y['text'].startswith(f'{v}-{v+1}. ') or a[i+1]['type']!='gatha' or a[i+1].get('level')!=1 or not a[i+1]['text'].startswith(f'{v+1}. ') or b[i+1]['type']!='paragraph' or b[i+1]['text']!='':raise ValueError('Unaligned Vidhura range')
+                coord=lambda j:dict(page_idx=p,entry_idx=j)
+                fields.update(build_multirow_receipt(book,dict(pali=[coord(i),coord(i+1)],sinhala=[coord(i)])),native_verse_end=v+1)
+                number+=2;range_count+=1
+            else:
+                n=NUMBER.fullmatch(y['text'])
+                if not n or int(n[1])!=v:raise ValueError(f'Unaligned Vidhura translation {p}-{i}')
+                fields.update(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos));number+=1
+            segments.append(dict(id=f'{ref}#s{v}',sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**fields))
+    if len(segments)!=321 or number!=5799 or range_count!=2 or heading_count!=9:raise ValueError('Incomplete Vidhura scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='විධුරජාතකං',sinhala='විධුර ජාතකය',english='Vidhurajātakaṃ',heading_anchor=native_anchor(file,(39,0)),anchor_origin='bjt_heading_fallback',segment_count=321,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=323,prose_rows=0,range_receipts=2,editorial_labels_excluded=9,recitation_markers_excluded=0)
