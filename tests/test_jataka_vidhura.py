@@ -42,8 +42,8 @@ class VidhuraTest(unittest.TestCase):
         graph=json.loads((root/'graph/verified_graph.json').read_text())
         bucket=report['collections']['jat-22-8']
         self.assertEqual(bucket['receipt_count'],321)
-        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],167)
-        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],167*321)
+        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],179)
+        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],179*321)
         self.assertEqual(bucket['lexical_mentions'],94)
         self.assertEqual(bucket['needs_review_edges'],345)
         self.assertEqual(bucket['verified_edges'],429)

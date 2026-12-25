@@ -10,9 +10,9 @@ export const TOPICS=Object.freeze([
 ]);
 const topicIds={
  dependent:new Set('ignorance sankhara consciousness name_form sense_bases contact feeling tanha clinging becoming jati jara marana dukkha samsara anicca'.split(' ')),
- mind:new Set('citta sati samadhi jhana panna appamada pamada heedless training akusala kusala mind_tamed lobha dosa moha metta feeling sukha'.split(' ')),
+ mind:new Set('citta sati samadhi jhana panna appamada pamada heedless training akusala kusala mind_tamed lobha dosa moha metta feeling sukha first_jhana second_jhana third_jhana fourth_jhana infinite_space infinite_consciousness nothingness_base neither_perception_nor_nonperception right_mindfulness'.split(' ')),
  ethics:new Set('sila kamma kusala akusala punna dana vera avera kodha metta sacca pandita bala lobha dosa moha lust appamada training sangha bhikkhu'.split(' ')),
- liberation:new Set('nibbana tanha tanha_ending dukkha anicca anatta panna magga jhana samadhi sila sati arahant samsara saddha seva marana sukha'.split(' ')),
+ liberation:new Set('nibbana tanha tanha_ending dukkha anicca anatta panna magga jhana samadhi sila sati arahant samsara saddha seva marana sukha form_lust formless_lust five_clinging_aggregates right_mindfulness'.split(' ')),
 };
 const verseTypes=new Set(['Verse','Segment']);
 const entities=new Set(['Concept','Person','Place','Event']);

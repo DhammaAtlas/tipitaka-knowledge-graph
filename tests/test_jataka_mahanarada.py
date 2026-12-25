@@ -42,8 +42,8 @@ class MahānāradakassapaTest(unittest.TestCase):
         graph=json.loads((root/'graph/verified_graph.json').read_text())
         bucket=report['collections']['jat-22-7']
         self.assertEqual(bucket['receipt_count'],191)
-        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],167)
-        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],167*191)
+        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],179)
+        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],179*191)
         self.assertEqual(bucket['lexical_mentions'],95)
         self.assertEqual(bucket['needs_review_edges'],190)
         self.assertEqual(bucket['verified_edges'],297)

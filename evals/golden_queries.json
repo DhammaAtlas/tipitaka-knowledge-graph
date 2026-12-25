@@ -5595,6 +5595,48 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "tenth-search-first_jhana",
+      "tool": "search_concepts",
+      "args": {
+        "query": "pathamajjhana"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "first_jhana"
+      }
+    },
+    {
+      "id": "tenth-search-form_lust",
+      "tool": "search_concepts",
+      "args": {
+        "query": "ruparaga"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "form_lust"
+      }
+    },
+    {
+      "id": "tenth-third-jhana-equanimity",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "third_jhana",
+        "to_concept": "upekkha",
+        "collection": "mnd-2",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "third_jhana",
+          "described_as",
+          "upekkha",
+          "mnd2.4#s04"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

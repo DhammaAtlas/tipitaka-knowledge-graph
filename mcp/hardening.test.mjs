@@ -124,3 +124,15 @@ test('seventh ontology aliases normalize and rank independently',()=>{
  const search=searchIndex(pairs.map(([q,id])=>entity(id,id,id,'canonical')));
  for(const [q,id] of pairs){assert.equal(search(q)[0]?.id,id);assert.equal(search(q.normalize('NFD').replace(/\p{M}/gu,''))[0]?.id,id);}
 });
+
+test('tenth ontology search distinguishes numbered attainments and the two higher fetters',async t=>{
+ if(!process.env.TIPITAKA_TEST_GRAPH)return t.skip('set TIPITAKA_TEST_GRAPH');
+ const g=indexGraph(JSON.parse(await readFile(process.env.TIPITAKA_TEST_GRAPH,'utf8')));
+ for(const [id,alias,si] of [["first_jhana", "paṭhamajjhāna", "ප්‍රථම ධ්‍යානය"], ["second_jhana", "dutiyajjhāna", "ද්විතීය ධ්‍යානය"], ["third_jhana", "tatiyajjhāna", "තෘතීය ධ්‍යානය"], ["fourth_jhana", "catutthajjhāna", "චතුර්ථ ධ්‍යානය"], ["infinite_space", "ākāsānañcāyatana", "ආකාසානඤ්චායතනය"], ["infinite_consciousness", "viññāṇañcāyatana", "විඤ්ඤාණඤ්චායතනය"], ["nothingness_base", "ākiñcaññāyatana", "ආකිඤ්චඤ්ඤායතනය"], ["neither_perception_nor_nonperception", "nevasaññānāsaññāyatana", "නේවසඤ්ඤානාසඤ්ඤායතනය"], ["form_lust", "rūparāga", "රූපරාගය"], ["formless_lust", "arūparāga", "අරූපරාගය"], ["right_mindfulness", "sammāsati", "සම්‍යක් ස්මෘතිය"], ["five_clinging_aggregates", "pañcupādānakkhandha", "පංච උපාදානස්කන්ධ"]]){
+  assert.equal(g.search(alias)[0]?.id,id,alias);
+  assert.equal(g.search(si)[0]?.id,id,si);
+ }
+ const r=g.path('third_jhana','upekkha',{collection:'mnd-2',directed:true});
+ assert.equal(r.hops[0]?.receipt.ref,'mnd2.4#s04');
+ assert.equal(r.hops[0]?.relation_type,'described_as');
+});

@@ -25,10 +25,12 @@ class GuhaTests(unittest.TestCase):
  def test_graph_preserved(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());report=json.loads((ROOT/'graph/verification_report.json').read_text())
   edges=[e for e in g['edges'] if e['sutta_ref'].startswith('mnd2.')];claims=[e for e in edges if e['relation_type'] not in {'mentions','part_of'}]
-  self.assertEqual(len(claims),11);self.assertEqual(sum(e['relation_type']=='part_of' for e in edges),122);self.assertEqual(report['collections']['mnd-2']['mention_telemetry']['canonical_targets_scanned'],167)
+  self.assertEqual(len(claims),15);self.assertEqual(sum(e['relation_type']=='part_of' for e in edges),122);self.assertEqual(report['collections']['mnd-2']['mention_telemetry']['canonical_targets_scanned'],179)
   rows={r['id']:r for r in self.section['segments']}
   for e in claims:
    row=rows[e['sutta_ref']];self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(row['pali'],row['sinhala']));self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint')
+  from test_ontology_tenth import pre_tenth_graph
+  g=pre_tenth_graph(g)
   old=dict(g);old['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd2')];old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd2.')]
   for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith('mnd2.')}
   old['collections']={k:v for k,v in g['collections'].items() if k!='mnd-2'}

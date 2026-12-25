@@ -24,7 +24,7 @@ class SeventhOntologyTests(unittest.TestCase):
    self.assertIn((e['representative'],e['id']),accepted)
    self.assertEqual(sum(t==e['id'] for _,t in accepted),e['matched'])
    self.assertTrue(all((ref,e['id']) not in accepted for ref in e['excluded']))
-  self.assertEqual(report['node_tiers']['canonical'],167)
+  self.assertEqual(report['node_tiers']['canonical'],179)
 
  def test_all_prior_receipts_and_edges_reconstruct_exact_previous_graph(self):
   g=historical_graph(json.loads((ROOT/'graph/verified_graph.json').read_text()))
