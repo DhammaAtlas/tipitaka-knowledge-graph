@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {udItiScopesSi} from './ud-iti-editorial-si.mjs';
+import {editorialDisplay,readingOrder} from './reading-model.mjs';
+
+test('Udāna and Itivuttaka: all 73 verified contextual notes and qualifiers have exact-key Sinhala renderings',async()=>{
+ const expectations={ud:35,iti:38};
+ const verifiedKeys=new Set();
+ let graph;
+ try{graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
+ for(const [id,count] of Object.entries(expectations)){
+  const mirror=JSON.parse(await readFile(new URL('../../release-assets/data/collections/'+id+'.json',import.meta.url),'utf8'));
+  const claims=mirror.edges.filter(e=>e.status==='verified'&&(e.editorial_scope||e.editorial_conditions?.length));
+  assert.equal(claims.length,count);
+  if(graph){
+   const current=graph.edges.filter(e=>e.status==='verified'&&e.sutta_ref?.startsWith(id)&&e.editorial_scope);
+   const key=e=>JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref,e.editorial_scope,e.editorial_conditions??[]]);
+   assert.deepEqual(current.map(key).sort(),claims.map(key).sort());
+  }
+  for(const edge of claims){
+   const before=JSON.stringify(edge),si=editorialDisplay(edge,'si'),en=editorialDisplay(edge,'en'),pi=editorialDisplay(edge,'pi');
+   verifiedKeys.add(edge.editorial_scope);
+   assert.match(si.visibleScope,/[\u0d80-\u0dff]/,edge.sutta_ref);
+   assert.doesNotMatch(si.visibleScope,/[A-Za-z]/,edge.sutta_ref);
+   assert.equal(si.originalScope,'',edge.sutta_ref);
+   assert.deepEqual(si.originalConditions,[],edge.sutta_ref);
+   assert.equal(si.visibleConditions.length,(edge.editorial_conditions??[]).length);
+   for(const condition of si.visibleConditions){assert.match(condition,/[\u0d80-\u0dff]/);assert.doesNotMatch(condition,/[A-Za-z]/);}
+   assert.equal(en.visibleScope,edge.editorial_scope);
+   assert.deepEqual(en.visibleConditions,edge.editorial_conditions??[]);
+   assert.equal(pi.visibleScope,'');assert.equal(pi.originalScope,edge.editorial_scope);assert.deepEqual(pi.originalConditions,edge.editorial_conditions??[]);
+   assert.equal(JSON.stringify(edge),before);
+  }
+ }
+ assert.equal(Object.keys(udItiScopesSi).length,55);
+ for(const key of Object.keys(udItiScopesSi))assert.ok(verifiedKeys.has(key),key);
+ assert.deepEqual(readingOrder('si'),['sinhala','pali']);assert.deepEqual(readingOrder('pi'),['pali','sinhala']);
+});
+test('unknown or amended exact scope remains available in optional original lane',()=>{
+ const scope=Object.keys(udItiScopesSi)[0]+' Additional qualification.';
+ const edge={editorial_scope:scope,editorial_conditions:['Unreviewed scope qualifier.']};
+ const before=JSON.stringify(edge),si=editorialDisplay(edge,'si');
+ assert.equal(si.visibleScope,'');assert.equal(si.originalScope,scope);
+ assert.deepEqual(si.visibleConditions,[]);assert.deepEqual(si.originalConditions,edge.editorial_conditions);
+ assert.equal(JSON.stringify(edge),before);
+});

@@ -1,3 +1,4 @@
+import {udItiScopesSi} from './ud-iti-editorial-si.mjs';
 import {ontologyDepthScopesSi} from './ontology-depth-editorial-si.mjs';
 import {bhuridattaScopesSi} from './bhuridatta-editorial-si.mjs';
 import {khandahalaScopesSi} from './khandahala-editorial-si.mjs';
@@ -163,6 +164,7 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  ...udItiScopesSi,
   ...khandahalaScopesSi,
   ...bhuridattaScopesSi,
   ...ontologyDepthScopesSi,

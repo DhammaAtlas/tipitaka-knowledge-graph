@@ -65,34 +65,42 @@ try{
    await controlsCopy({...localeState,selectionId:hit.id}); records.push({width,height,urlLang,key:code,ref:edge.sutta_ref,cleanHost:true,cleanAX:true,exactBilingual:true});console.log('Fallback locale/keyboard/AX exact PASS',width,urlLang,edge.sutta_ref);
   }
  }
- // The Dhammapada editorial scope used to fall through to the English-only
- // disclosure, even in Sinhala. Select the exact directed verified claim
- // at desktop and mobile in all three locales; preserve original receipts.
- const dhp=verified.edges.find(e=>e.source_id==='akusala'&&e.target_id==='dukkha'&&e.relation_type==='causes'&&e.sutta_ref==='dhp69');
- assert.ok(dhp?.editorial_scope);
+ // Scope notes must remain separate from exact bilingual receipts.
+ // Keep the Dhammapada regression and add two independently selected
+ // Udāna/Itivuttaka directed claims at both viewports and all locales.
  const {dhpScopesSi}=await import('../web/src/dhp-editorial-si.mjs');
- const expectedSi=dhpScopesSi[dhp.editorial_scope];assert.ok(expectedSi);
+ const {udItiScopesSi}=await import('../web/src/ud-iti-editorial-si.mjs');
+ const cases=[
+  ['dhp','akusala','causes','dukkha','dhp69',dhpScopesSi],
+  ['ud','ignorance','conditions','sankhara','ud1.1#s02',udItiScopesSi],
+  ['iti','lobha','conditions','akusala','iti50#s02',udItiScopesSi],
+ ];
+ for(const [collection,source,relation,target,ref,scopes] of cases){
+ const dhp=verified.edges.find(e=>e.source_id===source&&e.target_id===target&&e.relation_type===relation&&e.sutta_ref===ref);
+ assert.ok(dhp?.editorial_scope);
+ const expectedSi=scopes[dhp.editorial_scope];assert.ok(expectedSi);
  const id=JSON.stringify([dhp.source_id,dhp.relation_type,dhp.target_id,dhp.sutta_ref]);
  for(const [width,height,mobile] of [[1440,900,false],[390,844,true]]){
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
   for(const [urlLang,language,htmlLang] of locales){
-   await command('Page.navigate',{url:new URL('?collection=dhp&relation=causal&lang='+urlLang,base).href});
-   const localeState={width,height,urlLang,language,htmlLang,collection:'dhp'};await controlsCopy(localeState);
+   await command('Page.navigate',{url:new URL('?collection='+collection+'&relation=causal&lang='+urlLang,base).href});
+   const localeState={width,height,urlLang,language,htmlLang,collection};await controlsCopy(localeState);
    const find=`[...document.querySelectorAll('.semantic-svg-hit[data-edge-id]')].find(n=>n.dataset.edgeId===${JSON.stringify(id)})`;
    await wait(`Boolean(${find})`);
    assert.equal(await evaluate(`(()=>{const p=${find};p.focus();return document.activeElement===p})()`),true);
    await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
    await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
-   await wait(`document.querySelector('#graph-inspector')?.dataset.selectionId===${JSON.stringify(id)} && document.querySelector('[data-receipt-ref]')?.dataset.receiptRef==='dhp69' && Boolean(document.querySelector('.reading-pair blockquote[lang="si"]')) && Boolean(document.querySelector('.reader-editorial'))`);
+   await wait(`document.querySelector('#graph-inspector')?.dataset.selectionId===${JSON.stringify(id)} && document.querySelector('[data-receipt-ref]')?.dataset.receiptRef===${JSON.stringify(ref)} && Boolean(document.querySelector('.reading-pair blockquote[lang="si"]')) && Boolean(document.querySelector('.reader-editorial'))`);
    const note=await evaluate(`(()=>{const n=document.querySelector('.reader-editorial');return {visible:[...n.querySelectorAll(':scope > p')].map(x=>x.textContent),original:n.querySelector('details p[lang="en"]')?.textContent??null,originalOpen:n.querySelector('details')?.open??false,si:document.querySelector('.reading-pair blockquote[lang="si"]').textContent,pi:document.querySelector('.reading-pair blockquote[lang="pi-Sinh"]').textContent,first:document.querySelector('.reading-pair').dataset.firstLanguage}})()`);
    assert.equal(note.si,dhp.evidence_quote_sinhala);assert.equal(note.pi,dhp.evidence_quote_pali);
    if(urlLang==='si'){assert.ok(note.visible.includes(expectedSi));assert.doesNotMatch(expectedSi,/[A-Za-z]/);assert.equal(note.original,null);}
    else if(urlLang==='en'){assert.ok(note.visible.includes(dhp.editorial_scope));assert.equal(note.original,null);}
    else {assert.equal(note.original,dhp.editorial_scope);assert.equal(note.originalOpen,false);assert.equal(note.visible.length,0);}
    assert.equal(note.first,urlLang==='si'?'sinhala':'pali');
-   await controlsCopy({...localeState,selectionId:id});editorialRecords.push({width,urlLang,ref:'dhp69',exact:true,noOverflow:true});
-   console.log('Dhp69 exact editorial receipt PASS',width,urlLang);
+   await controlsCopy({...localeState,selectionId:id});editorialRecords.push({width,urlLang,ref,exact:true,noOverflow:true});
+   console.log(ref+' exact editorial receipt PASS',width,urlLang);
   }
+ }
  }
  await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:noWebGL.identifier});assert.deepEqual(errors,[]);assert.ok(requests>0);
  console.log(JSON.stringify({fallbackCleanup:true,records,editorialRecords,fixtureRequests:requests}));
