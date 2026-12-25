@@ -18,7 +18,9 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v133 ([PR #41](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/41)). Ummagga: 310 exact BJT receipts, +448 verified links, 10 scoped semantic claims. 26,668 links, 1,047 semantic edges, 14,853 receipts, 167 cross-text hubs. 352/352 live grounding, 298 live routes; Worker 743,423 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51776154737) · [Source scope](docs/UMMAGGA_SOURCE_SCOPE.md).
+**Latest verified live release:** Site v134 ([PR #42](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/42)). Vessantara: 781 exact BJT receipts, +930 verified links, 9 scoped semantic claims. 27,598 links, 1,056 semantic edges, 15,634 receipts, 167 cross-text hubs. 355/355 live grounding, 301 live routes; Worker 746,425 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51792738051) · [Source scope](docs/VESSANTARA_SOURCE_SCOPE.md).
+
+**Prior verified corpus release:** Site v133 ([PR #41](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/41)). Ummagga: 310 exact BJT receipts, +448 verified links, 10 scoped semantic claims. 26,668 links, 1,047 semantic edges, 14,853 receipts, 167 cross-text hubs. 352/352 live grounding, 298 live routes; Worker 743,423 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51776154737) · [Source scope](docs/UMMAGGA_SOURCE_SCOPE.md).
 
 **Prior verified UX release:** Site v132 ([PR #40](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/40)). 26 Sinhala editorial notes, Sutta Nipāta 67/67 and Khuddakapāṭha 11/11; 40 exact sampled receipts, five candidate held mentions retained for review. Corpus and receipts unchanged (26,220 links, 1,037 semantic claims, 14,543 exact receipts). 349/349 live MCP, 295 routes, Worker 740721 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51764204726) · [Scope and evidence review](docs/SNP_KHP_EDITORIAL_AND_EVIDENCE_REVIEW.md).
 
