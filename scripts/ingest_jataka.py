@@ -1263,3 +1263,53 @@ def build_jataka_maha_vidhura(raw,_crosswalk=None):
     if len(segments)!=321 or number!=5799 or range_count!=2 or heading_count!=9:raise ValueError('Incomplete Vidhura scope')
     suttas=[dict(id=ref,chapter_id=cid,pali='විධුරජාතකං',sinhala='විධුර ජාතකය',english='Vidhurajātakaṃ',heading_anchor=native_anchor(file,(39,0)),anchor_origin='bjt_heading_fallback',segment_count=321,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
     return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=323,prose_rows=0,range_receipts=2,editorial_labels_excluded=9,recitation_markers_excluded=0)
+
+
+def build_jataka_maha_ummagga(raw,_crosswalk=None):
+    """Mahānipāta story 9 only: 313 numbered stanzas, 310 exact bilingual receipts."""
+    from source_ranges import build_multirow_receipt
+    book=json.loads(raw);pages=book['pages'];file='kn-jat-22-6'
+    def exact(p,i,typ,level,texts):
+        return all(x.get('type')==typ and x.get('level')==level and x.get('text')==t for x,t in zip((pages[p][lang]['entries'][i] for lang in ('pali','sinh')),texts))
+    if (book.get('filename')!=file or len(pages)!=103
+        or not exact(72,8,'centered',1,('විධුරපණ්ඩිතජාතකං අට්ඨමං.','අටවන විධුරපණ්ඩිත ජාතක යි.'))
+        or not exact(73,0,'heading',2,('9. උම්මග්ගජාතකං','9. උම්මග්ග ජාතකය'))
+        or not exact(102,11,'centered',1,('මහාඋම්මග්ගජාතකං නවමං.','නවවැනි මහාඋම්මග්ග ජාතක යි.'))):
+        raise ValueError('Unexpected Mahānipāta Ummagga boundaries')
+    ranges={(76,4):5826,(100,2):6082,(101,0):6091}
+    markers={(73, 2): ('heading', 'සත්තදාරකපඤ්හා.', 'සත්දරු පැනය.'), (73, 4): ('heading', 'ගද්රභපඤ්හො.', 'ගද්\u200dරභ පැනය.'), (73, 5): ('centered', 'එකූනවීසතිපඤ්හා නිට්ඨිතා.', 'එකුන්විසි පැන නිමි.'), (73, 8): ('heading', 'කකණ්ටක පඤ්හො.', 'කකණ්ටක පැනය.'), (73, 11): ('heading', 'සිරිකාලකණ්ණි පඤ්හො.', 'සිරිකාලකණ්ණි පැනය.'), (75, 2): ('heading', '(ද්වාදසනිපාතෙ) මෙණ්ඩකපඤ්හං.', '(ද්වාදශ නිපාතයෙහි) මෙණ්ඩක ප්\u200dරශ්නය යි.'), (78, 3): ('heading', 'වීසතිනිපාතෙ සිරිමන්ද පඤ්හො.', 'විංශති නිපාතයෙහි සිරිමන්\u200dද ප්\u200dරශ්නය යි.'), (78, 5): ('heading', 'ඡන්නපථපඤ්හො', 'ඡන්නපථ ප්\u200dරශ්නය යි.'), (79, 2): ('heading', 'ඛජ්ජොපණක පඤ්හො.', 'ඛජ්ජොපණක ප්\u200dරශ්නය යි.'), (80, 4): ('heading', 'භූරිපඤ්හො.', 'භූරි ප්\u200dරශ්නය යි.'), (80, 9): ('heading', 'දෙවතාපුච්ඡිත පඤ්හා.', 'දේවතා පුච්ඡිත ප්\u200dරශ්නයෝ යි.'), (83, 5): ('heading', 'වීසතිනිපාතෙ පඤ්චපණ්ඩිතපඤ්හො.', 'පඤ්චපණ්ඩිත ප්\u200dරශ්නය යි.'), (99, 6): ('heading', 'මහාඋම්මග්ගකණ්ඩං.', 'මහාඋම්මග්ග කාණ්ඩය යි.'), (102, 8): ('heading', 'දකරක්ඛසපඤ්හො.', 'උදකරාක්\u200dෂස ප්\u200dරශ්නය යි.')}
+    continuations={(p,i+1):v+1 for (p,i),v in ranges.items()}
+    cid='jat227-vagga-01';ref='jat227.9';segments=[];number=5799;range_count=0;marker_count=0
+    chapters=[dict(id=cid,number=1,pali='මහානිපාතො',sinhala='මහා නිපාතය',english='Mahānipāta')]
+    for p in range(73,103):
+        page=pages[p];a,b=(page[lang]['entries'] for lang in ('pali','sinh'))
+        if len(a)!=len(b):raise ValueError('Unpaired Ummagga lane')
+        for i,(x,y) in enumerate(zip(a,b)):
+            pos=p,i
+            if not (73,0)<pos<(102,11):continue
+            if pos in markers:
+                typ,px,sy=markers[pos]
+                if not exact(p,i,typ,1,(px,sy)):raise ValueError('Unaligned Ummagga marker')
+                marker_count+=1;continue
+            m=NUMBER.fullmatch(x['text'])
+            if x['type']!='gatha' or x.get('level')!=1 or y['type']!='paragraph' or not m:raise ValueError(f'Unaligned Ummagga row {p}-{i}')
+            v=int(m[1])
+            if pos in continuations:
+                if v!=continuations[pos] or number!=v+1 or y['text']!='':raise ValueError('Unaligned Ummagga continuation')
+                continue
+            if v!=number:raise ValueError('Nonconsecutive Ummagga stanza')
+            fields=dict(source_page=p,source_entry=i,printed_page=page['pageNum'],native_verse_number=number)
+            if pos in ranges:
+                if ranges[pos]!=v or not y['text'].startswith(f'{v}-{v+1}. ') or a[i+1]['type']!='gatha' or a[i+1].get('level')!=1 or not a[i+1]['text'].startswith(f'{v+1}. ') or b[i+1]['type']!='paragraph' or b[i+1]['text']!='':raise ValueError('Unaligned Ummagga range')
+                coord=lambda j:dict(page_idx=p,entry_idx=j)
+                fields.update(build_multirow_receipt(book,dict(pali=[coord(i),coord(i+1)],sinhala=[coord(i)])),native_verse_end=v+1)
+                number+=2;range_count+=1
+            else:
+                # The pinned 5848 Sinhala line has no space after its period. Preserve it verbatim.
+                n=NUMBER.fullmatch(y['text']) if pos!=(79,6) else re.fullmatch(r'(5848)\.(\S[\s\S]*)',y['text'])
+                if not n or int(n[1])!=v:raise ValueError(f'Unaligned Ummagga translation {p}-{i}')
+                fields.update(pali=x['text'],sinhala=y['text'],bjt_anchor=native_anchor(file,pos));number+=1
+            segments.append(dict(id=f'{ref}#s{v}',sutta_id=ref,chapter_id=cid,type='gatha',anchor_origin='native_bjt_paired_row',**fields))
+    if len(segments)!=310 or number!=6112 or range_count!=3 or marker_count!=14:raise ValueError('Incomplete Ummagga scope')
+    suttas=[dict(id=ref,chapter_id=cid,pali='උම්මග්ගජාතකං',sinhala='උම්මග්ග ජාතකය',english='Ummaggajātakaṃ',heading_anchor=native_anchor(file,(73,0)),anchor_origin='bjt_heading_fallback',segment_count=310,first_segment_ref=segments[0]['id'],bjt_anchor=segments[0]['bjt_anchor'])]
+    return dict(chapters=chapters,suttas=suttas,segments=segments,gatha_rows=313,prose_rows=0,range_receipts=3,editorial_labels_excluded=14,recitation_markers_excluded=0)

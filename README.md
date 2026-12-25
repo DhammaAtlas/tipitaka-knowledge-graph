@@ -58,16 +58,16 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 12 |
-| Physical collection shards | 88 |
-| Verified connected nodes | 16,347 |
-| Verified edges | 26,220 |
-| Structural edges | 15,899 |
-| Lexical mentions | 9,284 |
-| Semantic claim receipts | 1,037 |
-| Distinct directed semantic triples | 631 |
-| Distinct semantic supporting receipts | 902 |
-| Exact bilingual receipts | 14,543 |
-| Quarantined candidates | 18,400 |
+| Physical collection shards | 89 |
+| Verified connected nodes | 16,659 |
+| Verified edges | 26,668 |
+| Structural edges | 16,210 |
+| Lexical mentions | 9,411 |
+| Semantic claim receipts | 1,047 |
+| Distinct directed semantic triples | 633 |
+| Distinct semantic supporting receipts | 911 |
+| Exact bilingual receipts | 14,853 |
+| Quarantined candidates | 18,724 |
 | Canonical entities | 155 |
 | Contextual phrases | 82 |
 | Cross-text hubs | 167 |
@@ -169,6 +169,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Mahānipāta · Bhūridatta (`jat-22-6`) | 199 | 239 | 9 | 30 | 211 |
 | Mahānipāta · Mahānāradakassapa (`jat-22-7`) | 191 | 297 | 10 | 95 | 190 |
 | Mahānipāta · Vidhura (`jat-22-8`) | 321 | 429 | 13 | 94 | 343 |
+| Mahānipāta · Ummagga (`jat-22-9`) | 310 | 448 | 10 | 127 | 324 |
 
 </details>
 

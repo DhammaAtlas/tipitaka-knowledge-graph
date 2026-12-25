@@ -5239,6 +5239,52 @@
         "kind": "search",
         "first": "craving_non_becoming"
       }
+    },
+    {
+      "id": "receipt-jat-maha-ummagga-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat227.9#s5799",
+        "collection": "jat-22-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat227.9#s5799",
+        "anchor": "kn-jat-22-6/73-1"
+      }
+    },
+    {
+      "id": "receipt-jat-maha-ummagga-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "jat227.9#s5826",
+        "collection": "jat-22-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "jat227.9#s5826",
+        "anchor": "kn-jat-22-6/76-4"
+      }
+    },
+    {
+      "id": "directed-ummagga-wisdom-welfare",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "welfare",
+        "collection": "jat-22-9",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "conditions",
+          "welfare",
+          "jat227.9#s6109"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

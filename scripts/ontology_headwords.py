@@ -139,3 +139,6 @@ SENSE_OVERLAP.update({(f'jat226.8#s{v}',term):'reviewed_lexical_sense_overlap' f
 
 # Ordinary fright, narrative shock, or non-doctrinal senses retained for review.
 SENSE_OVERLAP.update({(ref,'spiritual_urgency'):'reviewed_lexical_sense_overlap' for ref in ('vv4.12#s13','thig106.4#s01','thag2.27#s01','cp1.7#s46','jat15.5#s2454')})
+
+# Ummagga pinned passage senses: generic wisdom/morality, physical road, conversational doubt, ease of rescue.
+SENSE_OVERLAP.update({(f'jat227.9#s{v}',term):'reviewed_lexical_sense_overlap' for v,term in ((5836, 'buddha'), (5838, 'magga'), (5849, 'dhamma'), (5850, 'dhamma'), (5852, 'dhamma'), (5852, 'doubt'), (5969, 'sukha'))})

@@ -72,7 +72,9 @@ try{
  const {udItiScopesSi}=await import('../web/src/ud-iti-editorial-si.mjs');
  const {mahanaradaScopesSi}=await import('../web/src/mahanarada-editorial-si.mjs');
  const {snpKhpScopesSi}=await import('../web/src/snp-khp-editorial-si.mjs');
+ const {ummaggaScopesSi}=await import('../web/src/ummagga-editorial-si.mjs');
  const cases=[
+  ['jat-22-9','panna','conditions','welfare','jat227.9#s6109',ummaggaScopesSi],
   ['snp-3','ignorance','conditions','dukkha','snp3.12#s11',snpKhpScopesSi],
   ['khp','punna','conditions','sukha','khp8#s12',snpKhpScopesSi],
   ['jat-22-7','punna','conditions','sukha','jat225.7#s5378',mahanaradaScopesSi],

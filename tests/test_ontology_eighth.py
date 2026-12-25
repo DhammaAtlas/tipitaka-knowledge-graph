@@ -17,6 +17,14 @@ class EighthOntologyTests(unittest.TestCase):
   cls.rows=receipt_index(json.loads((ROOT/'data/processed/verses.json').read_text()))
  def test_baseline_preservation(self):
   g=dict(self.graph)
+  # Restrict to the historical ontology-release corpus; do not discard its assertions.
+  later={k for k,v in g['record_metadata'].items() if v['collection']=='jat-22-9'}
+  self.assertEqual(len(later),310)
+  g['nodes']=[n for n in g['nodes'] if not n['id'].startswith('jat227')]
+  g['edges']=[e for e in g['edges'] if e['sutta_ref'] not in later]
+  g['anchors']={k:v for k,v in g['anchors'].items() if k not in later}
+  g['record_metadata']={k:v for k,v in g['record_metadata'].items() if k not in later}
+  g['collections']={k:v for k,v in g['collections'].items() if k!='jat-22-9'}
   g['nodes']=[n for n in g['nodes'] if n['id'] not in IDS]
   g['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS]
   self.assertEqual(len(g['edges']),26115)
@@ -24,12 +32,12 @@ class EighthOntologyTests(unittest.TestCase):
   self.assertEqual(hashlib.sha256((json.dumps(g,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'e342d66bed8b4b95c85b4b6406494b732829dd6b3904a95971a0defd399c97bf')
  def test_new_mentions_exact_and_canonical_scan(self):
   self.assertEqual(len(CANONICAL_TERMS),155)
-  self.assertEqual(self.report['total_exact_receipts'],14543)
+  self.assertEqual(self.report['total_exact_receipts'],14853)
   self.assertEqual(self.report['node_tiers'],{'canonical':155,'contextual_phrase':82})
   for pack in self.report['collections'].values():
    self.assertEqual(pack['mention_telemetry']['canonical_targets_scanned'],155)
   for k,refs in EXPECTED.items():
-   actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k}
+   actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith('jat227.')}
    self.assertEqual(actual,set(refs),k)
    for ref in refs:
     self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
