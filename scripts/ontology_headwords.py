@@ -157,3 +157,9 @@ SENSE_OVERLAP.update({(ref,term):"reviewed_lexical_sense_overlap" for ref,term i
 # the quoted paired stanzas use dhamma in a semantically unresolved sense.
 SENSE_OVERLAP[('mnd1.2#s04','kamma')]='reviewed_lexical_sense_overlap'
 SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in ('mnd1.5#s10','mnd1.5#s11','mnd1.5#s12')})
+# Guhaṭṭhaka: conservatively preserve ambiguous dhamma senses as review,
+# especially mental objects, qualities and the unexpanded abbreviated passages.
+SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in (
+ 'mnd2.1#s07','mnd2.1#s18','mnd2.2#s02','mnd2.2#s08','mnd2.2#s14','mnd2.2#s15',
+ 'mnd2.4#s28','mnd2.5#s04','mnd2.5#s06','mnd2.6#s07','mnd2.7#s08','mnd2.8#s02','mnd2.8#s05','mnd2.8#s13')})
+SENSE_OVERLAP[('mnd2.3#s02','kamma')]='reviewed_lexical_sense_overlap'

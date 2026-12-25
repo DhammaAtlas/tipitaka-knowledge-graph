@@ -12,12 +12,12 @@ CLAIMS = [('ud4.1#s08', 'sila', 'liberation_mind', 'conditions'), ('ud4.1#s10', 
 def historical_graph(g):
     g=dict(g)
     # Keep the exact prior release cohort while independently testing new book scope.
-    later={k for k,v in g['record_metadata'].items() if v['collection']=='mnd'}
-    g['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd1')]
+    later={k for k,v in g['record_metadata'].items() if v['collection'] in ('mnd','mnd-2')}
+    g['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd1','mnd2'))]
     g['edges']=[e for e in g['edges'] if e['sutta_ref'] not in later]
     g['anchors']={k:v for k,v in g['anchors'].items() if k not in later}
     g['record_metadata']={k:v for k,v in g['record_metadata'].items() if k not in later}
-    g['collections']={k:v for k,v in g['collections'].items() if k!='mnd'}
+    g['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd','mnd-2')}
     g['nodes']=[n for n in g['nodes'] if n['id'] not in IDS]
     g['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS]
     return g
@@ -36,7 +36,7 @@ class NinthOntologyTests(unittest.TestCase):
         self.assertEqual(len(CANONICAL_TERMS),167)
         self.assertEqual(self.report['node_tiers'],{'canonical':167,'contextual_phrase':82})
         for k,expected in EXPECTED.items():
-            actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith('mnd1.')}
+            actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd1.','mnd2.'))}
             self.assertEqual(actual,set(expected),k)
             for ref in expected:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
         self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':'අනුපාදානො','sinhala':'උපාදාන'},'nonclinging'),(True,False))

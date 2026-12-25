@@ -45,8 +45,8 @@ class MahāniddesaTests(unittest.TestCase):
   # Reconstruct the exact prior v136 corpus by removing only the new verified leaf.
   import hashlib
   old=dict(g)
-  old['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd1')]
-  old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd1.')]
-  for field in ('anchors','record_metadata'):old[field]={k:v for k,v in g[field].items() if not k.startswith('mnd1.')}
-  old['collections']={k:v for k,v in g['collections'].items() if k!='mnd'}
+  old['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd1','mnd2'))]
+  old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith(('mnd1.','mnd2.'))]
+  for field in ('anchors','record_metadata'):old[field]={k:v for k,v in g[field].items() if not k.startswith(('mnd1.','mnd2.'))}
+  old['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd','mnd-2')}
   self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'3e455e2c4ce173d8d9ab50837e145d75f856e00493a668ca04c06dc48af7240c')

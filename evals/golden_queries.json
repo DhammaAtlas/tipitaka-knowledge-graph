@@ -5549,6 +5549,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "receipt-mnd-guha-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd2.1#s01",
+        "collection": "mnd-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd2.1#s01",
+        "anchor": "kn-mn/15-4"
+      }
+    },
+    {
+      "id": "receipt-mnd-guha-shared-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd2.8#s12",
+        "collection": "mnd-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd2.8#s12",
+        "anchor": "kn-mn/40-6"
+      }
+    },
+    {
+      "id": "path-mnd-guha-consciousness-name-form",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "consciousness",
+        "to_concept": "name_form",
+        "collection": "mnd-2",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "consciousness",
+          "conditions",
+          "name_form",
+          "mnd2.1#s09"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

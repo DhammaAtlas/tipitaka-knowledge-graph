@@ -64,9 +64,10 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertEqual({(e['sutta_ref'],e['target_id']):e['review_reason'] for e in held if (e['sutta_ref'],e['target_id']) in SENSE_OVERLAP},SENSE_OVERLAP)
         self.assertNotIn(('iti111#s04','kamacchanda'),accepted)
         self.assertNotIn(('ud8.9#s04','rupa'),accepted)
-        self.assertEqual({graph['record_metadata'][ref]['collection'] for ref,term in accepted if term=='sense_bases'},{'ud'})
+        self.assertEqual({graph['record_metadata'][ref]['collection'] for ref,term in accepted if term=='sense_bases'},{'ud','mnd-2'})
+        self.assertIn(('mnd2.4#s16','sense_bases'),accepted)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['total_exact_receipts'],15703)
+        self.assertEqual(report['total_exact_receipts'],15817)
         self.assertEqual(report['node_tiers']['canonical'],167)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
@@ -79,7 +80,8 @@ class OntologyHeadwordTest(unittest.TestCase):
             self.assertEqual(set(entry['by_collection']),{p.id for p in PACKS})
             for status in ('verified','quarantined'):
                 self.assertEqual(entry[status+'_mentions'],sum(row[status] for row in entry['by_collection'].values()))
-        self.assertEqual(terms['sense_bases']['verified_mentions'],4)
+        self.assertEqual(terms['sense_bases']['verified_mentions'],5)
+        self.assertEqual(terms['sense_bases']['by_collection']['mnd-2']['verified'],1)
         self.assertEqual(terms['sense_bases']['by_collection']['jat-17']['verified'],0)
 
     def test_new_semantics_are_directed_and_bound_to_reviewed_receipts(self):
@@ -99,7 +101,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
         targets=report['ontology_headword_coverage']['targets']
         expected={'identity_view': 2, 'attachment_to_rites': 1, 'i_am_conceit': 3, 'conceit': 23, 'sensual_lust': 17, 'restlessness': 3, 'mindfulness_of_breath': 3, 'mindfulness_foundations': 7, 'bases_of_spiritual_power': 4, 'emptiness': 5, 'signlessness': 7, 'right_endeavour': 2}
-        actual={k:sum(v['verified'] for b,v in targets[k]['by_collection'].items() if b!='mnd') for k in expected}
+        actual={k:sum(v['verified'] for b,v in targets[k]['by_collection'].items() if b not in ('mnd','mnd-2')) for k in expected}
         self.assertEqual(actual,expected)
         accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
         self.assertNotIn(('pv2.9#s66','emptiness'),accepted)
@@ -123,7 +125,7 @@ class OntologyHeadwordTest(unittest.TestCase):
             self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':pali,'sinhala':sinhala},key),(False,True))
         self.assertEqual(report['node_tiers'],{'canonical':167,'contextual_phrase':82})
         expected={'five_aggregates':6,'renunciation':17,'insight':2,'calm_meditation':6,'disenchantment':9,'dispassion':9,'latent_tendencies':4,'analytical_knowledges':3,'body_mindfulness':1,'origin_suffering':5,'cessation_suffering':4,'dependent_origination':3}
-        self.assertEqual({k:sum(v['verified'] for b,v in report['ontology_headword_coverage']['targets'][k]['by_collection'].items() if b!='mnd') for k in expected},expected)
+        self.assertEqual({k:sum(v['verified'] for b,v in report['ontology_headword_coverage']['targets'][k]['by_collection'].items() if b not in ('mnd','mnd-2')) for k in expected},expected)
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==167 for c in report['collections'].values()))
         sem={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in graph['edges']}
         for k in [('snp3.6#s47','buddha','latent_tendencies','quells'),('thag60.1#s21','five_aggregates','anatta','described_as'),('iti37#s05','calm_meditation','ending_suffering','leads_to')]:
@@ -138,7 +140,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         expected=[('ud5.5#s23','five_faculties'),('ud5.5#s23','five_powers'),('snp1.1#s17','five_hindrances'),('dhp178','stream_entry'),('ud5.5#s24','once_returning'),('iti1#s02','non_returning'),('ud8.3#s03','unconditioned'),('dhp242','miserliness'),('iti17#s02','good_friendship'),('khp2#s01','training_precepts'),('vv7.10#s41','higher_virtue'),('thag10.7#s05','higher_mind')]
         self.assertLessEqual(set(expected),accepted)
         counts={'five_faculties':1,'five_powers':1,'five_hindrances':3,'stream_entry':6,'once_returning':5,'non_returning':9,'unconditioned':11,'miserliness':12,'good_friendship':10,'training_precepts':29,'higher_virtue':2,'higher_mind':1}
-        self.assertEqual({k:sum(v['verified'] for b,v in report['ontology_headword_coverage']['targets'][k]['by_collection'].items() if b!='mnd') for k in counts},counts)
+        self.assertEqual({k:sum(v['verified'] for b,v in report['ontology_headword_coverage']['targets'][k]['by_collection'].items() if b not in ('mnd','mnd-2')) for k in counts},counts)
         self.assertNotIn(('iti44#s04','five_faculties'),accepted) # physical sense faculties, not spiritual group
         self.assertNotIn(('iti14#s02','five_hindrances'),accepted) # ignorance as single obstruction
         self.assertEqual(report['node_tiers'],{'canonical':167,'contextual_phrase':82})
