@@ -5503,6 +5503,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "receipt-mnd-kama-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd1.1#s01",
+        "collection": "mnd"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd1.1#s01",
+        "anchor": "kn-mn/0-6"
+      }
+    },
+    {
+      "id": "receipt-mnd-kama-shared-range",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd1.5#s10",
+        "collection": "mnd"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd1.5#s10",
+        "anchor": "kn-mn/10-2"
+      }
+    },
+    {
+      "id": "path-mnd-lobha-dukkha",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "lobha",
+        "to_concept": "dukkha",
+        "collection": "mnd",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "lobha",
+          "causes",
+          "dukkha",
+          "mnd1.5#s14"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

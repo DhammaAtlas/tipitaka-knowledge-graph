@@ -152,3 +152,8 @@ SENSE_OVERLAP.update({(f'jat228.10#s{v}',term):'reviewed_lexical_sense_overlap' 
 
 # Named King Saṃvara, contextual ethical truth distinguished from canonical teaching.
 SENSE_OVERLAP.update({(ref,term):"reviewed_lexical_sense_overlap" for ref,term in [('jat11.8#s1628', 'restraint'), ('jat11.8#s1635', 'restraint'), ('cp3.12#s349', 'true_teaching')]})
+
+# Mahāniddesa Kāmasuttaniddesa. Work occupations differ from kamma;
+# the quoted paired stanzas use dhamma in a semantically unresolved sense.
+SENSE_OVERLAP[('mnd1.2#s04','kamma')]='reviewed_lexical_sense_overlap'
+SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in ('mnd1.5#s10','mnd1.5#s11','mnd1.5#s12')})

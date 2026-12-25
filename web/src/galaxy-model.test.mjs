@@ -169,3 +169,11 @@ test('flagship names are given default label priority only when they are actual 
  const ranked=[...defaultGalaxyLabels({nodes,memberships,links:new Map(),entityAttestations,books:{one:{},two:{}}})];
  assert.deepEqual(ranked,['nibbana','other','tanha']);
 });
+
+test('heritage palette retains established colors and supplies distinct new galaxies beyond twelve',async()=>{
+ const {bookGalaxyColor}=await import('./galaxy-model.mjs');
+ const prior=['dhp','ud','iti','snp','vv','khp','thag','thig','bv','cp','jat','pv'].map(id=>({id}));
+ const expanded=[...prior.slice(0,7),{id:'mnd'},...prior.slice(7),...Array.from({length:15},(_,i)=>({id:'new'+i}))];
+ assert.equal(new Set(expanded.map(g=>bookGalaxyColor(g.id,expanded))).size,expanded.length);
+ assert.deepEqual(prior.map(g=>bookGalaxyColor(g.id,expanded)),prior.map(g=>bookGalaxyColor(g.id,prior)));
+});

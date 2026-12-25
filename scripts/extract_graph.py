@@ -175,6 +175,7 @@ FINGERPRINT_RULES['thig-5']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startsw
 FINGERPRINT_RULES['thig-6']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig104.')}
 FINGERPRINT_RULES['thig-7']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig105.')}
 FINGERPRINT_RULES['thig-8-11']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig106.')}
+FINGERPRINT_RULES['mnd']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('mnd1.')}
 FINGERPRINT_RULES['jat-22-10']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat228.')}
 FINGERPRINT_RULES['jat-22-9']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat227.')}
 FINGERPRINT_RULES['jat-22-8']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('jat226.')}
@@ -235,6 +236,7 @@ SEGMENT_TEXT={'ud':('උදාන','උදාන කොටස'),'iti':('ඉත�
 SEGMENT_TEXT['thig-3-4']=SEGMENT_TEXT['thig-5']=SEGMENT_TEXT['thig-6']=SEGMENT_TEXT['thig-7']=SEGMENT_TEXT['thig-8-11']=SEGMENT_TEXT['thig']
 
 SEGMENT_TEXT['jat-22-10']=SEGMENT_TEXT['jat-22-9']=SEGMENT_TEXT['jat-22-8']=SEGMENT_TEXT['jat-22-7']=SEGMENT_TEXT['jat-22-6']=SEGMENT_TEXT['jat-22-5']=SEGMENT_TEXT['jat-22-4']=SEGMENT_TEXT['jat-22-3']=SEGMENT_TEXT['jat-22-2']=SEGMENT_TEXT['jat-22']=SEGMENT_TEXT['jat-21-closing']=SEGMENT_TEXT['jat-21']=SEGMENT_TEXT['jat-20']=SEGMENT_TEXT['jat-19']=SEGMENT_TEXT['jat-18']=SEGMENT_TEXT['jat-17']=SEGMENT_TEXT['jat-16']=SEGMENT_TEXT['jat-15']=SEGMENT_TEXT['jat-14']=SEGMENT_TEXT['jat-13']=SEGMENT_TEXT['jat-12']=SEGMENT_TEXT['jat-11']=SEGMENT_TEXT['jat-10']=SEGMENT_TEXT['jat-9']=SEGMENT_TEXT['jat-8']=SEGMENT_TEXT['jat-7']=SEGMENT_TEXT['jat-6']=SEGMENT_TEXT['jat-5']=SEGMENT_TEXT['jat-4']=SEGMENT_TEXT['jat-3']=SEGMENT_TEXT['jat-2']=SEGMENT_TEXT['jat']=('ජාතක','ජාතක ගාථාව')
+SEGMENT_TEXT['mnd']=('මහානිද්දෙස','මහානිර්දේශ කොටස')
 SEGMENT_TEXT['cp']=('චරියාපිටක','චරියාපිටක කොටස')
 SEGMENT_TEXT['bv-closing']=SEGMENT_TEXT['bv-22-24']=SEGMENT_TEXT['bv-19-21']=SEGMENT_TEXT['bv-16-18']=SEGMENT_TEXT['bv-13-15']=SEGMENT_TEXT['bv-10-12']=SEGMENT_TEXT['bv-7-9']=SEGMENT_TEXT['bv-4-6']=SEGMENT_TEXT['bv-1-3']=SEGMENT_TEXT['bv']=('බුද්ධවංස','බුද්ධවංශ කොටස')
 SEGMENT_TEXT['pv-4']=SEGMENT_TEXT['pv-3']=SEGMENT_TEXT['pv-2']=SEGMENT_TEXT['pv']=('පෙතවත්ථු','ප්‍රේතවස්තු කොටස')
@@ -263,7 +265,7 @@ def extract_nodes(index):
         for discourse in section.get('suttas',()):
             ref=discourse['id']
             title=discourse.get('english') or f'{pack.label} {ref if pack.ref_prefix else ref[len(pack.id):]}'
-            nodes.append(node(ref,'Sutta',discourse['pali'],discourse['sinhala'],title,f'Canonical {pack.label} discourse'))
+            nodes.append(node(ref,'Sutta',discourse['pali'],discourse['sinhala'],title,('Canonical exposition section, not an independent sutta' if pack.adapter=='mnd' else f'Canonical {pack.label} discourse')))
         for row in pack.rows(index):
             ref=row['id']
             ref_number=ref if pack.ref_prefix else ref[len(pack.id):]
@@ -273,6 +275,10 @@ def extract_nodes(index):
             else:
                 pali,si=SEGMENT_TEXT[pack.adapter]
                 title=f"{pack.label} {ref_number.replace('#s',' / segment ')}"
+                if pack.adapter=='mnd':
+                    en_role,pi_role,si_role={'root_verse':('root verse','මූලගාථා','මූල ගාථාව'),'quoted_verse':('quoted verse','උදාහටගාථා','උපුටා දැක්වූ ගාථාව'),'quoted_prose':('quoted prose','උදාහටපාඨො','උපුටා දැක්වූ ඡේදය'),'exposition':('exposition','නිද්දෙසො','නිර්දේශය')}[row['passage_role']]
+                    nodes.append(node(ref,'Segment',f'{pali} {pi_role}',f'{si} · {si_role}',f'{title} · {en_role}',f'Mahāniddesa {en_role}; exact native bilingual passage, not an independent discourse'))
+                    continue
                 nodes.append(node(ref,'Segment',f'{pali} පාඨභාගො',si,title,
                                   ('One exact aligned BJT passage; multiple source rows may share one translation'
                                    if pack.ref_prefix or 'source_entries' in row else 'One verbatim aligned BJT source row; not a whole discourse')))

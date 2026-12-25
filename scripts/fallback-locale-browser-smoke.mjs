@@ -74,8 +74,10 @@ try{
  const {snpKhpScopesSi}=await import('../web/src/snp-khp-editorial-si.mjs');
  const {vessantaraScopesSi}=await import('../web/src/vessantara-editorial-si.mjs');
  const {thagScopesSi}=await import("../web/src/thag-editorial-si.mjs");
+ const {mndScopesSi}=await import("../web/src/mnd-editorial-si.mjs");
  const {ummaggaScopesSi}=await import('../web/src/ummagga-editorial-si.mjs');
  const cases=[
+  ["mnd","lobha","causes","dukkha","mnd1.5#s14",mndScopesSi],
   ["thag-12","sila","conditions","kusala","thag12.1#s05",thagScopesSi],
   ['jat-22-10','good_friendship','conditions','sukha','jat228.10#s6483',vessantaraScopesSi],
   // Galaxy mode deliberately excludes contextual phrase endpoints. Use the

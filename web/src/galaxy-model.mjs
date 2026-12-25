@@ -4,6 +4,14 @@ import {portalCoordinates} from './armillary-geometry.mjs';
 
 const TAU=2*Math.PI,GOLDEN=Math.PI*(3-Math.sqrt(5));
 const HERITAGE_COLORS=['#E9B75C','#55C6B3','#D87963','#A5C672','#71C5ED','#C8A0DB','#E29B71','#EEA7B6','#80D2CE','#B8A1F1','#E7D395','#E39978'];
+// Keep the established museum palette stable as new books are inserted.
+const HERITAGE_BOOKS=['dhp','ud','iti','snp','vv','khp','thag','thig','bv','cp','jat','pv'];
+export function bookGalaxyColor(id,groups){
+ const known=HERITAGE_BOOKS.indexOf(id);
+ if(known>=0)return HERITAGE_COLORS[known];
+ const extra=groups.filter(g=>!HERITAGE_BOOKS.includes(g.id)).findIndex(g=>g.id===id);
+ return `hsl(${((extra+1)*137.507764)%360}, 52%, 66%)`;
+}
 export const DEFAULT_HUB_LABEL_LIMIT=12;
 export const CORE_HUB_ORDER=Object.freeze(['nibbana','tanha','dukkha','citta','panna','sati','sila','metta','kamma','appamada']);
 export const isFlagshipHub=id=>id==='nibbana'||id==='tanha';
@@ -99,7 +107,7 @@ export function galaxyOverview(graph,showContext=false){
  });
  const frame=galaxyFrame(shownGroups.length);
  shownGroups.forEach((original,i)=>{
-   const g={...original,color:HERITAGE_COLORS[groups.findIndex(x=>x.id===original.id)%HERITAGE_COLORS.length]};
+   const g={...original,color:bookGalaxyColor(original.id,groups)};
    const a=TAU*i/shownGroups.length-Math.PI/2;
    const x=shownGroups.length===1?0:frame.rx*Math.cos(a), y=shownGroups.length===1?0:frame.ry*Math.sin(a), z=32*Math.sin(2*a);
    const id='galaxy:'+g.id;
