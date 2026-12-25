@@ -86,3 +86,24 @@ test('Bhūridatta editorial scopes retain reviewed Sinhala, English and Pali sou
   assert.equal(editorialDisplay(edge,'en').visibleScope,scope);
  }
 });
+
+test('Theragāthā localized scopes are exact verified keys and preserve receipt evidence and qualifications',async()=>{
+ const {thagScopesSi}=await import('./thag-editorial-si.mjs');
+ const rules=await readFile(new URL('../../graph/suttanipata_semantic_rules.tsv',import.meta.url),'utf8');
+ const source=rules.split('\n').filter(row=>row.startsWith('thag')).map(row=>row.split('\t'));
+ assert.equal(Object.keys(thagScopesSi).length,30);
+ for(const [original,translated] of Object.entries(thagScopesSi)){
+  assert.ok(source.some(row=>row[4]===original),'Scope must be an exact fingerprinted source-rule key');
+  const edge={editorial_scope:original,evidence_quote_pali:'පාළි',evidence_quote_sinhala:'සිංහල'};
+  const before=JSON.stringify(edge);
+  assert.match(translated,/[\u0d80-\u0dff]/u);
+  assert.doesNotMatch(translated,/[A-Za-z]/u);
+  assert.equal(editorialDisplay(edge,'si').visibleScope,translated);
+  assert.equal(editorialDisplay(edge,'si').originalScope,'');
+  assert.equal(editorialDisplay(edge,'en').visibleScope,original);
+  assert.equal(editorialDisplay(edge,'pi').visibleScope,'');
+  assert.equal(editorialDisplay(edge,'pi').originalScope,original);
+  assert.equal(JSON.stringify(edge),before);
+  assert.equal(editorialDisplay({...edge,editorial_scope:original+' changed'},'si').visibleScope,'');
+ }
+});
