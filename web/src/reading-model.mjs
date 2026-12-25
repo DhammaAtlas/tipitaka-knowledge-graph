@@ -1,3 +1,4 @@
+import {snpKhpScopesSi} from './snp-khp-editorial-si.mjs';
 import {eighthScopesSi} from './ontology-eighth-editorial-si.mjs';
 import {vidhuraScopesSi} from './vidhura-editorial-si.mjs';
 import {udItiScopesSi} from './ud-iti-editorial-si.mjs';
@@ -29,6 +30,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 }
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
+  ...snpKhpScopesSi,
   ...khandahalaScopesSi,
   ...bhuridattaScopesSi,
   ...vidhuraScopesSi,
@@ -170,6 +172,7 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  ...snpKhpScopesSi,
   ...udItiScopesSi,
   ...khandahalaScopesSi,
   ...bhuridattaScopesSi,

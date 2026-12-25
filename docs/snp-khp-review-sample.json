@@ -1,0 +1,465 @@
+{
+  "source_graph_sha256": "c8cfae7dd86ee9d3a6c293b8ca180ba18d1c92cd7aa4d40e2b9a37b916a30dc1",
+  "source_held_sha256": "882a39898a75dd35672902ae4421ec92a0e8c5c2ba9d6dd895fff795702e546c",
+  "source_index_sha256": "a465332c7a4c370ec92246f7f12979bf190b0a8a506e952effa71cc681171e85",
+  "method": "SHA256 ascending v132-audit|ref|target; 2 per Snp vagga per status, 10 Khp per status; sample only, not population precision/recall; no promotion or code changes. Candidate false negatives require explicit lexicon/sense review, not assertions of verification failure.",
+  "population_counts": {
+    "snp": {
+      "verified_mentions": 1154,
+      "held_mentions": 2264
+    },
+    "khp": {
+      "verified_mentions": 91,
+      "held_mentions": 194
+    }
+  },
+  "sample_counts": {
+    "supported": 16,
+    "supported_context": 4,
+    "ambiguous": 4,
+    "candidate_false_negative": 5,
+    "correct_hold": 11
+  },
+  "sample": [
+    {
+      "book": "snp",
+      "stratum": "snp1",
+      "status": "verified",
+      "ref": "snp1.1#s17",
+      "target": "bhikkhu",
+      "assessment": "supported",
+      "reason": "Explicit monk, genuine verse subject.",
+      "exact_pair": true,
+      "receipt_sha256": "5688b7e7e85d9944b45b893897b231d0842982beabbc5689af22edb2244adef4"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp1",
+      "status": "verified",
+      "ref": "snp1.1#s13",
+      "target": "bhikkhu",
+      "assessment": "supported",
+      "reason": "Explicit monk, genuine verse subject.",
+      "exact_pair": true,
+      "receipt_sha256": "78f8e9eb52bb78fc90b681960976c32ae34f8c270bdae84c2b92722765cb19d1"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp2",
+      "status": "verified",
+      "ref": "snp2.3#s02",
+      "target": "pandita",
+      "assessment": "supported",
+      "reason": "Wise persons judging empty speech.",
+      "exact_pair": true,
+      "receipt_sha256": "2fc3f512305c7a27eb552a32a9929528df3ebf4c51d4a581a17284c95dee5e0a"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp2",
+      "status": "verified",
+      "ref": "snp2.13#s03",
+      "target": "bhikkhu",
+      "assessment": "supported",
+      "reason": "Monk addressed in instruction.",
+      "exact_pair": true,
+      "receipt_sha256": "c4bc3e846e99dbf5e5be50f7418cfd7c451f8e01623d3d4aa8bb2a557300c714"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp3",
+      "status": "verified",
+      "ref": "snp3.2#s04",
+      "target": "punna",
+      "assessment": "supported_context",
+      "reason": "Merit explicit, but interlocutor Mara advocates ritual; not endorsed as doctrine.",
+      "exact_pair": true,
+      "receipt_sha256": "8a2e3ca60eb1db067c06f18e4d5870cc0692ffde493d4e36f4827cf63725efb9"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp3",
+      "status": "verified",
+      "ref": "snp3.12#s20",
+      "target": "consciousness",
+      "assessment": "supported",
+      "reason": "Consciousness explicit in causal formula.",
+      "exact_pair": true,
+      "receipt_sha256": "3e0019fa8db3eb3a042fac2e1513183cad7c3a14075ded034ace2b24fd8fdbd2"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp4",
+      "status": "verified",
+      "ref": "snp4.13#s10",
+      "target": "sacca",
+      "assessment": "supported_context",
+      "reason": "Claim of truth by rival disputants; mention not a truth certification.",
+      "exact_pair": true,
+      "receipt_sha256": "fdae6c7a1b949ee95e924ad88d31e4c876a440134462cff10b8fd0cd09018ec8"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp4",
+      "status": "verified",
+      "ref": "snp4.11#s04",
+      "target": "lobha",
+      "assessment": "supported",
+      "reason": "Greed explicit, no proper-name issue.",
+      "exact_pair": true,
+      "receipt_sha256": "56bd41296837ffd99444f8ace9fca3851f575f78944135a52a55292c07744d61"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp5",
+      "status": "verified",
+      "ref": "snp5.6#s02",
+      "target": "nibbana",
+      "assessment": "supported",
+      "reason": "Nibbana goal explicitly stated.",
+      "exact_pair": true,
+      "receipt_sha256": "f4b45f3a5540d21e1120d5dc6a550e58179c1c927bb9ebc80de8493f8f76f84b"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp5",
+      "status": "verified",
+      "ref": "snp5.1#s10",
+      "target": "citta",
+      "assessment": "supported",
+      "reason": "Mind/mental state explicitly described.",
+      "exact_pair": true,
+      "receipt_sha256": "2917ded9a558f366caf30010e53831873f3f6f73de72fd70ca661cacbda058f6"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp1",
+      "status": "held",
+      "ref": "snp1.12#s10",
+      "target": "akusala",
+      "assessment": "ambiguous",
+      "reason": "Pali papa in explicit negation of evil-doing; Sinhala does not explicitly render papa here. No strict bilingual promotion.",
+      "exact_pair": true,
+      "receipt_sha256": "ea9c7ca1588a8a057eb97b3fb6763802f4a00aa4fa7740ba2fe44d66d43c700f"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp1",
+      "status": "held",
+      "ref": "snp1.2#s06",
+      "target": "akusala",
+      "assessment": "candidate_false_negative",
+      "reason": "Pali papa and Sinhala sin convey evil/unwholesome conduct, but exact akusala synonym needs deliberate lexical review; negated mention only.",
+      "exact_pair": true,
+      "receipt_sha256": "7659826350b8ff69bf4514da2c97d837c3eb4520f25ea57dbee0b40f3e0487cf"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp2",
+      "status": "held",
+      "ref": "snp2.3#s05",
+      "target": "akusala",
+      "assessment": "candidate_false_negative",
+      "reason": "Pali compound meaning free from evil and matching Sinhala sinless formulation; legitimate lexical concept in negated/absence construction if broad node definition accepts papa.",
+      "exact_pair": true,
+      "receipt_sha256": "4c006abd42bf6b5d95bb5acf3c29e03bb4ae0e3fd108081239ba05106a2cd34c"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp2",
+      "status": "held",
+      "ref": "snp2.7#s25",
+      "target": "dana",
+      "assessment": "ambiguous",
+      "reason": "Ritual sacrifice injunction rendered as giving in Sinhala; not necessarily Buddhist dana. Hold.",
+      "exact_pair": true,
+      "receipt_sha256": "9a33d6a4efe2c3dffb1d07b037fc2a7cab6564240a24c62b8901360191fc4c85"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp3",
+      "status": "held",
+      "ref": "snp3.10#s32",
+      "target": "akusala",
+      "assessment": "ambiguous",
+      "reason": "Pali wrongdoer and Sinhala evil-doer; broad ethical synonym not identical named akusala headword.",
+      "exact_pair": true,
+      "receipt_sha256": "80813141fdb49af0cfdadf45765832930ac8ebbfa617ea45b884a8c67c94ad28"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp3",
+      "status": "held",
+      "ref": "snp3.11#s29",
+      "target": "tanha",
+      "assessment": "correct_hold",
+      "reason": "Sinhala expands greed with craving, Pali uses desirousness/greed rather than explicit tanha.",
+      "exact_pair": true,
+      "receipt_sha256": "0d14a0587ad8c02e52e2a30698b9c7c3ac4dac01e48dd8570a6d710cb16df622"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp4",
+      "status": "held",
+      "ref": "snp4.13#s14",
+      "target": "dana",
+      "assessment": "correct_hold",
+      "reason": "No giving act or named dana in sense; apparent substring/probe noise.",
+      "exact_pair": true,
+      "receipt_sha256": "3335656bcab698f9635380838497b8e3184c2ba7d39727272b8b850bd35619b7"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp4",
+      "status": "held",
+      "ref": "snp4.7#s04",
+      "target": "bhikkhu",
+      "assessment": "correct_hold",
+      "reason": "Sinhala describes former monastic status; Pali verse does not name monk.",
+      "exact_pair": true,
+      "receipt_sha256": "922df43b1b025f357620f1dc7a778f2055082d905d307d7ade8d6865cd2d5126"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp5",
+      "status": "held",
+      "ref": "snp5.1#s28",
+      "target": "buddha",
+      "assessment": "candidate_false_negative",
+      "reason": "Pali sambuddho and Sinhala fully awakened Buddha explicit; conditional prediction, not an accomplished fact.",
+      "exact_pair": true,
+      "receipt_sha256": "8af7f41f304dd4acb9099012b59e7f3d3e7837ebe8830ebff5b19b9ea928a768"
+    },
+    {
+      "book": "snp",
+      "stratum": "snp5",
+      "status": "held",
+      "ref": "snp5.5#s09",
+      "target": "dana",
+      "assessment": "correct_hold",
+      "reason": "No giving; Sinhala text concerns known dhamma and suffering.",
+      "exact_pair": true,
+      "receipt_sha256": "f494f933a55ec0f80e7345fa890a924be25fde55b05e7d059c807bf4bf1b5e57"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp6#s10",
+      "target": "sacca",
+      "assessment": "supported_context",
+      "reason": "Truth in truth-act blessing; does not assert four truths or ordinary propositional proof.",
+      "exact_pair": true,
+      "receipt_sha256": "f49f6fb51aed6b3d5313feb24c7387a57978a28fa1716cac41b01069a4033c61"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp8#s06",
+      "target": "sila",
+      "assessment": "supported",
+      "reason": "Virtue explicitly part of figurative treasure.",
+      "exact_pair": true,
+      "receipt_sha256": "f3a24e1d19efd1525f98be2af818ed406a6572bb35266002d22492bde26e2d8f"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp5#s10",
+      "target": "dhamma",
+      "assessment": "supported",
+      "reason": "Dhamma topic in timely discussion.",
+      "exact_pair": true,
+      "receipt_sha256": "5b77f5155e00cae0c36ecc51da681042d8c1b9c4018789f57d4f4bb6601172ba"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp5#s08",
+      "target": "appamada",
+      "assessment": "supported",
+      "reason": "Heedfulness explicitly named.",
+      "exact_pair": true,
+      "receipt_sha256": "7e22d385a3851314af309db0638c5c45a555c1b5df74532fa35b7a2aad26e946"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp6#s12",
+      "target": "buddha",
+      "assessment": "supported",
+      "reason": "Buddha explicitly named.",
+      "exact_pair": true,
+      "receipt_sha256": "b9514b54e5aeae413611eb797fb212a2787de704dfdb8961a715149f7d7e18d0"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp9#s05",
+      "target": "sukha",
+      "assessment": "supported_context",
+      "reason": "Happiness wished for beings, not claim they have attained happiness.",
+      "exact_pair": true,
+      "receipt_sha256": "386bcb363d4d2b749cbc0e1497b6f6b63e5446d5d0d4dd7a9747d28a37f2eccf"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp2#s08",
+      "target": "training_precepts",
+      "assessment": "supported",
+      "reason": "Training precept explicitly named.",
+      "exact_pair": true,
+      "receipt_sha256": "40a29d3d29d1d53e03612d8f248d695027c8c722b5166ececc1f3b99c5fd3191"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp9#s08",
+      "target": "citta",
+      "assessment": "supported",
+      "reason": "Mind explicit via manasam and Sinhala mind.",
+      "exact_pair": true,
+      "receipt_sha256": "29f7741a56d586aad273e0253b0fbd55e5006bdf8cad371d29f343621ed9869b"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp4#s08",
+      "target": "magga",
+      "assessment": "supported",
+      "reason": "Noble Eightfold Path explicitly named.",
+      "exact_pair": true,
+      "receipt_sha256": "ff29e4634d201ed4aeb2df042dda063df4f3859811f6014ca7e28b85c2abdb33"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "verified",
+      "ref": "khp6#s03",
+      "target": "buddha",
+      "assessment": "supported",
+      "reason": "Buddha explicit in jewel declaration.",
+      "exact_pair": true,
+      "receipt_sha256": "9dcd9d172705441c2b56a9d9ee10552e08f73b218e2ab4dac4c3987a8135f1e9"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp6#s04",
+      "target": "dispassion",
+      "assessment": "candidate_false_negative",
+      "reason": "Viraga literal term and Sinhala separation from passion (within Nibbana description); precise paired variant could be vetted.",
+      "exact_pair": true,
+      "receipt_sha256": "480ffcb8f110bbf95782451d50a125ce33da7d3c56bbbb6316610b7a1aae4219"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp9#s05",
+      "target": "metta",
+      "assessment": "correct_hold",
+      "reason": "Sinhala adds loving-kindness practice annotation; Pali verse expresses wish for happiness, not explicit metta term.",
+      "exact_pair": true,
+      "receipt_sha256": "386bcb363d4d2b749cbc0e1497b6f6b63e5446d5d0d4dd7a9747d28a37f2eccf"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp4#s03",
+      "target": "upekkha",
+      "assessment": "correct_hold",
+      "reason": "Sinhala enumerates neutral feeling; Pali only three feelings. Even Sinhala neutral feeling not unambiguous brahmavihara.",
+      "exact_pair": true,
+      "receipt_sha256": "b1496ccd278f946d5b11c771c428f9d90cf2cafc2d3945ca6511c34fbcf86c7a"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp6#s04",
+      "target": "citta",
+      "assessment": "correct_hold",
+      "reason": "Pali concentrated, Sinhala explanatory mind; not named citta.",
+      "exact_pair": true,
+      "receipt_sha256": "480ffcb8f110bbf95782451d50a125ce33da7d3c56bbbb6316610b7a1aae4219"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp8#s11",
+      "target": "punna",
+      "assessment": "correct_hold",
+      "reason": "Pali refers to this treasure; Sinhala expands merit-treasure, not explicit punna in row.",
+      "exact_pair": true,
+      "receipt_sha256": "c8a4838e3ae24ece2bfd2f531f494e23df664f2e52f56854baf3f411b6c89508"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp6#s10",
+      "target": "identity_view",
+      "assessment": "candidate_false_negative",
+      "reason": "Identity-view canonical term explicitly rendered in both languages; review inflection or matcher, do not auto-promote.",
+      "exact_pair": true,
+      "receipt_sha256": "f49f6fb51aed6b3d5313feb24c7387a57978a28fa1716cac41b01069a4033c61"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp7#s07",
+      "target": "sati",
+      "assessment": "ambiguous",
+      "reason": "Pali recollecting prior kindness explicitly; Sinhala remembering. Not necessarily technical mindfulness as factor.",
+      "exact_pair": true,
+      "receipt_sha256": "ac77e04fb3a267da1d4110e89b71385936c76c940d046422e9fc644964aa4651"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp4#s05",
+      "target": "sanna",
+      "assessment": "correct_hold",
+      "reason": "Sinhala lists aggregates including perception; Pali names five clinging aggregates without individual sanna.",
+      "exact_pair": true,
+      "receipt_sha256": "fc3679f1a1a1045a10e95a6643f89ced879a5228c1e04010f2f62a2b2656f5a6"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp6#s07",
+      "target": "panna",
+      "assessment": "correct_hold",
+      "reason": "Sinhala inserts wisdom explaining renunciation; no explicit panna token in Pali verse.",
+      "exact_pair": true,
+      "receipt_sha256": "271db250834e5e6ba9c043c9b614b949e2b2e519c4da5d9cf36aa45ec812cbef"
+    },
+    {
+      "book": "khp",
+      "stratum": "khp",
+      "status": "held",
+      "ref": "khp9#s02",
+      "target": "sacca",
+      "assessment": "correct_hold",
+      "reason": "Truth not named; possible probe noise.",
+      "exact_pair": true,
+      "receipt_sha256": "7b6dcbcac2add5f6d549da3a77c452133b6cd7d0eaad8b4aab6d403b35e29e73"
+    }
+  ]
+}
