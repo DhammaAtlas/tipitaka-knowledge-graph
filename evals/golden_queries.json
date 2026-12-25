@@ -5107,6 +5107,138 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "eighth-search-wise_attention",
+      "tool": "search_concepts",
+      "args": {
+        "query": "yoniso manasikara"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wise_attention"
+      }
+    },
+    {
+      "id": "eighth-search-unwise_attention",
+      "tool": "search_concepts",
+      "args": {
+        "query": "ayoniso manasikara"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "unwise_attention"
+      }
+    },
+    {
+      "id": "eighth-search-mental_proliferation",
+      "tool": "search_concepts",
+      "args": {
+        "query": "papanca"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "mental_proliferation"
+      }
+    },
+    {
+      "id": "eighth-search-non_proliferation",
+      "tool": "search_concepts",
+      "args": {
+        "query": "nippapanca"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "non_proliferation"
+      }
+    },
+    {
+      "id": "eighth-search-spiritual_urgency",
+      "tool": "search_concepts",
+      "args": {
+        "query": "samvega"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "spiritual_urgency"
+      }
+    },
+    {
+      "id": "eighth-search-seclusion",
+      "tool": "search_concepts",
+      "args": {
+        "query": "viveka"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "seclusion"
+      }
+    },
+    {
+      "id": "eighth-search-knowledge_vision",
+      "tool": "search_concepts",
+      "args": {
+        "query": "nana dassana"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "knowledge_vision"
+      }
+    },
+    {
+      "id": "eighth-search-brahmavihara",
+      "tool": "search_concepts",
+      "args": {
+        "query": "brahmavihara"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "brahmavihara"
+      }
+    },
+    {
+      "id": "eighth-search-ending_taints",
+      "tool": "search_concepts",
+      "args": {
+        "query": "asavakkhaya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "ending_taints"
+      }
+    },
+    {
+      "id": "eighth-search-sensual_craving",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kamatanha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "sensual_craving"
+      }
+    },
+    {
+      "id": "eighth-search-craving_for_becoming",
+      "tool": "search_concepts",
+      "args": {
+        "query": "bhavatanha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "craving_for_becoming"
+      }
+    },
+    {
+      "id": "eighth-search-craving_non_becoming",
+      "tool": "search_concepts",
+      "args": {
+        "query": "vibhavatanha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "craving_non_becoming"
+      }
     }
   ]
 }

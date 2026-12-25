@@ -4,18 +4,65 @@ import {readFile} from 'node:fs/promises';
 import {udItiScopesSi} from './ud-iti-editorial-si.mjs';
 import {editorialDisplay,readingOrder} from './reading-model.mjs';
 
-test('Udāna and Itivuttaka: all 73 verified contextual notes and qualifiers have exact-key Sinhala renderings',async()=>{
- const expectations={ud:35,iti:38};
+const verifiedAdditions={
+  "ud": [
+    {
+      "source_id": "panna",
+      "target_id": "craving_for_becoming",
+      "relation_type": "quells",
+      "sutta_ref": "ud3.10#s10",
+      "editorial_scope": "For one seeing this as it actually is with right wisdom, the discourse says craving for becoming is abandoned. The scope is direct seeing with right wisdom, not intellectual knowledge alone.",
+      "editorial_conditions": [
+        "For one seeing this as it actually is with right wisdom, the discourse says craving for becoming is abandoned. The scope is direct seeing with right wisdom, not intellectual knowledge alone."
+      ],
+      "status": "verified"
+    }
+  ],
+  "iti": [
+    {
+      "source_id": "wise_attention",
+      "target_id": "akusala",
+      "relation_type": "quells",
+      "sutta_ref": "iti16#s02",
+      "editorial_scope": "A trainee attending wisely is described as abandoning unwholesome qualities. The statement concerns this practice, not an automatic result of ordinary attention.",
+      "editorial_conditions": [
+        "A trainee attending wisely is described as abandoning unwholesome qualities. The statement concerns this practice, not an automatic result of ordinary attention."
+      ],
+      "status": "verified"
+    },
+    {
+      "source_id": "wise_attention",
+      "target_id": "kusala",
+      "relation_type": "leads_to",
+      "sutta_ref": "iti16#s02",
+      "editorial_scope": "A trainee attending wisely is described as cultivating wholesome qualities. The discourse identifies wise attention as helpful in training rather than a sole guarantee.",
+      "editorial_conditions": [
+        "A trainee attending wisely is described as cultivating wholesome qualities. The discourse identifies wise attention as helpful in training rather than a sole guarantee."
+      ],
+      "status": "verified"
+    }
+  ]
+};
+
+test('Udāna and Itivuttaka: all 76 verified contextual notes and qualifiers have exact-key Sinhala renderings',async()=>{
+ const expectations={ud:35,iti:38}; // immutable prior-release counts
+ const key=e=>JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref,e.editorial_scope,e.editorial_conditions??[]]);
  const verifiedKeys=new Set();
  let graph;
  try{graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
  for(const [id,count] of Object.entries(expectations)){
   const mirror=JSON.parse(await readFile(new URL('../../release-assets/data/collections/'+id+'.json',import.meta.url),'utf8'));
-  const claims=mirror.edges.filter(e=>e.status==='verified'&&(e.editorial_scope||e.editorial_conditions?.length));
-  assert.equal(claims.length,count);
+  const priorOrCurrent=mirror.edges.filter(e=>e.status==='verified'&&(e.editorial_scope||e.editorial_conditions?.length));
+  const added=verifiedAdditions[id];
+  const known=new Set(added.map(key));
+  const prior=priorOrCurrent.filter(e=>!known.has(key(e)));
+  assert.equal(prior.length,count);
+  const included=priorOrCurrent.filter(e=>known.has(key(e)));
+  assert.ok(included.length===0||included.length===added.length,'no partial release mirror');
+  if(included.length)assert.deepEqual(included.map(key).sort(),added.map(key).sort());
+  const claims=[...prior,...added];
   if(graph){
    const current=graph.edges.filter(e=>e.status==='verified'&&e.sutta_ref?.startsWith(id)&&e.editorial_scope);
-   const key=e=>JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref,e.editorial_scope,e.editorial_conditions??[]]);
    assert.deepEqual(current.map(key).sort(),claims.map(key).sort());
   }
   for(const edge of claims){

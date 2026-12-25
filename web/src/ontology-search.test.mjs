@@ -34,6 +34,19 @@ const expected=[
 
  ['five_faculties','pañcindriya','පස් ඉඳුරු'],['five_powers','pañcabala','පස් බල'],['five_hindrances','pañcanīvaraṇa','පංචනීවරණ'],['stream_entry','sotāpatti','සෝවාන් වීම'],['once_returning','sakadāgāmī','සකෘදාගාමීත්වය'],['good_friendship','kalyāṇamittatā','කල්‍යාණ මිත්‍රත්වය'],['training_precepts','sikkhāpada','ශික්ෂාපද'],['higher_virtue','adhisīla','අධිශීලය'],['higher_mind','adhicitta','අධිචිත්තය'],['non_returning','anāgāmī','අනාගාමීත්වය'],['unconditioned','asaṅkhata','අසංස්කෘතය'],['miserliness','macchariya','මසුරුකම'],
  ["ahirika", "ahirika", "පවට ලජ්ජා නැති බව"],["anottappa", "anottappa", "පවට බිය නැති බව"],["unwholesome_roots", "akusalamūla", "අකුසල මූල"],["wholesome_roots", "kusalamūla", "කුසල මූල"],["generosity", "cāga", "ත්‍යාගය"],["determination", "adhiṭṭhāna", "අධිෂ්ඨානය"],["gratitude", "kataññutā", "කළගුණ දන්නා බව"],["contentment", "santuṭṭhi", "ලද දැයින් සතුටු වීම"],["patimokkha", "pātimokkha", "ප්‍රාතිමෝක්ෂය"],["immeasurables", "appamaññā", "අප්‍රමාණ්‍යය"],["learnedness", "bāhusacca", "බහුශ්‍රැතභාවය"],["uposatha_observance", "uposatha", "පෙහෙවස්"],
+ ["wise_attention", "yoniso manasikara", "යෝනිසෝ මනසිකාරය"],
+ ["unwise_attention", "ayoniso manasikara", "අයෝනිසෝ මනසිකාරය"],
+ ["mental_proliferation", "papanca", "ප්‍රපංචය"],
+ ["non_proliferation", "nippapanca", "ප්‍රපංච රහිත බව"],
+ ["spiritual_urgency", "samvega", "සංවේගය"],
+ ["seclusion", "viveka", "විවේකය"],
+ ["knowledge_vision", "nana dassana", "ඥානදර්ශනය"],
+ ["brahmavihara", "brahmavihara", "බ්‍රහ්මවිහාරය"],
+ ["ending_taints", "asavakkhaya", "ආස්‍රවක්ෂය"],
+ ["sensual_craving", "kamatanha", "කාමතෘෂ්ණාව"],
+ ["craving_for_becoming", "bhavatanha", "භවතෘෂ්ණාව"],
+ ["craving_non_becoming", "vibhavatanha", "විභවතෘෂ්ණාව"],
+
 ];
 test('promoted and added canonical headwords remain searchable in all scripts',()=>{
  for(const [id,roman,sinhala] of expected){

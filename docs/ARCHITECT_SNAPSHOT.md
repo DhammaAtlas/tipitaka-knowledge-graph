@@ -183,18 +183,18 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 |---|---:|
 | Canonical books (partial scope is possible) | 12 |
 | Physical collection shards | 88 |
-| Verified connected nodes | 16,335 |
-| Verified edges | 26,115 |
+| Verified connected nodes | 16,347 |
+| Verified edges | 26,220 |
 | Structural edges | 15,899 |
-| Lexical mentions | 9,185 |
-| Semantic claim receipts | 1,031 |
-| Distinct directed semantic triples | 625 |
-| Distinct semantic supporting receipts | 898 |
+| Lexical mentions | 9,284 |
+| Semantic claim receipts | 1,037 |
+| Distinct directed semantic triples | 631 |
+| Distinct semantic supporting receipts | 902 |
 | Exact bilingual receipts | 14,543 |
-| Quarantined candidates | 18,341 |
-| Canonical entities | 143 |
+| Quarantined candidates | 18,400 |
+| Canonical entities | 155 |
 | Contextual phrases | 82 |
-| Cross-text hubs | 159 |
+| Cross-text hubs | 167 |
 | Hubs in all indexed canonical books | 12 |
 | Hubs in all indexed physical collections | 0 |
 | Isolated exported nodes | 0 |

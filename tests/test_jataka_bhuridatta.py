@@ -32,8 +32,8 @@ class BhuridattaTest(unittest.TestCase):
         graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
         b=report['collections']['jat-22-6']
         self.assertEqual(b['receipt_count'],199)
-        self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],143)
-        self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],143*199)
+        self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],155)
+        self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],155*199)
         rows={r['id']:r for r in build_jataka_maha_bhuridatta(self.raw)['segments']}
         claims=[e for e in graph['edges'] if e['sutta_ref'] in rows and e['relation_type'] not in ('mentions','part_of')]
         self.assertEqual(len(claims),9)
