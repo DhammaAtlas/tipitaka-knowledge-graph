@@ -18,7 +18,9 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v136 ([PR #44](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/44)). 30 reviewed Sinhala explanations for existing Theragāthā claims, coverage 84/148. Corpus unchanged at 27,792 verified links and 15,634 exact receipts. 369/369 live grounding, 301 routes, Worker 750,962 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51815157834) · [Editorial review](docs/THERAGATHA_EDITORIAL_PARITY.md).
+**Latest verified live release:** Site v137 ([PR #45](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/45)). Mahāniddesa chapter 1, 69 new exact bilingual receipts and 201 verified links, including 12 scoped claims. Total 27,993 links, 15,703 receipts; 372/372 live grounding and 304 routes. Worker 753,521 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51825843974) · [Source scope](docs/MAHANIDDESA_KAMA_SCOPE.md).
+
+**Prior verified UI release:** Site v136 ([PR #44](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/44)). 30 reviewed Sinhala explanations for existing Theragāthā claims, coverage 84/148. Corpus unchanged at 27,792 verified links and 15,634 exact receipts. 369/369 live grounding, 301 routes, Worker 750,962 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51815157834) · [Editorial review](docs/THERAGATHA_EDITORIAL_PARITY.md).
 
 **Prior verified ontology release:** Site v135 ([PR #43](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/43)). 167 canonical concepts, +194 verified links including six scoped semantic claims; 27,792 links, 1,062 semantic receipts, 15,634 exact bilingual receipts and 178 cross-text hubs. 369/369 live grounding, 301 routes, Worker 747,484 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51804960123) · [Ontology review](docs/ONTOLOGY_167_REVIEW.md).
 
