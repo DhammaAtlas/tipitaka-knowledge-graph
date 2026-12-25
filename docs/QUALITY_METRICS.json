@@ -3568,5 +3568,152 @@
       "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_3065d66e66788191964274bb4bebf1d9",
       "completed_at": "2026-12-24T23:05:36.471873+00:00"
     }
+  },
+  "udana_itivuttaka_editorial_parity_release": {
+    "collection": "ui_quality",
+    "unit": "ud-iti-editorial-parity",
+    "name": "Udāna and Itivuttaka Sinhala editorial scope parity",
+    "completion_kind": "ui_bilingual_quality",
+    "completed_at": "2026-12-25T02:42:47.445536+00:00",
+    "last_ingestion_completed_at": "2026-12-24T23:05:36.471873+00:00",
+    "last_corpus_unit": "kn-ja-22-bhuridatta",
+    "verified_edges": 25389,
+    "semantic_claims": 1008,
+    "cross_text_hubs": 158,
+    "hubs_in_all_released_canonical_books": 12,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 14031,
+    "canonical_lexical_targets": 143,
+    "contextual_entities": 82,
+    "physical_shards": 86,
+    "canonical_books": 12,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "asset_tree": "309683b5b6b7c2c490d344c34241cd6f7620bd1c",
+    "release_mirror_tree": "309683b5b6b7c2c490d344c34241cd6f7620bd1c",
+    "public_asset_commit": "f4955e379cc31fcb43366a49f2f1e8b1dc4c8566",
+    "asset_commit": "ad421390998a1c8b769864787ddd17f37f938bb2",
+    "manifest_sha256": "2b947b400176a932e4258dc361fea64b78a9f5cc0c3493590d4e3b35de6c3fde",
+    "report_sha256": "587b855aee2c3b6301fe2ddded859f3f7bcc9d989a22135ff343695835fc1142",
+    "verified_graph_sha256": "d54d7d2aa8bbd14598e24d25213c46eb43cc920907c9f6c15005e6b612589858",
+    "worker_sha256": "3ca0162b2e4ae61524dc153d7d0c67da01c18c03a07e67fce2c25433cced116f",
+    "worker_raw_bytes": 1233641,
+    "worker_gzip_bytes": 732606,
+    "worker_gzip_delta": 3372,
+    "gzip_bytes": {
+      "web_core": 21662,
+      "mcp_core": 14331,
+      "worker": 732606
+    },
+    "headroom": {
+      "web_core": 0.669464111328125,
+      "mcp_core": 0.854217529296875,
+      "worker": 0.3629513043478261
+    },
+    "worker_budget_utilization": 0.6370486956521739,
+    "code_commit": "8d0c9b6c05e730ee0e0684105972d02200e967ce",
+    "code_tree": "55c9540fdea04d5e7a131c5bcb639b3ff8990848",
+    "feature_ci_run_id": 51706728931,
+    "feature_ci_job_id": 159840809205,
+    "pull_request_ci_run_id": 51706734875,
+    "pull_request_ci_job_id": 159840829983,
+    "ci_run_id": 51710223711,
+    "ci_job_id": 159852366880,
+    "pull_request": 36,
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_5a0574b0bed881918db30d01ba8d57b3",
+    "site_source_commit": "085d9c76283d6a4dd70a11764566509e02c857e0",
+    "site_deployment": "appgdep_6b2dd7ca15a48191a5cc5a27e6f9607e",
+    "site_deployed_at": "2026-12-25T02:41:24.862292+00:00",
+    "site_archive_bytes": 737136,
+    "site_archive_sha256": "46218d7746a4ed4dff83f26214755fc980671c404f4cb0c22487fe93f2778b00",
+    "site_storage_bytes": 1239040,
+    "site_storage_sha256": "sha256:7c7328d83eb512e9f88e5b8a1c1d91295142e8ee23109e718658c351cf474895",
+    "live_asset_count": 284,
+    "live_assets_verified": 284,
+    "mandatory_exact_live_routes": 287,
+    "normalized_html_entrypoints": 2,
+    "anonymous_assets_verified": 285,
+    "anonymous_asset_tree": {
+      "public_and_code_tree": "309683b5b6b7c2c490d344c34241cd6f7620bd1c",
+      "files_each": 285,
+      "public_raw_routes_exact": 285,
+      "code_raw_routes_exact": 285
+    },
+    "local_tests": {
+      "python": 224,
+      "web": 335,
+      "mcp": 27,
+      "sharding": 7,
+      "native_helpers": 9
+    },
+    "unit_tests_passed": 602,
+    "hosted_python_tests_passed": 224,
+    "grounding": {
+      "local_passed": 331,
+      "live_passed": 331,
+      "total": 331,
+      "receipt_occurrences_checked": 773
+    },
+    "live_alias_acceptance": "108/108 exact ranked aliases; broad Dukkha 86 collections, 582 edges, 294 samples, 59,378 compact UTF-8 bytes.",
+    "live_validation": {
+      "total_routes": 289,
+      "mandatory_exact": 287,
+      "both_html_normalized_exact": true,
+      "mcp_queries": 331,
+      "receipt_occurrences": 773,
+      "alias_queries": 108,
+      "dukkha_comparison_collections": 86,
+      "dukkha_samples": 294,
+      "dukkha_budget_proof_sha256": "1c3eaccb99b7593defa9dcb2a1f37d0fc610b95780afe3c837f18a9292ed16f8"
+    },
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Actual live public Udāna dossier: ignorance → conditioned formations, ud1.1#s02; newly localized Sinhala scope shown (first step in forward dependent-arising formula), exact BJT Sinhala first then Pāli, source links kn-ud/0-9/sinh and /pali. Pāli switch Pāli first with optional editorial original lane; English restored exact editorial note. SVG fallback, 1363/1363 viewport width, no horizontal overflow. Native WebGL CI passed separately.",
+      "public_native_3d": false
+    },
+    "adding_corpus_units": false,
+    "source_data_changed": false,
+    "ontology_changed": false,
+    "corpus_queue_changed": false,
+    "rotation_advanced": true,
+    "rotation_next_index": 0,
+    "total_quarantined": 17808,
+    "prior_verified_edges_unchanged": 25389,
+    "prior_receipts_unchanged": 14031,
+    "source_data_scope": "Presentation-only, 55 new exact-key Sinhala explanatory notes. No source quote, edge, ontology, queue leaf or verification-gate alteration. Second-pass AI fidelity review; not independent human specialist certification.",
+    "editorial_scope_coverage": {
+      "udana": {
+        "before": 10,
+        "after": 35,
+        "total": 35
+      },
+      "itivuttaka": {
+        "before": 8,
+        "after": 38,
+        "total": 38
+      },
+      "all": {
+        "before": 564,
+        "after": 619,
+        "total": 1008,
+        "pending": 389
+      },
+      "newly_localized": 55
+    },
+    "prior_release": {
+      "code_commit": "63a5eb543cb1ee2418fe35f8e15f6ad1c0c4885d",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_e4e9faabca648191a922eecc81d1046b",
+      "completed_at": "2026-12-25T01:06:18.425005+00:00"
+    }
   }
 }
