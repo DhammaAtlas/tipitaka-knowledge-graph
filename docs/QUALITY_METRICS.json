@@ -5397,5 +5397,137 @@
       "before_missing_therigatha": 95,
       "after_missing_therigatha": 75
     }
+  },
+  "mahaniddesa_duttha_release": {
+    "collection": "mnd-3",
+    "unit": "kn-mn-3",
+    "name": "Mahāniddesa · Duṭṭhaṭṭhakasuttaniddesa",
+    "completion_kind": "ingest_next_pending_leaf",
+    "completed_at": "2026-12-26T20:21:57.383738+00:00",
+    "last_ingestion_completed_at": "2026-12-26T20:21:57.383738+00:00",
+    "last_corpus_unit": "kn-mn-3",
+    "verified_edges": 28571,
+    "semantic_claims": 1102,
+    "cross_text_hubs": 184,
+    "hubs_in_all_released_canonical_books": 10,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 15862,
+    "canonical_lexical_targets": 179,
+    "contextual_entities": 82,
+    "physical_shards": 93,
+    "canonical_books": 13,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "asset_tree": "3b7aa966f04777ba2d5ca7a82176c5c2835e532e",
+    "release_mirror_tree": "3b7aa966f04777ba2d5ca7a82176c5c2835e532e",
+    "public_asset_commit": "abf2568d27951e5a252ba3e8c6d26ee4795a4e50",
+    "asset_commit": "2d6a1c4edcc76540903b16d41ad4934ed180621d",
+    "manifest_sha256": "5e09b331c7a37442f499970807dd117a20cbc47d5eba8330587ca86b20d5a0f2",
+    "report_sha256": "e044844637ca203cf6836fb39665771caedbd821b39a780217e9c234f975bea0",
+    "verified_graph_sha256": "ec06435036d259d9e6b278a2fc6c87eb1ba41e4e475a2a9b536c24135d6b2d91",
+    "worker_sha256": "93dd0d119e24496f5b3887a89960fc756a74c4ac6ce5c49a37c4a900289cf5b0",
+    "worker_raw_bytes": 1273223,
+    "worker_gzip_bytes": 760799,
+    "worker_gzip_delta": 1696,
+    "gzip_bytes": {
+      "web_core": 23916,
+      "mcp_core": 16347,
+      "worker": 760799
+    },
+    "headroom": {
+      "web_core": 0.63507080078125,
+      "mcp_core": 0.833709716796875,
+      "worker": 0.338435652173913
+    },
+    "worker_budget_utilization": 0.661564347826087,
+    "code_commit": "3657b8776fa958f019ab0d8db024d153165fa156",
+    "code_tree": "701a1cf1f3af694e57d6b6ab72d8754605e110e0",
+    "feature_ci_run_id": 51999787821,
+    "feature_ci_job_id": 160780189095,
+    "pull_request_ci_run_id": 51999793230,
+    "pull_request_ci_job_id": 160777071086,
+    "ci_run_id": 52001880696,
+    "ci_job_id": 160783817323,
+    "pull_request": 49,
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_57e1a42c36608191a334f3f4d8f9eafa",
+    "site_source_commit": "93b5dc963b06bfd8dd716493f54b566c0e07fb6b",
+    "site_deployment": "appgdep_6b3020e133408191b1f6f8a4b12210dd",
+    "site_deployed_at": "2026-12-26T20:17:48.772383Z",
+    "site_archive_bytes": 765484,
+    "site_archive_sha256": "64309319f1a2ad2a66ac6a0cca4326df8619cd2bfa48f44e187960868665be0e",
+    "site_storage_bytes": 1280000,
+    "site_storage_sha256": "acd3c8a35856c642a21f02a7d754cecdefa9d080528640b21eb83c326932c537",
+    "anonymous_asset_tree": {
+      "public_and_code_tree": "3b7aa966f04777ba2d5ca7a82176c5c2835e532e",
+      "files_each": 306,
+      "public_raw_routes_exact": 306,
+      "code_raw_routes_exact": 306
+    },
+    "anonymous_assets_verified": 306,
+    "live_asset_count": 305,
+    "live_assets_verified": 305,
+    "mandatory_exact_live_routes": 308,
+    "normalized_html_entrypoints": 2,
+    "local_tests": {
+      "python": 258,
+      "web": 368,
+      "mcp": 28,
+      "sharding_and_frame": 16
+    },
+    "unit_tests_passed": 670,
+    "hosted_python_tests_passed": 258,
+    "grounding": {
+      "local_passed": 381,
+      "live_passed": 381,
+      "total": 381,
+      "receipt_occurrences_checked": 808
+    },
+    "live_alias_acceptance": "180/180 exact ranked aliases; broad Dukkha 93 collections, 653 edges, 295 samples, 60,661 compact UTF-8 bytes.",
+    "live_validation": {
+      "total_routes": 310,
+      "mandatory_exact": 308,
+      "both_html_normalized_exact": true,
+      "mcp_queries": 381,
+      "receipt_occurrences": 808,
+      "alias_queries": 180,
+      "dukkha_comparison_collections": 93,
+      "dukkha_samples": 295,
+      "dukkha_budget_proof_sha256": "23de407117726de6b74fd9a5bff788746c362d2f4499fe2e2de7988b2b85bac9"
+    },
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Managed live SVG fallback: mnd3.4#s02 in SI/EN/PI, exact 47-6 URLs, 904 Sinhala and 745 Pāli characters with ordered language, width 1363/1363. Keyboard selected akusala conditions jati; localized editorial scope/condition and exact bilingual receipt present. Native exact main CI green.",
+      "public_native_3d": false
+    },
+    "ontology_changed": false,
+    "corpus_queue_changed": true,
+    "adding_corpus_units": true,
+    "rotation_advanced": true,
+    "rotation_next_index": 1,
+    "prior_verified_edges_unchanged": 28398,
+    "prior_receipts_unchanged": 15817,
+    "source_data_changed": true,
+    "total_quarantined": 20145,
+    "source_data_scope": "Third Mahāniddesa chapter only: 45 native 1:1 receipts, 8 root verses and 2 quoted verses; 107 mentions, 13 reviewed fingerprint claims with qualifiers. All prior graph reconstructed byte-identically. 16 ambiguous lexical senses explicitly held. Exact deferred-receipt regression expanded to 3 separately pinned attestations; zero eager full shard check unchanged.",
+    "prior_release": {
+      "code_commit": "8bb96138a25662d41deb1a3eb0180bf3f507bcb0",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_441615ddeb8c8191abaa05fa732a4b5f",
+      "completed_at": "2026-12-26T18:34:01.143804+00:00"
+    },
+    "new_verified_edges": 173,
+    "new_receipts": 45,
+    "new_verified_mentions": 107,
+    "new_scoped_semantic_claims": 13,
+    "new_quarantined_candidates": 172
   }
 }
