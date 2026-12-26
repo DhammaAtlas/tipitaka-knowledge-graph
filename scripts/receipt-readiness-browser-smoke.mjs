@@ -16,14 +16,17 @@ const wire=JSON.parse(await readFile(new URL('web/dist/data/core_graph.json',roo
 const core=decodeViewerCore(wire),graph=JSON.parse(await readFile(new URL('graph/verified_graph.json',root)));
 const focus='identity_view',indexed=core.entity_attestations[focus];
 // Keep the independently enumerated exact fixture, including the new native
-// Duṭṭhaṭṭhaka attestation. No additional full collection may be eagerly fetched.
-assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1});
-const indexedCount=3;
+// Duṭṭhaṭṭhaka and Suddhaṭṭhaka attestations. No additional full collection may be eagerly fetched.
+assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3});
+const indexedCount=6;
 const exactAttestations=graph.edges.filter(e=>e.relation_type==='mentions'&&e.target_id===focus&&e.status==='verified').map(e=>[e.sutta_ref,graph.record_metadata[e.sutta_ref].collection,graph.anchors[e.sutta_ref]]);
 assert.deepEqual(exactAttestations,[
  ['snp2.1#s10','snp-2','kn-snp-2/1-3'],
  ['thig104.7#s03','thig-6','kn-thig/20-3'],
- ['mnd3.4#s02','mnd-3','kn-mn/47-6']
+ ['mnd3.4#s02','mnd-3','kn-mn/47-6'],
+ ['mnd4.3#s02','mnd-4','kn-mn/59-2'],
+ ['mnd4.5#s04','mnd-4','kn-mn/63-2'],
+ ['mnd4.8#s02','mnd-4','kn-mn/68-5']
 ]);
 const packId='snp-2',ref='snp2.1#s10';
 const edge=graph.edges.find(e=>e.target_id===focus&&e.sutta_ref===ref&&e.status==='verified');

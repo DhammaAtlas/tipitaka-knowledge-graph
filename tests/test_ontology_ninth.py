@@ -13,12 +13,12 @@ def historical_graph(g):
     from test_ontology_tenth import pre_tenth_graph
     g=pre_tenth_graph(g)
     # Keep the exact prior release cohort while independently testing new book scope.
-    later={k for k,v in g['record_metadata'].items() if v['collection'] in ('mnd','mnd-2','mnd-3')}
-    g['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd1','mnd2','mnd3'))]
+    later={k for k,v in g['record_metadata'].items() if v['collection'] in ('mnd','mnd-2','mnd-3','mnd-4')}
+    g['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd1','mnd2','mnd3','mnd4'))]
     g['edges']=[e for e in g['edges'] if e['sutta_ref'] not in later]
     g['anchors']={k:v for k,v in g['anchors'].items() if k not in later}
     g['record_metadata']={k:v for k,v in g['record_metadata'].items() if k not in later}
-    g['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd','mnd-2','mnd-3')}
+    g['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd','mnd-2','mnd-3','mnd-4')}
     g['nodes']=[n for n in g['nodes'] if n['id'] not in IDS]
     g['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS]
     return g
@@ -37,7 +37,7 @@ class NinthOntologyTests(unittest.TestCase):
         self.assertEqual(len(CANONICAL_TERMS),179)
         self.assertEqual(self.report['node_tiers'],{'canonical':179,'contextual_phrase':82})
         for k,expected in EXPECTED.items():
-            actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd1.','mnd2.','mnd3.'))}
+            actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd1.','mnd2.','mnd3.','mnd4.'))}
             self.assertEqual(actual,set(expected),k)
             for ref in expected:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
         self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':'අනුපාදානො','sinhala':'උපාදාන'},'nonclinging'),(True,False))

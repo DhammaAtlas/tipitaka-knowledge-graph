@@ -37,10 +37,10 @@ class DutthaTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 def pre_duttha_graph(g):
- old=dict(g);old['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd3')]
- old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd3.')]
- for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith('mnd3.')}
- old['collections']={k:v for k,v in g['collections'].items() if k!='mnd-3'}
+ old=dict(g);old['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd3','mnd4'))]
+ old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith(('mnd3.','mnd4.'))]
+ for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith(('mnd3.','mnd4.'))}
+ old['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-3','mnd-4')}
  return old
 
 class DutthaGraphTests(unittest.TestCase):

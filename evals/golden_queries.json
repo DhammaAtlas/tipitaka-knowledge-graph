@@ -5690,6 +5690,59 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "mnd4-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd4.1#s01",
+        "collection": "mnd-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd4.1#s01",
+        "anchor": "kn-mn/57-4"
+      }
+    },
+    {
+      "id": "mnd4-contact-feeling",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "contact",
+        "to_concept": "feeling",
+        "collection": "mnd-4",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "contact",
+          "conditions",
+          "feeling",
+          "mnd4.5#s06"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "mnd4-path-quells-ignorance",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "ignorance",
+        "collection": "mnd-4",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "quells",
+          "ignorance",
+          "mnd4.8#s02"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

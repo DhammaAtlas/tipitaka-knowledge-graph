@@ -184,3 +184,13 @@ SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term i
 SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in (
     'mnd3.5#s01','mnd3.5#s02','mnd3.6#s01','mnd3.6#s03','mnd3.6#s05','mnd3.8#s02',
 )})
+
+# Suddhaṭṭhaka: ritual/sectarian routes are not the noble path; attributed
+# speech uses dhamma as qualities, not the canonical teaching.
+SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term in (
+    ('mnd4.1#s05','magga'),('mnd4.3#s14','dhamma'),
+    ('mnd4.4#s04','magga'),('mnd4.5#s03','magga'),('mnd4.5#s07','magga'),
+)})
+SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in (
+    'mnd4.4#s02','mnd4.4#s04','mnd4.5#s03','mnd4.5#s06','mnd4.5#s07',
+)})
