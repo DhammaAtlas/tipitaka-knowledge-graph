@@ -22,3 +22,11 @@ test('156 real arc curves retain exact references, independent alpha, two nonpic
  const c=b.line.geometry.attributes.color;assert.ok(Math.abs(c.array[64*4+3]-.2)<1e-5);assert.equal(c.array[3],.5);assert.equal(b.glow.geometry.index.count,156*20*3*6);
  const scene=new THREE.Scene();scene.add(b.group);b.dispose();b.dispose();assert.equal(scene.children.length,0);
 });
+
+test('summary arc interpolates gold to book tint at exact idle and active alpha',()=>{
+ const curve=new THREE.CubicBezierCurve3(new THREE.Vector3(0,0,0),new THREE.Vector3(1,1,0),new THREE.Vector3(2,1,0),new THREE.Vector3(3,0,0));
+ const batch=createFilamentBatch(THREE,[{e:{id:'arc',color:'#4E9AA8'},curve,weight:.5,opacity:.24}],{color:'#D4AF37'});
+ const values=batch.line.geometry.attributes.color.array,a=new THREE.Color('#D4AF37'),b=new THREE.Color('#4E9AA8');
+ for(const [x,y] of [[values[0],a.r],[values[1],a.g],[values[2],a.b],[values[252],b.r],[values[253],b.g],[values[254],b.b],[values[3],.24]])assert.ok(Math.abs(x-y)<1e-6);
+ batch.records[0].mat.opacity=.88;assert.ok(batch.commit());assert.ok(Math.abs(values[255]-.88)<1e-6);batch.dispose();
+});

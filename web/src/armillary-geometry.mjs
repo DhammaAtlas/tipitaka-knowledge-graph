@@ -5,7 +5,7 @@ const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
 const GOLD = '#D4AF37';
 
 export const ARMILLARY_PALETTE = Object.freeze({
-  gold: GOLD, pearl: '#F5DDA5', warm: '#F0E7D8', dim: '#A7803B',
+  gold: GOLD, pearl: '#F5DE96', warm: '#F0E7D8', dim: '#A7803B',
 });
 
 export function centralRadius(nodes, positions) {
@@ -71,11 +71,11 @@ function engraved(THREE, radius, material, tilt) {
 // All rings are non-pickable and
 // registered for explicit disposal by the caller. Three tilted circles and
 // inset engraving are independent from the true evidence links.
-export function createArmillary(THREE, radius, {portal=false}={}) {
+export function createArmillary(THREE, radius, {portal=false,color=GOLD}={}) {
   const group = new THREE.Group();
-  const mat = new THREE.LineBasicMaterial({color:GOLD,transparent:true,opacity:portal?.42:.58,depthWrite:false});
-  const fine = new THREE.LineBasicMaterial({color:'#F5DDA5',transparent:true,opacity:.48,depthWrite:false});
-  const bandMat = new THREE.MeshPhongMaterial({color:'#C6A25A',specular:'#F5DDA5',shininess:72,side:THREE.DoubleSide,transparent:true,opacity:.23,depthWrite:false});
+  const mat = new THREE.LineBasicMaterial({color,transparent:true,opacity:portal?.42:.58,depthWrite:false});
+  const fine = new THREE.LineBasicMaterial({color:portal?color:'#F5DE96',transparent:true,opacity:.48,depthWrite:false});
+  const bandMat = new THREE.MeshPhongMaterial({color:portal?color:'#C6A25A',specular:'#F5DDA5',shininess:72,side:THREE.DoubleSide,transparent:true,opacity:.23,depthWrite:false});
   const tilts = portal ? [[.13,0,.5],[.7,.45,.5],[-.6,.3,.3]] : [[0,0,0],[.72,.3,.6],[-.67,.46,-.44]];
   tilts.forEach((tilt,i)=>{
     const r=radius*(1+i*.10);
@@ -91,8 +91,8 @@ export function createArmillary(THREE, radius, {portal=false}={}) {
 
 // A thin Fresnel rim gives the translucent golden planet appearance without
 // a texture, second renderer or expensive per-frame post-processing.
-export function createBookGlass(THREE, geometry, radius, {portal=false}={}) {
-  const uniforms={gold:{value:new THREE.Color(GOLD)},opacity:{value:1}};
+export function createBookGlass(THREE, geometry, radius, {portal=false,color=GOLD}={}) {
+  const uniforms={gold:{value:new THREE.Color(color)},opacity:{value:1}};
   const material = new THREE.ShaderMaterial({
     uniforms, transparent:true, depthWrite:false, side:THREE.FrontSide,
     // Evaluate rim and specular highlight per vertex; interpolation keeps

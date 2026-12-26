@@ -3,13 +3,10 @@ import {canonicalGroups,canonicalId,scopePacks} from './canonical-books.mjs';
 import {portalCoordinates} from './armillary-geometry.mjs';
 
 const TAU=2*Math.PI,GOLDEN=Math.PI*(3-Math.sqrt(5));
-const HERITAGE_COLORS=['#E9B75C','#55C6B3','#D87963','#A5C672','#71C5ED','#C8A0DB','#E29B71','#EEA7B6','#80D2CE','#B8A1F1','#E7D395','#E39978'];
-// Keep the established museum palette stable as new books are inserted.
-const HERITAGE_BOOKS=['dhp','ud','iti','snp','vv','khp','thag','thig','bv','cp','jat','pv'];
+export const JEWEL_BOOK_COLORS=Object.freeze({dhp:'#E5B84B',ud:'#4E9AA8',iti:'#C9684B',snp:'#5B9E7D',jat:'#D69E4E',thag:'#C48B5C',thig:'#B87382',mnd:'#6E7EB8',khp:'#9BA8B4',vv:'#8BA86B',pv:'#B8864E',bv:'#5C9E9A',cp:'#9478B0'});
 export function bookGalaxyColor(id,groups){
- const known=HERITAGE_BOOKS.indexOf(id);
- if(known>=0)return HERITAGE_COLORS[known];
- const extra=groups.filter(g=>!HERITAGE_BOOKS.includes(g.id)).findIndex(g=>g.id===id);
+ if(JEWEL_BOOK_COLORS[id])return JEWEL_BOOK_COLORS[id];
+ const extra=groups.filter(g=>!JEWEL_BOOK_COLORS[g.id]).findIndex(g=>g.id===id);
  return `hsl(${((extra+1)*137.507764)%360}, 52%, 66%)`;
 }
 export const DEFAULT_HUB_LABEL_LIMIT=12;
@@ -91,7 +88,7 @@ export function galaxyOverview(graph,showContext=false){
  }
  const center=hubs.filter(n=>supports.get(n.id).size>=2).sort((a,b)=>a.id.localeCompare(b.id));
  const point=(x,y,z)=>({x,y,z});
- const body=(n,p,g)=>{nodes.set(n.id,{...n,galaxy:g?.id,galaxyColor:g?.color});positions.set(n.id,p);};
+ const body=(n,p,g)=>{nodes.set(n.id,{...n,galaxy:g?.id,galaxyColor:g?bookGalaxyColor(g.id,groups):undefined});positions.set(n.id,p);};
  const core=center.filter(n=>coreRank(n.id)<999).sort((a,b)=>coreRank(a.id)-coreRank(b.id));
  const peripheral=center.filter(n=>coreRank(n.id)===999);
  core.forEach((n,i)=>{
@@ -134,7 +131,7 @@ export function galaxyOverview(graph,showContext=false){
    const seen=center.filter(n=>(supports.get(n.id).get(g.id)??0)>0).sort((a,b)=>Number(b.id==='nibbana')-Number(a.id==='nibbana')||supports.get(b.id).get(g.id)-supports.get(a.id).get(g.id)||a.id.localeCompare(b.id)).slice(0,OVERVIEW_ARCS_PER_BOOK);
    // Only representative concept/book attestation aggregates are drawn in the idle overview.
    // The actual per-concept receipt count and complete verified graph remain unchanged.
-   for(const [index,n] of seen.entries())filaments.push({id:'attestation:'+g.id+':'+n.id,source_id:n.id,target_id:id,color:index===0?'#DDB75E':g.color,count:supports.get(n.id).get(g.id),arcIndex:index,book:g.id});
+   for(const [index,n] of seen.entries())filaments.push({id:'attestation:'+g.id+':'+n.id,source_id:n.id,target_id:id,color:bookGalaxyColor(g.id,groups),count:supports.get(n.id).get(g.id),arcIndex:index,book:g.id});
  });
  const edges=graph.edges.filter(e=>isSemantic(e,graph)&&nodes.has(e.source_id)&&nodes.has(e.target_id));
  return {...graph,nodes,edges,positions,filaments,decorations,galaxyFrame:frame};

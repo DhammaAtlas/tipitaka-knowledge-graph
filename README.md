@@ -330,6 +330,8 @@ claude mcp add --transport http --scope user tipitaka-public https://dhammapada-
 
 Use Streamable HTTP, not the legacy SSE transport. The endpoint is public and stateless with no account required. All four tools accept a collection and a limit (10 by default, at most 50). Directed paths follow asserted semantic predicates only; a browsing path may travel backwards without reversing the predicate. An empty result identifies the indexed collections and does not establish that a text or concept is absent from the Tipiṭaka. The Site viewer reads the original source directly for inline quotations. See [MCP setup and deployment](mcp/README.md) or the client docs for [Codex](https://developers.openai.com/learn/docs-mcp) and [Claude Code](https://code.claude.com/docs/en/mcp).
 
+[Post-growth health audit and reproducible quarantine diagnostics](docs/POST_GROWTH_HEALTH_AUDIT.md).
+
 ## What “verified” means
 
 Every accepted connection cites an exact indexed verse or segment and verifies verbatim Pāli and Sinhala from the pinned source rows; genuine range receipts preserve their full extent. Bilingual lexicon rules accommodate curated stems, inflections and equivalents without rewriting the receipt. A mention attests a term, not a doctrinal relationship. Only reviewed compound forms and context-checked Classical Sinhala equivalents can extend the matcher. Semantic relations are narrower and require verse-specific rules for the relationship itself. Ambiguity stays in the review file.

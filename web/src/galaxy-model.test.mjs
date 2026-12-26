@@ -177,3 +177,9 @@ test('heritage palette retains established colors and supplies distinct new gala
  assert.equal(new Set(expanded.map(g=>bookGalaxyColor(g.id,expanded))).size,expanded.length);
  assert.deepEqual(prior.map(g=>bookGalaxyColor(g.id,expanded)),prior.map(g=>bookGalaxyColor(g.id,prior)));
 });
+
+test('canonical 13 jewel palette is exact and independent of insertion order',async()=>{
+ const {bookGalaxyColor,JEWEL_BOOK_COLORS}=await import('./galaxy-model.mjs');
+ const expected={dhp:'#E5B84B',ud:'#4E9AA8',iti:'#C9684B',snp:'#5B9E7D',jat:'#D69E4E',thag:'#C48B5C',thig:'#B87382',mnd:'#6E7EB8',khp:'#9BA8B4',vv:'#8BA86B',pv:'#B8864E',bv:'#5C9E9A',cp:'#9478B0'};
+ assert.deepEqual(JEWEL_BOOK_COLORS,expected);for(const [book,color] of Object.entries(expected))assert.equal(bookGalaxyColor(book,[]),color);
+});

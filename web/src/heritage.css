@@ -140,9 +140,40 @@ a{color:#a6ccbb}a:hover{color:#d1f2e2}
 .sacred[data-view-mode=galaxy] .scene-label[data-emphasis=book]{font-family:"Cormorant Garamond","Noto Sans Sinhala",serif;font-weight:700;font-size:16px;color:#FFF2D4;text-shadow:0 1px 3px #030201,0 2px 8px #000}
 .sacred[data-view-mode=galaxy] .scene-label[data-emphasis=bridge]{color:#FFF3CD}
 .sacred[data-view-mode=galaxy] .scene-label[lang=si],.sacred[data-view-mode=galaxy] .scene-label[lang="pi-Sinh"]{font-family:"Noto Sans Sinhala",system-ui,sans-serif}
-@media(max-width:640px){.masthead .header-mcp{display:none}}
+
 
 .sacred[data-filter-open=true] .heritage-hud,.sacred[data-menu-open=true] .heritage-hud{display:none}
 
 .portal-return{position:absolute;z-index:5;left:var(--gutter);top:calc(var(--gutter) + 76px);padding:.45rem .75rem;min-height:36px;color:var(--parchment);border:1px solid #a285518c;background:#211b14ee;border-radius:7px;font-size:.83rem;pointer-events:auto}
 @media(max-width:640px){.portal-return{top:calc(var(--gutter) + 104px);min-height:30px;font-size:.75rem;padding:.27rem .52rem}}
+
+/* Size against real viewport, including translated controls and scrollable drawers. */
+.masthead{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,max-content)}
+.masthead>*{min-width:0;max-width:100%}
+.masthead .header-controls{flex-wrap:wrap;max-width:100%;justify-content:flex-end}
+.masthead .command-launch{width:100%;min-width:0;max-width:100%}
+.masthead .command-launch input{width:100%;min-width:0}
+.legend.heritage-hud{box-sizing:border-box;max-width:calc(100% - 2*var(--gutter) - 220px);overflow-wrap:anywhere}
+.inspector,.filter-drawer{box-sizing:border-box;max-width:calc(100% - 2*var(--gutter))}
+.inspector-scroll{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .masthead{grid-template-columns:minmax(0,1fr) minmax(0,max-content)}
+ .masthead .header-controls{max-width:210px}
+ .legend.heritage-hud{max-width:calc(100% - 2*var(--gutter));right:var(--gutter)}
+}
+
+.sacred .interactive-svg-link:hover,.sacred .interactive-svg-link:focus-visible{opacity:.88}
+.sacred .portal-return{max-width:calc(100% - 2*var(--gutter));white-space:normal}
+
+/* Mobile keeps an actual, keyboard-accessible MCP launcher in the header. */
+@media(max-width:640px){
+ :root{--bar-top:112px}
+ .masthead .header-controls{max-width:215px;gap:3px;display:flex;flex-wrap:wrap}
+ .masthead .header-mcp{display:flex;flex:0 0 auto;order:-1;min-width:0}
+ .masthead .header-mcp .mcp-launch{min-width:38px;max-width:52px;min-height:34px;padding:.22rem .38rem}
+ .masthead .header-mcp .mcp-label-wide{display:none}
+ .masthead .header-mcp .mcp-label-compact{display:inline}
+ .masthead .header-controls .language-buttons{margin-left:auto}
+ .masthead .header-controls :is(.filter-launch,.menu-launch,.inspector-toggle){min-height:32px}
+ .portal-return{top:calc(var(--gutter) + var(--bar-top))}
+}

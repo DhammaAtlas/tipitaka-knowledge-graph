@@ -29,9 +29,9 @@ const liberationTerms=new Set(['nibbana','liberation','ending_suffering','vimutt
 const relationColor=e=>liberating.has(e.relation_type)||liberationTerms.has(e.target_id)&&e.relation_type==='leads_to'?TEAL:causal.has(e.relation_type)&&(sufferingTerms.has(e.source_id)||sufferingTerms.has(e.target_id))?TERRACOTTA:GOLD;
 const bridge=(n,data)=>n.type==='Concept'&&!isContextual(n)&&canonicalAttestationCount(data,n.id)>=3;
 export const sacredColor=(n,data)=>{
- if(n.galaxyHub)return ARMILLARY_PALETTE.pearl;
- if(bridge(n,data)||n.type==='Collection')return GOLD;
+ if(n.galaxyHub||n.galaxyColor&&n.type!=='Collection')return ARMILLARY_PALETTE.gold;
  if(n.galaxyColor)return n.galaxyColor;
+ if(bridge(n,data)||n.type==='Collection')return GOLD;
  if(['Collection','Vagga','Sutta'].includes(n.type))return AMBER;
  if(isContextual(n))return LAVENDER;
  return TEAL;
@@ -224,9 +224,9 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
           const geo=new THREE.BufferGeometry().setFromPoints(points),mat=new THREE.LineBasicMaterial({color:'#D7B16A',transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending});
           parts.push(geo,mat);orbitMaterials.push({mat,opacity});const line=new THREE.LineLoop(geo,mat);line.raycast=()=>{};ownedWorld.add(line);
         }
-        const centerMat=haloMat.clone();centerMat.color.set('#DFAB42');centerMat.opacity=.48;parts.push(centerMat);const centralGlow=new THREE.Sprite(centerMat);centralGlow.scale.set(470,360,1);centralGlow.position.set(0,0,-35);centralGlow.raycast=()=>{};ownedWorld.add(centralGlow);
+        const centerMat=haloMat.clone();centerMat.color.set('#D4AF37');centerMat.opacity=.48;parts.push(centerMat);const centralGlow=new THREE.Sprite(centerMat);centralGlow.scale.set(470,360,1);centralGlow.position.set(0,0,-35);centralGlow.raycast=()=>{};ownedWorld.add(centralGlow);
         orbitMaterials.push({mat:centerMat,opacity:.48});
-        const nucleusMat=haloMat.clone();nucleusMat.color.set('#F0BD58');nucleusMat.opacity=.36;parts.push(nucleusMat);const nucleus=new THREE.Sprite(nucleusMat);nucleus.scale.setScalar(178);nucleus.position.set(0,0,-19);nucleus.raycast=()=>{};ownedWorld.add(nucleus);orbitMaterials.push({mat:nucleusMat,opacity:.36});
+        const nucleusMat=haloMat.clone();nucleusMat.color.set('#F5DE96');nucleusMat.opacity=.36;parts.push(nucleusMat);const nucleus=new THREE.Sprite(nucleusMat);nucleus.scale.setScalar(178);nucleus.position.set(0,0,-19);nucleus.raycast=()=>{};ownedWorld.add(nucleus);orbitMaterials.push({mat:nucleusMat,opacity:.36});
       }
       for(const e of data.filaments??[]){
         const a=data.positions.get(e.source_id),b=data.positions.get(e.target_id);
@@ -237,7 +237,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
           new THREE.Vector3(a.x+dx*.22-dy/d*offset,a.y+dy*.22+dx/d*offset,a.z+80),
           new THREE.Vector3(a.x+dx*.76-dy/d*offset*.62,a.y+dy*.76+dx/d*offset*.62,b.z+45),
           new THREE.Vector3(b.x,b.y,b.z));
-        const weight=Math.min(1,Math.log2(1+e.count)/10),opacity=.28+weight*.48;
+        const weight=Math.min(1,Math.log2(1+e.count)/10),opacity=.24;
         filamentEntries.push({e,curve,weight,opacity});
       }
       filamentBatch=createFilamentBatch(THREE,filamentEntries,{color:ARMILLARY_PALETTE.gold});
@@ -354,8 +354,8 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     else delete host.current.dataset.galaxyFitCommitted;
     const refreshFilaments=()=>{for(const {mat,opacity,e} of filamentMaterials){
         const selectedId=live.current.selected?.kind==='node'?live.current.selected.id:null;
-        const highlighted=e&&(e.source_id===selectedId||e.target_id===selectedId||e.source_id===hoveredId||e.target_id===hoveredId);
-        mat.opacity=highlighted?Math.min(1,opacity*1.65):focusSet.active?opacity*.21:e?.dim?opacity*.18:opacity;
+        const highlighted=e&&(live.current.selected?.id===e.id||e.source_id===selectedId||e.target_id===selectedId||e.source_id===hoveredId||e.target_id===hoveredId);
+        mat.opacity=highlighted?(opacity===.24?.88:.15):focusSet.active?opacity*.21:e?.dim?opacity*.18:opacity;
       }filamentBatch?.commit();};
     ownedHost.dataset.graphDataDigests=String(Number(ownedHost.dataset.graphDataDigests??0)+1);
     g.graphData({nodes,links}).showNavInfo(false).enableNodeDrag(mode!=='galaxy').optimizeLinkRendering(mode==='galaxy').linkResolution(mode==='galaxy'?4:6).linkDirectionalArrowResolution(mode==='galaxy'?5:8).enablePointerInteraction(mode!=='galaxy')
@@ -388,12 +388,12 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
           const decor=data.decorations?.get(n.id);
           const shellRadius=portal?portalExtent:orbitRadius(decor);
           if(shellRadius){
-            const glaze=createBookGlass(THREE,glassGeometry,shellRadius,{portal});
+            const glaze=createBookGlass(THREE,glassGeometry,shellRadius,{portal,color:sacredColor(n,data)});
             group.add(glaze.mesh);parts.push(...glaze.resources);glaze.setDim(dim);glazes.set(n.id,glaze);if(portal)glaze.mesh.scale.setScalar(shellRadius*portalScale);
             host.current.dataset.bookGlazes=String(glazes.size);
           }
           if(decor?.count){
-            const nucleus=new THREE.Sprite(glowMaterial('#fff3d2'));nucleus.scale.setScalar(decor.radius*.72);nucleus.visible=!dim;nucleus.raycast=()=>{};group.add(nucleus);
+            const nucleus=new THREE.Sprite(glowMaterial(portal?sacredColor(n,data):'#fff3d2'));nucleus.scale.setScalar(decor.radius*.72);nucleus.visible=!dim;nucleus.raycast=()=>{};group.add(nucleus);
             if(halo)group.remove(halo);halo=nucleus;
           }
         }
@@ -822,7 +822,7 @@ function GalaxyMap({data,language,pick,onHover,selected}){
   <svg viewBox={[-rx,-ry,2*rx,2*ry].join(' ')} aria-label={t(language,'graphRegion')}>
    {(data.filaments??[]).map(e=>{
     const [x,y]=show(e.source_id),[a,b]=show(e.target_id);
-    return <path key={e.id} d={`M${x} ${y} Q${(x+a)*.46} ${(y+b)*.54} ${a} ${b}`} stroke={e.color} fill="none" opacity={e.dim?".18":".52"} role="button" tabIndex="0" aria-label={label(data.nodes.get(e.source_id),language)+" → "+label(data.nodes.get(e.target_id),language)+" · "+t(language,"arcAttestations",{count:e.count})} className="interactive-svg-link" onClick={()=>pick("attestation",e.id)} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();pick("attestation",e.id);}}}/>;
+    return <g key={e.id}><defs><linearGradient id={`arc-${e.id}`} gradientUnits="userSpaceOnUse" x1={x} y1={y} x2={a} y2={b}><stop offset="0%" stopColor="#D4AF37"/><stop offset="100%" stopColor={e.color}/></linearGradient></defs><path d={`M${x} ${y} Q${(x+a)*.46} ${(y+b)*.54} ${a} ${b}`} stroke={`url(#arc-${e.id})`} fill="none" opacity={selected?.kind==='node'&&(selected.id===e.source_id||selected.id===e.target_id)?".88":e.dim?".05":".24"} role="button" tabIndex="0" aria-label={label(data.nodes.get(e.source_id),language)+" → "+label(data.nodes.get(e.target_id),language)+" · "+t(language,"arcAttestations",{count:e.count})} className="interactive-svg-link" onClick={()=>pick("attestation",e.id)} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();pick("attestation",e.id);}}}/></g>;
    })}
    {data.edges.filter(e=>spot(e.source_id)&&spot(e.target_id)).map(e=>{const [x,y]=show(e.source_id),[a,b]=show(e.target_id),d=`M${x} ${y} Q${(x+a)*.48+8} ${(y+b)*.48-8} ${a} ${b}`;return <g key={e.id}>
      <path d={d} stroke={relationColor(e)} fill="none" opacity={selected?.kind==='edge'&&selected.id===e.id?1:.56} pointerEvents="none"/>

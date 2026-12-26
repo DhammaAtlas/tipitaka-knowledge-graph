@@ -32,12 +32,14 @@ socket.addEventListener('message',async e=>{const m=JSON.parse(e.data);if(m.meth
 
 await command('Page.enable');await command('Page.bringToFront');await command('Fetch.enable',{patterns:[{urlPattern:prefix+'*'}]});await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
 const noOverflow=()=>evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1 && [...document.querySelectorAll('.inspector-scroll,.filter-drawer:not([hidden])')].every(e=>e.scrollWidth<=e.clientWidth+1)");
+const viewportBounds=()=>evaluate(`(()=>{const selectors='.masthead,.site-id,.site-id h1,.site-id .eyebrow,.header-controls,.header-controls button,.command-launch,.command-launch input,.heritage-hud,.camera-tools,.camera-tools button,.portal-return,.filter-drawer,.inspector';return [...document.querySelectorAll(selectors)].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>({selector:e.className||e.tagName,rect:e.getBoundingClientRect().toJSON()})).filter(({rect:r})=>r.width>0&&r.height>0&&(r.left<-.5||r.top<-.5||r.right>innerWidth+.5||r.bottom>innerHeight+.5));})()`);
+const requiredHeaderControls=()=>evaluate(`(()=>{const selectors=['.site-id h1','.command-launch input','.header-mcp>.mcp-launch','.filter-launch','.menu-launch','.inspector-toggle','.language-buttons','.camera-tools','.heritage-hud'];const missing=selectors.filter(selector=>{const e=document.querySelector(selector);return !e||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden'||e.getBoundingClientRect().width<=0||e.getBoundingClientRect().height<=0});const buttons=[...document.querySelectorAll('.header-controls button')].filter(e=>e.getClientRects().length&&!e.closest('dialog'));const overlap=buttons.flatMap((e,i)=>buttons.slice(i+1).filter(b=>{const a=e.getBoundingClientRect(),c=b.getBoundingClientRect();return a.left<c.right-.5&&a.right>c.left+.5&&a.top<c.bottom-.5&&a.bottom>c.top+.5}).map(b=>[e.textContent,b.textContent]));return {missing,overlap};})()`);
 const englishLeak=()=>evaluate(`(()=>{const excluded='.language-buttons,blockquote[lang=si],blockquote[lang="pi-Sinh"],.inspector-secondary-names';const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';const found=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){const e=n.parentElement;if(e&&!e.closest(excluded)&&visible(e)&&/\\p{Script=Sinhala}/u.test(n.nodeValue))found.push(n.nodeValue.trim());}for(const e of document.querySelectorAll('[aria-label],[placeholder],[title],select option,select optgroup')){if(e.closest(excluded)||(!visible(e)&&!visible(e.closest('select')??e)))continue;for(const str of [e.getAttribute('aria-label'),e.getAttribute('placeholder'),e.getAttribute('title'),e.tagName==='OPTION'||e.tagName==='OPTGROUP'?e.label:null])if(str&&/\\p{Script=Sinhala}/u.test(str))found.push(str);}return found.slice(0,20)})()`);
 const labelState=(expected=null)=>evaluate('('+readBrowserLabels.toString()+')('+JSON.stringify(expected)+')');
 // Wait for the *rendered* coordinate system and active language, not merely
 // viewport emulation/React state. Strict actual DOM bounds are asserted below.
 const settledLayout=lang=>`(()=>{const layer=document.querySelector('.scene-label-layer');if(!layer)return false;const rect=layer.getBoundingClientRect(),d=layer.dataset,els=[...layer.querySelectorAll('.scene-label')];return Number(d.layoutWidth)===Math.floor(rect.width)&&Number(d.layoutHeight)===Math.floor(rect.height)&&d.layoutLocale===${JSON.stringify(lang)}&&els.length>0&&els.every(e=>e.lang===${JSON.stringify(lang)})})()`;
-const dimensions=[[1440,900,false],[1920,1080,false],[390,844,true]];
+const dimensions=[[1280,800,false],[1366,768,false],[1440,900,false],[1920,1080,false],[390,844,true]];
 const langs=[['en','en',0],['sinhala','si',1],['pali','pi-Sinh',2]];
 const records=[];
 const performanceRecords=[];
@@ -96,6 +98,20 @@ try{
  assert.ok(Object.values(batched).every(Number.isFinite)&&batched.calls>0&&batched.triangles>0);
  console.log('Native renderer.info and verified canonical orb batch',JSON.stringify(batched));
 
+ // Confirm opening and typing global search does not trigger title or body shards.
+ const shardRequestCount=()=>evaluate("performance.getEntriesByType('resource').filter(e=>/\\/data\\/(titles|collections)\\//.test(new URL(e.name).pathname)).length");
+ const beforeSearch=await shardRequestCount();
+ await evaluate("document.querySelector('.command-launch input').click()");
+ await wait("Boolean(document.querySelector('.command-input'))&&document.activeElement===document.querySelector('.command-input')");
+ await command('Input.insertText',{text:'nibbana'});
+ await wait("document.querySelector('.command-results')?.dataset.searchQuery==='nibbana'");
+ await new Promise(r=>setTimeout(r,350));
+ assert.equal(await shardRequestCount(),beforeSearch,'global search must not fetch any unrequested title/body shard');
+ console.log('Global search zero-unrequested-shard regression PASS');
+ // Explicit visible close control; this check is about network fan-out, not native dialog cancel semantics.
+ await evaluate("document.querySelector('.command-dialog .command-heading button').click()");
+ await wait("!document.querySelector('.command-dialog[open]')");
+
 
  for(const [width,height,mobile] of dimensions){
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await wait("window.innerWidth==="+width);
@@ -113,7 +129,11 @@ try{
    assert.equal(await evaluate("document.querySelector('#heritage-menu-heading').textContent"),t(language,'menu'));assert.equal(await evaluate('getComputedStyle(document.querySelector(".heritage-hud")).display'),'none');
    assert.equal(await evaluate("document.querySelector('.journey-list button').textContent"),localizedJourney(JOURNEYS[0],language).title);if(language==='en')assert.deepEqual(await englishLeak(),[]);
    assert.ok(await noOverflow(),width+' '+language);
+   assert.deepEqual(await viewportBounds(),[],width+' '+language+' menu bounds');
    await evaluate("document.querySelector('#heritage-menu-drawer .filter-heading button').click()");
+   assert.deepEqual(await viewportBounds(),[],width+' '+language+' macro bounds');
+   assert.deepEqual(await requiredHeaderControls(),{missing:[],overlap:[]},width+' '+language+' visible controls');
+   await evaluate("document.querySelector('.inspector-toggle').click()");await wait("document.querySelector('.sacred').dataset.inspecting==='true'");await new Promise(r=>setTimeout(r,300));assert.deepEqual(await viewportBounds(),[],width+' '+language+' inspector bounds');await evaluate("document.querySelector('.inspector-toggle').click()");await wait("document.querySelector('.sacred').dataset.inspecting==='false'");await new Promise(r=>setTimeout(r,300));
    records.push({width,language,labels:lab.count,bookLabels:lab.book,bridgeLabels:lab.bridge});
   }
   if(width===1920){
@@ -251,6 +271,14 @@ try{
  console.log('physical book galaxy and real headings PASS',await evaluate('document.querySelector("[data-book-dossier=dhp] .book-heading-list").children.length'));
  await wait("document.querySelector('.scene').dataset.armillaryView==='portal'&&document.querySelector('.scene').dataset.galaxyFitCommitted==='true'&&Number(document.querySelector('.scene').dataset.bookGlazes)===1&&Number(document.querySelector('.scene').dataset.armillaryRings)===3");
  assert.equal(await evaluate("document.querySelector('.portal-return').textContent"),'← '+t('en','backFullCosmos'));
+ assert.equal(await evaluate("document.querySelectorAll('.portal-return,.cosmos-breadcrumb').length"),1);
+ for(const [language,htmlLang,index] of langs.slice(1)){
+   await evaluate("document.querySelectorAll('.language-buttons button')["+index+"].click()");await wait("document.documentElement.lang==="+JSON.stringify(htmlLang));
+   assert.equal(await evaluate("document.querySelectorAll('.book-heading-list bdi').length"),0);
+   assert.equal(await evaluate("document.querySelector('.portal-return').textContent"),'← '+t(language,'backFullCosmos'));
+   assert.deepEqual(await viewportBounds(),[]);
+ }
+ await evaluate("document.querySelectorAll('.language-buttons button')[0].click()");await wait("document.documentElement.lang==='en'");
  assert.ok((await labelState()).nonoverlap);
  const portalPerformance=await finishProbe('native-book-portal-click','interaction',{selectionId:'dhp',durationMs:2500});
  assert.equal(portalPerformance.webglCanvas,true);assert.equal(portalPerformance.view,'portal');
@@ -282,6 +310,24 @@ try{
  await physicalClick('.portal-return');
  await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&!document.querySelector('.portal-return')&&document.querySelector('.sacred').dataset.inspecting==='false'");
  await assertPersistent(bookSerial,'return from Jātaka portal');
+ await motion(false);
+ await physicalClick('button.scene-label[data-label-id="node:galaxy:pv"]',{holdMs:350,probe:{durationMs:2500,selectionId:'pv'}});
+ await wait("document.querySelector('[data-book-dossier=pv] .book-heading-list li')&&Number(document.querySelector('.sacred').dataset.loadingParts)===0&&document.querySelector('.scene').dataset.armillaryView==='portal'");
+ const pvPerformance=await finishProbe('native-petavatthu-portal-click','interaction',{selectionId:'pv',durationMs:2500});
+ assert.equal(pvPerformance.webglCanvas,true);assert.equal(pvPerformance.view,'portal');
+ await assertPersistent(bookSerial,'Petavatthu portal and title shards');
+ await motion(true);await physicalClick('.portal-return');
+ await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&!document.querySelector('.portal-return')&&document.querySelector('.sacred').dataset.inspecting==='false'");
+ await assertPersistent(bookSerial,'return from Petavatthu portal');
+ await motion(false);
+ await physicalClick('button.scene-label[data-label-id="node:galaxy:mnd"]',{holdMs:350,probe:{durationMs:2500,selectionId:'mnd'}});
+ await wait("document.querySelector('[data-book-dossier=mnd] .book-heading-list li')&&Number(document.querySelector('.sacred').dataset.loadingParts)===0&&document.querySelector('.scene').dataset.armillaryView==='portal'");
+ const mndPerformance=await finishProbe('native-mahaniddesa-portal-click','interaction',{selectionId:'mnd',durationMs:2500});
+ assert.equal(mndPerformance.webglCanvas,true);assert.equal(mndPerformance.view,'portal');
+ await assertPersistent(bookSerial,'Mahāniddesa portal and title shards');
+ await motion(true);await physicalClick('.portal-return');
+ await wait("document.querySelector('.scene').dataset.armillaryView==='cosmos'&&!document.querySelector('.portal-return')&&document.querySelector('.sacred').dataset.inspecting==='false'");
+ await assertPersistent(bookSerial,'return from Mahāniddesa portal');
  console.log('Armillary macro/portal, top-left breadcrumb, actual Escape key PASS');
  await openMacro();
  const before=Number(await evaluate('document.querySelector(".scene").dataset.cameraDistance'));

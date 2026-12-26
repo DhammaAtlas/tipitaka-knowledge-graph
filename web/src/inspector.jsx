@@ -140,12 +140,11 @@ export default function InspectorPanel({
    <div className="inspector-scroll" ref={inspectorScroll}>
      <ConceptHeader {...{node,edge,data,books,language}}/>
      {!node&&!edge&&pendingSelection&&<section className="inspector-identity" aria-busy="true"><h3>{label(pendingSelection.heading,language)||pendingSelection.id}</h3></section>}
-     {(galaxyDossier||selectedAttestation)&&<button type="button" className="cosmos-breadcrumb" onClick={backToCosmos}>← {tx('backFullCosmos')}</button>}
      {galaxyDossier&&<section className="book-dossier" data-book-dossier={galaxyDossier.group.id}>
        <h3>{canonicalName(galaxyDossier.group,language)}</h3>
        <p>{tx('bookReceiptSummary',{receipts:galaxyDossier.summary.receipts,suttas:galaxyDossier.summary.suttas})} · {tx('verifiedLinks',{count:galaxyDossier.summary.edges})}</p>
        <h4>{tx('allBookChapters')}</h4>
-       <ul className="book-heading-list">{galaxyDossier.headings.map(n=><li key={n.id}><button type="button" onClick={()=>selectHeading(n.id)}>{label(n,language)} <bdi>{n.id}</bdi></button></li>)}</ul>
+       <ul className="book-heading-list">{galaxyDossier.headings.map(n=><li key={n.id}><button type="button" onClick={()=>selectHeading(n.id)}>{label(n,language)} {language==='en'&&<bdi>{n.id}</bdi>}</button></li>)}</ul>
      </section>}
      {selectedAttestation&&<section className="book-dossier" data-attestation-summary={selectedAttestation.book} data-attestation-concept={selectedAttestation.concept} data-attestation-count={selectedAttestation.count}>
        <h3>{tx('attestedLinks')}</h3><p>{tx('indexedAttestations',{count:selectedAttestation.count})}</p>
