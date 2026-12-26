@@ -5,6 +5,8 @@ import re
 import csv
 from pathlib import Path
 from urllib.request import urlopen
+from urllib.error import HTTPError
+from time import sleep
 from ingest_mahaniddesa import build_mahaniddesa_kama
 from ingest_mahaniddesa_guha import build_mahaniddesa_guha
 from ingest_udana import build_udana
@@ -37,12 +39,28 @@ def dump(path, obj):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
+def fetch_pinned_source(url):
+    # Only explicit upstream service-capacity/transient gateway responses may
+    # retry. No alternate hosts, redirects beyond urllib's ordinary behavior,
+    # authentication retries, or hash relaxation. Four attempts, bounded delay.
+    delays=(2,8,20)
+    for attempt in range(len(delays)+1):
+        try:
+            with urlopen(url,timeout=60) as response:
+                return response.read()
+        except HTTPError as exc:
+            if exc.code not in (502,503,504) or attempt==len(delays):
+                raise
+            print(f'Pinned source transient HTTP {exc.code}; retry {attempt+1}/{len(delays)} after {delays[attempt]}s',flush=True)
+            exc.close()
+            sleep(delays[attempt])
+
+
 def read_raw(name, fetch=False):
     path,digest=INPUTS[name]
     f=RAW/name
     if fetch and not f.exists():
-        with urlopen(f'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/{PIN}/{path}',timeout=60) as response:
-            raw=response.read()
+        raw=fetch_pinned_source(f'https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/{PIN}/{path}')
     else:
         raw=f.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=digest:

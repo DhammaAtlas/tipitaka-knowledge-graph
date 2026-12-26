@@ -20,3 +20,7 @@ The six physical Therīgāthā shards have **660 held candidates**: 659 bilingua
 No candidate was promoted, and neither global thresholds nor local rules were relaxed. A future ontology/semantic slot can evaluate formatting-aware lexical probes against negative controls separately.
 
 Independent bilingual reading compared all 20 scope pairs against exact BJT Pāli and Sinhala receipts, found no material fidelity errors, and corrected the Sinhala rendering of Mittākāḷī to preserve the retroflex consonant.
+
+## CI transport reliability follow-up
+
+The initial feature check and its single identical retry both stopped before corpus processing with upstream HTTP 503 (`Backend.max_conn reached`); the original PR check succeeded. The source fetcher now retries only 502/503/504, at the same pinned URL, after bounded delays of 2, 8 and 20 seconds. A final failure remains fatal. Authentication/access errors and hash mismatches fail immediately; bytes are saved only after the same SHA-256 validation. The tests cover exact recovery, exhausted retry, 401/403/404/429 refusal, and wrong-body rejection. No change was made to the BJT pin, expected bytes, or graph verification.
