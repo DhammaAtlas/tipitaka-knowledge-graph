@@ -15,7 +15,16 @@ const debug=process.env.TIPITAKA_CDP??'http://127.0.0.1:9317/';
 const wire=JSON.parse(await readFile(new URL('web/dist/data/core_graph.json',root)));
 const core=decodeViewerCore(wire),graph=JSON.parse(await readFile(new URL('graph/verified_graph.json',root)));
 const focus='identity_view',indexed=core.entity_attestations[focus];
-assert.deepEqual(indexed,{'snp-2':1,'thig-6':1});
+// Keep the independently enumerated exact fixture, including the new native
+// Duṭṭhaṭṭhaka attestation. No additional full collection may be eagerly fetched.
+assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1});
+const indexedCount=3;
+const exactAttestations=graph.edges.filter(e=>e.relation_type==='mentions'&&e.target_id===focus&&e.status==='verified').map(e=>[e.sutta_ref,graph.record_metadata[e.sutta_ref].collection,graph.anchors[e.sutta_ref]]);
+assert.deepEqual(exactAttestations,[
+ ['snp2.1#s10','snp-2','kn-snp-2/1-3'],
+ ['thig104.7#s03','thig-6','kn-thig/20-3'],
+ ['mnd3.4#s02','mnd-3','kn-mn/47-6']
+]);
 const packId='snp-2',ref='snp2.1#s10';
 const edge=graph.edges.find(e=>e.target_id===focus&&e.sutta_ref===ref&&e.status==='verified');
 assert.ok(edge);
@@ -82,14 +91,14 @@ try{
    const previous=await evaluate('performance.timeOrigin'),before=fullRequests.length;
    await command('Page.navigate',{url:new URL('?node='+focus+'&lang='+locale,base).href});
    await wait("performance.timeOrigin>"+previous+" && document.documentElement.lang==="+JSON.stringify(htmlLang)+" && document.querySelector('.galaxy-fallback') && document.querySelector('[data-concept-explorer=identity_view]') && document.querySelector('.inspector-availability')?.dataset.receiptAvailability==='unloaded'");
-   assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.indexedReceipts"),'2');
+   assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.indexedReceipts"),String(indexedCount));
    assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.availableReceipts"),'0');
-   assert.equal(await evaluate("document.querySelector('.inspector-coverage').textContent"),t(locale,'receiptCoverage',{indexed:2,loaded:0}));
+   assert.equal(await evaluate("document.querySelector('.inspector-coverage').textContent"),t(locale,'receiptCoverage',{indexed:indexedCount,loaded:0}));
    assert.ok(await evaluate("document.querySelector('.inspector-availability').textContent.includes("+copy(locale,'receiptAwaitingLoad')+")"));
    assert.ok(await evaluate("!document.querySelector('.inspector-passage').textContent.includes("+copy(locale,'noReceipt')+")"));
    await scrollToReceipt();assert.ok(await noOverflow(),width+' '+locale);
    assert.equal(fullRequests.length,before,'deep-linked attestation must not eagerly load a full shard');
-   records.push({width,locale,indexed:2,available:0,state:'unloaded',zeroOverflow:true});
+   records.push({width,locale,indexed:indexedCount,available:0,state:'unloaded',zeroOverflow:true});
   }
  }
  // Deliberately hold the exact chosen pack request. Show actual in-flight state.
@@ -112,7 +121,7 @@ try{
  await evaluate("document.querySelector("+JSON.stringify(bookSelector+' button')+").click()");
  await wait("document.querySelector('.inspector-availability')?.dataset.receiptAvailability==='ready' && document.querySelector('[data-receipt-ref]')?.dataset.receiptRef==="+JSON.stringify(ref));
  await wait("document.querySelector('.inspector-passage blockquote[lang=si]') && document.querySelector('.inspector-passage blockquote[lang=\"pi-Sinh\"]')");
- assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.indexedReceipts"),'2');
+ assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.indexedReceipts"),String(indexedCount));
  assert.equal(await evaluate("document.querySelector('.inspector-availability').dataset.availableReceipts"),'1');
  // SourceLinks uses the native /sinh route (not /sinhala). For each language
  // require exact ordered hrefs, labels and original bilingual passage bytes.
