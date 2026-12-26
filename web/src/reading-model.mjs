@@ -1,5 +1,6 @@
 import {mndScopesSi} from './mnd-editorial-si.mjs';
 import {thagScopesSi} from './thag-editorial-si.mjs';
+import {thigScopesSi} from './thig-editorial-si.mjs';
 import {ninthScopesSi} from './ontology-ninth-editorial-si.mjs';
 import {vessantaraScopesSi} from './vessantara-editorial-si.mjs';
 import {ummaggaScopesSi} from './ummagga-editorial-si.mjs';
@@ -183,6 +184,7 @@ const conditionsSi=Object.freeze({
 const scopesSi=Object.freeze({
   ...mndScopesSi,
   ...thagScopesSi,
+  ...thigScopesSi,
   ...snpKhpScopesSi,
   ...udItiScopesSi,
   ...khandahalaScopesSi,
