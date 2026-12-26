@@ -1,0 +1,11 @@
+# Mahāniddesa: chapter 3, Duṭṭhaṭṭhakasuttaniddesa
+
+Candidate, not a release until all gates and live verification are complete.
+
+- Pinned BJT source `kn-mn.json` at Path Nirvana revision `0e53332d94648a5a9a57c2cf54fa3dfd22556486`, SHA-256 `b40d398bc61c97341ec542f537cc2b6661d927e9d6eeedc7d07663efb72a0876`. Same immutable source file as chapters 1 and 2; no existing source pin changed.
+- Scope: source pages 42–56, printed pages 86–114, third chapter heading 42:5, closing 56:5, following fourth chapter heading 57:1. Exact 45 bilingual substantive rows, eight root verses, two quoted verses, 35 exposition prose rows. No asymmetric range was present; no text reconstructed or translated to fill an abbreviation.
+- Section counts: 5, 5, 7, 7, 5, 5, 6, 5. Native anchors first `kn-mn/42-8`, last `kn-mn/56-2`. Exclude eight abridged repetitions, eight attribution transitions and one repeated lemma; preserve source abridgements within substantive prose (including 47:1).
+- Every receipt is identified by the local stable exposition/segment ID, not a fabricated CST reference. Use all 179 existing canonical targets; reviewed fingerprints and explicit conditions independently govern semantic links, not mere co-occurrence.
+- Semantic review: 13 directed claims. The quote at 48:0 concerns personally cultivated path and extinction of defilements, not bodily death. The analysis at 47:6 links defiling unwholesome states to renewed existence, birth, aging, death and painful results, while specifying they have been broken in the liberated monk. The analysis at 53:0 explicitly describes the removal of lust, hatred, delusion, anger and conceit by wisdom, and wrong view by right view. The conceit taxonomy at 54:0 names pleasure as one condition; not every feeling necessarily gives rise to conceit.
+- Held 16 receipt-specific ambiguous lexical senses: sectarian doctrine/path, birth lineage, occupation, skill rather than moral wholesomeness, or views denoted by dhamma. All remaining bilingual-only mismatches stay quarantined; no global matcher loosened.
+- Exact localized Sinhala editorial renderings are separate from the source receipts and use the existing bilingual display. No raw BJT source texts or derived verbatim passages are committed to Git or hosted assets.

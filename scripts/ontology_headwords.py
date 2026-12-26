@@ -171,3 +171,16 @@ SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref 
  'mnd2.1#s07','mnd2.1#s18','mnd2.2#s02','mnd2.2#s08','mnd2.2#s14','mnd2.2#s15',
  'mnd2.4#s28','mnd2.5#s04','mnd2.5#s06','mnd2.6#s07','mnd2.7#s08','mnd2.8#s02','mnd2.8#s05','mnd2.8#s13')})
 SENSE_OVERLAP[('mnd2.3#s02','kamma')]='reviewed_lexical_sense_overlap'
+
+# Duṭṭhaṭṭhaka scope-specific lexical judgment. These are actual paired
+# attestations in the source, but the sense is sectarian views/path, expertise
+# (rather than moral wholesomeness), lineage, or occupational activity.
+SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term in (
+    ('mnd3.2#s04','magga'),('mnd3.2#s04','dhamma'),
+    ('mnd3.3#s05','jati'),('mnd3.3#s05','kamma'),('mnd3.3#s06','kusala'),
+    ('mnd3.4#s05','jati'),('mnd3.4#s06','kusala'),
+    ('mnd3.6#s05','magga'),('mnd3.7#s05','jati'),('mnd3.7#s05','kamma'),
+)})
+SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in (
+    'mnd3.5#s01','mnd3.5#s02','mnd3.6#s01','mnd3.6#s03','mnd3.6#s05','mnd3.8#s02',
+)})

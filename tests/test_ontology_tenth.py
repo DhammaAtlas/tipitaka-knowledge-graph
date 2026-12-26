@@ -19,6 +19,8 @@ EXPECTED={
 'right_mindfulness':['mnd1.3#s11'],'five_clinging_aggregates':['khp4#s05']}
 CLAIMS={('mnd2.4#s04',s,t,'described_as') for s,t in [('first_jhana','piti'),('second_jhana','piti'),('third_jhana','upekkha'),('fourth_jhana','sati')]}
 def pre_tenth_graph(g):
+    from test_mahaniddesa_duttha import pre_duttha_graph
+    g=pre_duttha_graph(g)
     old=dict(g)
     old['nodes']=[n for n in g['nodes'] if n['id'] not in IDS]
     old['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS]
@@ -39,7 +41,7 @@ class TenthOntologyTests(unittest.TestCase):
         self.assertEqual(len(CANONICAL_TERMS),179)
         self.assertEqual(self.report['node_tiers'],{'canonical':179,'contextual_phrase':82})
         for k,refs in EXPECTED.items():
-            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k},set(refs),k)
+            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith('mnd3.')},set(refs),k)
             for ref in refs:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
         for key,pa,si in [('form_lust','අරූපරාගා','අරූපරාගයෙන්'),('first_jhana','දුතියජ්ඣානං','දෙවැනි දැහැනට'),('right_mindfulness','සති','ස්මෘතියෙක්')]:
             self.assertEqual(mention_sides('mnd',{'id':'fixture','pali':pa,'sinhala':si},key),(False,False))

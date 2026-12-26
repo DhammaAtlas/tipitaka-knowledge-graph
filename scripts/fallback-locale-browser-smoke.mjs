@@ -79,6 +79,7 @@ try{
  const cases=[
   ["mnd","lobha","causes","dukkha","mnd1.5#s14",mndScopesSi],
   ["mnd-2","magga","leads_to","nibbana","mnd2.2#s13",mndScopesSi],
+  ["mnd-3","akusala","conditions","jati","mnd3.4#s02",mndScopesSi],
   ["thag-12","sila","conditions","kusala","thag12.1#s05",thagScopesSi],
   ['jat-22-10','good_friendship','conditions','sukha','jat228.10#s6483',vessantaraScopesSi],
   // Galaxy mode deliberately excludes contextual phrase endpoints. Use the

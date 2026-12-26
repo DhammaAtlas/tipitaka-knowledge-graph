@@ -5637,6 +5637,59 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "mnd3-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd3.1#s01",
+        "collection": "mnd-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd3.1#s01",
+        "anchor": "kn-mn/42-8"
+      }
+    },
+    {
+      "id": "mnd3-wisdom-destroys-delusion",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "moha",
+        "collection": "mnd-3",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "quells",
+          "moha",
+          "mnd3.7#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "mnd3-unwholesome-future-birth",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "akusala",
+        "to_concept": "jati",
+        "collection": "mnd-3",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "akusala",
+          "conditions",
+          "jati",
+          "mnd3.4#s02"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }
