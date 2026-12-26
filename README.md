@@ -18,7 +18,9 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v139 ([PR #47](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/47)). 179 canonical headwords; 32 new mentions and 4 scoped claims. Total 28,398 links, 15,817 unchanged receipts; 378/378 live grounding and 307 routes. Worker 757,246 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51976495517) · [Review](docs/ONTOLOGY_179_REVIEW.md).
+**Latest verified live release:** Site v140 ([PR #48](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/48)). 20 Sinhala Therīgāthā editorial scope renderings, source transport backoff without changing a single pin. Total 28,398 links, 15,817 unchanged receipts; 378/378 live grounding and 307 routes. Worker 759,103 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51986972658) · [Review](docs/THERIGATHA_SINHALA_SCOPE_REVIEW.md).
+
+**Prior verified ontology release:** Site v139 ([PR #47](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/47)). 179 canonical headwords; 32 new mentions and 4 scoped claims. Total 28,398 links, 15,817 unchanged receipts; 378/378 live grounding and 307 routes. Worker 757,246 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51976495517) · [Review](docs/ONTOLOGY_179_REVIEW.md).
 
 **Prior verified corpus release:** Site v138 ([PR #46](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/46)). Mahāniddesa chapter 2, 114 new exact bilingual receipts and 369 verified links, including 11 scoped claims. Total 28,362 links, 15,817 receipts; 375/375 live grounding and 307 routes. Worker 756,268 gzip bytes. [Main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/51837817430) · [Source scope](docs/MAHANIDDESA_GUHA_SCOPE.md).
 

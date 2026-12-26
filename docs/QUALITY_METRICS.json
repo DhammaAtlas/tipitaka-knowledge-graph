@@ -5259,5 +5259,143 @@
     "new_verified_mentions": 32,
     "new_scoped_semantic_claims": 4,
     "new_quarantined_candidates": 4
+  },
+  "therigatha_sinhala_scope_release": {
+    "collection": "quality",
+    "unit": "therigatha-sinhala-scope-20",
+    "name": "Therīgāthā editorial explanations and source transport resilience",
+    "completion_kind": "ui_bilingual_quality",
+    "completed_at": "2026-12-26T18:34:01.143804+00:00",
+    "last_ingestion_completed_at": "2026-12-25T20:03:29.962353+00:00",
+    "last_corpus_unit": "kn-mn-2",
+    "verified_edges": 28398,
+    "semantic_claims": 1089,
+    "cross_text_hubs": 184,
+    "hubs_in_all_released_canonical_books": 9,
+    "hubs_in_all_released_physical_shards": 0,
+    "exact_receipts": 15817,
+    "canonical_lexical_targets": 179,
+    "contextual_entities": 82,
+    "physical_shards": 92,
+    "canonical_books": 13,
+    "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+    "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+    "asset_tree": "44b40789b6cf717497c85b7a82602c45442af88a",
+    "release_mirror_tree": "44b40789b6cf717497c85b7a82602c45442af88a",
+    "public_asset_commit": "a9f9eee55abf219fc26438f4d6f5867d6385d048",
+    "asset_commit": "eed62fb2db1acbf17face8c52133a81b5294d73b",
+    "manifest_sha256": "f92ff8035c8071eeaf7966362a417118113254f53495f7e75947ad38ca02308c",
+    "report_sha256": "4722dc0a3824623af3e695883c79de325a2e75e59b9380b1bf592084ecd92c32",
+    "verified_graph_sha256": "ade7366a1d2e3bcd385b30948399b7d2018d3238992d78af215bfc2ceea9f9d2",
+    "worker_sha256": "c4c1c2f17459b27a479ca5b577d7cf4104503def914e0474d599ca568fb3d6f3",
+    "worker_raw_bytes": 1270851,
+    "worker_gzip_bytes": 759103,
+    "worker_gzip_delta": 1857,
+    "gzip_bytes": {
+      "web_core": 23846,
+      "mcp_core": 16289,
+      "worker": 759103
+    },
+    "headroom": {
+      "web_core": 0.636138916015625,
+      "mcp_core": 0.8342997233072916,
+      "worker": 0.33991043478260874
+    },
+    "worker_budget_utilization": 0.6600895652173913,
+    "code_commit": "8bb96138a25662d41deb1a3eb0180bf3f507bcb0",
+    "code_tree": "b4b6e5f7ca2f0789ff87893f8d1c9f269ec1fde2",
+    "feature_ci_run_id": 51983611715,
+    "feature_ci_job_id": 160725523043,
+    "pull_request_ci_run_id": 51983618868,
+    "pull_request_ci_job_id": 160725545571,
+    "ci_run_id": 51986972658,
+    "ci_job_id": 160738912008,
+    "pull_request": 48,
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_441615ddeb8c8191abaa05fa732a4b5f",
+    "site_source_commit": "77dfb1d550514fcab9dd292d557718bf6b45b47a",
+    "site_deployment": "appgdep_6b30081b8f08819199369792db91c14c",
+    "site_deployed_at": "2026-12-26T18:32:06.939613+00:00",
+    "site_archive_bytes": 763718,
+    "site_archive_sha256": "26128a68fcef2a106a61584b141861879601854dcb2097c365ae73ef05d8b8d7",
+    "site_storage_bytes": 1280000,
+    "site_storage_sha256": "sha256:64822728154f32051b149d2192d77d46e60f242d6db116faaac899d3a54424fa",
+    "anonymous_asset_tree": {
+      "public_and_code_tree": "44b40789b6cf717497c85b7a82602c45442af88a",
+      "files_each": 303,
+      "public_raw_routes_exact": 303,
+      "code_raw_routes_exact": 303
+    },
+    "anonymous_assets_verified": 303,
+    "live_asset_count": 302,
+    "live_assets_verified": 302,
+    "mandatory_exact_live_routes": 305,
+    "normalized_html_entrypoints": 2,
+    "local_tests": {
+      "python": 254,
+      "web": 366,
+      "mcp": 28,
+      "sharding_and_frame": 16
+    },
+    "unit_tests_passed": 664,
+    "hosted_python_tests_passed": 254,
+    "grounding": {
+      "local_passed": 378,
+      "live_passed": 378,
+      "total": 378,
+      "receipt_occurrences_checked": 800
+    },
+    "live_alias_acceptance": "180/180 exact ranked aliases; broad Dukkha 92 collections, 650 edges, 293 samples, 60,210 compact UTF-8 bytes.",
+    "live_validation": {
+      "total_routes": 307,
+      "mandatory_exact": 305,
+      "both_html_normalized_exact": true,
+      "mcp_queries": 378,
+      "receipt_occurrences": 800,
+      "alias_queries": 180,
+      "dukkha_comparison_collections": 92,
+      "dukkha_samples": 293,
+      "dukkha_budget_proof_sha256": "8a60cbb8cebfc56a81f6d675373f8db9c7160b090e4c351c4fb83cf2a651b7d7"
+    },
+    "browser_acceptance": {
+      "native_exact_main_ci": "passed",
+      "sizes": [
+        1440,
+        1920,
+        390
+      ],
+      "locales": [
+        "en",
+        "si",
+        "pi"
+      ],
+      "public_live_summary": "Actual public SVG fallback: thig101.3#s01 displayed exact bilingual BJT passages and both pinned Tipitaka.lk sources, localized Sinhala wisdom-quells-delusion scope and retained qualifier; EN showed the original English scope and condition, Pāli switched heading and source ordering. No horizontal overflow (1363/1363). Native 3D was covered by exact green main CI.",
+      "public_native_3d": false
+    },
+    "ontology_changed": false,
+    "corpus_queue_changed": false,
+    "adding_corpus_units": false,
+    "rotation_advanced": true,
+    "rotation_next_index": 0,
+    "prior_verified_edges_unchanged": 28398,
+    "prior_receipts_unchanged": 15817,
+    "source_data_changed": false,
+    "total_quarantined": 19973,
+    "source_data_scope": "20 Sinhala editorial scope renderings; existing 20 localized qualifiers retained; 660 held Therigatha candidates audited by category, four representative examples held. Unchanged 28,398 graph links and 15,817 receipts. Pinned source retry policy only for 502/503/504; no hash or source change.",
+    "prior_release": {
+      "code_commit": "94edf35535a2026cb5274f97aa007475fb5b384f",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_11ead188ee548191ab8f152f65e519db",
+      "completed_at": "2026-12-26T16:45:39.948740+00:00"
+    },
+    "new_verified_edges": 0,
+    "new_receipts": 0,
+    "new_verified_mentions": 0,
+    "new_scoped_semantic_claims": 0,
+    "new_quarantined_candidates": 0,
+    "editorial_coverage": {
+      "added_sinhala_scopes": 20,
+      "qualifiers_retained": 20,
+      "before_missing_therigatha": 95,
+      "after_missing_therigatha": 75
+    }
   }
 }
