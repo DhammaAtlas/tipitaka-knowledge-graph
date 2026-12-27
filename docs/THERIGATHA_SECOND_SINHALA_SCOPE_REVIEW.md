@@ -1,4 +1,4 @@
-# Therīgāthā editorial reading quality — v145 candidate
+# Therīgāthā editorial reading quality — verified v145
 
 ## Presentation-only localization
 
@@ -25,3 +25,5 @@ The v144 inventory holds 660 Therīgāthā candidates (659 one-sided bilingual m
 | `thig103.4#s05` | `magga` | The Sinhala explanation specifies path-wisdom; the corresponding Pāli sentence does not explicitly name the path. Keep quarantined. |
 
 No changes to the existing quarantine array or verified graph. The sample contains nine candidates across six receipt references; classifications support future narrow lexical review only. Do not generalize these to corpus-wide performance metrics.
+
+- 2026-12-27T02:13:18.500593+00:00: Site v145 [PR #53](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/53), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52041934723). 30 additional Sinhala Therīgāthā explanations (26 receipt refs), 29 original conditions retained; remaining scope gap 75→45. Nine held candidates reviewed, none promoted. Corpus unchanged: 28,838 links,1,134 claims,15,921 receipts,191 canonical concepts,190 hubs,94 packs/13 books. 686 tests,398/398 live MCP,783 receipt occurrences,192 aliases,313 routes; Worker766,294 B gzip (+1,368), Web24,378/MCP16,924 B. Exact native viewport/locale and fallback CI passed. Public managed browser SVG fallback: SI/EN/PI thig103.7#s03 Path quells Lust (Sakulā); exact kn-thig/14-3/pali and /sinh links, correct first passage ordering SI versus EN/PI, rendered Pāli UTF-16 length78/FNVd546d371 and Sinhala104/cb62f7e9 matched pinned source; 1363/1363 width, Sinhala new scope and original qualifiers visible, EN original and PI explicitly labelled original editor note. Public native WebGL unavailable; native main CI passed. Rotation3→0; next kn-mn-5. 
