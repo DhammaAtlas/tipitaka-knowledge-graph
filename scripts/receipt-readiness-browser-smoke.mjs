@@ -9,6 +9,7 @@ import {t,collectionLabel} from '../web/src/i18n.mjs';
 import {decodeViewerCore} from '../web/src/core-transport.mjs';
 import {normalizeManifest} from '../web/src/manifest.mjs';
 import {receiptLinks} from '../web/src/reading-model.mjs';
+import {receiptEvidence} from '../web/src/inspector-model.mjs';
 const root=new URL('../',import.meta.url);
 const base=process.env.TIPITAKA_URL??'http://127.0.0.1:4317/';
 const debug=process.env.TIPITAKA_CDP??'http://127.0.0.1:9317/';
@@ -16,10 +17,10 @@ const wire=JSON.parse(await readFile(new URL('web/dist/data/core_graph.json',roo
 const core=decodeViewerCore(wire),graph=JSON.parse(await readFile(new URL('graph/verified_graph.json',root)));
 const focus='identity_view',indexed=core.entity_attestations[focus];
 // Keep the independently enumerated exact fixture, including the new native
-// Duṭṭhaṭṭhaka, Suddhaṭṭhaka, Paramaṭṭhaka and Tissametteyya attestations. No additional full
+// Duṭṭhaṭṭhaka, Suddhaṭṭhaka, Paramaṭṭhaka, Tissametteyya and Māgaṇḍiya attestations. No additional full
 // collection may be eagerly fetched.
-assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1,'mnd-7':1});
-const indexedCount=8;
+assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1,'mnd-7':1,'mnd-9':1});
+const indexedCount=9;
 // A semantic endpoint can attest a concept even when its lexical mention is held.
 const exactAttestations=[...new Map(graph.edges.filter(e=>e.status==='verified'&&(e.source_id===focus||e.target_id===focus)).map(e=>[e.sutta_ref,[e.sutta_ref,graph.record_metadata[e.sutta_ref].collection,graph.anchors[e.sutta_ref]]])).values()];
 assert.ok(graph.edges.some(e=>e.status==='verified'&&e.sutta_ref==='mnd7.1#s08'&&e.source_id==='stream_entry'&&e.relation_type==='quells'&&e.target_id===focus));
@@ -31,7 +32,8 @@ assert.deepEqual(exactAttestations,[
  ['mnd4.5#s04','mnd-4','kn-mn/63-2'],
  ['mnd4.8#s02','mnd-4','kn-mn/68-5'],
  ['mnd5.8#s07','mnd-5','kn-mn/78-1'],
- ['mnd7.1#s08','mnd-7','kn-mn-6/16-2']
+ ['mnd7.1#s08','mnd-7','kn-mn-6/16-2'],
+ ['mnd9.12#s02','mnd-9','kn-mn-6/59-2']
 ]);
 const packId='snp-2',ref='snp2.1#s10';
 const edge=graph.edges.find(e=>e.target_id===focus&&e.sutta_ref===ref&&e.status==='verified');
@@ -56,6 +58,21 @@ const source=await readFile(new URL('data/raw/'+pack.filename+'.json',root));
 assert.equal(createHash('sha256').update(source).digest('hex'),pack.source.sha256);
 const prefix='https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/'+core.manifest.source_commit+'/public/static/text/';
 const rawUrl=prefix+pack.filename+'.json';
+// Independent fixture ledger remains explicit. Run these checks before CDP
+// so a future corpus addition cannot silently change the ranked disclosure.
+const model=receiptEvidence({selected:focus,node:{id:focus},
+ scopeBooks:Object.keys(core.manifest.collections),
+ attestations:new Map([[focus,Object.entries(indexed)]])});
+assert.equal(model.indexed,indexedCount);
+assert.equal(model.loaded,0);
+assert.equal(model.state,'unloaded');
+assert.deepEqual(model.books.slice(0,4).map(r=>r.book),['mnd-4','mnd-3','mnd-5','mnd-7']);
+assert.deepEqual(model.books.slice(4).map(r=>r.book),['mnd-9','snp-2','thig-6']);
+if(process.argv.includes('--fixture-only')){
+ console.log(JSON.stringify({fixtureOnly:true,exactAttestations:exactAttestations.length,
+  indexed:indexedCount,orderedBooks:model.books.map(r=>r.book),noBrowserClaim:true}));
+ process.exit(0);
+}
 const tabs=await(await fetch(new URL('json',debug))).json();
 const socket=new WebSocket(tabs.find(x=>x.type==='page').webSocketDebuggerUrl);
 await new Promise(r=>socket.addEventListener('open',r,{once:true}));
@@ -105,11 +122,11 @@ try{
    assert.ok(await evaluate("document.querySelector('.inspector-availability').textContent.includes("+copy(locale,'receiptAwaitingLoad')+")"));
    assert.ok(await evaluate("!document.querySelector('.inspector-passage').textContent.includes("+copy(locale,'noReceipt')+")"));
    await scrollToReceipt();assert.ok(await noOverflow(),width+' '+locale);
-   // The two lower-ranked physical collections live in a collapsed disclosure.
+   // The three lower-ranked physical collections live in a collapsed disclosure.
    // Opening it exposes exactly those books without downloading any shard.
    assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages > ul > li')].map(n=>n.dataset.passageBook)"),['mnd-4','mnd-3','mnd-5','mnd-7']);
    assert.equal(await evaluate("document.querySelector('.inspector-load-passages details').open"),false);
-   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages details li')].map(n=>n.dataset.passageBook)"),['snp-2','thig-6']);
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages details li')].map(n=>n.dataset.passageBook)"),['mnd-9','snp-2','thig-6']);
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
    assert.ok(await evaluate("document.querySelector('.inspector-load-passages details').open"));
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");

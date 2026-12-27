@@ -16,3 +16,18 @@ All 214 canonical headwords scanned. 240 verified links (138 lexical, 12 semanti
 
 ## Candidate totals
 29,895 verified edges, 1,212 semantic claims, 16,236 receipts, 18,194 nodes, 214 canonical concepts, 199 cross-text hubs, 99 physical packs across 13 canonical books. 21,169 held. Integrity passed. This is candidate data only until all CI, live MCP and both public hosts are verified.
+
+### Hosted test fixture correction
+
+The candidate's first hosted gate reached the native receipt-readiness test
+after the 3D, language, bounds and performance checks passed. The test's
+independent expected identity-view ledger still listed eight receipts; the
+new verified ninth record is `mnd9.12#s02` at `kn-mn-6/59-2`. Preserve all
+eight previous exact expectations and add only this reviewed pair, including
+its physical pack in the lower-ranked collapsed disclosure. No render metric,
+timeout, source gate, or eager-load assertion is relaxed. An explicit
+`node scripts/receipt-readiness-browser-smoke.mjs --fixture-only` preflight
+now validates the exact ledger and disclosure ranking before browser setup;
+the normal invocation retains the full native DOM checks. The alternative
+of deriving expected counts from the actual graph itself was rejected as
+circular.
