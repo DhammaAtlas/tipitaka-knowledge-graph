@@ -1,3 +1,4 @@
+import {thigFinalScopesSi} from './thig-final-editorial-si.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -23,5 +24,5 @@ test('Thirty more Therīgāthā explanations localize only exact fingerprinted s
  }
  assert.equal(count,30);assert.equal(refs.size,29);
  const thig=graph.edges.filter(e=>e.sutta_ref.startsWith('thig')&&e.editorial_scope);
- assert.equal(thig.filter(e=>!editorialDisplay(e,'si').visibleScope).length,15);
+ assert.equal(thig.filter(e=>!editorialDisplay(e,'si').visibleScope||Object.hasOwn(thigFinalScopesSi,e.editorial_scope)).length,15);
 });

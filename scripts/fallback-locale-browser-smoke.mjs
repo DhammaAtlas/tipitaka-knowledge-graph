@@ -79,7 +79,11 @@ try{
  const {eleventhScopesSi}=await import("../web/src/ontology-eleventh-editorial-si.mjs");
  const {thigSecondScopesSi}=await import("../web/src/thig-second-editorial-si.mjs");
  const {thigThirdScopesSi}=await import("../web/src/thig-third-editorial-si.mjs");
+ const {thigFinalScopesSi}=await import("../web/src/thig-final-editorial-si.mjs");
+ const {pvFirstScopesSi}=await import("../web/src/pv-first-editorial-si.mjs");
  const cases=[
+  ["thig-8-11","kamma","conditions","dukkha","thig106.12#s48",thigFinalScopesSi],
+  ["pv","dana","leads_to","punna","pv1.1#s02",pvFirstScopesSi],
   ["mnd-8","right_view","quells","wrong_view","mnd8.11#s04",mndScopesSi],
   ["thig-8-11","magga","quells","lust","thig106.11#s20",thigThirdScopesSi],
   ["thig-8-11","akusala","conditions","dukkha","thig106.5#s12",thigThirdScopesSi],

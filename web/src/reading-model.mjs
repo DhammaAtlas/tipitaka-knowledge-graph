@@ -1,3 +1,5 @@
+import {thigFinalScopesSi} from './thig-final-editorial-si.mjs';
+import {pvFirstScopesSi} from './pv-first-editorial-si.mjs';
 import {thigThirdScopesSi} from './thig-third-editorial-si.mjs';
 import {twelfthScopesSi} from './ontology-twelfth-editorial-si.mjs';
 import {thigSecondScopesSi} from './thig-second-editorial-si.mjs';
@@ -193,6 +195,8 @@ const scopesSi=Object.freeze({
   ...thigScopesSi,
   ...thigSecondScopesSi,
   ...thigThirdScopesSi,
+  ...thigFinalScopesSi,
+  ...pvFirstScopesSi,
   ...snpKhpScopesSi,
   ...udItiScopesSi,
   ...khandahalaScopesSi,
