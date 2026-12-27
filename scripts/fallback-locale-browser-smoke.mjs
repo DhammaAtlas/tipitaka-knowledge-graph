@@ -79,6 +79,7 @@ try{
  const {eleventhScopesSi}=await import("../web/src/ontology-eleventh-editorial-si.mjs");
  const {thigSecondScopesSi}=await import("../web/src/thig-second-editorial-si.mjs");
  const cases=[
+  ["mnd-6","right_view","quells","wrong_view","mnd6.10#s02",mndScopesSi],
   ["mnd-5","panna","quells","tanha","mnd5.6#s03",mndScopesSi],
   ["thig-5","magga","quells","lust","thig103.7#s03",thigSecondScopesSi],
   ["thig-6","magga","leads_to","nibbana","thig104.6#s02",thigSecondScopesSi],

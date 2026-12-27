@@ -213,3 +213,12 @@ SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_ambiguous' for ref,term
     ('mnd5.3#s01','sila'),('mnd5.3#s04','sila'),('mnd5.4#s01','sila'),('mnd5.4#s02','sila'),
     ('mnd5.4#s03','sila'),('mnd5.5#s04','dhamma'),('mnd5.8#s01','sila'),('mnd5.8#s07','sila'),
 )})
+
+# Jarā: buddhimā is intelligent, not the historical Buddha; plural dhammas
+# as sense objects or liberated qualities are not necessarily the Teaching.
+SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term in (
+    ('mnd6.3#s06','buddha'),('mnd6.8#s02','dhamma'),('mnd6.10#s02','dhamma'),
+)})
+SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in (
+    'mnd6.6#s04','mnd6.7#s04','mnd6.8#s06',
+)})

@@ -8,10 +8,10 @@ from extract_graph import CANONICAL_TERMS,FINGERPRINT_RULES
 from reviewed_semantics import fingerprint
 
 def pre_parama_graph(g):
- old=dict(g);old['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd5')]
- old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd5.')]
- for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith('mnd5.')}
- old['collections']={k:v for k,v in g['collections'].items() if k!='mnd-5'}
+ old=dict(g);old['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd5','mnd6'))]
+ old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith(('mnd5.','mnd6.'))]
+ for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith(('mnd5.','mnd6.'))}
+ old['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-5','mnd-6')}
  return old
 class ParamaTests(unittest.TestCase):
  @classmethod

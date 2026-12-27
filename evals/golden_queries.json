@@ -5967,6 +5967,59 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "mnd6-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd6.1#s01",
+        "collection": "mnd-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd6.1#s01",
+        "anchor": "kn-mn-6/0-4"
+      }
+    },
+    {
+      "id": "mnd6-right-view-quells-wrong-view",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "right_view",
+        "to_concept": "wrong_view",
+        "collection": "mnd-6",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "right_view",
+          "quells",
+          "wrong_view",
+          "mnd6.10#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "mnd6-aging-and-death",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "jara",
+        "to_concept": "marana",
+        "collection": "mnd-6",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "jara",
+          "leads_to",
+          "marana",
+          "mnd6.1#s22"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

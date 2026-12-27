@@ -33,12 +33,12 @@ class EighthOntologyTests(unittest.TestCase):
   self.assertEqual(hashlib.sha256((json.dumps(g,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'e342d66bed8b4b95c85b4b6406494b732829dd6b3904a95971a0defd399c97bf')
  def test_new_mentions_exact_and_canonical_scan(self):
   self.assertEqual(len(CANONICAL_TERMS),191)
-  self.assertEqual(self.report['total_exact_receipts'],15961)
+  self.assertEqual(self.report['total_exact_receipts'],16041)
   self.assertEqual(self.report['node_tiers'],{'canonical':191,'contextual_phrase':82})
   for pack in self.report['collections'].values():
    self.assertEqual(pack['mention_telemetry']['canonical_targets_scanned'],191)
   for k,refs in EXPECTED.items():
-   actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('jat227.','jat228.','mnd1.','mnd2.','mnd3.','mnd4.','mnd5.'))}
+   actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('jat227.','jat228.','mnd1.','mnd2.','mnd3.','mnd4.','mnd5.','mnd6.'))}
    self.assertEqual(actual,set(refs),k)
    for ref in refs:
     self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
