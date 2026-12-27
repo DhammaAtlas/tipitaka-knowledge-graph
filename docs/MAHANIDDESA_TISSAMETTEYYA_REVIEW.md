@@ -5,3 +5,9 @@ Candidate, not yet a verified deployment. Native source: Path Nirvana BJT revisi
 All 203 canonical lexical targets, strict existing bilingual rules. Ten proposed editorial claims pinned to exact bilingual source fingerprints: first jhāna seclusion from hindrances (temporary meditative state), stream-enterer's described separation from identity view, doubt and rites attachment, Nibbāna definition including exhaustion of craving and dispassion, honorific exposition of the Buddha's destroyed lust, aversion and delusion, and the root verse's training in seclusion without superiority as approach to Nibbāna. These are qualified canonical exposition or directly stated verse claims, not universal prescriptions or proof of causality. All earlier graph data must remain byte-exact after projection excluding the new shard.
 
 Separate Python and browser boundary guards verify paired native rows and prevent cross-chapter citation leakage, including where the same upstream source file is shared with chapter six. No source passages are embedded in code or hosted static output.
+
+## Implementation decisions beyond the brief
+
+- Preserve the established visual design; defer experimental geometry and adaptive rendering changes because their independent native timing gates did not pass.
+- Use the logical chapter pack `mnd-7` while preserving the actual publisher file `kn-mn-6.json` and exact native anchor coordinates, rather than pretending the file numbering follows chapter numbering.
+- Prefer existing canonical headwords plus scoped conditions over adding fragmentary phrase nodes; retain all uncertain candidates rather than forcing target counts.
