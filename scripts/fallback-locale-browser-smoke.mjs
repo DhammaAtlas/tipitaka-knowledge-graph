@@ -80,6 +80,7 @@ try{
  const {thigSecondScopesSi}=await import("../web/src/thig-second-editorial-si.mjs");
  const {thigThirdScopesSi}=await import("../web/src/thig-third-editorial-si.mjs");
  const cases=[
+  ["mnd-8","right_view","quells","wrong_view","mnd8.11#s04",mndScopesSi],
   ["thig-8-11","magga","quells","lust","thig106.11#s20",thigThirdScopesSi],
   ["thig-8-11","akusala","conditions","dukkha","thig106.5#s12",thigThirdScopesSi],
   ["mnd-6","right_view","quells","wrong_view","mnd6.10#s02",mndScopesSi],

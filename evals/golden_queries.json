@@ -6133,6 +6133,59 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "mnd8-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd8.1#s01",
+        "collection": "mnd-8"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd8.1#s01",
+        "anchor": "kn-mn-6/29-8"
+      }
+    },
+    {
+      "id": "mnd8-four-path-defilements",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "mental_defilements",
+        "collection": "mnd-8",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "magga",
+          "quells",
+          "mental_defilements",
+          "mnd8.10#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "mnd8-right-view-wrong-view",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "right_view",
+        "to_concept": "wrong_view",
+        "collection": "mnd-8",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "right_view",
+          "quells",
+          "wrong_view",
+          "mnd8.11#s04"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }
