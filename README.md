@@ -92,16 +92,16 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 13 |
-| Physical collection shards | 96 |
-| Verified connected nodes | 17,951 |
-| Verified edges | 29,286 |
-| Structural edges | 17,447 |
-| Lexical mentions | 10,672 |
-| Semantic claim receipts | 1,167 |
-| Distinct directed semantic triples | 710 |
-| Distinct semantic supporting receipts | 965 |
-| Exact bilingual receipts | 16,041 |
-| Quarantined candidates | 20,769 |
+| Physical collection shards | 97 |
+| Verified connected nodes | 18,020 |
+| Verified edges | 29,469 |
+| Structural edges | 17,515 |
+| Lexical mentions | 10,777 |
+| Semantic claim receipts | 1,177 |
+| Distinct directed semantic triples | 717 |
+| Distinct semantic supporting receipts | 969 |
+| Exact bilingual receipts | 16,099 |
+| Quarantined candidates | 20,904 |
 | Canonical entities | 203 |
 | Contextual phrases | 82 |
 | Cross-text hubs | 197 |
@@ -211,6 +211,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Suddhaṭṭhakasuttaniddesa (`mnd-4`) | 59 | 203 | 22 | 114 | 150 |
 | Paramaṭṭhakasuttaniddesa (`mnd-5`) | 40 | 116 | 10 | 58 | 114 |
 | Jarāsuttaniddesa (`mnd-6`) | 80 | 207 | 15 | 102 | 148 |
+| Tissametteyyasuttaniddesa (`mnd-7`) | 58 | 183 | 10 | 105 | 135 |
 
 </details>
 

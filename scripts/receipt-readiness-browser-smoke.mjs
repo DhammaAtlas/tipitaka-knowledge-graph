@@ -16,11 +16,13 @@ const wire=JSON.parse(await readFile(new URL('web/dist/data/core_graph.json',roo
 const core=decodeViewerCore(wire),graph=JSON.parse(await readFile(new URL('graph/verified_graph.json',root)));
 const focus='identity_view',indexed=core.entity_attestations[focus];
 // Keep the independently enumerated exact fixture, including the new native
-// Duṭṭhaṭṭhaka, Suddhaṭṭhaka and Paramaṭṭhaka attestations. No additional full
+// Duṭṭhaṭṭhaka, Suddhaṭṭhaka, Paramaṭṭhaka and Tissametteyya attestations. No additional full
 // collection may be eagerly fetched.
-assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1});
-const indexedCount=7;
-const exactAttestations=graph.edges.filter(e=>e.relation_type==='mentions'&&e.target_id===focus&&e.status==='verified').map(e=>[e.sutta_ref,graph.record_metadata[e.sutta_ref].collection,graph.anchors[e.sutta_ref]]);
+assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1,'mnd-7':1});
+const indexedCount=8;
+// A semantic endpoint can attest a concept even when its lexical mention is held.
+const exactAttestations=[...new Map(graph.edges.filter(e=>e.status==='verified'&&(e.source_id===focus||e.target_id===focus)).map(e=>[e.sutta_ref,[e.sutta_ref,graph.record_metadata[e.sutta_ref].collection,graph.anchors[e.sutta_ref]]])).values()];
+assert.ok(graph.edges.some(e=>e.status==='verified'&&e.sutta_ref==='mnd7.1#s08'&&e.source_id==='stream_entry'&&e.relation_type==='quells'&&e.target_id===focus));
 assert.deepEqual(exactAttestations,[
  ['snp2.1#s10','snp-2','kn-snp-2/1-3'],
  ['thig104.7#s03','thig-6','kn-thig/20-3'],
@@ -28,7 +30,8 @@ assert.deepEqual(exactAttestations,[
  ['mnd4.3#s02','mnd-4','kn-mn/59-2'],
  ['mnd4.5#s04','mnd-4','kn-mn/63-2'],
  ['mnd4.8#s02','mnd-4','kn-mn/68-5'],
- ['mnd5.8#s07','mnd-5','kn-mn/78-1']
+ ['mnd5.8#s07','mnd-5','kn-mn/78-1'],
+ ['mnd7.1#s08','mnd-7','kn-mn-6/16-2']
 ]);
 const packId='snp-2',ref='snp2.1#s10';
 const edge=graph.edges.find(e=>e.target_id===focus&&e.sutta_ref===ref&&e.status==='verified');
@@ -102,11 +105,11 @@ try{
    assert.ok(await evaluate("document.querySelector('.inspector-availability').textContent.includes("+copy(locale,'receiptAwaitingLoad')+")"));
    assert.ok(await evaluate("!document.querySelector('.inspector-passage').textContent.includes("+copy(locale,'noReceipt')+")"));
    await scrollToReceipt();assert.ok(await noOverflow(),width+' '+locale);
-   // The fifth physical collection lives in a collapsed disclosure. Opening
-   // it must expose the exact deferred book without downloading its shard.
-   assert.equal(await evaluate("document.querySelectorAll('.inspector-load-passages > ul > li').length"),4);
+   // The two lower-ranked physical collections live in a collapsed disclosure.
+   // Opening it exposes exactly those books without downloading any shard.
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages > ul > li')].map(n=>n.dataset.passageBook)"),['mnd-4','mnd-3','mnd-5','mnd-7']);
    assert.equal(await evaluate("document.querySelector('.inspector-load-passages details').open"),false);
-   assert.equal(await evaluate("document.querySelector('.inspector-load-passages details li').dataset.passageBook"),'thig-6');
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages details li')].map(n=>n.dataset.passageBook)"),['snp-2','thig-6']);
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
    assert.ok(await evaluate("document.querySelector('.inspector-load-passages details').open"));
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
@@ -114,6 +117,11 @@ try{
    records.push({width,locale,indexed:indexedCount,available:0,state:'unloaded',zeroOverflow:true});
   }
  }
+ // Open the deferred pack disclosure explicitly; this must not fetch data.
+ const beforeOpen=fullRequests.length;
+ await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
+ assert.ok(await evaluate("document.querySelector('.inspector-load-passages details').open"));
+ assert.equal(fullRequests.length,beforeOpen);
  // Deliberately hold the exact chosen pack request. Show actual in-flight state.
  failNext=true;
  await evaluate("document.querySelector("+JSON.stringify(bookSelector+' button')+").click()");
