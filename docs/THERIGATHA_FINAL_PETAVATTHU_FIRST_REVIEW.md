@@ -1,6 +1,6 @@
 # Sinhala editorial scope coverage: Therīgāthā completion and Petavatthu first batch
 
-This UX-only candidate is based on the verified v152 graph: 214 canonical
+This verified UX-only release is based on the verified v152 graph: 214 canonical
 concepts, 29,655 verified edges, 1,200 semantic claims, 16,159 receipts and
 20,992 quarantined candidates. Only the browser's reviewed editorial
 explanation dictionary changes; no canonical text, source receipt, edge,
@@ -64,3 +64,7 @@ separate sense-adjudication pass.
 ### Asset build decision
 
 The graph is byte-identical, but Vite emitted a new hashed Three.js vendor route. 319 immutable files remain exact, and only the vendor route plus manifest change. Reuse of the old immutable origin would fail its manifest gate, so prepare a new tree, preserve every prior asset commit and pin only the new verified public origin. No budget raising or external dependency changes.
+
+## Verified release
+
+2026-12-27T20:35:20.574170+00:00: Site v153 [PR #62](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/62), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52163669048). Thirty Sinhala editorial scopes: Therīgāthā 101/101 complete, Petavatthu 15/39, all books 977/1,200 (223 pending). Graph, report, 29,655 verified links, 1,200 semantic claims, 16,159 receipts, 214 canonical concepts, 199 hubs, 98 packs/13 books and 20,992 held unchanged. Read-only triage 2,261 hints, zero promotions; no measured precision/recall claim. 716 local tests, 427/427 live grounding checks and 821 receipts, 214/214 alias queries, 325 live routes (323 exact plus two strictly normalized host HTML appendices), 642 immutable asset routes. Worker 780,917 B gzip (+2,013), Web 25,516/MCP 18,024 B. Actual public SI/EN/PI thig106.13#s64 and pv1.1#s02 receipts and scope fingerprints exact; no horizontal overflow; SVG fallback only. Native feature/PR/main CI passed. Guarded Firebase same-SHA retry passed after upstream 503, seven sampled routes identical. Rotation 3→0; next kn-mn-9. No canonical source, edge or receipt altered.

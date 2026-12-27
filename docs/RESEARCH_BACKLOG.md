@@ -27,3 +27,5 @@
 - Mahāniddesa chapter 8 released; next corpus leaf kn-mn-9 stays pending until ontology and UX rotation slots finish. Verify native chapter boundaries and explicitly hold abbreviated or ambiguous pairs.
 
 - 214-concept release completed. Next rotation slot is bounded bilingual UX/quality; keep kn-mn-9 pending until the UX release passes all gates. No corpus additions in this ontology slot.
+
+- Therīgāthā Sinhala scopes complete; 24 Petavatthu and 223 overall remain. Prioritize sacca prefix hints only for human/context review, not promotion. Return to earliest corpus unit kn-mn-9 in rotation 0.
