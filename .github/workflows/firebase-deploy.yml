@@ -7,13 +7,40 @@ on:
 
 permissions:
   contents: read
+  actions: read
+
+concurrency:
+  group: firebase-hosting-main
+  cancel-in-progress: false
 
 jobs:
   build_and_deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.FIREBASE_PROJECT_ID != '' }}
+    if: ${{ github.ref == 'refs/heads/main' && vars.FIREBASE_PROJECT_ID != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
+      - name: Wait for required verification of the exact main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          workflows=('ci.yml')
+          for attempt in $(seq 1 48); do
+            ready=true
+            for workflow in "${workflows[@]}"; do
+              result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&event=push&per_page=20" | jq -r --arg sha "$GITHUB_SHA" '[.workflow_runs[] | select(.head_branch=="main" and .head_sha==$sha and .event=="push")] | sort_by(.id) | last | if . == null then "pending" elif .status != "completed" then "pending" else .conclusion end')
+              case "$result" in
+                success) ;;
+                pending) ready=false ;;
+                *) echo "::error::Required $workflow verification for $GITHUB_SHA concluded $result"; exit 1 ;;
+              esac
+            done
+            if [ "$ready" = true ]; then exit 0; fi
+            sleep 15
+          done
+          echo "::error::Exact main verification did not finish successfully within the wait window"
+          exit 1
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
@@ -31,11 +58,21 @@ jobs:
           python scripts/ingest_bjt.py --fetch
           python scripts/extract_graph.py
           python scripts/verify_graph.py
+          git diff --exit-code -- graph/verification_report.json
+          python scripts/sync_docs.py --check
 
       - name: Install and build web app
         run: |
           npm --prefix web ci
           npm --prefix web run build
+
+      - name: Confirm this is still the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          test "$current" = "$GITHUB_SHA" || { echo "::error::main moved; refusing stale deployment"; exit 1; }
 
       - name: Deploy to Firebase Hosting live channel
         uses: FirebaseExtended/action-hosting-deploy@v0
@@ -43,5 +80,5 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
-          projectId: ${{ vars.FIREBASE_PROJECT_ID || 'dhamma-atlas-nibbana' }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
           target: tipitaka
