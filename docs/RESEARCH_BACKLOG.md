@@ -23,3 +23,5 @@
 - Jātaka remaining nipātas: audit bilingual row groups and any shared/omitted translations before applying the Ekakanipāta route; the opening adapter is deliberately not an automatic multi-stanza/commentary parser. For future larger title catalogs, measure search shard latency and cache memory, and partition title-only indexes further if necessary.
 
 - Next Jātaka unit: native Cattāḷīsanipāta in the same pinned volume, pages 82–107. Verify its complete opening/closing story boundaries and numbering before adding the scoped pack. Continue to monitor Web core headroom; MCP v5 lossless packing buys measurable space, not permission to omit evidence.
+
+- Mahāniddesa chapter 8 released; next corpus leaf kn-mn-9 stays pending until ontology and UX rotation slots finish. Verify native chapter boundaries and explicitly hold abbreviated or ambiguous pairs.

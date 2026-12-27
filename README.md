@@ -18,7 +18,7 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v150 ([PR #58](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/58), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52113852161)). Mahāniddesa chapter 7: 58 exact bilingual receipts, 183 new verified links (105 lexical,10 semantic,68 structural),135 held; 29,469 links,1,177 claims,16,099 receipts,203 canonical concepts,197 hubs. 706 checks,410/410 live grounding,203/203 ranked aliases,322 routes. Worker776,286 gzip bytes. [Review](docs/MAHANIDDESA_TISSAMETTEYYA_REVIEW.md).
+**Latest verified live release:** Site v151 ([PR #59](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/59), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52128810683)). Mahāniddesa chapter 8: 60 exact bilingual receipts, 150 new verified links (67 lexical,12 semantic,71 structural),88 held; 29,619 links,1,189 claims,16,159 receipts,203 canonical concepts,198 hubs. 711 checks,413/413 live grounding,203/203 ranked aliases,325 routes. Worker778,051 gzip bytes. [Review](docs/MAHANIDDESA_PASURA_REVIEW.md).
 
 **Prior verified ontology release:** Site v148 ([PR #56](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/56), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52079855531)). 203 canonical concepts; 132 new exact verified links, including 10 semantic claims. Total29,286 links,1,167 claims,16,041 unchanged receipts,197 hubs. 700 tests,407/407 live grounding,203/203 ranked aliases,319/319 routes. Worker772,464 gzip bytes. [Review](docs/ONTOLOGY_203_REVIEW.md).
 
