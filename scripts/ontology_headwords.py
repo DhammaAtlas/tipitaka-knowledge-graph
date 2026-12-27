@@ -231,3 +231,14 @@ SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term i
 SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in (
     'mnd6.6#s04','mnd6.7#s04','mnd6.8#s06',
 )})
+
+# Mahāniddesa chapter 9: the narrative names Taṇhā as a Māra daughter;
+# exclusive truth claims and debating parties' doctrines are not doctrinal headwords.
+SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term in (
+    ('mnd9.1#s01','tanha'),('mnd9.1#s02','tanha'),
+    ('mnd9.3#s03','dhamma'),('mnd9.3#s04','sacca'),
+    ('mnd9.6#s05','dhamma'),('mnd9.13#s04','magga'),
+)})
+SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in (
+    'mnd9.9#s03','mnd9.9#s05','mnd9.10#s15','mnd9.10#s16','mnd9.13#s04',
+)})

@@ -81,7 +81,9 @@ try{
  const {thigThirdScopesSi}=await import("../web/src/thig-third-editorial-si.mjs");
  const {thigFinalScopesSi}=await import("../web/src/thig-final-editorial-si.mjs");
  const {pvFirstScopesSi}=await import("../web/src/pv-first-editorial-si.mjs");
+ const {mndMagandiyaScopesSi}=await import("../web/src/mnd-magandiya-editorial-si.mjs");
  const cases=[
+  ["mnd-9","magga","quells","moha","mnd9.13#s03",mndMagandiyaScopesSi],
   ["thig-8-11","kamma","conditions","dukkha","thig106.12#s48",thigFinalScopesSi],
   ["pv","dana","leads_to","punna","pv1.1#s02",pvFirstScopesSi],
   ["mnd-8","right_view","quells","wrong_view","mnd8.11#s04",mndScopesSi],

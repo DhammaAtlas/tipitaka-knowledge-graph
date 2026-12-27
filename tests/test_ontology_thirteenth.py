@@ -12,6 +12,8 @@ PAIRS=dict(zip('right_intention right_speech right_action right_livelihood right
 CLAIMS={('mnd3.7#s03',a,b,'quells') for a,b in PAIRS.items()}|{('mnd8.11#s04',a,PAIRS[a],'quells') for a in ('right_intention','right_liberation')}
 
 def pre_thirteenth_graph(g):
+    from test_mahaniddesa_magandiya import pre_magandiya_graph
+    g=pre_magandiya_graph(g)
     prior=dict(g)
     prior['nodes']=[n for n in g['nodes'] if n['id'] not in IDS]
     prior['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS]

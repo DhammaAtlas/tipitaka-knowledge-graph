@@ -15,11 +15,11 @@ def pre_twelfth_graph(g):
     from test_ontology_thirteenth import pre_thirteenth_graph
     g=pre_thirteenth_graph(g)
     old=dict(g)
-    old['anchors']={k:v for k,v in g['anchors'].items() if not k.startswith(('mnd7.','mnd8.'))}
-    old['record_metadata']={k:v for k,v in g['record_metadata'].items() if not k.startswith(('mnd7.','mnd8.'))}
+    old['anchors']={k:v for k,v in g['anchors'].items() if not k.startswith(('mnd7.','mnd8.','mnd9.'))}
+    old['record_metadata']={k:v for k,v in g['record_metadata'].items() if not k.startswith(('mnd7.','mnd8.','mnd9.'))}
     old['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-7','mnd-8')}
     old['nodes']=[n for n in g['nodes'] if n['id'] not in IDS and not n['id'].startswith(('mnd7','mnd8'))]
-    old['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd7.','mnd8.'))]
+    old['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd7.','mnd8.','mnd9.'))]
     return old
 
 class TwelfthOntologyTests(unittest.TestCase):
@@ -38,8 +38,8 @@ class TwelfthOntologyTests(unittest.TestCase):
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==214 for c in self.report['collections'].values()))
         review=json.loads((ROOT/'graph/needs_review.json').read_text())
         for key in IDS:
-            refs={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==key and not e['sutta_ref'].startswith(('mnd7.','mnd8.'))}
-            held={e["sutta_ref"] for e in review if e["relation_type"]=="mentions" and e["target_id"]==key and not e["sutta_ref"].startswith(('mnd7.','mnd8.'))}
+            refs={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==key and not e['sutta_ref'].startswith(('mnd7.','mnd8.','mnd9.'))}
+            held={e["sutta_ref"] for e in review if e["relation_type"]=="mentions" and e["target_id"]==key and not e["sutta_ref"].startswith(('mnd7.','mnd8.','mnd9.'))}
             self.assertEqual((len(refs),len(held)),EXPECTED_COUNTS[key],key)
             for ref in refs:self.assertEqual(canonical_sides(self.rows[ref],key,CANONICAL_TERMS),(True,True))
         self.assertEqual(canonical_sides({'pali':'අසප්පුරිසා','sinhala':'අසත්පුරුෂයෝ'},'good_person',CANONICAL_TERMS),(False,False))
@@ -47,7 +47,7 @@ class TwelfthOntologyTests(unittest.TestCase):
         self.assertEqual(canonical_sides({'pali':'උපසම්පජ්ජ','sinhala':'උපශමානුස්මෘතිය'},'recollection_of_peace',CANONICAL_TERMS),(False,True))
     def test_exact_new_claims(self):
         es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in self.graph['edges']}
-        self.assertEqual({k for k,e in es.items() if (k[1] in IDS or k[2] in IDS) and k[3]!='mentions' and not k[0].startswith(('mnd7.','mnd8.'))},CLAIMS)
+        self.assertEqual({k for k,e in es.items() if (k[1] in IDS or k[2] in IDS) and k[3]!='mentions' and not k[0].startswith(('mnd7.','mnd8.','mnd9.'))},CLAIMS)
         rules={k:v for book in FINGERPRINT_RULES.values() for k,v in book.items()}
         for k in CLAIMS:
             e=es[k];r=self.rows[k[0]]
