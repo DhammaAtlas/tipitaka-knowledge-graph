@@ -47,17 +47,17 @@
     "dhp332",
     "dhp333"
   ],
-  "total_nodes_extracted": 17799,
-  "total_edges_extracted": 49146,
-  "verified_edges": 28838,
-  "needs_review_edges": 20308,
+  "total_nodes_extracted": 17848,
+  "total_edges_extracted": 49375,
+  "verified_edges": 28953,
+  "needs_review_edges": 20422,
   "verified_by_relation": {
-    "part_of": 17309,
-    "mentions": 10395,
+    "part_of": 17357,
+    "mentions": 10452,
     "causes": 74,
     "leads_to": 320,
-    "described_as": 155,
-    "quells": 148,
+    "described_as": 162,
+    "quells": 149,
     "approaches": 3,
     "straightens": 1,
     "guards": 10,
@@ -71,24 +71,24 @@
     "quelled_by": 3,
     "conditions": 202,
     "allows": 1,
-    "realizes": 4,
+    "realizes": 5,
     "teaches": 30,
     "defiles": 4,
-    "transcends": 2,
+    "transcends": 3,
     "precedes": 1,
     "offered_to": 22,
     "performed_with": 1
   },
   "review_reasons": {
-    "bilingual_mention_not_matched": 20091,
+    "bilingual_mention_not_matched": 20180,
     "bilingual_semantic_rule_not_matched": 1,
-    "reviewed_lexical_sense_overlap": 140,
+    "reviewed_lexical_sense_overlap": 157,
     "reviewed_name_or_title_overlap": 48,
-    "reviewed_lexical_sense_ambiguous": 28
+    "reviewed_lexical_sense_ambiguous": 36
   },
   "total_vaggas": 26,
   "curated_entity_nodes": 273,
-  "verified_connected_nodes": 17799,
+  "verified_connected_nodes": 17848,
   "fallback_anchor_count": 14,
   "fallback_anchor_source": "native BJT chapter heading and verse coordinates, not CST",
   "original_mention_cohort": {
@@ -241,14 +241,14 @@
     ]
   },
   "semantic_summary": {
-    "edges_with_receipts": 1134,
-    "distinct_directed_triples": 692,
-    "distinct_supporting_verses": 948,
+    "edges_with_receipts": 1144,
+    "distinct_directed_triples": 697,
+    "distinct_supporting_verses": 952,
     "relations": {
       "causes": 74,
       "leads_to": 320,
-      "described_as": 155,
-      "quells": 148,
+      "described_as": 162,
+      "quells": 149,
       "approaches": 3,
       "straightens": 1,
       "guards": 10,
@@ -262,10 +262,10 @@
       "quelled_by": 3,
       "conditions": 202,
       "allows": 1,
-      "realizes": 4,
+      "realizes": 5,
       "teaches": 30,
       "defiles": 4,
-      "transcends": 2,
+      "transcends": 3,
       "precedes": 1,
       "offered_to": 22,
       "performed_with": 1
@@ -5899,6 +5899,58 @@
         }
       },
       "scope": "Mahāniddesa Suddhaṭṭhakasuttaniddesa chapter 4 only: native kn-mn pages 57–69 through row 3, eight exposition sections, 59 exact substantive bilingual rows. Root verses, quoted verses, attributed prose and exposition separated. Eight abbreviated reprises and eight attribution markers excluded; no synthetic expansion."
+    },
+    "mnd-5": {
+      "verified_edges": 115,
+      "needs_review_edges": 114,
+      "receipt_count": 40,
+      "lexical_mentions": 57,
+      "semantic": {
+        "edges_with_receipts": 10,
+        "distinct_directed_triples": 10,
+        "distinct_supporting_verses": 4,
+        "relations": {
+          "described_as": 7,
+          "quells": 1,
+          "realizes": 1,
+          "transcends": 1
+        }
+      },
+      "candidate_edges": 229,
+      "review_reasons": {
+        "bilingual_mention_not_matched": 89,
+        "reviewed_lexical_sense_ambiguous": 8,
+        "reviewed_lexical_sense_overlap": 17
+      },
+      "mention_telemetry": {
+        "eligible_records": 40,
+        "enabled_lexical_targets": 191,
+        "canonical_targets_scanned": 191,
+        "canonical_record_target_pairs": 7640,
+        "eligible_record_target_pairs": 7640,
+        "common_candidates": 171,
+        "common_verified": 57,
+        "common_quarantined": 114,
+        "by_stage": {
+          "bilingual": {
+            "verified": 57,
+            "quarantined": 25
+          },
+          "pali_only": {
+            "verified": 0,
+            "quarantined": 29
+          },
+          "sinhala_only": {
+            "verified": 0,
+            "quarantined": 60
+          },
+          "legacy_only": {
+            "verified": 0,
+            "quarantined": 0
+          }
+        }
+      },
+      "scope": "Mahāniddesa Paramaṭṭhakasuttaniddesa chapter 5 only: kn-mn native pages 69–79 through closing marker, eight sections, 40 exact substantive bilingual rows (8 root verses, 32 exposition); eight abbreviated reprises and eight attribution markers excluded. No synthetic expansion."
     }
   },
   "matched_target_probe": {
@@ -6848,6 +6900,14 @@
         "pali_only": 35,
         "sinhala_only": 104,
         "neither": 11009
+      },
+      "mnd-5": {
+        "eligible_records": 40,
+        "eligible_record_target_pairs": 7640,
+        "bilingual": 82,
+        "pali_only": 29,
+        "sinhala_only": 60,
+        "neither": 7469
       }
     },
     "scope": "Diagnostic only: does not create or verify an edge. Dhammapada uses complete numbered verses; Udana and Itivuttaka use individual aligned BJT segments."
@@ -6873,7 +6933,7 @@
     "scope": "Exact lexical candidate attestation only, not doctrinal identity or exhaustive recall.",
     "targets": {
       "rupa": {
-        "verified_mentions": 74,
+        "verified_mentions": 76,
         "quarantined_mentions": 97,
         "by_collection": {
           "dhp": {
@@ -7251,12 +7311,16 @@
           "mnd-4": {
             "verified": 1,
             "quarantined": 7
+          },
+          "mnd-5": {
+            "verified": 2,
+            "quarantined": 0
           }
         }
       },
       "sanna": {
-        "verified_mentions": 16,
-        "quarantined_mentions": 31,
+        "verified_mentions": 17,
+        "quarantined_mentions": 32,
         "by_collection": {
           "dhp": {
             "verified": 0,
@@ -7631,6 +7695,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 1,
+            "quarantined": 1
+          },
+          "mnd-5": {
             "verified": 1,
             "quarantined": 1
           }
@@ -8015,6 +8083,10 @@
           "mnd-4": {
             "verified": 2,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -8396,6 +8468,10 @@
           },
           "mnd-4": {
             "verified": 1,
+            "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
             "quarantined": 0
           }
         }
@@ -8779,12 +8855,16 @@
           "mnd-4": {
             "verified": 1,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "clinging": {
         "verified_mentions": 13,
-        "quarantined_mentions": 40,
+        "quarantined_mentions": 41,
         "by_collection": {
           "dhp": {
             "verified": 0,
@@ -9161,11 +9241,15 @@
           "mnd-4": {
             "verified": 1,
             "quarantined": 2
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 1
           }
         }
       },
       "energy": {
-        "verified_mentions": 38,
+        "verified_mentions": 39,
         "quarantined_mentions": 134,
         "by_collection": {
           "dhp": {
@@ -9542,6 +9626,10 @@
           },
           "mnd-4": {
             "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 1,
             "quarantined": 0
           }
         }
@@ -9923,6 +10011,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -10307,6 +10399,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -10689,12 +10785,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 2
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "doubt": {
         "verified_mentions": 39,
-        "quarantined_mentions": 99,
+        "quarantined_mentions": 100,
         "by_collection": {
           "dhp": {
             "verified": 0,
@@ -11071,6 +11171,10 @@
           "mnd-4": {
             "verified": 1,
             "quarantined": 3
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 1
           }
         }
       },
@@ -11453,6 +11557,10 @@
           "mnd-4": {
             "verified": 1,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -11833,6 +11941,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -12217,12 +12329,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "wrong_view": {
         "verified_mentions": 5,
-        "quarantined_mentions": 13,
+        "quarantined_mentions": 14,
         "by_collection": {
           "dhp": {
             "verified": 1,
@@ -12599,6 +12715,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 1
           }
         }
       },
@@ -12979,6 +13099,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -13363,6 +13487,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -13745,6 +13873,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 1
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -14125,6 +14257,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -14509,6 +14645,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -14889,6 +15029,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -15273,12 +15417,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "patience": {
         "verified_mentions": 19,
-        "quarantined_mentions": 56,
+        "quarantined_mentions": 57,
         "by_collection": {
           "dhp": {
             "verified": 1,
@@ -15655,6 +15803,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 1
           }
         }
       },
@@ -16035,6 +16187,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -16419,6 +16575,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -16799,6 +16959,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -17183,6 +17347,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -17563,6 +17731,10 @@
             "quarantined": 1
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -17947,12 +18119,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 1
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "vimutti": {
         "verified_mentions": 22,
-        "quarantined_mentions": 24,
+        "quarantined_mentions": 25,
         "by_collection": {
           "dhp": {
             "verified": 0,
@@ -18329,6 +18505,10 @@
           "mnd-4": {
             "verified": 7,
             "quarantined": 2
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 1
           }
         }
       },
@@ -18711,12 +18891,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "identity_view": {
-        "verified_mentions": 6,
-        "quarantined_mentions": 2,
+        "verified_mentions": 7,
+        "quarantined_mentions": 4,
         "by_collection": {
           "dhp": {
             "verified": 0,
@@ -19093,6 +19277,10 @@
           "mnd-4": {
             "verified": 3,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 1,
+            "quarantined": 2
           }
         }
       },
@@ -19475,6 +19663,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 3
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -19857,11 +20049,15 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "conceit": {
-        "verified_mentions": 34,
+        "verified_mentions": 36,
         "quarantined_mentions": 69,
         "by_collection": {
           "dhp": {
@@ -20239,6 +20435,10 @@
           "mnd-4": {
             "verified": 4,
             "quarantined": 1
+          },
+          "mnd-5": {
+            "verified": 2,
+            "quarantined": 0
           }
         }
       },
@@ -20621,6 +20821,10 @@
           "mnd-4": {
             "verified": 1,
             "quarantined": 1
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -21002,6 +21206,10 @@
           },
           "mnd-4": {
             "verified": 1,
+            "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
             "quarantined": 0
           }
         }
@@ -21385,12 +21593,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "mindfulness_foundations": {
         "verified_mentions": 7,
-        "quarantined_mentions": 4,
+        "quarantined_mentions": 5,
         "by_collection": {
           "dhp": {
             "verified": 0,
@@ -21765,6 +21977,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 1
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 1
           }
@@ -22149,6 +22365,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -22529,6 +22749,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -22913,6 +23137,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -23293,6 +23521,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -23677,6 +23909,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -24057,6 +24293,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -24441,6 +24681,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -24821,6 +25065,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -25205,12 +25453,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "dispassion": {
         "verified_mentions": 9,
-        "quarantined_mentions": 20,
+        "quarantined_mentions": 21,
         "by_collection": {
           "dhp": {
             "verified": 2,
@@ -25587,6 +25839,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 1
           }
         }
       },
@@ -25967,6 +26223,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -26351,6 +26611,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -26731,6 +26995,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -27115,6 +27383,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 1
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -27495,6 +27767,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -27879,6 +28155,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -28259,6 +28539,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -28643,6 +28927,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -29023,6 +29311,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -29407,6 +29699,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -29787,6 +30083,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -30171,6 +30471,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -30553,12 +30857,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "miserliness": {
         "verified_mentions": 13,
-        "quarantined_mentions": 21,
+        "quarantined_mentions": 22,
         "by_collection": {
           "dhp": {
             "verified": 1,
@@ -30935,6 +31243,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 1
           }
         }
       },
@@ -31315,6 +31627,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -31699,6 +32015,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -32079,6 +32399,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -32463,6 +32787,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -32843,6 +33171,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -33227,12 +33559,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "unwholesome_roots": {
         "verified_mentions": 1,
-        "quarantined_mentions": 8,
+        "quarantined_mentions": 9,
         "by_collection": {
           "dhp": {
             "verified": 0,
@@ -33609,6 +33945,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 2
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 1
           }
         }
       },
@@ -33989,6 +34329,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -34373,6 +34717,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -34753,6 +35101,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -35137,6 +35489,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -35517,6 +35873,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -35901,6 +36261,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 3
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -36281,6 +36645,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -36665,6 +37033,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -37045,6 +37417,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -37429,6 +37805,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -37809,6 +38189,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -38193,6 +38577,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -38573,6 +38961,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -38957,6 +39349,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -39337,6 +39733,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -39721,6 +40121,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -40101,6 +40505,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -40485,6 +40893,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -40865,6 +41277,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -41249,6 +41665,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -41631,12 +42051,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "direct_knowledge": {
         "verified_mentions": 8,
-        "quarantined_mentions": 5,
+        "quarantined_mentions": 6,
         "by_collection": {
           "dhp": {
             "verified": 0,
@@ -42013,6 +42437,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 1
           }
         }
       },
@@ -42393,6 +42821,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -42777,6 +43209,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -43157,6 +43593,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -43541,12 +43981,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "purification": {
         "verified_mentions": 8,
-        "quarantined_mentions": 18,
+        "quarantined_mentions": 20,
         "by_collection": {
           "dhp": {
             "verified": 1,
@@ -43923,6 +44367,10 @@
           "mnd-4": {
             "verified": 1,
             "quarantined": 8
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 2
           }
         }
       },
@@ -44303,6 +44751,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -44687,12 +45139,16 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
       "rebirth": {
         "verified_mentions": 44,
-        "quarantined_mentions": 31,
+        "quarantined_mentions": 33,
         "by_collection": {
           "dhp": {
             "verified": 0,
@@ -45067,6 +45523,10 @@
             "quarantined": 2
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 2
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 2
           }
@@ -45451,6 +45911,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -45831,6 +46295,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -46215,6 +46683,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -46595,6 +47067,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -46979,6 +47455,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -47359,6 +47839,10 @@
             "quarantined": 1
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -47743,6 +48227,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -48123,6 +48611,10 @@
             "quarantined": 2
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -48507,6 +48999,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -48887,6 +49383,10 @@
             "quarantined": 1
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -49271,6 +49771,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -49651,6 +50155,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -50035,6 +50543,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -50415,6 +50927,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -50799,6 +51315,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -51179,6 +51699,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -51563,6 +52087,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -51943,6 +52471,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -52327,6 +52859,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -52707,6 +53243,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -53091,6 +53631,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -53471,6 +54015,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -53855,6 +54403,10 @@
           "mnd-4": {
             "verified": 0,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -54235,6 +54787,10 @@
             "quarantined": 0
           },
           "mnd-4": {
+            "verified": 0,
+            "quarantined": 0
+          },
+          "mnd-5": {
             "verified": 0,
             "quarantined": 0
           }
@@ -54619,6 +55175,10 @@
           "mnd-4": {
             "verified": 1,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       },
@@ -55000,6 +55560,10 @@
           },
           "mnd-4": {
             "verified": 1,
+            "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
             "quarantined": 0
           }
         }
@@ -55383,13 +55947,17 @@
           "mnd-4": {
             "verified": 1,
             "quarantined": 0
+          },
+          "mnd-5": {
+            "verified": 0,
+            "quarantined": 0
           }
         }
       }
     }
   },
-  "semantic_edges_with_editorial_conditions": 952,
-  "total_exact_receipts": 15921,
+  "semantic_edges_with_editorial_conditions": 962,
+  "total_exact_receipts": 15961,
   "contextual_epithets_verified": [
     {
       "sutta_ref": "dhp21",
@@ -55502,7 +56070,8 @@
         "mnd": "Mahāniddesa",
         "mnd-2": "Guhaṭṭhakasuttaniddesa",
         "mnd-3": "Duṭṭhaṭṭhakasuttaniddesa",
-        "mnd-4": "Suddhaṭṭhakasuttaniddesa"
+        "mnd-4": "Suddhaṭṭhakasuttaniddesa",
+        "mnd-5": "Paramaṭṭhakasuttaniddesa"
       },
       "coverage": "Selected collections and curated relationships, not an exhaustive concordance of the Tipiṭaka.",
       "source_commit": "0e53332d94648a5a9a57c2cf54fa3dfd22556486",
@@ -55688,6 +56257,7 @@
         "mnd-2": 276,
         "mnd-3": 172,
         "mnd-4": 149,
+        "mnd-5": 114,
         "pv": 104,
         "pv-2": 283,
         "pv-3": 167,
@@ -67507,6 +68077,186 @@
         ]
       },
       {
+        "source_id": "tanha",
+        "target_id": "lobha",
+        "relation_type": "described_as",
+        "editorial_scope": "In the exposition of aspiration for renewed existence, craving is glossed through passion and greed, including greed as an unwholesome root. This is the scoped explanation of paṇidhi, not a universal identity of all occurrences of the two headwords.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.6#s02",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.6",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
+        },
+        "editorial_conditions": [
+          "In the exposition of aspiration for renewed existence, craving is glossed through passion and greed, including greed as an unwholesome root. This is the scoped explanation of paṇidhi, not a universal identity of all occurrences of the two headwords."
+        ]
+      },
+      {
+        "source_id": "panna",
+        "target_id": "tanha",
+        "relation_type": "quells",
+        "editorial_scope": "The exposition says the arahant's aspirational craving has been abandoned and burned by the fire of knowledge. This figurative knowledge is the wisdom of completed liberation, not mere intellectual learning.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.6#s03",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.6",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/75-1/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/75-1/sinh"
+        },
+        "editorial_conditions": [
+          "The exposition says the arahant's aspirational craving has been abandoned and burned by the fire of knowledge. This figurative knowledge is the wisdom of completed liberation, not mere intellectual learning."
+        ]
+      },
+      {
+        "source_id": "arahant",
+        "target_id": "nibbana",
+        "relation_type": "realizes",
+        "editorial_scope": "The far shore is explicitly defined as Nibbāna and the BJT Sinhala identifies the one who has reached it as a person whose taints have ended. The claim is attainment, not an independent causal mechanism.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.8#s08",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.8",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/78-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/78-2/sinh"
+        },
+        "editorial_conditions": [
+          "The far shore is explicitly defined as Nibbāna and the BJT Sinhala identifies the one who has reached it as a person whose taints have ended. The claim is attainment, not an independent causal mechanism."
+        ]
+      },
+      {
+        "source_id": "nibbana",
+        "target_id": "dispassion",
+        "relation_type": "described_as",
+        "editorial_scope": "The Pāli definition of the far shore explicitly includes virāga, with the Sinhala explaining absence of defilement's stain. This is the Nibbāna description, not transient disinterest.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.8#s08",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.8",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/78-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/78-2/sinh"
+        },
+        "editorial_conditions": [
+          "The Pāli definition of the far shore explicitly includes virāga, with the Sinhala explaining absence of defilement's stain. This is the Nibbāna description, not transient disinterest."
+        ]
+      },
+      {
+        "source_id": "nibbana",
+        "target_id": "tanha_ending",
+        "relation_type": "described_as",
+        "editorial_scope": "In the definition of the far shore as Nibbāna, the ending of craving is explicitly one of its descriptions, alongside stilling of formations and relinquishment. No claim that an ordinary temporary absence of craving is Nibbāna.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.8#s08",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.8",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/78-2/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/78-2/sinh"
+        },
+        "editorial_conditions": [
+          "In the definition of the far shore as Nibbāna, the ending of craving is explicitly one of its descriptions, alongside stilling of formations and relinquishment. No claim that an ordinary temporary absence of craving is Nibbāna."
+        ]
+      },
+      {
+        "source_id": "arahant",
+        "target_id": "panna",
+        "relation_type": "described_as",
+        "editorial_scope": "The fifth designation describes the arahant as wise when wisdom is present. It is a conditional descriptive expression, not equivalence of wisdom and arahantship.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.8#s09",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.8",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+        },
+        "editorial_conditions": [
+          "The fifth designation describes the arahant as wise when wisdom is present. It is a conditional descriptive expression, not equivalence of wisdom and arahantship."
+        ]
+      },
+      {
+        "source_id": "arahant",
+        "target_id": "samadhi",
+        "relation_type": "described_as",
+        "editorial_scope": "The fifth designation explicitly calls an arahant collected when concentration is present. No particular absorption or causal sufficiency is asserted by this description.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.8#s09",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.8",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+        },
+        "editorial_conditions": [
+          "The fifth designation explicitly calls an arahant collected when concentration is present. No particular absorption or causal sufficiency is asserted by this description."
+        ]
+      },
+      {
+        "source_id": "arahant",
+        "target_id": "samsara",
+        "relation_type": "transcends",
+        "editorial_scope": "The tādī exposition explicitly describes the arahant as crossing the entire course of saṃsāra, including the four floods. This concerns crossing the cycle, not a claim of bodily immortality.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.8#s09",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.8",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+        },
+        "editorial_conditions": [
+          "The tādī exposition explicitly describes the arahant as crossing the entire course of saṃsāra, including the four floods. This concerns crossing the cycle, not a claim of bodily immortality."
+        ]
+      },
+      {
+        "source_id": "arahant",
+        "target_id": "sati",
+        "relation_type": "described_as",
+        "editorial_scope": "In the same conditional designation, mindfulness when present is termed being mindful. The list describes qualities of the arahant, not a standalone cause of attainment.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.8#s09",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.8",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+        },
+        "editorial_conditions": [
+          "In the same conditional designation, mindfulness when present is termed being mindful. The list describes qualities of the arahant, not a standalone cause of attainment."
+        ]
+      },
+      {
+        "source_id": "arahant",
+        "target_id": "sila",
+        "relation_type": "described_as",
+        "editorial_scope": "In the fifth characterization of the arahant as steady, the text says when virtue is present that person is designated virtuous. This is a named quality in context, not a claim of virtue alone guaranteeing arahantship.",
+        "evidence_gate": "reviewed_bilingual_fingerprint",
+        "receipt": {
+          "ref": "mnd5.8#s09",
+          "collection": "mnd-5",
+          "sutta_id": "mnd5.8",
+          "unit": "segment",
+          "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+          "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+        },
+        "editorial_conditions": [
+          "In the fifth characterization of the arahant as steady, the text says when virtue is present that person is designated virtuous. This is a named quality in context, not a claim of virtue alone guaranteeing arahantship."
+        ]
+      },
+      {
         "source_id": "dana",
         "target_id": "punna",
         "relation_type": "leads_to",
@@ -77329,6 +78079,23 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+              }
+            ]
+          },
           "pv": {
             "verified_edges": 8,
             "distinct_receipts": 8,
@@ -80007,6 +80774,42 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/69-1/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/69-1/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 12,
+            "distinct_receipts": 6,
+            "relation_counts": {
+              "described_as": 4,
+              "mentions": 6,
+              "realizes": 1,
+              "transcends": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s08",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/78-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/78-2/sinh"
+              },
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+              },
+              {
+                "ref": "mnd5.6#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
               }
             ]
           },
@@ -84561,6 +85364,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/48-0/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/48-0/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.3#s01",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.3",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/72-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/72-1/sinh"
               }
             ]
           },
@@ -89821,6 +90641,23 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+              }
+            ]
+          },
           "pv": {
             "verified_edges": 3,
             "distinct_receipts": 3,
@@ -91798,6 +92635,31 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.7#s04",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.7",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/76-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/76-4/sinh"
+              },
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+              }
+            ]
+          },
           "snp": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -92374,6 +93236,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/64-0/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/64-0/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.6#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
               }
             ]
           },
@@ -97457,6 +98336,23 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s08",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/78-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/78-2/sinh"
+              }
+            ]
+          },
           "snp-2": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -99606,6 +100502,39 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/65-4/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/65-4/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 3,
+            "distinct_receipts": 3,
+            "relation_counts": {
+              "mentions": 3
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.5#s04",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/74-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/74-1/sinh"
+              },
+              {
+                "ref": "mnd5.7#s04",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.7",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/76-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/76-4/sinh"
+              },
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
               }
             ]
           },
@@ -101785,6 +102714,31 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/58-1/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/58-1/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.6#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
+              },
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
               }
             ]
           },
@@ -104657,6 +105611,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/28-0/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/28-0/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
               }
             ]
           },
@@ -109928,6 +110899,23 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s07",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/78-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/78-1/sinh"
+              }
+            ]
+          },
           "snp-2": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -110914,6 +111902,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/48-2/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/48-2/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
               }
             ]
           },
@@ -114975,6 +115980,23 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.6#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
+              }
+            ]
+          },
           "pv": {
             "verified_edges": 9,
             "distinct_receipts": 9,
@@ -116492,6 +117514,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/65-4/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/65-4/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
               }
             ]
           },
@@ -118345,6 +119384,24 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.6#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
+              }
+            ]
+          },
           "pv-4": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -119441,6 +120498,39 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/63-2/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/63-2/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 4,
+            "distinct_receipts": 4,
+            "relation_counts": {
+              "mentions": 4
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.5#s04",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/74-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/74-1/sinh"
+              },
+              {
+                "ref": "mnd5.6#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
+              },
+              {
+                "ref": "mnd5.7#s04",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.7",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/76-4/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/76-4/sinh"
               }
             ]
           },
@@ -120622,6 +121712,31 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/68-5/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/68-5/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.3#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.3",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/72-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/72-2/sinh"
+              },
+              {
+                "ref": "mnd5.8#s08",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/78-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/78-2/sinh"
               }
             ]
           },
@@ -125325,6 +126440,31 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.5#s04",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/74-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/74-1/sinh"
+              },
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+              }
+            ]
+          },
           "pv-4": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -127106,6 +128246,33 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/57-5/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/57-5/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 5,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "described_as": 2,
+              "mentions": 2,
+              "realizes": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s08",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/78-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/78-2/sinh"
+              },
+              {
+                "ref": "mnd5.3#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.3",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/72-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/72-2/sinh"
               }
             ]
           },
@@ -129473,6 +130640,23 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/48-2/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/48-2/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
               }
             ]
           },
@@ -132556,6 +133740,33 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/64-1/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/64-1/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 3,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 1,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.6#s03",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-1/sinh"
+              },
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
               }
             ]
           },
@@ -137875,6 +139086,31 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.6#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
+              },
+              {
+                "ref": "mnd5.8#s03",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/77-3/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/77-3/sinh"
+              }
+            ]
+          },
           "pv-2": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -140268,6 +141504,23 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+              }
+            ]
+          },
           "pv": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -141280,6 +142533,24 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+              }
+            ]
+          },
           "pv-4": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -142058,6 +143329,24 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/67-2/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/67-2/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1,
+              "transcends": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
               }
             ]
           },
@@ -144153,6 +145442,23 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 1,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.7#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.7",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/76-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/76-2/sinh"
+              }
+            ]
+          },
           "snp-4": {
             "verified_edges": 3,
             "distinct_receipts": 3,
@@ -144566,6 +145872,24 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/48-4/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/48-4/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
               }
             ]
           },
@@ -147960,6 +149284,24 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+              }
+            ]
+          },
           "pv-2": {
             "verified_edges": 1,
             "distinct_receipts": 1,
@@ -150516,6 +151858,31 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 2,
+            "relation_counts": {
+              "mentions": 2
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.6#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
+              },
+              {
+                "ref": "mnd5.8#s09",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/79-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/79-0/sinh"
+              }
+            ]
+          },
           "pv": {
             "verified_edges": 6,
             "distinct_receipts": 5,
@@ -151953,6 +153320,41 @@
               }
             ]
           },
+          "mnd-5": {
+            "verified_edges": 13,
+            "distinct_receipts": 11,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 11,
+              "quells": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.6#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-0/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-0/sinh"
+              },
+              {
+                "ref": "mnd5.6#s03",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.6",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/75-1/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/75-1/sinh"
+              },
+              {
+                "ref": "mnd5.5#s02",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.5",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/73-7/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/73-7/sinh"
+              }
+            ]
+          },
           "snp": {
             "verified_edges": 3,
             "distinct_receipts": 3,
@@ -152734,6 +154136,24 @@
                 "unit": "segment",
                 "source_pali": "https://tipitaka.lk/kn-mn/50-1/pali",
                 "source_sinhala": "https://tipitaka.lk/kn-mn/50-1/sinh"
+              }
+            ]
+          },
+          "mnd-5": {
+            "verified_edges": 2,
+            "distinct_receipts": 1,
+            "relation_counts": {
+              "described_as": 1,
+              "mentions": 1
+            },
+            "sample_receipts": [
+              {
+                "ref": "mnd5.8#s08",
+                "collection": "mnd-5",
+                "sutta_id": "mnd5.8",
+                "unit": "segment",
+                "source_pali": "https://tipitaka.lk/kn-mn/78-2/pali",
+                "source_sinhala": "https://tipitaka.lk/kn-mn/78-2/sinh"
               }
             ]
           },
@@ -158503,18 +159923,18 @@
     "invalid_public_source_link_pairs": 0,
     "missing_public_claim_receipts": 0,
     "extra_or_repeated_public_claim_receipts": 0,
-    "nodes_checked": 17799,
-    "edges_checked": 28838,
+    "nodes_checked": 17848,
+    "edges_checked": 28953,
     "entities_checked": 273,
     "entities_with_complete_labels": 273,
     "catalog_entities_checked": 273,
     "catalog_entities_with_complete_labels": 273,
-    "receipt_anchors_checked": 15921,
-    "public_source_link_pairs_checked": 7301,
-    "valid_public_source_link_pairs": 7301,
+    "receipt_anchors_checked": 15961,
+    "public_source_link_pairs_checked": 7358,
+    "valid_public_source_link_pairs": 7358,
     "weak_components": 8,
     "weak_component_sizes": [
-      17766,
+      17815,
       21,
       2,
       2,

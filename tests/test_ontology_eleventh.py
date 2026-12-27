@@ -12,6 +12,8 @@ HELD={'right_action': [], 'right_livelihood': [], 'right_effort': [], 'right_con
 CLAIMS={('mnd3.7#s03', 'panna', 'issa', 'quells'), ('mnd3.7#s03', 'panna', 'bodily_misconduct', 'quells'), ('jat228.10#s6725', 'dana', 'miserliness', 'contrasts_with'), ('mnd4.8#s02', 'magga', 'conceit', 'quells'), ('mnd2.4#s04', 'third_jhana', 'sati', 'described_as'), ('mnd4.8#s02', 'magga', 'sensual_lust', 'quells'), ('mnd1.3#s11', 'body_mindfulness', 'sati', 'conditions'), ('mnd3.7#s03', 'panna', 'mental_misconduct', 'quells'), ('mnd4.8#s02', 'magga', 'doubt', 'quells'), ('mnd4.8#s02', 'magga', 'form_lust', 'quells'), ('mnd3.7#s03', 'panna', 'pamada', 'quells'), ('mnd2.4#s04', 'higher_mind', 'fourth_jhana', 'described_as'), ('mnd3.7#s03', 'panna', 'verbal_misconduct', 'quells'), ('mnd4.8#s02', 'magga', 'formless_lust', 'quells'), ('mnd3.7#s05', 'dukkha', 'conceit', 'conditions'), ('mnd4.8#s02', 'magga', 'restlessness', 'quells'), ('mnd4.8#s02', 'magga', 'attachment_to_rites', 'quells'), ('mnd1.3#s11', 'mindfulness_of_breath', 'sati', 'conditions')}
 
 def pre_eleventh_graph(g):
+    from test_mahaniddesa_parama import pre_parama_graph
+    g=pre_parama_graph(g)
     old=dict(g)
     old['nodes']=[n for n in g['nodes'] if n['id'] not in IDS]
     old['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS and (e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']) not in CLAIMS]
@@ -34,9 +36,9 @@ class EleventhOntologyTests(unittest.TestCase):
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==191 for c in self.report['collections'].values()))
         review=json.loads((ROOT/'graph/needs_review.json').read_text())
         for k,refs in EXPECTED.items():
-            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k},set(refs),k)
+            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith('mnd5.')},set(refs),k)
             for ref in refs:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
-            self.assertEqual({e['sutta_ref'] for e in review if e['relation_type']=='mentions' and e['target_id']==k},set(HELD[k]),k)
+            self.assertEqual({e['sutta_ref'] for e in review if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith('mnd5.')},set(HELD[k]),k)
         self.assertEqual(mention_sides('mnd',{'id':'fixture','pali':'සම්මාසමාධිනා','sinhala':'සමාධිය'},'right_concentration'),(True,False))
         self.assertEqual(mention_sides('iti',{'id':'fixture','pali':'කාමාසවො','sinhala':'භවාස්රවය'},'becoming_taint'),(False,True))
     def test_reviewed_directed_claims(self):

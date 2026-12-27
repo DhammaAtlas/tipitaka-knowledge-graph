@@ -5914,6 +5914,59 @@
           ]
         }
       }
+    },
+    {
+      "id": "mnd5-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd5.1#s01",
+        "collection": "mnd-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd5.1#s01",
+        "anchor": "kn-mn/69-9"
+      }
+    },
+    {
+      "id": "mnd5-nibbana-craving-ending",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "nibbana",
+        "to_concept": "tanha_ending",
+        "collection": "mnd-5",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "nibbana",
+          "described_as",
+          "tanha_ending",
+          "mnd5.8#s08"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "mnd5-path-knowledge-quells-craving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "tanha",
+        "collection": "mnd-5",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "quells",
+          "tanha",
+          "mnd5.6#s03"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

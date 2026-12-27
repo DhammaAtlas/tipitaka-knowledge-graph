@@ -198,3 +198,18 @@ SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term i
 SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in (
     'mnd4.4#s02','mnd4.4#s04','mnd4.5#s03','mnd4.5#s06','mnd4.5#s07',
 )})
+
+# Paramaṭṭhaka: the rival sect's path/teaching and purity-by-rites claims
+# are not endorsed Buddhist path or liberation. Occupation and lineage
+# are not doctrinal kamma or rebirth.
+SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term in (
+    ('mnd5.1#s03','magga'),('mnd5.1#s03','dhamma'),('mnd5.1#s04','magga'),('mnd5.1#s04','dhamma'),
+    ('mnd5.2#s01','sila'),('mnd5.2#s02','sila'),('mnd5.2#s02','vimutti'),('mnd5.2#s04','magga'),('mnd5.2#s04','dhamma'),
+    ('mnd5.3#s02','kusala'),('mnd5.3#s03','magga'),('mnd5.3#s03','dhamma'),
+    ('mnd5.4#s03','kamma'),('mnd5.4#s03','jati'),('mnd5.4#s04','jati'),
+    ('mnd5.6#s05','dhamma'),('mnd5.8#s06','dhamma'),
+)})
+SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_ambiguous' for ref,term in (
+    ('mnd5.3#s01','sila'),('mnd5.3#s04','sila'),('mnd5.4#s01','sila'),('mnd5.4#s02','sila'),
+    ('mnd5.4#s03','sila'),('mnd5.5#s04','dhamma'),('mnd5.8#s01','sila'),('mnd5.8#s07','sila'),
+)})

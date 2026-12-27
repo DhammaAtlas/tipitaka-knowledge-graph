@@ -84,16 +84,16 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 13 |
-| Physical collection shards | 94 |
-| Verified connected nodes | 17,799 |
-| Verified edges | 28,838 |
-| Structural edges | 17,309 |
-| Lexical mentions | 10,395 |
-| Semantic claim receipts | 1,134 |
-| Distinct directed semantic triples | 692 |
-| Distinct semantic supporting receipts | 948 |
-| Exact bilingual receipts | 15,921 |
-| Quarantined candidates | 20,308 |
+| Physical collection shards | 95 |
+| Verified connected nodes | 17,848 |
+| Verified edges | 28,953 |
+| Structural edges | 17,357 |
+| Lexical mentions | 10,452 |
+| Semantic claim receipts | 1,144 |
+| Distinct directed semantic triples | 697 |
+| Distinct semantic supporting receipts | 952 |
+| Exact bilingual receipts | 15,961 |
+| Quarantined candidates | 20,422 |
 | Canonical entities | 191 |
 | Contextual phrases | 82 |
 | Cross-text hubs | 190 |
@@ -201,6 +201,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Guhaṭṭhakasuttaniddesa (`mnd-2`) | 114 | 400 | 17 | 261 | 276 |
 | Duṭṭhaṭṭhakasuttaniddesa (`mnd-3`) | 45 | 186 | 19 | 114 | 172 |
 | Suddhaṭṭhakasuttaniddesa (`mnd-4`) | 59 | 199 | 21 | 111 | 149 |
+| Paramaṭṭhakasuttaniddesa (`mnd-5`) | 40 | 115 | 10 | 57 | 114 |
 
 </details>
 
