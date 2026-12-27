@@ -18,7 +18,9 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v148 ([PR #56](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/56), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52079855531)). 203 canonical concepts; 132 new exact verified links, including 10 semantic claims. Total29,286 links,1,167 claims,16,041 unchanged receipts,197 hubs. 700 tests,407/407 live grounding,203/203 ranked aliases,319/319 routes. Worker772,464 gzip bytes. [Review](docs/ONTOLOGY_203_REVIEW.md).
+**Latest verified live release:** Site v149 ([PR #57](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/57), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52091808843)). 30 additional Sinhala Therīgāthā editorial explanations; 86/101 localized. Unchanged 29,286 verified links, 1,167 claims,16,041 receipts,203 canonical concepts. 701 tests,407/407 live grounding,203/203 ranked aliases and319 routes. Worker774,862 gzip bytes. [Review](docs/THERIGATHA_BILINGUAL_QUALITY_3.md).
+
+**Prior verified ontology release:** Site v148 ([PR #56](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/56), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52079855531)). 203 canonical concepts; 132 new exact verified links, including 10 semantic claims. Total29,286 links,1,167 claims,16,041 unchanged receipts,197 hubs. 700 tests,407/407 live grounding,203/203 ranked aliases,319/319 routes. Worker772,464 gzip bytes. [Review](docs/ONTOLOGY_203_REVIEW.md).
 
 **Prior verified corpus release:** Site v147 ([PR #55](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/55), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52064325420)). Mahāniddesa chapter 6: 80 exact bilingual receipts and 201 verified links (98 mentions,13 semantic,90 structural). Total29,154 links,1,157 claims,16,041 receipts,191 canonical concepts and190 hubs. 696 tests,404/404 live grounding,319/319 routes. Worker771,223 gzip bytes. [Review](docs/MAHANIDDESA_JARA_REVIEW.md).
 

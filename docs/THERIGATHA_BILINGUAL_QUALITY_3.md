@@ -1,4 +1,4 @@
-# Therīgāthā editorial reading quality — v149 candidate
+# Therīgāthā editorial reading quality — verified v149
 
 Scope: presentation-only Sinhala editorial explanations, not a translation of canonical BJT source text. 30 unique verified semantic scope strings at 29 exact native receipt references: Uppalavaṇṇā, Puṇṇā, Ambapālī, Rohiṇī, Cāpā's account of Upaka, Subhā, and Isidāsī. Each new exact-key translation was checked against the English editorial scope, original conditions and existing bilingual receipt. The English source scope remains available in English and collapsed as the original in Pāli mode. The source references, source files, source index, verified graph, quarantine and verification report remain byte-identical. No unsupported claims were promoted. Unknown or edited scope strings still fall back to original editorial text rather than guessing a translation.
 
@@ -26,3 +26,5 @@ These are representative checks rather than a measured corpus-wide precision or 
 - Exact fingerprint and verified edge, independent per-language evidence, original conditions retained and rendered without English leakage in Sinhala; unchanged scope/qualifiers in English; original editorial interpretation remains separate in Pāli.
 - 30 mappings, 29 distinct refs; exact-key fail-closed behavior; 45 missing Therīgāthā scopes reduced to 15.
 - Full verifier and CI, local/live MCP and native responsive browser tests required before release.
+
+- 2026-12-27T10:13:50.922758+00:00: Site v149 [PR #57](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/57), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52091808843). 30 additional Sinhala Therīgāthā scope explanations (29 exact receipt references); remaining gap45→15, 86/101 localized. All 914/1167 scope explanations localized; 10 held candidates reviewed with no promotion. Verified graph, receipt/index, report and quarantine byte-identical. 29,286 links,1,167 semantic claims,16,041 receipts,203 canonical concepts,197 hubs; 701 tests,407/407 live MCP,801 receipt occurrences,203/203 ranked aliases,319 live routes. Worker774,862 gzip B (+2,398), Web25,070/MCP17,496 B. Actual public receipt and hosted native checks recorded in queue. Rotation3→0; next kn-mn-7. [Review](THERIGATHA_BILINGUAL_QUALITY_3.md).
