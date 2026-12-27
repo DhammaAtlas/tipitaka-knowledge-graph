@@ -42,10 +42,10 @@ class MahānāradakassapaTest(unittest.TestCase):
         graph=json.loads((root/'graph/verified_graph.json').read_text())
         bucket=report['collections']['jat-22-7']
         self.assertEqual(bucket['receipt_count'],191)
-        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],191)
-        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],191*191)
+        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],203)
+        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],203*191)
         self.assertEqual(bucket['lexical_mentions'],95)
-        self.assertEqual(bucket['needs_review_edges'],190)
+        self.assertEqual(bucket['needs_review_edges'],194)
         self.assertEqual(bucket['verified_edges'],297)
         self.assertEqual(bucket['semantic']['edges_with_receipts'],10)
         rows={r['id']:r for r in build_jataka_maha_mahanarada(self.raw)['segments']}

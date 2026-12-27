@@ -6020,6 +6020,66 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "mnd2-good-bodily-conduct-contrast",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "bodily_good_conduct",
+        "to_concept": "bodily_misconduct",
+        "collection": "mnd-2",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "bodily_good_conduct",
+          "contrasts_with",
+          "bodily_misconduct",
+          "mnd2.8#s06"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "mnd6-wisdom-investigation",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "investigation_of_dhamma",
+        "collection": "mnd-6",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "described_as",
+          "investigation_of_dhamma",
+          "mnd6.6#s04"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "mnd-recollection-peace-mindfulness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "recollection_of_peace",
+        "to_concept": "sati",
+        "collection": "mnd",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "recollection_of_peace",
+          "conditions",
+          "sati",
+          "mnd1.3#s11"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }
