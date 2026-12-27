@@ -78,7 +78,10 @@ try{
  const {ummaggaScopesSi}=await import('../web/src/ummagga-editorial-si.mjs');
  const {eleventhScopesSi}=await import("../web/src/ontology-eleventh-editorial-si.mjs");
  const {thigSecondScopesSi}=await import("../web/src/thig-second-editorial-si.mjs");
+ const {thigThirdScopesSi}=await import("../web/src/thig-third-editorial-si.mjs");
  const cases=[
+  ["thig-8-11","magga","quells","lust","thig106.11#s20",thigThirdScopesSi],
+  ["thig-8-11","akusala","conditions","dukkha","thig106.5#s12",thigThirdScopesSi],
   ["mnd-6","right_view","quells","wrong_view","mnd6.10#s02",mndScopesSi],
   ["mnd-5","panna","quells","tanha","mnd5.6#s03",mndScopesSi],
   ["thig-5","magga","quells","lust","thig103.7#s03",thigSecondScopesSi],

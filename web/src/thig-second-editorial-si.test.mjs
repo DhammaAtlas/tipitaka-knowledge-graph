@@ -23,5 +23,5 @@ test('Thirty additional Therīgāthā explanations localize only exact fingerpri
  }
  assert.equal(count,30);assert.equal(refs.size,26);
  const thig=graph.edges.filter(e=>e.sutta_ref.startsWith('thig')&&e.editorial_scope);
- assert.equal(thig.filter(e=>!editorialDisplay(e,'si').visibleScope).length,45);
+ assert.equal(thig.filter(e=>!editorialDisplay(e,'si').visibleScope).length,15);
 });
