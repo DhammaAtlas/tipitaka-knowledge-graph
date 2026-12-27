@@ -12,6 +12,8 @@ EXPECTED_COUNTS={"bad_person":(6,41),"bodily_good_conduct":(6,2),"covetousness":
 CLAIMS=set(map(tuple,[['mnd2.8#s06', 'bodily_good_conduct', 'bodily_misconduct', 'contrasts_with'], ['mnd2.8#s07', 'verbal_good_conduct', 'verbal_misconduct', 'contrasts_with'], ['mnd2.8#s08', 'mental_good_conduct', 'mental_misconduct', 'contrasts_with'], ['mnd2.7#s09', 'non_covetousness', 'covetousness', 'contrasts_with'], ['mnd3.4#s06', 'good_person', 'bad_person', 'contrasts_with'], ['mnd6.6#s04', 'panna', 'investigation_of_dhamma', 'described_as'], ['mnd6.6#s04', 'panna', 'non_delusion', 'described_as'], ['mnd1.3#s11', 'recollection_of_peace', 'sati', 'conditions'], ['mnd4.5#s04', 'investigation_of_dhamma', 'nibbana', 'leads_to'], ['jat228.10#s6723', 'good_person', 'dana', 'described_as']]))
 
 def pre_twelfth_graph(g):
+    from test_ontology_thirteenth import pre_thirteenth_graph
+    g=pre_thirteenth_graph(g)
     old=dict(g)
     old['anchors']={k:v for k,v in g['anchors'].items() if not k.startswith(('mnd7.','mnd8.'))}
     old['record_metadata']={k:v for k,v in g['record_metadata'].items() if not k.startswith(('mnd7.','mnd8.'))}
@@ -32,8 +34,8 @@ class TwelfthOntologyTests(unittest.TestCase):
         self.assertEqual(len(old['anchors']),16041)
         self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'22c1e9ab534f1bd6ab19a1d3a929adba24d609332279c025ae8b0877d09c6901')
     def test_all_targets_and_attestations(self):
-        self.assertEqual(len(CANONICAL_TERMS),203)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==203 for c in self.report['collections'].values()))
+        self.assertEqual(len(CANONICAL_TERMS),214)
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==214 for c in self.report['collections'].values()))
         review=json.loads((ROOT/'graph/needs_review.json').read_text())
         for key in IDS:
             refs={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==key and not e['sutta_ref'].startswith(('mnd7.','mnd8.'))}

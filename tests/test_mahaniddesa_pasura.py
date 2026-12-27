@@ -26,14 +26,14 @@ class PasuraTests(unittest.TestCase):
    b=json.loads(self.raw);b['pages'][p][l]['entries'][i]['text']=v
    with self.assertRaisesRegex(ValueError,'alignment'):build_mahaniddesa_pasura(json.dumps(b).encode(),b'')
  def test_claims_and_prior(self):
-  g=json.loads((ROOT/'graph/verified_graph.json').read_text());old=dict(g)
-  old['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd8')]
-  old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd8.')]
-  for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith('mnd8.')}
-  old['collections']={k:v for k,v in g['collections'].items() if k!='mnd-8'}
+  g=json.loads((ROOT/'graph/verified_graph.json').read_text());from test_ontology_thirteenth import pre_thirteenth_graph;prior=pre_thirteenth_graph(g);old=dict(prior)
+  old['nodes']=[n for n in prior['nodes'] if not n['id'].startswith('mnd8')]
+  old['edges']=[e for e in prior['edges'] if not e['sutta_ref'].startswith('mnd8.')]
+  for f in ('anchors','record_metadata'):old[f]={k:v for k,v in prior[f].items() if not k.startswith('mnd8.')}
+  old['collections']={k:v for k,v in prior['collections'].items() if k!='mnd-8'}
   self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'d144222e5f8d6ca668dd07b2196aebb8e1e68e4725e93e133e62223f50dc7292')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-8']['mention_telemetry']['canonical_targets_scanned'],203)
-  rules=FINGERPRINT_RULES['mnd-8'];self.assertEqual(len(rules),12)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-8']['mention_telemetry']['canonical_targets_scanned'],214)
+  rules=FINGERPRINT_RULES['mnd-8'];self.assertEqual(len(rules),14)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd8.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),71)
   for k,(scope,digest) in rules.items():

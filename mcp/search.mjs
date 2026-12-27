@@ -1,5 +1,17 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  wrong_intention:["micchāsaṅkappa", "micchasankappa"],
+  wrong_speech:["micchāvācā", "micchavaca"],
+  wrong_action:["micchākammanta", "micchakammanta"],
+  wrong_livelihood:["micchāājīva", "micchaajiva", "micchajiva", "micchā ājīva"],
+  wrong_effort:["micchāvāyāma", "micchavayama"],
+  wrong_mindfulness:["micchāsati", "micchasati"],
+  wrong_concentration:["micchāsamādhi", "micchasamadhi"],
+  right_knowledge:["sammāñāṇa", "sammanana"],
+  wrong_knowledge:["micchāñāṇa", "micchanana"],
+  right_liberation:["sammāvimutti", "sammavimutti"],
+  wrong_liberation:["micchāvimutti", "micchavimutti"],
+
   right_action:["sammākammanta", "sammakammanta"],
   right_livelihood:["sammāājīva", "samma ajiva", "sammaajiva"],
   right_effort:["sammāvāyāma", "sammavayama"],

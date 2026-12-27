@@ -6186,6 +6186,198 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "ontology13-search-wrong_intention",
+      "tool": "search_concepts",
+      "args": {
+        "query": "micchāsaṅkappa",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wrong_intention"
+      }
+    },
+    {
+      "id": "ontology13-search-wrong_speech",
+      "tool": "search_concepts",
+      "args": {
+        "query": "micchāvācā",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wrong_speech"
+      }
+    },
+    {
+      "id": "ontology13-search-wrong_action",
+      "tool": "search_concepts",
+      "args": {
+        "query": "micchākammanta",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wrong_action"
+      }
+    },
+    {
+      "id": "ontology13-search-wrong_livelihood",
+      "tool": "search_concepts",
+      "args": {
+        "query": "micchāājīva",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wrong_livelihood"
+      }
+    },
+    {
+      "id": "ontology13-search-wrong_effort",
+      "tool": "search_concepts",
+      "args": {
+        "query": "micchāvāyāma",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wrong_effort"
+      }
+    },
+    {
+      "id": "ontology13-search-wrong_mindfulness",
+      "tool": "search_concepts",
+      "args": {
+        "query": "micchāsati",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wrong_mindfulness"
+      }
+    },
+    {
+      "id": "ontology13-search-wrong_concentration",
+      "tool": "search_concepts",
+      "args": {
+        "query": "micchāsamādhi",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wrong_concentration"
+      }
+    },
+    {
+      "id": "ontology13-search-right_knowledge",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sammāñāṇa",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "right_knowledge"
+      }
+    },
+    {
+      "id": "ontology13-search-wrong_knowledge",
+      "tool": "search_concepts",
+      "args": {
+        "query": "micchāñāṇa",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wrong_knowledge"
+      }
+    },
+    {
+      "id": "ontology13-search-right_liberation",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sammāvimutti",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "right_liberation"
+      }
+    },
+    {
+      "id": "ontology13-search-wrong_liberation",
+      "tool": "search_concepts",
+      "args": {
+        "query": "micchāvimutti",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "wrong_liberation"
+      }
+    },
+    {
+      "id": "ontology13-path-wrong_knowledge",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "right_knowledge",
+        "to_concept": "wrong_knowledge",
+        "collection": "mnd-3",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "right_knowledge",
+          "quells",
+          "wrong_knowledge",
+          "mnd3.7#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology13-path-wrong_mindfulness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "right_mindfulness",
+        "to_concept": "wrong_mindfulness",
+        "collection": "mnd-3",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "right_mindfulness",
+          "quells",
+          "wrong_mindfulness",
+          "mnd3.7#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology13-path-wrong_liberation",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "right_liberation",
+        "to_concept": "wrong_liberation",
+        "collection": "mnd-3",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "right_liberation",
+          "quells",
+          "wrong_liberation",
+          "mnd3.7#s03"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

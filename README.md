@@ -93,18 +93,18 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 |---|---:|
 | Canonical books (partial scope is possible) | 13 |
 | Physical collection shards | 98 |
-| Verified connected nodes | 18,092 |
-| Verified edges | 29,619 |
+| Verified connected nodes | 18,103 |
+| Verified edges | 29,655 |
 | Structural edges | 17,586 |
-| Lexical mentions | 10,844 |
-| Semantic claim receipts | 1,189 |
-| Distinct directed semantic triples | 720 |
+| Lexical mentions | 10,869 |
+| Semantic claim receipts | 1,200 |
+| Distinct directed semantic triples | 729 |
 | Distinct semantic supporting receipts | 974 |
 | Exact bilingual receipts | 16,159 |
 | Quarantined candidates | 20,992 |
-| Canonical entities | 203 |
+| Canonical entities | 214 |
 | Contextual phrases | 82 |
-| Cross-text hubs | 198 |
+| Cross-text hubs | 199 |
 | Hubs in all indexed canonical books | 11 |
 | Hubs in all indexed physical collections | 0 |
 | Isolated exported nodes | 0 |
@@ -207,12 +207,12 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Mahānipāta · Vessantara (`jat-22-10`) | 781 | 933 | 11 | 140 | 634 |
 | Mahāniddesa (`mnd`) | 69 | 219 | 15 | 129 | 159 |
 | Guhaṭṭhakasuttaniddesa (`mnd-2`) | 114 | 423 | 21 | 280 | 278 |
-| Duṭṭhaṭṭhakasuttaniddesa (`mnd-3`) | 45 | 192 | 20 | 119 | 175 |
+| Duṭṭhaṭṭhakasuttaniddesa (`mnd-3`) | 45 | 212 | 29 | 130 | 175 |
 | Suddhaṭṭhakasuttaniddesa (`mnd-4`) | 59 | 203 | 22 | 114 | 150 |
 | Paramaṭṭhakasuttaniddesa (`mnd-5`) | 40 | 116 | 10 | 58 | 114 |
-| Jarāsuttaniddesa (`mnd-6`) | 80 | 207 | 15 | 102 | 148 |
+| Jarāsuttaniddesa (`mnd-6`) | 80 | 218 | 15 | 113 | 148 |
 | Tissametteyyasuttaniddesa (`mnd-7`) | 58 | 183 | 10 | 105 | 135 |
-| Pasūrasuttaniddesa (`mnd-8`) | 60 | 150 | 12 | 67 | 88 |
+| Pasūrasuttaniddesa (`mnd-8`) | 60 | 155 | 14 | 70 | 88 |
 
 </details>
 

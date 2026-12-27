@@ -26,13 +26,13 @@ class TissametteyyaTests(unittest.TestCase):
    b=json.loads(self.raw);b['pages'][p][l]['entries'][i]['text']=v
    with self.assertRaisesRegex(ValueError,'alignment'):build_mahaniddesa_tissametteyya(json.dumps(b).encode(),b'')
  def test_claims_and_prior(self):
-  g=json.loads((ROOT/'graph/verified_graph.json').read_text());old=dict(g)
-  old['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd7','mnd8'))]
-  old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith(('mnd7.','mnd8.'))]
-  for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith(('mnd7.','mnd8.'))}
-  old['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-7','mnd-8')}
+  g=json.loads((ROOT/'graph/verified_graph.json').read_text());from test_ontology_thirteenth import pre_thirteenth_graph;prior=pre_thirteenth_graph(g);old=dict(prior)
+  old['nodes']=[n for n in prior['nodes'] if not n['id'].startswith(('mnd7','mnd8'))]
+  old['edges']=[e for e in prior['edges'] if not e['sutta_ref'].startswith(('mnd7.','mnd8.'))]
+  for f in ('anchors','record_metadata'):old[f]={k:v for k,v in prior[f].items() if not k.startswith(('mnd7.','mnd8.'))}
+  old['collections']={k:v for k,v in prior['collections'].items() if k not in ('mnd-7','mnd-8')}
   self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'128322ba59209dec0bacb9fca84080818ea9e2b5024ec80838c4ca01cb43aadf')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-7']['mention_telemetry']['canonical_targets_scanned'],203)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-7']['mention_telemetry']['canonical_targets_scanned'],214)
   rules=FINGERPRINT_RULES['mnd-7'];self.assertEqual(len(rules),10)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd7.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),68)

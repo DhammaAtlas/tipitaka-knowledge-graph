@@ -26,7 +26,7 @@ class SuddhaTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'alignment'):build_mahaniddesa_suddha(json.dumps(b).encode(),b'')
  def test_scope_fingerprints_and_full_lexicon(self):
   rows={r['id']:r for r in self.sec['segments']}
-  self.assertEqual(len(CANONICAL_TERMS),203)
+  self.assertEqual(len(CANONICAL_TERMS),214)
   rules=FINGERPRINT_RULES['mnd-4'];self.assertEqual(len(rules),22)
   for (ref,s,t,rel),(scope,digest) in rules.items():
    self.assertIn(s,CANONICAL_TERMS);self.assertIn(t,CANONICAL_TERMS);self.assertEqual(fingerprint(rows[ref]),digest);self.assertTrue(scope)
@@ -51,7 +51,7 @@ class SuddhaGraphTests(unittest.TestCase):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text())
   p=pre_suddha_graph(g)
   self.assertEqual(hashlib.sha256((json.dumps(p,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'ec06435036d259d9e6b278a2fc6c87eb1ba41e4e475a2a9b536c24135d6b2d91')
-  report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['mnd-4']['mention_telemetry']['canonical_targets_scanned'],203)
+  report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['mnd-4']['mention_telemetry']['canonical_targets_scanned'],214)
   edges=[e for e in g['edges'] if e['sutta_ref'].startswith('mnd4.')];claims=[e for e in edges if e['relation_type'] not in {'mentions','part_of'}]
   self.assertEqual(len(claims),22);self.assertEqual(sum(e['relation_type']=='part_of' for e in edges),67)
   rows={r['id']:r for r in build_mahaniddesa_suddha(read_raw('kn-mn.json'),b'')['segments']}
