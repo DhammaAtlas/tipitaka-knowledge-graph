@@ -18,7 +18,9 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v145 ([PR #53](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/53), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52041934723)). 30 additional Sinhala Therīgāthā explanations; 28,838 verified links,1,134 semantic claims,15,921 receipts and191 canonical concepts unchanged. 686 tests,398/398 live grounding,313/313 routes. Worker766,294 gzip bytes. [Review](docs/THERIGATHA_SECOND_SINHALA_SCOPE_REVIEW.md).
+**Latest verified live release:** Site v146 ([PR #54](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/54), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52055077327)). Mahāniddesa chapter 5: 40 exact bilingual receipts and 115 verified links (57 mentions,10 semantic,48 structural). Total28,953 links,1,144 claims,15,961 receipts,191 canonical concepts and190 hubs. 691 tests,401/401 live grounding,316/316 routes. Worker768,592 gzip bytes. [Review](docs/MAHANIDDESA_PARAMA_REVIEW.md).
+
+**Prior verified quality release:** Site v145 ([PR #53](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/53), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52041934723)). 30 additional Sinhala Therīgāthā explanations; 28,838 verified links,1,134 semantic claims,15,921 receipts and191 canonical concepts unchanged. 686 tests,398/398 live grounding,313/313 routes. Worker766,294 gzip bytes. [Review](docs/THERIGATHA_SECOND_SINHALA_SCOPE_REVIEW.md).
 
 **Prior verified ontology release:** Site v144 ([PR #52](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/52), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52032613003)). 191 canonical concepts, 78 new exact bilingual links (60 mentions,18 semantic claims), total 28,838 verified links,1,134 semantic claims,15,921 exact receipts and190 hubs across13 canonical books. 685 tests,398/398 live grounding,313/313 routes. Worker764,926 gzip bytes. [Review](docs/ONTOLOGY_191_REVIEW.md).
 
