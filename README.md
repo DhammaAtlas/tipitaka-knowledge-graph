@@ -18,7 +18,7 @@ Choose a book to expand its actual physical collections, chapters and verified c
 
 ## Verified release files
 
-**Latest verified live release:** Site v149 ([PR #57](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/57), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52091808843)). 30 additional Sinhala Therīgāthā editorial explanations; 86/101 localized. Unchanged 29,286 verified links, 1,167 claims,16,041 receipts,203 canonical concepts. 701 tests,407/407 live grounding,203/203 ranked aliases and319 routes. Worker774,862 gzip bytes. [Review](docs/THERIGATHA_BILINGUAL_QUALITY_3.md).
+**Latest verified live release:** Site v150 ([PR #58](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/58), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52113852161)). Mahāniddesa chapter 7: 58 exact bilingual receipts, 183 new verified links (105 lexical,10 semantic,68 structural),135 held; 29,469 links,1,177 claims,16,099 receipts,203 canonical concepts,197 hubs. 706 checks,410/410 live grounding,203/203 ranked aliases,322 routes. Worker776,286 gzip bytes. [Review](docs/MAHANIDDESA_TISSAMETTEYYA_REVIEW.md).
 
 **Prior verified ontology release:** Site v148 ([PR #56](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/pull/56), [main CI](https://github.com/DhammaAtlas/tipitaka-knowledge-graph/actions/runs/52079855531)). 203 canonical concepts; 132 new exact verified links, including 10 semantic claims. Total29,286 links,1,167 claims,16,041 unchanged receipts,197 hubs. 700 tests,407/407 live grounding,203/203 ranked aliases,319/319 routes. Worker772,464 gzip bytes. [Review](docs/ONTOLOGY_203_REVIEW.md).
 
@@ -92,16 +92,16 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 13 |
-| Physical collection shards | 96 |
-| Verified connected nodes | 17,951 |
-| Verified edges | 29,286 |
-| Structural edges | 17,447 |
-| Lexical mentions | 10,672 |
-| Semantic claim receipts | 1,167 |
-| Distinct directed semantic triples | 710 |
-| Distinct semantic supporting receipts | 965 |
-| Exact bilingual receipts | 16,041 |
-| Quarantined candidates | 20,769 |
+| Physical collection shards | 97 |
+| Verified connected nodes | 18,020 |
+| Verified edges | 29,469 |
+| Structural edges | 17,515 |
+| Lexical mentions | 10,777 |
+| Semantic claim receipts | 1,177 |
+| Distinct directed semantic triples | 717 |
+| Distinct semantic supporting receipts | 969 |
+| Exact bilingual receipts | 16,099 |
+| Quarantined candidates | 20,904 |
 | Canonical entities | 203 |
 | Contextual phrases | 82 |
 | Cross-text hubs | 197 |
@@ -211,6 +211,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Suddhaṭṭhakasuttaniddesa (`mnd-4`) | 59 | 203 | 22 | 114 | 150 |
 | Paramaṭṭhakasuttaniddesa (`mnd-5`) | 40 | 116 | 10 | 58 | 114 |
 | Jarāsuttaniddesa (`mnd-6`) | 80 | 207 | 15 | 102 | 148 |
+| Tissametteyyasuttaniddesa (`mnd-7`) | 58 | 183 | 10 | 105 | 135 |
 
 </details>
 

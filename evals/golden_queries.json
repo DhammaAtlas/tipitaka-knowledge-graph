@@ -6080,6 +6080,59 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "mnd7-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd7.1#s01",
+        "collection": "mnd-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd7.1#s01",
+        "anchor": "kn-mn-6/14-10"
+      }
+    },
+    {
+      "id": "mnd7-nibbana-dispassion",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "nibbana",
+        "to_concept": "dispassion",
+        "collection": "mnd-7",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "nibbana",
+          "described_as",
+          "dispassion",
+          "mnd7.1#s09"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "mnd7-seclusion-nibbana",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "seclusion",
+        "to_concept": "nibbana",
+        "collection": "mnd-7",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "seclusion",
+          "leads_to",
+          "nibbana",
+          "mnd7.9#s01"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }
