@@ -5,6 +5,19 @@ import {decodeViewerCore} from './core-transport.mjs';
 import {searchKeys,searchTerms} from './search-aliases.mjs';
 const verified=decodeViewerCore(JSON.parse(readFileSync(new URL('../public/data/core_graph.json',import.meta.url))));
 const expected=[
+ ["right_action", "sammakammanta", "සම්‍යක් කර්මාන්තය"],
+ ["right_livelihood", "sammaajiva", "සම්‍යගාජීවය"],
+ ["right_effort", "sammavayama", "සම්‍යක් ව්‍යායාමය"],
+ ["right_concentration", "sammasamadhi", "සම්‍යක් සමාධිය"],
+ ["higher_wisdom_training", "adhipannasikkha", "අධිප්‍රඥා ශික්ෂාව"],
+ ["volition", "cetana", "චේතනාව"],
+ ["sensual_taint", "kamasava", "කාමාස්‍රවය"],
+ ["becoming_taint", "bhavasava", "භවාස්‍රවය"],
+ ["ignorance_taint", "avijjasava", "අවිද්‍යාස්‍රවය"],
+ ["bodily_misconduct", "kayaduccarita", "කාය දුශ්චරිතය"],
+ ["verbal_misconduct", "vaciduccarita", "වාග් දුශ්චරිතය"],
+ ["mental_misconduct", "manoduccarita", "මනෝ දුශ්චරිතය"],
+
  ["first_jhana", "paṭhamajjhāna", "ප්‍රථම ධ්‍යානය"],
  ["second_jhana", "dutiyajjhāna", "ද්විතීය ධ්‍යානය"],
  ["third_jhana", "tatiyajjhāna", "තෘතීය ධ්‍යානය"],

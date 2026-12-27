@@ -5743,6 +5743,177 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "ontology191-right_action",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sammakammanta"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "right_action"
+      }
+    },
+    {
+      "id": "ontology191-right_livelihood",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sammaajiva"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "right_livelihood"
+      }
+    },
+    {
+      "id": "ontology191-right_effort",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sammavayama"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "right_effort"
+      }
+    },
+    {
+      "id": "ontology191-right_concentration",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sammasamadhi"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "right_concentration"
+      }
+    },
+    {
+      "id": "ontology191-higher_wisdom_training",
+      "tool": "search_concepts",
+      "args": {
+        "query": "adhipannasikkha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "higher_wisdom_training"
+      }
+    },
+    {
+      "id": "ontology191-volition",
+      "tool": "search_concepts",
+      "args": {
+        "query": "cetana"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "volition"
+      }
+    },
+    {
+      "id": "ontology191-sensual_taint",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kamasava"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "sensual_taint"
+      }
+    },
+    {
+      "id": "ontology191-becoming_taint",
+      "tool": "search_concepts",
+      "args": {
+        "query": "bhavasava"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "becoming_taint"
+      }
+    },
+    {
+      "id": "ontology191-ignorance_taint",
+      "tool": "search_concepts",
+      "args": {
+        "query": "avijjasava"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "ignorance_taint"
+      }
+    },
+    {
+      "id": "ontology191-bodily_misconduct",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kayaduccarita"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "bodily_misconduct"
+      }
+    },
+    {
+      "id": "ontology191-verbal_misconduct",
+      "tool": "search_concepts",
+      "args": {
+        "query": "vaciduccarita"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "verbal_misconduct"
+      }
+    },
+    {
+      "id": "ontology191-mental_misconduct",
+      "tool": "search_concepts",
+      "args": {
+        "query": "manoduccarita"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "mental_misconduct"
+      }
+    },
+    {
+      "id": "ontology191-panna-misconduct",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "bodily_misconduct",
+        "collection": "mnd-3",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "quells",
+          "bodily_misconduct",
+          "mnd3.7#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology191-compare-taint",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "sensual_taint",
+        "collection": "iti"
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "iti"
+        ],
+        "examples": {
+          "iti": [
+            "iti56#s02"
+          ]
+        }
+      }
     }
   ]
 }

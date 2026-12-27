@@ -26,8 +26,8 @@ class SuddhaTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'alignment'):build_mahaniddesa_suddha(json.dumps(b).encode(),b'')
  def test_scope_fingerprints_and_full_lexicon(self):
   rows={r['id']:r for r in self.sec['segments']}
-  self.assertEqual(len(CANONICAL_TERMS),179)
-  rules=FINGERPRINT_RULES['mnd-4'];self.assertEqual(len(rules),14)
+  self.assertEqual(len(CANONICAL_TERMS),191)
+  rules=FINGERPRINT_RULES['mnd-4'];self.assertEqual(len(rules),21)
   for (ref,s,t,rel),(scope,digest) in rules.items():
    self.assertIn(s,CANONICAL_TERMS);self.assertIn(t,CANONICAL_TERMS);self.assertEqual(fingerprint(rows[ref]),digest);self.assertTrue(scope)
   verified=held=0
@@ -38,6 +38,8 @@ class SuddhaTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 def pre_suddha_graph(g):
+ from test_ontology_eleventh import pre_eleventh_graph
+ g=pre_eleventh_graph(g)
  old=dict(g);old['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd4')]
  old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd4.')]
  for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith('mnd4.')}
@@ -49,9 +51,9 @@ class SuddhaGraphTests(unittest.TestCase):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text())
   p=pre_suddha_graph(g)
   self.assertEqual(hashlib.sha256((json.dumps(p,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'ec06435036d259d9e6b278a2fc6c87eb1ba41e4e475a2a9b536c24135d6b2d91')
-  report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['mnd-4']['mention_telemetry']['canonical_targets_scanned'],179)
+  report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['mnd-4']['mention_telemetry']['canonical_targets_scanned'],191)
   edges=[e for e in g['edges'] if e['sutta_ref'].startswith('mnd4.')];claims=[e for e in edges if e['relation_type'] not in {'mentions','part_of'}]
-  self.assertEqual(len(claims),14);self.assertEqual(sum(e['relation_type']=='part_of' for e in edges),67)
+  self.assertEqual(len(claims),21);self.assertEqual(sum(e['relation_type']=='part_of' for e in edges),67)
   rows={r['id']:r for r in build_mahaniddesa_suddha(read_raw('kn-mn.json'),b'')['segments']}
   for e in claims:
    row=rows[e['sutta_ref']];self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(row['pali'],row['sinhala']))

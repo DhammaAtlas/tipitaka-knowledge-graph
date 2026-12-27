@@ -38,12 +38,12 @@ try{
  const token='fallback-cleanup-'+Date.now();
  const noWebGL=await command('Page.addScriptToEvaluateOnNewDocument',{source:`globalThis.__fallbackCleanupToken=${JSON.stringify(token)};const __canvasContext=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){if(['webgl','webgl2','experimental-webgl'].includes(kind))return null;return __canvasContext.call(this,kind,...args);};`});
  const locales=[['en','en','en'],['si','sinhala','si'],['pi','pali','pi-Sinh']];
- const controlsCopy=async({width,height,urlLang,language,htmlLang,selectionId=null,collection='ud'})=>{
+ const controlsCopy=async({width,height,urlLang,language,htmlLang,selectionId=null,collection='ud',family='causal'})=>{
    // React may remount the scene after an overview/receipt shard completes.
    // Read readiness and the *actual* localized notice in one browser task.
    // Persistent empty state times out; incorrect text, DOM or AX fails once
    // ready. Never retry a wrong notice or hidden partial renderer.
-   const state=await waitForLabelSnapshot(()=>evaluate(`(()=>{const host=document.querySelector('.scene'),labelLayer=document.querySelector('.scene-label-layer'),notice=document.querySelector('.webgl-fallback p'),open=document.querySelector('.webgl-fallback button'),app=document.querySelector('.sacred'),params=new URLSearchParams(location.search);const expected=${JSON.stringify({width,height,urlLang,language,htmlLang,selectionId,token,collection})};if(globalThis.__fallbackCleanupToken!==expected.token||document.readyState==='loading'||innerWidth!==expected.width||innerHeight!==expected.height||document.documentElement?.lang!==expected.htmlLang||app?.dataset.labelLanguage!==expected.language||app?.dataset.loadingParts!=='0'||params.get('collection')!==expected.collection||params.get('relation')!=='causal'||params.get('lang')!==expected.urlLang||!host||!notice||!open||!document.querySelector('.galaxy-fallback .semantic-svg-hit[data-edge-id]'))return null;if(expected.selectionId!==null&&document.querySelector('#graph-inspector')?.dataset.selectionId!==expected.selectionId)return null;if(expected.selectionId===null&&app.dataset.inspecting!=='false')return null;return {children:host.children.length,labels:labelLayer?.children.length??-1,nav:document.querySelectorAll('.scene-nav-info').length,canvas:document.querySelectorAll('.scene canvas').length,notice:notice.textContent,open:open.textContent,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1}})()`),{description:'fresh settled fallback and exact localized notice'});
+   const state=await waitForLabelSnapshot(()=>evaluate(`(()=>{const host=document.querySelector('.scene'),labelLayer=document.querySelector('.scene-label-layer'),notice=document.querySelector('.webgl-fallback p'),open=document.querySelector('.webgl-fallback button'),app=document.querySelector('.sacred'),params=new URLSearchParams(location.search);const expected=${JSON.stringify({width,height,urlLang,language,htmlLang,selectionId,token,collection,family})};if(globalThis.__fallbackCleanupToken!==expected.token||document.readyState==='loading'||innerWidth!==expected.width||innerHeight!==expected.height||document.documentElement?.lang!==expected.htmlLang||app?.dataset.labelLanguage!==expected.language||app?.dataset.loadingParts!=='0'||params.get('collection')!==expected.collection||params.get('relation')!==expected.family||params.get('lang')!==expected.urlLang||!host||!notice||!open||!document.querySelector('.galaxy-fallback .semantic-svg-hit[data-edge-id]'))return null;if(expected.selectionId!==null&&document.querySelector('#graph-inspector')?.dataset.selectionId!==expected.selectionId)return null;if(expected.selectionId===null&&app.dataset.inspecting!=='false')return null;return {children:host.children.length,labels:labelLayer?.children.length??-1,nav:document.querySelectorAll('.scene-nav-info').length,canvas:document.querySelectorAll('.scene canvas').length,notice:notice.textContent,open:open.textContent,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1}})()`),{description:'fresh settled fallback and exact localized notice'});
    assert.equal(state.children,0,'failed renderer must clear host DOM, not only hide its untranslated footer');assert.equal(state.labels,0);assert.equal(state.nav,0);assert.equal(state.canvas,0);assert.equal(state.overflow,false);
    assert.equal(state.notice,t(language,'webglUnavailable'));assert.equal(state.open,t(language,'openInspector'));
    const ax=await command('Accessibility.getFullAXTree');
@@ -76,7 +76,9 @@ try{
  const {thagScopesSi}=await import("../web/src/thag-editorial-si.mjs");
  const {mndScopesSi}=await import("../web/src/mnd-editorial-si.mjs");
  const {ummaggaScopesSi}=await import('../web/src/ummagga-editorial-si.mjs');
+ const {eleventhScopesSi}=await import("../web/src/ontology-eleventh-editorial-si.mjs");
  const cases=[
+  ["mnd-3","panna","quells","bodily_misconduct","mnd3.7#s03",eleventhScopesSi],
   ["mnd","lobha","causes","dukkha","mnd1.5#s14",mndScopesSi],
   ["mnd-2","magga","leads_to","nibbana","mnd2.2#s13",mndScopesSi],
   ["mnd-3","akusala","conditions","jati","mnd3.4#s02",mndScopesSi],
@@ -95,6 +97,7 @@ try{
   ['iti','lobha','conditions','akusala','iti50#s02',udItiScopesSi],
  ];
  for(const [collection,source,relation,target,ref,scopes] of cases){
+ const family=relation==='quells'?'release':'causal';
  const dhp=verified.edges.find(e=>e.source_id===source&&e.target_id===target&&e.relation_type===relation&&e.sutta_ref===ref);
  assert.ok(dhp?.editorial_scope);
  assert.ok([source,target].every(id=>verified.nodes.some(n=>n.id===id&&n.node_tier==='canonical')),
@@ -104,8 +107,8 @@ try{
  for(const [width,height,mobile] of [[1440,900,false],[390,844,true]]){
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
   for(const [urlLang,language,htmlLang] of locales){
-   await command('Page.navigate',{url:new URL('?collection='+collection+'&relation=causal&lang='+urlLang,base).href});
-   const localeState={width,height,urlLang,language,htmlLang,collection};await controlsCopy(localeState);
+   await command('Page.navigate',{url:new URL('?collection='+collection+'&relation='+family+'&lang='+urlLang,base).href});
+   const localeState={width,height,urlLang,language,htmlLang,collection,family};await controlsCopy(localeState);
    const find=`[...document.querySelectorAll('.semantic-svg-hit[data-edge-id]')].find(n=>n.dataset.edgeId===${JSON.stringify(id)})`;
    await wait(`Boolean(${find})`);
    assert.equal(await evaluate(`(()=>{const p=${find};p.focus();return document.activeElement===p})()`),true);

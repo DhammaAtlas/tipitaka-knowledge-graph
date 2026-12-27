@@ -670,7 +670,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     // Only actual attestation summary curves receive dedicated hit tests.
     // Decoration rays remain disabled; exact semantic links use ForceGraph's handlers.
     const activeCurves=filamentMaterials.filter(f=>f.curve);
-    let hoverArc=null,pointerStart=null,lastHover=0,lastPointerKey='',pointerIdle=0,pointerPressed=false;
+    let hoverArc=null,hoverPoint=null,pointerStart=null,lastHover=0,lastPointerKey='',pointerIdle=0,pointerPressed=false;
     const arcTip=document.createElement('div');arcTip.className='sacred-tooltip summary-tooltip';arcTip.setAttribute('role','tooltip');arcTip.hidden=true;arcTip.style.left='0';arcTip.style.top='0';host.current.append(arcTip);
     const pickCache=createScreenPickCache({project:projection,nodes:()=>nodes.filter(finite),radius,curves:activeCurves.map(record=>({record,controls:[record.curve.v0,record.curve.v1,record.curve.v2,record.curve.v3],points:Array.from({length:37},(_,i)=>record.curve.getPoint(i/36))}))});
     const screenPickKey=()=>{const camera=g.camera();return [width,height,...camera.matrixWorldInverse.elements,...camera.projectionMatrix.elements].join(',');};
@@ -684,7 +684,7 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
     };
     const setArcHover=(hit,event)=>{
       if(hoverArc&&hoverArc!==hit)hoverArc.mat.opacity=hoverArc.opacity*(focusSet.active?.21:hoverArc.e.dim?.18:1);
-      hoverArc=hit;arcTip.hidden=!hit;if(!hit){filamentBatch?.commit();delete arcTip.dataset.summaryId;delete arcTip.dataset.summaryCount;return;}
+      hoverArc=hit;hoverPoint=hit?{x:event.clientX,y:event.clientY}:null;arcTip.hidden=!hit;if(!hit){filamentBatch?.commit();delete arcTip.dataset.summaryId;delete arcTip.dataset.summaryCount;return;}
       arcTip.dataset.summaryId=hit.e.id;arcTip.dataset.summaryCount=String(hit.e.count);
       hit.mat.opacity=1;filamentBatch?.commit();const lang=live.current.language;arcTip.lang=lang==='pali'?'pi-Sinh':lang==='sinhala'?'si':'en';
       arcTip.textContent=label(data.nodes.get(hit.e.source_id),lang)+' → '+t(lang,'attestedLinks')+' → '+label(data.nodes.get(hit.e.target_id),lang)+' · '+t(lang,'arcAttestations',{count:hit.e.count});
@@ -714,13 +714,19 @@ export default function Cosmos({data:inputData,pick,path,selected,language,mode:
       if(settled&&key===lastPointerKey)return;lastPointerKey=key;
       lastHover=performance.now();setArcHover(arcAt(e),e);
     };
-    const onPointerDown=e=>{clearTimeout(pointerIdle);pointerPressed=true;enableCanvasPicking();pointerStart={x:e.clientX,y:e.clientY};};
-    const onPointerUp=e=>{pointerPressed=false;if(e.pointerType==='mouse')schedulePointerIdle();};
-    const onArcClick=e=>{if(pointerStart&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>8)return;
-      const hit=arcAt(e);if(hit){e.stopImmediatePropagation();e.preventDefault();live.current.pick('attestation',hit.e.id);}};
+    // Keep the visible hovered filament's identity across the native click.
+    // The rotating camera can shift overlapping projected curves between hover,
+    // pointerdown and click. Touch or a moved pointer still performs fresh picking.
+    const onPointerDown=e=>{clearTimeout(pointerIdle);pointerPressed=true;enableCanvasPicking();
+      const atHover=e.pointerType==='mouse'&&hoverArc&&hoverPoint&&!arcTip.hidden&&Math.hypot(e.clientX-hoverPoint.x,e.clientY-hoverPoint.y)<=2;
+      pointerStart={x:e.clientX,y:e.clientY,arc:atHover?hoverArc:arcAt(e)};
+    };
+    const onPointerUp=e=>{pointerPressed=false;if(e.type==='pointercancel')pointerStart=null;if(e.pointerType==='mouse')schedulePointerIdle();};
+    const onArcClick=e=>{const start=pointerStart;pointerStart=null;if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)return;
+      const hit=start?start.arc:arcAt(e);if(hit){e.stopImmediatePropagation();e.preventDefault();live.current.pick('attestation',hit.e.id);}};
     const onLabelWheel=e=>{if(!e.target.closest('button.scene-label'))return;e.preventDefault();api.current.zoom?.(e.deltaY<0?-1:1);};layer.current?.addEventListener('wheel',onLabelWheel,{passive:false});parts.push({dispose:()=>layer.current?.removeEventListener('wheel',onLabelWheel)});
     const onLeave=e=>{
-      clearTimeout(pointerIdle);pointerPressed=false;lastPointerKey='';setArcHover(null,{});
+      clearTimeout(pointerIdle);pointerPressed=false;pointerStart=null;lastPointerKey='';setArcHover(null,{});
       // HTML labels and dossier are independently clickable. Never raycast
       // continuously under a stationary mouse that has left the canvas.
       // Touch remains enabled through its deferred native pointer-up click.

@@ -32,11 +32,11 @@ class VessantaraTest(unittest.TestCase):
    with self.assertRaises(ValueError):build_jataka_maha_vessantara(json.dumps(j))
  def test_new_graph_scope_and_exact_prior_bytes(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());report=json.loads((ROOT/'graph/verification_report.json').read_text());b=report['collections']['jat-22-10']
-  self.assertEqual(b['receipt_count'],781);self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],179)
-  self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],179*781)
+  self.assertEqual(b['receipt_count'],781);self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],191)
+  self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],191*781)
   rows={x['id']:x for x in build_jataka_maha_vessantara(self.raw)['segments']}
   claims=[e for e in g['edges'] if e['sutta_ref'] in rows and e['relation_type'] not in ('mentions','part_of')]
-  self.assertEqual(len(claims),9)
+  self.assertEqual(len(claims),10)
   for e in claims:
    self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(rows[e['sutta_ref']]['pali'],rows[e['sutta_ref']]['sinhala']))
    self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertTrue(e['editorial_conditions'])
