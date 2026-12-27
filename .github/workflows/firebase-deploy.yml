@@ -1,0 +1,46 @@
+name: Deploy to Firebase Hosting (Free Spark Plan)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_and_deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.FIREBASE_PROJECT_ID != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Rebuild verified graph from pinned BJT source
+        run: |
+          python scripts/ingest_bjt.py --fetch
+          python scripts/extract_graph.py
+          python scripts/verify_graph.py
+
+      - name: Install and build web app
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
+
+      - name: Deploy to Firebase Hosting live channel
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
