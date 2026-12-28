@@ -34,7 +34,7 @@ test('Thirty new Sinhala editorial explanations bind exact reviewed bilingual cl
 
 test('Complete corpus scope coverage grows by exactly thirty existing claims; remaining English originals stay marked',async()=>{
  const graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));
- const scopes=graph.edges.filter(e=>e.editorial_scope&&!e.sutta_ref.startsWith("mnd9.")&&!e.sutta_ref.startsWith("mnd10.")&&!e.sutta_ref.startsWith("mnd11.")&&!Object.hasOwn(fourteenthScopesSi,e.editorial_scope));assert.equal(scopes.length,1200);
+ const scopes=graph.edges.filter(e=>e.editorial_scope&&!e.sutta_ref.startsWith("mnd9.")&&!e.sutta_ref.startsWith("mnd10.")&&!e.sutta_ref.startsWith("mnd11.")&&!e.sutta_ref.startsWith("mnd12.")&&!Object.hasOwn(fourteenthScopesSi,e.editorial_scope));assert.equal(scopes.length,1200);
  const local=scopes.filter(e=>editorialDisplay(e,'si').visibleScope);
  assert.equal(local.length,977);
  assert.equal(scopes.filter(e=>!editorialDisplay(e,'si').visibleScope).length,223);

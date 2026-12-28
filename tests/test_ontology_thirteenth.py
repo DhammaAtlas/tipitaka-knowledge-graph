@@ -41,7 +41,7 @@ class ThirteenthOntologyTest(unittest.TestCase):
         self.assertEqual(canonical_sides({'pali':'මිච්ඡාසති','sinhala':'සම්යග්ස්මෘතිය'},'wrong_mindfulness',CANONICAL_TERMS),(True,False))
     def test_exact_direction_and_scoped_fingerprints(self):
         es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in self.graph['edges']}
-        actual={k for k in es if k[3]!='mentions' and (k[1] in IDS or k[2] in IDS) and not k[0].startswith('mnd11.')}
+        actual={k for k in es if k[3]!='mentions' and (k[1] in IDS or k[2] in IDS) and not k[0].startswith(('mnd11.','mnd12.'))}
         self.assertEqual(actual,CLAIMS)
         rules={k:v for book in FINGERPRINT_RULES.values() for k,v in book.items()}
         for key in CLAIMS:

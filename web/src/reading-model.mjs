@@ -6,6 +6,7 @@ import {thigSecondScopesSi} from './thig-second-editorial-si.mjs';
 import {eleventhScopesSi} from './ontology-eleventh-editorial-si.mjs';
 import {mndScopesSi} from './mnd-editorial-si.mjs';
 import {fourteenthScopesSi} from './ontology-fourteenth-editorial-si.mjs';
+import {mndCulaviyuhaScopesSi} from './mnd-culaviyuha-editorial-si.mjs';
 import {mndKalahavivadaScopesSi} from './mnd-kalahavivada-editorial-si.mjs';
 import {mndPurabhedaScopesSi} from './mnd-purabheda-editorial-si.mjs';
 import {mndMagandiyaScopesSi} from './mnd-magandiya-editorial-si.mjs';
@@ -48,6 +49,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 const conditionsSi=Object.freeze({
   ...mndScopesSi,
   ...fourteenthScopesSi,
+  ...mndCulaviyuhaScopesSi,
   ...mndKalahavivadaScopesSi,
   ...mndPurabhedaScopesSi,
   ...mndMagandiyaScopesSi,
@@ -200,6 +202,7 @@ const conditionsSi=Object.freeze({
 const scopesSi=Object.freeze({
   ...mndScopesSi,
   ...fourteenthScopesSi,
+  ...mndCulaviyuhaScopesSi,
   ...mndKalahavivadaScopesSi,
   ...mndPurabhedaScopesSi,
   ...mndMagandiyaScopesSi,

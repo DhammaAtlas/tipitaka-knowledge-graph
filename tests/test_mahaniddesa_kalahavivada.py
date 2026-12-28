@@ -10,10 +10,10 @@ from reviewed_semantics import fingerprint
 
 def pre_kalahavivada_graph(g):
     prior=dict(g)
-    prior['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd11')]
-    prior['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd11.')]
-    for f in ('anchors','record_metadata'):prior[f]={k:v for k,v in g[f].items() if not k.startswith('mnd11.')}
-    prior['collections']={k:v for k,v in g['collections'].items() if k!='mnd-11'}
+    prior['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd11','mnd12'))]
+    prior['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith(('mnd11.','mnd12.'))]
+    for f in ('anchors','record_metadata'):prior[f]={k:v for k,v in g[f].items() if not k.startswith(('mnd11.','mnd12.'))}
+    prior['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-11','mnd-12')}
     return prior
 
 class KalahavivadaTests(unittest.TestCase):
@@ -40,7 +40,7 @@ class KalahavivadaTests(unittest.TestCase):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());old=pre_kalahavivada_graph(g)
   self.assertEqual(digest(old),'de988c9b3790050551a8da14a24bbb4afa5f2fa3cd086b576b0b6b21738f4f55')
   held=json.loads((ROOT/'graph/needs_review.json').read_text())
-  self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith('mnd11.')]),'fac83b8c6b82546bc6b1587806345ce29ff8510f080dd7609001a339c7ae4326')
+  self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith(('mnd11.','mnd12.'))]),'fac83b8c6b82546bc6b1587806345ce29ff8510f080dd7609001a339c7ae4326')
   rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-11']['mention_telemetry']['canonical_targets_scanned'],225)
   rules=FINGERPRINT_RULES['mnd-11'];self.assertEqual(len(rules),15)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd11.')}

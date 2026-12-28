@@ -6688,6 +6688,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "mnd12-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd12.1#s01",
+        "collection": "mnd-12"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd12.1#s01",
+        "anchor": "kn-mn-6/113-9"
+      }
+    },
+    {
+      "id": "mnd12-last-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd12.17#s05",
+        "collection": "mnd-12"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd12.17#s05",
+        "anchor": "kn-mn-6/127-2"
+      }
+    },
+    {
+      "id": "mnd12-eightfold-cessation",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "eightfold_path",
+        "to_concept": "cessation_suffering",
+        "collection": "mnd-12",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "eightfold_path",
+          "leads_to",
+          "cessation_suffering",
+          "mnd12.7#s02"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }
