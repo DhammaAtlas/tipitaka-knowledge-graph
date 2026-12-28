@@ -258,3 +258,15 @@ SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term i
     ('mnd10.3#s08','magga'),('mnd10.7#s05','dhamma'),('mnd10.14#s05','dhamma'),
 )})
 SENSE_OVERLAP[('mnd10.6#s04','dhamma')]='reviewed_lexical_sense_ambiguous'
+# Chapter 11: reviewed homonyms and context-specific senses, never a global
+# stem restriction. Teaching at 11.7#s08 remains separately attested.
+SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term in (
+    ('mnd11.1#s06','kamma'),('mnd11.1#s06','jati'),
+    ('mnd11.6#s04','jati'),('mnd11.6#s04','becoming'),
+    ('mnd11.8#s04','jati'),('mnd11.8#s04','becoming'),
+    ('mnd11.5#s05','dhamma'),('mnd11.7#s05','dhamma'),
+    ('mnd11.7#s06','dhamma'),('mnd11.11#s03','dhamma'),
+    ('mnd11.13#s04','kamma'),('mnd11.15#s03','kusala'),
+    ('mnd11.16#s03','buddha'),('mnd11.16#s05','buddha'),
+)})
+SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in ('mnd11.1#s05','mnd11.7#s01')})

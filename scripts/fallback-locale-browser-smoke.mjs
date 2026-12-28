@@ -40,7 +40,9 @@ const expected=verified.edges.find(e=>e.source_id==='feeling'&&e.target_id==='ta
  const {pvFirstScopesSi}=await import("../web/src/pv-first-editorial-si.mjs");
  const {mndMagandiyaScopesSi}=await import("../web/src/mnd-magandiya-editorial-si.mjs");
  const {mndPurabhedaScopesSi}=await import("../web/src/mnd-purabheda-editorial-si.mjs");
+ const {mndKalahavivadaScopesSi}=await import("../web/src/mnd-kalahavivada-editorial-si.mjs");
  const cases=[
+  ["mnd-11","name_form","conditions","contact","mnd11.11#s01",mndKalahavivadaScopesSi],
   ["mnd-10","upekkha","restrains","lust","mnd10.8#s02",mndPurabhedaScopesSi],
   ["mnd-9","magga","quells","moha","mnd9.13#s03",mndMagandiyaScopesSi],
   ["thig-8-11","kamma","conditions","dukkha","thig106.12#s48",thigFinalScopesSi],

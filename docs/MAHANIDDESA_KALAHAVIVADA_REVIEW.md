@@ -1,0 +1,15 @@
+# Mahāniddesa: Kalahavivādasuttaniddesa (chapter 11)
+
+## Pinned source and scope
+
+- Path Nirvana BJT `public/static/text/kn-mn-6.json`, pinned commit `0e53332d94648a5a9a57c2cf54fa3dfd22556486`, SHA-256 `2514ab35601c72e33a1ac4e57e10c3f28b4ba6ecbda486063f23a5d52e0d9c6a`.
+- Native heading 91:7, first paired verse 91:10; final exposition 113:1, colophon 113:4. Chapter 12 beginning 113:6 excluded. Native zero-based file page/row coordinates are not printed-page or CST IDs.
+- 91 paired rows (16 root verses, one fully translated quoted verse at 97:3, 74 exposition rows); 16 abbreviated recitations and 16 attribution markers excluded, including the publisher's blank Pāli attribution row at 95:1. No artificially split translations. Fingerprint of exact scoped rows including both boundaries: `6e40db277383f1f001e4461799163080c033051c0050c218866a6847c8acbfe3`. The browser independently verifies the same witness without embedding source text.
+
+## Semantic review and design decisions
+
+- **Causal context:** 15 distinctly scoped claims: sensual desire and greed; agreeable/disagreeable feeling and desire, anger, false speech, doubt; contact and feeling, name-form and contact, consciousness as one of the three constituents of contact; perception as origin of proliferation; craving/conceit as proliferative categories; discernment of form as impermanent, suffering and not-self; fourth jhāna as the basis for deliberately directing the mind toward infinite space. Do not claim that consciousness alone is sufficient for contact, or that every feeling automatically creates anger, or that fourth jhāna automatically attains a formless state.
+- **Lexical precision:** hold sixteen exact candidate senses: occupation rather than ethical kamma, caste/birth status rather than the dependent-origination birth headword, origination of feelings/forms rather than rebirth, qualities and mental objects rather than the Teaching, tractable mind rather than kamma, self-styled expert claims rather than wholesome skill, and intelligent (buddhimā) rather than the Buddha. Retain the separate explicit teaching passage at section 7:8. Reuse core canonical nodes rather than create narrative or phrase nodes.
+- **Scope:** keep questions distinct from answers, competing views distinct from endorsed doctrine, and fully paired citations distinct from abbreviated recitations. No semantic relation is asserted from mere word co-occurrence, untranslated omissions, contested "supreme purity" claims or reported eternalist/annihilationist doctrine.
+- **UI:** retain three-language title and exact Sinhala editorial scope; English scope remains visibly labeled as original in Pāli mode. Preserve all previous navigator, receipt and native performance gates. Phase 2 discovery is a separate review PR and excluded.
+- **Verification:** exact older graph and quarantine projected back to v156 byte-for-byte, with no old edge removed or repurposed; full 225 canonical targets. No deployment until all feature, PR, main, Firebase, immutable release and live receipt gates pass.

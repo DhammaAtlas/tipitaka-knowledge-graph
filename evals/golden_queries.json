@@ -6642,6 +6642,52 @@
           "mnd4.8#s02"
         ]
       }
+    },
+    {
+      "id": "mnd11-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd11.1#s01",
+        "collection": "mnd-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd11.1#s01",
+        "anchor": "kn-mn-6/91-10"
+      }
+    },
+    {
+      "id": "mnd11-last-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd11.16#s05",
+        "collection": "mnd-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd11.16#s05",
+        "anchor": "kn-mn-6/113-1"
+      }
+    },
+    {
+      "id": "mnd11-name-form-contact",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "name_form",
+        "to_concept": "contact",
+        "collection": "mnd-11",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "name_form",
+          "conditions",
+          "contact",
+          "mnd11.11#s01"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

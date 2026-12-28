@@ -36,9 +36,9 @@ class EleventhOntologyTests(unittest.TestCase):
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==225 for c in self.report['collections'].values()))
         review=json.loads((ROOT/'graph/needs_review.json').read_text())
         for k,refs in EXPECTED.items():
-            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.'))},set(refs),k)
+            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.'))},set(refs),k)
             for ref in refs:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
-            self.assertEqual({e['sutta_ref'] for e in review if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.'))},set(HELD[k]),k)
+            self.assertEqual({e['sutta_ref'] for e in review if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.'))},set(HELD[k]),k)
         self.assertEqual(mention_sides('mnd',{'id':'fixture','pali':'සම්මාසමාධිනා','sinhala':'සමාධිය'},'right_concentration'),(True,False))
         self.assertEqual(mention_sides('iti',{'id':'fixture','pali':'කාමාසවො','sinhala':'භවාස්රවය'},'becoming_taint'),(False,True))
     def test_reviewed_directed_claims(self):
