@@ -242,3 +242,11 @@ SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term i
 SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref in (
     'mnd9.9#s03','mnd9.9#s05','mnd9.10#s15','mnd9.10#s16','mnd9.13#s04',
 )})
+
+# Purābheda: samagga harmony is not the Noble Path; a bare dhamma
+# in the sense-object compound or unruly mental qualities is not the Teaching.
+# Mixed technical paṭisambhidā and teaching contexts are kept ambiguous.
+SENSE_OVERLAP.update({(ref,term):'reviewed_lexical_sense_overlap' for ref,term in (
+    ('mnd10.3#s08','magga'),('mnd10.7#s05','dhamma'),('mnd10.14#s05','dhamma'),
+)})
+SENSE_OVERLAP[('mnd10.6#s04','dhamma')]='reviewed_lexical_sense_ambiguous'

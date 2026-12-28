@@ -8,6 +8,8 @@ from ingest_mahaniddesa_magandiya import build_mahaniddesa_magandiya,REPEATS,TRA
 from extract_graph import CANONICAL_TERMS,FINGERPRINT_RULES
 from reviewed_semantics import fingerprint
 def pre_magandiya_graph(g):
+    from test_mahaniddesa_purabheda import pre_purabheda_graph
+    g=pre_purabheda_graph(g)
     prior=dict(g)
     prior['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd9')]
     prior['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd9.')]
