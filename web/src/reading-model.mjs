@@ -23,26 +23,12 @@ import {bhuridattaScopesSi} from './bhuridatta-editorial-si.mjs';
 import {khandahalaScopesSi} from './khandahala-editorial-si.mjs';
 import {dhpScopesSi} from './dhp-editorial-si.mjs';
 import {tanhaScopesSi} from './tanha-editorial-si.mjs';
-import {inferPack,nativeAnchor} from './manifest.mjs';
 import {backfillConditionsSi,culavaggaScopesSi} from './reviewed-conditions-si.mjs';
 // Presentation only: canonical references and paired source strings are immutable.
 export function readingOrder(language='sinhala'){
   return language==='si'||language==='sinhala'?['sinhala','pali']:['pali','sinhala'];
 }
-const nativeBooks={dhp:'kn-dhp',ud:'kn-ud',iti:'kn-iti'};
-export function receiptLinks(ref,anchor,manifest,record){
-  const book=manifest?inferPack(ref,manifest.collections):typeof ref==='string'?ref.match(/^(dhp|ud|iti)[1-9]/)?.[1]:null;
-  const books=manifest?.collections??Object.fromEntries(Object.entries(nativeBooks).map(([id,filename])=>[id,{filename}]));
-  const locator=nativeAnchor(anchor,books,book);
-  if(!locator)return null;
-  const row=(key)=>{
-    const first=record?.source_entries?.[key]?.[0];
-    if(!first)return anchor;
-    const candidate=locator.file+'/'+first.page_idx+'-'+first.entry_idx;
-    return nativeAnchor(candidate,books,book)?candidate:anchor;
-  };
-  return {pali:'https://tipitaka.lk/'+row('pali')+'/pali',sinhala:'https://tipitaka.lk/'+row('sinhala')+'/sinh'};
-}
+export {receiptLinks} from './receipt-links.mjs';
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
   ...mndScopesSi,

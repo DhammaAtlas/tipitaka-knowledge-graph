@@ -1,5 +1,6 @@
 import {defineConfig} from 'vite';
 import {readFileSync} from 'node:fs';
+import {parseClaimGenres} from './src/discovery-model.mjs';
 import {isThreeVendorRoute,THREE_LICENSE_ROUTE} from '../mcp/release-asset-types.mjs';
 
 // Build-time ownership gate for the only externally hosted executable.  Fail
@@ -15,8 +16,18 @@ function threeVendorProof(){
 }
 
 
+// Bind the optional reviewed register at build time, exposing only exact tuple
+// identities and reviewed context tags (never source excerpts or review notes).
+function reviewedGenreTags(){
+ const key='virtual:claim-genres',id='\0'+key;
+ return {name:'reviewed-claim-genres',resolveId(source){if(source===key)return id;},load(source){
+  if(source!==id)return;
+  let raw='';try{raw=readFileSync(new URL('../graph/claim_genre.tsv',import.meta.url),'utf8');}catch(error){if(error.code!=='ENOENT')throw error;}
+  return 'export default '+JSON.stringify([...parseClaimGenres(raw).entries()])+';';
+ }};
+}
 export default defineConfig({
-  plugins:[threeVendorProof()],
+  plugins:[reviewedGenreTags(),threeVendorProof()],
   server:{host:'127.0.0.1',cors:false},
   preview:{host:'127.0.0.1',cors:false},
 });

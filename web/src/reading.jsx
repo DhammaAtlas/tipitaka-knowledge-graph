@@ -1,3 +1,6 @@
+import {mistakeHref} from './discovery-model.mjs';
+import {discoveryCopy} from './discovery-copy.mjs';
+import {claimGenre} from './claim-genre.mjs';
 import React,{useEffect,useId,useState} from 'react';
 import {t,relationLabel} from './i18n.mjs';
 import {loadInlineReceipt} from './inline-source.mjs';
@@ -55,8 +58,11 @@ export function ReceiptBody({edge,anchor,language='sinhala',loader,manifest,reco
   const current=remote?.ref===ref&&remote?.expected===anchor&&remote?.attempt===attempt?remote:null;
   const pair=local??current?.pair;
   const order=readingOrder(language);
+  const report=mistakeHref(ref,ref);
+  const genre=claimGenre(edge);
   if(!edge)return null;
   return <div className="reading-receipt">
+    {genre&&<span className="reading-genre" data-claim-genre={genre}>{discoveryCopy(language,genre==="narrative_character_speech"?"genreStory":"genreAllegory")}</span>}
     {pair?<div className="reading-pair" data-first-language={order[0]}>
       {order.map(kind=><div key={kind}>
         <h4>{t(language,kind==='pali'?'paliText':'sinhalaText')}</h4>
@@ -67,6 +73,7 @@ export function ReceiptBody({edge,anchor,language='sinhala',loader,manifest,reco
       <button type="button" onClick={()=>retry(attempt+1)}>{t(language,'sourceRetry')}</button>
     </div>:(links||loader)?<div className="reader-source-state pending-receipt" role="status" aria-busy="true"><p>{t(language,'sourceLoading')}</p><i/><i/><i/></div>:
       <p className="reader-source-state" role="status">{t(language,'readingMissing')}</p>}
+    {report&&links&&<a className="receipt-mistake" href={report} target="_blank" rel="noopener noreferrer">{discoveryCopy(language,"report")}</a>}
     <SourceLinks anchor={sourceAnchor} language={language} ordered={order} passageRef={ref} manifest={current?.manifest??manifest} record={current?.record??record}/>
   </div>;
 }
