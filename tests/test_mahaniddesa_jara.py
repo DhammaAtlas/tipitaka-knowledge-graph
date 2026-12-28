@@ -30,7 +30,7 @@ class JaraTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'alignment'):build_mahaniddesa_jara(json.dumps(b).encode(),b'')
  def test_claims_and_prior(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());old=pre_jara_graph(g);self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'d8978a3830a214f25b4cb45dff947a3547156e13500fbe0865556bc5d758a5ac')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-6']['mention_telemetry']['canonical_targets_scanned'],225)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-6']['mention_telemetry']['canonical_targets_scanned'],234)
   rules=FINGERPRINT_RULES['mnd-6'];self.assertEqual(len(rules),15);rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd6.')};self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),90)
   for k,(scope,digest) in rules.items():
    e=es[k];r=rows[k[0]];self.assertEqual(fingerprint(r),digest);self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(r['pali'],r['sinhala']));self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertEqual(e['editorial_scope'],scope);self.assertTrue(e['editorial_conditions']);self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS)

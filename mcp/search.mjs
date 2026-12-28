@@ -1,5 +1,15 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  bias_desire:["chandāgati"],
+  bias_aversion:["dosāgati"],
+  bias_delusion:["mohāgati"],
+  bias_fear:["bhayāgati"],
+  sensual_yoke:["kāmayoga"],
+  becoming_yoke:["bhavayoga"],
+  meritorious_formation:["puññābhisaṅkhāra"],
+  demeritorious_formation:["apuññābhisaṅkhāra"],
+  imperturbable_formation:["āneñjābhisaṅkhāra"],
+
   sensual_lust_tendency:["kāmarāgānusaya"],
   aversion_tendency:["paṭighānusaya"],
   views_tendency:["diṭṭhānusaya"],

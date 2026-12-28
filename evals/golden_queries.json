@@ -6734,6 +6734,66 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "ontology-yoke-condition",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sensual_yoke",
+        "to_concept": "samsara",
+        "collection": "iti",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sensual_yoke",
+          "conditions",
+          "samsara",
+          "iti96#s06"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology-yoke-nonreturner",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "non_returning",
+        "to_concept": "sensual_yoke",
+        "collection": "iti",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "non_returning",
+          "contrasts_with",
+          "sensual_yoke",
+          "iti96#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "ontology-formation-kamma",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "kamma",
+        "to_concept": "imperturbable_formation",
+        "collection": "mnd-9",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "kamma",
+          "described_as",
+          "imperturbable_formation",
+          "mnd9.12#s07"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

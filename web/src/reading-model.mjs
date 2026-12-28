@@ -1,3 +1,4 @@
+import {fifteenthScopesSi} from './ontology-fifteenth-editorial-si.mjs';
 import {thigFinalScopesSi} from './thig-final-editorial-si.mjs';
 import {pvFirstScopesSi} from './pv-first-editorial-si.mjs';
 import {thigThirdScopesSi} from './thig-third-editorial-si.mjs';
@@ -49,6 +50,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 const conditionsSi=Object.freeze({
   ...mndScopesSi,
   ...fourteenthScopesSi,
+  ...fifteenthScopesSi,
   ...mndCulaviyuhaScopesSi,
   ...mndKalahavivadaScopesSi,
   ...mndPurabhedaScopesSi,
@@ -202,6 +204,7 @@ const conditionsSi=Object.freeze({
 const scopesSi=Object.freeze({
   ...mndScopesSi,
   ...fourteenthScopesSi,
+  ...fifteenthScopesSi,
   ...mndCulaviyuhaScopesSi,
   ...mndKalahavivadaScopesSi,
   ...mndPurabhedaScopesSi,

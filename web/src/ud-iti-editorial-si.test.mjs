@@ -1,3 +1,4 @@
+import {fifteenthScopesSi} from './ontology-fifteenth-editorial-si.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -96,7 +97,7 @@ test('Udāna and Itivuttaka: all 80 verified contextual notes and qualifiers hav
  try{graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
  for(const [id,count] of Object.entries(expectations)){
   const mirror=JSON.parse(await readFile(new URL('../../release-assets/data/collections/'+id+'.json',import.meta.url),'utf8'));
-  const priorOrCurrent=mirror.edges.filter(e=>e.status==='verified'&&(e.editorial_scope||e.editorial_conditions?.length));
+  const priorOrCurrent=mirror.edges.filter(e=>e.status==='verified'&&(e.editorial_scope||e.editorial_conditions?.length)&&!Object.hasOwn(fifteenthScopesSi,e.editorial_scope));
   const added=verifiedAdditions[id];
   const known=new Set(added.map(key));
   const prior=priorOrCurrent.filter(e=>!known.has(key(e)));
@@ -108,7 +109,7 @@ test('Udāna and Itivuttaka: all 80 verified contextual notes and qualifiers hav
   for(const cohort of [eighth,ninth]){const keys=new Set(cohort.map(key));const present=included.filter(e=>keys.has(key(e)));assert.ok(present.length===0||present.length===cohort.length,'no partial release cohort');if(present.length)assert.deepEqual(present.map(key).sort(),cohort.map(key).sort());}
   const claims=[...prior,...added];
   if(graph){
-   const current=graph.edges.filter(e=>e.status==='verified'&&e.sutta_ref?.startsWith(id)&&e.editorial_scope);
+   const current=graph.edges.filter(e=>e.status==='verified'&&e.sutta_ref?.startsWith(id)&&e.editorial_scope&&!Object.hasOwn(fifteenthScopesSi,e.editorial_scope));
    assert.deepEqual(current.map(key).sort(),claims.map(key).sort());
   }
   for(const edge of claims){

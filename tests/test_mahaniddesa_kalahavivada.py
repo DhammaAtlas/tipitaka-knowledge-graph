@@ -9,6 +9,8 @@ from extract_graph import CANONICAL_TERMS,FINGERPRINT_RULES
 from reviewed_semantics import fingerprint
 
 def pre_kalahavivada_graph(g):
+    from test_ontology_fifteenth import pre_fifteenth_graph
+    g=pre_fifteenth_graph(g)
     prior=dict(g)
     prior['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd11','mnd12'))]
     prior['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith(('mnd11.','mnd12.'))]
@@ -39,9 +41,10 @@ class KalahavivadaTests(unittest.TestCase):
   digest=lambda x:hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());old=pre_kalahavivada_graph(g)
   self.assertEqual(digest(old),'de988c9b3790050551a8da14a24bbb4afa5f2fa3cd086b576b0b6b21738f4f55')
-  held=json.loads((ROOT/'graph/needs_review.json').read_text())
+  held=json.loads((ROOT/'graph/needs_review.json').read_text());from test_ontology_fifteenth import prior_held
+  held=prior_held(held)
   self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith(('mnd11.','mnd12.'))]),'fac83b8c6b82546bc6b1587806345ce29ff8510f080dd7609001a339c7ae4326')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-11']['mention_telemetry']['canonical_targets_scanned'],225)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-11']['mention_telemetry']['canonical_targets_scanned'],234)
   rules=FINGERPRINT_RULES['mnd-11'];self.assertEqual(len(rules),15)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd11.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),107)

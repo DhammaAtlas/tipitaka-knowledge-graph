@@ -31,8 +31,8 @@ class ThirteenthOntologyTest(unittest.TestCase):
         self.assertEqual(len(prior['anchors']),16159)
         self.assertEqual(hashlib.sha256((json.dumps(prior,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'a0b718cbaf97745ccce85668a2a21439a63a799f6a3b6b7e6fe0b2bb63b4a3b9')
     def test_new_canonical_headwords_exact_pair_and_negative(self):
-        self.assertEqual(len(CANONICAL_TERMS),225)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==225 for c in self.report['collections'].values()))
+        self.assertEqual(len(CANONICAL_TERMS),234)
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==234 for c in self.report['collections'].values()))
         for k in IDS:
             refs={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k}
             self.assertIn('mnd3.7#s03',refs,k)

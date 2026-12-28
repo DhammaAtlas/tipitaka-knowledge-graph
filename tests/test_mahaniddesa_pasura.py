@@ -32,7 +32,7 @@ class PasuraTests(unittest.TestCase):
   for f in ('anchors','record_metadata'):old[f]={k:v for k,v in prior[f].items() if not k.startswith('mnd8.')}
   old['collections']={k:v for k,v in prior['collections'].items() if k!='mnd-8'}
   self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'d144222e5f8d6ca668dd07b2196aebb8e1e68e4725e93e133e62223f50dc7292')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-8']['mention_telemetry']['canonical_targets_scanned'],225)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-8']['mention_telemetry']['canonical_targets_scanned'],234)
   rules=FINGERPRINT_RULES['mnd-8'];self.assertEqual(len(rules),14)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd8.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),71)
