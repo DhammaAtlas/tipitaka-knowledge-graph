@@ -1,6 +1,17 @@
 import {key} from './logic.mjs';
 const compact=x=>key(x).replace(/[\s_-]+/g,'');
 const romanAliases=Object.freeze({
+  sensual_lust_tendency:["kāmarāgānusaya"],
+  aversion_tendency:["paṭighānusaya"],
+  views_tendency:["diṭṭhānusaya"],
+  doubt_tendency:["vicikicchānusaya"],
+  conceit_tendency:["mānānusaya"],
+  becoming_lust_tendency:["bhavarāgānusaya"],
+  ignorance_tendency:["avijjānusaya"],
+  sensual_flood:["kāmogha"],
+  becoming_flood:["bhavogha"],
+  views_flood:["diṭṭhogha"],
+  ignorance_flood:["avijjogha"],
   wrong_intention:["micchāsaṅkappa", "micchasankappa"],
   wrong_speech:["micchāvācā", "micchavaca"],
   wrong_action:["micchākammanta", "micchakammanta"],

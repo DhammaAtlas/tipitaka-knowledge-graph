@@ -5,6 +5,17 @@ import {decodeViewerCore} from './core-transport.mjs';
 import {searchKeys,searchTerms} from './search-aliases.mjs';
 const verified=decodeViewerCore(JSON.parse(readFileSync(new URL('../public/data/core_graph.json',import.meta.url))));
 const expected=[
+ ["sensual_lust_tendency", "kāmarāgānusaya", "කාමරාගානුශය"],
+ ["aversion_tendency", "paṭighānusaya", "ප්‍රතිඝානුශය"],
+ ["views_tendency", "diṭṭhānusaya", "දෘෂ්ට්‍යනුශය"],
+ ["doubt_tendency", "vicikicchānusaya", "විචිකිත්සානුශය"],
+ ["conceit_tendency", "mānānusaya", "මානානුශය"],
+ ["becoming_lust_tendency", "bhavarāgānusaya", "භවරාගානුශය"],
+ ["ignorance_tendency", "avijjānusaya", "අවිද්‍යානුශය"],
+ ["sensual_flood", "kāmogha", "කාමෝඝය"],
+ ["becoming_flood", "bhavogha", "භවෝඝය"],
+ ["views_flood", "diṭṭhogha", "දෘෂ්ටියෝඝය"],
+ ["ignorance_flood", "avijjogha", "අවිද්‍යෝඝය"],
  ["right_action", "sammakammanta", "සම්‍යක් කර්මාන්තය"],
  ["right_livelihood", "sammaajiva", "සම්‍යගාජීවය"],
  ["right_effort", "sammavayama", "සම්‍යක් ව්‍යායාමය"],

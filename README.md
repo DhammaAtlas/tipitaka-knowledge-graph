@@ -97,18 +97,18 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 |---|---:|
 | Canonical books (partial scope is possible) | 13 |
 | Physical collection shards | 100 |
-| Verified connected nodes | 18,314 |
-| Verified edges | 30,277 |
+| Verified connected nodes | 18,325 |
+| Verified edges | 30,329 |
 | Structural edges | 17,795 |
-| Lexical mentions | 11,258 |
-| Semantic claim receipts | 1,224 |
-| Distinct directed semantic triples | 745 |
-| Distinct semantic supporting receipts | 988 |
+| Lexical mentions | 11,299 |
+| Semantic claim receipts | 1,235 |
+| Distinct directed semantic triples | 756 |
+| Distinct semantic supporting receipts | 989 |
 | Exact bilingual receipts | 16,341 |
-| Quarantined candidates | 21,445 |
-| Canonical entities | 214 |
+| Quarantined candidates | 21,452 |
+| Canonical entities | 225 |
 | Contextual phrases | 82 |
-| Cross-text hubs | 199 |
+| Cross-text hubs | 201 |
 | Hubs in all indexed canonical books | 11 |
 | Hubs in all indexed physical collections | 0 |
 | Isolated exported nodes | 0 |
@@ -120,15 +120,15 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Physical collection | Exact receipts | Verified edges | Semantic claim receipts | Lexical mentions | Quarantined |
 |---|---:|---:|---:|---:|---:|
 | Dhammapada (`dhp`) | 423 | 1,065 | 82 | 560 | 1,256 |
-| Udāna (`ud`) | 618 | 1,470 | 40 | 732 | 1,008 |
+| Udāna (`ud`) | 618 | 1,470 | 40 | 732 | 1,009 |
 | Itivuttaka (`iti`) | 815 | 1,863 | 40 | 896 | 1,557 |
 | Sutta Nipāta · Uragavagga (Sn 1) (`snp`) | 262 | 494 | 9 | 211 | 423 |
-| Sutta Nipāta · Cūḷavagga (Sn 2) (`snp-2`) | 205 | 434 | 11 | 204 | 391 |
+| Sutta Nipāta · Cūḷavagga (Sn 2) (`snp-2`) | 205 | 435 | 11 | 205 | 391 |
 | Sutta Nipāta · Mahāvagga (Sn 3) (`snp-3`) | 459 | 939 | 22 | 446 | 721 |
 | Sutta Nipāta · Aṭṭhakavagga (Sn 4) (`snp-4`) | 210 | 400 | 12 | 162 | 466 |
 | Sutta Nipāta · Pārāyanavagga (Sn 5) (`snp-5`) | 171 | 378 | 14 | 174 | 308 |
 | Khuddakapāṭha (`khp`) | 96 | 209 | 11 | 93 | 196 |
-| Theragāthā · Ekakanipāta (One-Verse Chapter) (`thag`) | 240 | 527 | 12 | 155 | 237 |
+| Theragāthā · Ekakanipāta (One-Verse Chapter) (`thag`) | 240 | 528 | 12 | 156 | 237 |
 | Theragāthā · Dukanipāta (Two-Verse Chapter) (`thag-2`) | 146 | 304 | 3 | 106 | 169 |
 | Theragāthā · Tikanipāta (Three-Verse Chapter) (`thag-3`) | 64 | 138 | 9 | 49 | 74 |
 | Theragāthā · Catukkanipāta (Four-Verse Chapter) (`thag-4`) | 59 | 120 | 6 | 43 | 53 |
@@ -148,8 +148,8 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Theragāthā · Cattālīsanipāta (Forty-Verse Chapter) (`thag-40`) | 40 | 94 | 9 | 44 | 56 |
 | Theragāthā · Paññāsanipāta (Fifty-Verse Chapter) (`thag-50`) | 56 | 142 | 12 | 73 | 80 |
 | Theragāthā · Saṭṭhinipāta (Sixty-Verse Chapter) (`thag-60`) | 70 | 152 | 10 | 71 | 88 |
-| Theragāthā · Mahānipāta (Great Chapter) (`thag-70`) | 73 | 156 | 11 | 71 | 112 |
-| Therīgāthā (`thig`) | 66 | 170 | 10 | 66 | 76 |
+| Theragāthā · Mahānipāta (Great Chapter) (`thag-70`) | 73 | 157 | 11 | 72 | 112 |
+| Therīgāthā (`thig`) | 66 | 171 | 10 | 67 | 76 |
 | Therīgāthā · Tikanipāta and Catukkanipāta (`thig-3-4`) | 37 | 86 | 8 | 32 | 48 |
 | Therīgāthā · Pañcakanipāta (`thig-5`) | 72 | 153 | 12 | 57 | 65 |
 | Therīgāthā · Chakkanipāta (`thig-6`) | 55 | 111 | 8 | 40 | 74 |
@@ -159,7 +159,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Vimānavatthu · Cittalatāvagga (Vv 2) (`vv-2`) | 115 | 201 | 8 | 67 | 171 |
 | Vimānavatthu · Pāricchattakavagga (Vv 3) (`vv-3`) | 144 | 275 | 10 | 111 | 214 |
 | Vimānavatthu · Mañjeṭṭhakavagga (Vv 4) (`vv-4`) | 168 | 314 | 13 | 121 | 213 |
-| Vimānavatthu · Mahārathavagga (Vv 5) (`vv-5`) | 190 | 326 | 12 | 110 | 229 |
+| Vimānavatthu · Mahārathavagga (Vv 5) (`vv-5`) | 190 | 327 | 12 | 111 | 230 |
 | Vimānavatthu · Pāyāsivagga (Vv 6) (`vv-6`) | 66 | 129 | 8 | 45 | 110 |
 | Vimānavatthu · Sunikkhittavagga (Vv 7) (`vv-7`) | 173 | 299 | 10 | 105 | 228 |
 | Petavatthu · Uragavagga (Pv 1) (`pv`) | 94 | 161 | 9 | 46 | 104 |
@@ -209,13 +209,13 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Mahānipāta · Vidhura (`jat-22-8`) | 321 | 431 | 13 | 96 | 347 |
 | Mahānipāta · Ummagga (`jat-22-9`) | 310 | 449 | 10 | 128 | 328 |
 | Mahānipāta · Vessantara (`jat-22-10`) | 781 | 933 | 11 | 140 | 634 |
-| Mahāniddesa (`mnd`) | 69 | 219 | 15 | 129 | 159 |
-| Guhaṭṭhakasuttaniddesa (`mnd-2`) | 114 | 423 | 21 | 280 | 278 |
+| Mahāniddesa (`mnd`) | 69 | 224 | 15 | 134 | 160 |
+| Guhaṭṭhakasuttaniddesa (`mnd-2`) | 114 | 432 | 21 | 289 | 282 |
 | Duṭṭhaṭṭhakasuttaniddesa (`mnd-3`) | 45 | 212 | 29 | 130 | 175 |
-| Suddhaṭṭhakasuttaniddesa (`mnd-4`) | 59 | 203 | 22 | 114 | 150 |
-| Paramaṭṭhakasuttaniddesa (`mnd-5`) | 40 | 116 | 10 | 58 | 114 |
+| Suddhaṭṭhakasuttaniddesa (`mnd-4`) | 59 | 217 | 29 | 121 | 150 |
+| Paramaṭṭhakasuttaniddesa (`mnd-5`) | 40 | 120 | 10 | 62 | 114 |
 | Jarāsuttaniddesa (`mnd-6`) | 80 | 218 | 15 | 113 | 148 |
-| Tissametteyyasuttaniddesa (`mnd-7`) | 58 | 183 | 10 | 105 | 135 |
+| Tissametteyyasuttaniddesa (`mnd-7`) | 58 | 198 | 14 | 116 | 135 |
 | Pasūrasuttaniddesa (`mnd-8`) | 60 | 155 | 14 | 70 | 88 |
 | Māgaṇḍiyasuttaniddesa (`mnd-9`) | 77 | 240 | 12 | 138 | 177 |
 | Purābhedasuttaniddesa (`mnd-10`) | 105 | 382 | 12 | 251 | 276 |

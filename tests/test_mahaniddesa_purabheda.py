@@ -8,6 +8,8 @@ from ingest_mahaniddesa_purabheda import build_mahaniddesa_purabheda,REPEATS,TRA
 from extract_graph import CANONICAL_TERMS,FINGERPRINT_RULES
 from reviewed_semantics import fingerprint
 def pre_purabheda_graph(g):
+    from test_ontology_fourteenth import pre_fourteenth_graph
+    g=pre_fourteenth_graph(g)
     prior=dict(g)
     prior['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd10')]
     prior['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd10.')]
@@ -36,13 +38,14 @@ class PurabhedaTests(unittest.TestCase):
  def test_claims_and_prior(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());old=pre_purabheda_graph(g)
   self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'652b60027da714087bab5321c7feb5818b38c6b9f6b84407cbf0adc551e901b8')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-10']['mention_telemetry']['canonical_targets_scanned'],214)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-10']['mention_telemetry']['canonical_targets_scanned'],225)
   rules=FINGERPRINT_RULES['mnd-10'];self.assertEqual(len(rules),12)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd10.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),119)
   for k,(scope,digest) in rules.items():
    e=es[k];r=rows[k[0]];self.assertEqual(fingerprint(r),digest);self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(r['pali'],r['sinhala']));self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertEqual(e['editorial_scope'],scope);self.assertTrue(e['editorial_conditions']);self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS)
-  held=json.loads((ROOT/'graph/needs_review.json').read_text());prior=[e for e in held if not e['sutta_ref'].startswith('mnd10.')]
+  held=json.loads((ROOT/'graph/needs_review.json').read_text());from test_ontology_fourteenth import IDS
+  prior=[e for e in held if not e['sutta_ref'].startswith('mnd10.') and e['target_id'] not in IDS]
   self.assertEqual(hashlib.sha256((json.dumps(prior,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'108333d1d55d682124990d33d8b2a1a708d59a3b07bd5d52b129270f7e2ab755')
   for ref,target in [('mnd10.3#s08','magga'),('mnd10.7#s05','dhamma'),('mnd10.14#s05','dhamma'),('mnd10.6#s04','dhamma')]:
    self.assertNotIn((ref,ref,target,'mentions'),es)

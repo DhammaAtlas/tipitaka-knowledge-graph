@@ -5,6 +5,7 @@ import {twelfthScopesSi} from './ontology-twelfth-editorial-si.mjs';
 import {thigSecondScopesSi} from './thig-second-editorial-si.mjs';
 import {eleventhScopesSi} from './ontology-eleventh-editorial-si.mjs';
 import {mndScopesSi} from './mnd-editorial-si.mjs';
+import {fourteenthScopesSi} from './ontology-fourteenth-editorial-si.mjs';
 import {mndPurabhedaScopesSi} from './mnd-purabheda-editorial-si.mjs';
 import {mndMagandiyaScopesSi} from './mnd-magandiya-editorial-si.mjs';
 import {thagScopesSi} from './thag-editorial-si.mjs';
@@ -45,6 +46,7 @@ export function receiptLinks(ref,anchor,manifest,record){
 // Translations of the reviewed editorial conditions, not of the sutta text.
 const conditionsSi=Object.freeze({
   ...mndScopesSi,
+  ...fourteenthScopesSi,
   ...mndPurabhedaScopesSi,
   ...mndMagandiyaScopesSi,
   ...snpKhpScopesSi,
@@ -195,6 +197,7 @@ const conditionsSi=Object.freeze({
 });
 const scopesSi=Object.freeze({
   ...mndScopesSi,
+  ...fourteenthScopesSi,
   ...mndPurabhedaScopesSi,
   ...mndMagandiyaScopesSi,
   ...thagScopesSi,

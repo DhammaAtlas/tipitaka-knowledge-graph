@@ -1,5 +1,16 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  sensual_lust_tendency:["kāmarāgānusaya"],
+  aversion_tendency:["paṭighānusaya"],
+  views_tendency:["diṭṭhānusaya"],
+  doubt_tendency:["vicikicchānusaya"],
+  conceit_tendency:["mānānusaya"],
+  becoming_lust_tendency:["bhavarāgānusaya"],
+  ignorance_tendency:["avijjānusaya"],
+  sensual_flood:["kāmogha"],
+  becoming_flood:["bhavogha"],
+  views_flood:["diṭṭhogha"],
+  ignorance_flood:["avijjogha"],
   wrong_intention:["micchāsaṅkappa", "micchasankappa"],
   wrong_speech:["micchāvācā", "micchavaca"],
   wrong_action:["micchākammanta", "micchakammanta"],

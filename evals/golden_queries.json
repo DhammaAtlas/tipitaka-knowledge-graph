@@ -6470,6 +6470,178 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "ontology14-search-sensual_lust_tendency",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kāmarāgānusaya",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "sensual_lust_tendency"
+      }
+    },
+    {
+      "id": "ontology14-search-aversion_tendency",
+      "tool": "search_concepts",
+      "args": {
+        "query": "paṭighānusaya",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "aversion_tendency"
+      }
+    },
+    {
+      "id": "ontology14-search-views_tendency",
+      "tool": "search_concepts",
+      "args": {
+        "query": "diṭṭhānusaya",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "views_tendency"
+      }
+    },
+    {
+      "id": "ontology14-search-doubt_tendency",
+      "tool": "search_concepts",
+      "args": {
+        "query": "vicikicchānusaya",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "doubt_tendency"
+      }
+    },
+    {
+      "id": "ontology14-search-conceit_tendency",
+      "tool": "search_concepts",
+      "args": {
+        "query": "mānānusaya",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "conceit_tendency"
+      }
+    },
+    {
+      "id": "ontology14-search-becoming_lust_tendency",
+      "tool": "search_concepts",
+      "args": {
+        "query": "bhavarāgānusaya",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "becoming_lust_tendency"
+      }
+    },
+    {
+      "id": "ontology14-search-ignorance_tendency",
+      "tool": "search_concepts",
+      "args": {
+        "query": "avijjānusaya",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "ignorance_tendency"
+      }
+    },
+    {
+      "id": "ontology14-search-sensual_flood",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kāmogha",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "sensual_flood"
+      }
+    },
+    {
+      "id": "ontology14-search-becoming_flood",
+      "tool": "search_concepts",
+      "args": {
+        "query": "bhavogha",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "becoming_flood"
+      }
+    },
+    {
+      "id": "ontology14-search-views_flood",
+      "tool": "search_concepts",
+      "args": {
+        "query": "diṭṭhogha",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "views_flood"
+      }
+    },
+    {
+      "id": "ontology14-search-ignorance_flood",
+      "tool": "search_concepts",
+      "args": {
+        "query": "avijjogha",
+        "limit": 5
+      },
+      "expect": {
+        "kind": "search",
+        "first": "ignorance_flood"
+      }
+    },
+    {
+      "id": "ontology14-path-views_tendency",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "views_tendency",
+        "collection": "mnd-4",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "direction": "forward",
+        "first": [
+          "magga",
+          "quells",
+          "views_tendency",
+          "mnd4.8#s02"
+        ]
+      }
+    },
+    {
+      "id": "ontology14-path-ignorance_tendency",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "magga",
+        "to_concept": "ignorance_tendency",
+        "collection": "mnd-4",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "direction": "forward",
+        "first": [
+          "magga",
+          "quells",
+          "ignorance_tendency",
+          "mnd4.8#s02"
+        ]
+      }
     }
   ]
 }
