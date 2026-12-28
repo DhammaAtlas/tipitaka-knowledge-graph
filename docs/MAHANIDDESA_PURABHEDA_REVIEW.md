@@ -28,3 +28,8 @@ Twelve receipt-fingerprinted, scoped claims in eight actual bilingual rows with 
 ## Candidate totals (before release)
 
 105 new exact receipts, 382 verified links (251 lexical mentions, 12 semantic claims, 119 structural connections), 276 held candidates (272 bilingual mismatches, three reviewed sense overlaps, one reviewed ambiguous sense). Total 30,277 verified links, 1,224 semantic claims, 16,341 receipts, 18,314 nodes, 214 canonical concepts, 199 cross-text hubs, 100 physical packs in 13 books. All prior verified and quarantined evidence must remain byte-identical under projection; no release claim until hosted gates pass.
+
+
+## Hosted regression follow-up
+
+The initial hosted native test failed in the fallback receipt fixture, not native rendering: `mnd10.8#s02` (`upekkha restrains lust`) was requested with the causal filter because the fixture classified every predicate except `quells` as causal. The production filter correctly excludes restraint from causal and includes it in release. Preserve the exact claim, receipt, all prior fixtures, and both filters. Explicitly enumerate the fixture's expected relation family, assert inclusion and exclusion against the production filter before Chromium, and add a unit regression. The new `--fixture-only` preflight checks independently selected edges, canonical endpoints, scope keys and filter membership without claiming browser verification. The full native 3D and fallback browser gates remain mandatory. The earlier hosted run passed native viewports/languages, search, persistent scene, and deferred receipt smoke; the corrected exact candidate still needs all hosted gates before merging.

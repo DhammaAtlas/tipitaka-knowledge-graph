@@ -14,3 +14,10 @@ test('relation filters do not reinterpret attestation summaries or mutate graph 
  assert.deepEqual(filterRelationView(graph,'lexical').edges,[c]);assert.deepEqual(filterRelationView(graph,'lexical').filaments,[f]);
  assert.deepEqual(filterRelationView(graph,'release',['a']).edges,[a,b]);assert.deepEqual(graph.edges,[a,b,c]);
 });
+
+test('restraint is liberating, not a causal-filter predicate',()=>{
+ const e={id:'mnd10.8#s02-equanimity-lust',source_id:'upekkha',target_id:'lust',relation_type:'restrains'};
+ const view={edges:[e],filaments:[]};
+ assert.deepEqual(filterRelationView(view,'release').edges,[e]);
+ assert.deepEqual(filterRelationView(view,'causal').edges,[]);
+});
