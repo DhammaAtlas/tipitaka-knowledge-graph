@@ -79,7 +79,7 @@ const idleProbe=async name=>{
 
 try{
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
- await command('Page.navigate',{url:base});await wait("document.querySelector('.scene canvas')&&document.querySelector('.scene')?.dataset.galaxyFitCommitted==='true'&&JSON.parse(document.querySelector('.scene')?.dataset.summaryHitTargets??'[]').length>0&&Number(document.querySelector('.scene')?.dataset.cameraElevation)>=35&&Number(document.querySelector('.scene')?.dataset.cameraElevation)<=40&&document.querySelectorAll('.scene-label-layer .scene-label').length>=3");
+ await command('Page.navigate',{url:new URL('?view=cosmos',base).href});await wait("document.querySelector('.scene canvas')&&document.querySelector('.scene')?.dataset.galaxyFitCommitted==='true'&&JSON.parse(document.querySelector('.scene')?.dataset.summaryHitTargets??'[]').length>0&&Number(document.querySelector('.scene')?.dataset.cameraElevation)>=35&&Number(document.querySelector('.scene')?.dataset.cameraElevation)<=40&&document.querySelectorAll('.scene-label-layer .scene-label').length>=3");
  assert.equal(await evaluate("document.documentElement.lang"),'en');
  assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))>0);
  assert.ok(Number(await evaluate("document.querySelector('.sacred').dataset.visibleAttestations"))<=13*canonicalCount);

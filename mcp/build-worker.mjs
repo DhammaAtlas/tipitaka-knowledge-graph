@@ -98,7 +98,7 @@ export default { async fetch(request,env) {
  const path=new URL(request.url).pathname;
  if(path==='/api/mcp')return mcp(env)(request);
  if(path==='/graph/verified_graph.json')return new Response('Use the collection graph assets.',{status:410});
- const route=path==='/'?'/index.html':path;
+ const route=['/','/daily','/daily/'].includes(path)?'/index.html':path;
  const asset=Object.hasOwn(assets,route)?assets[route]:null;
  if(!asset&&!graph.has(route))return new Response('Not found',{status:404});
  if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{allow:'GET, HEAD'}});

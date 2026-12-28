@@ -69,5 +69,14 @@ try{
  const index=await worker.fetch(req('/'),env);
  assert.equal(index.status,200);
  assert.deepEqual(Buffer.from(await index.arrayBuffer()),await readFile(resolve(dist,'index.html')));
+ for(const route of ['/daily','/daily/']){
+  const response=await worker.fetch(req(route),env);
+  assert.equal(response.status,200,route);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()),await readFile(resolve(dist,'index.html')),route);
+  const head=await worker.fetch(new Request(req(route),{method:'HEAD'}),env);
+  assert.equal(head.status,200,route);assert.equal((await head.arrayBuffer()).byteLength,0);
+  assert.equal((await worker.fetch(new Request(req(route),{method:'POST'}),env)).status,405,route);
+ }
+
 }finally{globalThis.fetch=originalFetch;}
 console.log('Verified '+Object.keys(manifest).length+' staged SHA-256/length assets; '+externalStatic.length+' external font/license/vendor routes with exact bytes and MIME.');

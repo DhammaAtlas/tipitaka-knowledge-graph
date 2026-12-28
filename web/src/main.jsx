@@ -1,3 +1,4 @@
+import {discoveryCopy} from './discovery-copy.mjs';
 import {nikayaInventory,nikayaLabelKey,RELATION_FAMILIES,filterRelationView} from './filter-model.mjs';
 import {canonicalGroups,canonicalName,bookScope,canonicalId} from './canonical-books.mjs';
 import {galaxyOverview,displayedGalaxyLinks} from './galaxy-model.mjs';
@@ -5,7 +6,6 @@ import {parseUrlState,serializeUrlState} from './url-state.mjs';
 import {JOURNEYS,resolveJourney} from './journeys.mjs';
 import McpDialog from './mcp-dialog.jsx';
 import React,{useState,useEffect,useMemo,useRef,useCallback,useLayoutEffect} from 'react';
-import {createRoot} from 'react-dom/client';
 import {label,preferredPath,scopeGraph,BOOKS,isContextual,constellation} from './logic.mjs';
 import '@fontsource/noto-sans-sinhala/sinhala-400.css';
 import './style.css';
@@ -28,7 +28,7 @@ const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').mat
 const LANG_CODE={sinhala:'si',pali:'pi',en:'en'};
 const validTopic=topic=>TOPICS.some(x=>x[0]===topic)?topic:'all';
 const number=n=>Number.isFinite(n)?n.toLocaleString('en-GB'):n;
-function App() {
+export default function App() {
  const [initial]=useState(()=>parseUrlState(location.search,{defer:true}));
  const [mode,setMode]=useState(initial.mode),[collection,setCollection]=useState(initial.collection);
  const portalScope=mode==='galaxy'&&collection!=='all'&&Boolean(collection);const portalReturn=useRef(null);
@@ -207,6 +207,7 @@ function App() {
  useEffect(()=>{
    if(!data)return;
    const params=new URLSearchParams(serializeUrlState({node:selected?.kind==='node'?selected.id:'',from:a,to:b,mode,collection,language:LANG_CODE[language],journey:journeyId},{manifest:data.manifest,includeLanguage:true}));
+   if(new URLSearchParams(location.search).get('view')==='cosmos')params.set('view','cosmos');
    if(topic!=='all')params.set('topic',topic);
    if(relationFamily!=='all')params.set('relation',relationFamily);
    if(verseLocal.enabled&&verseLocal.book)params.set('verses',verseLocal.book);
@@ -560,7 +561,7 @@ function App() {
    <nav className="journey-list" aria-label={l('journeys')}>
     <h3>{l('journeys')}</h3><div>{journeys.map(j=><button type="button" key={j.id} aria-pressed={journeyId===j.id} onClick={()=>{toggleMenu(false,false);launchJourney(j.id);}}>{localizedJourney(j,language).title}</button>)}</div>
    </nav>
-   <nav aria-label={l('toolsMenu')}><h3>{l('toolsMenu')}</h3><div className="menu-tools"><button type="button" onClick={openPathMenu}>{l('suttaPathHeading')}</button><button type="button" onClick={openFlyMenu}>{l('flyMenu')}</button><button type="button" onClick={openCompareMenu}>{l('menuCompare')}</button><a href="https://github.com/DhammaAtlas/tipitaka-knowledge-graph/blob/main/graph/verification_report.json" target="_blank" rel="noopener noreferrer">{l('reportMenu')}</a><McpDialog language={language}/></div></nav>
+   <nav aria-label={l('toolsMenu')}><h3>{l('toolsMenu')}</h3><div className="menu-tools"><a href="/?view=search">{discoveryCopy(language,"searchTitle")}</a><a href="/daily">{discoveryCopy(language,"daily")}</a><button type="button" onClick={openPathMenu}>{l('suttaPathHeading')}</button><button type="button" onClick={openFlyMenu}>{l('flyMenu')}</button><button type="button" onClick={openCompareMenu}>{l('menuCompare')}</button><a href="https://github.com/DhammaAtlas/tipitaka-knowledge-graph/blob/main/graph/verification_report.json" target="_blank" rel="noopener noreferrer">{l('reportMenu')}</a><McpDialog language={language}/></div></nav>
    <nav aria-label={l('atlasMenu')}><h3>{l('atlasMenu')}</h3><div className="menu-tools"><a href="https://dhamma-atlas-nibbana.web.app/" target="_blank" rel="noopener noreferrer">{l('atlasPortal')}</a><a href="https://dhamma-atlas-jataka.web.app/" target="_blank" rel="noopener noreferrer">{l('atlasJataka')}</a><a href="https://dhamma-atlas-historical.web.app/" target="_blank" rel="noopener noreferrer">{l('atlasHistorical')}</a><a href="https://dhamma-atlas-nibbana.web.app/verify/" target="_blank" rel="noopener noreferrer">{l('atlasVerify')}</a></div></nav>
    </aside>
    {!commandOpen&&(loadingParts>0||partError)&&<div className="scene-state glass" role={partError?'alert':'status'} style={{zIndex:4}}>{partError?<><p>{l(partError.mismatch?'dataMismatch':'collectionLoadError')}</p><button type="button" onClick={()=>partError.mismatch?location.reload():(partError.overview?fetchOverview(partError.selection):fetchPart(partError.selection,partError.byCollection))}>{l(partError.mismatch?'reloadData':'retry')}</button></>:l('loadingCollection')}</div>}
@@ -575,4 +576,3 @@ function App() {
  </div>;
 }
 
-createRoot(document.getElementById('root')).render(<App/>);
