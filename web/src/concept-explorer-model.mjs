@@ -1,3 +1,4 @@
+import {dossierClaimBucket} from './concept-dossier-seed.mjs';
 import {scopePacks,canonicalId} from './canonical-books.mjs';
 import {bookOf} from './logic.mjs';
 import {receiptLinks} from './reading-model.mjs';
@@ -19,11 +20,8 @@ export function conceptExplorer(graph,id='tanha'){
  const scope=new Set(scopePacks(graph.collection??'all',graph.books));
  for(const e of graph.links.get(id)??[]){
   if(e.status!=='verified'||!scope.has(e.book)||!graph.nodes.has(e.source_id)||!graph.nodes.has(e.target_id))continue;
-  const incoming=e.target_id===id,outgoing=e.source_id===id;
-  const bucket=incoming&&['causes','conditions','leads_to'].includes(e.relation_type)?'conditions':
-   outgoing&&['causes','conditions','leads_to'].includes(e.relation_type)?'outcomes':
-   incoming&&['quells','restrains'].includes(e.relation_type)?'restraints':null;
-  if(!bucket||incoming&&outgoing)continue;
+  const bucket=dossierClaimBucket(e,id);
+  if(!bucket)continue;
   const anchor=graph.anchors.get(e.sutta_ref),record=graph.records?.get(e.sutta_ref);
   if(bookOf(e.sutta_ref,graph.manifest?.collections)!==e.book)continue;
   const links=receiptLinks(e.sutta_ref,anchor,graph.manifest,record);

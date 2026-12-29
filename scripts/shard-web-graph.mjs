@@ -1,3 +1,4 @@
+import {dossierClaimBucket,dossierSeedEncoding} from '../web/src/concept-dossier-seed.mjs';
 import {compactCoreNodeColumns,coreNodeColumnEncoding} from '../web/src/core-node-columns.mjs';
 import {packPublisherSources} from '../web/src/core-publisher.mjs';
 import {compactCoreFrontcode} from '../web/src/core-frontcode.mjs';
@@ -104,12 +105,12 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
     return [book,'data/collections/'+book+'.json'];
   }));
   const manifest=makeManifest(old,{allowFixtures});
-  const manifestBytes=JSON.stringify({schemaVersion,partitionVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,browserLocatorEncoding,coreCatalogEncoding,coreScriptEncoding,coreEditorialEncoding,coreNodeColumnEncoding,manifest,old,includeQuotes});
+  const manifestBytes=JSON.stringify({schemaVersion,partitionVersion,coreRecordEncoding,coreAnchorEncoding,coreMetadataEncoding,browserLocatorEncoding,coreCatalogEncoding,coreScriptEncoding,coreEditorialEncoding,coreNodeColumnEncoding,dossierSeedEncoding,manifest,old,includeQuotes});
   const build_id=createHash('sha256').update(manifestBytes).digest('hex');
   const bucket=collection=>({collection,schema_version:schemaVersion,build_id,nodes:[],edges:[],anchors:{},record_metadata:{},receipts:{}});
   const shards=new Map(Object.keys(web_shards).map(book=>[book,bucket(book)]));
   const overview_shards=Object.fromEntries(Object.keys(collections).map(book=>[book,'data/titles/'+book+'.json']));
-  const core={...bucket('all'),partition_version:partitionVersion,collections,manifest,web_shards,overview_shards,entity_attestations:{},collection_counts:{},
+  const core={...bucket('all'),partition_version:partitionVersion,collections,manifest,web_shards,overview_shards,entity_attestations:{},entity_dossier_packs:{},collection_counts:{},
     graph_counts:{nodes:nodes.length,edges:edges.length,receipts:Object.keys(anchors).length}};
   const endpoints=new Map(nodes.map(n=>[n.id,n]));
   const suttaBooks=new Map(Object.values(records).map(r=>[r.sutta_id,r.collection]));
@@ -122,7 +123,7 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
       structuralBooks.set(id,book);
     }
   }
-  const attested=new Map();
+  const attested=new Map(),dossierPacks=new Map();
   for(const n of nodes){
     if(isEntity(n))core.nodes.push(n);
     else{
@@ -149,6 +150,10 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
     for(const n of ends){
       if(['Verse','Segment'].includes(n.type)&&records[n.id]?.collection!==book)
         throw Error('Cross-shard structural endpoint: '+n.id+' at '+ref);
+      if(n.node_tier==='canonical'&&dossierClaimBucket(e,n.id)){
+        if(!dossierPacks.has(n.id))dossierPacks.set(n.id,new Set());
+        dossierPacks.get(n.id).add(book);
+      }
       if(n.node_tier){
         if(!attested.has(n.id)) attested.set(n.id,new Map());
         const byBook=attested.get(n.id);
@@ -174,6 +179,7 @@ export function shardGraph(ordinary,{includeQuotes=false,allowFixtures=false}={}
   }
   for(const [id,books] of attested)
     core.entity_attestations[id]=Object.fromEntries([...books].map(([book,refs])=>[book,refs.size]));
+  for(const [id,books] of dossierPacks)core.entity_dossier_packs[id]=[...books];
   // Cold collection files carry the whole quote-free graph. Existing title URLs
   // now also carry a small, exact semantic/heading partition for progressive browsing.
   // No verses, lexical rows or duplicated source text cross this boundary.

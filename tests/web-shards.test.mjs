@@ -30,6 +30,7 @@ test('core and collection partition preserve every node, verified edge and ancho
  assert.deepEqual(titleShards.get('iti').edges,iti.edges.filter(e=>e.relation_type==='conditions'));
  assert.deepEqual(titleShards.get('iti').nodes,iti.nodes.filter(n=>n.type==='Vagga'));
  assert.equal(core.entity_attestations.example.iti,1);
+ assert.deepEqual(core.entity_dossier_packs,{example:['iti']});
  assert.equal(core.web_shards.iti,'data/collections/iti.json');
  assert.match(JSON.stringify(iti),/"mentions"/);
  assert.doesNotMatch(JSON.stringify({core,iti}),/private-|evidence_quote_|never export/);

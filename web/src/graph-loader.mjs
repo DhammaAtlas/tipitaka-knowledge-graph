@@ -68,7 +68,12 @@ function verifyPublishedData(combined,core,manifest){
    for(const [book,count] of Object.entries(counts))if(Object.hasOwn(graph.books,book)&&Number.isInteger(count)&&count>0){covered.add(book);known.set(book,count);}
    graph.memberships.set(id,covered);entityAttestations.set(id,known);
  }
- return {...graph,partitioned:core.partition_version===1,entityAttestations,webShards:core.web_shards??{},corpusCounts:core.graph_counts??{},collectionCounts:core.collection_counts??{},sourceMetadata:core.source_metadata??null};
+ const entityDossierPacks=new Map();
+ for(const [id,packs] of Object.entries(core.entity_dossier_packs??{})){
+   if(graph.nodes.get(id)?.node_tier!=='canonical'||!Array.isArray(packs)||!packs.length||new Set(packs).size!==packs.length||packs.some(p=>!entityAttestations.get(id)?.has(p)))throw Error('Invalid dossier seed coverage.');
+   entityDossierPacks.set(id,new Set(packs));
+ }
+ return {...graph,partitioned:core.partition_version===1,entityAttestations,entityDossierPacks,webShards:core.web_shards??{},corpusCounts:core.graph_counts??{},collectionCounts:core.collection_counts??{},sourceMetadata:core.source_metadata??null};
 }
 // Incremental, reference-counted publication index. Each contributor is
 // validated before touching the live index; removal only visits its own rows.

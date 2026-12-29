@@ -179,3 +179,17 @@ test('overview LRU + concurrent receipt request preserve exact source locators a
  const expected=JSON.parse(readFileSync(new URL('titles/dhp.json',rootData),'utf8')).nodes.filter(n=>n.type==='Sutta').map(n=>n.id).sort();
  assert.deepEqual((await loader.loadTitleIndex('dhp')).map(n=>n.id).sort(),expected);
 });
+
+test('dossier pack hint is optional for older core but validated against canonical attestation membership',async()=>{
+ const files=structuredClone(fileMap),core=files['data/core_graph.json'];
+ core.nodes.find(n=>n.id==='a').node_tier='canonical';
+ core.entity_dossier_packs={a:['dhp']};
+ const calls=[],loader=createGraphLoader({base,fetcher:fake(calls,files)});
+ const graph=await loader.loadCore();
+ assert.deepEqual(calls,['data/core_graph.json']);
+ assert.deepEqual([...graph.entityDossierPacks.get('a')],['dhp']);
+ for(const invalid of [{a:['missing']},{a:['dhp','dhp']},{a:[]},{b:['dhp']}]) {
+   files['data/core_graph.json'].entity_dossier_packs=invalid;
+   await assert.rejects(createGraphLoader({base,fetcher:fake([],files)}).loadCore(),/Invalid dossier seed coverage/);
+ }
+});

@@ -1,3 +1,4 @@
+import {initialConceptPack} from './concept-dossier-seed.mjs';
 import {nikayaInventory,nikayaLabelKey,RELATION_FAMILIES,filterRelationView} from './filter-model.mjs';
 import {canonicalGroups,canonicalName,bookScope,canonicalId} from './canonical-books.mjs';
 import {galaxyOverview,displayedGalaxyLinks} from './galaxy-model.mjs';
@@ -73,7 +74,7 @@ function App() {
    const pack=kind==='edge'?data.edges.find(e=>e.id===id)?.book:bookForReference(id,books);
    if(pack)return loader.prefetch(pack,'shard');
    const candidates=kind==='node'&&id.startsWith('galaxy:')?groups.find(g=>g.id===id.slice(7))?.packs.map(p=>[p,1]):[...data.entityAttestations.get(id)??[]];
-   const best=(candidates??[]).filter(([p])=>scopeIds.includes(p)).sort((a,b)=>b[1]-a[1])[0]?.[0];
+   const best=kind==='node'&&!id.startsWith('galaxy:')?initialConceptPack(data,id,scopeIds):(candidates??[]).filter(([p])=>scopeIds.includes(p)).sort((a,b)=>b[1]-a[1])[0]?.[0];
    if(best)return loader.prefetch(best,'title');
  };
  // Committed partitions belong to the active exploration. Explicitly loaded
@@ -174,7 +175,7 @@ function App() {
      setComputed(null);setA('');setB('');
      const chosen=data?.nodes.get(id);
      if(hydrate&&mode==='galaxy'&&chosen?.node_tier==='canonical'){
-       const pack=[...data.entityAttestations.get(id)??[]].filter(([p,count])=>count>0&&scopeIds.includes(p)).sort((a,b)=>b[1]-a[1])[0]?.[0];
+       const pack=initialConceptPack(data,id,scopeIds);
        if(pack){pinParts('shards',[pack]);setVerseLocal({enabled:true,book:pack});if(!loader.hasBook(pack))fetchPart(pack);}
      }
    }else{
@@ -477,7 +478,7 @@ function App() {
    const n=data.nodes.get(focus);if(!n||!['Concept','Person'].includes(n.type))return;
    if(selected?.id!==focus)pick('node',focus);
    const packs=verseBooks(scoped,focus,collection);
-   const best=packs.sort((a,b)=>(data.entityAttestations.get(focus)?.get(b)??0)-(data.entityAttestations.get(focus)?.get(a)??0))[0];
+   const best=initialConceptPack(data,focus,packs);
    if(best){setVerseLocal({enabled:true,book:best});if(!loader.hasBook(best))fetchPart(best);}
  };
  const galaxyGroup=groups.find(g=>g.id===selectedGalaxy);
