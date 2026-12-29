@@ -133,6 +133,23 @@ try{
    assert.ok(await evaluate("document.querySelector('.inspector-load-passages details').open"));
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
    assert.equal(fullRequests.length,before,'deep-linked attestation must not eagerly load a full shard');
+   // Cross-book comparison is independently progressive: switch to the
+   // Mahāniddesa tab (six attesting physical packs) without fetching a body.
+   await evaluate("document.querySelector('.cross-text [role=tab][aria-controls$=-mnd]').click()");
+   const comparisonSelector='.cross-text-panel:not([hidden])';
+   await wait("document.querySelector('.cross-text-panel:not([hidden])')?.id.endsWith('-mnd')");
+   const indexedMnd=Object.entries(indexed).filter(([id])=>id==='mnd'||id.startsWith('mnd-')).reduce((n,[,count])=>n+count,0);
+   assert.equal(await evaluate("document.querySelector('"+comparisonSelector+" .cross-text-count').dataset.comparisonIndexed"),String(indexedMnd));
+   assert.equal(await evaluate("document.querySelector('"+comparisonSelector+" .cross-text-count').dataset.comparisonAvailable"),'0');
+   assert.equal(await evaluate("document.querySelector('"+comparisonSelector+" .cross-text-count').textContent"),t(locale,'compareLoadedCounts',{indexed:indexedMnd,loaded:0,semantic:0}));
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('"+comparisonSelector+" .cross-text-chapters > .cross-text-chapter-grid [data-compare-chapter]')].map(x=>x.dataset.compareChapter)"),['mnd-3','mnd-4','mnd-5','mnd-7']);
+   assert.equal(await evaluate("document.querySelector('"+comparisonSelector+" .cross-text-chapter-disclosure').open"),false);
+   await evaluate("document.querySelector('"+comparisonSelector+" .cross-text-chapter-disclosure summary').click()");
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('"+comparisonSelector+" .cross-text-chapter-disclosure [data-compare-chapter]')].map(x=>x.dataset.compareChapter)"),['mnd-9','mnd-14']);
+   await evaluate("document.querySelector('"+comparisonSelector+" .cross-text-chapter-disclosure summary').click()");
+   assert.equal(fullRequests.length,before,'opening cross-book chapter list must not fetch any shard');
+   assert.ok(await noOverflow(),width+' '+locale+' cross-book disclosure');
+   assert.ok(await evaluate("document.querySelector('"+comparisonSelector+"').scrollWidth<=document.querySelector('"+comparisonSelector+"').clientWidth+1"));
    records.push({width,locale,indexed:indexedCount,available:0,state:'unloaded',zeroOverflow:true});
   }
  }
@@ -178,6 +195,21 @@ try{
  }
  assert.ok(rawRequests>=1);assert.ok(await noOverflow());
  assert.deepEqual([...new Set(fullRequests)],[new URL('data/collections/snp-2.json',base).pathname]);
+ // Exercise the newly disclosed action as well, after all original receipt
+ // gates pass: exactly one new collection and one newly available MND receipt.
+ await evaluate("document.querySelector('.cross-text [role=tab][aria-controls$=-mnd]').click()");
+ await wait("document.querySelector('.cross-text-panel:not([hidden])')?.id.endsWith('-mnd')");
+ const cmpRequests=fullRequests.length;
+ await evaluate("document.querySelector('.cross-text-panel:not([hidden]) details:not([open]) summary')?.click()");
+ await evaluate("document.querySelector('.cross-text-panel:not([hidden]) [data-compare-chapter=mnd-14]').click()");
+ await wait("document.querySelector('.cross-text-panel:not([hidden]) .cross-text-count')?.dataset.comparisonAvailable==='1'");
+ assert.deepEqual(fullRequests.slice(cmpRequests),[new URL('data/collections/mnd-14.json',base).pathname]);
+ assert.equal(await evaluate("document.querySelector('.cross-text-panel:not([hidden]) .cross-text-count').dataset.comparisonIndexed"),'8');
+ const mndRef='mnd14.1#s14',mndAnchor=graph.anchors[mndRef];
+ assert.equal(mndAnchor,'kn-mn-14/2-0');
+ assert.equal(await evaluate("document.querySelector('.cross-text-panel:not([hidden]) .cross-text-meta span').textContent"),mndRef);
+ assert.deepEqual(await evaluate("[...document.querySelectorAll('.cross-text-panel:not([hidden]) .cross-text-card:first-child .cross-text-actions a')].map(a=>a.href)"),['https://tipitaka.lk/'+mndAnchor+'/pali','https://tipitaka.lk/'+mndAnchor+'/sinh']);
+
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({records,actualChromiumDrawer:true,renderer:'intentional accessible SVG fallback; full native WebGL gate separate',explicitFailedAndRetriedPack:packId,exactReceipt:ref,allThreeFailureLocales:true,allThreeReceiptLocales:true,exactNativeSourceLinks:true,rawRequests,fullRequests,zeroOverflow:true}));
 }finally{

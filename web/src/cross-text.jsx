@@ -1,7 +1,7 @@
 import {canonicalName} from './canonical-books.mjs';
 import React,{useId,useMemo,useRef,useState} from 'react';
 import {label} from './logic.mjs';
-import {compareAcrossTexts,isSemanticComparison} from './cross-text-model.mjs';
+import {compareAcrossTexts,isSemanticComparison,partitionPendingChapters} from './cross-text-model.mjs';
 import {t,collectionLabel,relationLabel} from './i18n.mjs';
 import {EditorialNote} from './reading.jsx';
 import './cross-text.css';
@@ -20,8 +20,11 @@ function ComparisonTabs({comparison,data,language,onSelectReceipt,onRequestBook}
   const bookList=comparison.sections;
   const [active,change]=useState(()=>Math.max(0,bookList.findIndex(b=>b.receiptCount)));
   const [shown,setShown]=useState({});
-  const b=bookList[active];
+  const b=bookList[active]??bookList[0];
   const visible=shown[b.id]??pageSize;
+  const pending=partitionPendingChapters(b.chapters);
+  const loadChapter=ch=><button key={ch.id} data-compare-chapter={ch.id} className="cross-text-more" type="button" onClick={()=>onRequestBook(ch.id)}>{tx('loadPassages',{book:b.chapters.length===1?canonicalName(b,language):collectionLabel(ch.id,language,data.books)})}</button>;
+  const coverage=book=><p className="cross-text-count" data-comparison-indexed={book.receiptCount} data-comparison-available={book.loadedReceiptCount}>{tx('compareLoadedCounts',{indexed:book.receiptCount,loaded:book.loadedReceiptCount,semantic:book.semanticCount})}</p>;
   const switchByKey=(e,index)=>{
     let next=index;
     if(e.key==='ArrowRight')next=(index+1)%bookList.length;
@@ -52,11 +55,14 @@ function ComparisonTabs({comparison,data,language,onSelectReceipt,onRequestBook}
     </div>
     {bookList.map((book,i)=><div key={book.id} className="cross-text-panel" role="tabpanel"
       id={base+'-panel-'+book.id} aria-labelledby={base+'-tab-'+book.id} tabIndex={0} hidden={i!==active}>
-      {i===active&&book.needsLoad&&onRequestBook&&<div className="cross-text-chapters">{book.chapters.filter(ch=>ch.needsLoad).map(ch=><button key={ch.id} className="cross-text-more" type="button" onClick={()=>onRequestBook(ch.id)}>{tx('loadPassages',{book:book.chapters.length===1?canonicalName(book,language):collectionLabel(ch.id,language,data.books)})}</button>)}</div>}
+      {i===active&&book.needsLoad&&onRequestBook&&<div className="cross-text-chapters">
+        <div className="cross-text-chapter-grid">{pending.first.map(loadChapter)}</div>
+        {pending.rest.length>0&&<details className="cross-text-chapter-disclosure"><summary>{tx('receiptMoreCollections',{count:pending.rest.length})}</summary><div className="cross-text-chapter-grid">{pending.rest.map(loadChapter)}</div></details>}
+      </div>}
       {i===active&&(!book.items.length?
-      book.receiptCount>0?<p className="cross-text-count">{tx('compareCitedCounts',{receipts:book.receiptCount,semantic:book.semanticCount})}</p>:<p className="cross-text-note">{tx('compareNoMatch')}</p>:
+      book.receiptCount>0?coverage(book):<p className="cross-text-note">{tx('compareNoMatch')}</p>:
       <>
-        <p className="cross-text-count">{tx('compareCitedCounts',{receipts:book.receiptCount,semantic:book.semanticCount})}</p>
+        {coverage(book)}
         <ol className="cross-text-list">
           {book.items.slice(0,visible).map(({edge,ref,sourcePali,sourceSinhala})=>{
             const semantic=isSemanticComparison(edge);

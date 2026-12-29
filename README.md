@@ -363,6 +363,8 @@ Use Streamable HTTP, not the legacy SSE transport. The endpoint is public and st
 
 [Post-growth health audit and reproducible quarantine diagnostics](docs/POST_GROWTH_HEALTH_AUDIT.md).
 
+[Comparison dossier: progressive chapter disclosure, measured model parity and bilingual quality](docs/COMPARISON_DOSSIER_REVIEW.md).
+
 ## What “verified” means
 
 Every accepted connection cites an exact indexed verse or segment and verifies verbatim Pāli and Sinhala from the pinned source rows; genuine range receipts preserve their full extent. Bilingual lexicon rules accommodate curated stems, inflections and equivalents without rewriting the receipt. A mention attests a term, not a doctrinal relationship. Only reviewed compound forms and context-checked Classical Sinhala equivalents can extend the matcher. Semantic relations are narrower and require verse-specific rules for the relationship itself. Ambiguity stays in the review file.

@@ -1,6 +1,7 @@
 import {scopePacks,canonicalId} from './canonical-books.mjs';
 import {bookOf} from './logic.mjs';
 import {receiptLinks} from './reading-model.mjs';
+const compareRef=new Intl.Collator('en',{numeric:true}).compare;
 
 export function conceptCoverage(graph,id='tanha') {
  const scoped=new Set(scopePacks(graph.collection??'all',graph.books));
@@ -31,6 +32,6 @@ export function conceptExplorer(graph,id='tanha'){
   if(seen.has(key))continue;seen.add(key);
   buckets[bucket].push({edge:e,anchor,record,sourceLinks:links,key});
  }
- for(const list of Object.values(buckets))list.sort((a,b)=>a.edge.sutta_ref.localeCompare(b.edge.sutta_ref,'en',{numeric:true})||a.key.localeCompare(b.key));
+ for(const list of Object.values(buckets))list.sort((a,b)=>compareRef(a.edge.sutta_ref,b.edge.sutta_ref)||a.key.localeCompare(b.key));
  return {buckets,coverage,total:seen.size};
 }

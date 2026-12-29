@@ -181,6 +181,7 @@ const copy={
  compareKicker:['ග්‍රන්ථවලින් ලැබෙන සාක්ෂි','Collection evidence'],
  compareBookCount:['ග්‍රන්ථ {count} / {total}','{count} / {total} books'],
  compareTablist:['ග්‍රන්ථ අනුව සාක්ෂි සසඳන්න','Compare evidence by collection'],
+ compareLoadedCounts:['සූචිගත පාඨ {indexed} · දැන් ලබාගත හැකි පාඨ {loaded} · පූරණය කළ අර්ථමය සබඳතා {semantic}','Indexed passages: {indexed} · Available: {loaded} · Loaded semantic links: {semantic}'],
  compareCitedCounts:['උපුටා දක්වන පාඨ {receipts} · අර්ථමය සබඳතා {semantic}','Cited passages: {receipts} · Semantic links: {semantic}'],
  compareSemantic:['අර්ථමය සබඳතාව','Semantic relation'],
  compareMention:['ද්විභාෂික සඳහන','Bilingual mention'],
