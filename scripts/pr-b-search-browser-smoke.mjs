@@ -68,6 +68,10 @@ try{
       const sent=network.slice(before);const titles=sent.filter(r=>r.path.includes('/data/titles/'));assert.equal(new Set(titles.map(x=>x.path)).size,expectedTitles,'explicit global search did not fetch every pack');assert.equal(sent.filter(r=>r.path.includes('/data/collections/')).length,0,'explicit title search fetched full bodies');console.log('Explicit all titles',JSON.stringify({width,requests:titles.length,coverage:expectedTitles}));
       // The fully hydrated title index exercises narrowing, backspace and
       // different scripts, while keeping loaded title coverage intact.
+      // The explicit title button owns focus after its trusted click. Return
+      // real keyboard focus to the input before typing the next query.
+      await click('.command-input');
+      await wait('document.activeElement===document.querySelector(".command-input")');
       const warmStart=network.length,warmQueries=[];
       for(const query of ['tan','taṇh','taṇhā','taṇh','තණ්හා','tanha']){
         await enter(query);
