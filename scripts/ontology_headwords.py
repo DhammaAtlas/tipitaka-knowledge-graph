@@ -277,3 +277,27 @@ SENSE_OVERLAP.update({(ref,'dhamma'):'reviewed_lexical_sense_ambiguous' for ref 
 
 # Chapter 12: sectarian path claims, self-styled expertise and buddhimā synonyms are not the canonical senses.
 SENSE_OVERLAP.update({pair: 'reviewed_lexical_sense_overlap' for pair in (('mnd12.1#s03', 'kusala'), ('mnd12.1#s04', 'magga'), ('mnd12.1#s04', 'dhamma'), ('mnd12.1#s05', 'magga'), ('mnd12.2#s02', 'dhamma'), ('mnd12.2#s05', 'kusala'), ('mnd12.3#s02', 'magga'), ('mnd12.3#s02', 'dhamma'), ('mnd12.4#s03', 'buddha'), ('mnd12.4#s03', 'kusala'), ('mnd12.6#s02', 'magga'), ('mnd12.6#s03', 'magga'), ('mnd12.6#s03', 'dhamma'), ('mnd12.6#s04', 'dhamma'), ('mnd12.8#s03', 'kusala'), ('mnd12.10#s01', 'sila'), ('mnd12.10#s03', 'sila'), ('mnd12.11#s03', 'buddha'), ('mnd12.11#s03', 'kusala'), ('mnd12.11#s04', 'kusala'), ('mnd12.12#s04', 'buddha'), ('mnd12.13#s04', 'buddha'), ('mnd12.14#s02', 'magga'), ('mnd12.14#s02', 'dhamma'), ('mnd12.15#s01', 'purification'), ('mnd12.15#s02', 'vimutti'), ('mnd12.15#s03', 'magga'), ('mnd12.15#s03', 'purification'), ('mnd12.15#s03', 'dhamma'), ('mnd12.15#s05', 'magga'), ('mnd12.15#s05', 'dhamma'), ('mnd12.16#s02', 'magga'), ('mnd12.16#s02', 'dhamma'), ('mnd12.17#s02', 'magga'), ('mnd12.17#s02', 'dhamma'), ('mnd12.17#s03', 'dhamma'))})
+
+# Mahāviyūha 13: scope-specific rival doctrine, self-claims and lexical senses.
+# Keep exact candidates in review, never delete or promote an earlier receipt.
+SENSE_OVERLAP.update({pair: 'reviewed_lexical_sense_overlap' for pair in (
+ ('mnd13.4#s01','sila'),('mnd13.4#s02','sila'),('mnd13.4#s02','vimutti'),
+ ('mnd13.4#s03','vimutti'),('mnd13.4#s05','vimutti'),('mnd13.4#s06','kusala'),
+ ('mnd13.5#s01','sila'),('mnd13.5#s02','sila'),('mnd13.5#s02','magga'),
+ ('mnd13.5#s02','purification'),('mnd13.5#s02','dhamma'),('mnd13.5#s03','sila'),
+ ('mnd13.5#s03','punna'),('mnd13.5#s03','meritorious_formation'),('mnd13.5#s03','demeritorious_formation'),
+ ('mnd13.5#s04','sila'),('mnd13.5#s05','magga'),('mnd13.5#s05','dhamma'),
+ ('mnd13.6#s01','sila'),('mnd13.6#s02','sila'),('mnd13.7#s04','vimutti'),
+ ('mnd13.9#s02','magga'),('mnd13.9#s02','dhamma'),('mnd13.9#s03','magga'),
+ ('mnd13.9#s05','kusala'),('mnd13.9#s05','pandita'),
+ ('mnd13.10#s01','dhamma'),('mnd13.10#s02','magga'),('mnd13.10#s02','dhamma'),
+ ('mnd13.10#s03','magga'),('mnd13.10#s03','dhamma'),('mnd13.10#s04','dhamma'),
+ ('mnd13.11#s01','dhamma'),('mnd13.11#s03','dhamma'),('mnd13.11#s04','dhamma'),
+ ('mnd13.11#s05','magga'),('mnd13.11#s05','dhamma'),
+ ('mnd13.12#s02','magga'),('mnd13.12#s02','dhamma'),('mnd13.12#s03','magga'),
+ ('mnd13.12#s03','dhamma'),('mnd13.12#s05','purification'),
+ ('mnd13.14#s03','buddha'),('mnd13.14#s03','vimutti'),('mnd13.14#s05','buddha'),
+ ('mnd13.14#s05','magga'),('mnd13.14#s05','vimutti'),
+ ('mnd13.15#s05','kusala'),('mnd13.16#s04','pandita'),('mnd13.16#s04','magga'),
+ ('mnd13.16#s04','dhamma'),('mnd13.19#s04','buddha'),
+)})

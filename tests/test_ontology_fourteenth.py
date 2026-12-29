@@ -32,7 +32,7 @@ class FourteenthOntologyTests(unittest.TestCase):
         self.assertEqual(len(old['anchors']),16341)
         self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'bebc5f60275b3fd870af8b7344548416f51e60e93d9c2b7f8f06b57aa62e60fd')
         from test_ontology_fifteenth import prior_held
-        held=[e for e in prior_held(self.held) if e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd11.','mnd12.'))]
+        held=[e for e in prior_held(self.held) if e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd11.','mnd12.','mnd13.'))]
         self.assertEqual(len(held),21445)
         self.assertEqual(hashlib.sha256((json.dumps(held,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'80374374a5f962aa1a86eb92189c6f535bbb19ddc9765ac134a33e580856c086')
     def test_attestations_and_quarantine(self):
