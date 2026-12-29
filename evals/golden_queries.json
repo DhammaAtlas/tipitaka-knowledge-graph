@@ -6840,6 +6840,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "mnd14-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd14.1#s01",
+        "collection": "mnd-14"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd14.1#s01",
+        "anchor": "kn-mn-14/0-4"
+      }
+    },
+    {
+      "id": "mnd14-last-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd14.20#s05",
+        "collection": "mnd-14"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd14.20#s05",
+        "anchor": "kn-mn-14/45-3"
+      }
+    },
+    {
+      "id": "mnd14-path-wisdom-conceit",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "panna",
+        "to_concept": "i_am_conceit",
+        "collection": "mnd-14",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "panna",
+          "quells",
+          "i_am_conceit",
+          "mnd14.2#s05"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

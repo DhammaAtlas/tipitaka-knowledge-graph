@@ -96,20 +96,20 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 13 |
-| Physical collection shards | 103 |
-| Verified connected nodes | 18,682 |
-| Verified edges | 31,135 |
-| Structural edges | 18,140 |
-| Lexical mentions | 11,709 |
-| Semantic claim receipts | 1,286 |
-| Distinct directed semantic triples | 798 |
-| Distinct semantic supporting receipts | 1,011 |
-| Exact bilingual receipts | 16,633 |
-| Quarantined candidates | 22,170 |
+| Physical collection shards | 104 |
+| Verified connected nodes | 18,890 |
+| Verified edges | 31,766 |
+| Structural edges | 18,347 |
+| Lexical mentions | 12,118 |
+| Semantic claim receipts | 1,301 |
+| Distinct directed semantic triples | 806 |
+| Distinct semantic supporting receipts | 1,018 |
+| Exact bilingual receipts | 16,820 |
+| Quarantined candidates | 22,591 |
 | Canonical entities | 234 |
 | Contextual phrases | 82 |
 | Cross-text hubs | 202 |
-| Hubs in all indexed canonical books | 11 |
+| Hubs in all indexed canonical books | 12 |
 | Hubs in all indexed physical collections | 0 |
 | Isolated exported nodes | 0 |
 | Integrity audit | Passed |
@@ -222,6 +222,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Kalahavivādasuttaniddesa (`mnd-11`) | 91 | 264 | 15 | 142 | 237 |
 | Cūḷaviyūhasuttaniddesa (`mnd-12`) | 82 | 169 | 13 | 57 | 157 |
 | Mahāviyūhasuttaniddesa (`mnd-13`) | 119 | 329 | 15 | 175 | 323 |
+| Tuvaṭakasuttaniddesa (`mnd-14`) | 187 | 631 | 15 | 409 | 421 |
 
 </details>
 

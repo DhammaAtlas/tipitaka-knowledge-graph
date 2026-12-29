@@ -301,3 +301,12 @@ SENSE_OVERLAP.update({pair: 'reviewed_lexical_sense_overlap' for pair in (
  ('mnd13.15#s05','kusala'),('mnd13.16#s04','pandita'),('mnd13.16#s04','magga'),
  ('mnd13.16#s04','dhamma'),('mnd13.19#s04','buddha'),
 )})
+
+# Tuvaṭaka: birth as social descent and rites-as-observances are not
+# attestations of the dependent-origination birth link or canonical virtue.
+SENSE_OVERLAP.update({pair:'reviewed_lexical_sense_overlap' for pair in (
+ ('mnd14.4#s02','jati'),('mnd14.4#s03','jati'),('mnd14.14#s02','jati'),
+ ('mnd14.14#s03','jati'),('mnd14.16#s02','jati'),
+ ('mnd14.1#s04','pandita'),('mnd14.1#s14','sila'),('mnd14.17#s01','sila'),
+ ('mnd14.16#s02','sila'),
+)})
