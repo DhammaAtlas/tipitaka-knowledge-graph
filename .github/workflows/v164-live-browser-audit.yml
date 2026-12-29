@@ -1,0 +1,43 @@
+name: v164 live comparison receipt audit
+on:
+  push:
+    branches: [qa/v164-live-browser]
+permissions:
+  contents: read
+jobs:
+  live_browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build exact pinned receipt oracle
+        run: |
+          python scripts/ingest_bjt.py --fetch
+          python scripts/extract_graph.py
+          python scripts/verify_graph.py
+          echo "7a3a7b10ec04ab3b88aec66de8952aba00cd9c879850f055471653d7b182ce2b  graph/verification_report.json" | sha256sum -c
+          echo "2897f6caabf7945a718b792ae423f3a913ca669633252b2c9fe086158611c773  graph/verified_graph.json" | sha256sum -c
+          npm --prefix web ci
+          npm --prefix web run build
+          echo "16c6d539739f5e9cc36c71ebc589458efce97999b5159c1a32062b674c95d9e0  web/dist/data/core_graph.json" | sha256sum -c
+      - name: Run existing unchanged bilingual drawer smoke against public v164
+        env:
+          TIPITAKA_URL: https://dhammapada-cosmos.laceypigeon64.chatgpt.site/
+          TIPITAKA_CDP: http://127.0.0.1:9317/
+        run: |
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --remote-debugging-port=9317 --user-data-dir=/tmp/tipitaka-v164-live --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader about:blank >/tmp/tipitaka-live-browser.log 2>&1 &
+          browser=$!
+          trap 'kill "$browser" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:9317/json >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/receipt-readiness-browser-smoke.mjs
