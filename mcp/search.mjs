@@ -1,5 +1,16 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  full_understanding_known:["ñātapariññā"],
+  full_understanding_investigation:["tīraṇapariññā"],
+  full_understanding_abandonment:["pahānapariññā"],
+  sensual_thought:["kāmavitakka"],
+  ill_will_thought:["byāpādavitakka"],
+  harmful_thought:["vihiṃsāvitakka"],
+  renunciation_thought:["nekkhammavitakka"],
+  non_ill_will_thought:["abyāpādavitakka"],
+  non_harming_thought:["avihiṃsāvitakka"],
+
+
   bias_desire:["chandāgati"],
   bias_aversion:["dosāgati"],
   bias_delusion:["mohāgati"],

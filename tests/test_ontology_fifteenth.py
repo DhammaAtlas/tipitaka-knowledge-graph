@@ -9,6 +9,8 @@ from reviewed_semantics import fingerprint
 IDS=set('bias_desire bias_aversion bias_delusion bias_fear sensual_yoke becoming_yoke meritorious_formation demeritorious_formation imperturbable_formation'.split())
 CLAIMS={('iti96#s06','sensual_yoke','samsara','conditions'),('iti96#s06','becoming_yoke','samsara','conditions'),('iti96#s03','non_returning','sensual_yoke','contrasts_with'),('iti96#s04','arahant','sensual_yoke','contrasts_with'),('iti96#s04','arahant','becoming_yoke','contrasts_with'),('mnd9.12#s07','kamma','meritorious_formation','described_as'),('mnd9.12#s07','kamma','imperturbable_formation','described_as'),('mnd4.3#s18','punna','meritorious_formation','described_as')}
 def pre_fifteenth_graph(g):
+    from test_ontology_sixteenth import pre_sixteenth_graph
+    g=pre_sixteenth_graph(g)
     old=dict(g)
     old['nodes']=[n for n in g['nodes'] if n['id'] not in IDS and not n['id'].startswith(('mnd13','mnd14'))]
     old['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd13.','mnd14.'))]
@@ -16,6 +18,8 @@ def pre_fifteenth_graph(g):
     old['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-13','mnd-14')}
     return old
 def prior_held(held):
+    from test_ontology_sixteenth import prior_held as pre_sixteenth_held
+    held=pre_sixteenth_held(held)
     return [e for e in held if e['source_id'] not in IDS and e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd13.','mnd14.'))]
 def digest(x):
     return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
@@ -31,8 +35,8 @@ class FifteenthOntologyTests(unittest.TestCase):
         self.assertEqual(digest(pre_fifteenth_graph(self.graph)),'6ca9a28f2b5d6c37a97b6ec9b30278711f7cb5cb556fcfc8209d977363493ca4')
         self.assertEqual(digest(prior_held(self.held)),'dafefa1fb2de9d3d5e79ad71e49558fc9ab9b317b213a4171edc48891a52163f')
         self.assertEqual(len(self.graph['anchors']),16820)
-        self.assertEqual(len(CANONICAL_TERMS),234)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==234 for c in self.report['collections'].values()))
+        self.assertEqual(len(CANONICAL_TERMS),243)
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==243 for c in self.report['collections'].values()))
     def test_exact_lexical_pairs(self):
         for k in IDS:
             edges=[e for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k]

@@ -38,7 +38,7 @@ class MagandiyaTests(unittest.TestCase):
  def test_claims_and_prior(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());old=pre_magandiya_graph(g)
   self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'6ea850224fa398c833259b4e44b7d220d747746b66b9a916d9d65f09832feb1a')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-9']['mention_telemetry']['canonical_targets_scanned'],234)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-9']['mention_telemetry']['canonical_targets_scanned'],243)
   rules=FINGERPRINT_RULES['mnd-9'];self.assertEqual(len(rules),14)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd9.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),90)

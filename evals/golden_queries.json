@@ -6886,6 +6886,180 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "sixteenth-search-full_understanding_known",
+      "tool": "search_concepts",
+      "args": {
+        "query": "nataparinna"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "full_understanding_known"
+      }
+    },
+    {
+      "id": "sixteenth-search-full_understanding_investigation",
+      "tool": "search_concepts",
+      "args": {
+        "query": "tiranaparinna"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "full_understanding_investigation"
+      }
+    },
+    {
+      "id": "sixteenth-search-full_understanding_abandonment",
+      "tool": "search_concepts",
+      "args": {
+        "query": "pahanaparinna"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "full_understanding_abandonment"
+      }
+    },
+    {
+      "id": "sixteenth-search-sensual_thought",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kamavitakka"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "sensual_thought"
+      }
+    },
+    {
+      "id": "sixteenth-search-ill_will_thought",
+      "tool": "search_concepts",
+      "args": {
+        "query": "byapadavitakka"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "ill_will_thought"
+      }
+    },
+    {
+      "id": "sixteenth-search-harmful_thought",
+      "tool": "search_concepts",
+      "args": {
+        "query": "vihimsavitakka"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "harmful_thought"
+      }
+    },
+    {
+      "id": "sixteenth-search-renunciation_thought",
+      "tool": "search_concepts",
+      "args": {
+        "query": "nekkhammavitakka"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "renunciation_thought"
+      }
+    },
+    {
+      "id": "sixteenth-search-non_ill_will_thought",
+      "tool": "search_concepts",
+      "args": {
+        "query": "abyapadavitakka"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "non_ill_will_thought"
+      }
+    },
+    {
+      "id": "sixteenth-search-non_harming_thought",
+      "tool": "search_concepts",
+      "args": {
+        "query": "avihimsavitakka"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "non_harming_thought"
+      }
+    },
+    {
+      "id": "sixteenth-path-full_understanding_known-mnd-2",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "full_understanding",
+        "to_concept": "full_understanding_known",
+        "collection": "mnd-2",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "full_understanding",
+          "described_as",
+          "full_understanding_known",
+          "mnd2.7#s04"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "sixteenth-path-akusala-ud",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sensual_thought",
+        "to_concept": "akusala",
+        "collection": "ud",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sensual_thought",
+          "described_as",
+          "akusala",
+          "ud4.1#s05"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "sixteenth-path-nibbana-iti",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "non_harming_thought",
+        "to_concept": "nibbana",
+        "collection": "iti",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "non_harming_thought",
+          "leads_to",
+          "nibbana",
+          "iti87#s06"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "sixteenth-compare-sensual-thought",
+      "tool": "compare_concept_across_texts",
+      "args": {
+        "concept_id": "sensual_thought"
+      },
+      "expect": {
+        "kind": "compare",
+        "books": [
+          "ud",
+          "iti",
+          "mnd-14"
+        ]
+      }
     }
   ]
 }

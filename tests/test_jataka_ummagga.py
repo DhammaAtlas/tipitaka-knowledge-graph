@@ -32,8 +32,8 @@ class UmmaggaTest(unittest.TestCase):
  def test_graph_scope_and_exact_prior_bytes(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());report=json.loads((ROOT/'graph/verification_report.json').read_text());b=report['collections']['jat-22-9']
   self.assertEqual((b['receipt_count'],b['lexical_mentions'],b['semantic']['edges_with_receipts'],b['verified_edges'],b['needs_review_edges']),(310,128,10,449,328))
-  self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],234)
-  self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],234*310)
+  self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],243)
+  self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],243*310)
   rows={x['id']:x for x in build_jataka_maha_ummagga(self.raw)['segments']}
   claims=[e for e in g['edges'] if e['sutta_ref'] in rows and e['relation_type'] not in ('mentions','part_of')]
   self.assertEqual(len(claims),10)

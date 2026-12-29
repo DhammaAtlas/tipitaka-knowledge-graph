@@ -97,18 +97,18 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 |---|---:|
 | Canonical books (partial scope is possible) | 13 |
 | Physical collection shards | 104 |
-| Verified connected nodes | 18,890 |
-| Verified edges | 31,766 |
+| Verified connected nodes | 18,899 |
+| Verified edges | 31,823 |
 | Structural edges | 18,347 |
-| Lexical mentions | 12,118 |
-| Semantic claim receipts | 1,301 |
-| Distinct directed semantic triples | 806 |
-| Distinct semantic supporting receipts | 1,018 |
+| Lexical mentions | 12,166 |
+| Semantic claim receipts | 1,310 |
+| Distinct directed semantic triples | 815 |
+| Distinct semantic supporting receipts | 1,021 |
 | Exact bilingual receipts | 16,820 |
-| Quarantined candidates | 22,591 |
-| Canonical entities | 234 |
+| Quarantined candidates | 22,595 |
+| Canonical entities | 243 |
 | Contextual phrases | 82 |
-| Cross-text hubs | 202 |
+| Cross-text hubs | 205 |
 | Hubs in all indexed canonical books | 12 |
 | Hubs in all indexed physical collections | 0 |
 | Isolated exported nodes | 0 |
@@ -120,8 +120,8 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Physical collection | Exact receipts | Verified edges | Semantic claim receipts | Lexical mentions | Quarantined |
 |---|---:|---:|---:|---:|---:|
 | Dhammapada (`dhp`) | 423 | 1,065 | 82 | 560 | 1,256 |
-| Udāna (`ud`) | 618 | 1,470 | 40 | 732 | 1,009 |
-| Itivuttaka (`iti`) | 815 | 1,877 | 45 | 905 | 1,557 |
+| Udāna (`ud`) | 618 | 1,479 | 43 | 738 | 1,009 |
+| Itivuttaka (`iti`) | 815 | 1,910 | 48 | 935 | 1,557 |
 | Sutta Nipāta · Uragavagga (Sn 1) (`snp`) | 262 | 494 | 9 | 211 | 423 |
 | Sutta Nipāta · Cūḷavagga (Sn 2) (`snp-2`) | 205 | 435 | 11 | 205 | 391 |
 | Sutta Nipāta · Mahāvagga (Sn 3) (`snp-3`) | 459 | 939 | 22 | 446 | 721 |
@@ -179,7 +179,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Cariyāpiṭaka (`cp`) | 350 | 544 | 8 | 151 | 322 |
 | Jātaka (`jat`) | 150 | 373 | 10 | 63 | 207 |
 | Dukanipāta (`jat-2`) | 206 | 424 | 11 | 107 | 206 |
-| Tikanipāta (`jat-3`) | 150 | 253 | 10 | 43 | 145 |
+| Tikanipāta (`jat-3`) | 150 | 253 | 10 | 43 | 146 |
 | Catukkanipāta (`jat-4`) | 200 | 337 | 11 | 76 | 191 |
 | Pañcakanipāta (`jat-5`) | 140 | 229 | 11 | 53 | 159 |
 | Chakkanipāta (`jat-6`) | 140 | 218 | 13 | 45 | 134 |
@@ -209,8 +209,8 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Mahānipāta · Vidhura (`jat-22-8`) | 321 | 431 | 13 | 96 | 347 |
 | Mahānipāta · Ummagga (`jat-22-9`) | 310 | 449 | 10 | 128 | 328 |
 | Mahānipāta · Vessantara (`jat-22-10`) | 781 | 933 | 11 | 140 | 634 |
-| Mahāniddesa (`mnd`) | 69 | 226 | 15 | 136 | 160 |
-| Guhaṭṭhakasuttaniddesa (`mnd-2`) | 114 | 434 | 21 | 291 | 282 |
+| Mahāniddesa (`mnd`) | 69 | 226 | 15 | 136 | 161 |
+| Guhaṭṭhakasuttaniddesa (`mnd-2`) | 114 | 446 | 24 | 300 | 284 |
 | Duṭṭhaṭṭhakasuttaniddesa (`mnd-3`) | 45 | 212 | 29 | 130 | 175 |
 | Suddhaṭṭhakasuttaniddesa (`mnd-4`) | 59 | 224 | 30 | 127 | 150 |
 | Paramaṭṭhakasuttaniddesa (`mnd-5`) | 40 | 124 | 10 | 66 | 114 |
@@ -222,7 +222,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Kalahavivādasuttaniddesa (`mnd-11`) | 91 | 264 | 15 | 142 | 237 |
 | Cūḷaviyūhasuttaniddesa (`mnd-12`) | 82 | 169 | 13 | 57 | 157 |
 | Mahāviyūhasuttaniddesa (`mnd-13`) | 119 | 329 | 15 | 175 | 323 |
-| Tuvaṭakasuttaniddesa (`mnd-14`) | 187 | 631 | 15 | 409 | 421 |
+| Tuvaṭakasuttaniddesa (`mnd-14`) | 187 | 634 | 15 | 412 | 421 |
 
 </details>
 

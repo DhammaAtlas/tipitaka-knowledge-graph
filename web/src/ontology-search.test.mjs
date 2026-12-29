@@ -5,6 +5,16 @@ import {decodeViewerCore} from './core-transport.mjs';
 import {searchKeys,searchTerms} from './search-aliases.mjs';
 const verified=decodeViewerCore(JSON.parse(readFileSync(new URL('../public/data/core_graph.json',import.meta.url))));
 const expected=[
+ ["full_understanding_known", "ñātapariññā", "ඥාතපරිඥා"],
+ ["full_understanding_investigation", "tīraṇapariññā", "තීරණපරිඥා"],
+ ["full_understanding_abandonment", "pahānapariññā", "ප්‍රහාණපරිඥා"],
+ ["sensual_thought", "kāmavitakka", "කාම විතර්කය"],
+ ["ill_will_thought", "byāpādavitakka", "ව්‍යාපාද විතර්කය"],
+ ["harmful_thought", "vihiṃsāvitakka", "විහිංසා විතර්කය"],
+ ["renunciation_thought", "nekkhammavitakka", "නෙක්ඛම්ම විතර්කය"],
+ ["non_ill_will_thought", "abyāpādavitakka", "අව්‍යාපාද විතර්කය"],
+ ["non_harming_thought", "avihiṃsāvitakka", "අවිහිංසා විතර්කය"],
+
  ["bias_desire", "chandāgati", "ඡන්දයෙන් අගතියට යාම"],
  ["bias_aversion", "dosāgati", "ද්වේෂයෙන් අගතියට යාම"],
  ["bias_delusion", "mohāgati", "මෝහයෙන් අගතියට යාම"],

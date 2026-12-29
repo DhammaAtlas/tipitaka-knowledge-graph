@@ -36,8 +36,8 @@ class FourteenthOntologyTests(unittest.TestCase):
         self.assertEqual(len(held),21445)
         self.assertEqual(hashlib.sha256((json.dumps(held,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'80374374a5f962aa1a86eb92189c6f535bbb19ddc9765ac134a33e580856c086')
     def test_attestations_and_quarantine(self):
-        self.assertEqual(len(CANONICAL_TERMS),234)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==234 for c in self.report['collections'].values()))
+        self.assertEqual(len(CANONICAL_TERMS),243)
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==243 for c in self.report['collections'].values()))
         for k in IDS:
             refs={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k}
             self.assertIn('mnd4.8#s02' if k in TENDENCIES else 'mnd7.10#s04',refs,k)

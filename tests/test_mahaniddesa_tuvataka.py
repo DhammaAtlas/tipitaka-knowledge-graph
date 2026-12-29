@@ -9,6 +9,8 @@ from extract_graph import CANONICAL_TERMS,FINGERPRINT_RULES
 from reviewed_semantics import fingerprint
 
 def pre_tuvataka_graph(g):
+    from test_ontology_sixteenth import pre_sixteenth_graph
+    g=pre_sixteenth_graph(g)
     prior=dict(g)
     prior['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd14')]
     prior['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd14.')]
@@ -40,8 +42,10 @@ class TuvatakaTests(unittest.TestCase):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());old=pre_tuvataka_graph(g)
   self.assertEqual(digest(old),'7ee6ec724456efc5274d040589175b9c1d948cfdbebfcfcaf4288ed9677628d8')
   held=json.loads((ROOT/'graph/needs_review.json').read_text());
+  from test_ontology_sixteenth import prior_held
+  held=prior_held(held);
   self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith('mnd14.')]),'635c6d73369fb3660e0156f649d8bf7b50a4f33a733b8878af285166c7ce1c8a')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-14']['mention_telemetry']['canonical_targets_scanned'],234)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-14']['mention_telemetry']['canonical_targets_scanned'],243)
   rules=FINGERPRINT_RULES['mnd-14'];self.assertEqual(len(rules),15)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd14.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),207)

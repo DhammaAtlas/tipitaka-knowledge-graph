@@ -34,8 +34,8 @@ class TwelfthOntologyTests(unittest.TestCase):
         self.assertEqual(len(old['anchors']),16041)
         self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'22c1e9ab534f1bd6ab19a1d3a929adba24d609332279c025ae8b0877d09c6901')
     def test_all_targets_and_attestations(self):
-        self.assertEqual(len(CANONICAL_TERMS),234)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==234 for c in self.report['collections'].values()))
+        self.assertEqual(len(CANONICAL_TERMS),243)
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==243 for c in self.report['collections'].values()))
         review=json.loads((ROOT/'graph/needs_review.json').read_text())
         for key in IDS:
             refs={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==key and not e['sutta_ref'].startswith(('mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.'))}

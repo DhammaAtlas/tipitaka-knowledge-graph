@@ -45,7 +45,7 @@ class CombinedPipelineTests(unittest.TestCase):
     def test_cross_text_shared_ids_and_counts(self):
         sem=[e for e in self.graph['edges'] if e['relation_type'] not in ('mentions','part_of')]
         self.assertEqual(sum(e['sutta_ref'].startswith('dhp') for e in sem),82)
-        self.assertEqual(sum(e['sutta_ref'].startswith('ud') for e in sem),40) # Includes four independently scoped ninth-expansion claims.
+        self.assertEqual(sum(e['sutta_ref'].startswith('ud') for e in sem),43) # Four ninth-expansion and three separately pinned sixteenth-expansion claims.
         friendship_claims = {(e['sutta_ref'], e['target_id'], e['relation_type'])
                              for e in sem if e['sutta_ref'].startswith('ud') and e['source_id']=='good_friendship'}
         self.assertEqual(friendship_claims, {
@@ -54,7 +54,7 @@ class CombinedPipelineTests(unittest.TestCase):
             ('ud4.1#s14','energy','conditions'),
             ('ud4.1#s15','panna','conditions'),
         })
-        self.assertEqual(sum(e['sutta_ref'].startswith('ud') and e['source_id']!='good_friendship' for e in sem),36)
+        self.assertEqual(sum(e['sutta_ref'].startswith('ud') and e['source_id']!='good_friendship' for e in sem),39)
         self.assertEqual(
             [(e['source_id'],e['relation_type'],e['target_id']) for e in sem
              if e['sutta_ref']=='ud3.10#s10' and e['target_id']=='craving_for_becoming'],

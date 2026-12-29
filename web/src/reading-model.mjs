@@ -1,3 +1,4 @@
+import {sixteenthScopesSi} from './ontology-sixteenth-editorial-si.mjs';
 import {fifteenthScopesSi} from './ontology-fifteenth-editorial-si.mjs';
 import {thigFinalScopesSi} from './thig-final-editorial-si.mjs';
 import {pvFirstScopesSi} from './pv-first-editorial-si.mjs';
@@ -53,6 +54,7 @@ const conditionsSi=Object.freeze({
   ...mndScopesSi,
   ...fourteenthScopesSi,
   ...fifteenthScopesSi,
+  ...sixteenthScopesSi,
   ...mndTuvatakaScopesSi,
   ...mndMahaviyuhaScopesSi,
   ...mndCulaviyuhaScopesSi,
@@ -209,6 +211,7 @@ const scopesSi=Object.freeze({
   ...mndScopesSi,
   ...fourteenthScopesSi,
   ...fifteenthScopesSi,
+  ...sixteenthScopesSi,
   ...mndTuvatakaScopesSi,
   ...mndMahaviyuhaScopesSi,
   ...mndCulaviyuhaScopesSi,

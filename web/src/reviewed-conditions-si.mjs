@@ -1,5 +1,6 @@
 // Sinhala renderings of editorial qualifiers only; no BJT passages.
 export const backfillConditionsSi=Object.freeze({
+
   "This praise verse attributes cutting the latent tendencies to the Buddha; it describes the addressed Buddha, not a chronological or general causal claim.": "මෙම ප්‍රශංසා ගාථාව බුදුන් වහන්සේ අනුශය සිඳීම දක්වයි. ආමන්ත්‍රණය කළ බුදුන් වහන්සේ ගැන මිස කාලානුක්‍රමික හෝ පොදු හේතු ප්‍රකාශයක් නොවේ.",
   "The verse contrasts seeing the five aggregates as other or not-self with seeing them as self; the annotation describes the stated way of seeing.": "පඤ්චස්කන්ධය අනාත්ම වශයෙන් දැකීම සහ ආත්ම වශයෙන් දැකීම ගාථාවේ ප්‍රතිවිරුද්ධව දක්වයි. මෙම සටහන එහි සඳහන් දකින ආකාරය ගැනයි.",
   "The verse describes a monk devoted to calming the mind reaching exhaustion of suffering, together with ardent effort, good conduct and absence of agitation; no claim of calm alone.": "ගාථාවේ දැක්වෙන්නේ චිත්තසමථයෙහි යෙදුණු මහණහු දුක්ඛක්ෂයට පැමිණීමයි; කෙලෙස් තවන වීර්යය, යහපත් පැවැත්ම හා වික්ෂිප්ත නොවීමද එහි කොන්දේසි වේ. සමථය පමණක් ගැන ප්‍රකාශයක් නොවේ.",
