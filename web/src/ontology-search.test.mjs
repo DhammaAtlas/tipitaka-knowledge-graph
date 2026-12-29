@@ -5,6 +5,19 @@ import {decodeViewerCore} from './core-transport.mjs';
 import {searchKeys,searchTerms} from './search-aliases.mjs';
 const verified=decodeViewerCore(JSON.parse(readFileSync(new URL('../public/data/core_graph.json',import.meta.url))));
 const expected=[
+ ["dwelling_miserliness", "āvāsamacchariya", "ආවාසමාත්සර්යය"],
+ ["family_miserliness", "kulamacchariya", "කුලමාත්සර්යය"],
+ ["gain_miserliness", "lābhamacchariya", "ලාභමාත්සර්යය"],
+ ["praise_miserliness", "vaṇṇamacchariya", "වර්ණමාත්සර්යය"],
+ ["teaching_miserliness", "dhammamacchariya", "ධර්මමාත්සර්යය"],
+ ["recollection_buddha", "buddhānussati", "බුද්ධානුස්මෘතිය"],
+ ["recollection_dhamma", "dhammānussati", "ධර්මානුස්මෘතිය"],
+ ["recollection_sangha", "saṅghānussati", "සංඝානුස්මෘතිය"],
+ ["recollection_virtue", "sīlānussati", "ශීලානුස්මෘතිය"],
+ ["recollection_generosity", "cāgānussati", "ත්‍යාගානුස්මෘතිය"],
+ ["recollection_deities", "devatānussati", "දේවතානුස්මෘතිය"],
+ ["mindfulness_death", "maraṇasati", "මරණානුස්මෘතිය"],
+
  ["full_understanding_known", "ñātapariññā", "ඥාතපරිඥා"],
  ["full_understanding_investigation", "tīraṇapariññā", "තීරණපරිඥා"],
  ["full_understanding_abandonment", "pahānapariññā", "ප්‍රහාණපරිඥා"],

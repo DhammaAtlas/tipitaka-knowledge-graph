@@ -97,16 +97,16 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 |---|---:|
 | Canonical books (partial scope is possible) | 13 |
 | Physical collection shards | 106 |
-| Verified connected nodes | 19,307 |
-| Verified edges | 33,085 |
+| Verified connected nodes | 19,319 |
+| Verified edges | 33,139 |
 | Structural edges | 18,753 |
-| Lexical mentions | 12,994 |
-| Semantic claim receipts | 1,338 |
-| Distinct directed semantic triples | 828 |
-| Distinct semantic supporting receipts | 1,039 |
+| Lexical mentions | 13,036 |
+| Semantic claim receipts | 1,350 |
+| Distinct directed semantic triples | 840 |
+| Distinct semantic supporting receipts | 1,040 |
 | Exact bilingual receipts | 17,185 |
-| Quarantined candidates | 23,458 |
-| Canonical entities | 243 |
+| Quarantined candidates | 23,477 |
+| Canonical entities | 255 |
 | Contextual phrases | 82 |
 | Cross-text hubs | 206 |
 | Hubs in all indexed canonical books | 12 |
@@ -209,22 +209,22 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Mahānipāta · Vidhura (`jat-22-8`) | 321 | 431 | 13 | 96 | 347 |
 | Mahānipāta · Ummagga (`jat-22-9`) | 310 | 449 | 10 | 128 | 328 |
 | Mahānipāta · Vessantara (`jat-22-10`) | 781 | 933 | 11 | 140 | 634 |
-| Mahāniddesa (`mnd`) | 69 | 226 | 15 | 136 | 161 |
-| Guhaṭṭhakasuttaniddesa (`mnd-2`) | 114 | 446 | 24 | 300 | 284 |
+| Mahāniddesa (`mnd`) | 69 | 246 | 22 | 149 | 162 |
+| Guhaṭṭhakasuttaniddesa (`mnd-2`) | 114 | 456 | 29 | 305 | 284 |
 | Duṭṭhaṭṭhakasuttaniddesa (`mnd-3`) | 45 | 212 | 29 | 130 | 175 |
 | Suddhaṭṭhakasuttaniddesa (`mnd-4`) | 59 | 224 | 30 | 127 | 150 |
 | Paramaṭṭhakasuttaniddesa (`mnd-5`) | 40 | 124 | 10 | 66 | 114 |
-| Jarāsuttaniddesa (`mnd-6`) | 80 | 218 | 15 | 113 | 148 |
+| Jarāsuttaniddesa (`mnd-6`) | 80 | 223 | 15 | 118 | 153 |
 | Tissametteyyasuttaniddesa (`mnd-7`) | 58 | 198 | 14 | 116 | 135 |
 | Pasūrasuttaniddesa (`mnd-8`) | 60 | 155 | 14 | 70 | 88 |
 | Māgaṇḍiyasuttaniddesa (`mnd-9`) | 77 | 251 | 14 | 147 | 178 |
-| Purābhedasuttaniddesa (`mnd-10`) | 105 | 386 | 12 | 255 | 276 |
-| Kalahavivādasuttaniddesa (`mnd-11`) | 91 | 264 | 15 | 142 | 237 |
+| Purābhedasuttaniddesa (`mnd-10`) | 105 | 387 | 12 | 256 | 285 |
+| Kalahavivādasuttaniddesa (`mnd-11`) | 91 | 266 | 15 | 144 | 240 |
 | Cūḷaviyūhasuttaniddesa (`mnd-12`) | 82 | 169 | 13 | 57 | 157 |
 | Mahāviyūhasuttaniddesa (`mnd-13`) | 119 | 329 | 15 | 175 | 323 |
-| Tuvaṭakasuttaniddesa (`mnd-14`) | 187 | 634 | 15 | 412 | 421 |
-| Attadaṇḍasuttaniddesa (`mnd-15`) | 154 | 523 | 14 | 335 | 296 |
-| Sāriputtasuttaniddesa (`mnd-16`) | 211 | 739 | 14 | 493 | 567 |
+| Tuvaṭakasuttaniddesa (`mnd-14`) | 187 | 641 | 15 | 419 | 422 |
+| Attadaṇḍasuttaniddesa (`mnd-15`) | 154 | 525 | 14 | 337 | 296 |
+| Sāriputtasuttaniddesa (`mnd-16`) | 211 | 746 | 14 | 500 | 567 |
 
 </details>
 

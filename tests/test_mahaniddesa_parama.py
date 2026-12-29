@@ -29,7 +29,7 @@ class ParamaTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'alignment'):build_mahaniddesa_parama(json.dumps(b).encode(),b'')
  def test_rules_and_prior_exact(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());p=pre_parama_graph(g);self.assertEqual(hashlib.sha256((json.dumps(p,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'b153be1ac01bd5baaddd16e89b0635881d0f6a29be6b5046caa897a5b17db2db')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-5']['mention_telemetry']['canonical_targets_scanned'],243);self.assertEqual(len(CANONICAL_TERMS),243)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-5']['mention_telemetry']['canonical_targets_scanned'],255);self.assertEqual(len(CANONICAL_TERMS),255)
   rules=FINGERPRINT_RULES['mnd-5'];self.assertEqual(len(rules),10);rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd5.')};self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),48)
   for k,(scope,digest) in rules.items():
    e=es[k];r=rows[k[0]];self.assertEqual(fingerprint(r),digest);self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(r['pali'],r['sinhala']));self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertEqual(e['editorial_scope'],scope);self.assertTrue(e['editorial_conditions']);self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS)

@@ -7152,6 +7152,178 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "seventeenth-search-dwelling_miserliness",
+      "tool": "search_concepts",
+      "args": {
+        "query": "avasamacchariya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "dwelling_miserliness"
+      }
+    },
+    {
+      "id": "seventeenth-search-family_miserliness",
+      "tool": "search_concepts",
+      "args": {
+        "query": "kulamacchariya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "family_miserliness"
+      }
+    },
+    {
+      "id": "seventeenth-search-gain_miserliness",
+      "tool": "search_concepts",
+      "args": {
+        "query": "labhamacchariya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "gain_miserliness"
+      }
+    },
+    {
+      "id": "seventeenth-search-praise_miserliness",
+      "tool": "search_concepts",
+      "args": {
+        "query": "vannamacchariya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "praise_miserliness"
+      }
+    },
+    {
+      "id": "seventeenth-search-teaching_miserliness",
+      "tool": "search_concepts",
+      "args": {
+        "query": "dhammamacchariya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "teaching_miserliness"
+      }
+    },
+    {
+      "id": "seventeenth-search-recollection_buddha",
+      "tool": "search_concepts",
+      "args": {
+        "query": "buddhanussati"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "recollection_buddha"
+      }
+    },
+    {
+      "id": "seventeenth-search-recollection_dhamma",
+      "tool": "search_concepts",
+      "args": {
+        "query": "dhammanussati"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "recollection_dhamma"
+      }
+    },
+    {
+      "id": "seventeenth-search-recollection_sangha",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sanghanussati"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "recollection_sangha"
+      }
+    },
+    {
+      "id": "seventeenth-search-recollection_virtue",
+      "tool": "search_concepts",
+      "args": {
+        "query": "silanussati"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "recollection_virtue"
+      }
+    },
+    {
+      "id": "seventeenth-search-recollection_generosity",
+      "tool": "search_concepts",
+      "args": {
+        "query": "caganussati"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "recollection_generosity"
+      }
+    },
+    {
+      "id": "seventeenth-search-recollection_deities",
+      "tool": "search_concepts",
+      "args": {
+        "query": "devatanussati"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "recollection_deities"
+      }
+    },
+    {
+      "id": "seventeenth-search-mindfulness_death",
+      "tool": "search_concepts",
+      "args": {
+        "query": "maranasati"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "mindfulness_death"
+      }
+    },
+    {
+      "id": "seventeenth-path-miserliness-dwelling_miserliness",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "miserliness",
+        "to_concept": "dwelling_miserliness",
+        "collection": "mnd-2",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "miserliness",
+          "described_as",
+          "dwelling_miserliness",
+          "mnd2.3#s05"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "seventeenth-path-mindfulness_death-sati",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "mindfulness_death",
+        "to_concept": "sati",
+        "collection": "mnd",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "mindfulness_death",
+          "conditions",
+          "sati",
+          "mnd1.3#s11"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

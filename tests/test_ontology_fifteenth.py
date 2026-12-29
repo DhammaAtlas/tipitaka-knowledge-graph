@@ -35,8 +35,8 @@ class FifteenthOntologyTests(unittest.TestCase):
         self.assertEqual(digest(pre_fifteenth_graph(self.graph)),'6ca9a28f2b5d6c37a97b6ec9b30278711f7cb5cb556fcfc8209d977363493ca4')
         self.assertEqual(digest(prior_held(self.held)),'dafefa1fb2de9d3d5e79ad71e49558fc9ab9b317b213a4171edc48891a52163f')
         self.assertEqual(len(self.graph['anchors']),17185)
-        self.assertEqual(len(CANONICAL_TERMS),243)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==243 for c in self.report['collections'].values()))
+        self.assertEqual(len(CANONICAL_TERMS),255)
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==255 for c in self.report['collections'].values()))
     def test_exact_lexical_pairs(self):
         for k in IDS:
             edges=[e for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k]

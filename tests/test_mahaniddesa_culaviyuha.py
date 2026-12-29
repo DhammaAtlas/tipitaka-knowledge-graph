@@ -44,7 +44,7 @@ class CulaviyuhaTests(unittest.TestCase):
   held=json.loads((ROOT/'graph/needs_review.json').read_text());from test_ontology_fifteenth import prior_held
   held=prior_held(held)
   self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith('mnd12.')]),'27ab514e3ce70476857627ffa0ce5ec42cd967d37ebf7e1984d90f141d99f180')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-12']['mention_telemetry']['canonical_targets_scanned'],243)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-12']['mention_telemetry']['canonical_targets_scanned'],255)
   rules=FINGERPRINT_RULES['mnd-12'];self.assertEqual(len(rules),13)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd12.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),99)

@@ -1,5 +1,18 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  dwelling_miserliness:["āvāsamacchariya"],
+  family_miserliness:["kulamacchariya"],
+  gain_miserliness:["lābhamacchariya"],
+  praise_miserliness:["vaṇṇamacchariya"],
+  teaching_miserliness:["dhammamacchariya"],
+  recollection_buddha:["buddhānussati"],
+  recollection_dhamma:["dhammānussati"],
+  recollection_sangha:["saṅghānussati"],
+  recollection_virtue:["sīlānussati"],
+  recollection_generosity:["cāgānussati"],
+  recollection_deities:["devatānussati"],
+  mindfulness_death:["maraṇasati", "maraṇānussati"],
+
   full_understanding_known:["ñātapariññā"],
   full_understanding_investigation:["tīraṇapariññā"],
   full_understanding_abandonment:["pahānapariññā"],

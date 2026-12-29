@@ -9,6 +9,8 @@ from extract_graph import CANONICAL_TERMS,FINGERPRINT_RULES
 from reviewed_semantics import fingerprint
 
 def pre_sariputta_graph(g):
+    from test_ontology_seventeenth import pre_seventeenth_graph
+    g=pre_seventeenth_graph(g)
     old=dict(g)
     old['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd16')]
     old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd16.')]
@@ -37,8 +39,9 @@ class SariputtaTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'alignment'):build_mahaniddesa_sariputta(json.dumps(b).encode(),b'')
  def test_claims_and_prior(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());self.assertEqual(digest(pre_sariputta_graph(g)),'dfd27d121d321de4989b82bee56ea60a2f66be4a840d91a2a324efa5cba24c68')
-  held=json.loads((ROOT/'graph/needs_review.json').read_text());self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith('mnd16.')]),'fc7445e1087c01f1ce63bdc883f758588e24d82b2f0cbf341b1aebc7e6a79b25')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-16']['mention_telemetry']['canonical_targets_scanned'],243)
+  held=json.loads((ROOT/'graph/needs_review.json').read_text());from test_ontology_seventeenth import prior_held
+  self.assertEqual(digest([e for e in prior_held(held) if not e['sutta_ref'].startswith('mnd16.')]),'fc7445e1087c01f1ce63bdc883f758588e24d82b2f0cbf341b1aebc7e6a79b25')
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-16']['mention_telemetry']['canonical_targets_scanned'],255)
   rules=FINGERPRINT_RULES['mnd-16'];self.assertEqual(len(rules),14)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd16.')};self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),232)
   for k,(scope,sha) in rules.items():
