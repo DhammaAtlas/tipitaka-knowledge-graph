@@ -7106,6 +7106,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "mnd16-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd16.1#s01",
+        "collection": "mnd-16"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd16.1#s01",
+        "anchor": "kn-mn-14/80-8"
+      }
+    },
+    {
+      "id": "mnd16-last-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd16.21#s14",
+        "collection": "mnd-16"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd16.21#s14",
+        "anchor": "kn-mn-14/132-0"
+      }
+    },
+    {
+      "id": "mnd16-path-craving-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "dukkha",
+        "collection": "mnd-16",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "causes",
+          "dukkha",
+          "mnd16.2#s27"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

@@ -45,7 +45,9 @@ const expected=verified.edges.find(e=>e.source_id==='feeling'&&e.target_id==='ta
  const {mndMahaviyuhaScopesSi}=await import("../web/src/mnd-mahaviyuha-editorial-si.mjs");
  const {mndTuvatakaScopesSi}=await import("../web/src/mnd-tuvataka-editorial-si.mjs");
  const {mndAttadandaScopesSi}=await import('../web/src/mnd-attadanda-editorial-si.mjs');
+ const {mndSariputtaScopesSi}=await import('../web/src/mnd-sariputta-editorial-si.mjs');
  const cases=[
+  ['mnd-16','tanha','causes','dukkha','mnd16.2#s27',mndSariputtaScopesSi],
   ['mnd-15','lust','conditions','bodily_misconduct','mnd15.5#s10',mndAttadandaScopesSi],
   ["mnd-14","panna","quells","i_am_conceit","mnd14.2#s05",mndTuvatakaScopesSi],
   ["mnd-13","magga","quells","mental_defilements","mnd13.20#s07",mndMahaviyuhaScopesSi],

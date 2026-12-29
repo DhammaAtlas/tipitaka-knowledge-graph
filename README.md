@@ -96,16 +96,16 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 13 |
-| Physical collection shards | 105 |
-| Verified connected nodes | 19,074 |
-| Verified edges | 32,346 |
-| Structural edges | 18,521 |
-| Lexical mentions | 12,501 |
-| Semantic claim receipts | 1,324 |
-| Distinct directed semantic triples | 822 |
-| Distinct semantic supporting receipts | 1,028 |
-| Exact bilingual receipts | 16,974 |
-| Quarantined candidates | 22,891 |
+| Physical collection shards | 106 |
+| Verified connected nodes | 19,307 |
+| Verified edges | 33,085 |
+| Structural edges | 18,753 |
+| Lexical mentions | 12,994 |
+| Semantic claim receipts | 1,338 |
+| Distinct directed semantic triples | 828 |
+| Distinct semantic supporting receipts | 1,039 |
+| Exact bilingual receipts | 17,185 |
+| Quarantined candidates | 23,458 |
 | Canonical entities | 243 |
 | Contextual phrases | 82 |
 | Cross-text hubs | 206 |
@@ -224,6 +224,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Mahāviyūhasuttaniddesa (`mnd-13`) | 119 | 329 | 15 | 175 | 323 |
 | Tuvaṭakasuttaniddesa (`mnd-14`) | 187 | 634 | 15 | 412 | 421 |
 | Attadaṇḍasuttaniddesa (`mnd-15`) | 154 | 523 | 14 | 335 | 296 |
+| Sāriputtasuttaniddesa (`mnd-16`) | 211 | 739 | 14 | 493 | 567 |
 
 </details>
 

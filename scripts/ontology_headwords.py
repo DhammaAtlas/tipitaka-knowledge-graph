@@ -322,3 +322,16 @@ SENSE_OVERLAP.update({pair:'reviewed_lexical_sense_overlap' for pair in (
  ('mnd15.3#s10','dhamma'),('mnd15.12#s03','dhamma'),('mnd15.12#s04','dhamma'),
  ('mnd15.13#s01','dhamma'),('mnd15.13#s03','dhamma'),('mnd15.17#s11','dhamma'),('mnd15.18#s03','dhamma'),
 )})
+
+# Sāriputta: social descent, Sanghāṭi/monastic-place compounds, and broad
+# phenomena or object senses of dhamma are not independent attestations
+# of the canonical doctrinal headwords. Preserve exact bilingual hits held.
+SENSE_OVERLAP.update({pair:'reviewed_lexical_sense_overlap' for pair in (
+ ('mnd16.14#s02','jati'),('mnd16.3#s15','sangha'),('mnd16.18#s05','sangha'),
+ ('mnd16.2#s13','dhamma'),('mnd16.2#s31','dhamma'),
+ ('mnd16.6#s05','dhamma'),('mnd16.6#s16','dhamma'),
+ ('mnd16.7#s12','dhamma'),('mnd16.7#s17','dhamma'),
+ ('mnd16.8#s03','dhamma'),('mnd16.10#s03','dhamma'),
+ ('mnd16.21#s01','dhamma'),('mnd16.21#s02','dhamma'),
+ ('mnd16.21#s04','dhamma'),('mnd16.21#s11','dhamma'),
+)})

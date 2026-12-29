@@ -7,7 +7,7 @@
     "ontology_semantic_depth",
     "ui_bilingual_quality"
   ],
-  "next_index": 0,
+  "next_index": 1,
   "advance_rule": "Advance only after the selected bounded work has its full verified main/live release, or a documented read-only review was explicitly completed without changes. Resume unfinished or blocked work in the same slot; never skip failing gates.",
   "ingestion_rule": "One earliest pending independently releasable leaf. Full canonical inventory, native exact bilingual anchors and rich semantic claims.",
   "ontology_priorities": [
@@ -31,11 +31,11 @@
     "verified exact main CI and immutable live assets"
   ],
   "last_completed": {
-    "unit": "therigatha-final-petavatthu-first-sinhala-scopes",
-    "completed_at": "2026-12-27T20:35:20.574170+00:00",
-    "code_commit": "431ad4b11434a7ca95c557fc0c65a61c3780263a",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_2d52f05ee1d0819180c1abbc15a2453a",
-    "slot": "ui_bilingual_quality"
+    "unit": "kn-mn-15",
+    "completed_at": "2026-12-29T15:01:58.474763+00:00",
+    "code_commit": "cd33e86196390321e005436c6ddfeecb55514c2d",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_f7ba9a951e2c8191996aef8de49f3971",
+    "slot": "ingest_next_pending_leaf"
   },
   "manual_acceleration": {
     "requested_utc": "2026-12-22T18:49:45Z",

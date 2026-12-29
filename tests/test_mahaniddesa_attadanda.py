@@ -10,10 +10,10 @@ from reviewed_semantics import fingerprint
 
 def pre_attadanda_graph(g):
     old=dict(g)
-    old['nodes']=[n for n in g['nodes'] if not n['id'].startswith('mnd15')]
-    old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('mnd15.')]
-    for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith('mnd15.')}
-    old['collections']={k:v for k,v in g['collections'].items() if k!='mnd-15'}
+    old['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd15','mnd16'))]
+    old['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith(('mnd15.','mnd16.'))]
+    for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith(('mnd15.','mnd16.'))}
+    old['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-15','mnd-16')}
     return old
 
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
@@ -35,7 +35,7 @@ class AttadandaTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'alignment'):build_mahaniddesa_attadanda(json.dumps(b).encode(),b'')
  def test_claims_and_prior(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());self.assertEqual(digest(pre_attadanda_graph(g)),'2897f6caabf7945a718b792ae423f3a913ca669633252b2c9fe086158611c773')
-  held=json.loads((ROOT/'graph/needs_review.json').read_text());self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith('mnd15.')]),'9caf5c3cf2313856dcac244f44b9a36589124e9ad60cca47b36331ecc15bb54f')
+  held=json.loads((ROOT/'graph/needs_review.json').read_text());self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith(('mnd15.','mnd16.'))]),'9caf5c3cf2313856dcac244f44b9a36589124e9ad60cca47b36331ecc15bb54f')
   rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-15']['mention_telemetry']['canonical_targets_scanned'],243)
   rules=FINGERPRINT_RULES['mnd-15'];self.assertEqual(len(rules),14)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd15.')};self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),174)

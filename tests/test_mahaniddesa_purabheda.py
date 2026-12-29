@@ -46,7 +46,7 @@ class PurabhedaTests(unittest.TestCase):
    e=es[k];r=rows[k[0]];self.assertEqual(fingerprint(r),digest);self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(r['pali'],r['sinhala']));self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertEqual(e['editorial_scope'],scope);self.assertTrue(e['editorial_conditions']);self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS)
   held=json.loads((ROOT/'graph/needs_review.json').read_text());from test_ontology_fourteenth import IDS
   from test_ontology_fifteenth import prior_held
-  prior=[e for e in prior_held(held) if not e['sutta_ref'].startswith(('mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.')) and e['target_id'] not in IDS]
+  prior=[e for e in prior_held(held) if not e['sutta_ref'].startswith(('mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.')) and e['target_id'] not in IDS]
   self.assertEqual(hashlib.sha256((json.dumps(prior,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'108333d1d55d682124990d33d8b2a1a708d59a3b07bd5d52b129270f7e2ab755')
   for ref,target in [('mnd10.3#s08','magga'),('mnd10.7#s05','dhamma'),('mnd10.14#s05','dhamma'),('mnd10.6#s04','dhamma')]:
    self.assertNotIn((ref,ref,target,'mentions'),es)

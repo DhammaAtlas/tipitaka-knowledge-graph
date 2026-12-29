@@ -12,10 +12,10 @@ def pre_mahaviyuha_graph(g):
     from test_ontology_sixteenth import pre_sixteenth_graph
     g=pre_sixteenth_graph(g)
     prior=dict(g)
-    prior['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd13','mnd14','mnd15'))]
-    prior['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith(('mnd13.','mnd14.','mnd15.'))]
-    for f in ('anchors','record_metadata'):prior[f]={k:v for k,v in g[f].items() if not k.startswith(('mnd13.','mnd14.','mnd15.'))}
-    prior['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-13','mnd-14','mnd-15')}
+    prior['nodes']=[n for n in g['nodes'] if not n['id'].startswith(('mnd13','mnd14','mnd15','mnd16'))]
+    prior['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith(('mnd13.','mnd14.','mnd15.','mnd16.'))]
+    for f in ('anchors','record_metadata'):prior[f]={k:v for k,v in g[f].items() if not k.startswith(('mnd13.','mnd14.','mnd15.','mnd16.'))}
+    prior['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-13','mnd-14','mnd-15','mnd-16')}
     return prior
 
 class MahaviyuhaTests(unittest.TestCase):
@@ -44,7 +44,7 @@ class MahaviyuhaTests(unittest.TestCase):
   held=json.loads((ROOT/'graph/needs_review.json').read_text());
   from test_ontology_sixteenth import prior_held
   held=prior_held(held);
-  self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith(('mnd13.','mnd14.','mnd15.'))]),'d527b96e2409701733db12e5b3aebe8736063a056525c066ad22ed37320b205c')
+  self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith(('mnd13.','mnd14.','mnd15.','mnd16.'))]),'d527b96e2409701733db12e5b3aebe8736063a056525c066ad22ed37320b205c')
   rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-13']['mention_telemetry']['canonical_targets_scanned'],243)
   rules=FINGERPRINT_RULES['mnd-13'];self.assertEqual(len(rules),15)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd13.')}

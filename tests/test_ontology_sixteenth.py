@@ -19,7 +19,7 @@ def pre_sixteenth_graph(g):
     old['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS]
     return old
 def prior_held(held):
-    return [e for e in held if not e['sutta_ref'].startswith('mnd15.') and e['source_id'] not in IDS and e['target_id'] not in IDS]
+    return [e for e in held if not e['sutta_ref'].startswith(('mnd15.','mnd16.')) and e['source_id'] not in IDS and e['target_id'] not in IDS]
 def digest(x):
     return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 class SixteenthOntologyTests(unittest.TestCase):
@@ -32,9 +32,9 @@ class SixteenthOntologyTests(unittest.TestCase):
     def test_exact_prior_graph_and_full_inventory(self):
         self.assertEqual(digest(pre_sixteenth_graph(self.g)),'46c7542a0b34ec1165d90c360da8cc8cb64101b6bfe254c4feff01cf7305cc04')
         self.assertEqual(digest(prior_held(self.held)),'0658d0f875be5fa607b858bce221fcecc46c38523d4184fa62bea2fdd9d09bf8')
-        self.assertEqual(len(self.g['anchors']),16974)
+        self.assertEqual(len(self.g['anchors']),17185)
         self.assertEqual(len(CANONICAL_TERMS),243)
-        self.assertEqual(len(self.report['collections']),105)
+        self.assertEqual(len(self.report['collections']),106)
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==243 for c in self.report['collections'].values()))
     def test_bilingual_pairs_and_negation_controls(self):
         for k in IDS:
