@@ -8,6 +8,7 @@ import {thigSecondScopesSi} from './thig-second-editorial-si.mjs';
 import {eleventhScopesSi} from './ontology-eleventh-editorial-si.mjs';
 import {mndScopesSi} from './mnd-editorial-si.mjs';
 import {fourteenthScopesSi} from './ontology-fourteenth-editorial-si.mjs';
+import {mndAttadandaScopesSi} from './mnd-attadanda-editorial-si.mjs';
 import {mndTuvatakaScopesSi} from './mnd-tuvataka-editorial-si.mjs';
 import {mndMahaviyuhaScopesSi} from './mnd-mahaviyuha-editorial-si.mjs';
 import {mndCulaviyuhaScopesSi} from './mnd-culaviyuha-editorial-si.mjs';
@@ -56,6 +57,7 @@ const conditionsSi=Object.freeze({
   ...fifteenthScopesSi,
   ...sixteenthScopesSi,
   ...mndTuvatakaScopesSi,
+  ...mndAttadandaScopesSi,
   ...mndMahaviyuhaScopesSi,
   ...mndCulaviyuhaScopesSi,
   ...mndKalahavivadaScopesSi,
@@ -213,6 +215,7 @@ const scopesSi=Object.freeze({
   ...fifteenthScopesSi,
   ...sixteenthScopesSi,
   ...mndTuvatakaScopesSi,
+  ...mndAttadandaScopesSi,
   ...mndMahaviyuhaScopesSi,
   ...mndCulaviyuhaScopesSi,
   ...mndKalahavivadaScopesSi,

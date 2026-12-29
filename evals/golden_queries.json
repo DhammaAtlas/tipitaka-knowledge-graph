@@ -7060,6 +7060,52 @@
           "mnd-14"
         ]
       }
+    },
+    {
+      "id": "mnd15-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd15.1#s01",
+        "collection": "mnd-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd15.1#s01",
+        "anchor": "kn-mn-14/46-4"
+      }
+    },
+    {
+      "id": "mnd15-last-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "mnd15.20#s04",
+        "collection": "mnd-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "mnd15.20#s04",
+        "anchor": "kn-mn-14/80-0"
+      }
+    },
+    {
+      "id": "mnd15-path-lust-misconduct",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "lust",
+        "to_concept": "bodily_misconduct",
+        "collection": "mnd-15",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "lust",
+          "conditions",
+          "bodily_misconduct",
+          "mnd15.5#s10"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

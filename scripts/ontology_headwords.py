@@ -314,3 +314,11 @@ SENSE_OVERLAP.update({pair:'reviewed_lexical_sense_overlap' for pair in (
  ('mnd14.1#s04','pandita'),('mnd14.1#s14','sila'),('mnd14.17#s01','sila'),
  ('mnd14.16#s02','sila'),
 )})
+
+# Attadaṇḍa: caste/descent and the broad phenomenon sense of dhamma
+# do not certify the doctrinal headword. Exact bilateral candidates are held.
+SENSE_OVERLAP.update({pair:'reviewed_lexical_sense_overlap' for pair in (
+ ('mnd15.8#s04','jati'),('mnd15.9#s04','jati'),('mnd15.9#s06','jati'),
+ ('mnd15.3#s10','dhamma'),('mnd15.12#s03','dhamma'),('mnd15.12#s04','dhamma'),
+ ('mnd15.13#s01','dhamma'),('mnd15.13#s03','dhamma'),('mnd15.17#s11','dhamma'),('mnd15.18#s03','dhamma'),
+)})

@@ -19,8 +19,8 @@ const focus='identity_view',indexed=core.entity_attestations[focus];
 // Keep the independently enumerated exact fixture, including the new native
 // Duṭṭhaṭṭhaka, Suddhaṭṭhaka, Paramaṭṭhaka, Tissametteyya, Māgaṇḍiya and Tuvaṭaka attestations. No additional full
 // collection may be eagerly fetched.
-assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1,'mnd-7':1,'mnd-9':1,'mnd-14':1});
-const indexedCount=10;
+assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1,'mnd-7':1,'mnd-9':1,'mnd-14':1,'mnd-15':1});
+const indexedCount=11;
 // A semantic endpoint can attest a concept even when its lexical mention is held.
 const exactAttestations=[...new Map(graph.edges.filter(e=>e.status==='verified'&&(e.source_id===focus||e.target_id===focus)).map(e=>[e.sutta_ref,[e.sutta_ref,graph.record_metadata[e.sutta_ref].collection,graph.anchors[e.sutta_ref]]])).values()];
 assert.ok(graph.edges.some(e=>e.status==='verified'&&e.sutta_ref==='mnd7.1#s08'&&e.source_id==='stream_entry'&&e.relation_type==='quells'&&e.target_id===focus));
@@ -35,7 +35,8 @@ assert.deepEqual(exactAttestations,[
  ['mnd5.8#s07','mnd-5','kn-mn/78-1'],
  ['mnd7.1#s08','mnd-7','kn-mn-6/16-2'],
  ['mnd9.12#s02','mnd-9','kn-mn-6/59-2'],
- ['mnd14.1#s14','mnd-14','kn-mn-14/2-0']
+ ['mnd14.1#s14','mnd-14','kn-mn-14/2-0'],
+ ['mnd15.5#s07','mnd-15','kn-mn-14/55-2']
 ]);
 const packId='snp-2',ref='snp2.1#s10';
 const edge=graph.edges.find(e=>e.target_id===focus&&e.sutta_ref===ref&&e.status==='verified');
@@ -69,7 +70,7 @@ assert.equal(model.indexed,indexedCount);
 assert.equal(model.loaded,0);
 assert.equal(model.state,'unloaded');
 assert.deepEqual(model.books.slice(0,4).map(r=>r.book),['mnd-4','mnd-3','mnd-5','mnd-7']);
-assert.deepEqual(model.books.slice(4).map(r=>r.book),['mnd-9','mnd-14','snp-2','thig-6']);
+assert.deepEqual(model.books.slice(4).map(r=>r.book),['mnd-9','mnd-14','mnd-15','snp-2','thig-6']);
 if(process.argv.includes('--fixture-only')){
  console.log(JSON.stringify({fixtureOnly:true,exactAttestations:exactAttestations.length,
   indexed:indexedCount,orderedBooks:model.books.map(r=>r.book),noBrowserClaim:true}));
@@ -128,7 +129,7 @@ try{
    // Opening it exposes exactly those books without downloading any shard.
    assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages > ul > li')].map(n=>n.dataset.passageBook)"),['mnd-4','mnd-3','mnd-5','mnd-7']);
    assert.equal(await evaluate("document.querySelector('.inspector-load-passages details').open"),false);
-   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages details li')].map(n=>n.dataset.passageBook)"),['mnd-9','mnd-14','snp-2','thig-6']);
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages details li')].map(n=>n.dataset.passageBook)"),['mnd-9','mnd-14','mnd-15','snp-2','thig-6']);
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
    assert.ok(await evaluate("document.querySelector('.inspector-load-passages details').open"));
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
@@ -145,7 +146,7 @@ try{
    assert.deepEqual(await evaluate("[...document.querySelectorAll('"+comparisonSelector+" .cross-text-chapters > .cross-text-chapter-grid [data-compare-chapter]')].map(x=>x.dataset.compareChapter)"),['mnd-3','mnd-4','mnd-5','mnd-7']);
    assert.equal(await evaluate("document.querySelector('"+comparisonSelector+" .cross-text-chapter-disclosure').open"),false);
    await evaluate("document.querySelector('"+comparisonSelector+" .cross-text-chapter-disclosure summary').click()");
-   assert.deepEqual(await evaluate("[...document.querySelectorAll('"+comparisonSelector+" .cross-text-chapter-disclosure [data-compare-chapter]')].map(x=>x.dataset.compareChapter)"),['mnd-9','mnd-14']);
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('"+comparisonSelector+" .cross-text-chapter-disclosure [data-compare-chapter]')].map(x=>x.dataset.compareChapter)"),['mnd-9','mnd-14','mnd-15']);
    await evaluate("document.querySelector('"+comparisonSelector+" .cross-text-chapter-disclosure summary').click()");
    assert.equal(fullRequests.length,before,'opening cross-book chapter list must not fetch any shard');
    assert.ok(await noOverflow(),width+' '+locale+' cross-book disclosure');
@@ -204,7 +205,7 @@ try{
  await evaluate("document.querySelector('.cross-text-panel:not([hidden]) [data-compare-chapter=mnd-14]').click()");
  await wait("document.querySelector('.cross-text-panel:not([hidden]) .cross-text-count')?.dataset.comparisonAvailable==='1'");
  assert.deepEqual(fullRequests.slice(cmpRequests),[new URL('data/collections/mnd-14.json',base).pathname]);
- assert.equal(await evaluate("document.querySelector('.cross-text-panel:not([hidden]) .cross-text-count').dataset.comparisonIndexed"),'8');
+ assert.equal(await evaluate("document.querySelector('.cross-text-panel:not([hidden]) .cross-text-count').dataset.comparisonIndexed"),'9');
  const mndRef='mnd14.1#s14',mndAnchor=graph.anchors[mndRef];
  assert.equal(mndAnchor,'kn-mn-14/2-0');
  assert.equal(await evaluate("document.querySelector('.cross-text-panel:not([hidden]) .cross-text-meta span').textContent"),mndRef);

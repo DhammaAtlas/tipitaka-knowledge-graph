@@ -12,15 +12,15 @@ def pre_fifteenth_graph(g):
     from test_ontology_sixteenth import pre_sixteenth_graph
     g=pre_sixteenth_graph(g)
     old=dict(g)
-    old['nodes']=[n for n in g['nodes'] if n['id'] not in IDS and not n['id'].startswith(('mnd13','mnd14'))]
-    old['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd13.','mnd14.'))]
-    for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith(('mnd13.','mnd14.'))}
-    old['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-13','mnd-14')}
+    old['nodes']=[n for n in g['nodes'] if n['id'] not in IDS and not n['id'].startswith(('mnd13','mnd14','mnd15'))]
+    old['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd13.','mnd14.','mnd15.'))]
+    for f in ('anchors','record_metadata'):old[f]={k:v for k,v in g[f].items() if not k.startswith(('mnd13.','mnd14.','mnd15.'))}
+    old['collections']={k:v for k,v in g['collections'].items() if k not in ('mnd-13','mnd-14','mnd-15')}
     return old
 def prior_held(held):
     from test_ontology_sixteenth import prior_held as pre_sixteenth_held
     held=pre_sixteenth_held(held)
-    return [e for e in held if e['source_id'] not in IDS and e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd13.','mnd14.'))]
+    return [e for e in held if e['source_id'] not in IDS and e['target_id'] not in IDS and not e['sutta_ref'].startswith(('mnd13.','mnd14.','mnd15.'))]
 def digest(x):
     return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 
@@ -34,7 +34,7 @@ class FifteenthOntologyTests(unittest.TestCase):
     def test_exact_prior_graph_and_quarantine(self):
         self.assertEqual(digest(pre_fifteenth_graph(self.graph)),'6ca9a28f2b5d6c37a97b6ec9b30278711f7cb5cb556fcfc8209d977363493ca4')
         self.assertEqual(digest(prior_held(self.held)),'dafefa1fb2de9d3d5e79ad71e49558fc9ab9b317b213a4171edc48891a52163f')
-        self.assertEqual(len(self.graph['anchors']),16820)
+        self.assertEqual(len(self.graph['anchors']),16974)
         self.assertEqual(len(CANONICAL_TERMS),243)
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==243 for c in self.report['collections'].values()))
     def test_exact_lexical_pairs(self):
@@ -46,7 +46,7 @@ class FifteenthOntologyTests(unittest.TestCase):
                 self.assertEqual(canonical_sides(r,k,CANONICAL_TERMS),(True,True),k)
                 self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(r['pali'],r['sinhala']))
         for k in ('bias_desire','bias_aversion','bias_delusion','bias_fear'):
-            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd13.','mnd14.'))},{'mnd5.5#s04','mnd9.11#s05','mnd10.14#s05'})
+            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd13.','mnd14.','mnd15.'))},{'mnd5.5#s04','mnd9.11#s05','mnd10.14#s05'})
         self.assertEqual(canonical_sides({'pali':'දොසං','sinhala':'ද්වේෂයෙන් අගතියට'},'bias_aversion',CANONICAL_TERMS),(False,True))
         self.assertEqual(canonical_sides({'pali':'අපුඤ්ඤාභිසඞ්ඛාරො','sinhala':'අපුණ්‍යාභිසංස්කාරයත්'},'meritorious_formation',CANONICAL_TERMS),(False,False))
         self.assertEqual(canonical_sides({'pali':'භවයොගෙන','sinhala':'භව ඔඝය'},'becoming_yoke',CANONICAL_TERMS),(True,False))
