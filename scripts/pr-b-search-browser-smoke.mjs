@@ -66,6 +66,19 @@ try{
       await click('button[data-command-search-all-titles="true"]');
       await wait('Number(document.querySelector(".command-results").dataset.titleCovered)==='+expectedTitles,240);
       const sent=network.slice(before);const titles=sent.filter(r=>r.path.includes('/data/titles/'));assert.equal(new Set(titles.map(x=>x.path)).size,expectedTitles,'explicit global search did not fetch every pack');assert.equal(sent.filter(r=>r.path.includes('/data/collections/')).length,0,'explicit title search fetched full bodies');console.log('Explicit all titles',JSON.stringify({width,requests:titles.length,coverage:expectedTitles}));
+      // The fully hydrated title index exercises narrowing, backspace and
+      // different scripts, while keeping loaded title coverage intact.
+      const warmStart=network.length,warmQueries=[];
+      for(const query of ['tan','taṇh','taṇhā','taṇh','තණ්හා','tanha']){
+        await enter(query);
+        await wait('document.querySelector(".command-results").dataset.searchQuery==='+quote(query)+'&&document.querySelector('+quote('.command-option[id$="-concept-tanha"]')+')');
+        const ms=await ev('Number(document.querySelector(".command-results").dataset.searchMs)');
+        assert.ok(Number.isFinite(ms)&&ms<25,'hydrated multilingual query exceeds 25ms: '+query+' '+ms);
+        warmQueries.push({query,ms});
+      }
+      assert.equal(network.length,warmStart,'hydrated query editing fetched unrequested shards');
+      console.log('Hydrated incremental queries',JSON.stringify({width,warmQueries}));
+
     }
    }
  }

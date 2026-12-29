@@ -11,6 +11,10 @@ const uniqueKeys=values=>[...new Set(values.filter(Boolean))];
 // construct an ICU collator or route a plain concept through every pack on input.
 const titleCollator=new Intl.Collator();
 const packScopes=new WeakMap();
+// The exact search universe is an immutable index snapshot. Retain only one
+// ranked candidate set per live snapshot; no old snapshots are pinned.
+const queryCache=new WeakMap();
+const MAX_CACHED_MATCHES=4096;
 function allowedPacks(scope,books){
  if(!books||typeof books!=='object')return new Set();
  let scopes=packScopes.get(books);if(!scopes){scopes=new Map();packScopes.set(books,scopes);}
@@ -47,6 +51,18 @@ export function createCommandIndex({normalize=searchKeys}={}){
          keys:uniqueKeys([bookScope(group.id),group.id,...Object.values(group.names)].flatMap(searchTerms))}));bookCache.set(books,items);}
        entries.push(...items);
      }
+     // Exact normalized-ID hits are independent of token matches (for example
+     // a custom normalizer or a spaced native reference). Preserve them even
+     // when narrowing the rest of the candidates.
+     // Default aliases include both forms of the ID, so a narrowing query
+     // already includes exact IDs. A custom normalizer may omit these; use
+     // a separate lookup only for that case.
+     let byId=null;
+     if(normalize!==searchKeys){
+       byId=new Map();
+       for(const entry of entries){const list=byId.get(entry.id);if(list)list.push(entry);else byId.set(entry.id,[entry]);}
+     }
+     queryCache.set(entries,{byId,last:null});
      return entries;
    }
  };
@@ -61,6 +77,29 @@ function rankKeys(entry,normalized,phrases){
  }
  return rank;
 }
+// A token containing a new phrase must also contain any substring of it.
+// Narrow only if *every* new variant implies a previous variant; otherwise
+// scan the full snapshot. This handles compact aliases, edits, backspaces,
+// diacritics and Sinhala normalization without a heuristic language rule.
+function* rankedCandidates(index,normalized,phrases){
+ const state=queryCache.get(index),last=state?.last;
+ if(last&&last.normalized===normalized&&last.phrases.length===phrases.length&&last.phrases.every((q,i)=>q===phrases[i])){yield* last.matches;return;}
+ const narrowing=last&&phrases.every(q=>last.phrases.some(previous=>q.includes(previous)));
+ let source=index;
+ if(narrowing){
+   source=last.matches.map(match=>match.entry);
+   for(const exact of state.byId?.get(normalized)??[])if(!source.includes(exact))source.push(exact);
+ }
+ let matches=state?[]:null;
+ for(const entry of source){
+   const rank=rankKeys(entry,normalized,phrases);if(!Number.isFinite(rank))continue;
+   const match={entry,rank};
+   if(matches){if(matches.length<MAX_CACHED_MATCHES)matches.push(match);else matches=null;}
+   yield match;
+ }
+ // Broad one-character matches are streamed without retaining a large cache.
+ if(state)state.last=matches?{normalized,phrases,matches}:null;
+}
 export function commandOptions({query,nodes=[],index=null,books,counts,scope='all',language='en',journeys=[]}){
  const phrases=uniqueKeys(searchTerms(query)),groups=new Map(COMMAND_GROUPS.map(kind=>[kind,[]]));
  if(!phrases.length)return groups;
@@ -73,11 +112,10 @@ export function commandOptions({query,nodes=[],index=null,books,counts,scope='al
    if(spot<0){if(items.length<8)items.push(item);}
    else {items.splice(spot,0,item);if(items.length>8)items.pop();}
  };
- for(const entry of index??createCommandIndex().update(nodes,books)){
+ for(const {entry,rank} of rankedCandidates(index??createCommandIndex().update(nodes,books),normalized,phrases)){
    const {id,kind,node,group}=entry;
    if(kind==='book'&&scope!=='all'&&!group.packs.some(pack=>allowed.has(pack)))continue;
-   const rank=rankKeys(entry,normalized,phrases);
-   if(Number.isFinite(rank))add({id,kind,rank,node,scope:entry.scope,title:kind==='book'?canonicalName(group,language):label(node,language)});
+   add({id,kind,rank,node,scope:entry.scope,title:kind==='book'?canonicalName(group,language):label(node,language)});
  }
  const known=COMMAND_GROUPS.some(kind=>groups.get(kind).some(x=>x.id===normalized));
  const verseMatch=/^dhp([1-9]\d*)$/.exec(normalized);
