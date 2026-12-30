@@ -114,7 +114,11 @@ try{
 
 
  for(const [width,height,mobile] of dimensions){
-  await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await wait("window.innerWidth==="+width);
+  await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
+  // CDP may report the new innerWidth before CSS has committed the new height.
+  // Require the actual viewport-sized app rectangle, not just a width match.
+  // Persistent clipping still fails the bounded wait and every strict HUD check.
+  await wait(`(()=>{const r=document.querySelector('.sacred')?.getBoundingClientRect();return innerWidth===${width}&&innerHeight===${height}&&r&&Math.abs(r.width-innerWidth)<.5&&Math.abs(r.height-innerHeight)<.5&&Math.abs(r.top)<.5&&Math.abs(r.left)<.5})()`);
   for(const [language,htmlLang,index] of langs){
    await evaluate("document.querySelectorAll('.language-buttons button')["+index+"].click()");await wait("document.documentElement.lang==="+JSON.stringify(htmlLang));
    await wait(settledLayout(htmlLang));

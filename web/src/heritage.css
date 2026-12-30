@@ -22,7 +22,7 @@ a{color:#a6ccbb}a:hover{color:#d1f2e2}
 .command-launch{background:#100e0b;border-color:var(--border);min-height:38px}
 .command-launch input::placeholder{color:var(--quiet)}.command-launch kbd{background:#201a13;color:var(--quiet)}
 .filter-drawer[hidden]{display:none!important}
-.filter-drawer{position:absolute;z-index:5;top:calc(var(--gutter) + var(--bar-top));right:var(--gutter);width:min(365px,calc(100vw - 2*var(--gutter)));max-height:calc(100dvh - var(--bar-top) - 2*var(--gutter));overflow:auto;overscroll-behavior:contain;border-radius:12px;padding:.9rem 1rem 2rem;scrollbar-width:thin}
+.filter-drawer{position:absolute;z-index:5;top:calc(var(--gutter) + var(--bar-top));right:var(--gutter);width:min(365px,calc(100vw - 2*var(--gutter)));max-height:calc(100% - var(--bar-top) - 2*var(--gutter));overflow:auto;overscroll-behavior:contain;border-radius:12px;padding:.9rem 1rem 2rem;scrollbar-width:thin}
 .filter-heading{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
 .filter-heading h2{font-size:1.25rem}.filter-heading button{min-width:36px;font-size:1.3rem;line-height:1}
 .filter-drawer h3{font-size:.93rem;color:var(--gold);letter-spacing:.015em;margin:.8rem 0 .45rem}
@@ -67,10 +67,10 @@ a{color:#a6ccbb}a:hover{color:#d1f2e2}
  .masthead .inspector-toggle{min-width:24px;min-height:30px;padding:.15rem;font-size:.95rem}
  .masthead .command-launch{min-height:33px;padding:0 .4rem}
  .masthead .command-launch input{min-height:33px;font-size:16px}
- .filter-drawer{top:calc(var(--gutter) + var(--bar-top));max-height:calc(100dvh - var(--bar-top) - 2*var(--gutter));padding:.75rem}
+ .filter-drawer{top:calc(var(--gutter) + var(--bar-top));max-height:calc(100% - var(--bar-top) - 2*var(--gutter));padding:.75rem}
  .legend.heritage-hud{font-size:.59rem;gap:.2rem;bottom:calc(var(--gutter) + 37px);padding:.23rem .44rem}
  .camera-tools{bottom:var(--gutter)}
- .inspector{top:auto;bottom:var(--gutter);height:min(61dvh,calc(100dvh - var(--bar-top) - 2*var(--gutter)));background:#19140ff8}
+ .inspector{top:auto;bottom:var(--gutter);height:min(61%,calc(100% - var(--bar-top) - 2*var(--gutter)));background:#19140ff8}
 }
 @media(max-width:380px){.masthead .header-controls{gap:0}.masthead .site-id h1{font-size:.94rem}}
 
