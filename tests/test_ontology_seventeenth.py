@@ -11,12 +11,15 @@ RECOL=set('recollection_buddha recollection_dhamma recollection_sangha recollect
 IDS=MISER|RECOL
 CLAIMS={('mnd2.3#s05','miserliness',k,'described_as') for k in MISER}|{('mnd1.3#s11',k,'sati','conditions') for k in RECOL}
 def pre_seventeenth_graph(g):
+    from test_culaniddesa_opening import prior_graph
+    g=prior_graph(g)
     old=dict(g)
     old['nodes']=[n for n in g['nodes'] if n['id'] not in IDS]
     old['edges']=[e for e in g['edges'] if e['source_id'] not in IDS and e['target_id'] not in IDS]
     return old
 def prior_held(held):
-    return [e for e in held if e['source_id'] not in IDS and e['target_id'] not in IDS]
+    from test_culaniddesa_opening import prior_held as pre_nc_held
+    return [e for e in pre_nc_held(held) if e['source_id'] not in IDS and e['target_id'] not in IDS]
 def digest(x):
     return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 class SeventeenthOntologyTests(unittest.TestCase):
@@ -29,9 +32,9 @@ class SeventeenthOntologyTests(unittest.TestCase):
     def test_exact_v166_projection(self):
         self.assertEqual(digest(pre_seventeenth_graph(self.g)),'35296335e181d09ce1bdfc99755da9053109f2faf185b690a42e76b948b56a04')
         self.assertEqual(digest(prior_held(self.held)),'097b739cd014dbbb0446ee449471ad39edd7379b8c04323b6432fda912ad29e0')
-        self.assertEqual(len(self.g['anchors']),17185)
+        self.assertEqual(len(self.g['anchors']),17355)
         self.assertEqual(len(CANONICAL_TERMS),255)
-        self.assertEqual(len(self.report['collections']),106)
+        self.assertEqual(len(self.report['collections']),107)
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==255 for c in self.report['collections'].values()))
     def test_bilingual_mentions_and_held_shortened_lists(self):
         for k in IDS:

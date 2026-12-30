@@ -99,21 +99,21 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 
 | Metric | Current verified candidate |
 |---|---:|
-| Canonical books (partial scope is possible) | 13 |
-| Physical collection shards | 106 |
-| Verified connected nodes | 19,319 |
-| Verified edges | 33,139 |
-| Structural edges | 18,753 |
-| Lexical mentions | 13,036 |
-| Semantic claim receipts | 1,350 |
+| Canonical books (partial scope is possible) | 14 |
+| Physical collection shards | 107 |
+| Verified connected nodes | 19,509 |
+| Verified edges | 33,508 |
+| Structural edges | 18,942 |
+| Lexical mentions | 13,202 |
+| Semantic claim receipts | 1,364 |
 | Distinct directed semantic triples | 840 |
-| Distinct semantic supporting receipts | 1,040 |
-| Exact bilingual receipts | 17,185 |
-| Quarantined candidates | 23,477 |
+| Distinct semantic supporting receipts | 1,051 |
+| Exact bilingual receipts | 17,355 |
+| Quarantined candidates | 23,829 |
 | Canonical entities | 255 |
 | Contextual phrases | 82 |
 | Cross-text hubs | 206 |
-| Hubs in all indexed canonical books | 12 |
+| Hubs in all indexed canonical books | 9 |
 | Hubs in all indexed physical collections | 0 |
 | Isolated exported nodes | 0 |
 | Integrity audit | Passed |
@@ -229,6 +229,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Tuvaṭakasuttaniddesa (`mnd-14`) | 187 | 641 | 15 | 419 | 422 |
 | Attadaṇḍasuttaniddesa (`mnd-15`) | 154 | 525 | 14 | 337 | 296 |
 | Sāriputtasuttaniddesa (`mnd-16`) | 211 | 746 | 14 | 500 | 567 |
+| Cūḷaniddesa (`nc`) | 170 | 369 | 14 | 166 | 352 |
 
 </details>
 

@@ -76,7 +76,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertIn(('mnd2.4#s16','sense_bases'),accepted)
         self.assertIn(('mnd4.5#s06','sense_bases'),accepted)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['total_exact_receipts'],17185)
+        self.assertEqual(report['total_exact_receipts'],17355)
         self.assertEqual(report['node_tiers']['canonical'],255)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
@@ -135,7 +135,8 @@ class OntologyHeadwordTest(unittest.TestCase):
             self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':pali,'sinhala':sinhala},key),(False,True))
         self.assertEqual(report['node_tiers'],{'canonical':255,'contextual_phrase':82})
         expected={'five_aggregates':6,'renunciation':17,'insight':2,'calm_meditation':6,'disenchantment':9,'dispassion':9,'latent_tendencies':4,'analytical_knowledges':3,'body_mindfulness':1,'origin_suffering':5,'cessation_suffering':4,'dependent_origination':3}
-        self.assertEqual({k:sum(v['verified'] for b,v in report['ontology_headword_coverage']['targets'][k]['by_collection'].items() if b not in ('mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16')) for k in expected},expected)
+        self.assertEqual({k:sum(v['verified'] for b,v in report['ontology_headword_coverage']['targets'][k]['by_collection'].items() if b not in ('mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16','nc')) for k in expected},expected)
+        self.assertEqual({k:report['ontology_headword_coverage']['targets'][k]['by_collection']['nc']['verified'] for k in expected},{k:int(k=='renunciation') for k in expected})
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==255 for c in report['collections'].values()))
         sem={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in graph['edges']}
         for k in [('snp3.6#s47','buddha','latent_tendencies','quells'),('thag60.1#s21','five_aggregates','anatta','described_as'),('iti37#s05','calm_meditation','ending_suffering','leads_to')]:

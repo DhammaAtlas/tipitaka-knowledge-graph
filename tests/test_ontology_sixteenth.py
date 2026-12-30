@@ -36,9 +36,9 @@ class SixteenthOntologyTests(unittest.TestCase):
     def test_exact_prior_graph_and_full_inventory(self):
         self.assertEqual(digest(pre_sixteenth_graph(self.g)),'46c7542a0b34ec1165d90c360da8cc8cb64101b6bfe254c4feff01cf7305cc04')
         self.assertEqual(digest(prior_held(self.held)),'0658d0f875be5fa607b858bce221fcecc46c38523d4184fa62bea2fdd9d09bf8')
-        self.assertEqual(len(self.g['anchors']),17185)
+        self.assertEqual(len(self.g['anchors']),17355)
         self.assertEqual(len(CANONICAL_TERMS),255)
-        self.assertEqual(len(self.report['collections']),106)
+        self.assertEqual(len(self.report['collections']),107)
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==255 for c in self.report['collections'].values()))
     def test_bilingual_pairs_and_negation_controls(self):
         for k in IDS:

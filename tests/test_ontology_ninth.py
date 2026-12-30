@@ -38,8 +38,9 @@ class NinthOntologyTests(unittest.TestCase):
         self.assertEqual(self.report['node_tiers'],{'canonical':255,'contextual_phrase':82})
         for k,expected in EXPECTED.items():
             actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd1.','mnd2.','mnd3.','mnd4.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
-            self.assertEqual(actual,set(expected),k)
-            for ref in expected:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
+            nc={"full_understanding":{"nc1.8#s06","nc1.8#s07"},"restraint":{"nc1.2#s03","nc1.2#s04"}}.get(k,set())
+            self.assertEqual(actual,set(expected)|nc,k)
+            for ref in actual:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
         self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':'අනුපාදානො','sinhala':'උපාදාන'},'nonclinging'),(True,False))
         self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':'උපසම්පදා','sinhala':'විශුද්ධිය'},'purification'),(False,True))
         self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':'භවො','sinhala':'පුනර්භවය'},'rebirth'),(False,True))

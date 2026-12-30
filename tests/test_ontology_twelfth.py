@@ -40,7 +40,10 @@ class TwelfthOntologyTests(unittest.TestCase):
         for key in IDS:
             refs={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==key and not e['sutta_ref'].startswith(('mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
             held={e["sutta_ref"] for e in review if e["relation_type"]=="mentions" and e["target_id"]==key and not e["sutta_ref"].startswith(('mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
-            self.assertEqual((len(refs),len(held)),EXPECTED_COUNTS[key],key)
+            nc_refs={r for r in refs if r.startswith("nc1.")}
+            nc_held={r for r in held if r.startswith("nc1.")}
+            self.assertEqual((len(refs-nc_refs),len(held-nc_held)),EXPECTED_COUNTS[key],key)
+            self.assertEqual((len(nc_refs),len(nc_held)),(4,1) if key=="taintless" else (0,0),key)
             for ref in refs:self.assertEqual(canonical_sides(self.rows[ref],key,CANONICAL_TERMS),(True,True))
         self.assertEqual(canonical_sides({'pali':'අසප්පුරිසා','sinhala':'අසත්පුරුෂයෝ'},'good_person',CANONICAL_TERMS),(False,False))
         self.assertEqual(canonical_sides({'pali':'මනොදුච්චරිතං','sinhala':'මනස්සුචරිතය'},'mental_good_conduct',CANONICAL_TERMS),(False,True))

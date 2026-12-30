@@ -7324,6 +7324,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "nc-opening-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc1.1#s01",
+        "collection": "nc"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc1.1#s01",
+        "anchor": "kn-nc/0-6"
+      }
+    },
+    {
+      "id": "nc-opening-range-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc1.19#s06",
+        "collection": "nc"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc1.19#s06",
+        "anchor": "kn-nc/24-0"
+      }
+    },
+    {
+      "id": "nc-opening-directed-birth-suffering",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "jati",
+        "to_concept": "dukkha",
+        "collection": "nc",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "jati",
+          "conditions",
+          "dukkha",
+          "nc1.5#s03"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

@@ -339,3 +339,12 @@ SENSE_OVERLAP.update({pair:'reviewed_lexical_sense_overlap' for pair in (
  ('mnd16.21#s01','dhamma'),('mnd16.21#s02','dhamma'),
  ('mnd16.21#s04','dhamma'),('mnd16.21#s11','dhamma'),
 )})
+
+# Cūḷaniddesa opening recension: proper names are not mettā, Bavari's
+# age and clan inquiry is not the dependent-origination birth headword.
+SENSE_OVERLAP.update({(ref,'metta'):'reviewed_lexical_sense_overlap' for ref in (
+ 'nc1.1#s31','nc1.3#s01','nc1.3#s02','nc1.5#s01','nc1.5#s02','nc1.5#s04',
+ 'nc1.5#s05','nc1.5#s07','nc1.5#s09','nc1.5#s11','nc1.18#s02')})
+SENSE_OVERLAP.update({('nc1.1#s29','jati'):'reviewed_lexical_sense_overlap',
+ ('nc1.2#s08','dhamma'):'reviewed_lexical_sense_ambiguous',
+ ('nc1.14#s03','dhamma'):'reviewed_lexical_sense_ambiguous'})

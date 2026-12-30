@@ -27,7 +27,7 @@ test('Final Petavatthu Sinhala explanations bind exactly 24 verified bilingual f
 });
 test('Petavatthu coverage completes without promoting any unmatched scope',async()=>{
  const graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));
- const scopes=graph.edges.filter(e=>e.editorial_scope),pv=scopes.filter(e=>e.sutta_ref.startsWith('pv'));
+ const scopes=graph.edges.filter(e=>e.editorial_scope&&!e.sutta_ref.startsWith('nc1.')),pv=scopes.filter(e=>e.sutta_ref.startsWith('pv'));
  assert.equal(pv.length,39);assert.ok(pv.every(e=>editorialDisplay(e,'si').visibleScope));
  assert.equal(scopes.length,1350);assert.equal(scopes.filter(e=>editorialDisplay(e,'si').visibleScope).length,1151);
  assert.equal(scopes.filter(e=>!editorialDisplay(e,'si').visibleScope).length,199);
