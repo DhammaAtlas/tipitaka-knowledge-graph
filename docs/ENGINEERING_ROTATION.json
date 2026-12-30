@@ -7,7 +7,7 @@
     "ontology_semantic_depth",
     "ui_bilingual_quality"
   ],
-  "next_index": 0,
+  "next_index": 1,
   "advance_rule": "Advance only after the selected bounded work has its full verified main/live release, or a documented read-only review was explicitly completed without changes. Resume unfinished or blocked work in the same slot; never skip failing gates.",
   "ingestion_rule": "One earliest pending independently releasable leaf. Full canonical inventory, native exact bilingual anchors and rich semantic claims.",
   "ontology_priorities": [
@@ -31,11 +31,11 @@
     "verified exact main CI and immutable live assets"
   ],
   "last_completed": {
-    "unit": "jataka-sinhala-final",
-    "completed_at": "2026-12-30T20:03:46.882036+00:00",
-    "code_commit": "1101e336099d1b0dd32fa8b05b1438dba7413886",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_f6b816ef82548191a1415d5a2f5f64b9",
-    "slot": "ui_bilingual_quality"
+    "unit": "kn-nc-2",
+    "completed_at": "2026-12-30T22:40:35.685710+00:00",
+    "code_commit": "65d03cfdcca9f5371de3689a5650166fe42313e1",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_8b7dd48ea8688191aa3e1089c9fa4183",
+    "slot": "ingest_next_pending_leaf"
   },
   "manual_acceleration": {
     "requested_utc": "2026-12-22T18:49:45Z",
