@@ -7,7 +7,7 @@
     "ontology_semantic_depth",
     "ui_bilingual_quality"
   ],
-  "next_index": 0,
+  "next_index": 1,
   "advance_rule": "Advance only after the selected bounded work has its full verified main/live release, or a documented read-only review was explicitly completed without changes. Resume unfinished or blocked work in the same slot; never skip failing gates.",
   "ingestion_rule": "One earliest pending independently releasable leaf. Full canonical inventory, native exact bilingual anchors and rich semantic claims.",
   "ontology_priorities": [
@@ -31,11 +31,11 @@
     "verified exact main CI and immutable live assets"
   ],
   "last_completed": {
-    "unit": "petavatthu-sinhala-final",
-    "completed_at": "2026-12-30T08:35:23.038060+00:00",
-    "code_commit": "47680d64a8956c68a74f861928c974fdf15fc72f",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_2aeca58bcab88191ba12d3365256acc3",
-    "slot": "ui_bilingual_quality"
+    "unit": "kn-nc-opening",
+    "completed_at": "2026-12-30T12:07:13.105259+00:00",
+    "code_commit": "da792cbd32f102b497a12859dec0d9cad70d648e",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_7af72efdcc0c819193cb9494dbb7b5d1",
+    "slot": "ingest_next_pending_leaf"
   },
   "manual_acceleration": {
     "requested_utc": "2026-12-22T18:49:45Z",
