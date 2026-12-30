@@ -7544,6 +7544,53 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "nc-tissametteyya-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc3.1#s01",
+        "collection": "nc-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc3.1#s01",
+        "anchor": "kn-nc/44-2"
+      }
+    },
+    {
+      "id": "nc-tissametteyya-cross-page",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc3.3#s05",
+        "collection": "nc-2"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc3.3#s05",
+        "anchor": "kn-nc/48-2",
+        "anchor_end": "kn-nc/49-0"
+      }
+    },
+    {
+      "id": "nc-tissametteyya-directed-path",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "eightfold_path",
+        "to_concept": "right_view",
+        "collection": "nc-2",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "eightfold_path",
+          "described_as",
+          "right_view",
+          "nc3.2#s03"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

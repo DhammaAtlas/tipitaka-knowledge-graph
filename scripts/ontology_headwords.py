@@ -365,3 +365,9 @@ SENSE_OVERLAP.update({
 
 # Māyā as a person name, broader illusion or attributed narrative speech is not a verified doctrinal sense.
 SENSE_OVERLAP.update({pair:"reviewed_lexical_sense_overlap" for pair in [('bv2#s65', 'deceit'), ('bv3.2#s16', 'deceit'), ('bv3.3#s17', 'deceit'), ('bv4.4#s23', 'deceit'), ('bv4.5#s17', 'deceit'), ('bv4.6#s18', 'deceit'), ('bv7.7#s19', 'deceit'), ('bv7.8#s18', 'deceit'), ('bv7.9#s20', 'deceit'), ('bv10.10#s17', 'deceit'), ('bv10.11#s18', 'deceit'), ('bv10.12#s20', 'deceit'), ('bv13.13#s17', 'deceit'), ('bv13.14#s16', 'deceit'), ('bv13.15#s15', 'deceit'), ('bv16.16#s15', 'deceit'), ('bv16.17#s18', 'deceit'), ('bv16.18#s14', 'deceit'), ('bv19.19#s18', 'deceit'), ('bv19.20#s17', 'deceit'), ('bv19.21#s20', 'deceit'), ('bv22.22#s15', 'deceit'), ('bv22.23#s17', 'deceit'), ('bv22.24#s21', 'deceit'), ('bv25.25#s13', 'deceit'), ('mnd15.3#s02', 'deceit'), ('jat224.6#s5238', 'deceit')]})
+
+# Tissametteyya exposition: personal clan name and double robe are not
+# attestations of loving kindness or the monastic community.
+SENSE_OVERLAP.update({(ref,'metta'):'reviewed_lexical_sense_overlap' for ref in (
+ 'nc3.1#s03','nc3.2#s01','nc3.2#s04')})
+SENSE_OVERLAP[('nc3.3#s07','sangha')]='reviewed_lexical_sense_overlap'

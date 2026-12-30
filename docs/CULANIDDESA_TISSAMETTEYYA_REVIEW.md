@@ -1,0 +1,7 @@
+# Cūḷaniddesa — Tissametteyya exposition
+Pinned Path Nirvana revision `0e53332d94648a5a9a57c2cf54fa3dfd22556486`, `kn-nc.json` SHA-256 `6a9a3b0b0cc019e110cc63c59fda5770082d74f2959c9cde4a72f5475017035e`. Native pages 44–49 and next heading 50:0 fingerprint `5916e690725308f82d7746ba369f555a1cf6ce42776e3e7816bd0a86ff75bc4a`.
+- 23 receipts in three sections, 3 root verses and 20 exposition receipts. Three abbreviated recitations and three speaker markers excluded.
+- The two adjoining paragraphs 48:2–49:0 are one exact bilingual range: the negative liberation phrase crosses the Pāli page boundary but is already present in the preceding Sinhala row. No artificial split or repeated translation.
+- 14 directed reviewed claims in four distinct passages: eight path factors (enumeration, not independent causal claims), conditioned formations as suffering and impermanent, ignorance conditioning formations, cultivation of mindfulness foundations, and completed abandonment of craving- and conceit-related agitation in the arahant. Eight factors are one passage, not eight independent witnesses.
+- Three Metteyya personal/clan-name hits and one double-robe false match remain held. No broad lexicon change or older receipt promotion.
+- Design: use a distinct nc3 prefix instead of reusing nc1/nc2; preserve chapter exposition status instead of calling the sections independent suttas; combine the cross-page pair instead of truncating the witness; choose explicit enumerated links over inferred causality. Sinhala explanations are editorial only.

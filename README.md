@@ -100,19 +100,19 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 14 |
-| Physical collection shards | 108 |
-| Verified connected nodes | 19,603 |
-| Verified edges | 34,028 |
-| Structural edges | 19,027 |
-| Lexical mentions | 13,612 |
-| Semantic claim receipts | 1,389 |
-| Distinct directed semantic triples | 849 |
-| Distinct semantic supporting receipts | 1,058 |
-| Exact bilingual receipts | 17,432 |
-| Quarantined candidates | 24,157 |
+| Physical collection shards | 109 |
+| Verified connected nodes | 19,630 |
+| Verified edges | 34,137 |
+| Structural edges | 19,053 |
+| Lexical mentions | 13,681 |
+| Semantic claim receipts | 1,403 |
+| Distinct directed semantic triples | 851 |
+| Distinct semantic supporting receipts | 1,062 |
+| Exact bilingual receipts | 17,455 |
+| Quarantined candidates | 24,220 |
 | Canonical entities | 263 |
 | Contextual phrases | 82 |
-| Cross-text hubs | 231 |
+| Cross-text hubs | 236 |
 | Hubs in all indexed canonical books | 10 |
 | Hubs in all indexed physical collections | 0 |
 | Isolated exported nodes | 0 |
@@ -231,6 +231,7 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Sāriputtasuttaniddesa (`mnd-16`) | 211 | 783 | 22 | 529 | 572 |
 | Cūḷaniddesa (`nc`) | 170 | 369 | 14 | 166 | 353 |
 | Ajitasuttaniddesa (`nc-1`) | 77 | 332 | 16 | 231 | 182 |
+| Tissametteyyasuttaniddesa (`nc-2`) | 23 | 109 | 14 | 69 | 63 |
 
 </details>
 

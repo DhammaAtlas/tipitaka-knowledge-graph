@@ -77,7 +77,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertIn(('mnd2.4#s16','sense_bases'),accepted)
         self.assertIn(('mnd4.5#s06','sense_bases'),accepted)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['total_exact_receipts'],17355+77)
+        self.assertEqual(report['total_exact_receipts'],17355+77+23)
         self.assertEqual(report['node_tiers']['canonical'],263)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
