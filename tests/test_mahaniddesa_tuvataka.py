@@ -45,7 +45,7 @@ class TuvatakaTests(unittest.TestCase):
   from test_ontology_sixteenth import prior_held
   held=prior_held(held);
   self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith('mnd14.')]),'635c6d73369fb3660e0156f649d8bf7b50a4f33a733b8878af285166c7ce1c8a')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-14']['mention_telemetry']['canonical_targets_scanned'],255)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-14']['mention_telemetry']['canonical_targets_scanned'],263)
   rules=FINGERPRINT_RULES['mnd-14'];self.assertEqual(len(rules),15)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd14.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),207)

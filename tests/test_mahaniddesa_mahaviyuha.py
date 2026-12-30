@@ -45,7 +45,7 @@ class MahaviyuhaTests(unittest.TestCase):
   from test_ontology_sixteenth import prior_held
   held=prior_held(held);
   self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith(('mnd13.','mnd14.','mnd15.','mnd16.'))]),'d527b96e2409701733db12e5b3aebe8736063a056525c066ad22ed37320b205c')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-13']['mention_telemetry']['canonical_targets_scanned'],255)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-13']['mention_telemetry']['canonical_targets_scanned'],263)
   rules=FINGERPRINT_RULES['mnd-13'];self.assertEqual(len(rules),15)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd13.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),139)

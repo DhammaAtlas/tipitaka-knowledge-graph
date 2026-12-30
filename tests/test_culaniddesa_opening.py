@@ -16,7 +16,7 @@ def prior_graph(g):
     for k in ('anchors','record_metadata'):out[k]={ref:v for ref,v in g[k].items() if not ref.startswith('nc1.')}
     out['collections']={k:v for k,v in g['collections'].items() if k!='nc'}
     return out
-def prior_held(rows):return [e for e in rows if not e['sutta_ref'].startswith(('nc1.','nc2.'))]
+def prior_held(rows):return [e for e in __import__('test_ontology_eighteenth').prior_held(rows) if not e['sutta_ref'].startswith(('nc1.','nc2.'))]
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 class CulaniddesaOpeningTests(unittest.TestCase):
  @classmethod
@@ -42,7 +42,7 @@ class CulaniddesaOpeningTests(unittest.TestCase):
     edges={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('nc1.')}
     for k,(scope,sha) in rules.items():
       e=edges[k];self.assertEqual(fingerprint(rows[k[0]]),sha);self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS);self.assertTrue(e['editorial_conditions'])
-    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc']['mention_telemetry']['canonical_targets_scanned'],255)
+    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc']['mention_telemetry']['canonical_targets_scanned'],263)
  def test_proper_names_and_ambiguous_senses_are_held(self):
     from ontology_headwords import SENSE_OVERLAP
     h=json.loads((ROOT/'graph/needs_review.json').read_text())

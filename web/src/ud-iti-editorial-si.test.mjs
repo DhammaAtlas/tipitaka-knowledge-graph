@@ -86,11 +86,22 @@ const verifiedAdditions={
         "A trainee attending wisely is described as cultivating wholesome qualities. The discourse identifies wise attention as helpful in training rather than a sole guarantee."
       ],
       "status": "verified"
+    },
+    {
+      "source_id": "insight",
+      "target_id": "denigration",
+      "relation_type": "quells",
+      "sutta_ref": "iti5#s04",
+      "editorial_scope": "The verse describes insight practitioners who fully understand and abandon denigration; the claim is limited to that practice.",
+      "editorial_conditions": [
+        "The verse describes insight practitioners who fully understand and abandon denigration; the claim is limited to that practice."
+      ],
+      "status": "verified"
     }
   ]
 };
 
-test('Udāna and Itivuttaka: all 80 verified contextual notes and qualifiers have exact-key Sinhala renderings',async()=>{
+test('Udāna and Itivuttaka: all 81 verified contextual notes and qualifiers have exact-key Sinhala renderings',async()=>{
  const expectations={ud:35,iti:38}; // immutable prior-release counts
  const key=e=>JSON.stringify([e.source_id,e.relation_type,e.target_id,e.sutta_ref,e.editorial_scope,e.editorial_conditions??[]]);
  const verifiedKeys=new Set();
@@ -106,8 +117,9 @@ test('Udāna and Itivuttaka: all 80 verified contextual notes and qualifiers hav
   const included=priorOrCurrent.filter(e=>known.has(key(e)));
   // Each separately released cohort must be present wholly or not yet mirrored.
   const ninth=added.filter(e=>['liberation_mind','rebirth'].includes(e.target_id));
-  const eighth=added.filter(e=>!ninth.includes(e));
-  for(const cohort of [eighth,ninth]){const keys=new Set(cohort.map(key));const present=included.filter(e=>keys.has(key(e)));assert.ok(present.length===0||present.length===cohort.length,'no partial release cohort');if(present.length)assert.deepEqual(present.map(key).sort(),cohort.map(key).sort());}
+  const eighteenth=added.filter(e=>e.sutta_ref==='iti5#s04'&&e.source_id==='insight'&&e.target_id==='denigration'&&e.relation_type==='quells');
+  const eighth=added.filter(e=>!ninth.includes(e)&&!eighteenth.includes(e));
+  for(const cohort of [eighth,ninth,eighteenth]){const keys=new Set(cohort.map(key));const present=included.filter(e=>keys.has(key(e)));assert.ok(present.length===0||present.length===cohort.length,'no partial release cohort');if(present.length)assert.deepEqual(present.map(key).sort(),cohort.map(key).sort());}
   const claims=[...prior,...added];
   if(graph){
    const current=graph.edges.filter(e=>e.status==='verified'&&e.sutta_ref?.startsWith(id)&&e.editorial_scope&&!Object.hasOwn(fifteenthScopesSi,e.editorial_scope)&&!Object.hasOwn(sixteenthScopesSi,e.editorial_scope));

@@ -37,9 +37,9 @@ class SixteenthOntologyTests(unittest.TestCase):
         self.assertEqual(digest(pre_sixteenth_graph(self.g)),'46c7542a0b34ec1165d90c360da8cc8cb64101b6bfe254c4feff01cf7305cc04')
         self.assertEqual(digest(prior_held(self.held)),'0658d0f875be5fa607b858bce221fcecc46c38523d4184fa62bea2fdd9d09bf8')
         self.assertEqual(len(self.g['anchors']),17355+77)
-        self.assertEqual(len(CANONICAL_TERMS),255)
+        self.assertEqual(len(CANONICAL_TERMS),263)
         self.assertEqual(len(self.report['collections']),107+1)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==255 for c in self.report['collections'].values()))
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==263 for c in self.report['collections'].values()))
     def test_bilingual_pairs_and_negation_controls(self):
         for k in IDS:
             edges=[e for e in self.g['edges'] if e['target_id']==k and e['relation_type']=='mentions']

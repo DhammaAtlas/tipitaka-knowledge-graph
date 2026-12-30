@@ -7416,6 +7416,134 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "eighteenth-search-resentment",
+      "tool": "search_concepts",
+      "args": {
+        "query": "upanaha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "resentment"
+      }
+    },
+    {
+      "id": "eighteenth-search-denigration",
+      "tool": "search_concepts",
+      "args": {
+        "query": "makkha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "denigration"
+      }
+    },
+    {
+      "id": "eighteenth-search-rivalry",
+      "tool": "search_concepts",
+      "args": {
+        "query": "palasa"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "rivalry"
+      }
+    },
+    {
+      "id": "eighteenth-search-deceit",
+      "tool": "search_concepts",
+      "args": {
+        "query": "maya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "deceit"
+      }
+    },
+    {
+      "id": "eighteenth-search-hypocrisy",
+      "tool": "search_concepts",
+      "args": {
+        "query": "satheyya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "hypocrisy"
+      }
+    },
+    {
+      "id": "eighteenth-search-obstinacy",
+      "tool": "search_concepts",
+      "args": {
+        "query": "thambha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "obstinacy"
+      }
+    },
+    {
+      "id": "eighteenth-search-contentiousness",
+      "tool": "search_concepts",
+      "args": {
+        "query": "sarambha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "contentiousness"
+      }
+    },
+    {
+      "id": "eighteenth-search-arrogance",
+      "tool": "search_concepts",
+      "args": {
+        "query": "atimana"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "arrogance"
+      }
+    },
+    {
+      "id": "eighteenth-path-buddha-resentment",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "buddha",
+        "to_concept": "resentment",
+        "collection": "mnd-16",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "buddha",
+          "quells",
+          "resentment",
+          "mnd16.3#s08"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "eighteenth-path-insight-denigration",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "insight",
+        "to_concept": "denigration",
+        "collection": "iti",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "insight",
+          "quells",
+          "denigration",
+          "iti5#s04"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

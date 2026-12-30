@@ -38,7 +38,7 @@ class PurabhedaTests(unittest.TestCase):
  def test_claims_and_prior(self):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());old=pre_purabheda_graph(g)
   self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'652b60027da714087bab5321c7feb5818b38c6b9f6b84407cbf0adc551e901b8')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-10']['mention_telemetry']['canonical_targets_scanned'],255)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-10']['mention_telemetry']['canonical_targets_scanned'],263)
   rules=FINGERPRINT_RULES['mnd-10'];self.assertEqual(len(rules),12)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd10.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),119)

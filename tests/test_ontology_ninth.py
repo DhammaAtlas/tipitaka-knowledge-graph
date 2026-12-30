@@ -34,8 +34,8 @@ class NinthOntologyTests(unittest.TestCase):
         self.assertEqual(len(g['anchors']),15634)
         self.assertEqual(hashlib.sha256((json.dumps(g,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'34fc7e325e03f61730e2133ac5d42204270111f18d3a3f0f5ab65f29b52f84be')
     def test_new_lexical_pairs(self):
-        self.assertEqual(len(CANONICAL_TERMS),255)
-        self.assertEqual(self.report['node_tiers'],{'canonical':255,'contextual_phrase':82})
+        self.assertEqual(len(CANONICAL_TERMS),263)
+        self.assertEqual(self.report['node_tiers'],{'canonical':263,'contextual_phrase':82})
         for k,expected in EXPECTED.items():
             actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('mnd1.','mnd2.','mnd3.','mnd4.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
             nc={"full_understanding":{"nc1.8#s06","nc1.8#s07"},"restraint":{"nc1.2#s03","nc1.2#s04"}}.get(k,set())

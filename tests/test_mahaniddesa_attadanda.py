@@ -39,7 +39,7 @@ class AttadandaTests(unittest.TestCase):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());self.assertEqual(digest(pre_attadanda_graph(g)),'2897f6caabf7945a718b792ae423f3a913ca669633252b2c9fe086158611c773')
   held=json.loads((ROOT/'graph/needs_review.json').read_text());from test_ontology_seventeenth import prior_held
   self.assertEqual(digest([e for e in prior_held(held) if not e['sutta_ref'].startswith(('mnd15.','mnd16.'))]),'9caf5c3cf2313856dcac244f44b9a36589124e9ad60cca47b36331ecc15bb54f')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-15']['mention_telemetry']['canonical_targets_scanned'],255)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-15']['mention_telemetry']['canonical_targets_scanned'],263)
   rules=FINGERPRINT_RULES['mnd-15'];self.assertEqual(len(rules),14)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd15.')};self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),174)
   for k,(scope,sha) in rules.items():
@@ -48,6 +48,6 @@ class AttadandaTests(unittest.TestCase):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());held=json.loads((ROOT/'graph/needs_review.json').read_text())
   from ontology_headwords import SENSE_OVERLAP
   expected={pair for pair in SENSE_OVERLAP if pair[0].startswith('mnd15.')}
-  self.assertEqual(len(expected),10)
+  self.assertEqual(len(expected),11)
   self.assertFalse(expected&{(e['sutta_ref'],e['target_id']) for e in g['edges'] if e['relation_type']=='mentions'})
   self.assertEqual(expected,{(e['sutta_ref'],e['target_id']) for e in held if e['sutta_ref'].startswith('mnd15.') and e['review_reason']=='reviewed_lexical_sense_overlap'})

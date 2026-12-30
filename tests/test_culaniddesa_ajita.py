@@ -8,6 +8,8 @@ from source_ranges import verify_source_ranges
 from extract_graph import FINGERPRINT_RULES,CANONICAL_TERMS
 from reviewed_semantics import fingerprint
 def prior_graph(g):
+    from test_ontology_eighteenth import prior_graph as pre_eighteenth
+    g=pre_eighteenth(g)
     out=dict(g);out['nodes']=[n for n in g['nodes'] if not n['id'].startswith('nc2')]
     out['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('nc2.')]
     for k in ('anchors','record_metadata'):out[k]={ref:v for ref,v in g[k].items() if not ref.startswith('nc2.')}
@@ -29,19 +31,19 @@ class AjitaTests(unittest.TestCase):
  def test_prior_and_semantics(self):
     g=json.loads((ROOT/'graph/verified_graph.json').read_text());h=json.loads((ROOT/'graph/needs_review.json').read_text())
     self.assertEqual(digest(prior_graph(g)),'32d33dc9bfa54eae341ed556dd691223f50a92e9a430d7521df53652018056ff')
-    self.assertEqual(digest([e for e in h if not e['sutta_ref'].startswith('nc2.')]),'4e14340a6df333f495032fd59b3efc557668cff72b750c7c2bf2fc9eb8ba5c24')
+    self.assertEqual(digest([e for e in __import__('test_ontology_eighteenth').prior_held(h) if not e['sutta_ref'].startswith('nc2.')]),'4e14340a6df333f495032fd59b3efc557668cff72b750c7c2bf2fc9eb8ba5c24')
     rows={r['id']:r for r in self.result['segments']};rules=FINGERPRINT_RULES['nc-1'];self.assertEqual(len(rules),16)
     es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('nc2.')}
     for k,(scope,sha) in rules.items():
       e=es[k];self.assertEqual(fingerprint(rows[k[0]]),sha);self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS);self.assertTrue(e['editorial_conditions']);self.assertNotIn((k[0],k[2],k[1],k[3]),es)
-    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-1']['mention_telemetry']['canonical_targets_scanned'],255)
+    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-1']['mention_telemetry']['canonical_targets_scanned'],263)
 
  def test_full_targeted_mention_partition(self):
     g=json.loads((ROOT/'graph/verified_graph.json').read_text());h=json.loads((ROOT/'graph/needs_review.json').read_text())
     expected=json.loads((ROOT/'tests/fixtures/nc_ajita_mention_refs.json').read_text())
     actual={}
     for status,es in [('verified',g['edges']),('quarantined',h)]:
-      es=[e for e in es if e['relation_type']=='mentions' and e['sutta_ref'].startswith('nc2.')]
+      es=[e for e in es if e['relation_type']=='mentions' and e['sutta_ref'].startswith('nc2.') and e['target_id'] not in __import__('test_ontology_eighteenth').IDS]
       actual[status]={k:sorted(e['sutta_ref'] for e in es if e['target_id']==k) for k in sorted({e['target_id'] for e in es})}
     self.assertEqual(actual,expected)
     self.assertEqual(sum(map(len,actual['verified'].values())),224)

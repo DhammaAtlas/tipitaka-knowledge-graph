@@ -33,9 +33,9 @@ class SeventeenthOntologyTests(unittest.TestCase):
         self.assertEqual(digest(pre_seventeenth_graph(self.g)),'35296335e181d09ce1bdfc99755da9053109f2faf185b690a42e76b948b56a04')
         self.assertEqual(digest(prior_held(self.held)),'097b739cd014dbbb0446ee449471ad39edd7379b8c04323b6432fda912ad29e0')
         self.assertEqual(len(self.g['anchors']),17355+77)
-        self.assertEqual(len(CANONICAL_TERMS),255)
+        self.assertEqual(len(CANONICAL_TERMS),263)
         self.assertEqual(len(self.report['collections']),107+1)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==255 for c in self.report['collections'].values()))
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==263 for c in self.report['collections'].values()))
     def test_bilingual_mentions_and_held_shortened_lists(self):
         for k in IDS:
             edges=[e for e in self.g['edges'] if e['relation_type']=='mentions' and e['target_id']==k]
