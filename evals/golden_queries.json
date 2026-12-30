@@ -7591,6 +7591,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "nc-punnaka-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc4.1#s01",
+        "collection": "nc-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc4.1#s01",
+        "anchor": "kn-nc/50-2"
+      }
+    },
+    {
+      "id": "nc-punnaka-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc4.6#s12",
+        "collection": "nc-3"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc4.6#s12",
+        "anchor": "kn-nc/65-3"
+      }
+    },
+    {
+      "id": "nc-punnaka-directed-craving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "feeling",
+        "to_concept": "tanha",
+        "collection": "nc-3",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "feeling",
+          "conditions",
+          "tanha",
+          "nc4.1#s05"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

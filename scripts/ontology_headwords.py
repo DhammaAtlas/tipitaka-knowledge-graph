@@ -371,3 +371,6 @@ SENSE_OVERLAP.update({pair:"reviewed_lexical_sense_overlap" for pair in [('bv2#s
 SENSE_OVERLAP.update({(ref,'metta'):'reviewed_lexical_sense_overlap' for ref in (
  'nc3.1#s03','nc3.2#s01','nc3.2#s04')})
 SENSE_OVERLAP[('nc3.3#s07','sangha')]='reviewed_lexical_sense_overlap'
+# Puṇṇaka exposition: accomplished caste/lineage in the description of gifts'
+# recipients is not the dependent-origination meaning of birth.
+SENSE_OVERLAP[('nc4.4#s05','jati')]='reviewed_lexical_sense_overlap'

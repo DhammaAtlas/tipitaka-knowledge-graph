@@ -9,9 +9,9 @@ from reviewed_semantics import fingerprint
 IDS=set('resentment denigration rivalry deceit hypocrisy obstinacy contentiousness arrogance'.split())
 CLAIMS={('mnd16.3#s08','buddha',k,'quells') for k in IDS}|{('iti5#s04','insight','denigration','quells')}
 def prior_held(rows):
-    return [e for e in rows if not ({e['source_id'],e['target_id']}&IDS) and not e['sutta_ref'].startswith('nc3.')]
+    return [e for e in rows if not ({e['source_id'],e['target_id']}&IDS) and not e['sutta_ref'].startswith(('nc4.','nc3.'))]
 def prior_graph(g):
-    return {**g,'nodes':[n for n in g['nodes'] if n['id'] not in IDS and not n['id'].startswith('nc3')],'edges':prior_held(g['edges']),'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith('nc3.')},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith('nc3.')},'collections':{k:v for k,v in g['collections'].items() if k!='nc-2'}}
+    return {**g,'nodes':[n for n in g['nodes'] if n['id'] not in IDS and not n['id'].startswith(('nc4','nc3'))],'edges':prior_held(g['edges']),'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith(('nc4.','nc3.'))},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith(('nc4.','nc3.'))},'collections':{k:v for k,v in g['collections'].items() if k not in {'nc-3','nc-2'}}}
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 class EighteenthOntologyTests(unittest.TestCase):
     @classmethod
@@ -23,7 +23,7 @@ class EighteenthOntologyTests(unittest.TestCase):
     def test_exact_v170_projection(self):
         self.assertEqual(digest(prior_graph(self.g)),'3d67a4a6b04ac2f2ded3a42fb2d48e1ae39203b0178c22aa05432a971e20069e')
         self.assertEqual(digest(prior_held(self.held)),'4959f8794f7fce8a9076cf1d5285e0850ddf9c83f11d675e085dade7579feba7')
-        self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k!='culaniddesa_tissametteyya'}),'27acfdcedfc7d64b5bbe010baba5afe594869c9081e69749468778dbd6c0cbb8')
+        self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k not in {'culaniddesa_tissametteyya','culaniddesa_punnaka'}}),'27acfdcedfc7d64b5bbe010baba5afe594869c9081e69749468778dbd6c0cbb8')
         self.assertEqual(len(CANONICAL_TERMS),263)
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==263 for c in self.report['collections'].values()))
     def test_attestation_and_negative_context(self):
@@ -43,7 +43,7 @@ class EighteenthOntologyTests(unittest.TestCase):
         expected=json.loads((ROOT/'tests/fixtures/ontology_eighteenth_mention_refs.json').read_text())
         observed={}
         for status,es in [('verified',self.g['edges']),('quarantined',self.held)]:
-            observed[status]={k:sorted(e['sutta_ref'] for e in es if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith('nc3.')) for k in sorted(IDS)}
+            observed[status]={k:sorted(e['sutta_ref'] for e in es if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('nc4.','nc3.'))) for k in sorted(IDS)}
         self.assertEqual(observed,expected)
         self.assertEqual(sum(map(len,observed['verified'].values())),186)
         self.assertEqual(sum(map(len,observed['quarantined'].values())),148)
