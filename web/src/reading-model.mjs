@@ -1,3 +1,4 @@
+import {pvFinalScopesSi} from './pv-final-editorial-si.mjs';
 import {seventeenthScopesSi} from './ontology-seventeenth-editorial-si.mjs';
 import {sixteenthScopesSi} from './ontology-sixteenth-editorial-si.mjs';
 import {fifteenthScopesSi} from './ontology-fifteenth-editorial-si.mjs';
@@ -233,6 +234,7 @@ const scopesSi=Object.freeze({
   ...thigThirdScopesSi,
   ...thigFinalScopesSi,
   ...pvFirstScopesSi,
+  ...pvFinalScopesSi,
   ...snpKhpScopesSi,
   ...udItiScopesSi,
   ...khandahalaScopesSi,

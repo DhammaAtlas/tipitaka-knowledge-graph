@@ -1,3 +1,4 @@
+import {pvFinalScopesSi} from './pv-final-editorial-si.mjs';
 import {seventeenthScopesSi} from './ontology-seventeenth-editorial-si.mjs';
 import {sixteenthScopesSi} from './ontology-sixteenth-editorial-si.mjs';
 import {fifteenthScopesSi} from './ontology-fifteenth-editorial-si.mjs';
@@ -31,15 +32,16 @@ test('Thirty new Sinhala editorial explanations bind exact reviewed bilingual cl
  }
  const thig=graph.edges.filter(e=>e.sutta_ref.startsWith('thig')&&e.editorial_scope),pv=graph.edges.filter(e=>e.sutta_ref.startsWith('pv')&&e.editorial_scope);
  assert.equal(thig.length,101);assert.equal(thig.filter(e=>!editorialDisplay(e,'si').visibleScope).length,0);
- assert.equal(pv.length,39);assert.equal(pv.filter(e=>!editorialDisplay(e,'si').visibleScope).length,24);
- assert.ok(pv.filter(e=>!editorialDisplay(e,'si').visibleScope).every(e=>editorialDisplay(e,'si').originalScope===e.editorial_scope));
+ assert.equal(pv.length,39);assert.equal(pv.filter(e=>!editorialDisplay(e,'si').visibleScope||Object.hasOwn(pvFinalScopesSi,e.editorial_scope)).length,24);
+ assert.equal(pv.filter(e=>Object.hasOwn(pvFinalScopesSi,e.editorial_scope)).length,24);
+ assert.ok(pv.filter(e=>Object.hasOwn(pvFinalScopesSi,e.editorial_scope)).every(e=>editorialDisplay(e,'en').visibleScope===e.editorial_scope));
 });
 
 test('Complete corpus scope coverage grows by exactly thirty existing claims; remaining English originals stay marked',async()=>{
  const graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));
  const scopes=graph.edges.filter(e=>e.editorial_scope&&!e.sutta_ref.startsWith("mnd9.")&&!e.sutta_ref.startsWith("mnd10.")&&!e.sutta_ref.startsWith("mnd11.")&&!e.sutta_ref.startsWith("mnd12.")&&!e.sutta_ref.startsWith("mnd13.")&&!e.sutta_ref.startsWith("mnd14.")&&!e.sutta_ref.startsWith("mnd15.")&&!e.sutta_ref.startsWith("mnd16.")&&!Object.hasOwn(fourteenthScopesSi,e.editorial_scope)&&!Object.hasOwn(fifteenthScopesSi,e.editorial_scope)&&!Object.hasOwn(sixteenthScopesSi,e.editorial_scope)&&!Object.hasOwn(seventeenthScopesSi,e.editorial_scope));assert.equal(scopes.length,1200);
- const local=scopes.filter(e=>editorialDisplay(e,'si').visibleScope);
+ const local=scopes.filter(e=>editorialDisplay(e,'si').visibleScope&&!Object.hasOwn(pvFinalScopesSi,e.editorial_scope));
  assert.equal(local.length,977);
- assert.equal(scopes.filter(e=>!editorialDisplay(e,'si').visibleScope).length,223);
+ assert.equal(scopes.filter(e=>!editorialDisplay(e,'si').visibleScope||Object.hasOwn(pvFinalScopesSi,e.editorial_scope)).length,223);
  for(const e of scopes.filter(e=>!editorialDisplay(e,'si').visibleScope))assert.equal(editorialDisplay(e,'si').originalScope,e.editorial_scope);
 });

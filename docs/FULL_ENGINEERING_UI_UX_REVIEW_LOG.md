@@ -791,3 +791,5 @@ Both persistent-scene and zero-burst search PRs are deployed; complete native, n
 ### 29 December 2026 — Comparison dossier and bilingual quality (v164 candidate)
 
 See [comparison dossier review](COMPARISON_DOSSIER_REVIEW.md). Indexed vs currently available evidence is explicit in all three languages; four pending chapter actions with a complete opt-in disclosure. Local same-input dossier model median 5153.08→4173.07 ms (1.23×), 1458 exact parity checks. 2,327 sole-prefix and 71 mixed advisory quarantine hints; no changes to graph or held inventory. Deployment status is recorded in the verified queue only after gates.
+
+- 30 December 2026 (candidate): [Petavatthu final editorial review](PETAVATTHU_FINAL_EDITORIAL_REVIEW.md). Sinhala editorial explanations 15/39 → 39/39, overall 1127/1350 → 1151/1350; 199 remain. All 951 held Petavatthu mentions unchanged and six triaged without promotion. No corpus, source, graph, receipt or MCP changes. Pending release gates.

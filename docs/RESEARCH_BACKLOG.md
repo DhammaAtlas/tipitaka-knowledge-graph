@@ -29,3 +29,5 @@
 - 214-concept release completed. Next rotation slot is bounded bilingual UX/quality; keep kn-mn-9 pending until the UX release passes all gates. No corpus additions in this ontology slot.
 
 - Therīgāthā Sinhala scopes complete; 24 Petavatthu and 223 overall remain. Prioritize sacca prefix hints only for human/context review, not promotion. Return to earliest corpus unit kn-mn-9 in rotation 0.
+
+- 30 December 2026 (candidate): [Petavatthu final editorial review](PETAVATTHU_FINAL_EDITORIAL_REVIEW.md). Sinhala editorial explanations 15/39 → 39/39, overall 1127/1350 → 1151/1350; 199 remain. All 951 held Petavatthu mentions unchanged and six triaged without promotion. No corpus, source, graph, receipt or MCP changes. Pending release gates.

@@ -76,3 +76,5 @@ The browser locator wire format preserves receipt order, range metadata and exte
 - 2026-12-29 command-search candidate: bounded normalization-aware query narrowing, 18,330 entries, 312 exact ordered multilingual parity checks, 1.26× mixed CPU-search speedup; unchanged corpus and provenance. [Review](COMMAND_SEARCH_CACHE_REVIEW.md). Pending release gates.
 
 - 29 December 2026: [Seventeenth ontology expansion](ONTOLOGY_255_REVIEW.md), 12 new canonical headwords; 42 paired lexical attestations and 12 scoped claims; 19 single-language candidates held. No new corpus leaf or anchor. Candidate is pending full release gates.
+
+- 30 December 2026 (candidate): [Petavatthu final editorial review](PETAVATTHU_FINAL_EDITORIAL_REVIEW.md). Sinhala editorial explanations 15/39 → 39/39, overall 1127/1350 → 1151/1350; 199 remain. All 951 held Petavatthu mentions unchanged and six triaged without promotion. No corpus, source, graph, receipt or MCP changes. Pending release gates.

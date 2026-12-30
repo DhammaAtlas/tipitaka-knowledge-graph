@@ -1,0 +1,27 @@
+// Reviewed Sinhala editorial explanations only, not canonical text translations.
+export const pvFinalScopesSi=Object.freeze({
+  "The verse contrasts the great fruit of even a small service to people of virtue and good qualities.": "සිල්වත් ගුණවත් අයට කරන උපකාරය සුළු වුවත් එහි ඵලය මහත් බව ගාථාවෙහි අවධාරණය කෙරේ.",
+  "The stanza says donors who give discerningly go to a heavenly destination.": "නුවණින් විමසා දන් දෙන දායකයන් සුගතියකට යන බව ගාථාව කියයි.",
+  "The woman recounts giving thread to a renounced monk when asked.": "ඉල්ලූ විට පැවිදි භික්ෂුවකට නූල් දුන් බව කාන්තාව විස්තර කරයි.",
+  "Ubbarī is described as cultivating loving-kindness and reaching the Brahmā world.": "උබ්බරී මෙත් සිත වඩා බඹලොවට පැමිණි බව මෙහි විස්තර කෙරේ.",
+  "The narrator locates generous donors in heaven.": "ත්‍යාගශීලී දායකයන් දෙව්ලොව සිටින බව කථකයා දක්වයි.",
+  "The stanza associates happiness in this world and the next with having made merit.": "පින් කිරීම මෙලොව සහ පරලොව සැප සමඟ ගාථාව සම්බන්ධ කරයි.",
+  "The narrator attributes the relatives’ rebirth among the departed to harmful deeds.": "ඥාතීන් ප්‍රේතයන් අතර උපත ලැබීම ඔවුන්ගේ හානිකර ක්‍රියාවලට කථකයා සම්බන්ධ කරයි.",
+  "The elder invites the Saṅgha, gives, and dedicates the offering to his family.": "තෙරුන් වහන්සේ සංඝයාට ආරාධනා කර දානය පිරිනමා එහි පින තම පවුලේ අයට අනුමෝදන් කරති.",
+  "The story links the young man’s deeds to his rebirth in the deity’s company.": "තරුණයාගේ ක්‍රියා හා දෙවඟන ඇසුරෙහි ඔහු ලැබූ උපත කථාව සම්බන්ධ කරයි.",
+  "The narrated relief follows the mother’s gift and dedication to her daughter.": "මව දන් දී දියණියට පින් අනුමෝදන් කිරීමෙන් පසු දියණියට ලැබුණු සහනය කථාවේ දැක්වේ.",
+  "The discerning lay friend compassionately guides the hunter to practise restraint.": "නුවණැති ගිහි මිතුරා දඩයක්කරුට සංවරය පුහුණු කිරීමට කරුණාවෙන් මඟ පෙන්වයි.",
+  "The monk recommends abstaining from killing to one who wishes for future happiness.": "අනාගත සැප කැමැති කෙනකුට ප්‍රාණඝාතයෙන් වැළකෙන ලෙස භික්ෂුව උපදෙස් දෙයි.",
+  "The hunter says those who practise diligently in the Buddha’s teaching attain the unconditioned.": "බුද්ධ ශාසනයෙහි උනන්දුවෙන් පුහුණු වන අය අසංස්කෘත ධර්මයට පැමිණෙන බව දඩයක්කරු පවසයි.",
+  "The spirit foretells an unfortunate rebirth for the wrongdoer.": "වරද කළ තැනැත්තා දුගතියක උපත ලබන බව අමනුෂ්‍ය කථිකයා පුරෝකථනය කරයි.",
+  "The speaker connects good and bad deeds with differing rebirth destinations.": "යහපත් හා අයහපත් ක්‍රියා වෙනස් පුනර්භව ගති සමඟ කථිකයා සම්බන්ධ කරයි.",
+  "The speaker describes the arahant Kappinaka as virtuous.": "කප්පිනක රහතන් වහන්සේ සිල්වත් අයකු ලෙස කථිකයා විස්තර කරයි.",
+  "The spirit recommends undertaking a form of virtue described as yielding happiness.": "සැප විපාක දෙන බව විස්තර කළ ශීලයක් සමාදන් වීමට අමනුෂ්‍ය කථිකයා උපදෙස් දෙයි.",
+  "Offering food and drink to virtuous monks is said to grow merit.": "සිල්වත් භික්ෂූන්ට ආහාරපාන පිදීමෙන් පින වැඩෙන බව කියයි.",
+  "The spirit describes diligent wholesome conduct as a way out of suffering in hell.": "අප්‍රමාදී කුසල හැසිරීම නිරා දුකින් මිදීමට මඟක් ලෙස අමනුෂ්‍ය කථිකයා විස්තර කරයි.",
+  "The speaker says that after hearing the teaching he took up specific ethical restraints.": "දහම ඇසීමෙන් පසු නිශ්චිත ශීල සංවරයන් සමාදන් වූ බව කථිකයා කියයි.",
+  "The speaker attributes the suffering he expects to his harmful deeds.": "තමා අපේක්ෂා කරන දුක තම හානිකර ක්‍රියාවල ඵලයක් ලෙස කථිකයා දක්වයි.",
+  "The stanza presents the noble eightfold path as reaching the Deathless.": "අමෘතය කරා පැමිණීමේ මඟ ලෙස ආර්ය අෂ්ටාංගික මාර්ගය ගාථාව ඉදිරිපත් කරයි.",
+  "The noble Saṅgha is described as endowed with wisdom and virtue.": "ආර්ය සංඝයා ප්‍රඥාවෙන් හා ශීලයෙන් යුක්ත ලෙස විස්තර කෙරේ.",
+  "The speaker recommends giving as leading to well-being in both worlds.": "මෙලොව පරලොව දෙකෙහි යහපතට මඟක් ලෙස දන් දීමට කථිකයා උපදෙස් දෙයි."
+});
