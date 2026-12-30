@@ -8,13 +8,15 @@ from source_ranges import verify_source_ranges
 from extract_graph import FINGERPRINT_RULES,CANONICAL_TERMS
 from reviewed_semantics import fingerprint
 def prior_graph(g):
+    from test_culaniddesa_ajita import prior_graph as pre_ajita
+    g=pre_ajita(g)
     out=dict(g)
     out['nodes']=[n for n in g['nodes'] if not n['id'].startswith('nc1')]
     out['edges']=[e for e in g['edges'] if not e['sutta_ref'].startswith('nc1.')]
     for k in ('anchors','record_metadata'):out[k]={ref:v for ref,v in g[k].items() if not ref.startswith('nc1.')}
     out['collections']={k:v for k,v in g['collections'].items() if k!='nc'}
     return out
-def prior_held(rows):return [e for e in rows if not e['sutta_ref'].startswith('nc1.')]
+def prior_held(rows):return [e for e in rows if not e['sutta_ref'].startswith(('nc1.','nc2.'))]
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 class CulaniddesaOpeningTests(unittest.TestCase):
  @classmethod

@@ -348,3 +348,13 @@ SENSE_OVERLAP.update({(ref,'metta'):'reviewed_lexical_sense_overlap' for ref in 
 SENSE_OVERLAP.update({('nc1.1#s29','jati'):'reviewed_lexical_sense_overlap',
  ('nc1.2#s08','dhamma'):'reviewed_lexical_sense_ambiguous',
  ('nc1.14#s03','dhamma'):'reviewed_lexical_sense_ambiguous'})
+
+# Ajita exposition: lexical sense review is receipt-scoped, never a global
+# synonym change. Kusala here means expertise, not wholesome action.
+SENSE_OVERLAP.update({(ref,'kusala'):'reviewed_lexical_sense_overlap' for ref in
+ ('nc2.8#s11','nc2.8#s12','nc2.8#s13','nc2.8#s14')})
+SENSE_OVERLAP.update({
+ ('nc2.8#s19','sila'):'reviewed_lexical_sense_overlap', # silabbataparāmāsa, not virtue itself
+ ('nc2.2#s02','bala'):'reviewed_lexical_sense_overlap', # folly in ignorance definition
+ ('nc2.8#s11','anatta'):'reviewed_lexical_sense_ambiguous', # Pāli dhammas vs Sinhala formations
+})

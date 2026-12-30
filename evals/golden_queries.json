@@ -7370,6 +7370,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "nc-ajita-first-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc2.1#s01",
+        "collection": "nc-1"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc2.1#s01",
+        "anchor": "kn-nc/26-2"
+      }
+    },
+    {
+      "id": "nc-ajita-last-native-receipt",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc2.8#s22",
+        "collection": "nc-1"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc2.8#s22",
+        "anchor": "kn-nc/43-5"
+      }
+    },
+    {
+      "id": "nc-ajita-directed-feeling-craving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "feeling",
+        "to_concept": "tanha",
+        "collection": "nc-1",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "feeling",
+          "conditions",
+          "tanha",
+          "nc2.4#s07"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

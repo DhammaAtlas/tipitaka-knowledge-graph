@@ -176,6 +176,7 @@ FINGERPRINT_RULES['thig-6']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startsw
 FINGERPRINT_RULES['thig-7']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig105.')}
 FINGERPRINT_RULES['thig-8-11']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('thig106.')}
 FINGERPRINT_RULES['mnd-2']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('mnd2.')}
+FINGERPRINT_RULES['nc-1']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('nc2.')}
 FINGERPRINT_RULES['nc']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('nc1.')}
 FINGERPRINT_RULES['mnd-16']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('mnd16.')}
 FINGERPRINT_RULES['mnd-15']={k:v for k,v in SEMANTIC_SNP.items() if k[0].startswith('mnd15.')}
@@ -253,7 +254,7 @@ SEGMENT_TEXT['thig-3-4']=SEGMENT_TEXT['thig-5']=SEGMENT_TEXT['thig-6']=SEGMENT_T
 
 SEGMENT_TEXT['jat-22-10']=SEGMENT_TEXT['jat-22-9']=SEGMENT_TEXT['jat-22-8']=SEGMENT_TEXT['jat-22-7']=SEGMENT_TEXT['jat-22-6']=SEGMENT_TEXT['jat-22-5']=SEGMENT_TEXT['jat-22-4']=SEGMENT_TEXT['jat-22-3']=SEGMENT_TEXT['jat-22-2']=SEGMENT_TEXT['jat-22']=SEGMENT_TEXT['jat-21-closing']=SEGMENT_TEXT['jat-21']=SEGMENT_TEXT['jat-20']=SEGMENT_TEXT['jat-19']=SEGMENT_TEXT['jat-18']=SEGMENT_TEXT['jat-17']=SEGMENT_TEXT['jat-16']=SEGMENT_TEXT['jat-15']=SEGMENT_TEXT['jat-14']=SEGMENT_TEXT['jat-13']=SEGMENT_TEXT['jat-12']=SEGMENT_TEXT['jat-11']=SEGMENT_TEXT['jat-10']=SEGMENT_TEXT['jat-9']=SEGMENT_TEXT['jat-8']=SEGMENT_TEXT['jat-7']=SEGMENT_TEXT['jat-6']=SEGMENT_TEXT['jat-5']=SEGMENT_TEXT['jat-4']=SEGMENT_TEXT['jat-3']=SEGMENT_TEXT['jat-2']=SEGMENT_TEXT['jat']=('ජාතක','ජාතක ගාථාව')
 SEGMENT_TEXT['mnd-16']=SEGMENT_TEXT['mnd-15']=SEGMENT_TEXT['mnd-14']=SEGMENT_TEXT['mnd-13']=SEGMENT_TEXT['mnd-12']=SEGMENT_TEXT['mnd-11']=SEGMENT_TEXT['mnd-10']=SEGMENT_TEXT['mnd-9']=SEGMENT_TEXT['mnd-8']=SEGMENT_TEXT['mnd-7']=SEGMENT_TEXT['mnd-6']=SEGMENT_TEXT['mnd-5']=SEGMENT_TEXT['mnd-4']=SEGMENT_TEXT['mnd-3']=SEGMENT_TEXT['mnd-2']=SEGMENT_TEXT['mnd']=('මහානිද්දෙස','මහානිර්දේශ කොටස')
-SEGMENT_TEXT['nc']=('චුල්ලනිද්දෙස','චූලනිර්දේශ කොටස')
+SEGMENT_TEXT['nc-1']=SEGMENT_TEXT['nc']=('චුල්ලනිද්දෙස','චූලනිර්දේශ කොටස')
 SEGMENT_TEXT['cp']=('චරියාපිටක','චරියාපිටක කොටස')
 SEGMENT_TEXT['bv-closing']=SEGMENT_TEXT['bv-22-24']=SEGMENT_TEXT['bv-19-21']=SEGMENT_TEXT['bv-16-18']=SEGMENT_TEXT['bv-13-15']=SEGMENT_TEXT['bv-10-12']=SEGMENT_TEXT['bv-7-9']=SEGMENT_TEXT['bv-4-6']=SEGMENT_TEXT['bv-1-3']=SEGMENT_TEXT['bv']=('බුද්ධවංස','බුද්ධවංශ කොටස')
 SEGMENT_TEXT['pv-4']=SEGMENT_TEXT['pv-3']=SEGMENT_TEXT['pv-2']=SEGMENT_TEXT['pv']=('පෙතවත්ථු','ප්‍රේතවස්තු කොටස')
@@ -282,7 +283,7 @@ def extract_nodes(index):
         for discourse in section.get('suttas',()):
             ref=discourse['id']
             title=discourse.get('english') or f'{pack.label} {ref if pack.ref_prefix else ref[len(pack.id):]}'
-            nodes.append(node(ref,'Sutta',discourse['pali'],discourse['sinhala'],title,('Canonical exposition section, not an independent sutta' if pack.adapter in {'mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16'} else f'Canonical {pack.label} discourse')))
+            nodes.append(node(ref,'Sutta',discourse['pali'],discourse['sinhala'],title,('Canonical exposition section, not an independent sutta' if pack.adapter in {'nc-1','mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16'} else f'Canonical {pack.label} discourse')))
         for row in pack.rows(index):
             ref=row['id']
             ref_number=ref if pack.ref_prefix else ref[len(pack.id):]
@@ -292,9 +293,9 @@ def extract_nodes(index):
             else:
                 pali,si=SEGMENT_TEXT[pack.adapter]
                 title=f"{pack.label} {ref_number.replace('#s',' / segment ')}"
-                if pack.adapter in {'mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16'}:
+                if pack.adapter in {'nc-1','mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16'}:
                     en_role,pi_role,si_role={'root_verse':('root verse','මූලගාථා','මූල ගාථාව'),'quoted_verse':('quoted verse','උදාහටගාථා','උපුටා දැක්වූ ගාථාව'),'quoted_prose':('quoted prose','උදාහටපාඨො','උපුටා දැක්වූ ඡේදය'),'exposition':('exposition','නිද්දෙසො','නිර්දේශය')}[row['passage_role']]
-                    nodes.append(node(ref,'Segment',f'{pali} {pi_role}',f'{si} · {si_role}',f'{title} · {en_role}',f'Mahāniddesa {en_role}; exact native bilingual passage, not an independent discourse'))
+                    nodes.append(node(ref,'Segment',f'{pali} {pi_role}',f'{si} · {si_role}',f'{title} · {en_role}',f'{"Cūḷaniddesa" if pack.adapter=="nc-1" else "Mahāniddesa"} {en_role}; exact native bilingual passage, not an independent discourse'))
                     continue
                 nodes.append(node(ref,'Segment',f'{pali} පාඨභාගො',si,title,
                                   ('One exact aligned BJT passage; multiple source rows may share one translation'

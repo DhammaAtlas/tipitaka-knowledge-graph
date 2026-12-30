@@ -76,7 +76,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertIn(('mnd2.4#s16','sense_bases'),accepted)
         self.assertIn(('mnd4.5#s06','sense_bases'),accepted)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['total_exact_receipts'],17355)
+        self.assertEqual(report['total_exact_receipts'],17355+77)
         self.assertEqual(report['node_tiers']['canonical'],255)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
@@ -110,7 +110,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         report=json.loads((ROOT/'graph/verification_report.json').read_text())
         graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
         targets=report['ontology_headword_coverage']['targets']
-        expected={'identity_view': 2, 'attachment_to_rites': 1, 'i_am_conceit': 3, 'conceit': 23, 'sensual_lust': 17, 'restlessness': 3, 'mindfulness_of_breath': 3, 'mindfulness_foundations': 7, 'bases_of_spiritual_power': 4, 'emptiness': 5, 'signlessness': 7, 'right_endeavour': 2}
+        expected={'identity_view': 2+1, 'attachment_to_rites': 1, 'i_am_conceit': 3, 'conceit': 23+2, 'sensual_lust': 17, 'restlessness': 3, 'mindfulness_of_breath': 3, 'mindfulness_foundations': 7, 'bases_of_spiritual_power': 4, 'emptiness': 5, 'signlessness': 7, 'right_endeavour': 2}
         actual={k:sum(v['verified'] for b,v in targets[k]['by_collection'].items() if b not in ('mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16')) for k in expected}
         self.assertEqual(actual,expected)
         accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
@@ -150,7 +150,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
         expected=[('ud5.5#s23','five_faculties'),('ud5.5#s23','five_powers'),('snp1.1#s17','five_hindrances'),('dhp178','stream_entry'),('ud5.5#s24','once_returning'),('iti1#s02','non_returning'),('ud8.3#s03','unconditioned'),('dhp242','miserliness'),('iti17#s02','good_friendship'),('khp2#s01','training_precepts'),('vv7.10#s41','higher_virtue'),('thag10.7#s05','higher_mind')]
         self.assertLessEqual(set(expected),accepted)
-        counts={'five_faculties':1,'five_powers':1,'five_hindrances':3,'stream_entry':6,'once_returning':5,'non_returning':9,'unconditioned':11,'miserliness':12,'good_friendship':10,'training_precepts':29,'higher_virtue':2,'higher_mind':1}
+        counts={'five_faculties':1,'five_powers':1,'five_hindrances':3,'stream_entry':6,'once_returning':5,'non_returning':9,'unconditioned':11,'miserliness':12+1,'good_friendship':10,'training_precepts':29,'higher_virtue':2,'higher_mind':1}
         self.assertEqual({k:sum(v['verified'] for b,v in report['ontology_headword_coverage']['targets'][k]['by_collection'].items() if b not in ('mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16')) for k in counts},counts)
         self.assertNotIn(('iti44#s04','five_faculties'),accepted) # physical sense faculties, not spiritual group
         self.assertNotIn(('iti14#s02','five_hindrances'),accepted) # ignorance as single obstruction
