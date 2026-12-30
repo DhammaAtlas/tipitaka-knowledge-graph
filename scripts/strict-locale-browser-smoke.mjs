@@ -272,6 +272,8 @@ try{
  await wait('document.querySelector("[data-book-dossier=dhp] .book-heading-list li")');
  await wait('document.querySelector(".sacred").dataset.inspecting==="true"&&document.querySelector("[data-book-dossier=dhp] h3")?.textContent==="Dhammapada"');
  await wait('(()=>{const e=document.querySelector("[data-book-dossier=dhp]");return e&&getComputedStyle(e).visibility==="visible"&&e.getBoundingClientRect().width>0})()');
+ // The opening transition must keep the visible inspector inside the viewport, too.
+ assert.deepEqual(await viewportBounds(),[]);
  console.log('physical book galaxy and real headings PASS',await evaluate('document.querySelector("[data-book-dossier=dhp] .book-heading-list").children.length'));
  await wait("document.querySelector('.scene').dataset.armillaryView==='portal'&&document.querySelector('.scene').dataset.galaxyFitCommitted==='true'&&Number(document.querySelector('.scene').dataset.bookGlazes)===1&&Number(document.querySelector('.scene').dataset.armillaryRings)===3");
  assert.equal(await evaluate("document.querySelector('.portal-return').textContent"),'← '+t('en','backFullCosmos'));
