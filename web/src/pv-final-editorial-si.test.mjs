@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {editorialDisplay} from './reading-model.mjs';
+import {jatFinalScopesSi} from './jat-final-editorial-si.mjs';
 import {pvFinalScopesSi} from './pv-final-editorial-si.mjs';
 const refs=['pv2.9#s71','pv2.9#s72','pv2.11#s01','pv2.13#s19','pv3.1#s15','pv3.1#s20','pv3.2#s02','pv3.2#s11','pv3.3#s08','pv3.6#s15','pv3.7#s07','pv3.8#s07','pv3.8#s11','pv4.1#s08','pv4.1#s28','pv4.1#s32','pv4.1#s77','pv4.1#s79','pv4.1#s80','pv4.2#s27','pv4.3#s40','pv4.3#s49','pv4.3#s50','pv4.13#s01'];
 test('Final Petavatthu Sinhala explanations bind exactly 24 verified bilingual fingerprinted claims',async()=>{
@@ -29,7 +30,8 @@ test('Petavatthu coverage completes without promoting any unmatched scope',async
  const graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));
  const scopes=graph.edges.filter(e=>e.editorial_scope&&!e.sutta_ref.startsWith('nc1.')&&!e.sutta_ref.startsWith('nc2.')),pv=scopes.filter(e=>e.sutta_ref.startsWith('pv'));
  assert.equal(pv.length,39);assert.ok(pv.every(e=>editorialDisplay(e,'si').visibleScope));
- assert.equal(scopes.length,1359);assert.equal(scopes.filter(e=>editorialDisplay(e,'si').visibleScope).length,1160);
- assert.equal(scopes.filter(e=>!editorialDisplay(e,'si').visibleScope).length,199);
+ assert.equal(scopes.length,1359);assert.equal(scopes.filter(e=>editorialDisplay(e,'si').visibleScope).length,1185);
+ assert.equal(scopes.filter(e=>editorialDisplay(e,'si').visibleScope&&!Object.hasOwn(jatFinalScopesSi,e.editorial_scope)).length,1160);
+ assert.equal(scopes.filter(e=>!editorialDisplay(e,'si').visibleScope).length,174);
  for(const e of scopes.filter(e=>!editorialDisplay(e,'si').visibleScope))assert.equal(editorialDisplay(e,'si').originalScope,e.editorial_scope);
 });
