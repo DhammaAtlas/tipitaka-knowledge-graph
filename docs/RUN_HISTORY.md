@@ -184,3 +184,5 @@
 - 31 December 2026 (candidate): [Vimānavatthu first four collections' editorial review](VIMANAVATTHU_FIRST_EDITORIAL_REVIEW.md). 39 already verified scopes localized to Sinhala, all 38 existing condition translations unchanged. First four physical collections complete 40/40; all corpus 1255/1429 → 1294/1429, 135 pending. Read-only sample of six held items; no promotion. No corpus, graph, receipt, quarantine or MCP changes. Pending release gates.
 
 - 31 December 2026 (candidate): [Mettagū exposition](CULANIDDESA_METTAGU_REVIEW.md). 123 native receipts, 327 bilateral mentions, twelve reviewed semantic claims and 135 structural links; 375 held (366 unmatched, eight proper-name overlaps, one ambiguous birth/origin). Total 35,096 verified links, 1,441 semantic claims, 17,633 receipts, 252 cross-text hubs. Existing release status untouched pending gates.
+
+- 31 December 2026 (candidate): [Dhotaka exposition](CULANIDDESA_DHOTAKA_REVIEW.md). 59 exact bilingual receipts, 129 verified mentions, twelve scoped semantic claims, 67 structural links; 118 held (115 unmatched, three sense overlaps). Pending release gates.

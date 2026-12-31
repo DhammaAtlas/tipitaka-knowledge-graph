@@ -388,3 +388,9 @@ SENSE_OVERLAP.update({(ref,'metta'):'reviewed_lexical_sense_overlap' for ref in 
 # Jātipabhava of dukkha in the root verse can be read as origin rather
 # than the separate doctrinal sense of birth; hold the ambiguous match.
 SENSE_OVERLAP[('nc5.3#s01','jati')]='reviewed_lexical_sense_ambiguous'
+
+# Dhotaka: intelligence (buddhimā) is not the Buddha; touching the
+# deathless is realization language, not the dependent-origination link
+# contact; the rite-and-observance compound is not a virtue attestation.
+SENSE_OVERLAP.update({pair:'reviewed_lexical_sense_overlap' for pair in (
+ ('nc6.2#s04','buddha'),('nc6.5#s03','contact'),('nc6.3#s03','sila'))})

@@ -10,7 +10,7 @@ def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'
 def prior_graph(g):
     from test_ontology_nineteenth import prior_graph as before_nineteenth
     g=before_nineteenth(g)
-    return {**g,'nodes':[n for n in g['nodes'] if not n['id'].startswith(('nc4','nc5'))],'edges':[e for e in g['edges'] if not e['sutta_ref'].startswith(('nc4.','nc5.'))],'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith(('nc4.','nc5.'))},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith(('nc4.','nc5.'))},'collections':{k:v for k,v in g['collections'].items() if k not in {'nc-3','nc-4'}}}
+    return {**g,'nodes':[n for n in g['nodes'] if not n['id'].startswith(('nc4','nc5','nc6'))],'edges':[e for e in g['edges'] if not e['sutta_ref'].startswith(('nc4.','nc5.','nc6.'))],'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith(('nc4.','nc5.','nc6.'))},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith(('nc4.','nc5.','nc6.'))},'collections':{k:v for k,v in g['collections'].items() if k not in {'nc-3','nc-4','nc-5'}}}
 class PunnakaTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -26,8 +26,8 @@ class PunnakaTests(unittest.TestCase):
  def test_prior_and_semantics(self):
     g=json.loads((ROOT/'graph/verified_graph.json').read_text());h=json.loads((ROOT/'graph/needs_review.json').read_text())
     self.assertEqual(digest(prior_graph(g)),'f31a6caa8ccf242c7d6b9774de809ac5e9fe33e8b024f92dd5faa7fcae3dcafe')
-    self.assertEqual(digest([e for e in __import__('test_ontology_nineteenth').prior_held(h) if not e['sutta_ref'].startswith(('nc4.','nc5.'))]),'99825a8d84c8dc24d79e485b517e9603cabbec674bec227a256632e7c35382f0')
-    self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k not in {'culaniddesa_punnaka','culaniddesa_mettagu'}}),'e21d9571f0d5065eee0e04f48c07739e10f5f58e38300eaebfb60fd33a4347b2')
+    self.assertEqual(digest([e for e in __import__('test_ontology_nineteenth').prior_held(h) if not e['sutta_ref'].startswith(('nc4.','nc5.','nc6.'))]),'99825a8d84c8dc24d79e485b517e9603cabbec674bec227a256632e7c35382f0')
+    self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k not in {'culaniddesa_punnaka','culaniddesa_mettagu','culaniddesa_dhotaka'}}),'e21d9571f0d5065eee0e04f48c07739e10f5f58e38300eaebfb60fd33a4347b2')
     rows={r['id']:r for r in self.result['segments']};rules=FINGERPRINT_RULES['nc-3'];self.assertEqual(len(rules),16)
     es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('nc4.')}
     self.assertEqual({k for k in es if k[3] not in ('mentions','part_of')},set(rules))

@@ -1,0 +1,14 @@
+export const ncDhotakaScopesSi = {
+  "The Dhotaka exposition enumerates higher virtue as one of the three trainings, undertaken for the calming of defilements.": "ධෝතක නිර්දේශය කෙලෙස් සන්සිඳවීම පිණිස පුරුදු කරන තුන් ශික්ෂා අතර අධිශීලය දක්වයි.",
+  "The Dhotaka exposition enumerates higher mind as one of the three trainings, undertaken for the calming of defilements.": "ධෝතක නිර්දේශය කෙලෙස් සන්සිඳවීම පිණිස පුරුදු කරන තුන් ශික්ෂා අතර අධිචිත්තය දක්වයි.",
+  "The Dhotaka exposition enumerates higher wisdom as the third training; its claim concerns the stated threefold practice.": "ධෝතක නිර්දේශය අධිප්‍රඥා ශික්ෂාව තෙවැනි ශික්ෂාව ලෙස දක්වයි. මෙය එම තුන්වැදෑරුම් පිළිවෙතට සීමා වේ.",
+  "The Dhotaka exposition describes cultivation of the foundations of mindfulness as the practice by which one is called mindful; the body contemplation is explicit and the remainder abbreviated.": "ධෝතක නිර්දේශය සතිපට්ඨාන වැඩීම සිහි ඇතියකු ලෙස හැඳින්වීමට අදාළ පිළිවෙත ලෙස දක්වයි. කායානුපස්සනාව පැහැදිලිව දක්වා ඉතිරි කොටස කෙටි කර ඇත.",
+  "The Dhotaka exposition describes the evil unwholesome states abandoned by the Buddha as conducive to renewed existence; the claim is confined to that description.": "ධෝතක නිර්දේශය බුදුන් විසින් ප්‍රහීණ කළ පාප අකුශල ධර්ම පුනර්භවයට ප්‍රත්‍ය වන බව විස්තර කරයි. මෙය එම විස්තරයට සීමා වේ.",
+  "The same Dhotaka witness calls those evil unwholesome states productive of painful results; it does not claim that every kind of suffering has only this cause.": "එම ධෝතක නිර්දේශ පාඨය පාප අකුශල ධර්ම දුක්ඛවිපාක ඇති කරන බව දක්වයි. සියලු දුකට එකම හේතුව මෙය බව නොකියයි.",
+  "The Dhotaka exposition identifies secluded Dhamma with Nibbāna and explicitly describes it as the ending of craving.": "ධෝතක නිර්දේශය විවේකධර්මය නිර්වාණය ලෙස හඳුන්වා එය තෘෂ්ණාක්ෂය ලෙස පැහැදිලිව විස්තර කරයි.",
+  "The Dhotaka exposition identifies secluded Dhamma with Nibbāna and explicitly includes dispassion in its description.": "ධෝතක නිර්දේශය විවේකධර්මය නිර්වාණය ලෙස හඳුන්වා එහි විස්තරයට විරාගය ඇතුළත් කරයි.",
+  "The Dhotaka exposition describes Nibbāna as cessation; the Sinhala translation specifies cessation of suffering.": "ධෝතක නිර්දේශය නිර්වාණය නිරෝධය ලෙස විස්තර කරයි. සිංහල පරිවර්තනය එය දුක්ඛනිරෝධය ලෙස දක්වයි.",
+  "The Dhotaka exposition identifies entanglement with craving and describes the mindful person crossing beyond it; mindfulness is a condition of the described practice, not sufficient by itself.": "ධෝතක නිර්දේශය විසත්තිකාව තෘෂ්ණාව ලෙස හඳුන්වා සිහි ඇති තැනැත්තා එය ඉක්මවන බව දක්වයි. සිහිය එම පිළිවෙතෙහි කොන්දේසියක් මිස තනිවම ප්‍රමාණවත් බව නොකියයි.",
+  "The Dhotaka exposition states that all formations are impermanent as an object of understanding and examination.": "ධෝතක නිර්දේශය අවබෝධය හා විමසුමට අදාළව සියලු සංස්කාර අනිත්‍ය බව දක්වයි.",
+  "The Dhotaka exposition states that all formations are suffering in the explanation of understanding and mindful conduct.": "ධෝතක නිර්දේශය අවබෝධය හා සිහි ඇති හැසිරීම විස්තර කිරීමේදී සියලු සංස්කාර දුක්ඛ බව දක්වයි."
+};
