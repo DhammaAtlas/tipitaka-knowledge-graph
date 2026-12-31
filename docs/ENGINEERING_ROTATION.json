@@ -31,11 +31,11 @@
     "verified exact main CI and immutable live assets"
   ],
   "last_completed": {
-    "unit": "canonical-ontology-281",
-    "completed_at": "2026-12-31T12:04:52.594732+00:00",
-    "code_commit": "abe77355350323f293c2d5354c7d6072a04f3fd1",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_7737d72e1e1c8191ae20bd977be86725",
-    "slot": "ontology_semantic_depth"
+    "unit": "kn-nc-6..9",
+    "completed_at": "2026-12-31T13:43:47.628929+00:00",
+    "code_commit": "0ed3e5e6ebcecfdbb58c97a8138c7da02e9487e4",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_90787e19c90881919eae1cf11310ef58",
+    "slot": "corpus_first_contiguous_batch"
   },
   "manual_acceleration": {
     "requested_utc": "2026-12-22T18:49:45Z",
@@ -142,12 +142,19 @@
     ],
     "gate_policy": "all prior gates unchanged",
     "next_group_prepared": [
+      "kn-nc-10",
+      "kn-nc-11",
+      "kn-nc-12",
+      "kn-nc-13"
+    ],
+    "next_group_status": "read-only source preparation, not verified or completed",
+    "completed_batches": 1,
+    "last_completed_batch": [
       "kn-nc-6",
       "kn-nc-7",
       "kn-nc-8",
       "kn-nc-9"
     ],
-    "next_group_status": "read-only preparation, not verified or completed",
-    "completed_batches": 0
+    "last_completed_at": "2026-12-31T13:43:47.628929+00:00"
   }
 }

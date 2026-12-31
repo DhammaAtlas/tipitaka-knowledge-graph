@@ -8812,50 +8812,750 @@
             {
               "id": "kn-nc-6",
               "title": "Upasīva exposition",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-nc-5.json"
               ],
               "source_page_idx_range": [
                 13,
                 23
-              ]
+              ],
+              "collection": "nc-6",
+              "unit": "kn-nc-6",
+              "name": "Upasīva exposition",
+              "completion_kind": "corpus_first_contiguous_batch",
+              "completed_at": "2026-12-31T13:43:47.628929+00:00",
+              "last_ingestion_completed_at": "2026-12-31T13:43:47.628929+00:00",
+              "last_corpus_unit": "kn-nc-9",
+              "batch_units": [
+                "kn-nc-6",
+                "kn-nc-7",
+                "kn-nc-8",
+                "kn-nc-9"
+              ],
+              "verified_edges": 35878,
+              "semantic_claims": 1500,
+              "cross_text_hubs": 261,
+              "hubs_in_all_released_canonical_books": 11,
+              "hubs_in_all_released_physical_shards": 0,
+              "exact_receipts": 17843,
+              "canonical_lexical_targets": 281,
+              "contextual_entities": 82,
+              "physical_shards": 116,
+              "canonical_books": 14,
+              "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+              "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+              "asset_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+              "release_mirror_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+              "public_asset_commit": "1a621f0bb12302541ac571e59e969e3f407e005e",
+              "asset_commit": "3b5799d53b7b76cdd1ce75f1b1abc6b8715e60cf",
+              "manifest_sha256": "e56e021d68152e303f9f5f2f33bfa192f2422b5742a0df8e37275971fc813b12",
+              "report_sha256": "bbf950354e5eb8bac3e8324e1f6705d9b0f7efbf435ed78f253f531605c84db8",
+              "verified_graph_sha256": "ed8721e85ea3d8698deb2f9f556d91b44f18ac1bf3de1ce7658ff0ce49929bb7",
+              "worker_sha256": "5dc1d6bde08c64dc9884619f7054accfe9734c462a8e348419223f9c42febfe2",
+              "worker_raw_bytes": 1366721,
+              "worker_gzip_bytes": 826538,
+              "worker_gzip_delta": 4854,
+              "gzip_bytes": {
+                "web_core": 32467,
+                "mcp_core": 21775,
+                "worker": 826538
+              },
+              "headroom": {
+                "web_core": 0.5045928955078125,
+                "mcp_core": 0.7784932454427084,
+                "worker": 0.2812713043478261
+              },
+              "worker_budget_utilization": 0.7187286956521739,
+              "code_commit": "0ed3e5e6ebcecfdbb58c97a8138c7da02e9487e4",
+              "code_tree": "3424157bef7160ca7d1fb50c95876c74f5e6f244",
+              "feature_ci_run_id": 52966515353,
+              "feature_ci_job_id": 163995465339,
+              "pull_request_ci_run_id": 52969044970,
+              "pull_request_ci_job_id": 164003239925,
+              "ci_run_id": 52970045464,
+              "ci_job_id": 164006509947,
+              "pull_request": 91,
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_90787e19c90881919eae1cf11310ef58",
+              "site_source_commit": "32d5b6234701628684da9d201d5da08388752e9b",
+              "site_deployment": "appgdep_6b365b4907c48191afe8fcae4c5ff9f7",
+              "site_deployed_at": "2026-12-31T13:40:36.406167+00:00",
+              "site_archive_bytes": 830771,
+              "site_archive_sha256": "d16bde9c2aa2e5d0cd10fbdd75c64c05b1ff010fdc0a32bd8a572fd4385b82fa",
+              "site_storage_bytes": 1372160,
+              "site_storage_sha256": "d98f1c120e405e9101f7cb2e438ee37cfe2e0cc894d8a35c54e1273542b1e25d",
+              "anonymous_asset_tree": {
+                "public_and_code_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+                "files_each": 375,
+                "public_archive_files_exact": 375,
+                "code_archive_files_exact": 375,
+                "public_archive_bytes": 3937443,
+                "code_archive_bytes": 3937982,
+                "public_archive_sha256": "d8425839455405b485d3c87ce1ca6b7240d5f62ae3ea9da191b97fac48cb211b",
+                "code_archive_sha256": "e4133b7eb236762379bf7bf599720830b8f404b42da756363956b0f9371d2d6b",
+                "public_raw_files_exact": 375
+              },
+              "anonymous_assets_verified": 375,
+              "live_asset_count": 374,
+              "live_assets_verified": 374,
+              "mandatory_exact_live_routes": 389,
+              "normalized_html_entrypoints": 2,
+              "local_tests": {
+                "python": 366,
+                "web": 452,
+                "mcp": 29,
+                "sharding_and_frame": 16
+              },
+              "unit_tests_passed": 863,
+              "hosted_python_tests_passed": 366,
+              "grounding": {
+                "local_passed": 549,
+                "live_passed": 549,
+                "total": 549,
+                "receipt_occurrences_checked": 954
+              },
+              "live_alias_acceptance": "281/281 ranked aliases exact",
+              "live_validation": {
+                "total_routes": 391,
+                "mandatory_exact": 389,
+                "both_html_normalized_exact": true,
+                "mcp_queries": 549,
+                "receipt_occurrences": 954,
+                "alias_queries": 281
+              },
+              "browser_acceptance": {
+                "native_exact_main_ci": "passed",
+                "locales": [
+                  "en",
+                  "si",
+                  "pi"
+                ],
+                "public_live_summary": {
+                  "ref": "nc8.5#s01",
+                  "checks": {
+                    "pi": true,
+                    "si": true
+                  },
+                  "pali_sha256": "aa252bf67279d851b25e64b086de7884b100a2efa9cf421e4117deb6a8d4291b",
+                  "sinhala_sha256": "1e08d7fe4ccc5ea0597900297001c21b7dda83bc53b66f170647d23af8e03b0d",
+                  "orders": {
+                    "si": [
+                      "si",
+                      "pi-Sinh"
+                    ],
+                    "en": [
+                      "pi-Sinh",
+                      "si"
+                    ],
+                    "pi": [
+                      "pi-Sinh",
+                      "si"
+                    ]
+                  },
+                  "identical_passages_across_languages": true,
+                  "viewport": 1363,
+                  "scroll_width": 1363,
+                  "source_links": [
+                    "https://tipitaka.lk/kn-nc-5/30-1/pali",
+                    "https://tipitaka.lk/kn-nc-5/30-1/sinh"
+                  ],
+                  "source_range": "Nanda native rows 30:1 and 30:2, one shared Sinhala paragraph (verified from source adapter and exact graph)",
+                  "all_exact": true
+                }
+              },
+              "ontology_changed": false,
+              "corpus_queue_changed": true,
+              "adding_corpus_units": true,
+              "rotation_advanced": false,
+              "rotation_next_index": 3,
+              "prior_verified_edges_unchanged": 35379,
+              "prior_receipts_unchanged": 17692,
+              "source_data_changed": true,
+              "total_quarantined": 25609,
+              "source_data_scope": "Four contiguous pinned kn-nc-5.json chapters pages13–46; 151 exact bilingual receipts including one Nanda 2:1 range, 287 mentions, 38 reviewed semantic, 174 structural, 309 held; prior graph, quarantine and source projection exact.",
+              "prior_release": {
+                "code_commit": "abe77355350323f293c2d5354c7d6072a04f3fd1",
+                "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_7737d72e1e1c8191ae20bd977be86725",
+                "completed_at": "2026-12-31T12:04:52.594732+00:00"
+              },
+              "new_verified_edges": 122,
+              "new_receipts": 47,
+              "new_verified_mentions": 59,
+              "new_scoped_semantic_claims": 8,
+              "new_quarantined_candidates": 92,
+              "source_sha256": "9cae167ad18924c2b3805269dc0e97f30c01f43c4a4800cb8d52e6a79e13bd01",
+              "receipt_count": 47,
+              "verified_edge_count": 122,
+              "firebase": {
+                "url": "https://dhamma-atlas-tipitaka.web.app/",
+                "exact_main_run_id": 52970045552,
+                "job_id": 164003498532,
+                "sampled_routes_exact": 7,
+                "guarded_main_ci": "passed"
+              },
+              "design_decisions_log": "docs/CULANIDDESA_PARAYANA_BATCH_REVIEW.md",
+              "source_heading": "kn-nc-5/13-1"
             },
             {
               "id": "kn-nc-7",
               "title": "Nanda exposition",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-nc-5.json"
               ],
               "source_page_idx_range": [
                 24,
                 35
-              ]
+              ],
+              "collection": "nc-7",
+              "unit": "kn-nc-7",
+              "name": "Nanda exposition",
+              "completion_kind": "corpus_first_contiguous_batch",
+              "completed_at": "2026-12-31T13:43:47.628929+00:00",
+              "last_ingestion_completed_at": "2026-12-31T13:43:47.628929+00:00",
+              "last_corpus_unit": "kn-nc-9",
+              "batch_units": [
+                "kn-nc-6",
+                "kn-nc-7",
+                "kn-nc-8",
+                "kn-nc-9"
+              ],
+              "verified_edges": 35878,
+              "semantic_claims": 1500,
+              "cross_text_hubs": 261,
+              "hubs_in_all_released_canonical_books": 11,
+              "hubs_in_all_released_physical_shards": 0,
+              "exact_receipts": 17843,
+              "canonical_lexical_targets": 281,
+              "contextual_entities": 82,
+              "physical_shards": 116,
+              "canonical_books": 14,
+              "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+              "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+              "asset_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+              "release_mirror_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+              "public_asset_commit": "1a621f0bb12302541ac571e59e969e3f407e005e",
+              "asset_commit": "3b5799d53b7b76cdd1ce75f1b1abc6b8715e60cf",
+              "manifest_sha256": "e56e021d68152e303f9f5f2f33bfa192f2422b5742a0df8e37275971fc813b12",
+              "report_sha256": "bbf950354e5eb8bac3e8324e1f6705d9b0f7efbf435ed78f253f531605c84db8",
+              "verified_graph_sha256": "ed8721e85ea3d8698deb2f9f556d91b44f18ac1bf3de1ce7658ff0ce49929bb7",
+              "worker_sha256": "5dc1d6bde08c64dc9884619f7054accfe9734c462a8e348419223f9c42febfe2",
+              "worker_raw_bytes": 1366721,
+              "worker_gzip_bytes": 826538,
+              "worker_gzip_delta": 4854,
+              "gzip_bytes": {
+                "web_core": 32467,
+                "mcp_core": 21775,
+                "worker": 826538
+              },
+              "headroom": {
+                "web_core": 0.5045928955078125,
+                "mcp_core": 0.7784932454427084,
+                "worker": 0.2812713043478261
+              },
+              "worker_budget_utilization": 0.7187286956521739,
+              "code_commit": "0ed3e5e6ebcecfdbb58c97a8138c7da02e9487e4",
+              "code_tree": "3424157bef7160ca7d1fb50c95876c74f5e6f244",
+              "feature_ci_run_id": 52966515353,
+              "feature_ci_job_id": 163995465339,
+              "pull_request_ci_run_id": 52969044970,
+              "pull_request_ci_job_id": 164003239925,
+              "ci_run_id": 52970045464,
+              "ci_job_id": 164006509947,
+              "pull_request": 91,
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_90787e19c90881919eae1cf11310ef58",
+              "site_source_commit": "32d5b6234701628684da9d201d5da08388752e9b",
+              "site_deployment": "appgdep_6b365b4907c48191afe8fcae4c5ff9f7",
+              "site_deployed_at": "2026-12-31T13:40:36.406167+00:00",
+              "site_archive_bytes": 830771,
+              "site_archive_sha256": "d16bde9c2aa2e5d0cd10fbdd75c64c05b1ff010fdc0a32bd8a572fd4385b82fa",
+              "site_storage_bytes": 1372160,
+              "site_storage_sha256": "d98f1c120e405e9101f7cb2e438ee37cfe2e0cc894d8a35c54e1273542b1e25d",
+              "anonymous_asset_tree": {
+                "public_and_code_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+                "files_each": 375,
+                "public_archive_files_exact": 375,
+                "code_archive_files_exact": 375,
+                "public_archive_bytes": 3937443,
+                "code_archive_bytes": 3937982,
+                "public_archive_sha256": "d8425839455405b485d3c87ce1ca6b7240d5f62ae3ea9da191b97fac48cb211b",
+                "code_archive_sha256": "e4133b7eb236762379bf7bf599720830b8f404b42da756363956b0f9371d2d6b",
+                "public_raw_files_exact": 375
+              },
+              "anonymous_assets_verified": 375,
+              "live_asset_count": 374,
+              "live_assets_verified": 374,
+              "mandatory_exact_live_routes": 389,
+              "normalized_html_entrypoints": 2,
+              "local_tests": {
+                "python": 366,
+                "web": 452,
+                "mcp": 29,
+                "sharding_and_frame": 16
+              },
+              "unit_tests_passed": 863,
+              "hosted_python_tests_passed": 366,
+              "grounding": {
+                "local_passed": 549,
+                "live_passed": 549,
+                "total": 549,
+                "receipt_occurrences_checked": 954
+              },
+              "live_alias_acceptance": "281/281 ranked aliases exact",
+              "live_validation": {
+                "total_routes": 391,
+                "mandatory_exact": 389,
+                "both_html_normalized_exact": true,
+                "mcp_queries": 549,
+                "receipt_occurrences": 954,
+                "alias_queries": 281
+              },
+              "browser_acceptance": {
+                "native_exact_main_ci": "passed",
+                "locales": [
+                  "en",
+                  "si",
+                  "pi"
+                ],
+                "public_live_summary": {
+                  "ref": "nc8.5#s01",
+                  "checks": {
+                    "pi": true,
+                    "si": true
+                  },
+                  "pali_sha256": "aa252bf67279d851b25e64b086de7884b100a2efa9cf421e4117deb6a8d4291b",
+                  "sinhala_sha256": "1e08d7fe4ccc5ea0597900297001c21b7dda83bc53b66f170647d23af8e03b0d",
+                  "orders": {
+                    "si": [
+                      "si",
+                      "pi-Sinh"
+                    ],
+                    "en": [
+                      "pi-Sinh",
+                      "si"
+                    ],
+                    "pi": [
+                      "pi-Sinh",
+                      "si"
+                    ]
+                  },
+                  "identical_passages_across_languages": true,
+                  "viewport": 1363,
+                  "scroll_width": 1363,
+                  "source_links": [
+                    "https://tipitaka.lk/kn-nc-5/30-1/pali",
+                    "https://tipitaka.lk/kn-nc-5/30-1/sinh"
+                  ],
+                  "source_range": "Nanda native rows 30:1 and 30:2, one shared Sinhala paragraph (verified from source adapter and exact graph)",
+                  "all_exact": true
+                }
+              },
+              "ontology_changed": false,
+              "corpus_queue_changed": true,
+              "adding_corpus_units": true,
+              "rotation_advanced": false,
+              "rotation_next_index": 3,
+              "prior_verified_edges_unchanged": 35379,
+              "prior_receipts_unchanged": 17692,
+              "source_data_changed": true,
+              "total_quarantined": 25609,
+              "source_data_scope": "Four contiguous pinned kn-nc-5.json chapters pages13–46; 151 exact bilingual receipts including one Nanda 2:1 range, 287 mentions, 38 reviewed semantic, 174 structural, 309 held; prior graph, quarantine and source projection exact.",
+              "prior_release": {
+                "code_commit": "abe77355350323f293c2d5354c7d6072a04f3fd1",
+                "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_7737d72e1e1c8191ae20bd977be86725",
+                "completed_at": "2026-12-31T12:04:52.594732+00:00"
+              },
+              "new_verified_edges": 211,
+              "new_receipts": 58,
+              "new_verified_mentions": 135,
+              "new_scoped_semantic_claims": 11,
+              "new_quarantined_candidates": 125,
+              "source_sha256": "9cae167ad18924c2b3805269dc0e97f30c01f43c4a4800cb8d52e6a79e13bd01",
+              "receipt_count": 58,
+              "verified_edge_count": 211,
+              "firebase": {
+                "url": "https://dhamma-atlas-tipitaka.web.app/",
+                "exact_main_run_id": 52970045552,
+                "job_id": 164003498532,
+                "sampled_routes_exact": 7,
+                "guarded_main_ci": "passed"
+              },
+              "design_decisions_log": "docs/CULANIDDESA_PARAYANA_BATCH_REVIEW.md",
+              "source_heading": "kn-nc-5/24-1"
             },
             {
               "id": "kn-nc-8",
               "title": "Hemaka exposition",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-nc-5.json"
               ],
               "source_page_idx_range": [
                 36,
                 41
-              ]
+              ],
+              "collection": "nc-8",
+              "unit": "kn-nc-8",
+              "name": "Hemaka exposition",
+              "completion_kind": "corpus_first_contiguous_batch",
+              "completed_at": "2026-12-31T13:43:47.628929+00:00",
+              "last_ingestion_completed_at": "2026-12-31T13:43:47.628929+00:00",
+              "last_corpus_unit": "kn-nc-9",
+              "batch_units": [
+                "kn-nc-6",
+                "kn-nc-7",
+                "kn-nc-8",
+                "kn-nc-9"
+              ],
+              "verified_edges": 35878,
+              "semantic_claims": 1500,
+              "cross_text_hubs": 261,
+              "hubs_in_all_released_canonical_books": 11,
+              "hubs_in_all_released_physical_shards": 0,
+              "exact_receipts": 17843,
+              "canonical_lexical_targets": 281,
+              "contextual_entities": 82,
+              "physical_shards": 116,
+              "canonical_books": 14,
+              "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+              "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+              "asset_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+              "release_mirror_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+              "public_asset_commit": "1a621f0bb12302541ac571e59e969e3f407e005e",
+              "asset_commit": "3b5799d53b7b76cdd1ce75f1b1abc6b8715e60cf",
+              "manifest_sha256": "e56e021d68152e303f9f5f2f33bfa192f2422b5742a0df8e37275971fc813b12",
+              "report_sha256": "bbf950354e5eb8bac3e8324e1f6705d9b0f7efbf435ed78f253f531605c84db8",
+              "verified_graph_sha256": "ed8721e85ea3d8698deb2f9f556d91b44f18ac1bf3de1ce7658ff0ce49929bb7",
+              "worker_sha256": "5dc1d6bde08c64dc9884619f7054accfe9734c462a8e348419223f9c42febfe2",
+              "worker_raw_bytes": 1366721,
+              "worker_gzip_bytes": 826538,
+              "worker_gzip_delta": 4854,
+              "gzip_bytes": {
+                "web_core": 32467,
+                "mcp_core": 21775,
+                "worker": 826538
+              },
+              "headroom": {
+                "web_core": 0.5045928955078125,
+                "mcp_core": 0.7784932454427084,
+                "worker": 0.2812713043478261
+              },
+              "worker_budget_utilization": 0.7187286956521739,
+              "code_commit": "0ed3e5e6ebcecfdbb58c97a8138c7da02e9487e4",
+              "code_tree": "3424157bef7160ca7d1fb50c95876c74f5e6f244",
+              "feature_ci_run_id": 52966515353,
+              "feature_ci_job_id": 163995465339,
+              "pull_request_ci_run_id": 52969044970,
+              "pull_request_ci_job_id": 164003239925,
+              "ci_run_id": 52970045464,
+              "ci_job_id": 164006509947,
+              "pull_request": 91,
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_90787e19c90881919eae1cf11310ef58",
+              "site_source_commit": "32d5b6234701628684da9d201d5da08388752e9b",
+              "site_deployment": "appgdep_6b365b4907c48191afe8fcae4c5ff9f7",
+              "site_deployed_at": "2026-12-31T13:40:36.406167+00:00",
+              "site_archive_bytes": 830771,
+              "site_archive_sha256": "d16bde9c2aa2e5d0cd10fbdd75c64c05b1ff010fdc0a32bd8a572fd4385b82fa",
+              "site_storage_bytes": 1372160,
+              "site_storage_sha256": "d98f1c120e405e9101f7cb2e438ee37cfe2e0cc894d8a35c54e1273542b1e25d",
+              "anonymous_asset_tree": {
+                "public_and_code_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+                "files_each": 375,
+                "public_archive_files_exact": 375,
+                "code_archive_files_exact": 375,
+                "public_archive_bytes": 3937443,
+                "code_archive_bytes": 3937982,
+                "public_archive_sha256": "d8425839455405b485d3c87ce1ca6b7240d5f62ae3ea9da191b97fac48cb211b",
+                "code_archive_sha256": "e4133b7eb236762379bf7bf599720830b8f404b42da756363956b0f9371d2d6b",
+                "public_raw_files_exact": 375
+              },
+              "anonymous_assets_verified": 375,
+              "live_asset_count": 374,
+              "live_assets_verified": 374,
+              "mandatory_exact_live_routes": 389,
+              "normalized_html_entrypoints": 2,
+              "local_tests": {
+                "python": 366,
+                "web": 452,
+                "mcp": 29,
+                "sharding_and_frame": 16
+              },
+              "unit_tests_passed": 863,
+              "hosted_python_tests_passed": 366,
+              "grounding": {
+                "local_passed": 549,
+                "live_passed": 549,
+                "total": 549,
+                "receipt_occurrences_checked": 954
+              },
+              "live_alias_acceptance": "281/281 ranked aliases exact",
+              "live_validation": {
+                "total_routes": 391,
+                "mandatory_exact": 389,
+                "both_html_normalized_exact": true,
+                "mcp_queries": 549,
+                "receipt_occurrences": 954,
+                "alias_queries": 281
+              },
+              "browser_acceptance": {
+                "native_exact_main_ci": "passed",
+                "locales": [
+                  "en",
+                  "si",
+                  "pi"
+                ],
+                "public_live_summary": {
+                  "ref": "nc8.5#s01",
+                  "checks": {
+                    "pi": true,
+                    "si": true
+                  },
+                  "pali_sha256": "aa252bf67279d851b25e64b086de7884b100a2efa9cf421e4117deb6a8d4291b",
+                  "sinhala_sha256": "1e08d7fe4ccc5ea0597900297001c21b7dda83bc53b66f170647d23af8e03b0d",
+                  "orders": {
+                    "si": [
+                      "si",
+                      "pi-Sinh"
+                    ],
+                    "en": [
+                      "pi-Sinh",
+                      "si"
+                    ],
+                    "pi": [
+                      "pi-Sinh",
+                      "si"
+                    ]
+                  },
+                  "identical_passages_across_languages": true,
+                  "viewport": 1363,
+                  "scroll_width": 1363,
+                  "source_links": [
+                    "https://tipitaka.lk/kn-nc-5/30-1/pali",
+                    "https://tipitaka.lk/kn-nc-5/30-1/sinh"
+                  ],
+                  "source_range": "Nanda native rows 30:1 and 30:2, one shared Sinhala paragraph (verified from source adapter and exact graph)",
+                  "all_exact": true
+                }
+              },
+              "ontology_changed": false,
+              "corpus_queue_changed": true,
+              "adding_corpus_units": true,
+              "rotation_advanced": false,
+              "rotation_next_index": 3,
+              "prior_verified_edges_unchanged": 35379,
+              "prior_receipts_unchanged": 17692,
+              "source_data_changed": true,
+              "total_quarantined": 25609,
+              "source_data_scope": "Four contiguous pinned kn-nc-5.json chapters pages13–46; 151 exact bilingual receipts including one Nanda 2:1 range, 287 mentions, 38 reviewed semantic, 174 structural, 309 held; prior graph, quarantine and source projection exact.",
+              "prior_release": {
+                "code_commit": "abe77355350323f293c2d5354c7d6072a04f3fd1",
+                "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_7737d72e1e1c8191ae20bd977be86725",
+                "completed_at": "2026-12-31T12:04:52.594732+00:00"
+              },
+              "new_verified_edges": 93,
+              "new_receipts": 24,
+              "new_verified_mentions": 55,
+              "new_scoped_semantic_claims": 10,
+              "new_quarantined_candidates": 56,
+              "source_sha256": "9cae167ad18924c2b3805269dc0e97f30c01f43c4a4800cb8d52e6a79e13bd01",
+              "receipt_count": 24,
+              "verified_edge_count": 93,
+              "firebase": {
+                "url": "https://dhamma-atlas-tipitaka.web.app/",
+                "exact_main_run_id": 52970045552,
+                "job_id": 164003498532,
+                "sampled_routes_exact": 7,
+                "guarded_main_ci": "passed"
+              },
+              "design_decisions_log": "docs/CULANIDDESA_PARAYANA_BATCH_REVIEW.md",
+              "source_heading": "kn-nc-5/36-1"
             },
             {
               "id": "kn-nc-9",
               "title": "Todeyya exposition",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-nc-5.json"
               ],
               "source_page_idx_range": [
                 42,
                 46
-              ]
+              ],
+              "collection": "nc-9",
+              "unit": "kn-nc-9",
+              "name": "Todeyya exposition",
+              "completion_kind": "corpus_first_contiguous_batch",
+              "completed_at": "2026-12-31T13:43:47.628929+00:00",
+              "last_ingestion_completed_at": "2026-12-31T13:43:47.628929+00:00",
+              "last_corpus_unit": "kn-nc-9",
+              "batch_units": [
+                "kn-nc-6",
+                "kn-nc-7",
+                "kn-nc-8",
+                "kn-nc-9"
+              ],
+              "verified_edges": 35878,
+              "semantic_claims": 1500,
+              "cross_text_hubs": 261,
+              "hubs_in_all_released_canonical_books": 11,
+              "hubs_in_all_released_physical_shards": 0,
+              "exact_receipts": 17843,
+              "canonical_lexical_targets": 281,
+              "contextual_entities": 82,
+              "physical_shards": 116,
+              "canonical_books": 14,
+              "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+              "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+              "asset_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+              "release_mirror_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+              "public_asset_commit": "1a621f0bb12302541ac571e59e969e3f407e005e",
+              "asset_commit": "3b5799d53b7b76cdd1ce75f1b1abc6b8715e60cf",
+              "manifest_sha256": "e56e021d68152e303f9f5f2f33bfa192f2422b5742a0df8e37275971fc813b12",
+              "report_sha256": "bbf950354e5eb8bac3e8324e1f6705d9b0f7efbf435ed78f253f531605c84db8",
+              "verified_graph_sha256": "ed8721e85ea3d8698deb2f9f556d91b44f18ac1bf3de1ce7658ff0ce49929bb7",
+              "worker_sha256": "5dc1d6bde08c64dc9884619f7054accfe9734c462a8e348419223f9c42febfe2",
+              "worker_raw_bytes": 1366721,
+              "worker_gzip_bytes": 826538,
+              "worker_gzip_delta": 4854,
+              "gzip_bytes": {
+                "web_core": 32467,
+                "mcp_core": 21775,
+                "worker": 826538
+              },
+              "headroom": {
+                "web_core": 0.5045928955078125,
+                "mcp_core": 0.7784932454427084,
+                "worker": 0.2812713043478261
+              },
+              "worker_budget_utilization": 0.7187286956521739,
+              "code_commit": "0ed3e5e6ebcecfdbb58c97a8138c7da02e9487e4",
+              "code_tree": "3424157bef7160ca7d1fb50c95876c74f5e6f244",
+              "feature_ci_run_id": 52966515353,
+              "feature_ci_job_id": 163995465339,
+              "pull_request_ci_run_id": 52969044970,
+              "pull_request_ci_job_id": 164003239925,
+              "ci_run_id": 52970045464,
+              "ci_job_id": 164006509947,
+              "pull_request": 91,
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_90787e19c90881919eae1cf11310ef58",
+              "site_source_commit": "32d5b6234701628684da9d201d5da08388752e9b",
+              "site_deployment": "appgdep_6b365b4907c48191afe8fcae4c5ff9f7",
+              "site_deployed_at": "2026-12-31T13:40:36.406167+00:00",
+              "site_archive_bytes": 830771,
+              "site_archive_sha256": "d16bde9c2aa2e5d0cd10fbdd75c64c05b1ff010fdc0a32bd8a572fd4385b82fa",
+              "site_storage_bytes": 1372160,
+              "site_storage_sha256": "d98f1c120e405e9101f7cb2e438ee37cfe2e0cc894d8a35c54e1273542b1e25d",
+              "anonymous_asset_tree": {
+                "public_and_code_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+                "files_each": 375,
+                "public_archive_files_exact": 375,
+                "code_archive_files_exact": 375,
+                "public_archive_bytes": 3937443,
+                "code_archive_bytes": 3937982,
+                "public_archive_sha256": "d8425839455405b485d3c87ce1ca6b7240d5f62ae3ea9da191b97fac48cb211b",
+                "code_archive_sha256": "e4133b7eb236762379bf7bf599720830b8f404b42da756363956b0f9371d2d6b",
+                "public_raw_files_exact": 375
+              },
+              "anonymous_assets_verified": 375,
+              "live_asset_count": 374,
+              "live_assets_verified": 374,
+              "mandatory_exact_live_routes": 389,
+              "normalized_html_entrypoints": 2,
+              "local_tests": {
+                "python": 366,
+                "web": 452,
+                "mcp": 29,
+                "sharding_and_frame": 16
+              },
+              "unit_tests_passed": 863,
+              "hosted_python_tests_passed": 366,
+              "grounding": {
+                "local_passed": 549,
+                "live_passed": 549,
+                "total": 549,
+                "receipt_occurrences_checked": 954
+              },
+              "live_alias_acceptance": "281/281 ranked aliases exact",
+              "live_validation": {
+                "total_routes": 391,
+                "mandatory_exact": 389,
+                "both_html_normalized_exact": true,
+                "mcp_queries": 549,
+                "receipt_occurrences": 954,
+                "alias_queries": 281
+              },
+              "browser_acceptance": {
+                "native_exact_main_ci": "passed",
+                "locales": [
+                  "en",
+                  "si",
+                  "pi"
+                ],
+                "public_live_summary": {
+                  "ref": "nc8.5#s01",
+                  "checks": {
+                    "pi": true,
+                    "si": true
+                  },
+                  "pali_sha256": "aa252bf67279d851b25e64b086de7884b100a2efa9cf421e4117deb6a8d4291b",
+                  "sinhala_sha256": "1e08d7fe4ccc5ea0597900297001c21b7dda83bc53b66f170647d23af8e03b0d",
+                  "orders": {
+                    "si": [
+                      "si",
+                      "pi-Sinh"
+                    ],
+                    "en": [
+                      "pi-Sinh",
+                      "si"
+                    ],
+                    "pi": [
+                      "pi-Sinh",
+                      "si"
+                    ]
+                  },
+                  "identical_passages_across_languages": true,
+                  "viewport": 1363,
+                  "scroll_width": 1363,
+                  "source_links": [
+                    "https://tipitaka.lk/kn-nc-5/30-1/pali",
+                    "https://tipitaka.lk/kn-nc-5/30-1/sinh"
+                  ],
+                  "source_range": "Nanda native rows 30:1 and 30:2, one shared Sinhala paragraph (verified from source adapter and exact graph)",
+                  "all_exact": true
+                }
+              },
+              "ontology_changed": false,
+              "corpus_queue_changed": true,
+              "adding_corpus_units": true,
+              "rotation_advanced": false,
+              "rotation_next_index": 3,
+              "prior_verified_edges_unchanged": 35379,
+              "prior_receipts_unchanged": 17692,
+              "source_data_changed": true,
+              "total_quarantined": 25609,
+              "source_data_scope": "Four contiguous pinned kn-nc-5.json chapters pages13–46; 151 exact bilingual receipts including one Nanda 2:1 range, 287 mentions, 38 reviewed semantic, 174 structural, 309 held; prior graph, quarantine and source projection exact.",
+              "prior_release": {
+                "code_commit": "abe77355350323f293c2d5354c7d6072a04f3fd1",
+                "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_7737d72e1e1c8191ae20bd977be86725",
+                "completed_at": "2026-12-31T12:04:52.594732+00:00"
+              },
+              "new_verified_edges": 73,
+              "new_receipts": 22,
+              "new_verified_mentions": 38,
+              "new_scoped_semantic_claims": 9,
+              "new_quarantined_candidates": 36,
+              "source_sha256": "9cae167ad18924c2b3805269dc0e97f30c01f43c4a4800cb8d52e6a79e13bd01",
+              "receipt_count": 22,
+              "verified_edge_count": 73,
+              "firebase": {
+                "url": "https://dhamma-atlas-tipitaka.web.app/",
+                "exact_main_run_id": 52970045552,
+                "job_id": 164003498532,
+                "sampled_routes_exact": 7,
+                "guarded_main_ci": "passed"
+              },
+              "design_decisions_log": "docs/CULANIDDESA_PARAYANA_BATCH_REVIEW.md",
+              "source_heading": "kn-nc-5/42-1"
             },
             {
               "id": "kn-nc-10",
@@ -9311,104 +10011,108 @@
     }
   ],
   "latest_release": {
-    "collection": "ontology",
-    "unit": "canonical-ontology-281",
-    "name": "Twentieth canonical expansion: sense-object craving and three seekings",
-    "completion_kind": "ontology_semantic_depth",
-    "completed_at": "2026-12-31T12:04:52.594732+00:00",
-    "last_ingestion_completed_at": "2026-12-31T08:35:11.586856+00:00",
-    "last_corpus_unit": "kn-nc-5",
-    "verified_edges": 35379,
-    "semantic_claims": 1462,
-    "cross_text_hubs": 258,
+    "collection": "nc-6..9",
+    "unit": "kn-nc-6..9",
+    "name": "Upasīva, Nanda, Hemaka, Todeyya exposition batch",
+    "completion_kind": "corpus_first_contiguous_batch",
+    "completed_at": "2026-12-31T13:43:47.628929+00:00",
+    "last_ingestion_completed_at": "2026-12-31T13:43:47.628929+00:00",
+    "last_corpus_unit": "kn-nc-9",
+    "batch_units": [
+      "kn-nc-6",
+      "kn-nc-7",
+      "kn-nc-8",
+      "kn-nc-9"
+    ],
+    "verified_edges": 35878,
+    "semantic_claims": 1500,
+    "cross_text_hubs": 261,
     "hubs_in_all_released_canonical_books": 11,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 17692,
+    "exact_receipts": 17843,
     "canonical_lexical_targets": 281,
     "contextual_entities": 82,
-    "physical_shards": 112,
+    "physical_shards": 116,
     "canonical_books": 14,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
     "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
-    "asset_tree": "00f0519d65e808124c563324c0da10c287b60d6d",
-    "release_mirror_tree": "00f0519d65e808124c563324c0da10c287b60d6d",
-    "public_asset_commit": "5527c4c76a5bf6899aa496ec632a9866e7b45050",
-    "asset_commit": "16120af5efb68cac733c5a7b6aa2465842a812ef",
-    "manifest_sha256": "4a3bb91e76d90225acc0e6dd13bc062af7ef86e362ffe404a32813c7db37c5e8",
-    "report_sha256": "6058bf1d6d121463ba1e397600db924c6bcb589dee46dc52624b87c697c4dfa4",
-    "verified_graph_sha256": "888c65f507dfc096ba5d6edbb1ac5a9c7e35cece6b54d990433a8fc1eb60237b",
-    "worker_sha256": "7374924c2dda3ee7182b93602a8b3ecfab0c3ed04997f5862b088c93ef160a2f",
-    "worker_raw_bytes": 1360117,
-    "worker_gzip_bytes": 821684,
-    "worker_gzip_delta": 448,
+    "asset_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+    "release_mirror_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+    "public_asset_commit": "1a621f0bb12302541ac571e59e969e3f407e005e",
+    "asset_commit": "3b5799d53b7b76cdd1ce75f1b1abc6b8715e60cf",
+    "manifest_sha256": "e56e021d68152e303f9f5f2f33bfa192f2422b5742a0df8e37275971fc813b12",
+    "report_sha256": "bbf950354e5eb8bac3e8324e1f6705d9b0f7efbf435ed78f253f531605c84db8",
+    "verified_graph_sha256": "ed8721e85ea3d8698deb2f9f556d91b44f18ac1bf3de1ce7658ff0ce49929bb7",
+    "worker_sha256": "5dc1d6bde08c64dc9884619f7054accfe9734c462a8e348419223f9c42febfe2",
+    "worker_raw_bytes": 1366721,
+    "worker_gzip_bytes": 826538,
+    "worker_gzip_delta": 4854,
     "gzip_bytes": {
-      "web_core": 32098,
-      "mcp_core": 21581,
-      "worker": 821684
+      "web_core": 32467,
+      "mcp_core": 21775,
+      "worker": 826538
     },
     "headroom": {
-      "web_core": 0.510223388671875,
-      "mcp_core": 0.7804667154947916,
-      "worker": 0.2854921739130435
+      "web_core": 0.5045928955078125,
+      "mcp_core": 0.7784932454427084,
+      "worker": 0.2812713043478261
     },
-    "worker_budget_utilization": 0.7145078260869565,
-    "code_commit": "abe77355350323f293c2d5354c7d6072a04f3fd1",
-    "code_tree": "0825be4472748d3236ecfeed20ff92f089277ceb",
-    "feature_ci_run_id": 52952612657,
-    "feature_ci_job_id": 163948845624,
-    "pull_request_ci_run_id": 52953659966,
-    "pull_request_ci_job_id": 163952741489,
-    "ci_run_id": 52955970280,
-    "ci_job_id": 163959682325,
-    "pull_request": 90,
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_7737d72e1e1c8191ae20bd977be86725",
-    "site_source_commit": "72322d5fc101c5f3e9536b9e9f35535c420ca9db",
-    "site_deployment": "appgdep_6b363fee46888191ba25d6182734e429",
-    "site_deployed_at": "2026-12-31T11:43:53+00:00",
-    "site_archive_bytes": 826228,
-    "site_archive_sha256": "1535af028b253521990ec1a90b4ae727873f06caed3b40db640fdc0028f0d7e2",
+    "worker_budget_utilization": 0.7187286956521739,
+    "code_commit": "0ed3e5e6ebcecfdbb58c97a8138c7da02e9487e4",
+    "code_tree": "3424157bef7160ca7d1fb50c95876c74f5e6f244",
+    "feature_ci_run_id": 52966515353,
+    "feature_ci_job_id": 163995465339,
+    "pull_request_ci_run_id": 52969044970,
+    "pull_request_ci_job_id": 164003239925,
+    "ci_run_id": 52970045464,
+    "ci_job_id": 164006509947,
+    "pull_request": 91,
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_90787e19c90881919eae1cf11310ef58",
+    "site_source_commit": "32d5b6234701628684da9d201d5da08388752e9b",
+    "site_deployment": "appgdep_6b365b4907c48191afe8fcae4c5ff9f7",
+    "site_deployed_at": "2026-12-31T13:40:36.406167+00:00",
+    "site_archive_bytes": 830771,
+    "site_archive_sha256": "d16bde9c2aa2e5d0cd10fbdd75c64c05b1ff010fdc0a32bd8a572fd4385b82fa",
     "site_storage_bytes": 1372160,
-    "site_storage_sha256": "8683939dadfb16b1cf9e5779746ca20f8512ddb452e2cd11db000ba2eb7ca0b7",
+    "site_storage_sha256": "d98f1c120e405e9101f7cb2e438ee37cfe2e0cc894d8a35c54e1273542b1e25d",
     "anonymous_asset_tree": {
-      "public_and_code_tree": "00f0519d65e808124c563324c0da10c287b60d6d",
-      "files_each": 363,
-      "public_archive_files_exact": 363,
-      "code_archive_files_exact": 363,
-      "public_archive_bytes": 3890577,
-      "code_archive_bytes": 3891188,
-      "public_archive_sha256": "58e88db0f4ba07294f1be7f4b11be13c936a2df5631033c38a5333461b6d8f17",
-      "code_archive_sha256": "367959950cafd81658a5c075c05041fc4e07e54e5652d026e9f14c98f76631ea",
-      "public_raw_files_exact": 363
+      "public_and_code_tree": "2726d1fea1d2495940a3f4ed70e0f13eb359e30e",
+      "files_each": 375,
+      "public_archive_files_exact": 375,
+      "code_archive_files_exact": 375,
+      "public_archive_bytes": 3937443,
+      "code_archive_bytes": 3937982,
+      "public_archive_sha256": "d8425839455405b485d3c87ce1ca6b7240d5f62ae3ea9da191b97fac48cb211b",
+      "code_archive_sha256": "e4133b7eb236762379bf7bf599720830b8f404b42da756363956b0f9371d2d6b",
+      "public_raw_files_exact": 375
     },
-    "anonymous_assets_verified": 363,
-    "live_asset_count": 362,
-    "live_assets_verified": 362,
-    "mandatory_exact_live_routes": 377,
+    "anonymous_assets_verified": 375,
+    "live_asset_count": 374,
+    "live_assets_verified": 374,
+    "mandatory_exact_live_routes": 389,
     "normalized_html_entrypoints": 2,
     "local_tests": {
-      "python": 356,
-      "web": 449,
+      "python": 366,
+      "web": 452,
       "mcp": 29,
       "sharding_and_frame": 16
     },
-    "unit_tests_passed": 850,
-    "hosted_python_tests_passed": 356,
+    "unit_tests_passed": 863,
+    "hosted_python_tests_passed": 366,
     "grounding": {
-      "local_passed": 537,
-      "live_passed": 537,
-      "total": 537,
-      "receipt_occurrences_checked": 923
+      "local_passed": 549,
+      "live_passed": 549,
+      "total": 549,
+      "receipt_occurrences_checked": 954
     },
     "live_alias_acceptance": "281/281 ranked aliases exact",
     "live_validation": {
-      "total_routes": 379,
-      "mandatory_exact": 377,
+      "total_routes": 391,
+      "mandatory_exact": 389,
       "both_html_normalized_exact": true,
-      "mcp_queries": 537,
-      "receipt_occurrences": 923,
-      "alias_queries": 281,
-      "stale_initial_routes": 4,
-      "resolved_by_recheck_at": "2026-12-31T12:03:01.954203+00:00"
+      "mcp_queries": 549,
+      "receipt_occurrences": 954,
+      "alias_queries": 281
     },
     "browser_acceptance": {
       "native_exact_main_ci": "passed",
@@ -9418,92 +10122,69 @@
         "pi"
       ],
       "public_live_summary": {
-        "all_exact": true,
-        "native_receipt_exact": true,
-        "localized_scope_and_conditions_exact": true,
-        "mode": "actual public browser 2D fallback; native 3D exact main CI green",
-        "comparisons": 6,
-        "locales": [
-          "en",
-          "si",
-          "pi-Sinh"
-        ],
-        "width": 1363,
+        "ref": "nc8.5#s01",
+        "checks": {
+          "pi": true,
+          "si": true
+        },
+        "pali_sha256": "aa252bf67279d851b25e64b086de7884b100a2efa9cf421e4117deb6a8d4291b",
+        "sinhala_sha256": "1e08d7fe4ccc5ea0597900297001c21b7dda83bc53b66f170647d23af8e03b0d",
+        "orders": {
+          "si": [
+            "si",
+            "pi-Sinh"
+          ],
+          "en": [
+            "pi-Sinh",
+            "si"
+          ],
+          "pi": [
+            "pi-Sinh",
+            "si"
+          ]
+        },
+        "identical_passages_across_languages": true,
+        "viewport": 1363,
         "scroll_width": 1363,
-        "original_editorial_note_disclosed_pi": true,
-        "references": [
-          "mnd2.5#s04",
-          "iti54#s02"
+        "source_links": [
+          "https://tipitaka.lk/kn-nc-5/30-1/pali",
+          "https://tipitaka.lk/kn-nc-5/30-1/sinh"
         ],
-        "proof": [
-          {
-            "ref": "mnd2.5#s04",
-            "source": "tanha",
-            "target": "visual_form_craving",
-            "pali_sha256": "74aa57e5bbe162b16645a96b445a5a1118f521f3d0ee6142a346dff5d3fc57b2",
-            "sinhala_sha256": "3a756c94e9c0daa8fab4dae2f001ab92e85aba4f94359d218f92b5df4cc5f77f",
-            "scope_en_sha256": "27614705f70868339b989ee43103337e0316bd2962f7d686fd087fd49a900b77",
-            "scope_si_sha256": "87c5b8f888ee35b26c695bef23e13f2d59d36caff2ddb06ac25f0207cb78acdb",
-            "localization_file": "web/src/ontology-twentieth-editorial-si.mjs"
-          },
-          {
-            "ref": "iti54#s02",
-            "source": "three_seekings",
-            "target": "sensual_seeking",
-            "pali_sha256": "b724ed8844f49fbc3de4471ef6fc68a9762c61218fc2a60d1b4b56a4e3d57b68",
-            "sinhala_sha256": "37a43b489fae75f66594ee5c358cbcee20897cbe78d948e7d13056412b759082",
-            "scope_en_sha256": "a216bd1188aa17a62969c3a758743bf7f0e992b034fd5baa186fbffd34dcec91",
-            "scope_si_sha256": "abd879fe0cb9f2c33ca5a6e0dd42486a222ff3c45ab23ceffe6ba35fb884400a",
-            "localization_file": "web/src/ontology-twentieth-editorial-si.mjs"
-          }
-        ]
+        "source_range": "Nanda native rows 30:1 and 30:2, one shared Sinhala paragraph (verified from source adapter and exact graph)",
+        "all_exact": true
       }
     },
-    "ontology_changed": true,
-    "corpus_queue_changed": false,
-    "adding_corpus_units": false,
-    "rotation_advanced": true,
+    "ontology_changed": false,
+    "corpus_queue_changed": true,
+    "adding_corpus_units": true,
+    "rotation_advanced": false,
     "rotation_next_index": 3,
-    "prior_verified_edges_unchanged": 35304,
+    "prior_verified_edges_unchanged": 35379,
     "prior_receipts_unchanged": 17692,
-    "source_data_changed": false,
-    "total_quarantined": 25300,
-    "source_data_scope": "Ten canonical headwords, 66 verified lexical attestations and nine reviewed membership claims in two native bilingual passages. Seventeen one-sided candidates held; prior graph, quarantine and receipt index unchanged. Full 281-target scan. No new corpus leaves.",
+    "source_data_changed": true,
+    "total_quarantined": 25609,
+    "source_data_scope": "Four contiguous pinned kn-nc-5.json chapters pages13–46; 151 exact bilingual receipts including one Nanda 2:1 range, 287 mentions, 38 reviewed semantic, 174 structural, 309 held; prior graph, quarantine and source projection exact.",
     "prior_release": {
-      "code_commit": "c6b0f16008a5df8ba1ecc795a3884cea631571e6",
-      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_075f5de169788191ad81abd90e8bf901",
-      "completed_at": "2026-12-31T08:35:11.586856+00:00"
+      "code_commit": "abe77355350323f293c2d5354c7d6072a04f3fd1",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_7737d72e1e1c8191ae20bd977be86725",
+      "completed_at": "2026-12-31T12:04:52.594732+00:00"
     },
-    "new_verified_edges": 75,
-    "new_receipts": 0,
-    "new_verified_mentions": 66,
-    "new_scoped_semantic_claims": 9,
-    "new_quarantined_candidates": 17,
+    "new_verified_edges": 499,
+    "new_receipts": 151,
+    "new_verified_mentions": 287,
+    "new_scoped_semantic_claims": 38,
+    "new_quarantined_candidates": 309,
+    "source_sha256": "9cae167ad18924c2b3805269dc0e97f30c01f43c4a4800cb8d52e6a79e13bd01",
+    "receipt_count": 151,
+    "verified_edge_count": 499,
     "firebase": {
       "url": "https://dhamma-atlas-tipitaka.web.app/",
-      "exact_main_run_id": 52955970279,
-      "job_id": 163956920869,
+      "exact_main_run_id": 52970045552,
+      "job_id": 164003498532,
       "sampled_routes_exact": 7,
       "guarded_main_ci": "passed"
     },
-    "design_decisions_log": "docs/ONTOLOGY_281_REVIEW.md",
-    "verify_ci_jobs": {
-      "feature": {
-        "pipeline": 163945710716,
-        "native_browser": 163945710405,
-        "verify": 163948845624
-      },
-      "pull_request": {
-        "pipeline": 163949158709,
-        "native_browser": 163949159156,
-        "verify": 163952741489
-      },
-      "main": {
-        "pipeline": 163956920754,
-        "native_browser": 163956920319,
-        "verify": 163959682325
-      }
-    }
+    "design_decisions_log": "docs/CULANIDDESA_PARAYANA_BATCH_REVIEW.md"
   },
   "latest_graph_upgrade": {
     "collection": "ontology",
@@ -11356,12 +12037,19 @@
     ],
     "gate_policy": "all prior gates unchanged",
     "next_group_prepared": [
+      "kn-nc-10",
+      "kn-nc-11",
+      "kn-nc-12",
+      "kn-nc-13"
+    ],
+    "next_group_status": "read-only source preparation, not verified or completed",
+    "completed_batches": 1,
+    "last_completed_batch": [
       "kn-nc-6",
       "kn-nc-7",
       "kn-nc-8",
       "kn-nc-9"
     ],
-    "next_group_status": "read-only preparation, not verified or completed",
-    "completed_batches": 0
+    "last_completed_at": "2026-12-31T13:43:47.628929+00:00"
   }
 }
