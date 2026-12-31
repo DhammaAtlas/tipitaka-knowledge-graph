@@ -1,3 +1,4 @@
+import {vvFirstScopesSi} from './vv-first-editorial-si.mjs';
 import {nineteenthScopesSi} from './ontology-nineteenth-editorial-si.mjs';
 import {ncPunnakaScopesSi} from './nc-punnaka-editorial-si.mjs';
 import {ncTissametteyyaScopesSi} from './nc-tissametteyya-editorial-si.mjs';
@@ -222,6 +223,7 @@ const conditionsSi=Object.freeze({
   'The passage names lust, aversion and delusion together as unabandoned.':'මෙහි රාගය, ද්වේෂය සහ මෝහය යන තුනම දුරු කර නැති බව එකට සඳහන් වේ.',
 });
 const scopesSi=Object.freeze({
+  ...vvFirstScopesSi,
   ...mndScopesSi,
   ...fourteenthScopesSi,
   ...fifteenthScopesSi,
