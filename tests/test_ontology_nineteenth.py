@@ -43,11 +43,11 @@ class NineteenthOntologyTests(unittest.TestCase):
             self.assertFalse(any(e['sutta_ref']==ref and e['target_id']=='reputation' and e['relation_type']=='mentions' for e in self.g['edges']))
     def test_full_mention_partition(self):
         expected=json.loads((ROOT/'tests/fixtures/ontology_nineteenth_mention_refs.json').read_text())
-        observed={status:{k:sorted(e['sutta_ref'] for e in es if e['relation_type']=='mentions' and e['target_id']==k and not __import__('test_culaniddesa_second_batch').is_new_ref(e['sutta_ref']) and not e['sutta_ref'].startswith(('nc7.','nc8.','nc9.','nc10.','nc5.','nc6.'))) for k in sorted(IDS)} for status,es in [('verified',self.g['edges']),('quarantined',self.held)]}
+        observed={status:{k:sorted(e['sutta_ref'] for e in __import__('test_culaniddesa_third_batch').prior_held(es) if e['relation_type']=='mentions' and e['target_id']==k and not __import__('test_culaniddesa_second_batch').is_new_ref(e['sutta_ref']) and not e['sutta_ref'].startswith(('nc7.','nc8.','nc9.','nc10.','nc5.','nc6.'))) for k in sorted(IDS)} for status,es in [('verified',self.g['edges']),('quarantined',self.held)]}
         self.assertEqual(observed,expected)
     def test_claims_exact_direction_and_fingerprints(self):
         es={(x['sutta_ref'],x['source_id'],x['target_id'],x['relation_type']):x for x in self.g['edges']}
-        self.assertEqual({k for k in es if k[3] not in ('mentions','part_of') and ({k[1],k[2]}&IDS)},CLAIMS)
+        self.assertEqual({k for k in es if not __import__('test_culaniddesa_third_batch').is_new_ref(k[0]) and k[3] not in ('mentions','part_of') and ({k[1],k[2]}&IDS)},CLAIMS)
         rules=FINGERPRINT_RULES['mnd-15']
         for k in CLAIMS:
             row=self.rows[k[0]];e=es[k]

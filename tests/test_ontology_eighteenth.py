@@ -47,7 +47,7 @@ class EighteenthOntologyTests(unittest.TestCase):
         expected=json.loads((ROOT/'tests/fixtures/ontology_eighteenth_mention_refs.json').read_text())
         observed={}
         for status,es in [('verified',self.g['edges']),('quarantined',self.held)]:
-            observed[status]={k:sorted(e['sutta_ref'] for e in es if e['relation_type']=='mentions' and e['target_id']==k and not __import__('test_culaniddesa_second_batch').is_new_ref(e['sutta_ref']) and not e['sutta_ref'].startswith(('nc7.','nc8.','nc9.','nc10.','nc6.','nc5.','nc4.','nc3.'))) for k in sorted(IDS)}
+            observed[status]={k:sorted(e['sutta_ref'] for e in __import__('test_culaniddesa_third_batch').prior_held(es) if e['relation_type']=='mentions' and e['target_id']==k and not __import__('test_culaniddesa_second_batch').is_new_ref(e['sutta_ref']) and not e['sutta_ref'].startswith(('nc7.','nc8.','nc9.','nc10.','nc6.','nc5.','nc4.','nc3.'))) for k in sorted(IDS)}
         self.assertEqual(observed,expected)
         self.assertEqual(sum(map(len,observed['verified'].values())),186)
         self.assertEqual(sum(map(len,observed['quarantined'].values())),148)

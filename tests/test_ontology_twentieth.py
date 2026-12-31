@@ -49,7 +49,7 @@ class TwentiethOntologyTests(unittest.TestCase):
       self.assertEqual(rule[1],fingerprint(row));self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertTrue(e['editorial_conditions']);self.assertNotIn((k[0],k[2],k[1],k[3]),es)
  def test_full_mention_partition(self):
     expected=json.loads((ROOT/'tests/fixtures/ontology_twentieth_mention_refs.json').read_text())
-    observed={status:{k:sorted(e['sutta_ref'] for e in es if e['relation_type']=='mentions' and e['target_id']==k and not __import__('test_culaniddesa_second_batch').is_new_ref(e['sutta_ref']) and not __import__('test_culaniddesa_batch').is_new_ref(e['sutta_ref'])) for k in sorted(IDS)} for status,es in [('verified',self.g['edges']),('quarantined',self.held)]}
+    observed={status:{k:sorted(e['sutta_ref'] for e in __import__('test_culaniddesa_third_batch').prior_held(es) if e['relation_type']=='mentions' and e['target_id']==k and not __import__('test_culaniddesa_second_batch').is_new_ref(e['sutta_ref']) and not __import__('test_culaniddesa_batch').is_new_ref(e['sutta_ref'])) for k in sorted(IDS)} for status,es in [('verified',self.g['edges']),('quarantined',self.held)]}
     self.assertEqual(observed,expected)
     self.assertEqual(sum(map(len,observed['verified'].values())),66)
     self.assertEqual(sum(map(len,observed['quarantined'].values())),17)

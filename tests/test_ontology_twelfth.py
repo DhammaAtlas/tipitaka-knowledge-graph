@@ -38,8 +38,8 @@ class TwelfthOntologyTests(unittest.TestCase):
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==281 for c in self.report['collections'].values()))
         review=json.loads((ROOT/'graph/needs_review.json').read_text())
         for key in IDS:
-            refs={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==key and not __import__('test_culaniddesa_second_batch').is_new_ref(e['sutta_ref']) and not e['sutta_ref'].startswith(('nc7.','nc8.','nc9.','nc10.','nc6.','nc5.','nc4.','nc3.','nc2.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
-            held={e["sutta_ref"] for e in review if e["relation_type"]=="mentions" and e["target_id"]==key and not __import__('test_culaniddesa_second_batch').is_new_ref(e["sutta_ref"]) and not e["sutta_ref"].startswith(('nc7.','nc8.','nc9.','nc10.','nc6.','nc5.','nc4.','nc3.','nc2.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
+            refs={e['sutta_ref'] for e in __import__('test_culaniddesa_third_batch').prior_graph(self.graph)['edges'] if e['relation_type']=='mentions' and e['target_id']==key and not __import__('test_culaniddesa_second_batch').is_new_ref(e['sutta_ref']) and not e['sutta_ref'].startswith(('nc7.','nc8.','nc9.','nc10.','nc6.','nc5.','nc4.','nc3.','nc2.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
+            held={e["sutta_ref"] for e in __import__('test_culaniddesa_third_batch').prior_held(review) if e["relation_type"]=="mentions" and e["target_id"]==key and not __import__('test_culaniddesa_second_batch').is_new_ref(e["sutta_ref"]) and not e["sutta_ref"].startswith(('nc7.','nc8.','nc9.','nc10.','nc6.','nc5.','nc4.','nc3.','nc2.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
             nc_refs={r for r in refs if r.startswith("nc1.")}
             nc_held={r for r in held if r.startswith("nc1.")}
             self.assertEqual((len(refs-nc_refs),len(held-nc_held)),EXPECTED_COUNTS[key],key)

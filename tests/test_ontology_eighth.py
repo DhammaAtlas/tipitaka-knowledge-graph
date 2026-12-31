@@ -33,12 +33,12 @@ class EighthOntologyTests(unittest.TestCase):
   self.assertEqual(hashlib.sha256((json.dumps(g,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'e342d66bed8b4b95c85b4b6406494b732829dd6b3904a95971a0defd399c97bf')
  def test_new_mentions_exact_and_canonical_scan(self):
   self.assertEqual(len(CANONICAL_TERMS),281)
-  self.assertEqual(self.report['total_exact_receipts'],17355+77+23+55+123+59+151+130)
+  self.assertEqual(self.report['total_exact_receipts'],17355+77+23+55+123+59+151+130+112)
   self.assertEqual(self.report['node_tiers'],{'canonical':281,'contextual_phrase':82})
   for pack in self.report['collections'].values():
    self.assertEqual(pack['mention_telemetry']['canonical_targets_scanned'],281)
   for k,refs in EXPECTED.items():
-   actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('nc7.','nc8.','nc9.','nc10.','nc6.','nc5.','nc4.','nc3.','nc2.','jat227.','jat228.','mnd1.','mnd2.','mnd3.','mnd4.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
+   actual={e['sutta_ref'] for e in __import__('test_culaniddesa_third_batch').prior_graph(self.graph)['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('nc7.','nc8.','nc9.','nc10.','nc6.','nc5.','nc4.','nc3.','nc2.','jat227.','jat228.','mnd1.','mnd2.','mnd3.','mnd4.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
    self.assertEqual(actual,set(refs),k)
    for ref in refs:
     self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))

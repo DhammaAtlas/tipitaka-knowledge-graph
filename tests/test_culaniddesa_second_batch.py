@@ -10,15 +10,17 @@ from ingest_culaniddesa_kappa import build_culaniddesa_kappa
 from ingest_culaniddesa_jatukanni import build_culaniddesa_jatukanni
 from ingest_culaniddesa_bhadravudha import build_culaniddesa_bhadravudha
 from ingest_culaniddesa_udaya import build_culaniddesa_udaya
+from test_culaniddesa_third_batch import prior_graph as before_third_graph,prior_held as before_third_held,prior_index as before_third_index
 NEW_PACKS={'nc-10','nc-11','nc-12','nc-13'}
 NEW_KEYS={'culaniddesa_kappa','culaniddesa_jatukanni','culaniddesa_bhadravudha','culaniddesa_udaya'}
 NEW_PREFIX=('nc11.','nc12.','nc13.','nc14.')
 def is_new_ref(ref):return ref.startswith(NEW_PREFIX)
 def is_new_node(ref):return is_new_ref(ref) or ref in {'nc11-vagga-1','nc12-vagga-1','nc13-vagga-1','nc14-vagga-1'}
 def prior_graph(g):
+ g=before_third_graph(g)
  return {**g,'nodes':[n for n in g['nodes'] if not is_new_node(n['id'])],'edges':[e for e in g['edges'] if not is_new_ref(e['sutta_ref'])],'anchors':{k:v for k,v in g['anchors'].items() if not is_new_ref(k)},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not is_new_ref(k)},'collections':{k:v for k,v in g['collections'].items() if k not in NEW_PACKS}}
-def prior_held(h):return [e for e in h if not is_new_ref(e['sutta_ref'])]
-def prior_index(i):return {k:v for k,v in i.items() if k not in NEW_KEYS}
+def prior_held(h):return [e for e in before_third_held(h) if not is_new_ref(e['sutta_ref'])]
+def prior_index(i):return {k:v for k,v in before_third_index(i).items() if k not in NEW_KEYS}
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 class SecondParayanaBatchTests(unittest.TestCase):
  @classmethod

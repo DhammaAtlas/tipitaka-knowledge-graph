@@ -426,7 +426,10 @@ if __name__=='__main__':
         ('nc-10','culaniddesa_kappa','47–53','27 exact paired receipts, four root verses, 22 exposition rows and one cited prose'),
         ('nc-11','culaniddesa_jatukanni','54–60','30 exact paired receipts, five roots, 23 exposition rows, one quoted verse and one embedded quote/prose exposition'),
         ('nc-12','culaniddesa_bhadravudha','61–66','23 exact paired receipts, four roots, 18 expositions and one quoted verse'),
-        ('nc-13','culaniddesa_udaya','67–76','50 exact paired receipts, seven roots, 38 exposition rows and five quoted verses')]:
+        ('nc-13','culaniddesa_udaya','67–76','50 exact paired receipts, seven roots, 38 exposition rows and five quoted verses'),
+        ('nc-16','culaniddesa_pingiya','102–108','27 exact receipts, four roots; 0 explicitly aligned native ranges'),
+        ('nc-15','culaniddesa_mogharaja','86–101','53 exact receipts, four roots; 3 explicitly aligned native ranges'),
+        ('nc-14','culaniddesa_posala','77–85','32 exact receipts, four roots; 0 explicitly aligned native ranges')]:
         by_book[pack_id].update(scope=f'Pinned kn-nc-5 native pages {pages}; {roles}. Native title, closing, attribution and repeated recitation rows excluded; following heading authenticated. Local IDs are navigation identifiers, not independent discourses.',suttas=len(index[key]['suttas']),segments=len(index[key]['segments']),range_receipts=index[key]['range_receipts'])
     by_book['nc-5'].update(scope='Dhotakasuttaniddesa, pinned kn-nc-5 pages 0–12; 59 exact paired native receipts, eight root verses, 3 quoted verses, 48 exposition rows. Eight reprises and eight speaker markers excluded; closing statement retained and next chapter heading fingerprinted.')
     by_book['nc-4'].update(scope='Mettagūsuttaniddesa exposition; pinned kn-nc pages 66–95 through printed closing and end of volume, 123 paired native receipts: 12 root verses, 15 quoted verses and 96 exposition rows; 12 recitations and 12 speaker markers excluded; paired concluding statement retained.')

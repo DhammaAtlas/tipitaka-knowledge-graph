@@ -8301,6 +8301,186 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "nc-posala-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc15.1#s01",
+        "collection": "nc-14"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc15.1#s01",
+        "anchor": "kn-nc-5/77-2"
+      }
+    },
+    {
+      "id": "nc-posala-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc15.4#s08",
+        "collection": "nc-14"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc15.4#s08",
+        "anchor": "kn-nc-5/85-6"
+      }
+    },
+    {
+      "id": "nc-posala-semantic",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sankhara",
+        "to_concept": "consciousness",
+        "collection": "nc-14",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sankhara",
+          "conditions",
+          "consciousness",
+          "nc15.3#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nc-mogharaja-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc16.1#s01",
+        "collection": "nc-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc16.1#s01",
+        "anchor": "kn-nc-5/86-2"
+      }
+    },
+    {
+      "id": "nc-mogharaja-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc16.4#s25",
+        "collection": "nc-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc16.4#s25",
+        "anchor": "kn-nc-5/101-5"
+      }
+    },
+    {
+      "id": "nc-mogharaja-semantic",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "rupa",
+        "to_concept": "anatta",
+        "collection": "nc-15",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "rupa",
+          "described_as",
+          "anatta",
+          "nc16.4#s03"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nc-pingiya-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc17.1#s01",
+        "collection": "nc-16"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc17.1#s01",
+        "anchor": "kn-nc-5/102-2"
+      }
+    },
+    {
+      "id": "nc-pingiya-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc17.4#s08",
+        "collection": "nc-16"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc17.4#s08",
+        "anchor": "kn-nc-5/108-0"
+      }
+    },
+    {
+      "id": "nc-pingiya-semantic",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha_ending",
+        "to_concept": "becoming",
+        "collection": "nc-16",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha_ending",
+          "quells",
+          "becoming",
+          "nc17.4#s06"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nc-mogharaja-range-s04-86-5",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc16.1#s04",
+        "collection": "nc-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc16.1#s04",
+        "anchor": "kn-nc-5/86-5",
+        "anchor_end": "kn-nc-5/87-0"
+      }
+    },
+    {
+      "id": "nc-mogharaja-range-s12-99-0",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc16.4#s12",
+        "collection": "nc-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc16.4#s12",
+        "anchor": "kn-nc-5/99-0",
+        "anchor_end": "kn-nc-5/99-1"
+      }
+    },
+    {
+      "id": "nc-mogharaja-range-s13-99-1",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc16.4#s13",
+        "collection": "nc-15"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc16.4#s13",
+        "anchor": "kn-nc-5/99-1",
+        "anchor_end": "kn-nc-5/99-3"
+      }
     }
   ]
 }
