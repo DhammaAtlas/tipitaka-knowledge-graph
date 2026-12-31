@@ -17,10 +17,10 @@ const wire=JSON.parse(await readFile(new URL('web/dist/data/core_graph.json',roo
 const core=decodeViewerCore(wire),graph=JSON.parse(await readFile(new URL('graph/verified_graph.json',root)));
 const focus='identity_view',indexed=core.entity_attestations[focus];
 // Keep the independently enumerated exact fixture, including the new native
-// Duṭṭhaṭṭhaka, Suddhaṭṭhaka, Paramaṭṭhaka, Tissametteyya, Māgaṇḍiya, Tuvaṭaka, Ajita and Mettagū exposition attestations. No additional full
+// Duṭṭhaṭṭhaka, Suddhaṭṭhaka, Paramaṭṭhaka, Tissametteyya, Māgaṇḍiya, Tuvaṭaka, Ajita, Mettagū, Dhotaka and Mogharāja exposition attestations. No additional full
 // collection may be eagerly fetched.
-assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1,'mnd-7':1,'mnd-9':1,'mnd-14':1,'mnd-15':1,'nc-1':1,'nc-4':3,'nc-5':1});
-const indexedCount=16;
+assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1,'mnd-7':1,'mnd-9':1,'mnd-14':1,'mnd-15':1,'nc-1':1,'nc-4':3,'nc-5':1,'nc-15':1});
+const indexedCount=17;
 // A semantic endpoint can attest a concept even when its lexical mention is held.
 const exactAttestations=[...new Map(graph.edges.filter(e=>e.status==='verified'&&(e.source_id===focus||e.target_id===focus)).map(e=>[e.sutta_ref,[e.sutta_ref,graph.record_metadata[e.sutta_ref].collection,graph.anchors[e.sutta_ref]]])).values()];
 assert.ok(graph.edges.some(e=>e.status==='verified'&&e.sutta_ref==='mnd7.1#s08'&&e.source_id==='stream_entry'&&e.relation_type==='quells'&&e.target_id===focus));
@@ -41,7 +41,8 @@ assert.deepEqual(exactAttestations,[
  ['nc5.1#s14','nc-4','kn-nc/68-0'],
  ['nc5.7#s04','nc-4','kn-nc/84-0'],
  ['nc5.12#s02','nc-4','kn-nc/93-5'],
- ['nc6.3#s03','nc-5','kn-nc-5/3-3']
+ ['nc6.3#s03','nc-5','kn-nc-5/3-3'],
+ ['nc16.4#s18','nc-15','kn-nc-5/100-0']
 ]);
 const ajitaPack=JSON.parse(await readFile(new URL('packs/nc-1.json',root)));
 const ajitaSource=await readFile(new URL('data/raw/kn-nc.json',root));
@@ -71,6 +72,21 @@ const dhotakaEdge=graph.edges.find(e=>e.sutta_ref==='nc6.3#s03'&&e.target_id===f
 assert.ok(dhotakaEdge);
 assert.equal(dhotakaEdge.evidence_quote_pali,dhotakaPage.pali.entries[3].text);
 assert.equal(dhotakaEdge.evidence_quote_sinhala,dhotakaPage.sinh.entries[3].text);
+// Exact new Mogharāja identity-view attestation: one native paired exposition
+// row, not any of the three multirow ranges. Keep all sixteen prior receipts.
+const mogharajaPack=JSON.parse(await readFile(new URL('packs/nc-15.json',root)));
+assert.equal(createHash('sha256').update(dhotakaSource).digest('hex'),mogharajaPack.source.sha256);
+const mogharajaPage=JSON.parse(dhotakaSource).pages[100],mogharajaRef='nc16.4#s18';
+const mogharajaEdge=graph.edges.find(e=>e.sutta_ref===mogharajaRef&&e.source_id===mogharajaRef&&e.target_id===focus&&e.relation_type==='mentions'&&e.status==='verified');
+assert.ok(mogharajaEdge);
+assert.equal(mogharajaPage.pali.entries[0].type,'paragraph');
+assert.equal(mogharajaPage.sinh.entries[0].type,'paragraph');
+assert.equal(mogharajaEdge.evidence_quote_pali,mogharajaPage.pali.entries[0].text);
+assert.equal(mogharajaEdge.evidence_quote_sinhala,mogharajaPage.sinh.entries[0].text);
+assert.equal(createHash('sha256').update(JSON.stringify([mogharajaEdge.evidence_quote_pali,mogharajaEdge.evidence_quote_sinhala])).digest('hex'),'39d3334213f89bf6cdd52e66bb191c17d82836e7c2b407060ef03cded44cc2b9');
+assert.equal(graph.record_metadata[mogharajaRef].collection,'nc-15');
+assert.equal(graph.record_metadata[mogharajaRef].bjt_anchor,'kn-nc-5/100-0');
+assert.equal(graph.record_metadata[mogharajaRef].source_entries,undefined);
 const packId='snp-2',ref='snp2.1#s10';
 const edge=graph.edges.find(e=>e.target_id===focus&&e.sutta_ref===ref&&e.status==='verified');
 assert.ok(edge);
@@ -103,7 +119,7 @@ assert.equal(model.indexed,indexedCount);
 assert.equal(model.loaded,0);
 assert.equal(model.state,'unloaded');
 assert.deepEqual(model.books.slice(0,4).map(r=>r.book),['mnd-4','nc-4','mnd-3','mnd-5']);
-assert.deepEqual(model.books.slice(4).map(r=>r.book),['mnd-7','mnd-9','mnd-14','mnd-15','nc-1','nc-5','snp-2','thig-6']);
+assert.deepEqual(model.books.slice(4).map(r=>r.book),['mnd-7','mnd-9','mnd-14','mnd-15','nc-1','nc-5','nc-15','snp-2','thig-6']);
 if(process.argv.includes('--fixture-only')){
  console.log(JSON.stringify({fixtureOnly:true,exactAttestations:exactAttestations.length,
   indexed:indexedCount,orderedBooks:model.books.map(r=>r.book),noBrowserClaim:true}));
@@ -158,11 +174,11 @@ try{
    assert.ok(await evaluate("document.querySelector('.inspector-availability').textContent.includes("+copy(locale,'receiptAwaitingLoad')+")"));
    assert.ok(await evaluate("!document.querySelector('.inspector-passage').textContent.includes("+copy(locale,'noReceipt')+")"));
    await scrollToReceipt();assert.ok(await noOverflow(),width+' '+locale);
-   // The eight lower-ranked physical collections live in a collapsed disclosure.
+   // The nine lower-ranked physical collections live in a collapsed disclosure.
    // Opening it exposes exactly those books without downloading any shard.
    assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages > ul > li')].map(n=>n.dataset.passageBook)"),['mnd-4','nc-4','mnd-3','mnd-5']);
    assert.equal(await evaluate("document.querySelector('.inspector-load-passages details').open"),false);
-   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages details li')].map(n=>n.dataset.passageBook)"),['mnd-7','mnd-9','mnd-14','mnd-15','nc-1','nc-5','snp-2','thig-6']);
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages details li')].map(n=>n.dataset.passageBook)"),['mnd-7','mnd-9','mnd-14','mnd-15','nc-1','nc-5','nc-15','snp-2','thig-6']);
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
    assert.ok(await evaluate("document.querySelector('.inspector-load-passages details').open"));
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
