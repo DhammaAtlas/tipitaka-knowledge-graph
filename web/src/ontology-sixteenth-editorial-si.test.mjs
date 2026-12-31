@@ -9,7 +9,7 @@ const good=['renunciation_thought','non_ill_will_thought','non_harming_thought']
 test('sixteenth ontology: exactly nine scoped bilingual claims and no fabricated translation',async()=>{
  const g=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));
  const idset=new Set([...full,...bad,...good]);
- const e=g.edges.filter(x=>!['mentions','part_of'].includes(x.relation_type)&&(idset.has(x.source_id)||idset.has(x.target_id)));
+ const e=g.edges.filter(x=>!/^nc(?:7|8|9|10)\./.test(x.sutta_ref)&&!['mentions','part_of'].includes(x.relation_type)&&(idset.has(x.source_id)||idset.has(x.target_id)));
  assert.equal(e.length,9);
  const expected=[...full.map(k=>['mnd2.7#s04','full_understanding',k,'described_as']),...bad.map(k=>['ud4.1#s05',k,'akusala','described_as']),...good.map(k=>['iti87#s06',k,'nibbana','leads_to'])];
  assert.deepEqual(e.map(x=>[x.sutta_ref,x.source_id,x.target_id,x.relation_type].join('|')).sort(),expected.map(x=>x.join('|')).sort());

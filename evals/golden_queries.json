@@ -7933,6 +7933,190 @@
         "kind": "search",
         "first": "three_seekings"
       }
+    },
+    {
+      "id": "nc-hemaka-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc9.1#s01",
+        "collection": "nc-8"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc9.1#s01",
+        "anchor": "kn-nc-5/36-2"
+      }
+    },
+    {
+      "id": "nc-hemaka-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc9.4#s06",
+        "collection": "nc-8"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc9.4#s06",
+        "anchor": "kn-nc-5/41-3"
+      }
+    },
+    {
+      "id": "nc-hemaka-path",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "contact",
+        "to_concept": "feeling",
+        "collection": "nc-8",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "contact",
+          "conditions",
+          "feeling",
+          "nc9.3#s04"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nc-todeyya-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc10.1#s01",
+        "collection": "nc-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc10.1#s01",
+        "anchor": "kn-nc-5/42-2"
+      }
+    },
+    {
+      "id": "nc-todeyya-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc10.4#s07",
+        "collection": "nc-9"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc10.4#s07",
+        "anchor": "kn-nc-5/46-3"
+      }
+    },
+    {
+      "id": "nc-todeyya-path",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "arahant",
+        "to_concept": "doubt",
+        "collection": "nc-9",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "arahant",
+          "quells",
+          "doubt",
+          "nc10.2#s04"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nc-upasiva-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc7.1#s01",
+        "collection": "nc-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc7.1#s01",
+        "anchor": "kn-nc-5/13-2"
+      }
+    },
+    {
+      "id": "nc-upasiva-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc7.8#s06",
+        "collection": "nc-6"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc7.8#s06",
+        "anchor": "kn-nc-5/23-4"
+      }
+    },
+    {
+      "id": "nc-upasiva-mind-impermanence",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "citta",
+        "to_concept": "anicca",
+        "collection": "nc-6",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "citta",
+          "described_as",
+          "anicca",
+          "nc7.2#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nc-nanda-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc8.1#s01",
+        "collection": "nc-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc8.1#s01",
+        "anchor": "kn-nc-5/24-2"
+      }
+    },
+    {
+      "id": "nc-nanda-combined-verse",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc8.5#s01",
+        "collection": "nc-7"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc8.5#s01",
+        "anchor": "kn-nc-5/30-1"
+      }
+    },
+    {
+      "id": "nc-nanda-abandonment-craving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "full_understanding_abandonment",
+        "to_concept": "tanha",
+        "collection": "nc-7",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "full_understanding_abandonment",
+          "quells",
+          "tanha",
+          "nc8.6#s08"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

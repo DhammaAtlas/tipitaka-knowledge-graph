@@ -32,9 +32,9 @@ class SeventeenthOntologyTests(unittest.TestCase):
     def test_exact_v166_projection(self):
         self.assertEqual(digest(pre_seventeenth_graph(self.g)),'35296335e181d09ce1bdfc99755da9053109f2faf185b690a42e76b948b56a04')
         self.assertEqual(digest(prior_held(self.held)),'097b739cd014dbbb0446ee449471ad39edd7379b8c04323b6432fda912ad29e0')
-        self.assertEqual(len(self.g['anchors']),17355+77+23+55+123+59)
+        self.assertEqual(len(self.g['anchors']),17355+77+23+55+123+59+151)
         self.assertEqual(len(CANONICAL_TERMS),281)
-        self.assertEqual(len(self.report['collections']),107+1+1+1+1+1)
+        self.assertEqual(len(self.report['collections']),107+1+1+1+1+1+4)
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==281 for c in self.report['collections'].values()))
     def test_bilingual_mentions_and_held_shortened_lists(self):
         for k in IDS:
@@ -56,7 +56,7 @@ class SeventeenthOntologyTests(unittest.TestCase):
         self.assertTrue(any(e['target_id']=='recollection_generosity' and e['sutta_ref']=='mnd1.3#s05' for e in self.held))
     def test_scoped_claims(self):
         e={(x['sutta_ref'],x['source_id'],x['target_id'],x['relation_type']):x for x in self.g['edges']}
-        self.assertEqual({k for k in e if k[3]!='mentions' and (k[1] in IDS or k[2] in IDS)},CLAIMS)
+        self.assertEqual({k for k in e if k[3]!='mentions' and (k[1] in IDS or k[2] in IDS) and not __import__('test_culaniddesa_batch').is_new_ref(k[0])},CLAIMS)
         rules={k:v for p in FINGERPRINT_RULES.values() for k,v in p.items()}
         for k in CLAIMS:
             row=self.rows[k[0]];claim=e[k]

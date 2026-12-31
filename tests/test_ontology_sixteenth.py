@@ -36,9 +36,9 @@ class SixteenthOntologyTests(unittest.TestCase):
     def test_exact_prior_graph_and_full_inventory(self):
         self.assertEqual(digest(pre_sixteenth_graph(self.g)),'46c7542a0b34ec1165d90c360da8cc8cb64101b6bfe254c4feff01cf7305cc04')
         self.assertEqual(digest(prior_held(self.held)),'0658d0f875be5fa607b858bce221fcecc46c38523d4184fa62bea2fdd9d09bf8')
-        self.assertEqual(len(self.g['anchors']),17355+77+23+55+123+59)
+        self.assertEqual(len(self.g['anchors']),17355+77+23+55+123+59+151)
         self.assertEqual(len(CANONICAL_TERMS),281)
-        self.assertEqual(len(self.report['collections']),107+1+1+1+1+1)
+        self.assertEqual(len(self.report['collections']),107+1+1+1+1+1+4)
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==281 for c in self.report['collections'].values()))
     def test_bilingual_pairs_and_negation_controls(self):
         for k in IDS:
@@ -58,7 +58,7 @@ class SixteenthOntologyTests(unittest.TestCase):
         ]:self.assertEqual(canonical_sides({'pali':p,'sinhala':s},k,CANONICAL_TERMS),want)
     def test_binding_and_scope(self):
         evidence={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in self.g['edges']}
-        self.assertEqual({k for k in evidence if k[3]!='mentions' and (k[1] in IDS or k[2] in IDS)},CLAIMS)
+        self.assertEqual({k for k in evidence if k[3]!='mentions' and (k[1] in IDS or k[2] in IDS) and not __import__('test_culaniddesa_batch').is_new_ref(k[0])},CLAIMS)
         rules={k:v for p in FINGERPRINT_RULES.values() for k,v in p.items()}
         for k in CLAIMS:
             e=evidence[k];row=self.rows[k[0]]

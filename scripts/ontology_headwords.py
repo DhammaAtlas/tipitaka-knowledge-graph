@@ -399,3 +399,33 @@ SENSE_OVERLAP[('nc5.3#s01','jati')]='reviewed_lexical_sense_ambiguous'
 # contact; the rite-and-observance compound is not a virtue attestation.
 SENSE_OVERLAP.update({pair:'reviewed_lexical_sense_overlap' for pair in (
  ('nc6.2#s04','buddha'),('nc6.5#s03','contact'),('nc6.3#s03','sila'))})
+
+# Exact contextual holds for Hemaka and Todeyya.
+SENSE_OVERLAP[('nc9.1#s02', 'patience')]='reviewed_lexical_sense_overlap'
+SENSE_OVERLAP[('nc9.2#s03', 'dhamma')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc9.3#s03', 'dhamma')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc9.3#s04', 'dhamma')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc10.2#s03', 'dhamma')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc10.3#s02', 'dhamma')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc10.4#s02', 'dhamma')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc10.3#s03', 'buddha')]='reviewed_lexical_sense_overlap'
+SENSE_OVERLAP[('nc10.4#s03', 'buddha')]='reviewed_lexical_sense_overlap'
+
+# Exact contextual holds for Upasiva and Nanda.
+SENSE_OVERLAP[('nc7.2#s07', 'dhamma')]='reviewed_lexical_sense_overlap'
+SENSE_OVERLAP[('nc7.8#s04', 'dhamma')]='reviewed_lexical_sense_overlap'
+SENSE_OVERLAP[('nc8.2#s03', 'kusala')]='reviewed_lexical_sense_overlap'
+SENSE_OVERLAP[('nc8.3#s01', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.3#s04', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.4#s01', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.4#s04', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.5#s01', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.5#s04', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.6#s01', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.6#s03', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.7#s01', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.7#s04', 'sila')]='reviewed_lexical_sense_ambiguous'
+SENSE_OVERLAP[('nc8.6#s05', 'dhamma')]='reviewed_lexical_sense_overlap'
+SENSE_OVERLAP[('nc8.6#s06', 'dhamma')]='reviewed_lexical_sense_overlap'
+SENSE_OVERLAP[('nc8.7#s06', 'dhamma')]='reviewed_lexical_sense_overlap'
+SENSE_OVERLAP[('nc8.7#s07', 'dhamma')]='reviewed_lexical_sense_overlap'

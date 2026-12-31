@@ -186,3 +186,5 @@
 - 31 December 2026 (candidate): [Mettagū exposition](CULANIDDESA_METTAGU_REVIEW.md). 123 native receipts, 327 bilateral mentions, twelve reviewed semantic claims and 135 structural links; 375 held (366 unmatched, eight proper-name overlaps, one ambiguous birth/origin). Total 35,096 verified links, 1,441 semantic claims, 17,633 receipts, 252 cross-text hubs. Existing release status untouched pending gates.
 
 - 31 December 2026 (candidate): [Dhotaka exposition](CULANIDDESA_DHOTAKA_REVIEW.md). 59 exact bilingual receipts, 129 verified mentions, twelve scoped semantic claims, 67 structural links; 118 held (115 unmatched, three sense overlaps). Pending release gates.
+
+- 2026-12-31: v180 corpus candidate: nc-6..9, 151 exact receipts, 287 verified mentions, 38 scoped semantic claims, 174 structural edges and 309 held; prior v179 projection exact. See [four-chapter source review](CULANIDDESA_PARAYANA_BATCH_REVIEW.md). No leaf marked done until exact live release gates.
