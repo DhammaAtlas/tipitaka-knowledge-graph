@@ -31,10 +31,10 @@
     "verified exact main CI and immutable live assets"
   ],
   "last_completed": {
-    "unit": "kn-nc-6..9",
-    "completed_at": "2026-12-31T13:43:47.628929+00:00",
-    "code_commit": "0ed3e5e6ebcecfdbb58c97a8138c7da02e9487e4",
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_90787e19c90881919eae1cf11310ef58",
+    "unit": "kn-nc-10..13",
+    "completed_at": "2026-12-31T16:38:29.335297+00:00",
+    "code_commit": "df93a0a1057e9ac6d77e678a61cfbdff7deae2e0",
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_6a4da81cc87c81918adc2d74b951f60b",
     "slot": "corpus_first_contiguous_batch"
   },
   "manual_acceleration": {
@@ -142,19 +142,19 @@
     ],
     "gate_policy": "all prior gates unchanged",
     "next_group_prepared": [
+      "kn-nc-14",
+      "kn-nc-15",
+      "kn-nc-16",
+      "kn-nc-17"
+    ],
+    "next_group_status": "read-only source preparation, not verified or completed",
+    "completed_batches": 2,
+    "last_completed_batch": [
       "kn-nc-10",
       "kn-nc-11",
       "kn-nc-12",
       "kn-nc-13"
     ],
-    "next_group_status": "read-only source preparation, not verified or completed",
-    "completed_batches": 1,
-    "last_completed_batch": [
-      "kn-nc-6",
-      "kn-nc-7",
-      "kn-nc-8",
-      "kn-nc-9"
-    ],
-    "last_completed_at": "2026-12-31T13:43:47.628929+00:00"
+    "last_completed_at": "2026-12-31T16:38:29.335297+00:00"
   }
 }
