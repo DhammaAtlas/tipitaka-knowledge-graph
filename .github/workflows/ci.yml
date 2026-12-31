@@ -3,7 +3,8 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  verify:
+  # Independent runners retain the 12-minute job cap and avoid cumulative timeout.
+  pipeline:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -57,22 +58,6 @@ jobs:
           else
             node scripts/benchmark-loader.mjs --scope book-snp | tee out/loader-benchmark.jsonl
           fi
-      - name: Verify native 3D browser and strict three-language UX
-        run: |
-          npm --prefix web run preview -- --port 4317 > /tmp/tipitaka-preview.log 2>&1 &
-          server=$!
-          google-chrome --headless --no-sandbox --disable-dev-shm-usage --remote-debugging-port=9317 --user-data-dir=/tmp/tipitaka-ci-browser --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader about:blank > /tmp/tipitaka-browser.log 2>&1 &
-          browser=$!
-          trap 'kill "$server" "$browser" 2>/dev/null || true' EXIT
-          for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:9317/json >/dev/null && curl -fsS http://127.0.0.1:4317/ >/dev/null; then break; fi
-            sleep 1
-          done
-          node --test scripts/browser-frame-metrics.test.mjs
-          node scripts/pr-b-search-browser-smoke.mjs
-          node scripts/strict-locale-browser-smoke.mjs
-          node scripts/receipt-readiness-browser-smoke.mjs
-          node scripts/fallback-locale-browser-smoke.mjs
       - name: Verify sharded web assets and public worker
         run: |
           node --test tests/web-shards.test.mjs
@@ -90,3 +75,65 @@ jobs:
             out/eval-summary.json
             out/loader-benchmark.jsonl
           if-no-files-found: ignore
+  native_browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            mcp/package-lock.json
+            web/package-lock.json
+      - name: Rebuild from pinned BJT source
+        run: |
+          python -m json.tool docs/INGESTION_QUEUE.json > /dev/null
+          python scripts/ingest_bjt.py --fetch
+          python scripts/extract_graph.py
+          python scripts/verify_graph.py
+      - name: Reject stale verification report
+        run: git diff --exit-code -- graph/verification_report.json
+      - name: Reject stale generated documentation statistics
+        run: python scripts/sync_docs.py --check
+      - name: Install and build exact web candidate
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
+      - name: Verify native 3D browser and strict three-language UX
+        run: |
+          npm --prefix web run preview -- --port 4317 > /tmp/tipitaka-preview.log 2>&1 &
+          server=$!
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --remote-debugging-port=9317 --user-data-dir=/tmp/tipitaka-ci-browser --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader about:blank > /tmp/tipitaka-browser.log 2>&1 &
+          browser=$!
+          trap 'kill "$server" "$browser" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:9317/json >/dev/null && curl -fsS http://127.0.0.1:4317/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node --test scripts/browser-frame-metrics.test.mjs
+          node scripts/pr-b-search-browser-smoke.mjs
+          node scripts/strict-locale-browser-smoke.mjs
+          node scripts/receipt-readiness-browser-smoke.mjs
+          node scripts/fallback-locale-browser-smoke.mjs
+  verify:
+    # Keep the required check name and fail closed unless both jobs pass.
+    needs: [pipeline, native_browser]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require both complete verification jobs
+        env:
+          PIPELINE_RESULT: ${{ needs.pipeline.result }}
+          NATIVE_BROWSER_RESULT: ${{ needs.native_browser.result }}
+        run: |
+          set -euo pipefail
+          test "$PIPELINE_RESULT" = success
+          test "$NATIVE_BROWSER_RESULT" = success
