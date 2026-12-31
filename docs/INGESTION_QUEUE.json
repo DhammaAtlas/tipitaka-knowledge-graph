@@ -8439,14 +8439,207 @@
             {
               "id": "kn-nc-4",
               "title": "Mettagū exposition",
-              "status": "pending",
+              "status": "done",
               "source_files": [
                 "kn-nc.json"
               ],
               "source_page_idx_range": [
                 66,
                 95
-              ]
+              ],
+              "collection": "nc-4",
+              "unit": "kn-nc-4",
+              "name": "Mettagū exposition",
+              "completion_kind": "ingest_next_pending_leaf",
+              "completed_at": "2026-12-31T06:08:30.445716+00:00",
+              "last_ingestion_completed_at": "2026-12-31T06:08:30.445716+00:00",
+              "last_corpus_unit": "kn-nc-4",
+              "verified_edges": 35096,
+              "semantic_claims": 1441,
+              "cross_text_hubs": 252,
+              "hubs_in_all_released_canonical_books": 11,
+              "hubs_in_all_released_physical_shards": 0,
+              "exact_receipts": 17633,
+              "canonical_lexical_targets": 271,
+              "contextual_entities": 82,
+              "physical_shards": 111,
+              "canonical_books": 14,
+              "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
+              "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
+              "asset_tree": "c4ab7c950e961d7405f1398c9d67efe79b0e794c",
+              "release_mirror_tree": "c4ab7c950e961d7405f1398c9d67efe79b0e794c",
+              "public_asset_commit": "ce31b906a32699d310dd95d6ea9dad776a09ef9b",
+              "asset_commit": "f24fcec6be32716179901d09194b167e59483c7f",
+              "manifest_sha256": "09c7f2864ede71b4b02e1401c569423a14349532d01034469446f2218695e5ad",
+              "report_sha256": "5b388f6e98151ab666a77c78bb20fbdd439ebe6f1ebff3ca231483d69bd44f9e",
+              "verified_graph_sha256": "1fe05cb79856212223a31736751e9f5da4296d5fc01308feb243fa79465d71c8",
+              "worker_sha256": "b1d0a4a3127f15e2d68f833f87ba03ba87ef38ea92fde266df1a91da59e58b9b",
+              "worker_raw_bytes": 1357736,
+              "worker_gzip_bytes": 819355,
+              "worker_gzip_delta": 1666,
+              "gzip_bytes": {
+                "web_core": 31526,
+                "mcp_core": 21092,
+                "worker": 819355
+              },
+              "headroom": {
+                "web_core": 0.518951416015625,
+                "mcp_core": 0.7854410807291666,
+                "worker": 0.28751739130434784
+              },
+              "worker_budget_utilization": 0.7124826086956522,
+              "code_commit": "87f511c41c772b1c050abb9334550b62373bf985",
+              "code_tree": "b767f6ec84474529b59df53c6001aef200b6300c",
+              "feature_ci_run_id": 52905771517,
+              "feature_ci_job_id": 163791089974,
+              "pull_request_ci_run_id": 52906798790,
+              "pull_request_ci_job_id": 163794431288,
+              "ci_run_id": 52909187807,
+              "ci_job_id": 163802247745,
+              "pull_request": 88,
+              "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_b32148dd740881919d7989e44ae5e812",
+              "site_source_commit": "da4ffbd5f7aacbea1aace5abba11709d3ed3b36c",
+              "site_deployment": "appgdep_6b35f03d4ac08191ae3f8eb04d23a53c",
+              "site_deployed_at": "2026-12-31T06:03:52.376132+00:00",
+              "site_archive_bytes": 824975,
+              "site_archive_sha256": "fc1a6843a65e0eafb9987b1693e8ed0d7080241e0be17e2d2f32729e93366672",
+              "site_storage_bytes": 1361920,
+              "site_storage_sha256": "db0137cc74dbafca634d9ccd062afdf46e7a0a72e1f0fc15806350aa3a048929",
+              "anonymous_asset_tree": {
+                "public_and_code_tree": "c4ab7c950e961d7405f1398c9d67efe79b0e794c",
+                "files_each": 360,
+                "public_archive_files_exact": 360,
+                "code_archive_files_exact": 360,
+                "public_archive_bytes": 3867001,
+                "code_archive_bytes": 3867639,
+                "public_archive_sha256": "ba915646db6bcb45a637662726cb52bcbd075258ede759a0e466d8c67a8ed9c9",
+                "code_archive_sha256": "cc88bf050abc83791cd550be15f7920c9c2ac3845ba4b77c411e0f8519dbdafc",
+                "public_raw_files_exact": 360
+              },
+              "anonymous_assets_verified": 360,
+              "live_asset_count": 359,
+              "live_assets_verified": 359,
+              "mandatory_exact_live_routes": 374,
+              "normalized_html_entrypoints": 2,
+              "local_tests": {
+                "python": 349,
+                "web": 445,
+                "mcp": 29,
+                "sharding_and_frame": 16
+              },
+              "unit_tests_passed": 839,
+              "hosted_python_tests_passed": 349,
+              "grounding": {
+                "local_passed": 529,
+                "live_passed": 529,
+                "total": 529,
+                "receipt_occurrences_checked": 912
+              },
+              "live_alias_acceptance": "271/271 ranked aliases exact",
+              "live_validation": {
+                "total_routes": 376,
+                "mandatory_exact": 374,
+                "both_html_normalized_exact": true,
+                "mcp_queries": 529,
+                "receipt_occurrences": 912,
+                "alias_queries": 271,
+                "initial_propagation": "9 prior-release cached routes and one broad comparison initially stale; full rerun all exact 06:06:58 UTC, 529/529 grounding; no gate weakened"
+              },
+              "browser_acceptance": {
+                "native_exact_main_ci": "passed",
+                "locales": [
+                  "en",
+                  "si",
+                  "pi"
+                ],
+                "public_live_summary": {
+                  "all_exact": true,
+                  "native_receipt_exact": true,
+                  "localized_scope_and_conditions_exact": true,
+                  "mode": "actual published browser 2D fallback (native 3D CI passed)",
+                  "locales": [
+                    "en",
+                    "si",
+                    "pi-Sinh"
+                  ],
+                  "timestamp": "2026-12-31T06:06:20Z",
+                  "receipts": [
+                    {
+                      "ref": "nc5.2#s06",
+                      "anchor": "kn-nc/73-2",
+                      "pali": "7ef60183cd1c7eecc36e1d14e5eccb9f8f4c809ddb7904d8839d4ed85e13a695",
+                      "sinhala": "029eb6e6db03eec6d2daf1eb69c7a195ceb57415ce97561bec02cd6bd2495ab7",
+                      "all_three_exact": true,
+                      "sinhala_first_in_si": true,
+                      "no_horizontal_overflow": true
+                    },
+                    {
+                      "ref": "nc5.11#s12",
+                      "anchor": "kn-nc/92-2",
+                      "pali": "dd348e3959c3996969aabbd721b84f20e261614b6447d309ba6d245e62b53c95",
+                      "sinhala": "b55ad608c76786e5c4730a1ac278f904f8efccb56e6fa4e7e8187206ced35b9d",
+                      "all_three_exact": true,
+                      "sinhala_first_in_si": true,
+                      "no_horizontal_overflow": true
+                    }
+                  ],
+                  "claims": [
+                    {
+                      "ref": "nc5.2#s06",
+                      "source": "tanha",
+                      "relation": "conditions",
+                      "target": "dukkha",
+                      "en": "2586d4b4c38e67dc7e4e0ce1c5574242a5198575e089988f1386b0e8ad7263d1",
+                      "si": "3fd894f1133010cede7f7461d1fbbae7ada8b387ca6ece72dfe8ac846f22fb1d",
+                      "pi": "2586d4b4c38e67dc7e4e0ce1c5574242a5198575e089988f1386b0e8ad7263d1",
+                      "condition_hashes_equal_scope": true
+                    },
+                    {
+                      "ref": "nc5.11#s12",
+                      "source": "nibbana",
+                      "relation": "described_as",
+                      "target": "tanha_ending",
+                      "en": "bae8f682a3ca4d8cbbc9cd5ac3037df70235de096393497fda968021d9328bf9",
+                      "si": "f5601c151dbdfcde1fbefa7104658c7be87bd8549f50754764cd31559ab85f54",
+                      "pi": "bae8f682a3ca4d8cbbc9cd5ac3037df70235de096393497fda968021d9328bf9",
+                      "condition_hashes_equal_scope": true
+                    }
+                  ],
+                  "method": "Two exact native receipts in EN/SI/PI; all six passage pairs and source URLs matched pinned hashes. Six semantic titles and scope/condition pairs compared to graph and editorialDisplay. Pāli exposes explicit English original editorial note disclosure, not translated canonical material."
+                }
+              },
+              "ontology_changed": false,
+              "corpus_queue_changed": true,
+              "adding_corpus_units": true,
+              "rotation_advanced": true,
+              "rotation_next_index": 1,
+              "prior_verified_edges_unchanged": 34622,
+              "prior_receipts_unchanged": 17510,
+              "source_data_changed": true,
+              "total_quarantined": 25165,
+              "source_data_scope": "Pinned kn-nc.json pages 66–95 inclusive; 123 exact bilingual receipts, 327 verified mentions, 12 reviewed directed claims, 135 structural links, 375 held (366 one-sided, eight proper-name overlaps, one ambiguous birth compound). Prior graph, quarantine and source projection exact.",
+              "prior_release": {
+                "code_commit": "4afa138e007e710d4c29656907d5f8fbb465eeb2",
+                "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_39c0a97e7b448191b6cf0d50a1148434",
+                "completed_at": "2026-12-31T03:34:34.951608+00:00"
+              },
+              "new_verified_edges": 474,
+              "new_receipts": 123,
+              "new_verified_mentions": 327,
+              "new_scoped_semantic_claims": 12,
+              "new_quarantined_candidates": 375,
+              "source_sha256": "6a9a3b0b0cc019e110cc63c59fda5770082d74f2959c9cde4a72f5475017035e",
+              "source_heading": "kn-nc/66-0",
+              "receipt_count": 123,
+              "verified_edge_count": 474,
+              "firebase": {
+                "url": "https://dhamma-atlas-tipitaka.web.app/",
+                "exact_main_run_id": 52909187871,
+                "job_id": 163802248333,
+                "sampled_routes_exact": 7,
+                "guarded_main_ci": "passed"
+              },
+              "design_decisions_log": "docs/CULANIDDESA_METTAGU_REVIEW.md"
             },
             {
               "id": "kn-nc-5",
@@ -8962,102 +9155,103 @@
     }
   ],
   "latest_release": {
-    "collection": "ux",
-    "unit": "vv-first-sinhala",
-    "name": "Vimānavatthu first four collections: complete Sinhala editorial scope coverage",
-    "completion_kind": "ui_bilingual_quality",
-    "completed_at": "2026-12-31T03:34:34.951608+00:00",
-    "last_ingestion_completed_at": "2026-12-31T00:38:45.690863+00:00",
-    "last_corpus_unit": "kn-nc-3",
-    "verified_edges": 34622,
-    "semantic_claims": 1429,
-    "cross_text_hubs": 245,
-    "hubs_in_all_released_canonical_books": 10,
+    "collection": "nc-4",
+    "unit": "kn-nc-4",
+    "name": "Mettagū exposition",
+    "completion_kind": "ingest_next_pending_leaf",
+    "completed_at": "2026-12-31T06:08:30.445716+00:00",
+    "last_ingestion_completed_at": "2026-12-31T06:08:30.445716+00:00",
+    "last_corpus_unit": "kn-nc-4",
+    "verified_edges": 35096,
+    "semantic_claims": 1441,
+    "cross_text_hubs": 252,
+    "hubs_in_all_released_canonical_books": 11,
     "hubs_in_all_released_physical_shards": 0,
-    "exact_receipts": 17510,
+    "exact_receipts": 17633,
     "canonical_lexical_targets": 271,
     "contextual_entities": 82,
-    "physical_shards": 110,
+    "physical_shards": 111,
     "canonical_books": 14,
     "site_url": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site",
     "public_asset_repository": "DhammaAtlas/tipitaka-release-assets",
-    "asset_tree": "2ca884c7ea3cc90fb554bacac84c29c8c090847e",
-    "release_mirror_tree": "2ca884c7ea3cc90fb554bacac84c29c8c090847e",
-    "public_asset_commit": "306f1cc401eb627cdcc997ca92c7589cba43d496",
-    "asset_commit": "c6252aa47e742e233d151f6173f66f392387d0b0",
-    "manifest_sha256": "81535913e6039d989f525b596e1baf4c4af5e295109501c0d69eb44456a15cbb",
-    "report_sha256": "bb8301208fa1d8abe0659a70a60f836ca8e4b2c94db69aad44435f90ab272bbe",
-    "verified_graph_sha256": "a5a94481951e6c43f669c79ac1aae090cb46e5b0bec91a2ba5edfe4a1ee6e3d8",
-    "worker_sha256": "0f335b88af7c39bd0d0bbef79405dfbf38f4a80fbb59e2344fb2519fbcf5c338",
-    "worker_raw_bytes": 1355369,
-    "worker_gzip_bytes": 817689,
-    "worker_gzip_delta": 6357,
+    "asset_tree": "c4ab7c950e961d7405f1398c9d67efe79b0e794c",
+    "release_mirror_tree": "c4ab7c950e961d7405f1398c9d67efe79b0e794c",
+    "public_asset_commit": "ce31b906a32699d310dd95d6ea9dad776a09ef9b",
+    "asset_commit": "f24fcec6be32716179901d09194b167e59483c7f",
+    "manifest_sha256": "09c7f2864ede71b4b02e1401c569423a14349532d01034469446f2218695e5ad",
+    "report_sha256": "5b388f6e98151ab666a77c78bb20fbdd439ebe6f1ebff3ca231483d69bd44f9e",
+    "verified_graph_sha256": "1fe05cb79856212223a31736751e9f5da4296d5fc01308feb243fa79465d71c8",
+    "worker_sha256": "b1d0a4a3127f15e2d68f833f87ba03ba87ef38ea92fde266df1a91da59e58b9b",
+    "worker_raw_bytes": 1357736,
+    "worker_gzip_bytes": 819355,
+    "worker_gzip_delta": 1666,
     "gzip_bytes": {
-      "web_core": 31408,
-      "mcp_core": 21016,
-      "worker": 817689
+      "web_core": 31526,
+      "mcp_core": 21092,
+      "worker": 819355
     },
     "headroom": {
-      "web_core": 0.520751953125,
-      "mcp_core": 0.7862141927083334,
-      "worker": 0.2889660869565217
+      "web_core": 0.518951416015625,
+      "mcp_core": 0.7854410807291666,
+      "worker": 0.28751739130434784
     },
-    "worker_budget_utilization": 0.7110339130434783,
-    "code_commit": "4afa138e007e710d4c29656907d5f8fbb465eeb2",
-    "code_tree": "7e4c22db385a6ffdd721d2404ec702133879be1e",
-    "feature_ci_run_id": 52887600629,
-    "feature_ci_job_id": 163731515244,
-    "pull_request_ci_run_id": 52890472576,
-    "pull_request_ci_job_id": 163740986045,
-    "ci_run_id": 52892051405,
-    "ci_job_id": 163746183026,
-    "pull_request": 87,
-    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_39c0a97e7b448191b6cf0d50a1148434",
-    "site_source_commit": "0bc31e8f20c191595dd736b4aa1f4455f29d9343",
-    "site_deployment": "appgdep_6b35cccd18248191a8871dd8dd399579",
-    "site_deployed_at": "2026-12-31T03:32:39.976194+00:00",
-    "site_archive_bytes": 823658,
-    "site_archive_sha256": "00097b75455f593f89fe34365a3fe3762e31a3ba6f9e936a308c78632327b0d7",
+    "worker_budget_utilization": 0.7124826086956522,
+    "code_commit": "87f511c41c772b1c050abb9334550b62373bf985",
+    "code_tree": "b767f6ec84474529b59df53c6001aef200b6300c",
+    "feature_ci_run_id": 52905771517,
+    "feature_ci_job_id": 163791089974,
+    "pull_request_ci_run_id": 52906798790,
+    "pull_request_ci_job_id": 163794431288,
+    "ci_run_id": 52909187807,
+    "ci_job_id": 163802247745,
+    "pull_request": 88,
+    "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_b32148dd740881919d7989e44ae5e812",
+    "site_source_commit": "da4ffbd5f7aacbea1aace5abba11709d3ed3b36c",
+    "site_deployment": "appgdep_6b35f03d4ac08191ae3f8eb04d23a53c",
+    "site_deployed_at": "2026-12-31T06:03:52.376132+00:00",
+    "site_archive_bytes": 824975,
+    "site_archive_sha256": "fc1a6843a65e0eafb9987b1693e8ed0d7080241e0be17e2d2f32729e93366672",
     "site_storage_bytes": 1361920,
-    "site_storage_sha256": "6cbaa9613822f93a22a2c50bad864cbbddbb0b2e7345740e521171db3cb975c9",
+    "site_storage_sha256": "db0137cc74dbafca634d9ccd062afdf46e7a0a72e1f0fc15806350aa3a048929",
     "anonymous_asset_tree": {
-      "public_and_code_tree": "2ca884c7ea3cc90fb554bacac84c29c8c090847e",
-      "files_each": 357,
-      "public_archive_files_exact": 357,
-      "code_archive_files_exact": 357,
-      "public_archive_bytes": 3834429,
-      "code_archive_bytes": 3834425,
-      "public_archive_sha256": "fec5f88dd013629b24972cc97a6ebe39be296510d09a8f414bf88b958d763a5d",
-      "code_archive_sha256": "eb07a215007c31d741cd42aadc2c2e38924eb3e5893450b8e28d3120af8ceee7",
-      "public_raw_files_exact": 357
+      "public_and_code_tree": "c4ab7c950e961d7405f1398c9d67efe79b0e794c",
+      "files_each": 360,
+      "public_archive_files_exact": 360,
+      "code_archive_files_exact": 360,
+      "public_archive_bytes": 3867001,
+      "code_archive_bytes": 3867639,
+      "public_archive_sha256": "ba915646db6bcb45a637662726cb52bcbd075258ede759a0e466d8c67a8ed9c9",
+      "code_archive_sha256": "cc88bf050abc83791cd550be15f7920c9c2ac3845ba4b77c411e0f8519dbdafc",
+      "public_raw_files_exact": 360
     },
-    "anonymous_assets_verified": 357,
-    "live_asset_count": 356,
-    "live_assets_verified": 356,
-    "mandatory_exact_live_routes": 371,
+    "anonymous_assets_verified": 360,
+    "live_asset_count": 359,
+    "live_assets_verified": 359,
+    "mandatory_exact_live_routes": 374,
     "normalized_html_entrypoints": 2,
     "local_tests": {
-      "python": 346,
-      "web": 442,
+      "python": 349,
+      "web": 445,
       "mcp": 29,
       "sharding_and_frame": 16
     },
-    "unit_tests_passed": 833,
-    "hosted_python_tests_passed": 346,
+    "unit_tests_passed": 839,
+    "hosted_python_tests_passed": 349,
     "grounding": {
-      "local_passed": 526,
-      "live_passed": 526,
-      "total": 526,
-      "receipt_occurrences_checked": 902
+      "local_passed": 529,
+      "live_passed": 529,
+      "total": 529,
+      "receipt_occurrences_checked": 912
     },
-    "live_alias_acceptance": "271/271 ranked aliases; exact broad Dukkha comparison SHA-256 6da19342f484fc0d2427f2c30d20b2f5f396796afd76222967a1d82feb524d1b, 55709 bytes.",
+    "live_alias_acceptance": "271/271 ranked aliases exact",
     "live_validation": {
-      "total_routes": 373,
-      "mandatory_exact": 371,
+      "total_routes": 376,
+      "mandatory_exact": 374,
       "both_html_normalized_exact": true,
-      "mcp_queries": 526,
-      "receipt_occurrences": 902,
-      "alias_queries": 271
+      "mcp_queries": 529,
+      "receipt_occurrences": 912,
+      "alias_queries": 271,
+      "initial_propagation": "9 prior-release cached routes and one broad comparison initially stale; full rerun all exact 06:06:58 UTC, 529/529 grounding; no gate weakened"
     },
     "browser_acceptance": {
       "native_exact_main_ci": "passed",
@@ -9067,135 +9261,93 @@
         "pi"
       ],
       "public_live_summary": {
-        "receipts": [
-          [
-            "vv1.5#s10",
-            "en",
-            "f56d1806f22cda625a93248fdfc30bf4de09141eeacde179896be988c40cb2aa",
-            "024dd5adb28adf535393fd4f1e2a8e6744651823c8a47db68a275daafe1458e8",
-            84,
-            169
-          ],
-          [
-            "vv1.5#s10",
-            "si",
-            "024dd5adb28adf535393fd4f1e2a8e6744651823c8a47db68a275daafe1458e8",
-            "f56d1806f22cda625a93248fdfc30bf4de09141eeacde179896be988c40cb2aa",
-            169,
-            84
-          ],
-          [
-            "vv1.5#s10",
-            "pi",
-            "f56d1806f22cda625a93248fdfc30bf4de09141eeacde179896be988c40cb2aa",
-            "024dd5adb28adf535393fd4f1e2a8e6744651823c8a47db68a275daafe1458e8",
-            84,
-            169
-          ],
-          [
-            "vv4.12#s20",
-            "en",
-            "50747a49f7c09b4a6cf53048d8c13a2ab59e8eb72c47fb7b4c0198b38ccbdf15",
-            "f0a8b19a50b54f4bc99fbe82c1f2e190be7482b3e564eaa403083d50498f14e9",
-            85,
-            138
-          ],
-          [
-            "vv4.12#s20",
-            "si",
-            "f0a8b19a50b54f4bc99fbe82c1f2e190be7482b3e564eaa403083d50498f14e9",
-            "50747a49f7c09b4a6cf53048d8c13a2ab59e8eb72c47fb7b4c0198b38ccbdf15",
-            138,
-            85
-          ],
-          [
-            "vv4.12#s20",
-            "pi",
-            "50747a49f7c09b4a6cf53048d8c13a2ab59e8eb72c47fb7b4c0198b38ccbdf15",
-            "f0a8b19a50b54f4bc99fbe82c1f2e190be7482b3e564eaa403083d50498f14e9",
-            85,
-            138
-          ]
-        ],
-        "claims": [
-          [
-            "vv1.5#s10",
-            "en",
-            "c27a52d1556d4b75579f1df84b7107f2c26d9c7ca5c272ae763d7d7f84c5b705",
-            "fb9f62bf3597cf0319cab887570a237931f1632995e9b2ad83a74cf8ce0257a5",
-            "kn-vv/4-1"
-          ],
-          [
-            "vv1.5#s10",
-            "si",
-            "de1f8f53aa8638150b63e8eaa3f7c18de75eaeb4290a7edf0c7717fe5a9977d0",
-            "4b6b7183cc18722e66786dbca2f364d4691e3dd3c60c7efc9ca01ccf1942812c",
-            "kn-vv/4-1"
-          ],
-          [
-            "vv1.5#s10",
-            "pi",
-            "c27a52d1556d4b75579f1df84b7107f2c26d9c7ca5c272ae763d7d7f84c5b705",
-            "fb9f62bf3597cf0319cab887570a237931f1632995e9b2ad83a74cf8ce0257a5",
-            "kn-vv/4-1"
-          ],
-          [
-            "vv4.12#s20",
-            "en",
-            "9d8d9f8d45ba1c7e8ba5f3e1159caf8dbf0e8215c8c70f9fd71be01f83f26bb7",
-            "ad46005b6812b99650dfd129a4f547640c0f08d052faaf3810e54ac3693358f5",
-            "kn-vv/58-12"
-          ],
-          [
-            "vv4.12#s20",
-            "si",
-            "0e4f1b1561588941ba1c91821ce15baefd03d0a145fe38ce2a64871fedc9b219",
-            "a99bfe46f01d54212d12315c50b3cc101cba93c8f87d918c1ff206ac6e09623d",
-            "kn-vv/58-12"
-          ],
-          [
-            "vv4.12#s20",
-            "pi",
-            "9d8d9f8d45ba1c7e8ba5f3e1159caf8dbf0e8215c8c70f9fd71be01f83f26bb7",
-            "ad46005b6812b99650dfd129a4f547640c0f08d052faaf3810e54ac3693358f5",
-            "kn-vv/58-12"
-          ]
-        ],
         "all_exact": true,
         "native_receipt_exact": true,
         "localized_scope_and_conditions_exact": true,
         "mode": "actual published browser 2D fallback (native 3D CI passed)",
-        "timestamp": "2026-12-31T03:34:26.341455+00:00"
+        "locales": [
+          "en",
+          "si",
+          "pi-Sinh"
+        ],
+        "timestamp": "2026-12-31T06:06:20Z",
+        "receipts": [
+          {
+            "ref": "nc5.2#s06",
+            "anchor": "kn-nc/73-2",
+            "pali": "7ef60183cd1c7eecc36e1d14e5eccb9f8f4c809ddb7904d8839d4ed85e13a695",
+            "sinhala": "029eb6e6db03eec6d2daf1eb69c7a195ceb57415ce97561bec02cd6bd2495ab7",
+            "all_three_exact": true,
+            "sinhala_first_in_si": true,
+            "no_horizontal_overflow": true
+          },
+          {
+            "ref": "nc5.11#s12",
+            "anchor": "kn-nc/92-2",
+            "pali": "dd348e3959c3996969aabbd721b84f20e261614b6447d309ba6d245e62b53c95",
+            "sinhala": "b55ad608c76786e5c4730a1ac278f904f8efccb56e6fa4e7e8187206ced35b9d",
+            "all_three_exact": true,
+            "sinhala_first_in_si": true,
+            "no_horizontal_overflow": true
+          }
+        ],
+        "claims": [
+          {
+            "ref": "nc5.2#s06",
+            "source": "tanha",
+            "relation": "conditions",
+            "target": "dukkha",
+            "en": "2586d4b4c38e67dc7e4e0ce1c5574242a5198575e089988f1386b0e8ad7263d1",
+            "si": "3fd894f1133010cede7f7461d1fbbae7ada8b387ca6ece72dfe8ac846f22fb1d",
+            "pi": "2586d4b4c38e67dc7e4e0ce1c5574242a5198575e089988f1386b0e8ad7263d1",
+            "condition_hashes_equal_scope": true
+          },
+          {
+            "ref": "nc5.11#s12",
+            "source": "nibbana",
+            "relation": "described_as",
+            "target": "tanha_ending",
+            "en": "bae8f682a3ca4d8cbbc9cd5ac3037df70235de096393497fda968021d9328bf9",
+            "si": "f5601c151dbdfcde1fbefa7104658c7be87bd8549f50754764cd31559ab85f54",
+            "pi": "bae8f682a3ca4d8cbbc9cd5ac3037df70235de096393497fda968021d9328bf9",
+            "condition_hashes_equal_scope": true
+          }
+        ],
+        "method": "Two exact native receipts in EN/SI/PI; all six passage pairs and source URLs matched pinned hashes. Six semantic titles and scope/condition pairs compared to graph and editorialDisplay. Pāli exposes explicit English original editorial note disclosure, not translated canonical material."
       }
     },
     "ontology_changed": false,
-    "corpus_queue_changed": false,
-    "adding_corpus_units": false,
+    "corpus_queue_changed": true,
+    "adding_corpus_units": true,
     "rotation_advanced": true,
-    "rotation_next_index": 0,
+    "rotation_next_index": 1,
     "prior_verified_edges_unchanged": 34622,
     "prior_receipts_unchanged": 17510,
-    "source_data_changed": false,
-    "total_quarantined": 24790,
-    "source_data_scope": "All pinned source hashes, 17,510 exact bilingual receipts, 34,622 verified links, 1,429 semantic claims and 24,790 held unchanged. 39 already verified Vimānavatthu scopes localized; first four physical collections 1/40 to 40/40, entire corpus 1255/1429 to 1294/1429. All 38 existing conditions unchanged. Six read-only quarantine examples, no promotions. All graph data and prior display fields exact.",
+    "source_data_changed": true,
+    "total_quarantined": 25165,
+    "source_data_scope": "Pinned kn-nc.json pages 66–95 inclusive; 123 exact bilingual receipts, 327 verified mentions, 12 reviewed directed claims, 135 structural links, 375 held (366 one-sided, eight proper-name overlaps, one ambiguous birth compound). Prior graph, quarantine and source projection exact.",
     "prior_release": {
-      "code_commit": "5ff3e9e07959e8e53fce095f208bb06832e358e8",
-      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_0dff9f32e3d0819191a1895adf14abc8",
-      "completed_at": "2026-12-31T02:08:59.574737+00:00"
+      "code_commit": "4afa138e007e710d4c29656907d5f8fbb465eeb2",
+      "site_version": "appgprj_6b278ecde3b4819195125940c5b036f1~appgver_39c0a97e7b448191b6cf0d50a1148434",
+      "completed_at": "2026-12-31T03:34:34.951608+00:00"
     },
-    "new_verified_edges": 0,
-    "new_receipts": 0,
-    "new_verified_mentions": 0,
-    "new_scoped_semantic_claims": 0,
-    "new_quarantined_candidates": 0,
+    "new_verified_edges": 474,
+    "new_receipts": 123,
+    "new_verified_mentions": 327,
+    "new_scoped_semantic_claims": 12,
+    "new_quarantined_candidates": 375,
+    "source_sha256": "6a9a3b0b0cc019e110cc63c59fda5770082d74f2959c9cde4a72f5475017035e",
+    "source_heading": "kn-nc/66-0",
+    "receipt_count": 123,
+    "verified_edge_count": 474,
     "firebase": {
       "url": "https://dhamma-atlas-tipitaka.web.app/",
-      "exact_main_run_id": 52892051481,
-      "job_id": 163746183818,
+      "exact_main_run_id": 52909187871,
+      "job_id": 163802248333,
       "sampled_routes_exact": 7,
       "guarded_main_ci": "passed"
     },
-    "design_decisions_log": "docs/VIMANAVATTHU_FIRST_EDITORIAL_REVIEW.md"
+    "design_decisions_log": "docs/CULANIDDESA_METTAGU_REVIEW.md"
   },
   "latest_graph_upgrade": {
     "collection": "ontology",
