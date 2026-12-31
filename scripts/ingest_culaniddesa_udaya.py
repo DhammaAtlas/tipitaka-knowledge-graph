@@ -1,0 +1,4 @@
+"""Exact native Udaya exposition: paired row witness."""
+from ingest_culaniddesa_native_pair import build_native
+CFG={'name': 'Udaya', 'start': 67, 'counts': [6, 9, 6, 6, 4, 8, 10, 9, 7, 8], 'chapter': 13, 'prefix': 'nc14', 'pi': 'උදයසුත්තනිද්දෙසො', 'si': 'උදය සූත්\u200dර නිර්දේශය', 'headings': {(67, 1): 1, (70, 0): 2, (72, 0): 3, (73, 0): 4, (73, 7): 5, (74, 4): 6, (75, 3): 7}, 'markers': {(69, 4), (76, 4), (71, 2), (72, 6), (74, 2), (73, 5), (75, 1)}, 'repeats': {(69, 5), (76, 5), (71, 3), (73, 6), (75, 2), (72, 7), (74, 3)}, 'cited': {(67, 4), (68, 0), (68, 6), (68, 3), (67, 5)}, 'quoted_prose': set(), 'continuations': {(69, 0), (76, 0)}, 'sizes': [17, 7, 5, 4, 4, 5, 8], 'roles': {'root_verse': 7, 'exposition': 38, 'quoted_verse': 5}, 'witness': '77cf3797a395354aa9fb94ab8fa24e7006873455c76c253c6d0d82785f55cdcf'}
+def build_culaniddesa_udaya(raw,_):return build_native(raw,CFG)

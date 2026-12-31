@@ -78,7 +78,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         self.assertIn(('mnd2.4#s16','sense_bases'),accepted)
         self.assertIn(('mnd4.5#s06','sense_bases'),accepted)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['total_exact_receipts'],17355+77+23+55+123+59+151)
+        self.assertEqual(report['total_exact_receipts'],17355+77+23+55+123+59+151+130)
         self.assertEqual(report['node_tiers']['canonical'],281)
         for pack in PACKS:
             self.assertTrue(set(EXACT_FORMS)<=set(TERMS[pack.adapter]))
@@ -113,7 +113,7 @@ class OntologyHeadwordTest(unittest.TestCase):
         graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
         targets=report['ontology_headword_coverage']['targets']
         expected={'identity_view': 2+1, 'attachment_to_rites': 1, 'i_am_conceit': 3, 'conceit': 23+2, 'sensual_lust': 17, 'restlessness': 3, 'mindfulness_of_breath': 3, 'mindfulness_foundations': 7, 'bases_of_spiritual_power': 4, 'emptiness': 5, 'signlessness': 7, 'right_endeavour': 2}
-        actual={k:sum(v['verified'] for b,v in targets[k]['by_collection'].items() if b not in ('nc-6','nc-7','nc-8','nc-9','nc-5','nc-4','nc-3','mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16')) for k in expected}
+        actual={k:sum(v['verified'] for b,v in targets[k]['by_collection'].items() if b not in __import__('test_culaniddesa_second_batch').NEW_PACKS and b not in ('nc-6','nc-7','nc-8','nc-9','nc-5','nc-4','nc-3','mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16')) for k in expected}
         self.assertEqual(actual,expected)
         accepted={(e['sutta_ref'],e['target_id']) for e in graph['edges'] if e['relation_type']=='mentions'}
         self.assertNotIn(('pv2.9#s66','emptiness'),accepted)
@@ -137,7 +137,7 @@ class OntologyHeadwordTest(unittest.TestCase):
             self.assertEqual(mention_sides('dhp',{'id':'fixture','pali':pali,'sinhala':sinhala},key),(False,True))
         self.assertEqual(report['node_tiers'],{'canonical':281,'contextual_phrase':82})
         expected={'five_aggregates':6,'renunciation':17,'insight':2,'calm_meditation':6,'disenchantment':9,'dispassion':9,'latent_tendencies':4,'analytical_knowledges':3,'body_mindfulness':1,'origin_suffering':5,'cessation_suffering':4,'dependent_origination':3}
-        self.assertEqual({k:sum(v['verified'] for b,v in report['ontology_headword_coverage']['targets'][k]['by_collection'].items() if b not in ('nc-6','nc-7','nc-8','nc-9','nc-5','nc-4','nc-3','mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16','nc')) for k in expected},expected)
+        self.assertEqual({k:sum(v['verified'] for b,v in report['ontology_headword_coverage']['targets'][k]['by_collection'].items() if b not in __import__('test_culaniddesa_second_batch').NEW_PACKS and b not in ('nc-6','nc-7','nc-8','nc-9','nc-5','nc-4','nc-3','mnd','mnd-2','mnd-3','mnd-4','mnd-5','mnd-6','mnd-7','mnd-8','mnd-9','mnd-10','mnd-11','mnd-12','mnd-13','mnd-14','mnd-15','mnd-16','nc')) for k in expected},expected)
         self.assertEqual({k:report['ontology_headword_coverage']['targets'][k]['by_collection']['nc']['verified'] for k in expected},{k:int(k=='renunciation') for k in expected})
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==281 for c in report['collections'].values()))
         sem={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in graph['edges']}

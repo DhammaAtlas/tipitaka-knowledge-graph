@@ -32,7 +32,7 @@ class DhotakaTests(unittest.TestCase):
     g=json.loads((ROOT/'graph/verified_graph.json').read_text());h=json.loads((ROOT/'graph/needs_review.json').read_text())
     self.assertEqual(digest(prior_graph(g)),'1fe05cb79856212223a31736751e9f5da4296d5fc01308feb243fa79465d71c8')
     self.assertEqual(digest(prior_held(h)),'c71fa25fb5310d706f06f085df1231db38eaa0e31e48f6ea8d449b8f95d290f6')
-    self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k not in {'culaniddesa_upasiva','culaniddesa_nanda','culaniddesa_hemaka','culaniddesa_todeyya','culaniddesa_dhotaka'}}),'6ab85a1c407fe34d6eec631b07798b21414abb29094bcf4c88a366f189a9ccef')
+    self.assertEqual(digest({k:v for k,v in __import__('test_culaniddesa_second_batch').prior_index(json.loads((ROOT/'data/processed/verses.json').read_text())).items() if k not in {'culaniddesa_upasiva','culaniddesa_nanda','culaniddesa_hemaka','culaniddesa_todeyya','culaniddesa_dhotaka'}}),'6ab85a1c407fe34d6eec631b07798b21414abb29094bcf4c88a366f189a9ccef')
     rows={r['id']:r for r in self.result['segments']};rules=FINGERPRINT_RULES['nc-5'];self.assertEqual(len(rules),12)
     es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('nc6.')}
     self.assertEqual({k for k in es if k[3] not in ('mentions','part_of')},set(rules))

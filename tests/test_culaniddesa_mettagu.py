@@ -32,7 +32,7 @@ class MettaguTests(unittest.TestCase):
     g=json.loads((ROOT/'graph/verified_graph.json').read_text());h=json.loads((ROOT/'graph/needs_review.json').read_text())
     self.assertEqual(digest(prior_graph(g)),'a5a94481951e6c43f669c79ac1aae090cb46e5b0bec91a2ba5edfe4a1ee6e3d8')
     self.assertEqual(digest(prior_held(h)),'627dfd6e081d5458d52cfd6efe8c13e0d4b696f0bccff0c69274a70881d369d0')
-    self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k not in {'culaniddesa_mettagu','culaniddesa_upasiva','culaniddesa_nanda','culaniddesa_hemaka','culaniddesa_todeyya','culaniddesa_dhotaka'}}),'9db8ffdd937fe55153f4f1660b0759bc7ca8bce420aaa7c047d9935805ff8c57')
+    self.assertEqual(digest({k:v for k,v in __import__('test_culaniddesa_second_batch').prior_index(json.loads((ROOT/'data/processed/verses.json').read_text())).items() if k not in {'culaniddesa_mettagu','culaniddesa_upasiva','culaniddesa_nanda','culaniddesa_hemaka','culaniddesa_todeyya','culaniddesa_dhotaka'}}),'9db8ffdd937fe55153f4f1660b0759bc7ca8bce420aaa7c047d9935805ff8c57')
     rows={r['id']:r for r in self.result['segments']};rules=FINGERPRINT_RULES['nc-4'];self.assertEqual(len(rules),12)
     es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('nc5.')}
     self.assertEqual({k for k in es if k[3] not in ('mentions','part_of')},set(rules))

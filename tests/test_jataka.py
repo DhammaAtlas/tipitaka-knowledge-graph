@@ -386,7 +386,7 @@ class JatakaTest(unittest.TestCase):
         self.assertEqual(bucket['semantic']['distinct_supporting_verses'],15)
         self.assertEqual(bucket['verified_edges'],401)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],17355+77+23+55+123+59+151)
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],17355+77+23+55+123+59+151+130)
 
     def test_pannasa_exact_three_story_native_stanzas(self):
         from ingest_jataka import build_jataka_pannasa
@@ -423,7 +423,7 @@ class JatakaTest(unittest.TestCase):
         self.assertEqual(bucket['verified_edges'],323)
         self.assertEqual(bucket['needs_review_edges'],200)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],17355+77+23+55+123+59+151)
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],17355+77+23+55+123+59+151+130)
 
     def test_satthi_exact_two_story_native_stanzas(self):
         from ingest_jataka import build_jataka_satthi
@@ -461,7 +461,7 @@ class JatakaTest(unittest.TestCase):
         self.assertEqual(bucket['verified_edges'],202)
         self.assertEqual(bucket['needs_review_edges'],105)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],17355+77+23+55+123+59+151)
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],17355+77+23+55+123+59+151+130)
 
     def test_sattati_exact_two_story_native_stanzas(self):
         from ingest_jataka import build_jataka_sattati
@@ -499,7 +499,7 @@ class JatakaTest(unittest.TestCase):
         self.assertEqual(bucket['verified_edges'],258)
         self.assertEqual(bucket['needs_review_edges'],164)
         self.assertEqual(report['integrity_audit']['status'],'passed')
-        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],17355+77+23+55+123+59+151)
+        self.assertEqual(report['integrity_audit']['receipt_anchors_checked'],17355+77+23+55+123+59+151+130)
         graph=json.loads((root/'graph/verified_graph.json').read_text(encoding='utf-8'))
         endpoints={n['id']:n for n in graph['nodes']}
         for key in ['parental_care','parental_neglect']:

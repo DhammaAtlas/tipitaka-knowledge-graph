@@ -100,19 +100,19 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Metric | Current verified candidate |
 |---|---:|
 | Canonical books (partial scope is possible) | 14 |
-| Physical collection shards | 116 |
-| Verified connected nodes | 20,092 |
-| Verified edges | 35,878 |
-| Structural edges | 19,490 |
-| Lexical mentions | 14,888 |
-| Semantic claim receipts | 1,500 |
-| Distinct directed semantic triples | 893 |
-| Distinct semantic supporting receipts | 1,097 |
-| Exact bilingual receipts | 17,843 |
-| Quarantined candidates | 25,609 |
+| Physical collection shards | 120 |
+| Verified connected nodes | 20,246 |
+| Verified edges | 36,360 |
+| Structural edges | 19,640 |
+| Lexical mentions | 15,171 |
+| Semantic claim receipts | 1,549 |
+| Distinct directed semantic triples | 911 |
+| Distinct semantic supporting receipts | 1,118 |
+| Exact bilingual receipts | 17,973 |
+| Quarantined candidates | 25,907 |
 | Canonical entities | 281 |
 | Contextual phrases | 82 |
-| Cross-text hubs | 261 |
+| Cross-text hubs | 267 |
 | Hubs in all indexed canonical books | 11 |
 | Hubs in all indexed physical collections | 0 |
 | Isolated exported nodes | 0 |
@@ -239,6 +239,10 @@ Generated from the current verifier output by `python scripts/sync_docs.py`. The
 | Nandasuttaniddesa (`nc-7`) | 58 | 211 | 11 | 135 | 125 |
 | Hemakasuttaniddesa (`nc-8`) | 24 | 93 | 10 | 55 | 56 |
 | Todeyyasuttaniddesa (`nc-9`) | 22 | 73 | 9 | 38 | 36 |
+| Kappasuttaniddesa (`nc-10`) | 27 | 105 | 13 | 61 | 56 |
+| Jatukaṇṇīsuttaniddesa (`nc-11`) | 30 | 115 | 14 | 66 | 78 |
+| Bhadrāvudhasuttaniddesa (`nc-12`) | 23 | 114 | 12 | 75 | 65 |
+| Udayasuttaniddesa (`nc-13`) | 50 | 148 | 10 | 81 | 99 |
 
 </details>
 

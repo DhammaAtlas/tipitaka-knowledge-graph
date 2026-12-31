@@ -48,7 +48,7 @@ class FourteenthOntologyTests(unittest.TestCase):
         self.assertEqual(canonical_sides({'pali':'ඔඝං','sinhala':'කාමෝඝය'},'sensual_flood',CANONICAL_TERMS),(False,True))
     def test_scoped_semantic_receipts(self):
         es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in self.graph['edges']}
-        self.assertEqual({k for k in es if k[3]!='mentions' and (k[1] in IDS or k[2] in IDS) and not __import__('test_culaniddesa_batch').is_new_ref(k[0])},CLAIMS)
+        self.assertEqual({k for k in es if k[3]!='mentions' and (k[1] in IDS or k[2] in IDS) and not __import__('test_culaniddesa_second_batch').is_new_ref(k[0]) and not __import__('test_culaniddesa_batch').is_new_ref(k[0])},CLAIMS)
         rules={k:v for pack in FINGERPRINT_RULES.values() for k,v in pack.items()}
         for k in CLAIMS:
             e=es[k];r=self.rows[k[0]]

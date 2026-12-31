@@ -12,9 +12,16 @@ NEW_PREFIX=('nc7.','nc8.','nc9.','nc10.')
 def is_new_ref(ref):return ref.startswith(NEW_PREFIX)
 def is_new_node(ref):return is_new_ref(ref) or ref in {'nc7-vagga-1','nc8-vagga-1','nc9-vagga-1','nc10-vagga-1'}
 def prior_graph(g):
+ # First project the independent exact v181 additions, then keep the original v180 projection and expected digest.
+ from test_culaniddesa_second_batch import prior_graph as before_second_batch
+ g=before_second_batch(g)
  return {**g,'nodes':[n for n in g['nodes'] if not is_new_node(n['id'])],'edges':[e for e in g['edges'] if not is_new_ref(e['sutta_ref'])],'anchors':{k:v for k,v in g['anchors'].items() if not is_new_ref(k)},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not is_new_ref(k)},'collections':{k:v for k,v in g['collections'].items() if k not in NEW_PACKS}}
-def prior_held(h):return [e for e in h if not is_new_ref(e['sutta_ref'])]
-def prior_index(i):return {k:v for k,v in i.items() if k not in NEW_KEYS}
+def prior_held(h):
+ from test_culaniddesa_second_batch import prior_held as before_second_batch
+ return [e for e in before_second_batch(h) if not is_new_ref(e['sutta_ref'])]
+def prior_index(i):
+ from test_culaniddesa_second_batch import prior_index as before_second_batch
+ return {k:v for k,v in before_second_batch(i).items() if k not in NEW_KEYS}
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 class ParayanaBatchTests(unittest.TestCase):
  @classmethod

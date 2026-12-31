@@ -8117,6 +8117,190 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "nc-kappa-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc11.1#s01",
+        "collection": "nc-10"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc11.1#s01",
+        "anchor": "kn-nc-5/47-2"
+      }
+    },
+    {
+      "id": "nc-kappa-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc11.4#s06",
+        "collection": "nc-10"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc11.4#s06",
+        "anchor": "kn-nc-5/53-5"
+      }
+    },
+    {
+      "id": "nc-kappa-semantic",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "ignorance",
+        "to_concept": "samsara",
+        "collection": "nc-10",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "ignorance",
+          "conditions",
+          "samsara",
+          "nc11.1#s05"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nc-jatukanni-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc12.1#s01",
+        "collection": "nc-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc12.1#s01",
+        "anchor": "kn-nc-5/54-2"
+      }
+    },
+    {
+      "id": "nc-jatukanni-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc12.5#s05",
+        "collection": "nc-11"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc12.5#s05",
+        "anchor": "kn-nc-5/60-7"
+      }
+    },
+    {
+      "id": "nc-jatukanni-semantic",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "eightfold_path",
+        "to_concept": "nibbana",
+        "collection": "nc-11",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "eightfold_path",
+          "leads_to",
+          "nibbana",
+          "nc12.1#s08"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nc-bhadravudha-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc13.1#s01",
+        "collection": "nc-12"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc13.1#s01",
+        "anchor": "kn-nc-5/61-2"
+      }
+    },
+    {
+      "id": "nc-bhadravudha-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc13.4#s06",
+        "collection": "nc-12"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc13.4#s06",
+        "anchor": "kn-nc-5/66-5"
+      }
+    },
+    {
+      "id": "nc-bhadravudha-semantic",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "clinging",
+        "collection": "nc-12",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "conditions",
+          "clinging",
+          "nc13.3#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nc-udaya-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc14.1#s01",
+        "collection": "nc-13"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc14.1#s01",
+        "anchor": "kn-nc-5/67-2"
+      }
+    },
+    {
+      "id": "nc-udaya-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc14.7#s08",
+        "collection": "nc-13"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc14.7#s08",
+        "anchor": "kn-nc-5/76-6"
+      }
+    },
+    {
+      "id": "nc-udaya-semantic",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "fourth_jhana",
+        "to_concept": "upekkha",
+        "collection": "nc-13",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "fourth_jhana",
+          "described_as",
+          "upekkha",
+          "nc14.3#s02"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

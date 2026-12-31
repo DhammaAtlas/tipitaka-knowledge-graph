@@ -1,0 +1,4 @@
+"""Exact native Jatukaṇṇī exposition: paired row witness."""
+from ingest_culaniddesa_native_pair import build_native
+CFG={'name': 'Jatukaṇṇī', 'start': 54, 'counts': [7, 7, 5, 7, 8, 5, 9], 'chapter': 11, 'prefix': 'nc12', 'pi': 'ජතුකණ්ණීසුත්තනිද්දෙසො', 'si': 'ජතුකණ්ණි සූත්\u200dර නිර්දේශය', 'headings': {(54, 1): 1, (56, 0): 2, (57, 4): 3, (58, 5): 4, (60, 0): 5}, 'markers': {(55, 2), (60, 5), (55, 5), (59, 3), (58, 3), (57, 2)}, 'repeats': {(58, 4), (57, 3), (60, 6), (55, 6), (59, 4)}, 'cited': {(54, 4)}, 'quoted_prose': {(55, 3)}, 'continuations': set(), 'sizes': [9, 6, 5, 5, 5], 'roles': {'root_verse': 5, 'exposition': 23, 'quoted_verse': 1, 'quoted_prose': 1}, 'witness': '616940c7e771732305eada396c73a0e0da44d4be01419bc62eccecee4aa6d4f2'}
+def build_culaniddesa_jatukanni(raw,_):return build_native(raw,CFG)

@@ -34,11 +34,11 @@ def build_native(raw, cfg):
                 active=dict(id=f'{pref}.{local_id}',chapter_id=c['id'],pali=f"{cfg['pi']} {n}",sinhala=f"{cfg['si']} {n}",english=f'{name}suttaniddesa · exposition section {n}',native_section_label=n,heading_anchor=native_anchor(FILE,pos),anchor_origin='native_bjt_section_start',segment_count=0)
                 suttas.append(active);continue
             if not active:fail(pos)
-            k=active['segment_count'];role='root_verse' if k==0 else 'quoted_verse' if pos in cfg['cited'] else 'exposition'
+            k=active['segment_count'];role='root_verse' if k==0 else 'quoted_verse' if pos in cfg['cited'] else 'quoted_prose' if pos in cfg.get('quoted_prose',set()) else 'exposition'
             if pos in cfg.get('ranges',{}):
                 pair=build_multirow_receipt(book,cfg['ranges'][pos]);pair['anchor_origin']='native_bjt_aligned_range'
             else:
-                expected=('unindented','unindented') if pos in cfg.get('continuations',set()) else ('paragraph','paragraph') if role=='exposition' else ('gatha','paragraph')
+                expected=('unindented','unindented') if pos in cfg.get('continuations',set()) else ('paragraph','paragraph') if role in ('exposition','quoted_prose') else ('gatha','paragraph')
                 if (x['type'],z['type'])!=expected or not x['text'].strip() or not z['text'].strip():fail(pos)
                 pair=dict(pali=x['text'],sinhala=z['text'],bjt_anchor=native_anchor(FILE,pos),anchor_origin='native_bjt_paired_row')
             active['segment_count']+=1;ref=f"{active['id']}#s{k+1:02d}"
@@ -46,4 +46,4 @@ def build_native(raw, cfg):
             segments.append(dict(id=ref,sutta_id=active['id'],chapter_id=c['id'],type=x['type'],passage_role=role,source_page=p,source_entry=i,printed_page=pages[p]['pageNum'],**pair))
     roles=Counter(r['passage_role'] for r in segments)
     if [s['segment_count'] for s in suttas]!=cfg['sizes'] or roles!=cfg['roles']:fail('coverage')
-    return dict(chapters=[c],suttas=suttas,segments=segments,gatha_rows=roles['root_verse']+roles['quoted_verse'],prose_rows=roles['exposition'],range_receipts=len(cfg.get('ranges',{})),editorial_labels_excluded=2+len(cfg['headings'])+len(cfg['markers']),recitation_markers_excluded=len(cfg['repeats']))
+    return dict(chapters=[c],suttas=suttas,segments=segments,gatha_rows=roles['root_verse']+roles['quoted_verse'],prose_rows=roles['exposition']+roles['quoted_prose'],range_receipts=len(cfg.get('ranges',{})),editorial_labels_excluded=2+len(cfg['headings'])+len(cfg['markers']),recitation_markers_excluded=len(cfg['repeats']))
