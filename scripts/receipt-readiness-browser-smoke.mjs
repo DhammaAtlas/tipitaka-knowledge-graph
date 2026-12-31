@@ -17,10 +17,10 @@ const wire=JSON.parse(await readFile(new URL('web/dist/data/core_graph.json',roo
 const core=decodeViewerCore(wire),graph=JSON.parse(await readFile(new URL('graph/verified_graph.json',root)));
 const focus='identity_view',indexed=core.entity_attestations[focus];
 // Keep the independently enumerated exact fixture, including the new native
-// Duṭṭhaṭṭhaka, Suddhaṭṭhaka, Paramaṭṭhaka, Tissametteyya, Māgaṇḍiya, Tuvaṭaka and Ajita exposition attestations. No additional full
+// Duṭṭhaṭṭhaka, Suddhaṭṭhaka, Paramaṭṭhaka, Tissametteyya, Māgaṇḍiya, Tuvaṭaka, Ajita and Mettagū exposition attestations. No additional full
 // collection may be eagerly fetched.
-assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1,'mnd-7':1,'mnd-9':1,'mnd-14':1,'mnd-15':1,'nc-1':1});
-const indexedCount=12;
+assert.deepEqual(indexed,{'snp-2':1,'thig-6':1,'mnd-3':1,'mnd-4':3,'mnd-5':1,'mnd-7':1,'mnd-9':1,'mnd-14':1,'mnd-15':1,'nc-1':1,'nc-4':3});
+const indexedCount=15;
 // A semantic endpoint can attest a concept even when its lexical mention is held.
 const exactAttestations=[...new Map(graph.edges.filter(e=>e.status==='verified'&&(e.source_id===focus||e.target_id===focus)).map(e=>[e.sutta_ref,[e.sutta_ref,graph.record_metadata[e.sutta_ref].collection,graph.anchors[e.sutta_ref]]])).values()];
 assert.ok(graph.edges.some(e=>e.status==='verified'&&e.sutta_ref==='mnd7.1#s08'&&e.source_id==='stream_entry'&&e.relation_type==='quells'&&e.target_id===focus));
@@ -37,7 +37,10 @@ assert.deepEqual(exactAttestations,[
  ['mnd9.12#s02','mnd-9','kn-mn-6/59-2'],
  ['mnd14.1#s14','mnd-14','kn-mn-14/2-0'],
  ['mnd15.5#s07','mnd-15','kn-mn-14/55-2'],
- ['nc2.8#s19','nc-1','kn-nc/43-0']
+ ['nc2.8#s19','nc-1','kn-nc/43-0'],
+ ['nc5.1#s14','nc-4','kn-nc/68-0'],
+ ['nc5.7#s04','nc-4','kn-nc/84-0'],
+ ['nc5.12#s02','nc-4','kn-nc/93-5']
 ]);
 const ajitaPack=JSON.parse(await readFile(new URL('packs/nc-1.json',root)));
 const ajitaSource=await readFile(new URL('data/raw/kn-nc.json',root));
@@ -47,6 +50,18 @@ const ajitaEdge=graph.edges.find(e=>e.sutta_ref==='nc2.8#s19'&&e.target_id===foc
 assert.ok(ajitaEdge);
 assert.equal(ajitaEdge.evidence_quote_pali,ajitaRow.pali.entries[0].text);
 assert.equal(ajitaEdge.evidence_quote_sinhala,ajitaRow.sinh.entries[0].text);
+// The three new attestations are independently pinned to exact Mettagū
+// native source rows; never infer the new expected count from the graph.
+const mettaguPack=JSON.parse(await readFile(new URL('packs/nc-4.json',root)));
+assert.equal(createHash('sha256').update(ajitaSource).digest('hex'),mettaguPack.source.sha256);
+const mettaguPages=JSON.parse(ajitaSource).pages;
+for(const [ref,p,e] of [['nc5.1#s14',68,0],['nc5.7#s04',84,0],['nc5.12#s02',93,5]]){
+ const claim=graph.edges.find(x=>x.sutta_ref===ref&&x.target_id===focus&&x.relation_type==='mentions'&&x.status==='verified');
+ assert.ok(claim,ref);
+ assert.equal(claim.evidence_quote_pali,mettaguPages[p].pali.entries[e].text);
+ assert.equal(claim.evidence_quote_sinhala,mettaguPages[p].sinh.entries[e].text);
+}
+
 const packId='snp-2',ref='snp2.1#s10';
 const edge=graph.edges.find(e=>e.target_id===focus&&e.sutta_ref===ref&&e.status==='verified');
 assert.ok(edge);
@@ -78,8 +93,8 @@ const model=receiptEvidence({selected:focus,node:{id:focus},
 assert.equal(model.indexed,indexedCount);
 assert.equal(model.loaded,0);
 assert.equal(model.state,'unloaded');
-assert.deepEqual(model.books.slice(0,4).map(r=>r.book),['mnd-4','mnd-3','mnd-5','mnd-7']);
-assert.deepEqual(model.books.slice(4).map(r=>r.book),['mnd-9','mnd-14','mnd-15','nc-1','snp-2','thig-6']);
+assert.deepEqual(model.books.slice(0,4).map(r=>r.book),['mnd-4','nc-4','mnd-3','mnd-5']);
+assert.deepEqual(model.books.slice(4).map(r=>r.book),['mnd-7','mnd-9','mnd-14','mnd-15','nc-1','snp-2','thig-6']);
 if(process.argv.includes('--fixture-only')){
  console.log(JSON.stringify({fixtureOnly:true,exactAttestations:exactAttestations.length,
   indexed:indexedCount,orderedBooks:model.books.map(r=>r.book),noBrowserClaim:true}));
@@ -134,11 +149,11 @@ try{
    assert.ok(await evaluate("document.querySelector('.inspector-availability').textContent.includes("+copy(locale,'receiptAwaitingLoad')+")"));
    assert.ok(await evaluate("!document.querySelector('.inspector-passage').textContent.includes("+copy(locale,'noReceipt')+")"));
    await scrollToReceipt();assert.ok(await noOverflow(),width+' '+locale);
-   // The six lower-ranked physical collections live in a collapsed disclosure.
+   // The seven lower-ranked physical collections live in a collapsed disclosure.
    // Opening it exposes exactly those books without downloading any shard.
-   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages > ul > li')].map(n=>n.dataset.passageBook)"),['mnd-4','mnd-3','mnd-5','mnd-7']);
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages > ul > li')].map(n=>n.dataset.passageBook)"),['mnd-4','nc-4','mnd-3','mnd-5']);
    assert.equal(await evaluate("document.querySelector('.inspector-load-passages details').open"),false);
-   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages details li')].map(n=>n.dataset.passageBook)"),['mnd-9','mnd-14','mnd-15','nc-1','snp-2','thig-6']);
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('.inspector-load-passages details li')].map(n=>n.dataset.passageBook)"),['mnd-7','mnd-9','mnd-14','mnd-15','nc-1','snp-2','thig-6']);
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
    assert.ok(await evaluate("document.querySelector('.inspector-load-passages details').open"));
    await evaluate("document.querySelector('.inspector-load-passages details summary').click()");
