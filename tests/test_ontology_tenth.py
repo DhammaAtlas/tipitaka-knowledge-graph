@@ -38,8 +38,8 @@ class TenthOntologyTests(unittest.TestCase):
         self.assertEqual(len(old['anchors']),15817)
         self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'a5cf8d777e69223a04b2ef3979df76699b42f19b188d41eb63c7d1a0a8a1dfd6')
     def test_reviewed_pairs(self):
-        self.assertEqual(len(CANONICAL_TERMS),263)
-        self.assertEqual(self.report['node_tiers'],{'canonical':263,'contextual_phrase':82})
+        self.assertEqual(len(CANONICAL_TERMS),271)
+        self.assertEqual(self.report['node_tiers'],{'canonical':271,'contextual_phrase':82})
         for k,refs in EXPECTED.items():
             self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('nc4.','nc3.','nc2.','mnd3.','mnd4.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))},set(refs),k)
             for ref in refs:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))

@@ -136,3 +136,12 @@ test('tenth ontology search distinguishes numbered attainments and the two highe
  assert.equal(r.hops[0]?.receipt.ref,'mnd2.4#s04');
  assert.equal(r.hops[0]?.relation_type,'described_as');
 });
+
+test('nineteenth ontology aliases distinguish opposite worldly conditions and health',async t=>{
+ if(!process.env.TIPITAKA_TEST_GRAPH)return t.skip('set TIPITAKA_TEST_GRAPH');
+ const g=indexGraph(JSON.parse(await readFile(process.env.TIPITAKA_TEST_GRAPH,'utf8')));
+ for(const [q,id] of [['lābha','gains'],['alābha','loss_of_gain'],['yasa','reputation'],['ayasa','disrepute'],['nindā','blame'],['pasaṃsā','praise'],['ārogya','health'],['byādhi','illness'],['vyādhi','illness']]){
+  assert.equal(g.search(q)[0]?.id,id,q);
+  assert.equal(g.search(q.normalize('NFD').replace(/\p{M}/gu,''))[0]?.id,id,q);
+ }
+});

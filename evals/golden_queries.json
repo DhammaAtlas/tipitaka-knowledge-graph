@@ -7637,6 +7637,134 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "nineteenth-search-gains",
+      "tool": "search_concepts",
+      "args": {
+        "query": "labha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "gains"
+      }
+    },
+    {
+      "id": "nineteenth-search-loss_of_gain",
+      "tool": "search_concepts",
+      "args": {
+        "query": "alabha"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "loss_of_gain"
+      }
+    },
+    {
+      "id": "nineteenth-search-reputation",
+      "tool": "search_concepts",
+      "args": {
+        "query": "yasa"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "reputation"
+      }
+    },
+    {
+      "id": "nineteenth-search-disrepute",
+      "tool": "search_concepts",
+      "args": {
+        "query": "ayasa"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "disrepute"
+      }
+    },
+    {
+      "id": "nineteenth-search-blame",
+      "tool": "search_concepts",
+      "args": {
+        "query": "ninda"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "blame"
+      }
+    },
+    {
+      "id": "nineteenth-search-praise",
+      "tool": "search_concepts",
+      "args": {
+        "query": "pasamsa"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "praise"
+      }
+    },
+    {
+      "id": "nineteenth-search-health",
+      "tool": "search_concepts",
+      "args": {
+        "query": "arogya"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "health"
+      }
+    },
+    {
+      "id": "nineteenth-search-illness",
+      "tool": "search_concepts",
+      "args": {
+        "query": "byadhi"
+      },
+      "expect": {
+        "kind": "search",
+        "first": "illness"
+      }
+    },
+    {
+      "id": "nineteenth-path-gains-anicca",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "gains",
+        "to_concept": "anicca",
+        "collection": "mnd-15",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "gains",
+          "described_as",
+          "anicca",
+          "mnd15.3#s10"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "nineteenth-path-illness-health",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "illness",
+        "to_concept": "health",
+        "collection": "mnd-15",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "illness",
+          "contrasts_with",
+          "health",
+          "mnd15.4#s02"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }

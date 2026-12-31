@@ -1,3 +1,4 @@
+import {nineteenthScopesSi} from './ontology-nineteenth-editorial-si.mjs';
 import {ncPunnakaScopesSi} from './nc-punnaka-editorial-si.mjs';
 import {ncTissametteyyaScopesSi} from './nc-tissametteyya-editorial-si.mjs';
 import {jatFinalScopesSi} from './jat-final-editorial-si.mjs';
@@ -64,7 +65,7 @@ const conditionsSi=Object.freeze({
   ...fourteenthScopesSi,
   ...fifteenthScopesSi,
   ...seventeenthScopesSi,
-  ...eighteenthScopesSi,
+  ...eighteenthScopesSi,...nineteenthScopesSi,
   ...sixteenthScopesSi,
   ...mndTuvatakaScopesSi,
   ...mndSariputtaScopesSi,
@@ -225,7 +226,7 @@ const scopesSi=Object.freeze({
   ...fourteenthScopesSi,
   ...fifteenthScopesSi,
   ...seventeenthScopesSi,
-  ...eighteenthScopesSi,
+  ...eighteenthScopesSi,...nineteenthScopesSi,
   ...sixteenthScopesSi,
   ...mndTuvatakaScopesSi,
   ...mndSariputtaScopesSi,

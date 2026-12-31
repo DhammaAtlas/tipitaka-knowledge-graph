@@ -42,11 +42,11 @@ class VidhuraTest(unittest.TestCase):
         graph=json.loads((root/'graph/verified_graph.json').read_text())
         bucket=report['collections']['jat-22-8']
         self.assertEqual(bucket['receipt_count'],321)
-        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],263)
-        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],263*321)
-        self.assertEqual(bucket['lexical_mentions'],96)
-        self.assertEqual(bucket['needs_review_edges'],347)
-        self.assertEqual(bucket['verified_edges'],431)
+        self.assertEqual(bucket['mention_telemetry']['canonical_targets_scanned'],271)
+        self.assertEqual(bucket['mention_telemetry']['canonical_record_target_pairs'],271*321)
+        self.assertEqual(bucket['lexical_mentions'],98)
+        self.assertEqual(bucket['needs_review_edges'],350)
+        self.assertEqual(bucket['verified_edges'],433)
         self.assertEqual(bucket['semantic']['edges_with_receipts'],13)
         rows={r['id']:r for r in build_jataka_maha_vidhura(self.raw)['segments']}
         claims=[e for e in graph['edges'] if e['sutta_ref'] in rows and e['relation_type'] not in ('mentions','part_of')]

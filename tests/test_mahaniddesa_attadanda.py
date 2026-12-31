@@ -39,8 +39,8 @@ class AttadandaTests(unittest.TestCase):
   g=json.loads((ROOT/'graph/verified_graph.json').read_text());self.assertEqual(digest(pre_attadanda_graph(g)),'2897f6caabf7945a718b792ae423f3a913ca669633252b2c9fe086158611c773')
   held=json.loads((ROOT/'graph/needs_review.json').read_text());from test_ontology_seventeenth import prior_held
   self.assertEqual(digest([e for e in prior_held(held) if not e['sutta_ref'].startswith(('mnd15.','mnd16.'))]),'9caf5c3cf2313856dcac244f44b9a36589124e9ad60cca47b36331ecc15bb54f')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-15']['mention_telemetry']['canonical_targets_scanned'],263)
-  rules=FINGERPRINT_RULES['mnd-15'];self.assertEqual(len(rules),14)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-15']['mention_telemetry']['canonical_targets_scanned'],271)
+  rules={k:v for k,v in FINGERPRINT_RULES['mnd-15'].items() if not ({k[1],k[2]} & __import__('test_ontology_nineteenth').IDS)};self.assertEqual(len(rules),14)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd15.')};self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),174)
   for k,(scope,sha) in rules.items():
    e=es[k];r=rows[k[0]];self.assertEqual(fingerprint(r),sha);self.assertEqual((e['evidence_quote_pali'],e['evidence_quote_sinhala']),(r['pali'],r['sinhala']));self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertEqual(e['editorial_scope'],scope);self.assertTrue(e['editorial_conditions']);self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS)

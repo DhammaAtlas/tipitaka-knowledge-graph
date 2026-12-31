@@ -30,8 +30,8 @@ test('Petavatthu coverage completes without promoting any unmatched scope',async
  const graph=JSON.parse(await readFile(new URL('../../graph/verified_graph.json',import.meta.url),'utf8'));
  const scopes=graph.edges.filter(e=>e.editorial_scope&&!e.sutta_ref.startsWith('nc1.')&&!e.sutta_ref.startsWith('nc2.')&&!e.sutta_ref.startsWith('nc3.')&&!e.sutta_ref.startsWith('nc4.')),pv=scopes.filter(e=>e.sutta_ref.startsWith('pv'));
  assert.equal(pv.length,39);assert.ok(pv.every(e=>editorialDisplay(e,'si').visibleScope));
- assert.equal(scopes.length,1359);assert.equal(scopes.filter(e=>editorialDisplay(e,'si').visibleScope).length,1185);
- assert.equal(scopes.filter(e=>editorialDisplay(e,'si').visibleScope&&!Object.hasOwn(jatFinalScopesSi,e.editorial_scope)).length,1160);
+ assert.equal(scopes.length,1369);assert.equal(scopes.filter(e=>editorialDisplay(e,'si').visibleScope).length,1195);
+ assert.equal(scopes.filter(e=>editorialDisplay(e,'si').visibleScope&&!Object.hasOwn(jatFinalScopesSi,e.editorial_scope)).length,1170);
  assert.equal(scopes.filter(e=>!editorialDisplay(e,'si').visibleScope).length,174);
  for(const e of scopes.filter(e=>!editorialDisplay(e,'si').visibleScope))assert.equal(editorialDisplay(e,'si').originalScope,e.editorial_scope);
 });

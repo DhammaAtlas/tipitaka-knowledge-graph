@@ -32,7 +32,7 @@ class TissametteyyaTests(unittest.TestCase):
   for f in ('anchors','record_metadata'):old[f]={k:v for k,v in prior[f].items() if not k.startswith(('mnd7.','mnd8.'))}
   old['collections']={k:v for k,v in prior['collections'].items() if k not in ('mnd-7','mnd-8')}
   self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'128322ba59209dec0bacb9fca84080818ea9e2b5024ec80838c4ca01cb43aadf')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-7']['mention_telemetry']['canonical_targets_scanned'],263)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-7']['mention_telemetry']['canonical_targets_scanned'],271)
   rules=FINGERPRINT_RULES['mnd-7'];self.assertEqual(len(rules),14)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd7.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),68)

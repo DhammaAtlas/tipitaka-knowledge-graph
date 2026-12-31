@@ -32,8 +32,8 @@ class BhuridattaTest(unittest.TestCase):
         graph=json.loads((ROOT/'graph/verified_graph.json').read_text())
         b=report['collections']['jat-22-6']
         self.assertEqual(b['receipt_count'],199)
-        self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],263)
-        self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],263*199)
+        self.assertEqual(b['mention_telemetry']['canonical_targets_scanned'],271)
+        self.assertEqual(b['mention_telemetry']['canonical_record_target_pairs'],271*199)
         rows={r['id']:r for r in build_jataka_maha_bhuridatta(self.raw)['segments']}
         claims=[e for e in graph['edges'] if e['sutta_ref'] in rows and e['relation_type'] not in ('mentions','part_of')]
         self.assertEqual(len(claims),9)
@@ -43,4 +43,4 @@ class BhuridattaTest(unittest.TestCase):
             self.assertEqual(e['evidence_quote_sinhala'],rows[e['sutta_ref']]['sinhala'])
             self.assertTrue(e['editorial_conditions'])
         self.assertFalse({e['sutta_ref'] for e in claims} & {f'jat224.6#s{v}' for v in (5206,5226,5241,5244,5237,5238,5239,5256,5259,5261)})
-        self.assertEqual(b['lexical_mentions'],30)
+        self.assertEqual(b['lexical_mentions'],34)

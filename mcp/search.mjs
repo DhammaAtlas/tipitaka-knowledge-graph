@@ -1,5 +1,6 @@
 // Search-only equivalents, never evidence licenses or semantic edge assertions.
 const aliases={
+  gains:["lābha"],loss_of_gain:["alābha"],reputation:["yasa"],disrepute:["ayasa"],blame:["nindā"],praise:["pasaṃsā"],health:["ārogya"],illness:["byādhi","vyādhi"],
   dwelling_miserliness:["āvāsamacchariya"],
   family_miserliness:["kulamacchariya"],
   gain_miserliness:["lābhamacchariya"],

@@ -42,7 +42,7 @@ class CulaniddesaOpeningTests(unittest.TestCase):
     edges={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('nc1.')}
     for k,(scope,sha) in rules.items():
       e=edges[k];self.assertEqual(fingerprint(rows[k[0]]),sha);self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS);self.assertTrue(e['editorial_conditions'])
-    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc']['mention_telemetry']['canonical_targets_scanned'],263)
+    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc']['mention_telemetry']['canonical_targets_scanned'],271)
  def test_proper_names_and_ambiguous_senses_are_held(self):
     from ontology_headwords import SENSE_OVERLAP
     h=json.loads((ROOT/'graph/needs_review.json').read_text())

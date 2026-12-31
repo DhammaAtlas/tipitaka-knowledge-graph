@@ -10,6 +10,8 @@ from reviewed_semantics import fingerprint
 from ontology_headwords import SENSE_OVERLAP
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 def prior_graph(g):
+    from test_ontology_nineteenth import prior_graph as before_nineteenth
+    g=before_nineteenth(g)
     return {**g,'nodes':[n for n in g['nodes'] if not n['id'].startswith(('nc4','nc3'))],'edges':[e for e in g['edges'] if not e['sutta_ref'].startswith(('nc4.','nc3.'))],'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith(('nc4.','nc3.'))},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith(('nc4.','nc3.'))},'collections':{k:v for k,v in g['collections'].items() if k not in {'nc-3','nc-2'}}}
 class TissametteyyaTests(unittest.TestCase):
  @classmethod
@@ -29,12 +31,12 @@ class TissametteyyaTests(unittest.TestCase):
  def test_prior_and_semantics(self):
     g=json.loads((ROOT/'graph/verified_graph.json').read_text());h=json.loads((ROOT/'graph/needs_review.json').read_text())
     self.assertEqual(digest(prior_graph(g)),'e47aece32b70e329cd4b06cab53faee57a4accf9679762980043af9507ce2785')
-    self.assertEqual(digest([e for e in h if not e['sutta_ref'].startswith(('nc4.','nc3.'))]),'faf1f5c24d9c7c0518530532d010e0f927bc5f35f83b724e268c989f32aced78')
+    self.assertEqual(digest([e for e in __import__('test_ontology_nineteenth').prior_held(h) if not e['sutta_ref'].startswith(('nc4.','nc3.'))]),'faf1f5c24d9c7c0518530532d010e0f927bc5f35f83b724e268c989f32aced78')
     rows={r['id']:r for r in self.result['segments']};rules=FINGERPRINT_RULES['nc-2'];self.assertEqual(len(rules),14)
     es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('nc3.')}
     self.assertEqual({k for k in es if k[3] not in ('mentions','part_of')},set(rules))
     for k,(scope,sha) in rules.items():
       e=es[k];self.assertEqual(fingerprint(rows[k[0]]),sha);self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS);self.assertTrue(e['editorial_conditions']);self.assertNotIn((k[0],k[2],k[1],k[3]),es)
-    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-2']['mention_telemetry']['canonical_targets_scanned'],263)
+    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-2']['mention_telemetry']['canonical_targets_scanned'],271)
     overlaps={k:v for k,v in SENSE_OVERLAP.items() if k[0].startswith('nc3.')};self.assertEqual(len(overlaps),4)
     self.assertEqual({(e['sutta_ref'],e['target_id']):e['review_reason'] for e in h if (e['sutta_ref'],e['target_id']) in overlaps},overlaps)
