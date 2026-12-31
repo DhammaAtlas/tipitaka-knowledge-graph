@@ -4,7 +4,7 @@ A citation-first explorer of selected Buddha Jayanthi Tipiṭaka (BJT) collectio
 
 ## Hosted explorer
 
-[Open Tipiṭaka Cosmos on Firebase Hosting](https://tipitaka.lankaatlas.org/) · [Open Tipiṭaka Cosmos on ChatGPT Sites](https://dhammapada-cosmos.laceypigeon64.chatgpt.site)
+[Open Tipiṭaka Cosmos](https://tipitaka.lankaatlas.org/) · [DhammaAtlas Portal](https://dhamma.lankaatlas.org/) · [LankaAtlas Main Portal](https://lankaatlas.org/) · [Public MCP Endpoint](https://mcp.lankaatlas.org/api/mcp)
 
 The hosted explorer defaults to English on a first visit (saved and explicit Sinhala/Pāli choices are honored) and **Galaxy Cosmos**: distinct luminous procedural spiral book galaxies, tilted decorative orbital rings and spaced gold concept hubs. The warm Puskola-inspired masthead has separate Filters and Menu controls; the HUD identifies weighted, representative evidence-summary links backed by actual book–concept attestations separately from the total verified corpus edges (not semantic claims). Default labels prioritize ten desktop bridge concepts or four on portrait screens, with additional labels available on focus and zoom. **Concept Web** isolates doctrinal links; **Full Verses** loads the selected book or chapter on demand. Filter by topic or canonical book and its nested chapters, or search in English, Sinhala, Sinhala-script Pāli and Romanized Pāli. Attestation filaments summarize verified references; they are not additional semantic claims. On browsers without WebGL, the 2D constellation keeps the same book structure and inspection controls. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
 
@@ -352,7 +352,7 @@ Open http://127.0.0.1:5173 (or the port printed by Vite). To verify the viewer b
 - Select a node to focus the camera, label its visible one-hop neighbors and read the highlighted relation pills. The **Connected concepts** panel lists verified one-hop concept links by their recorded direction, with a selectable receipt for each. On a cross-text hub, compare the three collection tabs and follow the original BJT Pāli and Sinhala links. Conditions and reading notes are editorial metadata, not additional source text.
 - In Canonical Graph, **Show all canonical labels** reveals all attested canonical entities in the active collection and requests their labels. When you open a local 3D passage lens, zoom or select a node to reveal its labels; the layout finds alternate positions before leaving a crowded label out. All the verified concept connections remain available in the inspector. Node and relation labels switch between Sinhala, Pāli and English; the Pāli relation pills are short interface glosses, not source quotations.
 - Try one of the five **Guided Journeys**. Dependent Origination follows verified assertions in Udāna 1.1. The thematic journeys group separate receipts; their sequence is not a new causal claim.
-- Share the address bar to preserve a selected node, Sutta Path, view, collection and language. For example: [Nibbāna](https://dhammapada-cosmos.laceypigeon64.chatgpt.site/?node=nibbana) or [the craving–suffering path](https://dhammapada-cosmos.laceypigeon64.chatgpt.site/?from=tanha&to=dukkha).
+- Share the address bar to preserve a selected node, Sutta Path, view, collection and language. For example: [Nibbāna](https://tipitaka.lankaatlas.org/?node=nibbana) or [the craving–suffering path](https://tipitaka.lankaatlas.org/?from=tanha&to=dukkha).
 - Use the floating camera controls to zoom, fit the graph or pause rotation. Use **A−**, **A**, **A+** to change reading size on this browser. **/** focuses search and **Esc** closes the inspector. Guided journeys and computed paths show the original receipt links for each step. Reduced-motion preferences disable automatic rotation and animation.
 
 ## Connect the read-only MCP server
@@ -378,8 +378,8 @@ Run only the command for your client. The server reads the local verified graph 
 Choose **Connect Your AI (MCP)** in the live explorer, or run the one-line command for your client below. Use the remote server if you want verified graph results without cloning the repo. It returns citation IDs and Tipitaka.lk links, not copied bilingual text. For exact verbatim receipts in the MCP tool output, use the local stdio server above.
 
 ```sh
-codex mcp add tipitaka-public --url https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp
-claude mcp add --transport http --scope user tipitaka-public https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp
+codex mcp add tipitaka-public --url https://mcp.lankaatlas.org/api/mcp
+claude mcp add --transport http --scope user tipitaka-public https://mcp.lankaatlas.org/api/mcp
 ```
 
 Use Streamable HTTP, not the legacy SSE transport. The endpoint is public and stateless with no account required. All four tools accept a collection and a limit (10 by default, at most 50). Directed paths follow asserted semantic predicates only; a browsing path may travel backwards without reversing the predicate. An empty result identifies the indexed collections and does not establish that a text or concept is absent from the Tipiṭaka. The Site viewer reads the original source directly for inline quotations. See [MCP setup and deployment](mcp/README.md) or the client docs for [Codex](https://developers.openai.com/learn/docs-mcp) and [Claude Code](https://code.claude.com/docs/en/mcp).
@@ -424,3 +424,10 @@ CI enforces unchanged raw and gzip ceilings plus at least 30% compressed root he
 ### Sixth ontology candidate (131 headwords)
 
 [Review and receipt scope](docs/ONTOLOGY_131_REVIEW.md): nine stable new IDs and three existing phrase promotions, 90 exact paired mentions and five reviewed semantic claims. All prior edges and 13,662 receipt anchors unchanged. Candidate statistics are separate from the verified public v122 release until all gates pass.
+
+## Machine-Readable & AI Access
+
+- **Subdomain Discovery:** [`https://tipitaka.lankaatlas.org/llms.txt`](https://tipitaka.lankaatlas.org/llms.txt) · [`https://tipitaka.lankaatlas.org/sitemap.xml`](https://tipitaka.lankaatlas.org/sitemap.xml)
+- **Ecosystem Discovery:** [`https://lankaatlas.org/llms.txt`](https://lankaatlas.org/llms.txt) · [`https://lankaatlas.org/llms-full.txt`](https://lankaatlas.org/llms-full.txt) · [`https://lankaatlas.org/ecosystem.json`](https://lankaatlas.org/ecosystem.json)
+- **Public Read-Only MCP Endpoint (No API Key):** `https://mcp.lankaatlas.org/api/mcp` ([Health](https://mcp.lankaatlas.org/healthz))
+- **Ecosystem Portals:** [LankaAtlas Main Portal](https://lankaatlas.org/) · [DhammaAtlas Portal](https://dhamma.lankaatlas.org/) · [Quote Verifier](https://dhamma.lankaatlas.org/verify/)
