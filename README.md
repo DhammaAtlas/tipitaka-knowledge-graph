@@ -4,7 +4,7 @@ A citation-first explorer of selected Buddha Jayanthi Tipiṭaka (BJT) collectio
 
 ## Hosted explorer
 
-[Open Tipiṭaka Cosmos on Firebase Hosting](https://dhamma-atlas-tipitaka.web.app/) · [Open Tipiṭaka Cosmos on ChatGPT Sites](https://dhammapada-cosmos.laceypigeon64.chatgpt.site)
+[Open Tipiṭaka Cosmos on Firebase Hosting](https://tipitaka.lankaatlas.org/) · [Open Tipiṭaka Cosmos on ChatGPT Sites](https://dhammapada-cosmos.laceypigeon64.chatgpt.site)
 
 The hosted explorer defaults to English on a first visit (saved and explicit Sinhala/Pāli choices are honored) and **Galaxy Cosmos**: distinct luminous procedural spiral book galaxies, tilted decorative orbital rings and spaced gold concept hubs. The warm Puskola-inspired masthead has separate Filters and Menu controls; the HUD identifies weighted, representative evidence-summary links backed by actual book–concept attestations separately from the total verified corpus edges (not semantic claims). Default labels prioritize ten desktop bridge concepts or four on portrait screens, with additional labels available on focus and zoom. **Concept Web** isolates doctrinal links; **Full Verses** loads the selected book or chapter on demand. Filter by topic or canonical book and its nested chapters, or search in English, Sinhala, Sinhala-script Pāli and Romanized Pāli. Attestation filaments summarize verified references; they are not additional semantic claims. On browsers without WebGL, the 2D constellation keeps the same book structure and inspection controls. Exact BJT passages are read from the pinned Path Nirvana source and verified in the browser; the public graph files never republish the verse text. Each receipt keeps both Tipitaka.lk source links.
 
