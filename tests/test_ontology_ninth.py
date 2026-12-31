@@ -37,7 +37,7 @@ class NinthOntologyTests(unittest.TestCase):
         self.assertEqual(len(CANONICAL_TERMS),271)
         self.assertEqual(self.report['node_tiers'],{'canonical':271,'contextual_phrase':82})
         for k,expected in EXPECTED.items():
-            actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('nc5.','nc4.','nc3.','mnd1.','mnd2.','mnd3.','mnd4.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
+            actual={e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('nc6.','nc5.','nc4.','nc3.','mnd1.','mnd2.','mnd3.','mnd4.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))}
             nc={"full_understanding":{"nc1.8#s06","nc1.8#s07"},"restraint":{"nc1.2#s03","nc1.2#s04"}}.get(k,set())
             self.assertEqual(actual,set(expected)|nc|set(json.loads((ROOT/'tests/fixtures/nc_ajita_mention_refs.json').read_text())['verified'].get(k,[])),k)
             for ref in actual:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))

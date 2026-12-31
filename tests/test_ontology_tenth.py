@@ -41,7 +41,7 @@ class TenthOntologyTests(unittest.TestCase):
         self.assertEqual(len(CANONICAL_TERMS),271)
         self.assertEqual(self.report['node_tiers'],{'canonical':271,'contextual_phrase':82})
         for k,refs in EXPECTED.items():
-            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('nc5.','nc4.','nc3.','nc2.','mnd3.','mnd4.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))},set(refs),k)
+            self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('nc6.','nc5.','nc4.','nc3.','nc2.','mnd3.','mnd4.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))},set(refs),k)
             for ref in refs:self.assertEqual(canonical_sides(self.rows[ref],k,CANONICAL_TERMS),(True,True))
         for key,pa,si in [('form_lust','අරූපරාගා','අරූපරාගයෙන්'),('first_jhana','දුතියජ්ඣානං','දෙවැනි දැහැනට'),('right_mindfulness','සති','ස්මෘතියෙක්')]:
             self.assertEqual(mention_sides('mnd',{'id':'fixture','pali':pa,'sinhala':si},key),(False,False))

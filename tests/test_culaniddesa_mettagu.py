@@ -9,8 +9,8 @@ from extract_graph import FINGERPRINT_RULES,CANONICAL_TERMS
 from reviewed_semantics import fingerprint
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 def prior_graph(g):
-    return {**g,'nodes':[n for n in g['nodes'] if not n['id'].startswith('nc5')],'edges':[e for e in g['edges'] if not e['sutta_ref'].startswith('nc5.')],'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith('nc5.')},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith('nc5.')},'collections':{k:v for k,v in g['collections'].items() if k!='nc-4'}}
-def prior_held(h):return [e for e in h if not e['sutta_ref'].startswith('nc5.')]
+    return {**g,'nodes':[n for n in g['nodes'] if not n['id'].startswith(('nc5','nc6'))],'edges':[e for e in g['edges'] if not e['sutta_ref'].startswith(('nc5.','nc6.'))],'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith(('nc5.','nc6.'))},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith(('nc5.','nc6.'))},'collections':{k:v for k,v in g['collections'].items() if k not in {'nc-4','nc-5'}}}
+def prior_held(h):return [e for e in h if not e['sutta_ref'].startswith(('nc5.','nc6.'))]
 class MettaguTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -29,7 +29,7 @@ class MettaguTests(unittest.TestCase):
     g=json.loads((ROOT/'graph/verified_graph.json').read_text());h=json.loads((ROOT/'graph/needs_review.json').read_text())
     self.assertEqual(digest(prior_graph(g)),'a5a94481951e6c43f669c79ac1aae090cb46e5b0bec91a2ba5edfe4a1ee6e3d8')
     self.assertEqual(digest(prior_held(h)),'627dfd6e081d5458d52cfd6efe8c13e0d4b696f0bccff0c69274a70881d369d0')
-    self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k!='culaniddesa_mettagu'}),'9db8ffdd937fe55153f4f1660b0759bc7ca8bce420aaa7c047d9935805ff8c57')
+    self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k not in {'culaniddesa_mettagu','culaniddesa_dhotaka'}}),'9db8ffdd937fe55153f4f1660b0759bc7ca8bce420aaa7c047d9935805ff8c57')
     rows={r['id']:r for r in self.result['segments']};rules=FINGERPRINT_RULES['nc-4'];self.assertEqual(len(rules),12)
     es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('nc5.')}
     self.assertEqual({k for k in es if k[3] not in ('mentions','part_of')},set(rules))

@@ -7811,6 +7811,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "nc-dhotaka-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc6.1#s01",
+        "collection": "nc-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc6.1#s01",
+        "anchor": "kn-nc-5/0-2"
+      }
+    },
+    {
+      "id": "nc-dhotaka-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc6.8#s06",
+        "collection": "nc-5"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc6.8#s06",
+        "anchor": "kn-nc-5/12-8"
+      }
+    },
+    {
+      "id": "nc-dhotaka-mindful-crossing",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "sati",
+        "to_concept": "tanha",
+        "collection": "nc-5",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "sati",
+          "quells",
+          "tanha",
+          "nc6.6#s08"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }
