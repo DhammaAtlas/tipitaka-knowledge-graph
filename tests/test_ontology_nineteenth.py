@@ -21,9 +21,9 @@ class NineteenthOntologyTests(unittest.TestCase):
         cls.rows=receipt_index(json.loads((ROOT/'data/processed/verses.json').read_text()))
         cls.report=json.loads((ROOT/'graph/verification_report.json').read_text())
     def test_exact_v174_projection(self):
-        self.assertEqual(digest(prior_graph(self.g)),'429ac4818d4ffba93b36904f1d4860a4480005d8d3c212d29ae4a49bf888b134')
-        self.assertEqual(digest(prior_held(self.held)),'aff591698ecba6ef2154e31c385d41f128fe24d5c2f497a3e86d3b459fdcd0b7')
-        self.assertEqual(digest(json.loads((ROOT/'data/processed/verses.json').read_text())),'9db8ffdd937fe55153f4f1660b0759bc7ca8bce420aaa7c047d9935805ff8c57')
+        self.assertEqual(digest(prior_graph(__import__('test_culaniddesa_mettagu').prior_graph(self.g))),'429ac4818d4ffba93b36904f1d4860a4480005d8d3c212d29ae4a49bf888b134')
+        self.assertEqual(digest(prior_held(__import__('test_culaniddesa_mettagu').prior_held(self.held))),'aff591698ecba6ef2154e31c385d41f128fe24d5c2f497a3e86d3b459fdcd0b7')
+        self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k!='culaniddesa_mettagu'}),'9db8ffdd937fe55153f4f1660b0759bc7ca8bce420aaa7c047d9935805ff8c57')
         self.assertEqual(len(CANONICAL_TERMS),271)
         self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==271 for c in self.report['collections'].values()))
     def test_exact_bilateral_mentions(self):
@@ -41,7 +41,7 @@ class NineteenthOntologyTests(unittest.TestCase):
             self.assertFalse(any(e['sutta_ref']==ref and e['target_id']=='reputation' and e['relation_type']=='mentions' for e in self.g['edges']))
     def test_full_mention_partition(self):
         expected=json.loads((ROOT/'tests/fixtures/ontology_nineteenth_mention_refs.json').read_text())
-        observed={status:{k:sorted(e['sutta_ref'] for e in es if e['relation_type']=='mentions' and e['target_id']==k) for k in sorted(IDS)} for status,es in [('verified',self.g['edges']),('quarantined',self.held)]}
+        observed={status:{k:sorted(e['sutta_ref'] for e in es if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith('nc5.')) for k in sorted(IDS)} for status,es in [('verified',self.g['edges']),('quarantined',self.held)]}
         self.assertEqual(observed,expected)
     def test_claims_exact_direction_and_fingerprints(self):
         es={(x['sutta_ref'],x['source_id'],x['target_id'],x['relation_type']):x for x in self.g['edges']}

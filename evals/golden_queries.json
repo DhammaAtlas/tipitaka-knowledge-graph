@@ -7765,6 +7765,52 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "nc-mettagu-first",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc5.1#s01",
+        "collection": "nc-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc5.1#s01",
+        "anchor": "kn-nc/66-2"
+      }
+    },
+    {
+      "id": "nc-mettagu-last",
+      "tool": "get_verse_receipt",
+      "args": {
+        "ref": "nc5.12#s08",
+        "collection": "nc-4"
+      },
+      "expect": {
+        "kind": "receipt",
+        "ref": "nc5.12#s08",
+        "anchor": "kn-nc/95-3"
+      }
+    },
+    {
+      "id": "nc-mettagu-directed-craving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "dukkha",
+        "collection": "nc-4",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "conditions",
+          "dukkha",
+          "nc5.2#s06"
+        ],
+        "direction": "forward"
+      }
     }
   ]
 }
