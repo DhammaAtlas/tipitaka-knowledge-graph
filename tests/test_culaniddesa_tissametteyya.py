@@ -37,6 +37,6 @@ class TissametteyyaTests(unittest.TestCase):
     self.assertEqual({k for k in es if k[3] not in ('mentions','part_of')},set(rules))
     for k,(scope,sha) in rules.items():
       e=es[k];self.assertEqual(fingerprint(rows[k[0]]),sha);self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS);self.assertTrue(e['editorial_conditions']);self.assertNotIn((k[0],k[2],k[1],k[3]),es)
-    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-2']['mention_telemetry']['canonical_targets_scanned'],271)
+    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-2']['mention_telemetry']['canonical_targets_scanned'],281)
     overlaps={k:v for k,v in SENSE_OVERLAP.items() if k[0].startswith('nc3.')};self.assertEqual(len(overlaps),4)
     self.assertEqual({(e['sutta_ref'],e['target_id']):e['review_reason'] for e in h if (e['sutta_ref'],e['target_id']) in overlaps},overlaps)

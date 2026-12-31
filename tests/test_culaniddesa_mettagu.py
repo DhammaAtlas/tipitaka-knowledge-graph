@@ -9,8 +9,11 @@ from extract_graph import FINGERPRINT_RULES,CANONICAL_TERMS
 from reviewed_semantics import fingerprint
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 def prior_graph(g):
+    g=__import__('test_ontology_twentieth').prior_graph(g)
     return {**g,'nodes':[n for n in g['nodes'] if not n['id'].startswith(('nc5','nc6'))],'edges':[e for e in g['edges'] if not e['sutta_ref'].startswith(('nc5.','nc6.'))],'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith(('nc5.','nc6.'))},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith(('nc5.','nc6.'))},'collections':{k:v for k,v in g['collections'].items() if k not in {'nc-4','nc-5'}}}
-def prior_held(h):return [e for e in h if not e['sutta_ref'].startswith(('nc5.','nc6.'))]
+def prior_held(h):
+    h=__import__('test_ontology_twentieth').prior_held(h)
+    return [e for e in h if not e['sutta_ref'].startswith(('nc5.','nc6.'))]
 class MettaguTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -38,4 +41,4 @@ class MettaguTests(unittest.TestCase):
     expected={('nc5.1#s01','metta'),('nc5.1#s12','metta'),('nc5.2#s01','metta'),('nc5.2#s03','metta'),('nc5.5#s01','metta'),('nc5.5#s02','metta'),('nc5.7#s01','metta'),('nc5.7#s02','metta'),('nc5.3#s01','jati')}
     self.assertEqual({(e['sutta_ref'],e['target_id']) for e in h if e['sutta_ref'].startswith('nc5.') and e['review_reason'].startswith('reviewed_lexical_sense')},expected)
     self.assertTrue(any(e['sutta_ref']=='nc5.11#s10' and e['target_id']=='metta' and e['relation_type']=='mentions' for e in g['edges']))
-    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-4']['mention_telemetry']['canonical_targets_scanned'],271)
+    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-4']['mention_telemetry']['canonical_targets_scanned'],281)

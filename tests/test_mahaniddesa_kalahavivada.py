@@ -44,7 +44,7 @@ class KalahavivadaTests(unittest.TestCase):
   held=json.loads((ROOT/'graph/needs_review.json').read_text());from test_ontology_fifteenth import prior_held
   held=prior_held(held)
   self.assertEqual(digest([e for e in held if not e['sutta_ref'].startswith(('mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))]),'fac83b8c6b82546bc6b1587806345ce29ff8510f080dd7609001a339c7ae4326')
-  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-11']['mention_telemetry']['canonical_targets_scanned'],271)
+  rpt=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(rpt['collections']['mnd-11']['mention_telemetry']['canonical_targets_scanned'],281)
   rules=FINGERPRINT_RULES['mnd-11'];self.assertEqual(len(rules),15)
   rows={r['id']:r for r in self.src['segments']};es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('mnd11.')}
   self.assertEqual(sum(e['relation_type']=='part_of' for e in es.values()),107)

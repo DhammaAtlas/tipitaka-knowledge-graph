@@ -9,8 +9,11 @@ from extract_graph import FINGERPRINT_RULES,CANONICAL_TERMS
 from reviewed_semantics import fingerprint
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 def prior_graph(g):
+    g=__import__('test_ontology_twentieth').prior_graph(g)
     return {**g,'nodes':[n for n in g['nodes'] if not n['id'].startswith('nc6')],'edges':[e for e in g['edges'] if not e['sutta_ref'].startswith('nc6.')],'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith('nc6.')},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith('nc6.')},'collections':{k:v for k,v in g['collections'].items() if k not in {'nc-5'}}}
-def prior_held(h):return [e for e in h if not e['sutta_ref'].startswith('nc6.')]
+def prior_held(h):
+    h=__import__('test_ontology_twentieth').prior_held(h)
+    return [e for e in h if not e['sutta_ref'].startswith('nc6.')]
 class DhotakaTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -38,4 +41,4 @@ class DhotakaTests(unittest.TestCase):
     expected={('nc6.2#s04','buddha'),('nc6.5#s03','contact'),('nc6.3#s03','sila')}
     self.assertEqual({(e['sutta_ref'],e['target_id']) for e in h if e['sutta_ref'].startswith('nc6.') and e['review_reason'].startswith('reviewed_lexical_sense')},expected)
     self.assertTrue(any(e['sutta_ref']=='nc6.3#s03' and e['target_id']=='buddha' and e['relation_type']=='mentions' for e in g['edges']))
-    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-5']['mention_telemetry']['canonical_targets_scanned'],271)
+    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-5']['mention_telemetry']['canonical_targets_scanned'],281)

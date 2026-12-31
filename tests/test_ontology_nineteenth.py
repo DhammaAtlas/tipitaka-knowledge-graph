@@ -9,8 +9,10 @@ from reviewed_semantics import fingerprint
 IDS=set('gains loss_of_gain reputation disrepute blame praise health illness'.split())
 CLAIMS={('mnd15.3#s10',k,'anicca','described_as') for k in IDS-{'health','illness'}}|{('mnd15.4#s02',s,t,'contrasts_with') for s,t in [('loss_of_gain','gains'),('disrepute','reputation'),('blame','praise'),('illness','health')]}
 def prior_held(rows):
+    rows=__import__('test_ontology_twentieth').prior_held(rows)
     return [e for e in rows if not ({e['source_id'],e['target_id']}&IDS)]
 def prior_graph(g):
+    g=__import__('test_ontology_twentieth').prior_graph(g)
     return {**g,'nodes':[n for n in g['nodes'] if n['id'] not in IDS],'edges':prior_held(g['edges'])}
 def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
 class NineteenthOntologyTests(unittest.TestCase):
@@ -24,8 +26,8 @@ class NineteenthOntologyTests(unittest.TestCase):
         self.assertEqual(digest(prior_graph(__import__('test_culaniddesa_mettagu').prior_graph(self.g))),'429ac4818d4ffba93b36904f1d4860a4480005d8d3c212d29ae4a49bf888b134')
         self.assertEqual(digest(prior_held(__import__('test_culaniddesa_mettagu').prior_held(self.held))),'aff591698ecba6ef2154e31c385d41f128fe24d5c2f497a3e86d3b459fdcd0b7')
         self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k not in {'culaniddesa_mettagu','culaniddesa_dhotaka'}}),'9db8ffdd937fe55153f4f1660b0759bc7ca8bce420aaa7c047d9935805ff8c57')
-        self.assertEqual(len(CANONICAL_TERMS),271)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==271 for c in self.report['collections'].values()))
+        self.assertEqual(len(CANONICAL_TERMS),281)
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==281 for c in self.report['collections'].values()))
     def test_exact_bilateral_mentions(self):
         for k in IDS:
             edges=[e for e in self.g['edges'] if e['relation_type']=='mentions' and e['target_id']==k]

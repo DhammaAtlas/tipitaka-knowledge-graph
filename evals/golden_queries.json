@@ -7857,6 +7857,82 @@
         ],
         "direction": "forward"
       }
+    },
+    {
+      "id": "twentieth-path-taste_craving",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "tanha",
+        "to_concept": "taste_craving",
+        "collection": "mnd-2",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "tanha",
+          "described_as",
+          "taste_craving",
+          "mnd2.5#s04"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "twentieth-path-holy_life_seeking",
+      "tool": "find_sutta_path",
+      "args": {
+        "from_concept": "three_seekings",
+        "to_concept": "holy_life_seeking",
+        "collection": "iti",
+        "directed": true
+      },
+      "expect": {
+        "kind": "path",
+        "first": [
+          "three_seekings",
+          "described_as",
+          "holy_life_seeking",
+          "iti54#s02"
+        ],
+        "direction": "forward"
+      }
+    },
+    {
+      "id": "twentieth-search-taste_craving",
+      "tool": "search_concepts",
+      "args": {
+        "query": "rasatanha",
+        "limit": 10
+      },
+      "expect": {
+        "kind": "search",
+        "first": "taste_craving"
+      }
+    },
+    {
+      "id": "twentieth-search-holy_life_seeking",
+      "tool": "search_concepts",
+      "args": {
+        "query": "brahmacariyesana",
+        "limit": 10
+      },
+      "expect": {
+        "kind": "search",
+        "first": "holy_life_seeking"
+      }
+    },
+    {
+      "id": "twentieth-search-three_seekings",
+      "tool": "search_concepts",
+      "args": {
+        "query": "tisso esana",
+        "limit": 10
+      },
+      "expect": {
+        "kind": "search",
+        "first": "three_seekings"
+      }
     }
   ]
 }

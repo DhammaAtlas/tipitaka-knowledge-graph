@@ -34,4 +34,4 @@ class PunnakaTests(unittest.TestCase):
     for k,(scope,sha) in rules.items():
       e=es[k];self.assertEqual(fingerprint(rows[k[0]]),sha);self.assertEqual(e['evidence_gate'],'reviewed_bilingual_fingerprint');self.assertIn(k[1],CANONICAL_TERMS);self.assertIn(k[2],CANONICAL_TERMS);self.assertTrue(e['editorial_conditions']);self.assertNotIn((k[0],k[2],k[1],k[3]),es)
     self.assertEqual([(e['sutta_ref'],e['target_id']) for e in h if e['sutta_ref'].startswith('nc4.') and e.get('review_reason')=='reviewed_lexical_sense_overlap'],[('nc4.4#s05','jati')])
-    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-3']['mention_telemetry']['canonical_targets_scanned'],271)
+    report=json.loads((ROOT/'graph/verification_report.json').read_text());self.assertEqual(report['collections']['nc-3']['mention_telemetry']['canonical_targets_scanned'],281)

@@ -31,9 +31,9 @@ class EleventhOntologyTests(unittest.TestCase):
         self.assertEqual(len(g['anchors']),15921)
         self.assertEqual(hashlib.sha256((json.dumps(g,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),'c8289b291427d48b48bb13566c61cff34782e01d0f66dc4b99d58f0f6d9cb5ed')
     def test_exact_new_mentions_and_holds(self):
-        self.assertEqual(len(CANONICAL_TERMS),271)
-        self.assertEqual(self.report['node_tiers'],{'canonical':271,'contextual_phrase':82})
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==271 for c in self.report['collections'].values()))
+        self.assertEqual(len(CANONICAL_TERMS),281)
+        self.assertEqual(self.report['node_tiers'],{'canonical':281,'contextual_phrase':82})
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==281 for c in self.report['collections'].values()))
         review=json.loads((ROOT/'graph/needs_review.json').read_text())
         for k,refs in EXPECTED.items():
             self.assertEqual({e['sutta_ref'] for e in self.graph['edges'] if e['relation_type']=='mentions' and e['target_id']==k and not e['sutta_ref'].startswith(('nc6.','nc5.','nc4.','nc3.','nc2.','mnd5.','mnd6.','mnd7.','mnd8.','mnd9.','mnd10.','mnd11.','mnd12.','mnd13.','mnd14.','mnd15.','mnd16.'))},set(refs),k)

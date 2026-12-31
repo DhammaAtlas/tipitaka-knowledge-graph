@@ -28,8 +28,8 @@ class EighteenthOntologyTests(unittest.TestCase):
         self.assertEqual(digest(prior_graph(self.g)),'3d67a4a6b04ac2f2ded3a42fb2d48e1ae39203b0178c22aa05432a971e20069e')
         self.assertEqual(digest(prior_held(self.held)),'4959f8794f7fce8a9076cf1d5285e0850ddf9c83f11d675e085dade7579feba7')
         self.assertEqual(digest({k:v for k,v in json.loads((ROOT/'data/processed/verses.json').read_text()).items() if k not in {'culaniddesa_tissametteyya','culaniddesa_punnaka','culaniddesa_mettagu','culaniddesa_dhotaka'}}),'27acfdcedfc7d64b5bbe010baba5afe594869c9081e69749468778dbd6c0cbb8')
-        self.assertEqual(len(CANONICAL_TERMS),271)
-        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==271 for c in self.report['collections'].values()))
+        self.assertEqual(len(CANONICAL_TERMS),281)
+        self.assertTrue(all(c['mention_telemetry']['canonical_targets_scanned']==281 for c in self.report['collections'].values()))
     def test_attestation_and_negative_context(self):
         for k in IDS:
             edges=[e for e in self.g['edges'] if e['relation_type']=='mentions' and e['target_id']==k]
