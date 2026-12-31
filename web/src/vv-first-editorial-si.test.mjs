@@ -18,7 +18,7 @@ test('39 already verified Vimānavatthu scopes and 38 conditions have exact loca
   assert.equal(en.visibleScope,e.editorial_scope);assert.deepEqual(en.visibleConditions,raw);assert.equal(pi.visibleScope,'');assert.equal(pi.originalScope,e.editorial_scope);assert.deepEqual(pi.originalConditions,raw);
   assert.equal(editorialDisplay({...e,editorial_scope:e.editorial_scope+' changed'},'si').visibleScope,'');assert.equal(JSON.stringify(e),before);
  }
- const all=[...claims.values()];assert.equal(all.length,1429);assert.equal(all.filter(e=>editorialDisplay(e,'si').visibleScope).length,1294);
+ const all=[...claims.values()];assert.equal(all.length,1429+12);assert.equal(all.filter(e=>editorialDisplay(e,'si').visibleScope).length,1294+12);
  for(const e of all.filter(e=>!editorialDisplay(e,'si').visibleScope))assert.equal(editorialDisplay(e,'si').originalScope,e.editorial_scope);
  const cohort=all.filter(e=>['vv','vv-2','vv-3','vv-4'].includes(g.record_metadata[e.sutta_ref].collection));assert.equal(cohort.length,40);assert.ok(cohort.every(e=>editorialDisplay(e,'si').visibleScope));
 });

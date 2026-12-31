@@ -1,0 +1,10 @@
+# Cūḷaniddesa — Mettagū exposition
+
+Pinned Path Nirvana revision `0e53332d94648a5a9a57c2cf54fa3dfd22556486`; `kn-nc.json` SHA-256 `6a9a3b0b0cc019e110cc63c59fda5770082d74f2959c9cde4a72f5475017035e`.
+Native source page indices 66–95, through the printed chapter closing and end of the 96-page volume; complete bilingual row witness `7edb9f1055df7fcaa6abc492fd0fe7083319142ae43365f4ec76aecafdcf91c6`.
+
+- 123 exact paired receipts across twelve exposition sections, with 12 root verses, 15 cited verses and 96 exposition rows. Twelve speaker markers and twelve recited verse reprises are excluded; the independently paired substantive conclusion at 68:2 and the abbreviated final narrative row at 95:3 are retained. No fabricated cross-page split or CST locator.
+- Twelve reviewed directed semantic claims from six exact bilingual witnesses. The three named upadhi substrates are one witness; the two characterization claims about formations are one witness. The mindful and heedful practitioner's abandonment of suffering is conditioned on the combined practice, including relinquishing possessiveness and understanding, not either quality alone. The definition of Nibbāna supplies three characterizations, not causal claims. The descriptions and conditions are separately localized in Sinhala.
+- Design choices: use native nc5 section IDs rather than duplicate the earlier Pārāyana verse IDs; preserve the paired short conclusion rather than silently discard it as a speaker marker; retain the final abbreviated narrative as printed rather than invent its missing words; distinguish explicit substrate conditions, practice conditions and descriptive predicates rather than promote co-occurrence. Preserve the full prior graph and quarantine by exact hash projection; keep all lexical uncertainty held.
+
+- Eight bilingual proper-name matches (Mettagū) are held as sense overlaps, while actual mettā at nc5.11#s10 remains verified. One ambiguous birth/origin compound is held; the separate clear birth expression in nc5.3#s05 remains verified.

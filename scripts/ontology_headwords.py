@@ -382,3 +382,9 @@ SENSE_OVERLAP[('nc4.4#s05','jati')]='reviewed_lexical_sense_overlap'
 
 # Yasa can be a proper name, palace name, retinue or pride; these exact co-matches stay held.
 SENSE_OVERLAP.update({(ref,"reputation"):"reviewed_lexical_sense_overlap" for ref in ("thag1.117#s02","bv10.10#s32","bv22.24#s34","cp1.1#s10","jat1.122#s122","jat3.16#s404","jat4.32#s635")})
+# Mettagū proper name is not mettā; retain the separate actual mettā passage.
+SENSE_OVERLAP.update({(ref,'metta'):'reviewed_lexical_sense_overlap' for ref in (
+ 'nc5.1#s01','nc5.1#s12','nc5.2#s01','nc5.2#s03','nc5.5#s01','nc5.5#s02','nc5.7#s01','nc5.7#s02')})
+# Jātipabhava of dukkha in the root verse can be read as origin rather
+# than the separate doctrinal sense of birth; hold the ambiguous match.
+SENSE_OVERLAP[('nc5.3#s01','jati')]='reviewed_lexical_sense_ambiguous'

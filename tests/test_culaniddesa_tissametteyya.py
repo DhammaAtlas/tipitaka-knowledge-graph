@@ -12,7 +12,7 @@ def digest(x):return hashlib.sha256((json.dumps(x,ensure_ascii=False,indent=2)+'
 def prior_graph(g):
     from test_ontology_nineteenth import prior_graph as before_nineteenth
     g=before_nineteenth(g)
-    return {**g,'nodes':[n for n in g['nodes'] if not n['id'].startswith(('nc4','nc3'))],'edges':[e for e in g['edges'] if not e['sutta_ref'].startswith(('nc4.','nc3.'))],'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith(('nc4.','nc3.'))},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith(('nc4.','nc3.'))},'collections':{k:v for k,v in g['collections'].items() if k not in {'nc-3','nc-2'}}}
+    return {**g,'nodes':[n for n in g['nodes'] if not n['id'].startswith(('nc5','nc4','nc3'))],'edges':[e for e in g['edges'] if not e['sutta_ref'].startswith(('nc5.','nc4.','nc3.'))],'anchors':{k:v for k,v in g['anchors'].items() if not k.startswith(('nc5.','nc4.','nc3.'))},'record_metadata':{k:v for k,v in g['record_metadata'].items() if not k.startswith(('nc5.','nc4.','nc3.'))},'collections':{k:v for k,v in g['collections'].items() if k not in {'nc-4','nc-3','nc-2'}}}
 class TissametteyyaTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -31,7 +31,7 @@ class TissametteyyaTests(unittest.TestCase):
  def test_prior_and_semantics(self):
     g=json.loads((ROOT/'graph/verified_graph.json').read_text());h=json.loads((ROOT/'graph/needs_review.json').read_text())
     self.assertEqual(digest(prior_graph(g)),'e47aece32b70e329cd4b06cab53faee57a4accf9679762980043af9507ce2785')
-    self.assertEqual(digest([e for e in __import__('test_ontology_nineteenth').prior_held(h) if not e['sutta_ref'].startswith(('nc4.','nc3.'))]),'faf1f5c24d9c7c0518530532d010e0f927bc5f35f83b724e268c989f32aced78')
+    self.assertEqual(digest([e for e in __import__('test_ontology_nineteenth').prior_held(h) if not e['sutta_ref'].startswith(('nc5.','nc4.','nc3.'))]),'faf1f5c24d9c7c0518530532d010e0f927bc5f35f83b724e268c989f32aced78')
     rows={r['id']:r for r in self.result['segments']};rules=FINGERPRINT_RULES['nc-2'];self.assertEqual(len(rules),14)
     es={(e['sutta_ref'],e['source_id'],e['target_id'],e['relation_type']):e for e in g['edges'] if e['sutta_ref'].startswith('nc3.')}
     self.assertEqual({k for k in es if k[3] not in ('mentions','part_of')},set(rules))
