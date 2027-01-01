@@ -21,6 +21,7 @@ jobs:
           cache-dependency-path: |
             mcp/package-lock.json
             web/package-lock.json
+      - run: node --test tests/shared-discovery.test.mjs
       - name: Rebuild from pinned BJT source
         run: |
           python -m json.tool docs/INGESTION_QUEUE.json > /dev/null
