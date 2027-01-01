@@ -1,9 +1,12 @@
 {
   "name": "lankaatlas-tipitaka",
-  "compatibility_date": "2026-01-01",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-12-31",
   "workers_dev": false,
   "assets": {
-    "directory": "./web/dist"
+    "directory": "./web/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html"]
   },
   "routes": [
     {
